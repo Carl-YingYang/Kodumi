@@ -1,0 +1,192 @@
+import {
+  AnswerCheckResult,
+  FixSessionState,
+  Lesson,
+  LessonSessionState,
+  Question,
+  SubmissionPayload,
+} from '@/types';
+import { checkAnswer } from './answerValidation';
+import {
+  buildChoiceOrderMap,
+  createRng,
+  newSeed,
+  shuffledArrangeOrder,
+} from './randomization';
+
+/**
+ * Lesson session engine.
+ *
+ * A session = one randomized attempt of a lesson. The question order and
+ * choice shuffles are generated from a seed that is stored together with the
+ * session, so closing the app mid-lesson never changes the arrangement of the
+ * same attempt. First-attempt outcomes are recorded per question and are
+ * never rewritten by later corrections.
+ */
+
+export const lessonSessionKey = (courseId: string, lessonId: string) => `lesson:${courseId}:${lessonId}`;
+export const fixSessionKey = (courseId: string, lessonId: string) => `fix:${courseId}:${lessonId}`;
+
+/** Builds a fresh lesson session (seeded, persisted by the caller). */
+export function createLessonSession(course: { id: string }, lesson: Lesson): LessonSessionState {
+  const seed = newSeed();
+  const rng = createRng(seed);
+  const questionIds = lesson.questions.map((q) => q.id);
+  return {
+    seed,
+    courseId: course.id,
+    lessonId: lesson.id,
+    questionIds,
+    choiceOrder: buildChoiceOrderMap(lesson.questions, rng),
+    startedAt: new Date().toISOString(),
+    index: 0,
+    xpEarned: 0,
+    outcomes: {},
+  };
+}
+
+/** Rebuilds the same question order from a stored seed (resume support). */
+export function orderedQuestions(lesson: Lesson, session: LessonSessionState): Question[] {
+  const byId = new Map(lesson.questions.map((q) => [q.id, q]));
+  return session.questionIds.map((id) => byId.get(id)).filter((q): q is Question => Boolean(q));
+}
+
+/** Minimal shape the display-order helpers need (lesson, fix and exam sessions all satisfy it). */
+export interface OrderSource {
+  seed: number;
+  choiceOrder: Record<string, string[]>;
+}
+
+/** Display order of answer ids for a choice question inside this session. */
+export function choiceOrderFor(session: OrderSource, question: Question): string[] | null {
+  if (
+    question.type !== 'multiple_choice' &&
+    question.type !== 'predict_output' &&
+    question.type !== 'missing_code' &&
+    question.type !== 'correct_syntax' &&
+    question.type !== 'find_error'
+  ) {
+    return null;
+  }
+  const stored = session.choiceOrder[question.id];
+  if (stored && stored.length === question.answers.length) return stored;
+  return question.answers.map((a) => a.id);
+}
+
+/** Display order of block indices for an arrange question (derived from the seed). */
+export function arrangeOrderFor(session: OrderSource, question: Question): number[] | null {
+  if (question.type !== 'arrange_code') return null;
+  // Arrange display order is derived from the session seed so it stays stable
+  // across resumes of the same attempt.
+  const rng = createRng(session.seed ^ hashString(question.id));
+  return shuffledArrangeOrder(question, rng);
+}
+
+function hashString(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export interface SubmitOutcome {
+  result: AnswerCheckResult;
+  /** XP awarded now (0 when the question was already mastered or answered wrong). */
+  xpAwarded: number;
+  alreadyMastered: boolean;
+  /** New immutable session state including the recorded outcome. */
+  nextSession: LessonSessionState;
+}
+
+/**
+ * Records one submitted answer inside the session (first attempt only).
+ * Pure: returns the next session instead of mutating. The caller is
+ * responsible for awarding XP via the repository and persisting the session.
+ */
+export function submitLessonAnswer(
+  session: LessonSessionState,
+  question: Question,
+  payload: SubmissionPayload,
+  isQuestionMastered: boolean
+): SubmitOutcome {
+  const result = checkAnswer(question, payload);
+  const alreadyRecorded = Boolean(session.outcomes[question.id]);
+  let xpAwarded = 0;
+  if (result.correct && !isQuestionMastered && !alreadyRecorded) {
+    xpAwarded = question.xp;
+  }
+  const nextSession: LessonSessionState = alreadyRecorded
+    ? session
+    : {
+        ...session,
+        xpEarned: session.xpEarned + xpAwarded,
+        outcomes: {
+          ...session.outcomes,
+          [question.id]: { correct: result.correct, payload },
+        },
+      };
+  return { result, xpAwarded, alreadyMastered: isQuestionMastered, nextSession };
+}
+
+/** First-attempt statistics for the results screen. */
+export function sessionStats(session: LessonSessionState, questions: Question[]): {
+  submitted: number;
+  firstCorrect: number;
+  accuracy: number;
+  wrongQuestionIds: string[];
+} {
+  const submittedIds = Object.keys(session.outcomes);
+  const firstCorrect = submittedIds.filter((id) => session.outcomes[id].correct).length;
+  const accuracy = submittedIds.length === 0 ? 0 : Math.round((firstCorrect / submittedIds.length) * 100);
+  const wrongQuestionIds = questions
+    .filter((q) => session.outcomes[q.id] && !session.outcomes[q.id].correct)
+    .map((q) => q.id);
+  return { submitted: submittedIds.length, firstCorrect, accuracy, wrongQuestionIds };
+}
+
+// ---------------------------------------------------------------------------
+// Mistake correction sessions (Fix Mistakes)
+// ---------------------------------------------------------------------------
+
+export interface FixSessionSummary {
+  corrected: number;
+  total: number;
+}
+
+/** Creates a correction session that contains ONLY the wrong questions. */
+export function createFixSession(
+  course: { id: string },
+  lesson: Lesson,
+  wrongQuestionIds: string[]
+): FixSessionState {
+  const seed = newSeed();
+  const rng = createRng(seed);
+  const questions = lesson.questions.filter((q) => wrongQuestionIds.includes(q.id));
+  return {
+    seed,
+    courseId: course.id,
+    lessonId: lesson.id,
+    questionIds: questions.map((q) => q.id),
+    choiceOrder: buildChoiceOrderMap(questions, rng),
+    index: 0,
+    results: {},
+    startedAt: new Date().toISOString(),
+  };
+}
+
+/** Adapts a fix session to the shape the display-order helpers expect. */
+export function fixAsSessionState(fix: FixSessionState): LessonSessionState {
+  return {
+    seed: fix.seed,
+    courseId: fix.courseId,
+    lessonId: fix.lessonId,
+    questionIds: fix.questionIds,
+    choiceOrder: fix.choiceOrder,
+    startedAt: fix.startedAt,
+    index: fix.index,
+    xpEarned: 0,
+    outcomes: {},
+  };
+}

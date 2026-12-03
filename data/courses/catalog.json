@@ -1,0 +1,45 @@
+[
+  {
+    "id": "python-foundations",
+    "title": "Python Foundations",
+    "language": "python",
+    "difficulty": "beginner",
+    "description": "Start coding in Python: read real code, trace it, build it and fix it across 15 lessons and 3 modules.",
+    "available": true,
+    "accent": "blue",
+    "icon": "logo-python"
+  },
+  {
+    "id": "csharp-foundations",
+    "title": "C# Foundations",
+    "language": "csharp",
+    "difficulty": "beginner",
+    "description": "Meet the language behind games and apps. Variables, conditions, loops and classes - the Kodumi way.",
+    "available": false,
+    "accent": "lavender",
+    "icon": "terminal",
+    "statusNote": "In development"
+  },
+  {
+    "id": "javascript-basics",
+    "title": "JavaScript Basics",
+    "language": "javascript",
+    "difficulty": "beginner",
+    "description": "Make web pages come alive. Print, react to clicks and build tiny interactive programs.",
+    "available": false,
+    "accent": "mint",
+    "icon": "logo-javascript",
+    "statusNote": "Coming soon"
+  },
+  {
+    "id": "sql-fundamentals",
+    "title": "SQL Fundamentals",
+    "language": "sql",
+    "difficulty": "beginner",
+    "description": "Ask databases questions with SELECT, filter with WHERE and organize data like a pro.",
+    "available": false,
+    "accent": "coral",
+    "icon": "server",
+    "statusNote": "Planned"
+  }
+]

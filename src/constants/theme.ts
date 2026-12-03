@@ -1,7 +1,7 @@
 import { TextStyle, ViewStyle } from 'react-native';
 
 /**
- * CodeQuest design identity:
+ * Kodumi design identity:
  * Neo-brutalism + cute fantasy pixel art + soft blue light mode.
  * Blue is the primary brand color; lavender, mint, yellow and coral are accents.
  */

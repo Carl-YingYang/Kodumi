@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "CodeQuest",
-    "slug": "codequest",
-    "version": "1.0.0",
-    "description": "Learn Python with original pixel-art companions. Fully offline, gamified, bite-sized lessons.",
+    "name": "Kodumi",
+    "slug": "kodumi",
+    "version": "2.0.0",
+    "description": "Learn to code with original pixel-art companions. Multi-course, fully offline, gamified lessons and randomized examinations.",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "codequest",
+    "scheme": "kodumi",
     "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/images/icon.png",
@@ -36,7 +36,8 @@
           "imageWidth": 140
         }
       ],
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-audio"
     ],
     "experiments": {
       "typedRoutes": true,

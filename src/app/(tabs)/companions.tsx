@@ -30,7 +30,7 @@ export default function CompanionsScreen() {
     >
       <SectionTitle
         title="Companions"
-        subtitle="Your chosen friend appears in lessons and celebrations."
+        subtitle="Your chosen friend appears in lessons, exams and celebrations."
       />
       <View style={styles.grid}>
         {COMPANIONS.map((companion) => {

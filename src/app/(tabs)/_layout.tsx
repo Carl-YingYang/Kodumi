@@ -9,7 +9,7 @@ export default function TabsLayout() {
       tabBar={(props) => <NeoTabBar {...props} />}
     >
       <Tabs.Screen name="home" />
-      <Tabs.Screen name="learn" />
+      <Tabs.Screen name="courses" />
       <Tabs.Screen name="progress" />
       <Tabs.Screen name="companions" />
     </Tabs>

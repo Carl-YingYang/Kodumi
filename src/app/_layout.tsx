@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
+import { Stack, DefaultTheme, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { useFonts } from 'expo-font';
+import { useEffect } from 'react';
+import { Text, View } from 'react-native';
 import {
   Nunito_400Regular,
   Nunito_600SemiBold,
@@ -13,10 +14,10 @@ import { JetBrainsMono_400Regular, JetBrainsMono_700Bold } from '@expo-google-fo
 
 import { COLORS } from '@/constants/theme';
 import { AppStateProvider, useAppState } from '@/state/AppStateProvider';
+import { AudioProvider } from '@/features/audio/AudioProvider';
 import { ToastProvider } from '@/components/ui/Toast';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoCard } from '@/components/ui/primitives';
-import { Text, View } from 'react-native';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -88,7 +89,10 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="lesson/[lessonId]" />
+        <Stack.Screen name="course/[courseId]" />
+        <Stack.Screen name="lesson/[courseId]/[lessonId]" />
+        <Stack.Screen name="exam/[examId]" />
+        <Stack.Screen name="settings" />
       </Stack>
     </ThemeProvider>
   );
@@ -96,10 +100,12 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <AppStateProvider>
-      <ToastProvider>
-        <RootNavigator />
-      </ToastProvider>
-    </AppStateProvider>
+    <AudioProvider>
+      <AppStateProvider>
+        <ToastProvider>
+          <RootNavigator />
+        </ToastProvider>
+      </AppStateProvider>
+    </AudioProvider>
   );
 }

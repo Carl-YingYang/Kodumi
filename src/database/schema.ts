@@ -1,4 +1,4 @@
-/** SQLite table definitions and first-run seeds for CodeQuest. */
+/** SQLite table definitions and first-run seeds for Kodumi. */
 
 export const TABLES = {
   profile: `
@@ -56,7 +56,101 @@ export const TABLES = {
   `,
 };
 
-/** Statements executed once on a fresh database. */
+/** Statements executed once on a fresh database (version 1). */
 export const SEED_STATEMENTS = [`
   INSERT OR IGNORE INTO profile (id) VALUES (1)
 `];
+
+// ---------------------------------------------------------------------------
+// Version 2: multi-course progress, attempts, exams, test-out and sessions.
+// New columns are added with ALTER TABLE so every existing row is preserved.
+// ---------------------------------------------------------------------------
+export const V2_STATEMENTS = [
+  `ALTER TABLE profile ADD COLUMN last_course_id TEXT`,
+  `ALTER TABLE profile ADD COLUMN last_lesson_id TEXT`,
+  `ALTER TABLE completed_lessons ADD COLUMN course_id TEXT NOT NULL DEFAULT ''`,
+  `ALTER TABLE completed_questions ADD COLUMN course_id TEXT NOT NULL DEFAULT ''`,
+
+  `CREATE TABLE IF NOT EXISTS course_progress (
+      course_id TEXT PRIMARY KEY,
+      xp INTEGER NOT NULL DEFAULT 0,
+      time_spent_sec INTEGER NOT NULL DEFAULT 0,
+      last_activity_at TEXT
+    )`,
+
+  `CREATE TABLE IF NOT EXISTS lesson_attempts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      course_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      finished_at TEXT,
+      duration_sec INTEGER NOT NULL DEFAULT 0,
+      submitted INTEGER NOT NULL DEFAULT 0,
+      first_correct INTEGER NOT NULL DEFAULT 0,
+      total INTEGER NOT NULL DEFAULT 0,
+      accuracy REAL NOT NULL DEFAULT 0,
+      xp_earned INTEGER NOT NULL DEFAULT 0,
+      mistakes_json TEXT NOT NULL DEFAULT '[]',
+      corrected INTEGER NOT NULL DEFAULT 0
+    )`,
+
+  `CREATE TABLE IF NOT EXISTS exam_attempts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      course_id TEXT NOT NULL,
+      exam_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      seed TEXT NOT NULL,
+      question_ids TEXT NOT NULL,
+      started_at TEXT NOT NULL,
+      finished_at TEXT,
+      duration_sec INTEGER NOT NULL DEFAULT 0,
+      answers TEXT NOT NULL DEFAULT '{}',
+      score REAL NOT NULL DEFAULT 0,
+      passed INTEGER NOT NULL DEFAULT 0,
+      submitted INTEGER NOT NULL DEFAULT 0
+    )`,
+
+  `CREATE TABLE IF NOT EXISTS test_out_records (
+      course_id TEXT NOT NULL,
+      scope_type TEXT NOT NULL,
+      scope_id TEXT NOT NULL,
+      score REAL NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (course_id, scope_type, scope_id)
+    )`,
+
+  `CREATE TABLE IF NOT EXISTS active_sessions (
+      key TEXT PRIMARY KEY,
+      payload TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`,
+
+  // ---- backfills: migrate existing Python progress to the permanent course id
+  `UPDATE completed_lessons SET course_id = 'python-foundations' WHERE course_id = ''`,
+  `UPDATE completed_questions SET course_id = 'python-foundations' WHERE course_id = ''`,
+
+  `INSERT INTO course_progress (course_id, xp, last_activity_at)
+     SELECT 'python-foundations', COALESCE(SUM(xp_earned), 0), MAX(completed_at)
+     FROM completed_lessons`,
+
+  // Re-scope legacy one-time bonus ids to the composite course-scoped format.
+  `UPDATE granted_bonuses
+     SET bonus_id = 'lesson:python-foundations:' || substr(bonus_id, 8)
+     WHERE bonus_id LIKE 'lesson:%'`,
+  `UPDATE granted_bonuses
+     SET bonus_id = 'module:python-foundations:' || substr(bonus_id, 8)
+     WHERE bonus_id LIKE 'module:%'`,
+
+  // Point "continue learning" at the most recent completed lesson (if any).
+  `UPDATE profile
+     SET last_course_id = 'python-foundations',
+         last_lesson_id = (SELECT lesson_id FROM completed_lessons ORDER BY completed_at DESC LIMIT 1)
+     WHERE id = 1`,
+
+  // Audio preference defaults (user changes are stored in the same table).
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_bgm_enabled', '1')`,
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_bgm_volume', '0.15')`,
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_sfx_enabled', '1')`,
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_sfx_volume', '0.6')`,
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_master_muted', '0')`,
+];

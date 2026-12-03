@@ -12,13 +12,32 @@ import { Ionicons } from '@expo/vector-icons';
 import { Lesson } from '@/types';
 import { COLORS, FONT, SPACING, neoShadow } from '@/constants/theme';
 
-export type LessonNodeStatus = 'locked' | 'available' | 'current' | 'completed';
+/**
+ * Learning-path lesson states:
+ * locked / available / current (up next) / in_progress (resume) / completed /
+ * tested_out (Jump Ahead diagnostic passed) / mastered (perfect first attempt
+ * or all mistakes corrected).
+ */
+export type LessonNodeStatus =
+  | 'locked'
+  | 'available'
+  | 'current'
+  | 'in_progress'
+  | 'completed'
+  | 'tested_out'
+  | 'mastered';
 
-const META: Record<LessonNodeStatus, { bg: string; icon: keyof typeof Ionicons.glyphMap; iconColor: string; label: string }> = {
+const META: Record<
+  LessonNodeStatus,
+  { bg: string; icon: keyof typeof Ionicons.glyphMap; iconColor: string; label: string }
+> = {
   locked: { bg: COLORS.lockedBg, icon: 'lock-closed', iconColor: COLORS.textFaint, label: 'Locked' },
   available: { bg: COLORS.primary, icon: 'play', iconColor: COLORS.white, label: 'Start' },
   current: { bg: COLORS.yellow, icon: 'arrow-forward', iconColor: COLORS.navy, label: 'Up next' },
+  in_progress: { bg: COLORS.lavender, icon: 'hourglass', iconColor: COLORS.navy, label: 'In progress' },
   completed: { bg: COLORS.mint, icon: 'checkmark', iconColor: COLORS.success, label: 'Done' },
+  tested_out: { bg: COLORS.lavender, icon: 'ribbon', iconColor: COLORS.primary, label: 'Tested out' },
+  mastered: { bg: COLORS.mint, icon: 'star', iconColor: COLORS.gold, label: 'Mastered' },
 };
 
 export interface LessonNodeProps {
@@ -58,9 +77,7 @@ export function LessonNode({ lesson, status, xpTotal, onPress, indent }: LessonN
       style={[styles.row, { marginLeft: indent }]}
     >
       <View style={styles.nodeWrap}>
-        {status === 'current' ? (
-          <Animated.View style={[styles.pulseRing, ring]} />
-        ) : null}
+        {status === 'current' ? <Animated.View style={[styles.pulseRing, ring]} /> : null}
         <View style={[styles.badge, { backgroundColor: meta.bg }, neoShadow(3, COLORS.shadow)]}>
           <Ionicons name={meta.icon} size={24} color={meta.iconColor} />
         </View>
@@ -70,7 +87,11 @@ export function LessonNode({ lesson, status, xpTotal, onPress, indent }: LessonN
           {lesson.title}
         </Text>
         <Text style={styles.subtitle} numberOfLines={2}>
-          {status === 'locked' ? 'Complete the previous lesson to unlock' : lesson.subtitle}
+          {status === 'locked'
+            ? 'Complete the previous lesson to unlock'
+            : status === 'tested_out'
+              ? 'Passed the Jump Ahead diagnostic - tap to review anytime'
+              : lesson.subtitle}
         </Text>
         <View style={styles.metaRow}>
           <Ionicons name="flash" size={12} color={COLORS.gold} />

@@ -1,0 +1,1284 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState as RNAppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+
+import { CharacterStage } from '@/components/characters/CharacterStage';
+import { ExerciseRenderer } from '@/components/exercises';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { useAudio } from '@/features/audio/AudioProvider';
+import { checkAnswer } from '@/features/learning/answerValidation';
+import {
+  arrangeOrderFor,
+  choiceOrderFor,
+  createFixSession,
+  fixAsSessionState,
+} from '@/features/learning/lessonEngine';
+import {
+  DIAGNOSTIC_PASS_SCORE,
+  examDurationSec,
+  generateExamForm,
+  getExamBlueprint,
+  parseExamId,
+} from '@/features/learning/examEngine';
+import {
+  getCourse,
+  getModule,
+} from '@/features/learning/courseRegistry';
+import { diagnosticEligibility, recommendedLessons } from '@/features/learning/jumpAhead';
+import { TOPIC_LABELS, type Question, type SubmissionPayload } from '@/types';
+import {
+  clearActiveSession,
+  createExamAttempt,
+  getActiveSession,
+  saveActiveSession,
+} from '@/database/repository';
+import { useAppState } from '@/state/AppStateProvider';
+
+type Phase = 'intro' | 'running' | 'results' | 'review' | 'fix' | 'fixResults';
+
+interface StoredExamAnswer {
+  payload: SubmissionPayload;
+  correct: boolean;
+}
+
+interface ExamSessionPayload {
+  attemptId: number;
+  examId: string;
+  seed: number;
+  questionIds: string[];
+  choiceOrder: Record<string, string[]>;
+  index: number;
+  answers: Record<string, StoredExamAnswer>;
+  flagged: string[];
+  startedAt: string;
+  /** Active seconds already spent when this payload was last persisted. */
+  elapsedSecSaved: number;
+}
+
+const sessionKey = (examId: string) => `exam:${examId}`;
+
+export default function ExamScreen() {
+  const params = useLocalSearchParams<{ examId: string }>();
+  const examIdRaw = Array.isArray(params.examId) ? params.examId[0] : params.examId;
+  const parsed = useMemo(() => (examIdRaw ? parseExamId(examIdRaw) : null), [examIdRaw]);
+
+  const { state, actions } = useAppState();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { playSfx } = useAudio();
+
+  const course = parsed ? getCourse(parsed.courseId) : undefined;
+  const moduleId = parsed?.moduleId;
+  const kind = parsed?.kind ?? 'module';
+
+  const [phase, setPhase] = useState<Phase>('intro');
+  const [session, setSession] = useState<ExamSessionPayload | null>(null);
+  const [formQuestions, setFormQuestions] = useState<Question[]>([]);
+  const [result, setResult] = useState<{
+    score: number;
+    passed: boolean;
+    passScore: number;
+    correctCount: number;
+    total: number;
+    durationSec: number;
+    wrongQuestionIds: string[];
+    attemptId: number;
+  } | null>(null);
+  const [fixSession, setFixSession] = useState<ReturnType<typeof createFixSession> | null>(null);
+  const [fixResult, setFixResult] = useState<null | { correct: boolean }>(null);
+  const [fixDone, setFixDone] = useState<{ corrected: number; total: number } | null>(null);
+  const [submitDialog, setSubmitDialog] = useState(false);
+  const [starting, setStarting] = useState(false);
+
+  // Timer (timed exams count down; untimed exams record elapsed active time).
+  const durationSec = course ? examDurationSec(course, kind, moduleId) : 0;
+  const startedAtRef = useRef<number>(0);
+  const bgAtRef = useRef<number | null>(null);
+  const pausedSecRef = useRef<number>(0);
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    if (phase !== 'running') return;
+    const timer = setInterval(() => setTick((t) => t + 1), 1000);
+    return () => clearInterval(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    const sub = RNAppState.addEventListener('change', (appState) => {
+      if (phase !== 'running') return;
+      if (appState === 'background' || appState === 'inactive') {
+        if (bgAtRef.current === null) bgAtRef.current = Date.now();
+      } else if (appState === 'active') {
+        if (bgAtRef.current !== null) {
+          pausedSecRef.current += Math.floor((Date.now() - bgAtRef.current) / 1000);
+          bgAtRef.current = null;
+        }
+      }
+    });
+    return () => sub.remove();
+  }, [phase]);
+
+  const elapsedActiveSec = useCallback(() => {
+    const live = bgAtRef.current === null ? Math.floor((Date.now() - startedAtRef.current) / 1000) : 0;
+    return pausedSecRef.current + live;
+  }, []);
+
+  // Elapsed active time lives in state so renders stay pure; the interval
+  // callback is the only place that reads the refs.
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const doSubmitRef = useRef<(auto?: boolean) => Promise<void>>(async () => {});
+
+  useEffect(() => {
+    if (phase !== 'running') return;
+    const timer = setInterval(() => {
+      const active = elapsedActiveSec();
+      setElapsedSec(active);
+      if (durationSec > 0 && active >= durationSec) {
+        // Timed exam expired: safe automatic submission.
+        void doSubmitRef.current(true);
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [phase, durationSec, elapsedActiveSec]);
+
+  const remainingSec = durationSec > 0 ? Math.max(0, durationSec - elapsedSec) : 0;
+
+  const questionById = useMemo(() => {
+    const map = new Map<string, Question>();
+    for (const q of course?.lessons.flatMap((l) => l.questions) ?? []) map.set(q.id, q);
+    return map;
+  }, [course]);
+
+  const doSubmit = useCallback(
+    async (auto = false) => {
+      if (!session || !course || !parsed || !examIdRaw) return;
+      setSubmitDialog(false);
+      const duration = elapsedActiveSec();
+      const answers = Object.fromEntries(
+        Object.entries(session.answers).map(([qid, a]) => [qid, { correct: a.correct }])
+      );
+      const examResult = await actions.submitExam(
+        course,
+        examIdRaw,
+        kind,
+        moduleId,
+        session.attemptId,
+        formQuestions,
+        answers,
+        duration
+      );
+      await clearActiveSession(sessionKey(examIdRaw));
+      setResult({
+        score: examResult.score,
+        passed: examResult.passed,
+        passScore: examResult.passScore,
+        correctCount: examResult.correctCount,
+        total: examResult.total,
+        durationSec: examResult.durationSec,
+        wrongQuestionIds: examResult.wrongQuestionIds,
+        attemptId: session.attemptId,
+      });
+      playSfx('exam_result');
+      if (examResult.passed) playSfx('achievement');
+      setPhase('results');
+      if (auto) playSfx('exam_submit');
+    },
+    [
+      session,
+      course,
+      parsed,
+      examIdRaw,
+      kind,
+      moduleId,
+      formQuestions,
+      actions,
+      elapsedActiveSec,
+      playSfx,
+      setSubmitDialog,
+      setResult,
+      setPhase,
+    ]
+  );
+
+  useEffect(() => {
+    doSubmitRef.current = doSubmit;
+  }, [doSubmit]);
+
+  const startExam = useCallback(async () => {
+    if (!course || !parsed || !examIdRaw) return;
+    setStarting(true);
+    try {
+      // Resume an in-flight attempt when present (attempt consistency).
+      const key = sessionKey(examIdRaw);
+      const existing = await getActiveSession<ExamSessionPayload>(key);
+      if (existing && existing.questionIds.length > 0) {
+        setFormQuestions(
+          existing.questionIds.map((id) => questionById.get(id)).filter((q): q is Question => Boolean(q))
+        );
+        setSession(existing);
+        startedAtRef.current = Date.now();
+        pausedSecRef.current = existing.elapsedSecSaved ?? 0;
+        setElapsedSec(existing.elapsedSecSaved ?? 0);
+        setPhase('running');
+        playSfx('tap');
+        return;
+      }
+      const form = generateExamForm(examIdRaw);
+      const attemptId = await createExamAttempt(
+        course.id,
+        form.examId,
+        form.kind,
+        String(form.seed),
+        form.questionIds
+      );
+      const payload: ExamSessionPayload = {
+        attemptId,
+        examId: form.examId,
+        seed: form.seed,
+        questionIds: form.questionIds,
+        choiceOrder: form.choiceOrder,
+        index: 0,
+        answers: {},
+        flagged: [],
+        startedAt: new Date().toISOString(),
+        elapsedSecSaved: 0,
+      };
+      await saveActiveSession(key, payload);
+      setFormQuestions(
+        payload.questionIds.map((id) => questionById.get(id)).filter((q): q is Question => Boolean(q))
+      );
+      setSession(payload);
+      startedAtRef.current = Date.now();
+      pausedSecRef.current = 0;
+      setPhase('running');
+      playSfx('tap');
+    } finally {
+      setStarting(false);
+    }
+  }, [course, parsed, examIdRaw, questionById, playSfx, setSession, setFormQuestions, setPhase, setStarting]);
+
+  const persistSession = useCallback(
+    async (next: ExamSessionPayload) => {
+      if (!examIdRaw) return;
+      const withElapsed: ExamSessionPayload = { ...next, elapsedSecSaved: elapsedActiveSec() };
+      setSession(withElapsed);
+      await saveActiveSession(sessionKey(examIdRaw), withElapsed);
+    },
+    [examIdRaw, elapsedActiveSec, setSession]
+  );
+
+  const currentQuestion = session ? questionById.get(session.questionIds[session.index]) : undefined;
+
+  const handleSubmitAnswer = useCallback(
+    (payload: SubmissionPayload) => {
+      if (!session || !currentQuestion || session.answers[currentQuestion.id]) return;
+      const check = checkAnswer(currentQuestion, payload);
+      void persistSession({
+        ...session,
+        answers: {
+          ...session.answers,
+          [currentQuestion.id]: { payload, correct: check.correct },
+        },
+      });
+      playSfx('tap');
+    },
+    [session, currentQuestion, persistSession, playSfx]
+  );
+
+  const startExamFix = useCallback(async () => {
+    if (!course || !result || !examIdRaw) return;
+    const key = `examfix:${examIdRaw}`;
+    const existing = await getActiveSession<ReturnType<typeof createFixSession>>(key);
+    let fix = existing;
+    if (!fix || fix.questionIds.length === 0) {
+      fix = createFixSession(
+        course,
+        { id: examIdRaw, questions: formQuestions, intro: { body: '' } } as never,
+        result.wrongQuestionIds
+      );
+      await saveActiveSession(key, fix);
+    }
+    setFixSession(fix);
+    setFixResult(null);
+    setPhase('fix');
+    playSfx('tap');
+  }, [course, result, examIdRaw, formQuestions, playSfx, setFixSession, setFixResult, setPhase]);
+
+  if (!state || !course || !parsed) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <NeoCard>
+          <Text style={styles.errorTitle}>Exam not found</Text>
+          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </NeoCard>
+      </View>
+    );
+  }
+
+  const companion = state.selectedCompanion;
+  const blueprint = getExamBlueprint(course, kind, moduleId);
+  const mod = moduleId ? getModule(course, moduleId) : undefined;
+
+  const examTitle =
+    kind === 'module'
+      ? `${mod?.title ?? 'Module'} examination`
+      : kind === 'course'
+        ? `${course.title} - final exam`
+        : `Jump ahead: ${mod?.title ?? ''}`;
+
+  // ------------------------------------------------------------------ intro
+  if (phase === 'intro') {
+    const eligibility = kind === 'diagnostic' && moduleId ? diagnosticEligibility(course, moduleId) : null;
+    return (
+      <View style={styles.root}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md }]}>
+          <View style={styles.headerRow}>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={12}
+            >
+              <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+            </Pressable>
+            <Chip
+              label={kind === 'diagnostic' ? 'Diagnostic' : 'Examination'}
+              icon={kind === 'diagnostic' ? 'rocket' : 'library'}
+              bg={kind === 'diagnostic' ? COLORS.mint : COLORS.lavender}
+            />
+          </View>
+
+          <Text style={styles.examTitle}>{examTitle}</Text>
+          <Text style={styles.examDesc}>
+            {kind === 'diagnostic'
+              ? eligibility?.reason ??
+                'Answer a short randomized assessment. Pass it to skip ahead without losing review access.'
+              : 'A randomized assessment covering every topic of this content. Answers stay hidden until you submit.'}
+          </Text>
+
+          {kind === 'diagnostic' ? (
+            <NeoCard bg={COLORS.mint}>
+              <View style={styles.introRow}>
+                <Ionicons name="information-circle" size={18} color={COLORS.navy} />
+                <Text style={styles.introRowText}>
+                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the module as tested out - you
+                  keep review access and the module exam stays available. No XP is awarded.
+                </Text>
+              </View>
+              <View style={styles.introRow}>
+                <Ionicons name="close-circle" size={18} color={COLORS.navy} />
+                <Text style={styles.introRowText}>
+                  Not passing changes nothing: Kodumi simply recommends the lessons to study.
+                </Text>
+              </View>
+            </NeoCard>
+          ) : (
+            <NeoCard bg={COLORS.secondaryBlue}>
+              <View style={styles.introGrid}>
+                <View style={styles.introStat}>
+                  <Text style={styles.introStatValue}>{blueprint?.questionCount ?? '?'}</Text>
+                  <Text style={styles.introStatLabel}>questions</Text>
+                </View>
+                <View style={styles.introStat}>
+                  <Text style={styles.introStatValue}>
+                    {blueprint && blueprint.durationMinutes > 0 ? `${blueprint.durationMinutes} min` : 'Free'}
+                  </Text>
+                  <Text style={styles.introStatLabel}>time limit</Text>
+                </View>
+                <View style={styles.introStat}>
+                  <Text style={styles.introStatValue}>{blueprint?.passScore ?? 70}%</Text>
+                  <Text style={styles.introStatLabel}>to pass</Text>
+                </View>
+              </View>
+              <View style={[styles.introRow, { marginTop: SPACING.md }]}>
+                <Ionicons name="information-circle" size={18} color={COLORS.navy} />
+                <Text style={styles.introRowText}>
+                  No feedback during the exam: answer, flag questions for review, and submit when
+                  ready. Correct answers and explanations unlock after submission.
+                </Text>
+              </View>
+            </NeoCard>
+          )}
+
+          {kind !== 'diagnostic' && blueprint ? (
+            <NeoCard>
+              <Text style={styles.coverageTitle}>Coverage blueprint</Text>
+              <View style={styles.coverageList}>
+                {blueprint.blueprint.map((item) => (
+                  <View key={item.topicId} style={styles.coverageRow}>
+                    <Text style={styles.coverageTopic}>{TOPIC_LABELS[item.topicId] ?? item.topicId}</Text>
+                    <Chip label={`${item.count}`} icon="help-circle" bg={COLORS.surface} />
+                  </View>
+                ))}
+              </View>
+            </NeoCard>
+          ) : null}
+
+          <NeoButton
+            label={starting ? 'Preparing...' : 'Start assessment'}
+            icon="play"
+            size="lg"
+            fullWidth
+            disabled={starting}
+            onPress={startExam}
+          />
+          <Text style={styles.examNote}>
+            Every attempt generates a fresh randomized form: question order, choice order and code
+            blocks are re-shuffled.
+          </Text>
+        </ScrollView>
+      </View>
+    );
+  }
+
+  // ------------------------------------------------------------------ results
+  if (phase === 'results' && result) {
+    const companionState = result.passed ? 'celebrate' : 'confused';
+    const message = result.passed
+      ? kind === 'diagnostic'
+        ? 'Proven! The module is now marked as tested out.'
+        : result.score >= 90
+          ? 'Outstanding result! Your companion is thrilled!'
+          : 'Passed! Your knowledge is growing strong.'
+      : kind === 'diagnostic'
+        ? 'Not this time - study the recommended lessons and try again.'
+        : 'Needs review - go through the answers, fix mistakes, and retake anytime.';
+
+    return (
+      <View style={styles.root}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
+          <Text style={styles.resultsTitle}>{result.passed ? 'Exam passed!' : 'Exam submitted'}</Text>
+          <CharacterStage companion={companion} state={companionState} size="hero" burstKey={1} />
+          <Text style={styles.companionMessage}>{message}</Text>
+
+          <View style={styles.scoreRow}>
+            <View style={[styles.scoreBox, { backgroundColor: result.passed ? COLORS.mint : COLORS.coral }]}>
+              <Text style={styles.scoreValue}>{result.score}%</Text>
+              <Text style={styles.scoreLabel}>score</Text>
+            </View>
+            <View style={styles.scoreBox}>
+              <Text style={styles.scoreValue}>
+                {result.correctCount}/{result.total}
+              </Text>
+              <Text style={styles.scoreLabel}>correct</Text>
+            </View>
+            <View style={styles.scoreBox}>
+              <Text style={styles.scoreValue}>{Math.max(1, Math.round(result.durationSec / 60))}m</Text>
+              <Text style={styles.scoreLabel}>time used</Text>
+            </View>
+          </View>
+          <Text style={styles.passNote}>
+            Pass mark: {result.passScore}% - {result.passed ? 'you made it!' : 'keep practicing!'}
+          </Text>
+
+          {result.wrongQuestionIds.length > 0 ? (
+            <NeoCard bg={COLORS.coral} style={styles.resultCard}>
+              <Text style={styles.fixTitle}>
+                {result.wrongQuestionIds.length} question
+                {result.wrongQuestionIds.length === 1 ? '' : 's'} to review
+              </Text>
+              <Text style={styles.fixHint}>
+                The official score of this attempt never changes. Review and fix mistakes below, or
+                retake for a fresh randomized form.
+              </Text>
+              <View style={styles.resultButtons}>
+                <NeoButton
+                  label="Review answers"
+                  icon="eye"
+                  variant="secondary"
+                  onPress={() => {
+                    playSfx('tap');
+                    setPhase('review');
+                  }}
+                  style={{ flex: 1 }}
+                />
+                <NeoButton label="Fix mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
+              </View>
+            </NeoCard>
+          ) : (
+            <NeoCard bg={COLORS.mint} style={styles.resultCard}>
+              <Text style={styles.fixTitle}>Every answer correct!</Text>
+              <NeoButton
+                label="Review answers"
+                icon="eye"
+                variant="secondary"
+                onPress={() => setPhase('review')}
+                style={{ marginTop: SPACING.md }}
+              />
+            </NeoCard>
+          )}
+
+          {kind === 'diagnostic' && moduleId && !result.passed ? (
+            <NeoCard>
+              <Text style={styles.fixTitle}>Recommended lessons</Text>
+              {recommendedLessons(
+                course.id,
+                moduleId,
+                wrongTopicsByCount(formQuestions, result.wrongQuestionIds)
+              ).map((rec) => (
+                <View key={rec.lessonId} style={styles.recommendRow}>
+                  <Ionicons name="book" size={14} color={COLORS.primary} />
+                  <Text style={styles.recommendText} numberOfLines={2}>
+                    {rec.title}
+                  </Text>
+                  <NeoButton
+                    label="Study"
+                    size="sm"
+                    variant="secondary"
+                    onPress={() =>
+                      router.replace({
+                        pathname: '/lesson/[courseId]/[lessonId]',
+                        params: { courseId: course.id, lessonId: rec.lessonId },
+                      })
+                    }
+                  />
+                </View>
+              ))}
+            </NeoCard>
+          ) : null}
+
+          <NeoButton
+            label="Back to course path"
+            icon="map"
+            size="lg"
+            fullWidth
+            onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
+          />
+        </ScrollView>
+      </View>
+    );
+  }
+
+  // ------------------------------------------------------------------ review
+  if (phase === 'review' && session && result) {
+    return (
+      <View style={styles.root}>
+        <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
+          <Pressable
+            onPress={() => setPhase('results')}
+            accessibilityRole="button"
+            accessibilityLabel="Back to results"
+            hitSlop={12}
+          >
+            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+          </Pressable>
+          <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
+            <Text style={styles.quizTitle}>Answer review</Text>
+            <Text style={styles.reviewNote}>Official score: {result.score}% (unchanged by review)</Text>
+          </View>
+        </View>
+        <ScrollView contentContainerStyle={[styles.content, styles.quizContent]}>
+          {session.questionIds.map((qid, idx) => {
+            const q = questionById.get(qid);
+            const answer = session.answers[qid];
+            if (!q) return null;
+            const correctText = correctAnswerPreview(q);
+            return (
+              <NeoCard key={qid} style={styles.reviewCard}>
+                <View style={styles.reviewHead}>
+                  <Ionicons
+                    name={answer?.correct ? 'checkmark-circle' : 'close-circle'}
+                    size={20}
+                    color={answer?.correct ? COLORS.success : COLORS.danger}
+                  />
+                  <Text style={styles.reviewCount}>Question {idx + 1}</Text>
+                  <Chip
+                    label={answer?.correct ? 'Correct' : 'Incorrect'}
+                    bg={answer?.correct ? COLORS.mint : COLORS.coral}
+                  />
+                </View>
+                <Text style={styles.reviewPrompt}>{q.prompt}</Text>
+                {answer?.correct ? null : (
+                  <View style={styles.correctBox}>
+                    <Text style={styles.correctBoxText}>Correct: {correctText}</Text>
+                  </View>
+                )}
+                <Text style={styles.explanation}>{q.explanation}</Text>
+              </NeoCard>
+            );
+          })}
+          <NeoButton label="Back to results" icon="arrow-back" fullWidth onPress={() => setPhase('results')} />
+        </ScrollView>
+      </View>
+    );
+  }
+
+  // ------------------------------------------------------------------ fix phase
+  if (phase === 'fix' && fixSession) {
+    const question = formQuestions.find((q) => q.id === fixSession.questionIds[fixSession.index]);
+    if (!question) return <LoadingView />;
+    const order = choiceOrderFor(fixAsSessionState(fixSession), question);
+    const correctedSoFar = Object.values(fixSession.results).filter(Boolean).length;
+    return (
+      <View style={styles.root}>
+        <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
+          <Pressable
+            onPress={() => {
+              setPhase('results');
+              setFixSession(null);
+              setFixResult(null);
+            }}
+            accessibilityRole="button"
+            accessibilityLabel="Back to results"
+            hitSlop={12}
+          >
+            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+          </Pressable>
+          <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
+            <Text style={styles.quizTitle}>Fix exam mistakes</Text>
+            <ProgressBar
+              value={fixSession.index}
+              max={fixSession.questionIds.length}
+              height={10}
+              color={COLORS.primary}
+            />
+          </View>
+          <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={COLORS.mint} />
+        </View>
+        <ScrollView
+          contentContainerStyle={[styles.content, styles.quizContent]}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.questionMetaRow}>
+            <Text style={styles.questionCount}>
+              Question {fixSession.index + 1} of {fixSession.questionIds.length}
+            </Text>
+            <Chip
+              label="Corrections never change the official score"
+              icon="shield-checkmark"
+              bg={COLORS.lavender}
+            />
+          </View>
+          <Text style={styles.prompt}>{question.prompt}</Text>
+          <ExerciseRenderer
+            question={question}
+            result={fixResult as never}
+            answerOrder={order ?? undefined}
+            arrangeOrder={
+              question.type === 'arrange_code'
+                ? (arrangeOrderFor(fixAsSessionState(fixSession), question) ?? undefined)
+                : undefined
+            }
+            onSubmit={(payload) => {
+              const check = checkAnswer(question, payload);
+              const nextFix = {
+                ...fixSession,
+                results: { ...fixSession.results, [question.id]: check.correct },
+              };
+              setFixSession(nextFix);
+              setFixResult({ correct: check.correct });
+              playSfx(check.correct ? 'correct' : 'wrong');
+              saveActiveSession(`examfix:${examIdRaw ?? ''}`, nextFix);
+            }}
+          />
+          <View style={{ height: 130 }} />
+        </ScrollView>
+
+        {fixResult ? (
+          <View
+            style={[styles.sheet, { paddingBottom: insets.bottom + SPACING.lg }, neoShadow(5, COLORS.shadow)]}
+          >
+            <View style={styles.sheetDrag} />
+            <Text style={[styles.sheetTitle, { color: fixResult.correct ? COLORS.success : COLORS.danger }]}>
+              {fixResult.correct ? 'Fixed!' : 'Still tricky!'}
+            </Text>
+            <Text style={styles.explanation}>{question.explanation}</Text>
+            <NeoButton
+              label={
+                fixSession.index + 1 < fixSession.questionIds.length ? 'Next question' : 'Finish correction'
+              }
+              icon="arrow-forward"
+              size="lg"
+              fullWidth
+              onPress={async () => {
+                const nextIndex = fixSession.index + 1;
+                if (nextIndex < fixSession.questionIds.length) {
+                  const nextFix = { ...fixSession, index: nextIndex };
+                  setFixSession(nextFix);
+                  setFixResult(null);
+                  await saveActiveSession(`examfix:${examIdRaw ?? ''}`, nextFix);
+                  return;
+                }
+                const corrected = Object.values(fixSession.results).filter(Boolean).length;
+                await clearActiveSession(`examfix:${examIdRaw ?? ''}`);
+                setFixDone({ corrected, total: fixSession.questionIds.length });
+                setFixSession(null);
+                setFixResult(null);
+                playSfx('celebrate');
+                setPhase('fixResults');
+              }}
+            />
+          </View>
+        ) : null}
+      </View>
+    );
+  }
+
+  // ------------------------------------------------------------------ fix results
+  if (phase === 'fixResults' && fixDone) {
+    return (
+      <View style={styles.root}>
+        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
+          <Text style={styles.resultsTitle}>Corrections reviewed!</Text>
+          <CharacterStage companion={companion} state="happy" size="hero" burstKey={1} />
+          <Text style={styles.companionMessage}>
+            You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
+            stays exactly as it was - retake the exam anytime for a fresh score.
+          </Text>
+          <NeoButton
+            label="Back to course path"
+            icon="map"
+            size="lg"
+            fullWidth
+            onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
+          />
+        </ScrollView>
+      </View>
+    );
+  }
+
+  // ------------------------------------------------------------------ running
+  if (phase !== 'running' || !session || !currentQuestion) {
+    return <LoadingView />;
+  }
+
+  const answeredCount = Object.keys(session.answers).length;
+  const order = choiceOrderFor(session, currentQuestion);
+  const arrangeOrder =
+    currentQuestion.type === 'arrange_code' ? arrangeOrderFor(session, currentQuestion) : undefined;
+  const currentAnswer = session.answers[currentQuestion.id];
+  const flagged = session.flagged.includes(currentQuestion.id);
+
+  return (
+    <View style={styles.root}>
+      <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.quizTitle} numberOfLines={1}>
+            {examTitle}
+          </Text>
+          <ProgressBar value={answeredCount} max={formQuestions.length} height={10} color={COLORS.primary} />
+        </View>
+        {durationSec > 0 ? (
+          <Chip
+            label={formatRemaining(remainingSec)}
+            icon="time"
+            bg={remainingSec < 60 ? COLORS.coral : COLORS.yellow}
+          />
+        ) : (
+          <Chip label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" bg={COLORS.lavender} />
+        )}
+      </View>
+
+      {/* Question dots */}
+      <View style={styles.dotsRow}>
+        {session.questionIds.map((qid, i) => {
+          const answered = Boolean(session.answers[qid]);
+          const isFlagged = session.flagged.includes(qid);
+          const isCurrent = i === session.index;
+          return (
+            <Pressable
+              key={qid}
+              onPress={() => persistSession({ ...session, index: i })}
+              accessibilityRole="button"
+              accessibilityLabel={`Go to question ${i + 1}`}
+              style={[
+                styles.dot,
+                answered && styles.dotAnswered,
+                isCurrent && styles.dotCurrent,
+                isFlagged && !answered && styles.dotFlagged,
+              ]}
+            />
+          );
+        })}
+      </View>
+
+      <ScrollView
+        contentContainerStyle={[styles.content, styles.quizContent]}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.questionMetaRow}>
+          <Text style={styles.questionCount}>
+            Question {session.index + 1} of {formQuestions.length}
+          </Text>
+          <Pressable
+            onPress={() =>
+              persistSession({
+                ...session,
+                flagged: flagged
+                  ? session.flagged.filter((f) => f !== currentQuestion.id)
+                  : [...session.flagged, currentQuestion.id],
+              })
+            }
+            accessibilityRole="button"
+            accessibilityLabel={flagged ? 'Remove review flag' : 'Flag for review'}
+            style={[styles.flagButton, flagged && styles.flagButtonActive]}
+          >
+            <Ionicons name="flag" size={16} color={flagged ? COLORS.white : COLORS.navy} />
+            <Text style={[styles.flagText, flagged && { color: COLORS.white }]}>
+              {flagged ? 'Flagged' : 'Flag'}
+            </Text>
+          </Pressable>
+        </View>
+
+        <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
+
+        <ExerciseRenderer
+          question={currentQuestion}
+          result={currentAnswer ? { correct: currentAnswer.correct, correctAnswerText: '' } : null}
+          answerOrder={order ?? undefined}
+          arrangeOrder={arrangeOrder ?? undefined}
+          onSubmit={handleSubmitAnswer}
+        />
+        <View style={{ height: 40 }} />
+
+        <View style={styles.navRow}>
+          <NeoButton
+            label="Previous"
+            icon="chevron-back"
+            variant="secondary"
+            disabled={session.index === 0}
+            onPress={() => persistSession({ ...session, index: session.index - 1 })}
+            style={{ flex: 1 }}
+          />
+          {session.index + 1 < formQuestions.length ? (
+            <NeoButton
+              label="Next"
+              icon="chevron-forward"
+              variant="secondary"
+              onPress={() => persistSession({ ...session, index: session.index + 1 })}
+              style={{ flex: 1 }}
+            />
+          ) : (
+            <View style={{ flex: 1 }} />
+          )}
+        </View>
+        <View style={{ height: 110 }} />
+      </ScrollView>
+
+      {/* Sticky submit bar */}
+      <View style={[styles.submitBar, { paddingBottom: insets.bottom + SPACING.md }]}>
+        <NeoButton
+          label={`Submit exam (${answeredCount}/${formQuestions.length} answered)`}
+          icon="checkmark-done"
+          size="lg"
+          fullWidth
+          onPress={() => setSubmitDialog(true)}
+        />
+      </View>
+
+      <ConfirmDialog
+        visible={submitDialog}
+        title="Submit this exam?"
+        message={
+          formQuestions.length - answeredCount > 0
+            ? `You have ${formQuestions.length - answeredCount} unanswered question${
+                formQuestions.length - answeredCount === 1 ? '' : 's'
+              }. Unanswered questions count as incorrect. The score becomes official immediately.`
+            : 'Your score becomes official immediately after submission.'
+        }
+        confirmLabel="Submit now"
+        cancelLabel="Keep working"
+        onConfirm={() => doSubmit(false)}
+        onCancel={() => setSubmitDialog(false)}
+      />
+    </View>
+  );
+}
+
+function formatRemaining(sec: number): string {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+function wrongTopicsByCount(questions: Question[], wrongIds: string[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const q of questions) {
+    if (wrongIds.includes(q.id)) {
+      counts[q.topicId] = (counts[q.topicId] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
+function correctAnswerPreview(q: Question): string {
+  switch (q.type) {
+    case 'multiple_choice':
+    case 'predict_output':
+    case 'missing_code':
+    case 'correct_syntax':
+    case 'find_error':
+      return q.answers.find((a) => a.id === q.correctAnswerId)?.text ?? '';
+    case 'debug_code':
+      return `Line ${q.buggyLine}: ${q.fixes.find((f) => f.id === q.correctFixId)?.text ?? ''}`;
+    case 'complete_code':
+      return q.acceptedAnswers[0] ?? '';
+    case 'arrange_code':
+      return q.blocks.join(' -> ');
+    case 'write_code':
+    case 'mini_challenge':
+      return q.sampleSolution;
+    case 'understand_code':
+      return 'Explored the annotated code';
+    case 'trace_code':
+      return 'Traced the full execution';
+    default:
+      return '';
+  }
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: SPACING.xl,
+  },
+  content: {
+    paddingHorizontal: SPACING.lg,
+    paddingBottom: 60,
+    gap: SPACING.lg,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  examTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 28,
+    color: COLORS.navy,
+    marginTop: SPACING.md,
+  },
+  examDesc: {
+    fontFamily: FONT.regular,
+    fontSize: 14.5,
+    lineHeight: 21,
+    color: COLORS.navy,
+    opacity: 0.8,
+    marginTop: -SPACING.md + 2,
+  },
+  introRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: SPACING.sm,
+    marginTop: SPACING.sm,
+  },
+  introRowText: {
+    fontFamily: FONT.regular,
+    fontSize: 13,
+    lineHeight: 18,
+    color: COLORS.navy,
+    flex: 1,
+    opacity: 0.85,
+  },
+  introGrid: {
+    flexDirection: 'row',
+    gap: SPACING.md,
+  },
+  introStat: {
+    flex: 1,
+    backgroundColor: COLORS.surface,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    alignItems: 'center',
+  },
+  introStatValue: {
+    fontFamily: FONT.extrabold,
+    fontSize: 16,
+    color: COLORS.navy,
+  },
+  introStatLabel: {
+    fontFamily: FONT.semibold,
+    fontSize: 11,
+    color: COLORS.textMuted,
+    marginTop: 2,
+  },
+  coverageTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 15,
+    color: COLORS.navy,
+  },
+  coverageList: {
+    gap: SPACING.md,
+    marginTop: SPACING.md,
+  },
+  coverageRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: SPACING.md,
+  },
+  coverageTopic: {
+    fontFamily: FONT.semibold,
+    fontSize: 13.5,
+    color: COLORS.navy,
+    flex: 1,
+  },
+  examNote: {
+    fontFamily: FONT.semibold,
+    fontSize: 12,
+    lineHeight: 17,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+    paddingHorizontal: SPACING.md,
+  },
+  quizHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: SPACING.lg,
+    paddingBottom: SPACING.sm,
+    gap: SPACING.md,
+  },
+  quizTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 16,
+    color: COLORS.navy,
+    marginBottom: 6,
+  },
+  reviewNote: {
+    fontFamily: FONT.semibold,
+    fontSize: 12,
+    color: COLORS.textMuted,
+  },
+  dotsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    paddingHorizontal: SPACING.lg,
+    paddingBottom: SPACING.sm,
+  },
+  dot: {
+    width: 14,
+    height: 14,
+    borderRadius: 5,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    backgroundColor: COLORS.surface,
+  },
+  dotAnswered: {
+    backgroundColor: COLORS.success,
+  },
+  dotCurrent: {
+    backgroundColor: COLORS.yellow,
+    borderWidth: 2.5,
+  },
+  dotFlagged: {
+    backgroundColor: COLORS.lavender,
+  },
+  quizContent: {
+    gap: SPACING.lg,
+  },
+  questionMetaRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: SPACING.md,
+  },
+  questionCount: {
+    fontFamily: FONT.extrabold,
+    fontSize: 15,
+    color: COLORS.navy,
+  },
+  flagButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: 6,
+    backgroundColor: COLORS.surface,
+    minHeight: 34,
+  },
+  flagButtonActive: {
+    backgroundColor: COLORS.primary,
+  },
+  flagText: {
+    fontFamily: FONT.bold,
+    fontSize: 12,
+    color: COLORS.navy,
+  },
+  prompt: {
+    fontFamily: FONT.bold,
+    fontSize: 18,
+    lineHeight: 26,
+    color: COLORS.navy,
+  },
+  navRow: {
+    flexDirection: 'row',
+    gap: SPACING.md,
+  },
+  submitBar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: COLORS.surface,
+    borderTopWidth: 2.5,
+    borderTopColor: COLORS.navy,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
+  },
+  sheet: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: COLORS.surface,
+    borderTopWidth: 2.5,
+    borderTopColor: COLORS.navy,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.sm,
+    gap: SPACING.md,
+    maxHeight: 420,
+  },
+  sheetDrag: {
+    alignSelf: 'center',
+    width: 44,
+    height: 5,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.shadow,
+  },
+  sheetTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 20,
+  },
+  explanation: {
+    fontFamily: FONT.regular,
+    fontSize: 14.5,
+    lineHeight: 21,
+    color: COLORS.navy,
+    opacity: 0.85,
+  },
+  resultsTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 32,
+    color: COLORS.navy,
+    textAlign: 'center',
+  },
+  companionMessage: {
+    fontFamily: FONT.bold,
+    fontSize: 15,
+    lineHeight: 21,
+    color: COLORS.navy,
+    textAlign: 'center',
+    paddingHorizontal: SPACING.lg,
+  },
+  scoreRow: {
+    flexDirection: 'row',
+    gap: SPACING.md,
+    justifyContent: 'center',
+  },
+  scoreBox: {
+    minWidth: 92,
+    backgroundColor: COLORS.surface,
+    borderWidth: 2.5,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.md,
+    alignItems: 'center',
+    ...neoShadow(3, COLORS.shadow),
+  },
+  scoreValue: {
+    fontFamily: FONT.extrabold,
+    fontSize: 20,
+    color: COLORS.navy,
+  },
+  scoreLabel: {
+    fontFamily: FONT.semibold,
+    fontSize: 11,
+    color: COLORS.textMuted,
+  },
+  passNote: {
+    fontFamily: FONT.semibold,
+    fontSize: 12.5,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+  },
+  resultCard: {
+    alignSelf: 'stretch',
+    gap: SPACING.sm,
+  },
+  resultButtons: {
+    flexDirection: 'row',
+    gap: SPACING.md,
+    marginTop: SPACING.sm,
+  },
+  fixTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 15,
+    color: COLORS.navy,
+  },
+  fixHint: {
+    fontFamily: FONT.regular,
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: COLORS.navy,
+    opacity: 0.75,
+  },
+  recommendRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+    marginTop: SPACING.md,
+  },
+  recommendText: {
+    fontFamily: FONT.bold,
+    fontSize: 13.5,
+    color: COLORS.navy,
+    flex: 1,
+  },
+  reviewCard: {
+    gap: SPACING.md,
+  },
+  reviewHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  reviewCount: {
+    fontFamily: FONT.extrabold,
+    fontSize: 14,
+    color: COLORS.navy,
+    flex: 1,
+  },
+  reviewPrompt: {
+    fontFamily: FONT.bold,
+    fontSize: 15,
+    lineHeight: 22,
+    color: COLORS.navy,
+  },
+  correctBox: {
+    backgroundColor: COLORS.mint,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.sm,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+  },
+  correctBoxText: {
+    fontFamily: FONT.monoBold,
+    fontSize: 12.5,
+    color: COLORS.navy,
+  },
+  errorTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 20,
+    color: COLORS.navy,
+  },
+});

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -5,17 +6,76 @@ import { Ionicons } from '@expo/vector-icons';
 import { ACCENT_BG, Chip, NeoCard, ProgressBar, SectionTitle, StatTile } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
-import { course, getModuleLessons, totalLessonCount } from '@/features/learning/course';
+import {
+  courseCompletionPercent,
+  courseOrder,
+  getCourse,
+  getModule,
+  getModuleLessons,
+  isLessonCompleted,
+  isScopeTestedOut,
+} from '@/features/learning/courseRegistry';
+import { loadRecentActivity } from '@/database/repository';
 import { useAppState } from '@/state/AppStateProvider';
+import { RecentActivityItem } from '@/types';
 import { weekdayLetter, friendlyDate } from '@/utils/date';
 
+function formatDuration(totalSec: number): string {
+  const hours = Math.floor(totalSec / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  if (hours > 0) return `${hours}h ${minutes}m`;
+  if (minutes > 0) return `${minutes}m`;
+  return `${Math.max(1, Math.round(totalSec / 60))}m`;
+}
+
+const KIND_META: Record<RecentActivityItem['kind'], { icon: string; label: string; bg: string }> = {
+  lesson: { icon: 'book', label: 'Lesson', bg: COLORS.secondaryBlue },
+  module_exam: { icon: 'library', label: 'Module exam', bg: COLORS.lavender },
+  course_exam: { icon: 'school', label: 'Course exam', bg: COLORS.yellow },
+  diagnostic: { icon: 'rocket', label: 'Jump ahead', bg: COLORS.mint },
+};
+
+/** Multi-course progress overview: global stats, per-course metrics, history. */
 export default function ProgressScreen() {
   const { state } = useAppState();
   const insets = useSafeAreaInsets();
+  const [activity, setActivity] = useState<RecentActivityItem[]>([]);
+
+  useEffect(() => {
+    let alive = true;
+    loadRecentActivity((courseId) => getCourse(courseId)?.title ?? courseId).then((items) => {
+      if (alive) setActivity(items);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [state]);
 
   if (!state) return null;
   const goal = Math.max(1, state.dailyGoalXp);
   const achUnlocked = state.achievements.length;
+  const courses = Object.values(state.courses);
+
+  const lessonTitle = (lessonId: string) => {
+    for (const course of Object.values(state.courses)) {
+      const courseObj = getCourse(course.courseId);
+      const lesson = courseObj?.lessons.find((l) => l.id === lessonId);
+      if (lesson) return lesson.title;
+    }
+    return lessonId;
+  };
+
+  const examTitle = (item: RecentActivityItem) => {
+    const course = getCourse(item.refId.split(':')[1]);
+    if (!course) return item.title;
+    if (item.kind === 'module_exam') {
+      const modId = item.refId.split(':')[2];
+      return `${course.title} - ${getModule(course, modId)?.title ?? modId} exam`;
+    }
+    if (item.kind === 'course_exam') return `${course.title} final exam`;
+    const modId = item.refId.split(':')[2];
+    return `${course.title} - Jump ahead: ${getModule(course, modId)?.title ?? modId}`;
+  };
 
   return (
     <ScrollView
@@ -27,6 +87,7 @@ export default function ProgressScreen() {
     >
       <SectionTitle title="Your progress" subtitle="Everything is stored on this device." />
 
+      {/* Global stats */}
       <View style={styles.statGrid}>
         <StatTile label="Total XP" value={`${state.totalXp}`} icon="flash" bg={COLORS.yellow} />
         <StatTile
@@ -38,7 +99,7 @@ export default function ProgressScreen() {
         />
         <StatTile
           label="Lessons done"
-          value={`${state.completedLessonIds.length}/${totalLessonCount}`}
+          value={`${courses.reduce((n, c) => n + c.completedLessonIds.length, 0)}`}
           icon="checkmark-circle"
           bg={COLORS.mint}
           iconColor={COLORS.success}
@@ -86,36 +147,122 @@ export default function ProgressScreen() {
         </View>
         <View style={styles.legendRow}>
           <View style={[styles.legendDot, { backgroundColor: COLORS.primary }]} />
-          <Text style={styles.legendText}>goal hit or partial</Text>
+          <Text style={styles.legendText}>XP earned per day</Text>
           <Text style={styles.legendHint}>bars grow with XP earned that day</Text>
         </View>
       </NeoCard>
 
-      {/* Modules */}
-      <NeoCard>
-        <SectionTitle title="Modules" subtitle="Python Basics course" />
-        <View style={{ gap: SPACING.lg }}>
-          {course.modules.map((mod) => {
-            const lessons = getModuleLessons(mod.id);
-            const modDone = lessons.filter((l) => state.completedLessonIds.includes(l.id)).length;
-            return (
-              <View key={mod.id}>
-                <View style={styles.moduleRow}>
-                  <Text style={styles.moduleName}>{mod.title}</Text>
-                  <Text style={styles.moduleCount}>
-                    {modDone}/{lessons.length}
-                  </Text>
-                </View>
-                <ProgressBar
-                  value={modDone}
-                  max={lessons.length}
-                  color={mod.accent === 'lavender' ? COLORS.primary : COLORS.success}
-                  style={{ marginTop: 8 }}
-                />
+      {/* Per-course cards */}
+      {courses.map((progress) => {
+        const course = getCourse(progress.courseId);
+        if (!course) return null;
+        const percent = courseCompletionPercent(course, progress);
+        const tested = courseOrder(course).filter((l) => isScopeTestedOut(progress, 'lesson', l.id)).length;
+        const courseExamId = `course:${course.id}`;
+        const courseExam = progress.exams[courseExamId];
+        const moduleExamIds = course.modules.map((m) => `module:${course.id}:${m.id}`);
+        const bestModuleScore = Math.max(
+          0,
+          ...moduleExamIds.map((id) => Math.round(progress.exams[id]?.best ?? 0))
+        );
+        return (
+          <NeoCard key={progress.courseId}>
+            <SectionTitle
+              title={course.title}
+              subtitle={`Course XP: ${progress.xp}`}
+              right={<Chip label={`${percent}%`} icon="stats-chart" bg={ACCENT_BG[course.accent] ?? COLORS.secondaryBlue} />}
+            />
+            <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
+            <View style={styles.courseStatGrid}>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>{progress.completedLessonIds.length}</Text>
+                <Text style={styles.courseStatLabel}>Completed</Text>
               </View>
-            );
-          })}
-        </View>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>{tested}</Text>
+                <Text style={styles.courseStatLabel}>Tested out</Text>
+              </View>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>
+                  {courseExam ? `${Math.round(courseExam.best)}%` : '-'}
+                </Text>
+                <Text style={styles.courseStatLabel}>Best final</Text>
+              </View>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>{bestModuleScore || '-'}</Text>
+                <Text style={styles.courseStatLabel}>Best module</Text>
+              </View>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>
+                  {courseExam ? `${Math.round(courseExam.latest)}%` : '-'}
+                </Text>
+                <Text style={styles.courseStatLabel}>Latest exam</Text>
+              </View>
+              <View style={styles.courseStat}>
+                <Text style={styles.courseStatValue}>{formatDuration(progress.timeSpentSec)}</Text>
+                <Text style={styles.courseStatLabel}>Time learning</Text>
+              </View>
+            </View>
+
+            {/* Module progress */}
+            <View style={styles.moduleProgressList}>
+              {course.modules.map((mod) => {
+                const lessons = getModuleLessons(course, mod.id);
+                const modDone = lessons.filter(
+                  (l) => isLessonCompleted(course, l.id, progress) || isScopeTestedOut(progress, 'lesson', l.id)
+                ).length;
+                return (
+                  <View key={mod.id}>
+                    <View style={styles.moduleRow}>
+                      <Text style={styles.moduleName}>{mod.title}</Text>
+                      <Text style={styles.moduleCount}>
+                        {modDone}/{lessons.length}
+                      </Text>
+                    </View>
+                    <ProgressBar
+                      value={modDone}
+                      max={lessons.length}
+                      color={mod.accent === 'lavender' ? COLORS.primary : COLORS.success}
+                      style={{ marginTop: 8 }}
+                    />
+                  </View>
+                );
+              })}
+            </View>
+          </NeoCard>
+        );
+      })}
+
+      {/* Recent activity */}
+      <NeoCard>
+        <SectionTitle title="Recent activity" subtitle="Your latest sessions and exams." />
+        {activity.length === 0 ? (
+          <Text style={styles.emptyText}>Complete a lesson to start your history.</Text>
+        ) : (
+          <View style={styles.activityList}>
+            {activity.map((item, index) => {
+              const meta = KIND_META[item.kind];
+              return (
+                <View key={`${item.refId}-${index}`} style={[styles.activityRow, { backgroundColor: meta.bg }]}>
+                  <View style={styles.activityIcon}>
+                    <Ionicons name={meta.icon as keyof typeof Ionicons.glyphMap} size={16} color={COLORS.navy} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.activityTitle} numberOfLines={1}>
+                      {item.kind === 'lesson' ? lessonTitle(item.refId) : examTitle(item)}
+                    </Text>
+                    <Text style={styles.activityMeta}>
+                      {meta.label} - {friendlyDate(item.at.slice(0, 10))}
+                    </Text>
+                  </View>
+                  {item.score !== null ? (
+                    <Text style={styles.activityScore}>{item.score}%</Text>
+                  ) : null}
+                </View>
+              );
+            })}
+          </View>
+        )}
       </NeoCard>
 
       {/* Achievements */}
@@ -225,6 +372,37 @@ const styles = StyleSheet.create({
     flex: 1,
     textAlign: 'right',
   },
+  courseStatGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: SPACING.md,
+    marginTop: SPACING.lg,
+  },
+  courseStat: {
+    width: '30%',
+    backgroundColor: COLORS.secondaryBlue,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.md,
+    padding: SPACING.sm,
+    alignItems: 'center',
+    gap: 2,
+  },
+  courseStatValue: {
+    fontFamily: FONT.extrabold,
+    fontSize: 15,
+    color: COLORS.navy,
+  },
+  courseStatLabel: {
+    fontFamily: FONT.semibold,
+    fontSize: 10.5,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+  },
+  moduleProgressList: {
+    gap: SPACING.lg,
+    marginTop: SPACING.lg,
+  },
   moduleRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -239,6 +417,53 @@ const styles = StyleSheet.create({
     fontFamily: FONT.bold,
     fontSize: 13,
     color: COLORS.textMuted,
+  },
+  activityList: {
+    gap: SPACING.md,
+    marginTop: SPACING.md,
+  },
+  activityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    minHeight: 56,
+  },
+  activityIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    backgroundColor: COLORS.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  activityTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 13.5,
+    color: COLORS.navy,
+  },
+  activityMeta: {
+    fontFamily: FONT.semibold,
+    fontSize: 11.5,
+    color: COLORS.navy,
+    opacity: 0.7,
+    marginTop: 2,
+  },
+  activityScore: {
+    fontFamily: FONT.extrabold,
+    fontSize: 14,
+    color: COLORS.navy,
+  },
+  emptyText: {
+    fontFamily: FONT.regular,
+    fontSize: 13,
+    color: COLORS.textMuted,
+    marginTop: SPACING.md,
   },
   achCard: {
     flexDirection: 'row',

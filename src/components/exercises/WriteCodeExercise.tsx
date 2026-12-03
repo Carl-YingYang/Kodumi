@@ -1,0 +1,240 @@
+/**
+ * WriteCodeExercise: free code writing validated by a static checklist
+ * (write_code).
+ *
+ * The learner writes code in a monospace editor (optionally seeded with a
+ * starter snippet) and submits it against requirement checks. After
+ * evaluation the editor locks, each requirement shows its pass/fail result
+ * (re-computed locally with the same static patterns), and a correct
+ * submission also reveals the sample solution.
+ *
+ * Exports the shared CodeWritingBody + runCheck helper reused by
+ * MiniChallengeExercise (both files keep their own exports).
+ */
+
+import { useState } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+import { NeoButton } from '@/components/ui/NeoButton';
+import { Chip, NeoCard } from '@/components/ui/primitives';
+import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import type {
+  AnswerCheckResult,
+  MiniChallengeQuestion,
+  SubmissionPayload,
+  WriteCodeQuestion,
+} from '@/types';
+
+import { exerciseStyles, type ExerciseProps } from './shared';
+
+// ---------------------------------------------------------------------------
+// Local static check helper
+// ---------------------------------------------------------------------------
+
+/** Strips Python-style comments from every line before matching. */
+function stripComments(code: string): string {
+  return code
+    .split('\n')
+    .map((line) => line.replace(/#.*$/, ''))
+    .join('\n');
+}
+
+/**
+ * Re-runs one static check pattern against the submitted code.
+ * When `regex` is true the pattern is compiled (with the multiline flag when
+ * requested) and tested; otherwise it is matched as a plain substring.
+ * Comments are stripped first; invalid patterns never match.
+ */
+export function runCheck(pattern: string, regex: boolean, multiline: boolean, code: string): boolean {
+  const target = stripComments(code);
+  try {
+    if (regex) {
+      return new RegExp(pattern, multiline ? 'm' : '').test(target);
+    }
+    return target.includes(pattern);
+  } catch {
+    return false;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Shared writing body (also used by MiniChallengeExercise)
+// ---------------------------------------------------------------------------
+
+export interface CodeWritingBodyProps {
+  question: WriteCodeQuestion | MiniChallengeQuestion;
+  onSubmit: (payload: SubmissionPayload) => void;
+  result: AnswerCheckResult | null;
+  /** Optional header chip label (mini challenge framing). */
+  headerChipLabel?: string;
+  /** Optional header chip icon. */
+  headerChipIcon?: keyof typeof Ionicons.glyphMap;
+  /** Label above the checklist ("Your code must:" / "The challenge:"). */
+  requirementsLabel: string;
+}
+
+export function CodeWritingBody({
+  question,
+  onSubmit,
+  result,
+  headerChipLabel,
+  headerChipIcon,
+  requirementsLabel,
+}: CodeWritingBodyProps) {
+  const [code, setCode] = useState<string>(() => question.starter ?? '');
+  const locked = result !== null;
+
+  return (
+    <View style={exerciseStyles.container}>
+      {headerChipLabel ? (
+        <Chip
+          label={headerChipLabel}
+          icon={headerChipIcon}
+          bg={COLORS.yellow}
+          textStyle={styles.challengeChipText}
+        />
+      ) : null}
+
+      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+
+      <NeoCard bg={COLORS.secondaryBlue} style={exerciseStyles.noteCard}>
+        <Text style={exerciseStyles.sectionLabel}>{requirementsLabel}</Text>
+        <View style={styles.checkList}>
+          {question.checks.map((check) => {
+            if (!locked) {
+              return (
+                <View key={check.id} style={styles.checkRow}>
+                  <Ionicons name="checkmark-circle" size={18} color={COLORS.primary} />
+                  <Text style={styles.checkLabel}>{check.label}</Text>
+                </View>
+              );
+            }
+            const passed = runCheck(check.pattern, check.regex === true, check.multiline === true, code);
+            return (
+              <View key={check.id} style={styles.checkRow}>
+                <Ionicons
+                  name={passed ? 'checkmark-circle' : 'close-circle'}
+                  size={18}
+                  color={passed ? COLORS.success : COLORS.danger}
+                />
+                <Text style={styles.checkLabel}>{check.label}</Text>
+                <View
+                  style={[styles.checkState, { backgroundColor: passed ? COLORS.mint : COLORS.coral }]}
+                >
+                  <Text
+                    style={[styles.checkStateText, { color: passed ? COLORS.success : COLORS.danger }]}
+                  >
+                    {passed ? 'passed' : 'not yet'}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      </NeoCard>
+
+      <TextInput
+        style={styles.editor}
+        value={code}
+        onChangeText={setCode}
+        editable={!locked}
+        multiline
+        textAlignVertical="top"
+        autoCapitalize="none"
+        autoCorrect={false}
+        spellCheck={false}
+        placeholder="Type your code here..."
+        placeholderTextColor={COLORS.textFaint}
+        accessibilityLabel="Code editor"
+      />
+
+      {!locked ? (
+        <NeoButton
+          label="Check my code"
+          icon="checkmark-circle"
+          size="lg"
+          fullWidth
+          disabled={code.trim().length === 0}
+          onPress={() => onSubmit({ typed: code })}
+        />
+      ) : null}
+
+      {result !== null && result.correct ? (
+        <NeoCard bg={COLORS.mint} style={exerciseStyles.noteCard}>
+          <Text style={exerciseStyles.sectionLabel}>Sample solution</Text>
+          <Text style={styles.solutionCode}>{question.sampleSolution}</Text>
+        </NeoCard>
+      ) : null}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Public write_code exercise
+// ---------------------------------------------------------------------------
+
+export function WriteCodeExercise(props: ExerciseProps<WriteCodeQuestion>) {
+  return (
+    <CodeWritingBody
+      question={props.question}
+      onSubmit={props.onSubmit}
+      result={props.result}
+      requirementsLabel="Your code must:"
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  challengeChipText: {
+    fontFamily: FONT.extrabold,
+    fontSize: 12,
+    letterSpacing: 0.6,
+  },
+  checkList: {
+    gap: SPACING.sm,
+  },
+  checkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  checkLabel: {
+    fontFamily: FONT.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: COLORS.navy,
+    flex: 1,
+  },
+  checkState: {
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+  },
+  checkStateText: {
+    fontFamily: FONT.extrabold,
+    fontSize: 11,
+    letterSpacing: 0.3,
+  },
+  editor: {
+    fontFamily: FONT.mono,
+    fontSize: 14,
+    lineHeight: 21,
+    minHeight: 160,
+    borderWidth: 2.5,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.surface,
+    padding: SPACING.md,
+    color: COLORS.navy,
+    textAlignVertical: 'top',
+  },
+  solutionCode: {
+    fontFamily: FONT.mono,
+    fontSize: 13.5,
+    lineHeight: 21,
+    color: COLORS.navy,
+  },
+});

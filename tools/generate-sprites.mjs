@@ -720,7 +720,7 @@ function main() {
   for (const id of Object.keys(frames)) {
     for (const st of Object.keys(frames[id])) {
       frames[id][st].forEach((c, i) => {
-        for (const [dir, s, pathFn] of SCALES) {
+        for (const [, s, pathFn] of SCALES) {
           savePNG(pathFn(id, st, i), scaleCanvas(c, s));
           written++;
         }

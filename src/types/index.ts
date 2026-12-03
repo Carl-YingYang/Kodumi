@@ -1,43 +1,280 @@
 /**
- * Shared application types: learning content, companions and gamification state.
+ * Kodumi shared types: multi-course learning content, the exercise engine,
+ * randomized assessments, companions and gamification state.
  */
 
 // ---------------------------------------------------------------------------
-// Learning content (mirrors data/python-lessons.json)
+// Exercise types
 // ---------------------------------------------------------------------------
 
+/**
+ * Every exercise kind supported by the engine. The first five are the legacy
+ * choice-based types (kept for backwards compatibility with migrated content);
+ * the rest are interactive coding experiences rendered by dedicated components.
+ */
 export type ExerciseType =
   | 'multiple_choice'
   | 'predict_output'
   | 'missing_code'
   | 'correct_syntax'
-  | 'find_error';
+  | 'find_error'
+  | 'understand_code'
+  | 'trace_code'
+  | 'arrange_code'
+  | 'complete_code'
+  | 'debug_code'
+  | 'write_code'
+  | 'mini_challenge';
 
-export interface Question {
-  /** Globally unique question id, e.g. "l02-q3". */
+/** Choice-based types are all rendered by MultipleChoiceExercise. */
+export const CHOICE_TYPES: ExerciseType[] = [
+  'multiple_choice',
+  'predict_output',
+  'missing_code',
+  'correct_syntax',
+  'find_error',
+];
+
+export function isChoiceType(type: ExerciseType): boolean {
+  return CHOICE_TYPES.includes(type);
+}
+
+export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
+  multiple_choice: 'Multiple choice',
+  predict_output: 'Predict the output',
+  missing_code: 'Fill the blank',
+  correct_syntax: 'Pick the valid code',
+  find_error: 'Find the bug',
+  understand_code: 'Understand the code',
+  trace_code: 'Trace the code',
+  arrange_code: 'Arrange the code',
+  complete_code: 'Complete the code',
+  debug_code: 'Debug the code',
+  write_code: 'Write your code',
+  mini_challenge: 'Mini challenge',
+};
+
+export interface Answer {
+  /** Stable answer id - stays correct after any shuffle. */
   id: string;
-  /** Id of the lesson this question belongs to. */
+  text: string;
+}
+
+/** Topic taxonomy used by exam blueprints and coverage reporting. */
+export type TopicId =
+  | 't-syntax'
+  | 't-print'
+  | 't-comments'
+  | 't-variables'
+  | 't-types'
+  | 't-operators'
+  | 't-comparisons'
+  | 't-conditions'
+  | 't-booleans'
+  | 't-loops'
+  | 't-lists'
+  | 't-functions'
+  | 't-debugging'
+  | 't-problem-solving';
+
+export const TOPIC_LABELS: Record<TopicId, string> = {
+  't-syntax': 'Program structure',
+  't-print': 'Printing and output',
+  't-comments': 'Comments',
+  't-variables': 'Variables',
+  't-types': 'Data types',
+  't-operators': 'Operators and arithmetic',
+  't-comparisons': 'Comparisons',
+  't-conditions': 'Conditions (if / else)',
+  't-booleans': 'Boolean logic',
+  't-loops': 'Loops',
+  't-lists': 'Lists',
+  't-functions': 'Functions',
+  't-debugging': 'Debugging',
+  't-problem-solving': 'Problem solving',
+};
+
+export type Difficulty = 1 | 2 | 3;
+
+export interface BaseQuestion {
+  /** Globally unique, stable question id, e.g. "l04-q2" or "l04-x1". */
+  id: string;
+  courseId: string;
+  moduleId: string;
   lessonId: string;
+  topicId: TopicId;
+  learningObjective: string;
   type: ExerciseType;
+  difficulty: Difficulty;
   prompt: string;
-  /** Optional Python snippet shown in a code block. */
+  /** Code snippet shown in a code block when applicable. */
   code?: string;
-  /** 3-5 answer choices. */
-  choices: string[];
-  /** Zero-based index of the correct choice. */
-  correctIndex: number;
-  /** Shown after answering; explains why the correct answer is right. */
   explanation: string;
-  /** XP awarded for answering correctly for the first time (5-20). */
+  /** XP awarded once for the first correct answer (10-20). */
   xp: number;
+  tags?: string[];
+}
+
+/** A choice-based question with shuffled-safe stable answer ids. */
+export interface ChoiceQuestion extends BaseQuestion {
+  type: 'multiple_choice' | 'predict_output' | 'missing_code' | 'correct_syntax' | 'find_error';
+  answers: Answer[];
+  correctAnswerId: string;
+}
+
+/** Tap-to-inspect token annotations for the Understand the Code experience. */
+export interface CodeToken {
+  /** Exact text shown on the tappable chip. */
+  text: string;
+  /** Short explanation shown when the learner taps the token. */
+  note: string;
+  kind: 'variable' | 'value' | 'operator' | 'function' | 'keyword' | 'syntax';
+}
+
+export interface UnderstandCodeQuestion extends BaseQuestion {
+  type: 'understand_code';
+  code: string;
+  tokens: CodeToken[];
+}
+
+/** One step of a code-tracing walkthrough. */
+export interface TraceStep {
+  /** 1-based index of the executing line. */
+  line: number;
+  /** Variable state AFTER this step (variable name -> display value). */
+  variables: Record<string, string>;
+  /** Accumulated console output after this step. */
+  output?: string;
+  explanation: string;
+}
+
+export interface TraceCodeQuestion extends BaseQuestion {
+  type: 'trace_code';
+  code: string;
+  steps: TraceStep[];
+}
+
+export interface ArrangeCodeQuestion extends BaseQuestion {
+  type: 'arrange_code';
+  /** Correct sequence of code lines. Renderers shuffle for the attempt. */
+  blocks: string[];
+}
+
+export interface CompleteCodeQuestion extends BaseQuestion {
+  type: 'complete_code';
+  /** Code containing exactly one "___" blank. */
+  code: string;
+  /** Accepted answers (whitespace-trimmed, case-insensitive by default). */
+  acceptedAnswers: string[];
+  /** Optional beginner scaffolding: tappable keywords. */
+  hintBank?: string[];
+}
+
+export interface DebugCodeQuestion extends BaseQuestion {
+  type: 'debug_code';
+  /** Buggy code; the learner must first select the broken line. */
+  code: string;
+  /** 1-based line number of the bug. */
+  buggyLine: number;
+  /** Replacement options for the broken line (stable ids). */
+  fixes: Answer[];
+  correctFixId: string;
+}
+
+/** A static checklist item for write_code / mini_challenge validation. */
+export interface CodeCheck {
+  id: string;
+  label: string;
+  /** Substring or regex source tested against the submitted code. */
+  pattern: string;
+  /** When true `pattern` is treated as a regular expression. */
+  regex?: boolean;
+  /** Adds the multiline flag to the regex (per-line anchors). */
+  multiline?: boolean;
+}
+
+export interface WriteCodeQuestion extends BaseQuestion {
+  type: 'write_code';
+  starter?: string;
+  checks: CodeCheck[];
+  sampleSolution: string;
+}
+
+export interface MiniChallengeQuestion extends BaseQuestion {
+  type: 'mini_challenge';
+  starter?: string;
+  checks: CodeCheck[];
+  sampleSolution: string;
+}
+
+export type Question =
+  | ChoiceQuestion
+  | UnderstandCodeQuestion
+  | TraceCodeQuestion
+  | ArrangeCodeQuestion
+  | CompleteCodeQuestion
+  | DebugCodeQuestion
+  | WriteCodeQuestion
+  | MiniChallengeQuestion;
+
+/** What an exercise component hands back to the lesson runner on submit. */
+export interface SubmissionPayload {
+  /** Chosen answer id (choice questions, debug fixes). */
+  answerId?: string;
+  /** 1-based selected line (debug questions). */
+  selectedLine?: number;
+  /** Arranged block indices into question.blocks, in submitted order. */
+  arranged?: number[];
+  /** Typed text (complete_code, write_code, mini_challenge). */
+  typed?: string;
+}
+
+export interface AnswerCheckResult {
+  correct: boolean;
+  /** Human readable correct answer for the feedback sheet. */
+  correctAnswerText: string;
+}
+
+// ---------------------------------------------------------------------------
+// Course model
+// ---------------------------------------------------------------------------
+
+export type ModuleAccent = 'blue' | 'lavender' | 'mint';
+
+export interface BlueprintItem {
+  topicId: TopicId;
+  count: number;
+  /** Preferred exercise types for this coverage slice (best effort). */
+  types?: ExerciseType[];
+}
+
+export interface ExamBlueprint {
+  /** Total questions across all blueprint items. */
+  questionCount: number;
+  /** Exam duration in minutes (0 or omitted = untimed). */
+  durationMinutes: number;
+  /** Pass percentage (0-100). */
+  passScore: number;
+  /** One-time XP bonus for the first passing attempt (module exams). */
+  passBonusXp?: number;
+  blueprint: BlueprintItem[];
+}
+
+export interface CourseModule {
+  id: string;
+  title: string;
+  description: string;
+  accent: ModuleAccent;
+  /** Ordered lesson ids belonging to this module. */
+  lessons: string[];
+  objectives?: string[];
+  /** Formal module examination configuration. */
+  exam?: ExamBlueprint;
 }
 
 export interface LessonIntro {
-  /** Short, friendly explanation of the concept (2-4 sentences). */
   body: string;
-  /** Optional tiny example snippet shown before the exercises. */
   code?: string;
-  /** Optional expected output of the example snippet. */
   output?: string;
 }
 
@@ -47,18 +284,15 @@ export interface Lesson {
   title: string;
   subtitle: string;
   intro: LessonIntro;
+  objectives?: string[];
   questions: Question[];
 }
 
-export type ModuleAccent = 'blue' | 'lavender' | 'mint';
+export type CourseDifficulty = 'beginner' | 'intermediate' | 'advanced';
 
-export interface CourseModule {
-  id: string;
-  title: string;
-  description: string;
-  accent: ModuleAccent;
-  /** Ordered lesson ids belonging to this module. */
-  lessons: string[];
+export interface CourseExamConfig extends ExamBlueprint {
+  /** One-time XP bonus for the first passing course exam attempt. */
+  passBonusXp: number;
 }
 
 export interface Course {
@@ -66,8 +300,212 @@ export interface Course {
   title: string;
   language: string;
   description: string;
+  difficulty: CourseDifficulty;
+  /** Whether the course can be studied (false = placeholder only). */
+  available: boolean;
+  accent: ModuleAccent;
+  objectives: string[];
   modules: CourseModule[];
   lessons: Lesson[];
+  /** Comprehensive final examination configuration. */
+  courseExam?: CourseExamConfig;
+}
+
+// ---------------------------------------------------------------------------
+// Course catalog
+// ---------------------------------------------------------------------------
+
+export interface CatalogEntry {
+  id: string;
+  title: string;
+  language: string;
+  difficulty: CourseDifficulty;
+  description: string;
+  /** Whether the course can be studied right now. */
+  available: boolean;
+  accent: ModuleAccent;
+  /** Ionicons name for the catalog card. */
+  icon: string;
+  /** Short label for the planned release, e.g. "In development". */
+  statusNote?: string;
+}
+
+// ---------------------------------------------------------------------------
+// Lesson sessions
+// ---------------------------------------------------------------------------
+
+/** Outcome of one submitted question inside a lesson attempt. */
+export interface AttemptOutcome {
+  questionId: string;
+  correct: boolean;
+  /** Raw submission (answer id, typed text, arrangement...). */
+  payload: SubmissionPayload;
+}
+
+/** Persisted payload of an in-flight lesson attempt (resume support). */
+export interface LessonSessionState {
+  seed: number;
+  courseId: string;
+  lessonId: string;
+  /** Stored question order for attempt consistency. */
+  questionIds: string[];
+  /** Stored choice order per question (shuffled answer ids). */
+  choiceOrder: Record<string, string[]>;
+  startedAt: string;
+  index: number;
+  xpEarned: number;
+  /** First-attempt results per submitted question. */
+  outcomes: Record<string, { correct: boolean; payload: SubmissionPayload }>;
+}
+
+/** Persisted payload of an in-flight mistake-correction session. */
+export interface FixSessionState {
+  seed: number;
+  courseId: string;
+  lessonId: string;
+  /** Only the questions answered incorrectly in the original attempt. */
+  questionIds: string[];
+  choiceOrder: Record<string, string[]>;
+  index: number;
+  /** questionId -> corrected successfully? */
+  results: Record<string, boolean>;
+  startedAt: string;
+}
+
+// ---------------------------------------------------------------------------
+// Examinations
+// ---------------------------------------------------------------------------
+
+export type ExamKind = 'module' | 'course' | 'diagnostic';
+
+/** A freshly generated, randomized exam form. */
+export interface ExamForm {
+  seed: number;
+  examId: string;
+  kind: ExamKind;
+  courseId: string;
+  moduleId?: string;
+  /** Question ids in the stored attempt order. */
+  questionIds: string[];
+  /** Stored choice order per question. */
+  choiceOrder: Record<string, string[]>;
+  /** Coverage warnings when the bank could not fully satisfy the blueprint. */
+  coverageGaps: string[];
+}
+
+export interface ExamAnswerRecord {
+  answerId?: string;
+  selectedLine?: number;
+  arranged?: number[];
+  typed?: string;
+  correct: boolean;
+}
+
+/** Persisted payload of an in-flight exam attempt (resume support). */
+export interface ExamSessionState {
+  attemptId: number;
+  form: ExamForm;
+  index: number;
+  answers: Record<string, ExamAnswerRecord>;
+  flagged: string[];
+  startedAt: string;
+  durationSec: number;
+}
+
+export interface ExamTopicBreakdown {
+  topicId: TopicId;
+  label: string;
+  total: number;
+  correct: number;
+}
+
+export interface ExamResult {
+  attemptId: number;
+  examId: string;
+  kind: ExamKind;
+  courseId: string;
+  moduleId?: string;
+  score: number;
+  passed: boolean;
+  passScore: number;
+  correctCount: number;
+  total: number;
+  durationSec: number;
+  breakdown: ExamTopicBreakdown[];
+  xpBonus: number;
+  /** Wrongly answered question ids, for review / fix mistakes. */
+  wrongQuestionIds: string[];
+}
+
+// ---------------------------------------------------------------------------
+// Progress state
+// ---------------------------------------------------------------------------
+
+export type LessonStatus =
+  | 'locked'
+  | 'available'
+  | 'in_progress'
+  | 'completed'
+  | 'tested_out'
+  | 'mastered';
+
+export interface CourseProgressState {
+  courseId: string;
+  /** XP earned inside this course only. */
+  xp: number;
+  completedLessonIds: string[];
+  completedQuestionIds: string[];
+  /** Scopes passed via Jump Ahead diagnostics (not ordinary completions). */
+  testedOut: { scopeType: 'lesson' | 'module'; scopeId: string }[];
+  /** examId -> best score + attempt count. */
+  exams: Record<string, { best: number; latest: number; attempts: number; passed: boolean }>;
+  /** Accumulated active learning seconds inside this course. */
+  timeSpentSec: number;
+  lastActivityAt: string | null;
+}
+
+export interface DailyXpPoint {
+  date: string;
+  xp: number;
+}
+
+export interface RecentActivityItem {
+  kind: 'lesson' | 'module_exam' | 'course_exam' | 'diagnostic';
+  refId: string;
+  title: string;
+  score: number | null;
+  at: string;
+}
+
+/** Snapshot of persisted progress exposed to all screens. */
+export interface AppState {
+  totalXp: number;
+  streak: number;
+  /** Local device date (YYYY-MM-DD) of the last XP-earning session. */
+  lastLearnDate: string | null;
+  todayXp: number;
+  dailyGoalXp: number;
+  selectedCompanion: CompanionId;
+  /** Last course/lesson the learner was active in (continue-first Home). */
+  lastCourseId: string | null;
+  lastLessonId: string | null;
+  achievements: UnlockedAchievement[];
+  /** XP earned per day for the last 7 days (oldest first). */
+  week: DailyXpPoint[];
+  courses: Record<string, CourseProgressState>;
+}
+
+export interface LessonFinishSummary {
+  /** XP earned from first-attempt correct answers (already committed). */
+  questionXp: number;
+  /** First-completion bonus for this lesson. */
+  lessonBonus: number;
+  /** First-completion bonus for finishing a whole module. */
+  moduleBonus: number;
+  totalAwarded: number;
+  newAchievements: AchievementDef[];
+  newCompanions: CompanionInfo[];
+  courseCompleted: boolean;
 }
 
 // ---------------------------------------------------------------------------
@@ -91,7 +529,7 @@ export interface CompanionInfo {
 }
 
 // ---------------------------------------------------------------------------
-// Gamification state
+// Gamification
 // ---------------------------------------------------------------------------
 
 export interface AchievementDef {
@@ -110,36 +548,22 @@ export interface UnlockedAchievement {
   unlockedAt: string;
 }
 
-export interface DailyXpPoint {
-  date: string;
-  xp: number;
+// ---------------------------------------------------------------------------
+// Audio preferences
+// ---------------------------------------------------------------------------
+
+export interface AudioPrefs {
+  bgmEnabled: boolean;
+  bgmVolume: number;
+  sfxEnabled: boolean;
+  sfxVolume: number;
+  masterMuted: boolean;
 }
 
-/** Snapshot of persisted progress exposed to all screens. */
-export interface AppState {
-  totalXp: number;
-  streak: number;
-  /** Local device date (YYYY-MM-DD) of the last XP-earning session. */
-  lastLearnDate: string | null;
-  todayXp: number;
-  dailyGoalXp: number;
-  selectedCompanion: CompanionId;
-  completedLessonIds: string[];
-  completedQuestionIds: string[];
-  achievements: UnlockedAchievement[];
-  /** XP earned per day for the last 7 days (oldest first). */
-  week: DailyXpPoint[];
-}
-
-export interface FinishLessonResult {
-  /** XP earned from questions during this session (already committed). */
-  questionXp: number;
-  /** First-completion bonus for this lesson. */
-  lessonBonus: number;
-  /** First-completion bonus for finishing a whole module. */
-  moduleBonus: number;
-  totalAwarded: number;
-  newAchievements: AchievementDef[];
-  newCompanions: CompanionInfo[];
-  courseCompleted: boolean;
-}
+export const AUDIO_DEFAULTS: AudioPrefs = {
+  bgmEnabled: true,
+  bgmVolume: 0.15,
+  sfxEnabled: true,
+  sfxVolume: 0.6,
+  masterMuted: false,
+};

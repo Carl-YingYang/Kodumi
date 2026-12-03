@@ -1,10 +1,11 @@
 import { AppState, CompanionId, CompanionInfo } from '@/types';
-import { isModuleCompleted } from '@/features/learning/course';
+import { getCourse, isModuleCompleted } from '@/features/learning/courseRegistry';
 
 /**
- * The five original CodeQuest companions. Nimbus is available from the start;
+ * The five original Kodumi companions. Nimbus is available from the start;
  * the rest unlock through milestones. The unlock rules are pure functions of
  * the persisted progress, so they survive restarts without extra storage.
+ * Module-based rules are course-scoped (Python Foundations).
  */
 export const COMPANIONS: CompanionInfo[] = [
   {
@@ -65,8 +66,11 @@ export function isCompanionUnlocked(id: CompanionId, state: AppState): boolean {
       return state.achievements.length >= 1;
     case 'moss':
       return state.streak >= 3;
-    case 'ember':
-      return isModuleCompleted('m2', state.completedLessonIds);
+    case 'ember': {
+      const course = getCourse('python-foundations');
+      const progress = state.courses['python-foundations'];
+      return Boolean(course && progress && isModuleCompleted(course, 'm2', progress));
+    }
     case 'orbit':
       return state.totalXp >= XP_TO_UNLOCK_ORBIT;
     default:

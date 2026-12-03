@@ -6,11 +6,21 @@ export interface CodeBlockProps {
   code: string;
   /** Optional monospace label rendered above the code, e.g. "output". */
   tag?: string;
+  /** Show a line-number gutter (used by understand/trace exercises). */
+  lineNumbers?: boolean;
+  /** 1-based line to highlight (trace exercises). */
+  highlightLine?: number;
   style?: StyleProp<ViewStyle>;
 }
 
-/** Readable monospace code area with a soft light-blue background. */
-export function CodeBlock({ code, tag, style }: CodeBlockProps) {
+/**
+ * Readable monospace code area with a soft light-blue background.
+ * Optional line numbers and an execution highlight support the tracing and
+ * understanding exercise types. Long lines scroll horizontally with a clear
+ * affordance instead of wrapping mid-token.
+ */
+export function CodeBlock({ code, tag, lineNumbers = false, highlightLine, style }: CodeBlockProps) {
+  const lines = code.split('\n');
   return (
     <View style={[styles.wrap, style]}>
       {tag ? (
@@ -18,13 +28,25 @@ export function CodeBlock({ code, tag, style }: CodeBlockProps) {
           <Text style={styles.tag}>{tag}</Text>
         </View>
       ) : null}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        nestedScrollEnabled
-        maximumZoomScale={1}
-      >
-        <Text style={styles.code}>{code}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} nestedScrollEnabled>
+        <View>
+          {lines.map((line, i) => {
+            const lineNo = i + 1;
+            const highlighted = highlightLine === lineNo;
+            return (
+              <View key={i} style={[styles.lineRow, highlighted && styles.lineHighlighted]}>
+                {lineNumbers ? (
+                  <Text style={[styles.lineNo, highlighted && styles.lineNoHighlight]} numberOfLines={1}>
+                    {lineNo}
+                  </Text>
+                ) : null}
+                <Text style={[styles.code, highlighted && styles.codeHighlight]}>
+                  {line.length === 0 ? ' ' : line}
+                </Text>
+              </View>
+            );
+          })}
+        </View>
       </ScrollView>
     </View>
   );
@@ -57,11 +79,36 @@ const styles = StyleSheet.create({
     color: COLORS.navy,
     textTransform: 'uppercase',
   },
+  lineRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    borderRadius: 6,
+  },
+  lineHighlighted: {
+    backgroundColor: COLORS.yellow,
+  },
+  lineNo: {
+    fontFamily: FONT.mono,
+    fontSize: 13,
+    lineHeight: 22,
+    color: COLORS.textFaint,
+    width: 28,
+    textAlign: 'right',
+    marginRight: 10,
+  },
+  lineNoHighlight: {
+    color: COLORS.navy,
+    fontFamily: FONT.monoBold,
+  },
   code: {
     fontFamily: FONT.mono,
     fontSize: 14,
     lineHeight: 22,
     color: COLORS.navy,
     minWidth: '100%',
+    flexShrink: 1,
+  },
+  codeHighlight: {
+    fontFamily: FONT.monoBold,
   },
 });

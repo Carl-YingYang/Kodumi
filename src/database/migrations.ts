@@ -1,4 +1,4 @@
-import { SEED_STATEMENTS, TABLES } from './schema';
+import { SEED_STATEMENTS, TABLES, V2_STATEMENTS } from './schema';
 
 export interface Migration {
   version: number;
@@ -6,8 +6,16 @@ export interface Migration {
 }
 
 /**
- * Ordered, append-only migration list. Each migration bumps PRAGMA user_version.
- * Never edit an already-shipped migration; add a new one instead.
+ * Ordered, append-only migration list. Each migration bumps PRAGMA user_version
+ * and runs inside a single transaction. Never edit an already-shipped
+ * migration; add a new one instead.
+ *
+ * v1: original Kodumi (CodeQuest) schema - profile, daily progress, completed
+ *     questions/lessons, bonuses, achievements, settings.
+ * v2: multi-course upgrade - course-scoped columns, lesson attempts, exam
+ *     attempts, test-out records, active session persistence and audio
+ *     preferences. All v1 rows are preserved and backfilled to the permanent
+ *     `python-foundations` course id.
  */
 export const MIGRATIONS: Migration[] = [
   {
@@ -22,6 +30,10 @@ export const MIGRATIONS: Migration[] = [
       TABLES.settings,
       ...SEED_STATEMENTS,
     ],
+  },
+  {
+    version: 2,
+    statements: V2_STATEMENTS,
   },
 ];
 
