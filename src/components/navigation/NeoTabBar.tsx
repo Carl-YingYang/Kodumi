@@ -1,0 +1,94 @@
+import { Text, Pressable, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+
+/**
+ * Minimal structural type matching the tabBar props expo-router provides.
+ * (expo-router v58 ships its own vendored navigation types, so we accept the
+ * runtime shape instead of importing an internal module path.)
+ */
+interface TabBarProps {
+  state: { index: number; routes: { key: string; name: string }[] };
+  navigateToTab: (routeKey: string) => void;
+  insets: { top: number; left: number; right: number; bottom: number };
+}
+
+const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyphMap }> = {
+  home: { label: 'Home', icon: 'home' },
+  learn: { label: 'Learn', icon: 'map' },
+  progress: { label: 'Progress', icon: 'stats-chart' },
+  companions: { label: 'Companions', icon: 'heart' },
+};
+
+/** Chunky neo-brutalist bottom navigation for the four main tabs. */
+export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
+  return (
+    <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+      {state.routes.map((route, index) => {
+        if (!(route.name in TAB_META)) return null;
+        const meta = TAB_META[route.name];
+        const focused = state.index === index;
+        return (
+          <Pressable
+            key={route.key}
+            onPress={() => navigateToTab(route.key)}
+            accessibilityRole="tab"
+            accessibilityLabel={meta.label}
+            accessibilityState={{ selected: focused }}
+            style={({ pressed }) => [
+              styles.item,
+              focused && styles.itemActive,
+              pressed && { transform: [{ translateY: 1 }] },
+            ]}
+          >
+            <Ionicons
+              name={meta.icon}
+              size={21}
+              color={focused ? COLORS.white : COLORS.textMuted}
+            />
+            <Text style={[styles.label, focused && styles.labelActive]} numberOfLines={1}>
+              {meta.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrap: {
+    flexDirection: 'row',
+    gap: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    paddingTop: SPACING.sm,
+    backgroundColor: COLORS.surface,
+    borderTopWidth: 2.5,
+    borderTopColor: COLORS.navy,
+  },
+  item: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 2,
+    paddingVertical: 8,
+    borderRadius: RADIUS.md,
+    borderWidth: 2,
+    borderColor: 'transparent',
+    minHeight: 52,
+  },
+  itemActive: {
+    backgroundColor: COLORS.primary,
+    borderColor: COLORS.navy,
+    ...neoShadow(3, COLORS.shadow),
+  },
+  label: {
+    fontFamily: FONT.bold,
+    fontSize: 11,
+    color: COLORS.textMuted,
+  },
+  labelActive: {
+    color: COLORS.white,
+  },
+});
