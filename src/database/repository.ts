@@ -55,6 +55,10 @@ export async function loadState(): Promise<AppState> {
     'SELECT achievement_id, unlocked_at FROM achievements'
   );
 
+  const tutorialDone = await db.getFirstAsync<{ value: string }>(
+    "SELECT value FROM settings WHERE key = 'tutorial_done'"
+  );
+
   // Course-scoped progress
   const courseRows = await db.getAllAsync<{
     course_id: string;
@@ -161,6 +165,7 @@ export async function loadState(): Promise<AppState> {
     achievements: achievements.map((r) => ({ id: r.achievement_id, unlockedAt: r.unlocked_at })),
     week: lastNDays(7).map((d) => ({ date: d, xp: weekMap.get(d) ?? 0 })),
     courses,
+    tutorialDone: tutorialDone?.value === '1',
   };
 }
 
@@ -344,6 +349,28 @@ export async function saveAppearanceMode(mode: ThemeMode): Promise<void> {
     "INSERT INTO settings (key, value) VALUES ('appearance_mode', ?) " +
       'ON CONFLICT(key) DO UPDATE SET value = excluded.value',
     [mode]
+  );
+}
+
+// ---------------------------------------------------------------------------
+// First-launch tutorial flag (stored in the settings table, survives restarts)
+// ---------------------------------------------------------------------------
+
+/** Whether the landing tutorial has already been completed on this device. */
+export async function getTutorialDone(): Promise<boolean> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ value: string }>(
+    "SELECT value FROM settings WHERE key = 'tutorial_done'"
+  );
+  return row?.value === '1';
+}
+
+export async function saveTutorialDone(done: boolean): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    "INSERT INTO settings (key, value) VALUES ('tutorial_done', ?) " +
+      'ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+    [done ? '1' : '0']
   );
 }
 

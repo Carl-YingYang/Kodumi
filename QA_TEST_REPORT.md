@@ -218,6 +218,14 @@ theme-consuming component now reads the active palette from
 9. Companion data (ids, personalities, unlock rules, persistence) untouched; achievement definitions untouched; no dependency added.
 10. Reanimated transitions (accordion FadeInDown/FadeOutUp, existing springs) carry `ReduceMotion.System` where applicable.
 
+### Landing tutorial (added after the merge)
+
+11. `tutorial_done` persists in the settings table (`loadState()` reads it, `saveTutorialDone()` writes it); no schema change; survives restarts and progress resets (reset only touches progress tables, matching the "appearance/audio/companion stay" copy).
+12. First launch: `index.tsx` redirects to `/tutorial` when `tutorialDone` is false; finishing, skipping, or Android back from slide 1 all call `actions.completeTutorial()` then `router.replace('/(tabs)/home')` - the learner cannot get trapped in the flow.
+13. Replay: Settings card "Landing tutorial" > "Replay tutorial" opens the same `LandingTutorial` component in `'replay'` mode inside a plain RN Modal (`onRequestClose` covers the hardware back); closing never modifies the stored flag.
+14. Tutorial content is five tap-driven slides (welcome / learn by doing / exams / companions / streaks) with sprite stages (Nimbus, Mochi), Ionicons (no emoji), page dots, Back/Next, Skip/Close, tap SFX and a completion SFX.
+15. Existing users upgrading see the tutorial once (flag absent defaults to false), which is intentional so old installs are introduced to the new design; after that one showing it never blocks again.
+
 ## C. Not tested / blocked (environment)
 
 - No Android device/emulator in this sandbox: on-device rendering of the new

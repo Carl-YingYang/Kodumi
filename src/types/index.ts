@@ -499,6 +499,8 @@ export interface AppState {
   /** XP earned per day for the last 7 days (oldest first). */
   week: DailyXpPoint[];
   courses: Record<string, CourseProgressState>;
+  /** Whether the first-launch landing tutorial has been completed. */
+  tutorialDone: boolean;
 }
 
 export interface LessonFinishSummary {

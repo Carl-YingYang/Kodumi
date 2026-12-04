@@ -91,6 +91,7 @@ function RootNavigator() {
         }}
       >
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="tutorial" />
         <Stack.Screen name="course/[courseId]" />
         <Stack.Screen name="lesson/[courseId]/[lessonId]" />
         <Stack.Screen name="exam/[examId]" />

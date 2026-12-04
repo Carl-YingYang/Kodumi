@@ -1,0 +1,373 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  BackHandler,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
+import Animated, {
+  FadeIn,
+  ReduceMotion,
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+
+import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
+import { Chip } from '@/components/ui/primitives';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { useAudio } from '@/features/audio/AudioProvider';
+import { useThemeColors } from '@/state/ThemeProvider';
+import type { CompanionId } from '@/types';
+
+export interface LandingTutorialProps {
+  /**
+   * 'first' = shown before the dashboard for brand-new users (Skip still
+   * marks it done so it never blocks again). 'replay' = opened from Settings;
+   * closing never changes the stored flag.
+   */
+  mode: 'first' | 'replay';
+  /** Called when the learner finishes, skips or closes the tutorial. */
+  onFinish: () => void;
+}
+
+interface Slide {
+  key: string;
+  /** Key into accentBg(C). */
+  accent: 'blue' | 'lavender' | 'mint' | 'yellow' | 'coral';
+  title: string;
+  body: string;
+  icon?: keyof typeof Ionicons.glyphMap;
+  sprite?: CompanionId;
+  bullets?: string[];
+}
+
+const SLIDES: Slide[] = [
+  {
+    key: 'welcome',
+    accent: 'blue',
+    title: 'Welcome to Kodumi!',
+    body: 'Learn real Python and C# in tiny, bite-size lessons - right on this device, 100% offline.',
+    sprite: 'nimbus',
+  },
+  {
+    key: 'learn',
+    accent: 'mint',
+    title: 'Learn by doing',
+    body: 'Every lesson is a short set of hands-on challenges:',
+    icon: 'code-slash',
+    bullets: [
+      'Read and pick the correct code',
+      'Trace, debug and complete snippets',
+      'Write real code in the editor',
+    ],
+  },
+  {
+    key: 'exams',
+    accent: 'lavender',
+    title: 'Earn XP, pass exams',
+    body: 'First-attempt answers earn XP. Module and final exams prove what you learned.',
+    icon: 'school',
+    bullets: [
+      'Know a topic already? Pass a diagnostic to jump ahead',
+      'Retake exams anytime to beat your best score',
+    ],
+  },
+  {
+    key: 'companions',
+    accent: 'coral',
+    title: 'Bring a companion',
+    body: 'A pixel friend joins your lessons, exams and celebrations. Unlock four more as you keep learning.',
+    sprite: 'mochi',
+  },
+  {
+    key: 'streak',
+    accent: 'yellow',
+    title: 'Keep your streak alive',
+    body: 'Set a daily goal, earn XP every day and watch everything grow in the Progress tab.',
+    icon: 'flame',
+    bullets: ['Streaks reward you for learning daily', 'Achievements mark your milestones'],
+  },
+];
+
+/**
+ * Landing tutorial shown before the main app for first-time users, and
+ * replayable from Settings. Tap-driven (Back / Next / Skip), no swiping
+ * required, respects reduced-motion and works in light and dark mode.
+ */
+export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
+  const C = useThemeColors();
+  const insets = useSafeAreaInsets();
+  const { playSfx } = useAudio();
+  const [page, setPage] = useState(0);
+  const styles = useMemo(() => makeStyles(C), [C]);
+  const accents = useMemo(() => accentBg(C), [C]);
+  const last = SLIDES.length - 1;
+
+  const finish = useCallback(() => {
+    playSfx('lesson_complete');
+    onFinish();
+  }, [onFinish, playSfx]);
+
+  const goNext = useCallback(() => {
+    playSfx('tap');
+    if (page >= last) {
+      finish();
+    } else {
+      setPage((p) => Math.min(last, p + 1));
+    }
+  }, [page, last, finish, playSfx]);
+
+  const goBack = useCallback(() => {
+    playSfx('tap');
+    setPage((p) => Math.max(0, p - 1));
+  }, [playSfx]);
+
+  // Android hardware back: step back a slide, and from the first slide it
+  // closes the tutorial so nobody gets trapped in the flow.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (page > 0) {
+        setPage(page - 1);
+        return true;
+      }
+      finish();
+      return true;
+    });
+    return () => sub.remove();
+  }, [page, finish]);
+
+  const slide = SLIDES[page];
+  const isLast = page >= last;
+
+  return (
+    <View
+      style={[
+        styles.root,
+        {
+          backgroundColor: C.background,
+          paddingTop: insets.top + SPACING.md,
+          paddingBottom: insets.bottom + SPACING.lg,
+        },
+      ]}
+    >
+      {/* Header: context chip + skip/close, never blocks the learner */}
+      <View style={styles.header}>
+        <Chip
+          label={mode === 'first' ? 'Getting started' : 'Tutorial replay'}
+          icon="sparkles"
+          bg={C.secondaryBlue}
+        />
+        <Pressable
+          onPress={finish}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={mode === 'first' ? 'Skip tutorial' : 'Close tutorial'}
+          style={({ pressed }) => [styles.skipButton, pressed && styles.skipPressed]}
+        >
+          <Text style={[styles.skipText, { color: C.primary }]}>
+            {mode === 'first' ? 'Skip' : 'Close'}
+          </Text>
+        </Pressable>
+      </View>
+
+      {/* Slide content, one page at a time */}
+      <ScrollView
+        contentContainerStyle={styles.slideScroll}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
+        <Animated.View
+          key={slide.key}
+          entering={FadeIn.duration(160).reduceMotion(ReduceMotion.System)}
+          style={styles.slideBody}
+        >
+          <View
+            style={[
+              styles.stage,
+              { backgroundColor: accents[slide.accent] ?? C.secondaryBlue, borderColor: C.navy },
+            ]}
+          >
+            {slide.sprite ? (
+              <AnimatedSprite companion={slide.sprite} size="lg" float />
+            ) : (
+              <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.navy }]}>
+                <Ionicons name={slide.icon ?? 'book'} size={38} color={C.navy} />
+              </View>
+            )}
+          </View>
+
+          <Text style={[styles.title, { color: C.navy }]}>{slide.title}</Text>
+          <Text style={[styles.body, { color: C.textMuted }]}>{slide.body}</Text>
+
+          {slide.bullets ? (
+            <View style={styles.bullets}>
+              {slide.bullets.map((line) => (
+                <View key={line} style={styles.bulletRow}>
+                  <Ionicons name="checkmark-circle" size={15} color={C.success} />
+                  <Text style={[styles.bulletText, { color: C.navy }]}>{line}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+        </Animated.View>
+      </ScrollView>
+
+      {/* Page dots */}
+      <View
+        style={styles.dotsRow}
+        accessibilityLabel={`Tutorial page ${page + 1} of ${SLIDES.length}`}
+      >
+        {SLIDES.map((s, index) => (
+          <View
+            key={s.key}
+            style={[
+              styles.dot,
+              index === page && styles.dotActive,
+              {
+                backgroundColor: index === page ? C.primary : C.textFaint,
+                borderColor: C.navy,
+              },
+            ]}
+          />
+        ))}
+      </View>
+
+      {/* Controls: Back (when possible) + Next / Start learning */}
+      <View style={styles.controls}>
+        {page > 0 ? (
+          <NeoButton
+            label="Back"
+            icon="chevron-back"
+            variant="secondary"
+            size="md"
+            onPress={goBack}
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <View style={{ flex: 1 }} />
+        )}
+        <NeoButton
+          label={isLast ? (mode === 'first' ? 'Start learning' : 'Done') : 'Next'}
+          icon={isLast ? 'rocket' : 'chevron-forward'}
+          size="md"
+          onPress={goNext}
+          style={{ flex: 2 }}
+        />
+      </View>
+    </View>
+  );
+}
+
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    root: {
+      flex: 1,
+      paddingHorizontal: SPACING.lg,
+      gap: SPACING.lg,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      minHeight: 40,
+    },
+    skipButton: {
+      paddingHorizontal: SPACING.md,
+      paddingVertical: SPACING.sm,
+      borderRadius: RADIUS.sm,
+      minHeight: 40,
+      justifyContent: 'center',
+    },
+    skipPressed: {
+      backgroundColor: C.secondaryBlue,
+    },
+    skipText: {
+      fontFamily: FONT.bold,
+      fontSize: 14,
+    },
+    slideScroll: {
+      flexGrow: 1,
+      justifyContent: 'center',
+    },
+    slideBody: {
+      gap: SPACING.lg,
+      alignItems: 'center',
+    },
+    stage: {
+      width: 252,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderRadius: RADIUS.xl,
+      borderWidth: 2.5,
+      paddingVertical: SPACING.xl,
+      paddingHorizontal: SPACING.xl,
+    },
+    iconCircle: {
+      width: 92,
+      height: 92,
+      borderRadius: 26,
+      borderWidth: 2.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    title: {
+      fontFamily: FONT.extrabold,
+      fontSize: 25,
+      textAlign: 'center',
+    },
+    body: {
+      fontFamily: FONT.regular,
+      fontSize: 15,
+      lineHeight: 22,
+      textAlign: 'center',
+      paddingHorizontal: SPACING.sm,
+    },
+    bullets: {
+      alignSelf: 'stretch',
+      gap: SPACING.sm,
+      marginTop: SPACING.xs,
+    },
+    bulletRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+      backgroundColor: C.surface,
+      borderWidth: 2,
+      borderColor: C.navy,
+      borderRadius: RADIUS.md,
+      paddingVertical: SPACING.sm,
+      paddingHorizontal: SPACING.md,
+    },
+    bulletText: {
+      fontFamily: FONT.semibold,
+      fontSize: 13,
+      lineHeight: 18,
+      flex: 1,
+    },
+    dotsRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 7,
+      minHeight: 16,
+    },
+    dot: {
+      width: 9,
+      height: 9,
+      borderRadius: 5,
+      borderWidth: 2,
+    },
+    dotActive: {
+      width: 24,
+      borderRadius: 6,
+    },
+    controls: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+      minHeight: 48,
+    },
+  });

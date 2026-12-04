@@ -20,6 +20,7 @@ import {
   recordQuestionResult,
   recordTestOut,
   resetAllProgress,
+  saveTutorialDone,
   setDailyGoalXp,
   setLastActive,
   setSelectedCompanion,
@@ -99,6 +100,8 @@ interface AppActions {
   addTime(courseId: string, seconds: number): Promise<void>;
   selectCompanion(id: CompanionId): Promise<void>;
   changeDailyGoal(value: number): Promise<void>;
+  /** Persists that the landing tutorial has been seen. */
+  completeTutorial(): Promise<void>;
   resetProgress(): Promise<void>;
   refresh(): Promise<void>;
   retryInit(): Promise<void>;
@@ -355,6 +358,11 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     [refresh]
   );
 
+  const completeTutorial = useCallback(async () => {
+    await saveTutorialDone(true);
+    await refresh();
+  }, [refresh]);
+
   const resetProgress = useCallback(async () => {
     await resetAllProgress();
     resetDb();
@@ -373,6 +381,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       addTime: addCourseTime,
       selectCompanion: selectCompanionAction,
       changeDailyGoal,
+      completeTutorial,
       resetProgress,
       refresh,
       retryInit: async () => {
@@ -389,6 +398,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       passDiagnostic,
       selectCompanionAction,
       changeDailyGoal,
+      completeTutorial,
       resetProgress,
       refresh,
       init,

@@ -187,6 +187,13 @@ XP anti-farming: `answerQuestion` re-checks the freshly persisted `completedQues
 - `src/components/companions/CompanionDetailsModal.tsx` is a bottom sheet (slide-in Modal) showing the hero sprite, role, full personality and state. Unlocked-but-not-equipped companions offer "Choose <name>" wired to the existing `actions.selectCompanion(id)`; equipped ones show a non-actionable "Currently equipped" note; locked ones show a disabled button plus the exact unlock hint. Closes via backdrop tap, the close button, or the Android back gesture (`onRequestClose`).
 - Companion ids, personalities, unlock rules (`isCompanionUnlocked`) and persistence are untouched.
 
+## 8e. Landing tutorial (first-launch onboarding)
+
+- `src/components/onboarding/LandingTutorial.tsx` is a five-slide, tap-driven walkthrough (welcome, learn by doing, exams/diagnostics, companions, streaks). One slide at a time, Back/Next controls, page dots, Skip/Close, no swiping required; slide fades use Reanimated with `ReduceMotion.System`; fully themed via `useThemeColors()` so it follows light/dark mode.
+- First launch: `src/app/index.tsx` redirects to `/tutorial` when `state.tutorialDone` is false; `src/app/tutorial.tsx` renders the flow in `'first'` mode and finishing (or skipping, or Android back from slide 1) calls `actions.completeTutorial()` then `router.replace('/(tabs)/home')` - the user can never get trapped.
+- Replay: Settings > "Landing tutorial" > "Replay tutorial" opens the same component in `'replay'` mode inside a plain RN Modal; closing it never touches the stored flag.
+- The `tutorial_done` flag persists as a settings-table key (read in `loadState()`, written by `saveTutorialDone()` in `src/database/repository.ts`) - no schema change, survives restarts and progress resets (like appearance and audio).
+
 ## 9. Database structure
 
 Opened by `src/database/database.ts` (`codequest.db`, WAL mode, versioned by `PRAGMA user_version`, one transaction per migration, damaged-file recreation fallback). Version 1 tables:
@@ -329,9 +336,10 @@ RootStack
     home          -> course/[courseId] -> lesson/[courseId]/[lessonId]
                                          exam/[examId] (module / course / diagnostic)
                   -> settings
+                  -> tutorial (first launch, until tutorial_done)
     courses       -> course/[courseId]
     progress
     companions
 ```
 
-`src/app/index.tsx` redirects `/` to the Home tab. `src/app/_layout.tsx` mounts `ThemeProvider`, `AudioProvider`, `AppStateProvider` and `ToastProvider` above the navigator and registers the stack screens.
+`src/app/index.tsx` redirects `/` to the Home tab, or to `/tutorial` when the device has not completed the landing tutorial yet (`tutorial_done` in the settings table). `src/app/_layout.tsx` mounts `ThemeProvider`, `AudioProvider`, `AppStateProvider` and `ToastProvider` above the navigator and registers the stack screens.

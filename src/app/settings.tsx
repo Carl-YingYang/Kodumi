@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -9,6 +9,7 @@ import { NeoSlider } from '@/components/ui/NeoSlider';
 import { Chip, NeoCard, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
+import { LandingTutorial } from '@/components/onboarding/LandingTutorial';
 import { FONT, SPACING, type Palette, type ThemeMode } from '@/constants/theme';
 import { useTheme, useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -33,6 +34,7 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const { show } = useToast();
   const [resetVisible, setResetVisible] = useState(false);
+  const [replayVisible, setReplayVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -221,6 +223,26 @@ export default function SettingsScreen() {
         </Text>
       </NeoCard>
 
+      {/* Landing tutorial */}
+      <NeoCard>
+        <SectionTitle
+          title="Landing tutorial"
+          subtitle="The intro walkthrough shown to brand-new learners."
+        />
+        <Text style={styles.modeHint}>
+          Explains lessons, exams, companions and streaks in five short pages.
+          You can replay it anytime - replaying never changes your progress.
+        </Text>
+        <NeoButton
+          label="Replay tutorial"
+          icon="play"
+          variant="secondary"
+          fullWidth
+          onPress={() => setReplayVisible(true)}
+          style={{ marginTop: SPACING.md }}
+        />
+      </NeoCard>
+
       {/* Data management */}
       <NeoCard bg={C.coral}>
         <SectionTitle title="Progress data" subtitle="Everything lives on this device only." />
@@ -262,6 +284,19 @@ export default function SettingsScreen() {
           </View>
         </View>
       </NeoCard>
+
+      {/* Tutorial replay overlay (does not touch the stored first-launch flag) */}
+      <Modal
+        visible={replayVisible}
+        animationType="slide"
+        onRequestClose={() => setReplayVisible(false)}
+        accessibilityLabel="Landing tutorial replay"
+      >
+        <LandingTutorial
+          mode="replay"
+          onFinish={() => setReplayVisible(false)}
+        />
+      </Modal>
 
       <ConfirmDialog
         visible={resetVisible}
