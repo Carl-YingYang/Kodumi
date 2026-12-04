@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
 import { NeoCard } from "@/components/ui/primitives";
@@ -19,8 +19,10 @@ export interface CompanionCardProps {
 
 /**
  * Compact roster card for the Companions grid: sprite, name, state badge,
- * one-line role and a "Tap to view" affordance. Personality paragraphs and
- * equip actions live in the details modal, keeping the grid scannable.
+ * one-line role and a "Tap to view" affordance. The WHOLE card is the touch
+ * target (Android-first, no hover needed) - tapping it opens the details
+ * modal. Personality paragraphs and equip actions live in the modal, keeping
+ * the grid scannable.
  */
 export function CompanionCard({
   companion,
@@ -34,78 +36,89 @@ export function CompanionCard({
   const accentBg = ACCENT_LOOKUP[companion.accent](C);
 
   return (
-    <NeoCard
-      style={[styles.card, cardWidth ? { width: cardWidth } : undefined]}
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`View ${companion.name} details`}
+      accessibilityHint="Opens the companion details sheet"
+      style={({ pressed }) => [
+        cardWidth ? { width: cardWidth } : undefined,
+        pressed && styles.pressed,
+      ]}
     >
-      <View
-        style={[
-          styles.spriteWrap,
-          { backgroundColor: accentBg, borderColor: C.outline },
-        ]}
-      >
-        <AnimatedSprite companion={companion.id} size="md" float={unlocked} />
-        {selected ? (
-          <View
-            style={[
-              styles.equippedStar,
-              { backgroundColor: C.primary, borderColor: C.outline },
-            ]}
-          >
-            <Ionicons name="star" size={11} color={C.onFill} />
-          </View>
-        ) : null}
-      </View>
-      <View style={styles.body}>
-        <Text style={[styles.name, { color: C.navy }]} numberOfLines={1}>
-          {companion.name}
-        </Text>
-        {/* State: icon + text label, never color alone. */}
-        {selected ? (
-          <View
-            style={[
-              styles.badge,
-              { backgroundColor: C.primary, borderColor: C.outline },
-            ]}
-          >
-            <Ionicons name="star" size={11} color={C.onFill} />
-            <Text style={[styles.badgeText, { color: C.onFill }]}>
-              Equipped
-            </Text>
-          </View>
-        ) : unlocked ? (
-          <View
-            style={[
-              styles.badge,
-              { backgroundColor: C.mint, borderColor: C.outline },
-            ]}
-          >
-            <Ionicons name="checkmark" size={11} color={C.success} />
-            <Text style={[styles.badgeText, { color: C.navy }]}>Unlocked</Text>
-          </View>
-        ) : (
-          <View
-            style={[
-              styles.badge,
-              { backgroundColor: C.lockedBg, borderColor: C.outline },
-            ]}
-          >
-            <Ionicons name="lock-closed" size={11} color={C.textMuted} />
-            <Text style={[styles.badgeText, { color: C.textMuted }]}>
-              Locked
-            </Text>
-          </View>
-        )}
-        <Text style={[styles.role, { color: C.textMuted }]} numberOfLines={1}>
-          {companion.role}
-        </Text>
-        <View style={styles.tapRow}>
-          <Text style={[styles.tapText, { color: C.primary }]}>
-            Tap to view
-          </Text>
-          <Ionicons name="chevron-forward" size={13} color={C.primary} />
+      <NeoCard style={styles.card}>
+        <View
+          style={[
+            styles.spriteWrap,
+            { backgroundColor: accentBg, borderColor: C.outline },
+          ]}
+        >
+          <AnimatedSprite companion={companion.id} size="md" float={unlocked} />
+          {selected ? (
+            <View
+              style={[
+                styles.equippedStar,
+                { backgroundColor: C.primary, borderColor: C.outline },
+              ]}
+            >
+              <Ionicons name="star" size={11} color={C.onFill} />
+            </View>
+          ) : null}
         </View>
-      </View>
-    </NeoCard>
+        <View style={styles.body}>
+          <Text style={[styles.name, { color: C.navy }]} numberOfLines={1}>
+            {companion.name}
+          </Text>
+          {/* State: icon + text label, never color alone. */}
+          {selected ? (
+            <View
+              style={[
+                styles.badge,
+                { backgroundColor: C.primary, borderColor: C.outline },
+              ]}
+            >
+              <Ionicons name="star" size={11} color={C.onFill} />
+              <Text style={[styles.badgeText, { color: C.onFill }]}>
+                Equipped
+              </Text>
+            </View>
+          ) : unlocked ? (
+            <View
+              style={[
+                styles.badge,
+                { backgroundColor: C.mint, borderColor: C.outline },
+              ]}
+            >
+              <Ionicons name="checkmark" size={11} color={C.success} />
+              <Text style={[styles.badgeText, { color: C.navy }]}>
+                Unlocked
+              </Text>
+            </View>
+          ) : (
+            <View
+              style={[
+                styles.badge,
+                { backgroundColor: C.lockedBg, borderColor: C.outline },
+              ]}
+            >
+              <Ionicons name="lock-closed" size={11} color={C.textMuted} />
+              <Text style={[styles.badgeText, { color: C.textMuted }]}>
+                Locked
+              </Text>
+            </View>
+          )}
+          <Text style={[styles.role, { color: C.textMuted }]} numberOfLines={1}>
+            {companion.role}
+          </Text>
+          <View style={styles.tapRow}>
+            <Text style={[styles.tapText, { color: C.primary }]}>
+              Tap to view
+            </Text>
+            <Ionicons name="chevron-forward" size={13} color={C.primary} />
+          </View>
+        </View>
+      </NeoCard>
+    </Pressable>
   );
 }
 
@@ -122,6 +135,11 @@ const makeStyles = (C: Palette) =>
     card: {
       gap: SPACING.md,
       padding: SPACING.md,
+    },
+    /** Mirrors NeoButton's pressed feel: sink 2px, smaller hard shadow. */
+    pressed: {
+      transform: [{ translateY: 2 }],
+      opacity: 0.97,
     },
     spriteWrap: {
       alignItems: "center",
