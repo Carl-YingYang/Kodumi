@@ -14,7 +14,7 @@ import {
     SPACING,
     accentBg,
     type Palette,
-} from "@/constants/theme";
+} from '@/constants/theme';
 import {
     courseCompletionPercent,
     courseOrder,

@@ -1,13 +1,20 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
-  Dimensions,
   Modal,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
 } from 'react-native';
+import Animated, {
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -30,11 +37,20 @@ export interface CompanionDetailsModalProps {
   onClose: () => void;
 }
 
+/** Motion timings (ms). The exit waits this long before unmounting. */
+const ENTER_MS = 300;
+const EXIT_MS = 230;
+
 /**
  * Bottom-sheet style companion profile: big animated sprite, role, full
- * personality text and the current state. Locked companions stay viewable but
- * their equip button is disabled and the exact unlock hint is shown. Closes
- * via backdrop tap, the close button or the Android back gesture/button.
+ * personality text and the current state.
+ *
+ * Motion: the native Modal mounts instantly (`animationType="none"`), then
+ * Reanimated fades the dark backdrop in while the sheet glides up from the
+ * bottom edge with an ease-out curve. Closing plays the reverse (glide down +
+ * fade out) BEFORE unmounting, so nothing pops. All timings honor the OS
+ * reduced-motion setting. Closes via backdrop tap, the close button or the
+ * Android back gesture/button.
  */
 export function CompanionDetailsModal({
   companion,
@@ -46,45 +62,103 @@ export function CompanionDetailsModal({
 }: CompanionDetailsModalProps) {
   const C = useThemeColors();
   const insets = useSafeAreaInsets();
+  const { height: windowHeight } = useWindowDimensions();
   const { show } = useToast();
   const { actions } = useAppState();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
 
-  if (!companion) return null;
-  const accent = accents[companion.accent] ?? C.secondaryBlue;
+  // Snapshot captured at open time so the content stays identical while the
+  // exit animation plays (the screen clears `companion` to null on close).
+  // Derived during render (React's adjust-state-on-props pattern) so no
+  // setState is needed inside effects.
+  const [snapshot, setSnapshot] = useState<{
+    companion: CompanionInfo;
+    unlocked: boolean;
+    selected: boolean;
+  } | null>(null);
+  const [snapKey, setSnapKey] = useState<string | null>(null);
+  /** Controls the native Modal; stays true during the exit animation. */
+  const [mounted, setMounted] = useState(false);
+  /** 0 = fully closed, 1 = fully open. Drives backdrop fade + sheet slide. */
+  const progress = useSharedValue(0);
+
+  if (visible && companion) {
+    const key = `${companion.id}:${unlocked ? 1 : 0}:${selected ? 1 : 0}`;
+    if (key !== snapKey) {
+      setSnapKey(key);
+      setSnapshot({ companion, unlocked, selected });
+    }
+    if (!mounted) setMounted(true);
+  } else if (snapKey !== null) {
+    setSnapKey(null);
+  }
+
+  // Drive the open/close motion. The exit animation plays fully before the
+  // timer unmounts the native Modal, so nothing pops on close.
+  useEffect(() => {
+    progress.value = withTiming(visible ? 1 : 0, {
+      duration: visible ? ENTER_MS : EXIT_MS,
+      easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
+      reduceMotion: ReduceMotion.System,
+    });
+  }, [visible, progress]);
+
+  useEffect(() => {
+    if (!visible && mounted) {
+      const timer = setTimeout(() => setMounted(false), EXIT_MS);
+      return () => clearTimeout(timer);
+    }
+  }, [visible, mounted]);
+
+  const backdropStyle = useAnimatedStyle(() => ({
+    opacity: progress.value,
+  }));
+
+  // Slide from just below the bottom edge; slightly overshoot the sheet's own
+  // height so the glide reads as "from off screen" without ever bouncing.
+  const sheetStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: (1 - progress.value) * (windowHeight * 0.94) }],
+  }));
 
   const choose = async () => {
-    if (!unlocked || selected) return;
-    await actions.selectCompanion(companion.id);
-    show(`${companion.name} will join your lessons!`, 'happy');
+    if (!snapshot || !snapshot.unlocked || snapshot.selected) return;
+    await actions.selectCompanion(snapshot.companion.id);
+    show(`${snapshot.companion.name} will join your lessons!`, 'happy');
     onEquipped?.();
   };
 
+  if (!snapshot) return null;
+  const active = snapshot.companion;
+  const accent = accents[active.accent] ?? C.secondaryBlue;
+
   return (
     <Modal
-      visible={visible}
+      visible={mounted}
       transparent
-      animationType="slide"
+      animationType="none"
       onRequestClose={onClose}
-      accessibilityLabel={`${companion.name} companion details`}
+      accessibilityLabel={`${active.name} companion details`}
     >
       <View style={styles.sheetRoot}>
-        {/* Backdrop - tap to dismiss */}
+        {/* Backdrop - fades in/out (animated wrapper, Pressable handles taps) */}
+        <Animated.View style={[styles.backdrop, backdropStyle]} pointerEvents="none" />
         <Pressable
-          style={styles.backdrop}
+          style={StyleSheet.absoluteFill}
           onPress={onClose}
+          disabled={!visible}
           accessibilityLabel="Close companion details"
           accessibilityRole="button"
         />
-        <View
+        <Animated.View
           style={[
             styles.sheet,
+            sheetStyle,
             {
               backgroundColor: C.background,
               borderColor: C.outline,
               paddingBottom: insets.bottom + SPACING.md,
-              maxHeight: Dimensions.get('window').height * 0.86,
+              maxHeight: windowHeight * 0.86,
             },
           ]}
         >
@@ -112,34 +186,34 @@ export function CompanionDetailsModal({
             bounces={false}
           >
             <View style={[styles.spriteStage, { backgroundColor: accent, borderColor: C.outline }]}>
-              <AnimatedSprite companion={companion.id} size="hero" float={unlocked} />
+              <AnimatedSprite companion={active.id} size="hero" float={snapshot.unlocked} />
             </View>
 
             <View style={styles.titleRow}>
-              <Text style={[styles.name, { color: C.navy }]}>{companion.name}</Text>
-              {selected ? (
+              <Text style={[styles.name, { color: C.navy }]}>{active.name}</Text>
+              {snapshot.selected ? (
                 <Chip label="Equipped" icon="star" bg={C.primary} />
-              ) : unlocked ? (
+              ) : snapshot.unlocked ? (
                 <Chip label="Unlocked" icon="checkmark" bg={C.mint} />
               ) : (
                 <Chip label="Locked" icon="lock-closed" bg={C.lockedBg} />
               )}
             </View>
 
-            <Text style={[styles.role, { color: C.primary }]}>{companion.role}</Text>
-            <Text style={[styles.personality, { color: C.navy }]}>{companion.personality}</Text>
+            <Text style={[styles.role, { color: C.primary }]}>{active.role}</Text>
+            <Text style={[styles.personality, { color: C.navy }]}>{active.personality}</Text>
 
-            {unlocked ? (
-              selected ? (
+            {snapshot.unlocked ? (
+              snapshot.selected ? (
                 <View style={[styles.stateBox, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
                   <Ionicons name="star" size={16} color={C.navy} />
                   <Text style={[styles.stateText, { color: C.navy }]}>
-                    Currently equipped - {companion.name} joins your lessons.
+                    Currently equipped - {active.name} joins your lessons.
                   </Text>
                 </View>
               ) : (
                 <NeoButton
-                  label={`Choose ${companion.name}`}
+                  label={`Choose ${active.name}`}
                   icon="happy"
                   size="lg"
                   fullWidth
@@ -157,12 +231,12 @@ export function CompanionDetailsModal({
                   onPress={() => {}}
                 />
                 <Text style={[styles.lockedHint, { color: C.textMuted }]}>
-                  {companion.unlockHint}
+                  {active.unlockHint}
                 </Text>
               </View>
             )}
           </ScrollView>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
