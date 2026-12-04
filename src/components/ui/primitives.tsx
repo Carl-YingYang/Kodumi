@@ -124,6 +124,12 @@ export interface StatTileProps {
   style?: StyleProp<ViewStyle>;
 }
 
+/**
+ * Global summary tile. Sizing is controlled by the caller via `style` (the
+ * Progress screen uses a responsive 2x2 grid on phone widths), so labels are
+ * never forced onto a single cramped row. Essential labels wrap instead of
+ * clipping; values stay on one line and shrink to fit when large.
+ */
 export function StatTile({ label, value, icon, bg = COLORS.secondaryBlue, iconColor = COLORS.navy, style }: StatTileProps) {
   return (
     <NeoCard bg={bg} shadow={3} style={[styles.statTile, style]}>
@@ -133,9 +139,7 @@ export function StatTile({ label, value, icon, bg = COLORS.secondaryBlue, iconCo
       <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
-      <Text style={styles.statLabel} numberOfLines={1}>
-        {label}
-      </Text>
+      <Text style={styles.statLabel}>{label}</Text>
     </NeoCard>
   );
 }
@@ -187,9 +191,10 @@ const styles = {
     borderRadius: RADIUS.pill,
   },
   statTile: {
-    flex: 1,
-    padding: SPACING.md,
+    alignItems: 'flex-start',
+    padding: SPACING.lg,
     gap: 6,
+    minHeight: 112,
   },
   statIconWrap: {
     width: 34,
@@ -203,12 +208,13 @@ const styles = {
   },
   statValue: {
     fontFamily: FONT.extrabold,
-    fontSize: 20,
+    fontSize: 22,
     color: COLORS.navy,
   },
   statLabel: {
     fontFamily: FONT.semibold,
-    fontSize: 12,
+    fontSize: 12.5,
+    lineHeight: 17,
     color: COLORS.textMuted,
   },
   center: {

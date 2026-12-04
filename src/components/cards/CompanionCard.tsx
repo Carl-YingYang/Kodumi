@@ -1,98 +1,95 @@
-import { Text, View, StyleSheet } from 'react-native';
+import { Text, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { CompanionInfo } from '@/types';
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { NeoButton } from '@/components/ui/NeoButton';
 import { ACCENT_BG, NeoCard } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
 
 export interface CompanionCardProps {
   companion: CompanionInfo;
   unlocked: boolean;
-  selected: boolean;
-  onSelect: () => void;
+  /** True when this companion is the currently equipped one. */
+  equipped: boolean;
+  /** Opens the full companion details sheet. */
+  onPress: () => void;
+  /** Grid sizing (the roster grid sets the tile width). */
+  style?: StyleProp<ViewStyle>;
 }
 
-/** Companion showcase card with animated sprite, story and unlock state. */
-export function CompanionCard({ companion, unlocked, selected, onSelect }: CompanionCardProps) {
+/**
+ * Compact roster tile for the Companions collection grid.
+ *
+ * Shows the sprite, name, status chip and a one-line role hint. The full
+ * personality, unlock explanation and equip action live in the details sheet
+ * that opens on tap, so the overview stays a clean character collection.
+ */
+export function CompanionCard({ companion, unlocked, equipped, onPress, style }: CompanionCardProps) {
   const accentBg = ACCENT_BG[companion.accent] ?? COLORS.secondaryBlue;
+
+  const status = equipped
+    ? { label: 'Equipped', icon: 'star' as const, bg: COLORS.mint, iconColor: COLORS.gold }
+    : unlocked
+      ? { label: 'Unlocked', icon: 'checkmark' as const, bg: COLORS.mint, iconColor: COLORS.success }
+      : { label: 'Locked', icon: 'lock-closed' as const, bg: COLORS.lockedBg, iconColor: COLORS.textMuted };
+
+  const a11yLabel = `${companion.name}, ${status.label}. ${unlocked ? 'Tap to view details.' : 'Locked. Tap to view details.'}`;
+
   return (
-    <NeoCard style={styles.card}>
-      <View style={styles.topRow}>
+    <NeoCard shadow={3} style={[styles.tile, style]}>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={a11yLabel}
+        style={({ pressed }) => [styles.inner, pressed && styles.pressed]}
+      >
         <View style={[styles.spriteWrap, { backgroundColor: accentBg }]}>
-          <AnimatedSprite companion={companion.id} size="lg" float={unlocked} />
+          <AnimatedSprite companion={companion.id} size="md" float={equipped} />
         </View>
-        <View style={{ flex: 1 }}>
-          <View style={styles.nameRow}>
-            <Text style={styles.name}>{companion.name}</Text>
-            {unlocked ? (
-              <View style={[styles.badge, { backgroundColor: COLORS.mint }]}>
-                <Ionicons name="checkmark" size={12} color={COLORS.success} />
-                <Text style={styles.badgeText}>Unlocked</Text>
-              </View>
-            ) : (
-              <View style={[styles.badge, { backgroundColor: COLORS.lockedBg }]}>
-                <Ionicons name="lock-closed" size={12} color={COLORS.textMuted} />
-                <Text style={styles.badgeText}>Locked</Text>
-              </View>
-            )}
-          </View>
-          <Text style={styles.role}>{companion.role}</Text>
-          <Text style={styles.personality}>{companion.personality}</Text>
+        <Text style={styles.name}>{companion.name}</Text>
+        <View style={[styles.statusChip, { backgroundColor: status.bg }]}>
+          <Ionicons name={status.icon} size={11} color={status.iconColor} />
+          <Text style={styles.statusText}>{status.label}</Text>
         </View>
-      </View>
-      <View style={[styles.footer, { backgroundColor: accentBg }]}>
-        {unlocked ? (
-          selected ? (
-            <View style={styles.selectedRow}>
-              <Ionicons name="star" size={15} color={COLORS.navy} />
-              <Text style={styles.footerText}>Your current companion</Text>
-            </View>
-          ) : (
-            <NeoButton label={`Choose ${companion.name}`} onPress={onSelect} size="sm" variant="secondary" icon="happy" />
-          )
-        ) : (
-          <View style={styles.selectedRow}>
-            <Ionicons name="lock-closed" size={14} color={COLORS.navy} />
-            <Text style={styles.footerText}>{companion.unlockHint}</Text>
-          </View>
-        )}
-      </View>
+        <View style={styles.roleRow}>
+          <Text style={styles.role} numberOfLines={1}>
+            {companion.role}
+          </Text>
+          <Ionicons name="chevron-forward" size={15} color={COLORS.textFaint} />
+        </View>
+      </Pressable>
     </NeoCard>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    gap: SPACING.md,
+  tile: {
+    padding: SPACING.md,
   },
-  topRow: {
-    flexDirection: 'row',
-    gap: SPACING.lg,
-    alignItems: 'center',
-  },
-  spriteWrap: {
-    width: 148,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: RADIUS.lg,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    paddingVertical: SPACING.sm,
-  },
-  nameRow: {
-    flexDirection: 'row',
+  inner: {
     alignItems: 'center',
     gap: SPACING.sm,
-    flexWrap: 'wrap',
+  },
+  pressed: {
+    transform: [{ translateY: 1 }],
+    opacity: 0.9,
+  },
+  spriteWrap: {
+    alignSelf: 'stretch',
+    height: 112,
+    borderRadius: RADIUS.md,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   name: {
     fontFamily: FONT.extrabold,
-    fontSize: 20,
+    fontSize: 15,
     color: COLORS.navy,
+    marginTop: 2,
   },
-  badge: {
+  statusChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
@@ -100,41 +97,24 @@ const styles = StyleSheet.create({
     borderColor: COLORS.navy,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 8,
-    paddingVertical: 2,
+    paddingVertical: 3,
   },
-  badgeText: {
+  statusText: {
     fontFamily: FONT.bold,
-    fontSize: 11,
+    fontSize: 10.5,
     color: COLORS.navy,
   },
-  role: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: COLORS.primary,
-    marginTop: 2,
-  },
-  personality: {
-    fontFamily: FONT.regular,
-    fontSize: 13.5,
-    lineHeight: 20,
-    color: COLORS.textMuted,
-    marginTop: 6,
-  },
-  footer: {
-    borderRadius: RADIUS.md,
-    borderWidth: 2,
-    borderColor: COLORS.navy,
-    padding: SPACING.md,
-    alignItems: 'center',
-  },
-  selectedRow: {
+  roleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    alignSelf: 'stretch',
+    gap: 4,
+    marginTop: 2,
   },
-  footerText: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: COLORS.navy,
+  role: {
+    flex: 1,
+    fontFamily: FONT.semibold,
+    fontSize: 11,
+    color: COLORS.textMuted,
   },
 });
