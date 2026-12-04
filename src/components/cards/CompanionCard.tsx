@@ -1,11 +1,11 @@
-import { Text, View, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import { StyleSheet, Text, View } from "react-native";
 
-import { CompanionInfo } from '@/types';
-import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { NeoCard } from '@/components/ui/primitives';
+import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
+import { NeoCard } from "@/components/ui/primitives";
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import { useThemeColors } from "@/state/ThemeProvider";
+import { CompanionInfo } from "@/types";
 
 export interface CompanionCardProps {
   companion: CompanionInfo;
@@ -22,18 +22,36 @@ export interface CompanionCardProps {
  * one-line role and a "Tap to view" affordance. Personality paragraphs and
  * equip actions live in the details modal, keeping the grid scannable.
  */
-export function CompanionCard({ companion, unlocked, selected, onPress, cardWidth }: CompanionCardProps) {
+export function CompanionCard({
+  companion,
+  unlocked,
+  selected,
+  onPress,
+  cardWidth,
+}: CompanionCardProps) {
   const C = useThemeColors();
   const styles = makeStyles(C);
   const accentBg = ACCENT_LOOKUP[companion.accent](C);
 
   return (
-    <NeoCard style={[styles.card, cardWidth ? { width: cardWidth } : undefined]}>
-      <View style={[styles.spriteWrap, { backgroundColor: accentBg, borderColor: C.navy }]}>
+    <NeoCard
+      style={[styles.card, cardWidth ? { width: cardWidth } : undefined]}
+    >
+      <View
+        style={[
+          styles.spriteWrap,
+          { backgroundColor: accentBg, borderColor: C.outline },
+        ]}
+      >
         <AnimatedSprite companion={companion.id} size="md" float={unlocked} />
         {selected ? (
-          <View style={[styles.equippedStar, { backgroundColor: C.primary, borderColor: C.navy }]}>
-            <Ionicons name="star" size={11} color={C.white} />
+          <View
+            style={[
+              styles.equippedStar,
+              { backgroundColor: C.primary, borderColor: C.outline },
+            ]}
+          >
+            <Ionicons name="star" size={11} color={C.onFill} />
           </View>
         ) : null}
       </View>
@@ -43,26 +61,47 @@ export function CompanionCard({ companion, unlocked, selected, onPress, cardWidt
         </Text>
         {/* State: icon + text label, never color alone. */}
         {selected ? (
-          <View style={[styles.badge, { backgroundColor: C.primary, borderColor: C.navy }]}>
-            <Ionicons name="star" size={11} color={C.white} />
-            <Text style={[styles.badgeText, { color: C.white }]}>Equipped</Text>
+          <View
+            style={[
+              styles.badge,
+              { backgroundColor: C.primary, borderColor: C.outline },
+            ]}
+          >
+            <Ionicons name="star" size={11} color={C.onFill} />
+            <Text style={[styles.badgeText, { color: C.onFill }]}>
+              Equipped
+            </Text>
           </View>
         ) : unlocked ? (
-          <View style={[styles.badge, { backgroundColor: C.mint, borderColor: C.navy }]}>
+          <View
+            style={[
+              styles.badge,
+              { backgroundColor: C.mint, borderColor: C.outline },
+            ]}
+          >
             <Ionicons name="checkmark" size={11} color={C.success} />
             <Text style={[styles.badgeText, { color: C.navy }]}>Unlocked</Text>
           </View>
         ) : (
-          <View style={[styles.badge, { backgroundColor: C.lockedBg, borderColor: C.navy }]}>
+          <View
+            style={[
+              styles.badge,
+              { backgroundColor: C.lockedBg, borderColor: C.outline },
+            ]}
+          >
             <Ionicons name="lock-closed" size={11} color={C.textMuted} />
-            <Text style={[styles.badgeText, { color: C.textMuted }]}>Locked</Text>
+            <Text style={[styles.badgeText, { color: C.textMuted }]}>
+              Locked
+            </Text>
           </View>
         )}
         <Text style={[styles.role, { color: C.textMuted }]} numberOfLines={1}>
           {companion.role}
         </Text>
         <View style={styles.tapRow}>
-          <Text style={[styles.tapText, { color: C.primary }]}>Tap to view</Text>
+          <Text style={[styles.tapText, { color: C.primary }]}>
+            Tap to view
+          </Text>
           <Ionicons name="chevron-forward" size={13} color={C.primary} />
         </View>
       </View>
@@ -85,35 +124,35 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.md,
     },
     spriteWrap: {
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       borderRadius: RADIUS.md,
       borderWidth: 2,
       paddingVertical: SPACING.sm,
-      position: 'relative',
+      position: "relative",
     },
     equippedStar: {
-      position: 'absolute',
+      position: "absolute",
       top: 6,
       right: 6,
       width: 22,
       height: 22,
       borderRadius: 8,
       borderWidth: 2,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     body: {
       gap: 5,
-      alignItems: 'flex-start',
+      alignItems: "flex-start",
     },
     name: {
       fontFamily: FONT.extrabold,
       fontSize: 16,
     },
     badge: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 4,
       borderWidth: 2,
       borderRadius: RADIUS.pill,
@@ -130,8 +169,8 @@ const makeStyles = (C: Palette) =>
       lineHeight: 15,
     },
     tapRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 2,
       marginTop: 2,
       minHeight: 24,

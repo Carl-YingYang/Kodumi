@@ -12,7 +12,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompleteCodeQuestion } from '@/types';
 
@@ -136,7 +136,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   codeArea: {
     backgroundColor: C.codeBg,
     borderWidth: 2.5,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.md,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.lg,
@@ -156,7 +156,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   slot: {
     backgroundColor: C.yellow,
     borderWidth: 2.5,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.sm,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -175,7 +175,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontSize: 14,
     color: C.navy,
     borderWidth: 2.5,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.md,
     backgroundColor: C.surface,
     padding: SPACING.md,
@@ -187,7 +187,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   hintChip: {
     backgroundColor: C.secondaryBlue,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -203,6 +203,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     color: C.navy,
   },
   hintTextPressed: {
-    color: C.white,
+    color: C.onFill,
   },
 });

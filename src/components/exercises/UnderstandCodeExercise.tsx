@@ -7,40 +7,46 @@
  * answer (exam). No verdict is shown here - the FeedbackFooter owns feedback.
  */
 
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { CodeBlock } from '@/components/ui/CodeBlock';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, NeoCard } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
-import type { UnderstandCodeQuestion } from '@/types';
+import { CodeBlock } from "@/components/ui/CodeBlock";
+import { NeoButton } from "@/components/ui/NeoButton";
+import { Chip, NeoCard } from "@/components/ui/primitives";
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { UnderstandCodeQuestion } from "@/types";
 
-import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from "./shared";
 
 export function UnderstandCodeExercise({
   question,
   onSubmit,
   result,
-  mode = 'practice',
+  mode = "practice",
   savedPayload,
 }: ExerciseProps<UnderstandCodeQuestion>) {
   const C = useThemeColors();
-  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
+  const styles = useMemo(
+    () => ({ ...makeExerciseStyles(C), ...makeStyles(C) }),
+    [C],
+  );
   // An answered attempt is restored as fully explored (the payload only
   // carries the confirmation marker, not per-token detail).
   const [explored, setExplored] = useState<number[]>(() =>
-    savedPayload?.typed === '__understood__' ? question.tokens.map((_, index) => index) : []
+    savedPayload?.typed === "__understood__"
+      ? question.tokens.map((_, index) => index)
+      : [],
   );
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const locked = mode !== 'exam' && result !== null;
+  const locked = mode !== "exam" && result !== null;
 
   const total = question.tokens.length;
   const exploredCount = explored.length;
   const allExplored = exploredCount >= total;
-  const answered = savedPayload?.typed === '__understood__';
-  const activeToken = activeIndex !== null ? question.tokens[activeIndex] : null;
+  const answered = savedPayload?.typed === "__understood__";
+  const activeToken =
+    activeIndex !== null ? question.tokens[activeIndex] : null;
 
   const tapToken = (index: number) => {
     if (locked) return;
@@ -54,7 +60,9 @@ export function UnderstandCodeExercise({
 
       <CodeBlock code={question.code} lineNumbers style={styles.codeSpacing} />
 
-      <Text style={styles.sectionLabel}>Tap a part of the code to inspect it</Text>
+      <Text style={styles.sectionLabel}>
+        Tap a part of the code to inspect it
+      </Text>
       <View style={styles.chipRow}>
         {question.tokens.map((token, index) => {
           const isExplored = explored.includes(index) || locked;
@@ -65,7 +73,10 @@ export function UnderstandCodeExercise({
               disabled={locked}
               accessibilityRole="button"
               accessibilityLabel={`Inspect ${token.text}`}
-              accessibilityState={{ disabled: locked, selected: explored.includes(index) }}
+              accessibilityState={{
+                disabled: locked,
+                selected: explored.includes(index),
+              }}
               style={({ pressed }) => [
                 styles.token,
                 { backgroundColor: isExplored ? C.mint : C.secondaryBlue },
@@ -73,7 +84,12 @@ export function UnderstandCodeExercise({
               ]}
             >
               {({ pressed }) => (
-                <Text style={[styles.tokenText, pressed && !locked ? styles.tokenTextPressed : null]}>
+                <Text
+                  style={[
+                    styles.tokenText,
+                    pressed && !locked ? styles.tokenTextPressed : null,
+                  ]}
+                >
                   {token.text}
                 </Text>
               )}
@@ -98,51 +114,54 @@ export function UnderstandCodeExercise({
 
       {!locked ? (
         <NeoButton
-          label={mode === 'exam' ? examCtaLabel(answered, false) : 'I understand'}
-          icon={mode === 'exam' ? 'save' : 'school'}
+          label={
+            mode === "exam" ? examCtaLabel(answered, false) : "I understand"
+          }
+          icon={mode === "exam" ? "save" : "school"}
           size="lg"
           fullWidth
           disabled={!allExplored}
-          onPress={() => onSubmit({ typed: '__understood__' })}
+          onPress={() => onSubmit({ typed: "__understood__" })}
         />
       ) : null}
     </View>
   );
 }
 
-const makeStyles = (C: Palette) => StyleSheet.create({
-  token: {
-    borderWidth: 2,
-    borderColor: C.navy,
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    minHeight: 44,
-    justifyContent: 'center',
-    backgroundColor: C.secondaryBlue,
-  },
-  tokenPressed: {
-    backgroundColor: C.primary,
-  },
-  tokenText: {
-    fontFamily: FONT.mono,
-    fontSize: 13,
-    color: C.navy,
-  },
-  tokenTextPressed: {
-    color: C.white,
-  },
-  noteHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-  },
-  noteToken: {
-    fontFamily: FONT.monoBold,
-    fontSize: 14,
-    color: C.navy,
-    flexShrink: 1,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    token: {
+      borderWidth: 2,
+      borderColor: C.outline,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 10,
+      paddingVertical: 6,
+      minHeight: 44,
+      justifyContent: "center",
+      backgroundColor: C.secondaryBlue,
+    },
+    tokenPressed: {
+      backgroundColor: C.primary,
+    },
+    tokenText: {
+      fontFamily: FONT.mono,
+      fontSize: 13,
+      color: C.navy,
+    },
+    tokenTextPressed: {
+      color: C.onFill,
+    },
+    noteHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      gap: SPACING.sm,
+    },
+    noteToken: {
+      fontFamily: FONT.monoBold,
+      fontSize: 14,
+      color: C.navy,
+      flexShrink: 1,
+    },
+  });

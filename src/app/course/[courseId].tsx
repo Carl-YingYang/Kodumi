@@ -8,7 +8,7 @@ import { LessonNode, type LessonNodeStatus } from '@/components/cards/LessonNode
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   courseCompletionPercent,

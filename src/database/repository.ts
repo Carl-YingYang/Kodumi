@@ -1,19 +1,19 @@
-import type { SQLiteDatabase } from 'expo-sqlite';
+import type { SQLiteDatabase } from "expo-sqlite";
 
+import type { ThemeMode } from "@/constants/theme";
 import {
-  AppState,
-  AudioPrefs,
-  CompanionId,
-  CourseProgressState,
-  ExamKind,
-  RecentActivityItem,
-  AUDIO_DEFAULTS,
-} from '@/types';
-import type { ThemeMode } from '@/constants/theme';
-import { addDays, localDateStr, lastNDays } from '@/utils/date';
-import { getDb } from './database';
+    AppState,
+    AUDIO_DEFAULTS,
+    AudioPrefs,
+    CompanionId,
+    CourseProgressState,
+    ExamKind,
+    RecentActivityItem,
+} from "@/types";
+import { addDays, lastNDays, localDateStr } from "@/utils/date";
+import { getDb } from "./database";
 
-const PERMANENT_PYTHON_COURSE = 'python-foundations';
+const PERMANENT_PYTHON_COURSE = "python-foundations";
 
 interface ProfileRow {
   total_xp: number;
@@ -42,21 +42,22 @@ export async function loadState(): Promise<AppState> {
   const profile = await db.getFirstAsync<ProfileRow>(
     `SELECT total_xp, streak, last_learn_date, selected_companion, daily_goal_xp,
             last_course_id, last_lesson_id
-     FROM profile WHERE id = 1`
+     FROM profile WHERE id = 1`,
   );
-  if (!profile) throw new Error('Profile row missing');
+  if (!profile) throw new Error("Profile row missing");
 
   const today = localDateStr();
   const week = await db.getAllAsync<{ date: string; xp: number }>(
-    'SELECT date, xp FROM daily_progress WHERE date >= ? ORDER BY date ASC',
-    [addDays(today, -6)]
+    "SELECT date, xp FROM daily_progress WHERE date >= ? ORDER BY date ASC",
+    [addDays(today, -6)],
   );
-  const achievements = await db.getAllAsync<{ achievement_id: string; unlocked_at: string }>(
-    'SELECT achievement_id, unlocked_at FROM achievements'
-  );
+  const achievements = await db.getAllAsync<{
+    achievement_id: string;
+    unlocked_at: string;
+  }>("SELECT achievement_id, unlocked_at FROM achievements");
 
   const tutorialDone = await db.getFirstAsync<{ value: string }>(
-    "SELECT value FROM settings WHERE key = 'tutorial_done'"
+    "SELECT value FROM settings WHERE key = 'tutorial_done'",
   );
 
   // Course-scoped progress
@@ -65,35 +66,48 @@ export async function loadState(): Promise<AppState> {
     xp: number;
     time_spent_sec: number;
     last_activity_at: string | null;
-  }>('SELECT course_id, xp, time_spent_sec, last_activity_at FROM course_progress');
-  const lessons = await db.getAllAsync<{ course_id: string; lesson_id: string }>(
-    'SELECT course_id, lesson_id FROM completed_lessons'
+  }>(
+    "SELECT course_id, xp, time_spent_sec, last_activity_at FROM course_progress",
   );
-  const questions = await db.getAllAsync<{ course_id: string; question_id: string }>(
-    'SELECT course_id, question_id FROM completed_questions'
-  );
+  const lessons = await db.getAllAsync<{
+    course_id: string;
+    lesson_id: string;
+  }>("SELECT course_id, lesson_id FROM completed_lessons");
+  const questions = await db.getAllAsync<{
+    course_id: string;
+    question_id: string;
+  }>("SELECT course_id, question_id FROM completed_questions");
   const testOut = await db.getAllAsync<{
     course_id: string;
     scope_type: string;
     scope_id: string;
-  }>('SELECT course_id, scope_type, scope_id FROM test_out_records');
+  }>("SELECT course_id, scope_type, scope_id FROM test_out_records");
   const examRows = await db.getAllAsync<ExamAttemptRow>(
-    'SELECT id, course_id, exam_id, kind, score, passed, submitted, started_at FROM exam_attempts WHERE submitted = 1'
+    "SELECT id, course_id, exam_id, kind, score, passed, submitted, started_at FROM exam_attempts WHERE submitted = 1",
   );
   const timeRows = await db.getAllAsync<{ course_id: string; sec: number }>(
-    `SELECT course_id, SUM(duration_sec) as sec FROM lesson_attempts GROUP BY course_id`
+    `SELECT course_id, SUM(duration_sec) as sec FROM lesson_attempts GROUP BY course_id`,
   );
   const examTimeRows = await db.getAllAsync<{ course_id: string; sec: number }>(
-    `SELECT course_id, SUM(duration_sec) as sec FROM exam_attempts WHERE submitted = 1 GROUP BY course_id`
+    `SELECT course_id, SUM(duration_sec) as sec FROM exam_attempts WHERE submitted = 1 GROUP BY course_id`,
   );
 
   const weekMap = new Map(week.map((w) => [w.date, w.xp]));
   const streakAlive =
-    profile.last_learn_date === today || profile.last_learn_date === addDays(today, -1);
-  const knownCompanions: CompanionId[] = ['nimbus', 'mochi', 'ember', 'moss', 'orbit'];
-  const selected = knownCompanions.includes(profile.selected_companion as CompanionId)
+    profile.last_learn_date === today ||
+    profile.last_learn_date === addDays(today, -1);
+  const knownCompanions: CompanionId[] = [
+    "nimbus",
+    "mochi",
+    "ember",
+    "moss",
+    "orbit",
+  ];
+  const selected = knownCompanions.includes(
+    profile.selected_companion as CompanionId,
+  )
     ? (profile.selected_companion as CompanionId)
-    : 'nimbus';
+    : "nimbus";
 
   // Assemble per-course progress, seeded with the permanent Python course so a
   // fresh install still shows the course library correctly.
@@ -121,11 +135,13 @@ export async function loadState(): Promise<AppState> {
     c.timeSpentSec = row.time_spent_sec ?? 0;
     c.lastActivityAt = row.last_activity_at;
   }
-  for (const row of lessons) ensureCourse(row.course_id).completedLessonIds.push(row.lesson_id);
-  for (const row of questions) ensureCourse(row.course_id).completedQuestionIds.push(row.question_id);
+  for (const row of lessons)
+    ensureCourse(row.course_id).completedLessonIds.push(row.lesson_id);
+  for (const row of questions)
+    ensureCourse(row.course_id).completedQuestionIds.push(row.question_id);
   for (const row of testOut) {
     ensureCourse(row.course_id).testedOut.push({
-      scopeType: row.scope_type === 'module' ? 'module' : 'lesson',
+      scopeType: row.scope_type === "module" ? "module" : "lesson",
       scopeId: row.scope_id,
     });
   }
@@ -162,10 +178,13 @@ export async function loadState(): Promise<AppState> {
     selectedCompanion: selected,
     lastCourseId: profile.last_course_id ?? null,
     lastLessonId: profile.last_lesson_id ?? null,
-    achievements: achievements.map((r) => ({ id: r.achievement_id, unlockedAt: r.unlocked_at })),
+    achievements: achievements.map((r) => ({
+      id: r.achievement_id,
+      unlockedAt: r.unlocked_at,
+    })),
     week: lastNDays(7).map((d) => ({ date: d, xp: weekMap.get(d) ?? 0 })),
     courses,
-    tutorialDone: tutorialDone?.value === '1',
+    tutorialDone: tutorialDone?.value === "1",
   };
 }
 
@@ -186,17 +205,24 @@ export async function addXp(xp: number): Promise<void> {
 async function addXpInner(db: SQLiteDatabase, xp: number): Promise<void> {
   if (xp <= 0) return;
   const today = localDateStr();
-  const row = await db.getFirstAsync<{ streak: number; last_learn_date: string | null }>(
-    'SELECT streak, last_learn_date FROM profile WHERE id = 1'
-  );
+  const row = await db.getFirstAsync<{
+    streak: number;
+    last_learn_date: string | null;
+  }>("SELECT streak, last_learn_date FROM profile WHERE id = 1");
   if (row && row.last_learn_date !== today) {
-    const streak = row.last_learn_date === addDays(today, -1) ? row.streak + 1 : 1;
-    await db.runAsync('UPDATE profile SET streak = ?, last_learn_date = ? WHERE id = 1', [streak, today]);
+    const streak =
+      row.last_learn_date === addDays(today, -1) ? row.streak + 1 : 1;
+    await db.runAsync(
+      "UPDATE profile SET streak = ?, last_learn_date = ? WHERE id = 1",
+      [streak, today],
+    );
   }
-  await db.runAsync('UPDATE profile SET total_xp = total_xp + ? WHERE id = 1', [xp]);
+  await db.runAsync("UPDATE profile SET total_xp = total_xp + ? WHERE id = 1", [
+    xp,
+  ]);
   await db.runAsync(
-    'INSERT INTO daily_progress (date, xp) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET xp = xp + excluded.xp',
-    [today, xp]
+    "INSERT INTO daily_progress (date, xp) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET xp = xp + excluded.xp",
+    [today, xp],
   );
 }
 
@@ -209,13 +235,13 @@ export async function recordQuestionResult(
   courseId: string,
   questionId: string,
   lessonId: string,
-  xp: number
+  xp: number,
 ): Promise<void> {
   const db = getDb();
   await db.withTransactionAsync(async () => {
     await db.runAsync(
-      'INSERT OR IGNORE INTO completed_questions (question_id, lesson_id, course_id) VALUES (?, ?, ?)',
-      [questionId, lessonId, courseId]
+      "INSERT OR IGNORE INTO completed_questions (question_id, lesson_id, course_id) VALUES (?, ?, ?)",
+      [questionId, lessonId, courseId],
     );
     if (xp > 0) {
       await addXpInner(db, xp);
@@ -228,11 +254,14 @@ export async function recordQuestionResult(
 export async function grantBonusOnce(bonusId: string): Promise<boolean> {
   const db = getDb();
   const existing = await db.getFirstAsync<{ bonus_id: string }>(
-    'SELECT bonus_id FROM granted_bonuses WHERE bonus_id = ?',
-    [bonusId]
+    "SELECT bonus_id FROM granted_bonuses WHERE bonus_id = ?",
+    [bonusId],
   );
   if (existing) return false;
-  await db.runAsync('INSERT OR IGNORE INTO granted_bonuses (bonus_id) VALUES (?)', [bonusId]);
+  await db.runAsync(
+    "INSERT OR IGNORE INTO granted_bonuses (bonus_id) VALUES (?)",
+    [bonusId],
+  );
   return true;
 }
 
@@ -247,14 +276,14 @@ export async function markLessonCompleted(
   moduleId: string,
   xpEarned: number,
   correctCount: number,
-  totalQuestions: number
+  totalQuestions: number,
 ): Promise<boolean> {
   const db = getDb();
   let isNew = false;
   await db.withTransactionAsync(async () => {
     const existing = await db.getFirstAsync<{ lesson_id: string }>(
-      'SELECT lesson_id FROM completed_lessons WHERE lesson_id = ?',
-      [lessonId]
+      "SELECT lesson_id FROM completed_lessons WHERE lesson_id = ?",
+      [lessonId],
     );
     if (existing) return;
     isNew = true;
@@ -262,17 +291,21 @@ export async function markLessonCompleted(
       `INSERT INTO completed_lessons
          (lesson_id, module_id, course_id, xp_earned, correct_count, total_questions)
        VALUES (?, ?, ?, ?, ?, ?)`,
-      [lessonId, moduleId, courseId, xpEarned, correctCount, totalQuestions]
+      [lessonId, moduleId, courseId, xpEarned, correctCount, totalQuestions],
     );
     await db.runAsync(
-      'UPDATE daily_progress SET lessons_done = lessons_done + 1 WHERE date = ?',
-      [localDateStr()]
+      "UPDATE daily_progress SET lessons_done = lessons_done + 1 WHERE date = ?",
+      [localDateStr()],
     );
   });
   return isNew;
 }
 
-async function addCourseXpInner(db: SQLiteDatabase, courseId: string, xp: number): Promise<void> {
+async function addCourseXpInner(
+  db: SQLiteDatabase,
+  courseId: string,
+  xp: number,
+): Promise<void> {
   if (xp <= 0) return;
   const now = new Date().toISOString();
   await db.runAsync(
@@ -281,28 +314,34 @@ async function addCourseXpInner(db: SQLiteDatabase, courseId: string, xp: number
      ON CONFLICT(course_id) DO UPDATE SET
        xp = xp + excluded.xp,
        last_activity_at = excluded.last_activity_at`,
-    [courseId, xp, now]
+    [courseId, xp, now],
   );
 }
 
 /** Adds active learning seconds to a course (real elapsed time only). */
-export async function addCourseTime(courseId: string, seconds: number): Promise<void> {
+export async function addCourseTime(
+  courseId: string,
+  seconds: number,
+): Promise<void> {
   if (seconds <= 0) return;
   const db = getDb();
   await db.runAsync(
     `INSERT INTO course_progress (course_id, time_spent_sec)
      VALUES (?, ?)
      ON CONFLICT(course_id) DO UPDATE SET time_spent_sec = time_spent_sec + excluded.time_spent_sec`,
-    [courseId, Math.round(seconds)]
+    [courseId, Math.round(seconds)],
   );
 }
 
-export async function setLastActive(courseId: string, lessonId: string | null): Promise<void> {
+export async function setLastActive(
+  courseId: string,
+  lessonId: string | null,
+): Promise<void> {
   const db = getDb();
-  await db.runAsync('UPDATE profile SET last_course_id = ?, last_lesson_id = ? WHERE id = 1', [
-    courseId,
-    lessonId,
-  ]);
+  await db.runAsync(
+    "UPDATE profile SET last_course_id = ?, last_lesson_id = ? WHERE id = 1",
+    [courseId, lessonId],
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -311,13 +350,17 @@ export async function setLastActive(courseId: string, lessonId: string | null): 
 
 export async function setSelectedCompanion(id: CompanionId): Promise<void> {
   const db = getDb();
-  await db.runAsync('UPDATE profile SET selected_companion = ? WHERE id = 1', [id]);
+  await db.runAsync("UPDATE profile SET selected_companion = ? WHERE id = 1", [
+    id,
+  ]);
 }
 
 export async function setDailyGoalXp(value: number): Promise<void> {
   const clamped = Math.max(10, Math.min(200, Math.round(value)));
   const db = getDb();
-  await db.runAsync('UPDATE profile SET daily_goal_xp = ? WHERE id = 1', [clamped]);
+  await db.runAsync("UPDATE profile SET daily_goal_xp = ? WHERE id = 1", [
+    clamped,
+  ]);
 }
 
 export async function unlockAchievements(ids: string[]): Promise<void> {
@@ -325,7 +368,10 @@ export async function unlockAchievements(ids: string[]): Promise<void> {
   const db = getDb();
   await db.withTransactionAsync(async () => {
     for (const id of ids) {
-      await db.runAsync('INSERT OR IGNORE INTO achievements (achievement_id) VALUES (?)', [id]);
+      await db.runAsync(
+        "INSERT OR IGNORE INTO achievements (achievement_id) VALUES (?)",
+        [id],
+      );
     }
   });
 }
@@ -338,17 +384,17 @@ export async function unlockAchievements(ids: string[]): Promise<void> {
 export async function getAppearanceMode(): Promise<ThemeMode> {
   const db = getDb();
   const row = await db.getFirstAsync<{ value: string }>(
-    "SELECT value FROM settings WHERE key = 'appearance_mode'"
+    "SELECT value FROM settings WHERE key = 'appearance_mode'",
   );
-  return row?.value === 'dark' || row?.value === 'light' ? row.value : 'system';
+  return row?.value === "dark" || row?.value === "light" ? row.value : "system";
 }
 
 export async function saveAppearanceMode(mode: ThemeMode): Promise<void> {
   const db = getDb();
   await db.runAsync(
     "INSERT INTO settings (key, value) VALUES ('appearance_mode', ?) " +
-      'ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-    [mode]
+      "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    [mode],
   );
 }
 
@@ -360,17 +406,17 @@ export async function saveAppearanceMode(mode: ThemeMode): Promise<void> {
 export async function getTutorialDone(): Promise<boolean> {
   const db = getDb();
   const row = await db.getFirstAsync<{ value: string }>(
-    "SELECT value FROM settings WHERE key = 'tutorial_done'"
+    "SELECT value FROM settings WHERE key = 'tutorial_done'",
   );
-  return row?.value === '1';
+  return row?.value === "1";
 }
 
 export async function saveTutorialDone(done: boolean): Promise<void> {
   const db = getDb();
   await db.runAsync(
     "INSERT INTO settings (key, value) VALUES ('tutorial_done', ?) " +
-      'ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-    [done ? '1' : '0']
+      "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    [done ? "1" : "0"],
   );
 }
 
@@ -381,7 +427,7 @@ export async function saveTutorialDone(done: boolean): Promise<void> {
 export async function getAudioPrefs(): Promise<AudioPrefs> {
   const db = getDb();
   const rows = await db.getAllAsync<{ key: string; value: string }>(
-    "SELECT key, value FROM settings WHERE key LIKE 'audio_%'"
+    "SELECT key, value FROM settings WHERE key LIKE 'audio_%'",
   );
   const map = new Map(rows.map((r) => [r.key, r.value]));
   const num = (key: string, fallback: number) => {
@@ -391,31 +437,37 @@ export async function getAudioPrefs(): Promise<AudioPrefs> {
   };
   const flag = (key: string, fallback: boolean) => {
     const raw = map.get(key);
-    return raw === undefined ? fallback : raw === '1';
+    return raw === undefined ? fallback : raw === "1";
   };
   return {
-    bgmEnabled: flag('audio_bgm_enabled', AUDIO_DEFAULTS.bgmEnabled),
-    bgmVolume: Math.max(0, Math.min(1, num('audio_bgm_volume', AUDIO_DEFAULTS.bgmVolume))),
-    sfxEnabled: flag('audio_sfx_enabled', AUDIO_DEFAULTS.sfxEnabled),
-    sfxVolume: Math.max(0, Math.min(1, num('audio_sfx_volume', AUDIO_DEFAULTS.sfxVolume))),
-    masterMuted: flag('audio_master_muted', AUDIO_DEFAULTS.masterMuted),
+    bgmEnabled: flag("audio_bgm_enabled", AUDIO_DEFAULTS.bgmEnabled),
+    bgmVolume: Math.max(
+      0,
+      Math.min(1, num("audio_bgm_volume", AUDIO_DEFAULTS.bgmVolume)),
+    ),
+    sfxEnabled: flag("audio_sfx_enabled", AUDIO_DEFAULTS.sfxEnabled),
+    sfxVolume: Math.max(
+      0,
+      Math.min(1, num("audio_sfx_volume", AUDIO_DEFAULTS.sfxVolume)),
+    ),
+    masterMuted: flag("audio_master_muted", AUDIO_DEFAULTS.masterMuted),
   };
 }
 
 export async function saveAudioPrefs(prefs: AudioPrefs): Promise<void> {
   const db = getDb();
   const entries: [string, string][] = [
-    ['audio_bgm_enabled', prefs.bgmEnabled ? '1' : '0'],
-    ['audio_bgm_volume', String(prefs.bgmVolume)],
-    ['audio_sfx_enabled', prefs.sfxEnabled ? '1' : '0'],
-    ['audio_sfx_volume', String(prefs.sfxVolume)],
-    ['audio_master_muted', prefs.masterMuted ? '1' : '0'],
+    ["audio_bgm_enabled", prefs.bgmEnabled ? "1" : "0"],
+    ["audio_bgm_volume", String(prefs.bgmVolume)],
+    ["audio_sfx_enabled", prefs.sfxEnabled ? "1" : "0"],
+    ["audio_sfx_volume", String(prefs.sfxVolume)],
+    ["audio_master_muted", prefs.masterMuted ? "1" : "0"],
   ];
   await db.withTransactionAsync(async () => {
     for (const [key, value] of entries) {
       await db.runAsync(
-        'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-        [key, value]
+        "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        [key, value],
       );
     }
   });
@@ -428,8 +480,8 @@ export async function saveAudioPrefs(prefs: AudioPrefs): Promise<void> {
 export async function getActiveSession<T>(key: string): Promise<T | null> {
   const db = getDb();
   const row = await db.getFirstAsync<{ payload: string }>(
-    'SELECT payload FROM active_sessions WHERE key = ?',
-    [key]
+    "SELECT payload FROM active_sessions WHERE key = ?",
+    [key],
   );
   if (!row) return null;
   try {
@@ -439,19 +491,22 @@ export async function getActiveSession<T>(key: string): Promise<T | null> {
   }
 }
 
-export async function saveActiveSession(key: string, payload: unknown): Promise<void> {
+export async function saveActiveSession(
+  key: string,
+  payload: unknown,
+): Promise<void> {
   const db = getDb();
   await db.runAsync(
     `INSERT INTO active_sessions (key, payload, updated_at)
      VALUES (?, ?, CURRENT_TIMESTAMP)
      ON CONFLICT(key) DO UPDATE SET payload = excluded.payload, updated_at = CURRENT_TIMESTAMP`,
-    [key, JSON.stringify(payload)]
+    [key, JSON.stringify(payload)],
   );
 }
 
 export async function clearActiveSession(key: string): Promise<void> {
   const db = getDb();
-  await db.runAsync('DELETE FROM active_sessions WHERE key = ?', [key]);
+  await db.runAsync("DELETE FROM active_sessions WHERE key = ?", [key]);
 }
 
 // ---------------------------------------------------------------------------
@@ -474,11 +529,14 @@ export interface LessonAttemptRecord {
   corrected: number;
 }
 
-export async function startLessonAttempt(courseId: string, lessonId: string): Promise<number> {
+export async function startLessonAttempt(
+  courseId: string,
+  lessonId: string,
+): Promise<number> {
   const db = getDb();
   const result = await db.runAsync(
     `INSERT INTO lesson_attempts (course_id, lesson_id, started_at) VALUES (?, ?, ?)`,
-    [courseId, lessonId, new Date().toISOString()]
+    [courseId, lessonId, new Date().toISOString()],
   );
   return result.lastInsertRowId;
 }
@@ -493,7 +551,7 @@ export async function finishLessonAttempt(
     accuracy: number;
     xpEarned: number;
     mistakes: { questionId: string }[];
-  }
+  },
 ): Promise<void> {
   const db = getDb();
   await db.runAsync(
@@ -511,19 +569,25 @@ export async function finishLessonAttempt(
       data.xpEarned,
       JSON.stringify(data.mistakes),
       attemptId,
-    ]
+    ],
   );
 }
 
 /** Records how many of the lesson's mistakes were later fixed (no XP impact). */
-export async function recordCorrectionOutcome(attemptId: number, corrected: number): Promise<void> {
+export async function recordCorrectionOutcome(
+  attemptId: number,
+  corrected: number,
+): Promise<void> {
   const db = getDb();
-  await db.runAsync('UPDATE lesson_attempts SET corrected = ? WHERE id = ?', [corrected, attemptId]);
+  await db.runAsync("UPDATE lesson_attempts SET corrected = ? WHERE id = ?", [
+    corrected,
+    attemptId,
+  ]);
 }
 
 export async function latestLessonAttempt(
   courseId: string,
-  lessonId: string
+  lessonId: string,
 ): Promise<LessonAttemptRecord | null> {
   const db = getDb();
   const row = await db.getFirstAsync<{
@@ -541,8 +605,8 @@ export async function latestLessonAttempt(
     mistakes_json: string;
     corrected: number;
   }>(
-    'SELECT * FROM lesson_attempts WHERE course_id = ? AND lesson_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 1',
-    [courseId, lessonId]
+    "SELECT * FROM lesson_attempts WHERE course_id = ? AND lesson_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 1",
+    [courseId, lessonId],
   );
   if (!row) return null;
   let mistakes: { questionId: string }[] = [];
@@ -577,20 +641,32 @@ export async function createExamAttempt(
   examId: string,
   kind: ExamKind,
   seed: string,
-  questionIds: string[]
+  questionIds: string[],
 ): Promise<number> {
   const db = getDb();
   const result = await db.runAsync(
     `INSERT INTO exam_attempts (course_id, exam_id, kind, seed, question_ids, started_at)
      VALUES (?, ?, ?, ?, ?, ?)`,
-    [courseId, examId, kind, seed, JSON.stringify(questionIds), new Date().toISOString()]
+    [
+      courseId,
+      examId,
+      kind,
+      seed,
+      JSON.stringify(questionIds),
+      new Date().toISOString(),
+    ],
   );
   return result.lastInsertRowId;
 }
 
 export async function finishExamAttempt(
   attemptId: number,
-  data: { answers: Record<string, { correct: boolean }>; score: number; passed: boolean; durationSec: number }
+  data: {
+    answers: Record<string, { correct: boolean }>;
+    score: number;
+    passed: boolean;
+    durationSec: number;
+  },
 ): Promise<void> {
   const db = getDb();
   await db.runAsync(
@@ -604,16 +680,19 @@ export async function finishExamAttempt(
       data.score,
       data.passed ? 1 : 0,
       attemptId,
-    ]
+    ],
   );
 }
 
 /** All submitted attempts for one exam id (for review history). */
-export async function examAttemptsFor(courseId: string, examId: string): Promise<ExamAttemptRow[]> {
+export async function examAttemptsFor(
+  courseId: string,
+  examId: string,
+): Promise<ExamAttemptRow[]> {
   const db = getDb();
   return db.getAllAsync<ExamAttemptRow>(
-    'SELECT id, course_id, exam_id, kind, score, passed, submitted, started_at FROM exam_attempts WHERE course_id = ? AND exam_id = ? AND submitted = 1 ORDER BY id DESC',
-    [courseId, examId]
+    "SELECT id, course_id, exam_id, kind, score, passed, submitted, started_at FROM exam_attempts WHERE course_id = ? AND exam_id = ? AND submitted = 1 ORDER BY id DESC",
+    [courseId, examId],
   );
 }
 
@@ -623,16 +702,16 @@ export async function examAttemptsFor(courseId: string, examId: string): Promise
 
 export async function recordTestOut(
   courseId: string,
-  scopeType: 'lesson' | 'module',
+  scopeType: "lesson" | "module",
   scopeId: string,
-  score: number
+  score: number,
 ): Promise<void> {
   const db = getDb();
   await db.runAsync(
     `INSERT INTO test_out_records (course_id, scope_type, scope_id, score)
      VALUES (?, ?, ?, ?)
      ON CONFLICT(course_id, scope_type, scope_id) DO NOTHING`,
-    [courseId, scopeType, scopeId, score]
+    [courseId, scopeType, scopeId, score],
   );
 }
 
@@ -640,7 +719,9 @@ export async function recordTestOut(
 // Recent activity (Progress screen)
 // ---------------------------------------------------------------------------
 
-export async function loadRecentActivity(courseTitle: (courseId: string) => string): Promise<RecentActivityItem[]> {
+export async function loadRecentActivity(
+  courseTitle: (courseId: string) => string,
+): Promise<RecentActivityItem[]> {
   const db = getDb();
   const lessonRows = await db.getAllAsync<{
     id: number;
@@ -649,7 +730,7 @@ export async function loadRecentActivity(courseTitle: (courseId: string) => stri
     accuracy: number;
     started_at: string;
   }>(
-    'SELECT id, course_id, lesson_id, accuracy, started_at FROM lesson_attempts WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 12'
+    "SELECT id, course_id, lesson_id, accuracy, started_at FROM lesson_attempts WHERE finished_at IS NOT NULL ORDER BY id DESC LIMIT 12",
   );
   const examRows = await db.getAllAsync<{
     id: number;
@@ -659,13 +740,13 @@ export async function loadRecentActivity(courseTitle: (courseId: string) => stri
     score: number;
     started_at: string;
   }>(
-    'SELECT id, course_id, exam_id, kind, score, started_at FROM exam_attempts WHERE submitted = 1 ORDER BY id DESC LIMIT 12'
+    "SELECT id, course_id, exam_id, kind, score, started_at FROM exam_attempts WHERE submitted = 1 ORDER BY id DESC LIMIT 12",
   );
 
   const items: (RecentActivityItem & { at: string })[] = [];
   for (const r of lessonRows) {
     items.push({
-      kind: 'lesson',
+      kind: "lesson",
       refId: r.lesson_id,
       title: r.lesson_id,
       score: Math.round(r.accuracy),
@@ -674,7 +755,12 @@ export async function loadRecentActivity(courseTitle: (courseId: string) => stri
   }
   for (const r of examRows) {
     items.push({
-      kind: r.kind === 'module' ? 'module_exam' : r.kind === 'course' ? 'course_exam' : 'diagnostic',
+      kind:
+        r.kind === "module"
+          ? "module_exam"
+          : r.kind === "course"
+            ? "course_exam"
+            : "diagnostic",
       refId: r.exam_id,
       title: `${courseTitle(r.course_id)} ${r.exam_id}`,
       score: Math.round(r.score),
@@ -692,18 +778,20 @@ export async function loadRecentActivity(courseTitle: (courseId: string) => stri
 export async function resetAllProgress(): Promise<void> {
   const db = getDb();
   await db.withTransactionAsync(async () => {
-    await db.runAsync('DELETE FROM daily_progress');
-    await db.runAsync('DELETE FROM completed_questions');
-    await db.runAsync('DELETE FROM completed_lessons');
-    await db.runAsync('DELETE FROM granted_bonuses');
-    await db.runAsync('DELETE FROM achievements');
-    await db.runAsync('DELETE FROM lesson_attempts');
-    await db.runAsync('DELETE FROM exam_attempts');
-    await db.runAsync('DELETE FROM test_out_records');
-    await db.runAsync('DELETE FROM active_sessions');
+    await db.runAsync("DELETE FROM daily_progress");
+    await db.runAsync("DELETE FROM completed_questions");
+    await db.runAsync("DELETE FROM completed_lessons");
+    await db.runAsync("DELETE FROM granted_bonuses");
+    await db.runAsync("DELETE FROM achievements");
+    await db.runAsync("DELETE FROM lesson_attempts");
+    await db.runAsync("DELETE FROM exam_attempts");
+    await db.runAsync("DELETE FROM test_out_records");
+    await db.runAsync("DELETE FROM active_sessions");
     await db.runAsync(
-      'UPDATE profile SET total_xp = 0, streak = 0, last_learn_date = NULL, daily_goal_xp = 30, last_course_id = NULL, last_lesson_id = NULL WHERE id = 1'
+      "UPDATE profile SET total_xp = 0, streak = 0, last_learn_date = NULL, daily_goal_xp = 30, last_course_id = NULL, last_lesson_id = NULL WHERE id = 1",
     );
-    await db.runAsync('UPDATE course_progress SET xp = 0, time_spent_sec = 0, last_activity_at = NULL');
+    await db.runAsync(
+      "UPDATE course_progress SET xp = 0, time_spent_sec = 0, last_activity_at = NULL",
+    );
   });
 }

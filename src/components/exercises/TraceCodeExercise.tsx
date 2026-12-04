@@ -7,36 +7,44 @@
  * walk submits the exercise (practice) or saves the answer (exam).
  */
 
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 
-import { CodeBlock } from '@/components/ui/CodeBlock';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoCard } from '@/components/ui/primitives';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
-import type { TraceCodeQuestion } from '@/types';
+import { CodeBlock } from "@/components/ui/CodeBlock";
+import { NeoButton } from "@/components/ui/NeoButton";
+import { NeoCard } from "@/components/ui/primitives";
+import { FONT, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { TraceCodeQuestion } from "@/types";
 
-import { examCtaLabel, STEP_LABEL, makeExerciseStyles, type ExerciseProps } from './shared';
+import {
+    examCtaLabel,
+    makeExerciseStyles,
+    STEP_LABEL,
+    type ExerciseProps,
+} from "./shared";
 
 export function TraceCodeExercise({
   question,
   onSubmit,
   result,
-  mode = 'practice',
+  mode = "practice",
   savedPayload,
 }: ExerciseProps<TraceCodeQuestion>) {
   const C = useThemeColors();
-  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
+  const styles = useMemo(
+    () => ({ ...makeExerciseStyles(C), ...makeStyles(C) }),
+    [C],
+  );
   const steps = question.steps;
   const totalSteps = steps.length;
   // A traced attempt is restored parked on the final step.
   const [stepIndex, setStepIndex] = useState(() =>
-    savedPayload?.typed === '__traced__' && totalSteps > 0 ? totalSteps - 1 : 0
+    savedPayload?.typed === "__traced__" && totalSteps > 0 ? totalSteps - 1 : 0,
   );
-  const locked = mode !== 'exam' && result !== null;
+  const locked = mode !== "exam" && result !== null;
 
-  const answered = savedPayload?.typed === '__traced__';
+  const answered = savedPayload?.typed === "__traced__";
   const safeIndex = totalSteps > 0 ? Math.min(stepIndex, totalSteps - 1) : 0;
   const step = totalSteps > 0 ? steps[safeIndex] : null;
   const atLast = totalSteps > 0 && safeIndex >= totalSteps - 1;
@@ -88,7 +96,9 @@ export function TraceCodeExercise({
             <Text style={styles.noteText}>{step.explanation}</Text>
           </NeoCard>
 
-          <Text style={styles.stepLabel}>{STEP_LABEL(safeIndex + 1, totalSteps)}</Text>
+          <Text style={styles.stepLabel}>
+            {STEP_LABEL(safeIndex + 1, totalSteps)}
+          </Text>
 
           {!locked ? (
             <View style={styles.controlsRow}>
@@ -109,9 +119,13 @@ export function TraceCodeExercise({
               />
               {atLast ? (
                 <NeoButton
-                  label={mode === 'exam' ? examCtaLabel(answered, false) : 'Finish tracing'}
-                  icon={mode === 'exam' ? 'save' : 'checkmark'}
-                  onPress={() => onSubmit({ typed: '__traced__' })}
+                  label={
+                    mode === "exam"
+                      ? examCtaLabel(answered, false)
+                      : "Finish tracing"
+                  }
+                  icon={mode === "exam" ? "save" : "checkmark"}
+                  onPress={() => onSubmit({ typed: "__traced__" })}
                   style={styles.controlButton}
                 />
               ) : (
@@ -120,7 +134,9 @@ export function TraceCodeExercise({
                   icon="chevron-forward"
                   variant="secondary"
                   disabled={atLast}
-                  onPress={() => setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1))}
+                  onPress={() =>
+                    setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1))
+                  }
                   style={styles.controlButton}
                 />
               )}
@@ -134,38 +150,39 @@ export function TraceCodeExercise({
   );
 }
 
-const makeStyles = (C: Palette) => StyleSheet.create({
-  variableList: {
-    gap: SPACING.sm,
-  },
-  variableRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-  },
-  variableEquals: {
-    fontFamily: FONT.mono,
-    fontSize: 13.5,
-    color: C.navy,
-  },
-  variableValue: {
-    backgroundColor: C.codeBg,
-    borderWidth: 2,
-    borderColor: C.navy,
-    borderRadius: 6,
-    padding: 6,
-    flexShrink: 1,
-  },
-  outputText: {
-    fontFamily: FONT.mono,
-    fontSize: 13.5,
-    lineHeight: 21,
-    color: C.navy,
-  },
-  stepLabel: {
-    fontFamily: FONT.extrabold,
-    fontSize: 16,
-    color: C.navy,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    variableList: {
+      gap: SPACING.sm,
+    },
+    variableRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      flexWrap: "wrap",
+      gap: SPACING.sm,
+    },
+    variableEquals: {
+      fontFamily: FONT.mono,
+      fontSize: 13.5,
+      color: C.navy,
+    },
+    variableValue: {
+      backgroundColor: C.codeBg,
+      borderWidth: 2,
+      borderColor: C.outline,
+      borderRadius: 6,
+      padding: 6,
+      flexShrink: 1,
+    },
+    outputText: {
+      fontFamily: FONT.mono,
+      fontSize: 13.5,
+      lineHeight: 21,
+      color: C.navy,
+    },
+    stepLabel: {
+      fontFamily: FONT.extrabold,
+      fontSize: 16,
+      color: C.navy,
+    },
+  });

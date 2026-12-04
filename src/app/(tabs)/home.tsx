@@ -7,7 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
 import { useTheme } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import {
@@ -76,38 +76,46 @@ export default function HomeScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      {/* Header */}
-      <View style={styles.header}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.appName}>Kodumi</Text>
-          <Text style={styles.appTag}>Learn to code with pixel friends</Text>
+      {/* Header: brand + actions on one row, stat chips on their own row */}
+      <View style={styles.headerBlock}>
+        <View style={styles.headerTop}>
+          <View style={styles.brand}>
+            <Text style={styles.appName} numberOfLines={1}>
+              Kodumi
+            </Text>
+            <Text style={styles.appTag} numberOfLines={2}>
+              Learn to code with pixel friends
+            </Text>
+          </View>
+          <View style={styles.headerActions}>
+            <Pressable
+              onPress={toggleDark}
+              accessibilityRole="button"
+              accessibilityLabel={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              accessibilityState={{ selected: resolved === 'dark' }}
+              hitSlop={8}
+              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
+            >
+              <Ionicons
+                name={resolved === 'dark' ? 'sunny' : 'moon'}
+                size={21}
+                color={C.navy}
+              />
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/settings')}
+              accessibilityRole="button"
+              accessibilityLabel="Open settings"
+              hitSlop={8}
+              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
+            >
+              <Ionicons name="settings" size={22} color={C.navy} />
+            </Pressable>
+          </View>
         </View>
-        <View style={styles.headerRight}>
+        <View style={styles.statRow}>
           <Chip label={`${state.totalXp} XP`} icon="flash" bg={C.yellow} />
           <Chip label={`${state.streak} day${state.streak === 1 ? '' : 's'}`} icon="flame" bg={C.coral} />
-          <Pressable
-            onPress={toggleDark}
-            accessibilityRole="button"
-            accessibilityLabel={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            accessibilityState={{ selected: resolved === 'dark' }}
-            hitSlop={8}
-            style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-          >
-            <Ionicons
-              name={resolved === 'dark' ? 'sunny' : 'moon'}
-              size={21}
-              color={C.navy}
-            />
-          </Pressable>
-          <Pressable
-            onPress={() => router.push('/settings')}
-            accessibilityRole="button"
-            accessibilityLabel="Open settings"
-            hitSlop={8}
-            style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-          >
-            <Ionicons name="settings" size={22} color={C.navy} />
-          </Pressable>
         </View>
       </View>
 
@@ -115,10 +123,10 @@ export default function HomeScreen() {
       <NeoCard bg={C.lavender} style={styles.heroCard}>
         <CharacterStage companion={companion} size="hero" style={{ flex: 1 }} />
         <View style={styles.bubbleWrap}>
-          <View style={[styles.bubble, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.navy }]}>
+          <View style={[styles.bubble, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
             <Text style={[styles.bubbleText, { color: C.navy }]}>{tip}</Text>
           </View>
-          <View style={[styles.bubbleTail, { backgroundColor: C.surface, borderColor: C.navy }]} />
+          <View style={[styles.bubbleTail, { backgroundColor: C.surface, borderColor: C.outline }]} />
         </View>
       </NeoCard>
 
@@ -218,7 +226,7 @@ export default function HomeScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={`Open course ${course.title}`}
                 >
-                  <View style={[styles.moduleDot, { backgroundColor: C.secondaryBlue, borderColor: C.navy }]} />
+                  <View style={[styles.moduleDot, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.moduleName} numberOfLines={1}>
                       {course.title}
@@ -240,7 +248,7 @@ export default function HomeScreen() {
             accessibilityLabel="Discover courses"
             style={({ pressed }) => [styles.discoverRow, pressed && { opacity: 0.8 }]}
           >
-            <View style={[styles.discoverIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+            <View style={[styles.discoverIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
               <Ionicons name="compass" size={22} color={C.navy} />
             </View>
             <View style={{ flex: 1 }}>
@@ -262,7 +270,7 @@ export default function HomeScreen() {
           accessibilityLabel="View progress and achievements"
           style={({ pressed }) => [styles.achRow, pressed && { opacity: 0.85 }]}
         >
-          <View style={[styles.achIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+          <View style={[styles.achIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
             <Ionicons
               name={latestAchDef ? (latestAchDef.icon as keyof typeof Ionicons.glyphMap) : 'medal'}
               size={22}
@@ -292,25 +300,42 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: SPACING.lg,
       gap: SPACING.lg,
     },
-    header: {
+    headerBlock: {
+      gap: SPACING.md,
+    },
+    headerTop: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'space-between',
       gap: SPACING.md,
+    },
+    brand: {
+      flex: 1,
+      flexShrink: 1,
+      minWidth: 0,
     },
     appName: {
       fontFamily: FONT.extrabold,
-      fontSize: 28,
+      fontSize: 30,
+      lineHeight: 36,
       color: C.navy,
       letterSpacing: 0.3,
     },
     appTag: {
       fontFamily: FONT.semibold,
-      fontSize: 12,
+      fontSize: 13,
+      lineHeight: 18,
       color: C.textMuted,
       marginTop: 2,
     },
-    headerRight: {
+    headerActions: {
       flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    statRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
       alignItems: 'center',
       gap: SPACING.sm,
     },
@@ -319,7 +344,7 @@ const makeStyles = (C: Palette) =>
       height: 44,
       borderRadius: 14,
       borderWidth: 2.5,
-      borderColor: C.navy,
+      borderColor: C.outline,
       backgroundColor: C.surface,
       alignItems: 'center',
       justifyContent: 'center',

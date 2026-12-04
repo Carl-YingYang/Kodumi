@@ -14,7 +14,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { SPACING } from '@/constants/theme';
+import { SPACING } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { Answer, ChoiceQuestion } from '@/types';
 

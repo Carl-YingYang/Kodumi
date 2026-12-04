@@ -31,6 +31,8 @@ export interface Palette {
   yellow: string;
   coral: string;
   white: string;
+  /** Text/icon color to place ON filled primary / success / danger surfaces. */
+  onFill: string;
   textMuted: string;
   textFaint: string;
   success: string;
@@ -45,49 +47,59 @@ export interface Palette {
 export const LIGHT_COLORS: Palette = {
   background: '#F4F8FF',
   surface: '#FFFFFF',
-  primary: '#5B7CFA',
-  primaryPressed: '#4A66D8',
+  primary: '#4263EB',
+  primaryPressed: '#3451D1',
   secondaryBlue: '#E7F0FF',
   navy: '#273451',
   outline: '#273451',
-  shadow: '#CFDCF5',
+  shadow: '#C2D2F2',
   lavender: '#E5DCFF',
   mint: '#DDF2D5',
   yellow: '#FFE9B5',
   coral: '#FFE0DC',
   white: '#FFFFFF',
-  textMuted: '#6B779C',
-  textFaint: '#9AA5C4',
-  success: '#2E7D43',
-  danger: '#C14F4F',
+  onFill: '#FFFFFF',
+  textMuted: '#4F5B82',
+  textFaint: '#6E7AA2',
+  success: '#25693A',
+  danger: '#B03F3F',
   gold: '#E8960F',
-  disabledBg: '#E8EDF9',
-  lockedBg: '#EDF1FA',
+  disabledBg: '#E3E9F7',
+  lockedBg: '#EAEFFA',
   codeBg: '#E7F0FF',
 } as const;
 
+/**
+ * Dark palette ("midnight indigo"): one hue family, clear steps.
+ * - Borders use a mid indigo (`outline`), NOT the light ink color, so cards no
+ *   longer glow white.
+ * - Fills (primary / success / danger) are light tones, so text ON them uses the
+ *   dark `onFill` color (7:1 contrast) instead of white.
+ * - Accent cards are deep, saturated tints that keep their hue identity.
+ */
 export const DARK_COLORS: Palette = {
-  background: '#0F1526',
-  surface: '#1B2440',
-  primary: '#7B96FF',
-  primaryPressed: '#6481F0',
-  secondaryBlue: '#24365E',
-  navy: '#E9EEFF',
-  outline: '#E9EEFF',
-  shadow: '#050914',
-  lavender: '#3A3160',
-  mint: '#20402B',
-  yellow: '#4E3C15',
-  coral: '#4E2632',
+  background: '#0B1020',
+  surface: '#141B30',
+  primary: '#7C98FF',
+  primaryPressed: '#6683F0',
+  secondaryBlue: '#1E2B55',
+  navy: '#EAF0FF',
+  outline: '#5A6AA3',
+  shadow: '#243068',
+  lavender: '#2E2A5E',
+  mint: '#123D33',
+  yellow: '#4A3A0E',
+  coral: '#4D2230',
   white: '#FFFFFF',
-  textMuted: '#9AAAD0',
-  textFaint: '#66739B',
-  success: '#6FCF8E',
-  danger: '#FF8A8A',
+  onFill: '#0B1020',
+  textMuted: '#A3B0D6',
+  textFaint: '#7C8AB8',
+  success: '#6EDB98',
+  danger: '#FF8F8F',
   gold: '#FFC85C',
-  disabledBg: '#232D48',
-  lockedBg: '#222C4A',
-  codeBg: '#0B1120',
+  disabledBg: '#1B2442',
+  lockedBg: '#18203A',
+  codeBg: '#080C18',
 } as const;
 
 /** User-facing appearance preference persisted in the settings table. */

@@ -1,18 +1,66 @@
-import { useMemo } from 'react';
-import { Text, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import { useMemo } from "react";
+import {
+    Pressable,
+    StyleSheet,
+    Text,
+    View,
+    type StyleProp,
+    type ViewStyle,
+} from "react-native";
 
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
 
-export type ChoiceStatus = 'idle' | 'selected' | 'correct' | 'wrong' | 'muted';
+export type ChoiceStatus = "idle" | "selected" | "correct" | "wrong" | "muted";
 
-const statusStyles = (C: Palette): Record<ChoiceStatus, { bg: string; border: string; text: string; prefixBg: string; prefixText: string }> => ({
-  idle: { bg: C.surface, border: C.navy, text: C.navy, prefixBg: C.secondaryBlue, prefixText: C.navy },
-  selected: { bg: C.secondaryBlue, border: C.primary, text: C.navy, prefixBg: C.primary, prefixText: C.white },
-  correct: { bg: C.mint, border: C.navy, text: C.navy, prefixBg: C.success, prefixText: C.white },
-  wrong: { bg: C.coral, border: C.navy, text: C.navy, prefixBg: C.danger, prefixText: C.white },
-  muted: { bg: C.surface, border: C.shadow, text: C.textFaint, prefixBg: C.disabledBg, prefixText: C.textFaint },
+const statusStyles = (
+  C: Palette,
+): Record<
+  ChoiceStatus,
+  {
+    bg: string;
+    border: string;
+    text: string;
+    prefixBg: string;
+    prefixText: string;
+  }
+> => ({
+  idle: {
+    bg: C.surface,
+    border: C.outline,
+    text: C.navy,
+    prefixBg: C.secondaryBlue,
+    prefixText: C.navy,
+  },
+  selected: {
+    bg: C.secondaryBlue,
+    border: C.primary,
+    text: C.navy,
+    prefixBg: C.primary,
+    prefixText: C.onFill,
+  },
+  correct: {
+    bg: C.mint,
+    border: C.success,
+    text: C.navy,
+    prefixBg: C.success,
+    prefixText: C.onFill,
+  },
+  wrong: {
+    bg: C.coral,
+    border: C.danger,
+    text: C.navy,
+    prefixBg: C.danger,
+    prefixText: C.onFill,
+  },
+  muted: {
+    bg: C.surface,
+    border: C.shadow,
+    text: C.textFaint,
+    prefixBg: C.disabledBg,
+    prefixText: C.textFaint,
+  },
 });
 
 export interface ChoiceOptionProps {
@@ -29,7 +77,15 @@ export interface ChoiceOptionProps {
  * Answer choice row with an A/B/C/D prefix badge. The status drives the
  * neo-brutalist feedback colors (selected / correct / wrong / muted).
  */
-export function ChoiceOption({ label, index, status, onPress, disabled = false, multiline = false, style }: ChoiceOptionProps) {
+export function ChoiceOption({
+  label,
+  index,
+  status,
+  onPress,
+  disabled = false,
+  multiline = false,
+  style,
+}: ChoiceOptionProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const s = statusStyles(C)[status];
@@ -40,7 +96,7 @@ export function ChoiceOption({ label, index, status, onPress, disabled = false, 
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={`Choice ${prefix}: ${label}`}
-      accessibilityState={{ disabled, selected: status === 'selected' }}
+      accessibilityState={{ disabled, selected: status === "selected" }}
       style={({ pressed }) => [
         styles.base,
         { backgroundColor: s.bg, borderColor: s.border },
@@ -49,7 +105,9 @@ export function ChoiceOption({ label, index, status, onPress, disabled = false, 
       ]}
     >
       <View style={[styles.prefix, { backgroundColor: s.prefixBg }]}>
-        <Text style={[styles.prefixText, { color: s.prefixText }]}>{prefix}</Text>
+        <Text style={[styles.prefixText, { color: s.prefixText }]}>
+          {prefix}
+        </Text>
       </View>
       <Text
         style={[
@@ -61,8 +119,12 @@ export function ChoiceOption({ label, index, status, onPress, disabled = false, 
       >
         {label}
       </Text>
-      {status === 'correct' ? <Ionicons name="checkmark-circle" size={18} color={C.success} /> : null}
-      {status === 'wrong' ? <Ionicons name="close-circle" size={18} color={C.danger} /> : null}
+      {status === "correct" ? (
+        <Ionicons name="checkmark-circle" size={18} color={C.success} />
+      ) : null}
+      {status === "wrong" ? (
+        <Ionicons name="close-circle" size={18} color={C.danger} />
+      ) : null}
     </Pressable>
   );
 }
@@ -70,8 +132,8 @@ export function ChoiceOption({ label, index, status, onPress, disabled = false, 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     base: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.md,
       borderWidth: 2.5,
       borderRadius: RADIUS.md,
@@ -88,9 +150,9 @@ const makeStyles = (C: Palette) =>
       height: 30,
       borderRadius: 9,
       borderWidth: 2,
-      borderColor: C.navy,
-      alignItems: 'center',
-      justifyContent: 'center',
+      borderColor: C.outline,
+      alignItems: "center",
+      justifyContent: "center",
     },
     prefixText: {
       fontFamily: FONT.extrabold,

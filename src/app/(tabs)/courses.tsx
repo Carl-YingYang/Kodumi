@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CATALOG, courseCompletionPercent, getCourse } from '@/features/learning/courseRegistry';
 import { useAppState } from '@/state/AppStateProvider';
@@ -53,13 +53,13 @@ export default function CoursesScreen() {
         return (
           <NeoCard key={entry.id} bg={accents[entry.accent] ?? C.secondaryBlue} style={styles.courseCard}>
             <View style={styles.courseTop}>
-              <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.navy }]}>
+              <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
                 <Ionicons name={entry.icon as keyof typeof Ionicons.glyphMap} size={26} color={C.navy} />
               </View>
               <View style={{ flex: 1 }}>
                 <View style={styles.titleRow}>
                   <Text style={styles.courseTitle}>{entry.title}</Text>
-                  <View style={[styles.badge, { backgroundColor: C.mint, borderColor: C.navy }]}>
+                  <View style={[styles.badge, { backgroundColor: C.mint, borderColor: C.outline }]}>
                     <Ionicons name="checkmark" size={12} color={C.success} />
                     <Text style={styles.badgeText}>Available</Text>
                   </View>
@@ -73,7 +73,7 @@ export default function CoursesScreen() {
             </View>
 
             {progress ? (
-              <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.navy }]}>
+              <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
                 <View style={styles.progressRow}>
                   <Text style={styles.progressText}>Your progress</Text>
                   <Text style={styles.progressValue}>{percent}%</Text>
@@ -102,13 +102,13 @@ export default function CoursesScreen() {
       />
       <View style={styles.upcomingList}>
         {upcoming.map((entry) => (
-          <View key={entry.id} style={[styles.upcomingCard, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.navy }]}>
+          <View key={entry.id} style={[styles.upcomingCard, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
             <View style={styles.upcomingTop}>
               <View
                 style={[
                   styles.iconBox,
                   styles.iconBoxSmall,
-                  { backgroundColor: accents[entry.accent] ?? C.lockedBg, borderColor: C.navy },
+                  { backgroundColor: accents[entry.accent] ?? C.lockedBg, borderColor: C.outline },
                 ]}
               >
                 <Ionicons name={entry.icon as keyof typeof Ionicons.glyphMap} size={20} color={C.textFaint} />
@@ -116,7 +116,7 @@ export default function CoursesScreen() {
               <View style={{ flex: 1 }}>
                 <View style={styles.titleRow}>
                   <Text style={[styles.courseTitle, styles.upcomingTitle]}>{entry.title}</Text>
-                  <View style={[styles.badge, { backgroundColor: C.lockedBg, borderColor: C.navy }]}>
+                  <View style={[styles.badge, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
                     <Ionicons name="time" size={12} color={C.textMuted} />
                     <Text style={[styles.badgeText, { color: C.textMuted }]}>
                       {entry.statusNote ?? 'Coming soon'}
@@ -126,7 +126,7 @@ export default function CoursesScreen() {
                 <Text style={[styles.courseDesc, styles.upcomingDesc]}>{entry.description}</Text>
               </View>
             </View>
-            <View style={[styles.lockedBar, { backgroundColor: C.lockedBg, borderColor: C.navy }]}>
+            <View style={[styles.lockedBar, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
               <Ionicons name="lock-closed" size={14} color={C.textMuted} />
               <Text style={styles.lockedText}>Not available yet</Text>
             </View>

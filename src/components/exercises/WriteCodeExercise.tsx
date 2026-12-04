@@ -13,22 +13,27 @@
  * MiniChallengeExercise (both files keep their own exports).
  */
 
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import { useMemo, useState } from "react";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, NeoCard } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import { NeoButton } from "@/components/ui/NeoButton";
+import { Chip, NeoCard } from "@/components/ui/primitives";
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
 import type {
-  AnswerCheckResult,
-  MiniChallengeQuestion,
-  SubmissionPayload,
-  WriteCodeQuestion,
-} from '@/types';
+    AnswerCheckResult,
+    MiniChallengeQuestion,
+    SubmissionPayload,
+    WriteCodeQuestion,
+} from "@/types";
 
-import { examCtaLabel, makeExerciseStyles, type ExerciseMode, type ExerciseProps } from './shared';
+import {
+    examCtaLabel,
+    makeExerciseStyles,
+    type ExerciseMode,
+    type ExerciseProps,
+} from "./shared";
 
 // ---------------------------------------------------------------------------
 // Local static check helper
@@ -37,9 +42,9 @@ import { examCtaLabel, makeExerciseStyles, type ExerciseMode, type ExerciseProps
 /** Strips Python-style comments from every line before matching. */
 function stripComments(code: string): string {
   return code
-    .split('\n')
-    .map((line) => line.replace(/#.*$/, ''))
-    .join('\n');
+    .split("\n")
+    .map((line) => line.replace(/#.*$/, ""))
+    .join("\n");
 }
 
 /**
@@ -48,11 +53,16 @@ function stripComments(code: string): string {
  * requested) and tested; otherwise it is matched as a plain substring.
  * Comments are stripped first; invalid patterns never match.
  */
-export function runCheck(pattern: string, regex: boolean, multiline: boolean, code: string): boolean {
+export function runCheck(
+  pattern: string,
+  regex: boolean,
+  multiline: boolean,
+  code: string,
+): boolean {
   const target = stripComments(code);
   try {
     if (regex) {
-      return new RegExp(pattern, multiline ? 'm' : '').test(target);
+      return new RegExp(pattern, multiline ? "m" : "").test(target);
     }
     return target.includes(pattern);
   } catch {
@@ -84,21 +94,26 @@ export function CodeWritingBody({
   question,
   onSubmit,
   result,
-  mode = 'practice',
+  mode = "practice",
   savedPayload,
   headerChipLabel,
   headerChipIcon,
   requirementsLabel,
 }: CodeWritingBodyProps) {
   const C = useThemeColors();
-  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
+  const styles = useMemo(
+    () => ({ ...makeExerciseStyles(C), ...makeStyles(C) }),
+    [C],
+  );
   // Seeded from the saved submission so Previous/Next navigation restores it.
-  const [code, setCode] = useState<string>(() => savedPayload?.typed ?? question.starter ?? '');
-  const locked = mode !== 'exam' && result !== null;
+  const [code, setCode] = useState<string>(
+    () => savedPayload?.typed ?? question.starter ?? "",
+  );
+  const locked = mode !== "exam" && result !== null;
 
-  const savedTyped = savedPayload?.typed ?? '';
+  const savedTyped = savedPayload?.typed ?? "";
   const answered = savedTyped.trim().length > 0;
-  const dirty = mode === 'exam' && code !== savedTyped;
+  const dirty = mode === "exam" && code !== savedTyped;
 
   return (
     <View style={styles.container}>
@@ -120,27 +135,42 @@ export function CodeWritingBody({
             if (!locked) {
               return (
                 <View key={check.id} style={styles.checkRow}>
-                  <Ionicons name="checkmark-circle" size={18} color={C.primary} />
+                  <Ionicons
+                    name="checkmark-circle"
+                    size={18}
+                    color={C.primary}
+                  />
                   <Text style={styles.checkLabel}>{check.label}</Text>
                 </View>
               );
             }
-            const passed = runCheck(check.pattern, check.regex === true, check.multiline === true, code);
+            const passed = runCheck(
+              check.pattern,
+              check.regex === true,
+              check.multiline === true,
+              code,
+            );
             return (
               <View key={check.id} style={styles.checkRow}>
                 <Ionicons
-                  name={passed ? 'checkmark-circle' : 'close-circle'}
+                  name={passed ? "checkmark-circle" : "close-circle"}
                   size={18}
                   color={passed ? C.success : C.danger}
                 />
                 <Text style={styles.checkLabel}>{check.label}</Text>
                 <View
-                  style={[styles.checkState, { backgroundColor: passed ? C.mint : C.coral }]}
+                  style={[
+                    styles.checkState,
+                    { backgroundColor: passed ? C.mint : C.coral },
+                  ]}
                 >
                   <Text
-                    style={[styles.checkStateText, { color: passed ? C.success : C.danger }]}
+                    style={[
+                      styles.checkStateText,
+                      { color: passed ? C.success : C.danger },
+                    ]}
                   >
-                    {passed ? 'passed' : 'not yet'}
+                    {passed ? "passed" : "not yet"}
                   </Text>
                 </View>
               </View>
@@ -166,8 +196,10 @@ export function CodeWritingBody({
 
       {!locked ? (
         <NeoButton
-          label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check my code'}
-          icon={mode === 'exam' ? 'save' : 'checkmark-circle'}
+          label={
+            mode === "exam" ? examCtaLabel(answered, dirty) : "Check my code"
+          }
+          icon={mode === "exam" ? "save" : "checkmark-circle"}
           size="lg"
           fullWidth
           disabled={code.trim().length === 0}
@@ -202,56 +234,57 @@ export function WriteCodeExercise(props: ExerciseProps<WriteCodeQuestion>) {
   );
 }
 
-const makeStyles = (C: Palette) => StyleSheet.create({
-  challengeChipText: {
-    fontFamily: FONT.extrabold,
-    fontSize: 12,
-    letterSpacing: 0.6,
-  },
-  checkList: {
-    gap: SPACING.sm,
-  },
-  checkRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  checkLabel: {
-    fontFamily: FONT.semibold,
-    fontSize: 14,
-    lineHeight: 20,
-    color: C.navy,
-    flex: 1,
-  },
-  checkState: {
-    borderWidth: 2,
-    borderColor: C.navy,
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 2,
-  },
-  checkStateText: {
-    fontFamily: FONT.extrabold,
-    fontSize: 11,
-    letterSpacing: 0.3,
-  },
-  editor: {
-    fontFamily: FONT.mono,
-    fontSize: 14,
-    lineHeight: 21,
-    minHeight: 160,
-    borderWidth: 2.5,
-    borderColor: C.navy,
-    borderRadius: RADIUS.md,
-    backgroundColor: C.surface,
-    padding: SPACING.md,
-    color: C.navy,
-    textAlignVertical: 'top',
-  },
-  solutionCode: {
-    fontFamily: FONT.mono,
-    fontSize: 13.5,
-    lineHeight: 21,
-    color: C.navy,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    challengeChipText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 12,
+      letterSpacing: 0.6,
+    },
+    checkList: {
+      gap: SPACING.sm,
+    },
+    checkRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: SPACING.sm,
+    },
+    checkLabel: {
+      fontFamily: FONT.semibold,
+      fontSize: 14,
+      lineHeight: 20,
+      color: C.navy,
+      flex: 1,
+    },
+    checkState: {
+      borderWidth: 2,
+      borderColor: C.outline,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 10,
+      paddingVertical: 2,
+    },
+    checkStateText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 11,
+      letterSpacing: 0.3,
+    },
+    editor: {
+      fontFamily: FONT.mono,
+      fontSize: 14,
+      lineHeight: 21,
+      minHeight: 160,
+      borderWidth: 2.5,
+      borderColor: C.outline,
+      borderRadius: RADIUS.md,
+      backgroundColor: C.surface,
+      padding: SPACING.md,
+      color: C.navy,
+      textAlignVertical: "top",
+    },
+    solutionCode: {
+      fontFamily: FONT.mono,
+      fontSize: 13.5,
+      lineHeight: 21,
+      color: C.navy,
+    },
+  });

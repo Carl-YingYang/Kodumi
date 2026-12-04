@@ -9,20 +9,20 @@
  * explanation) is owned by the FeedbackFooter, not by the exercises.
  */
 
-import { useMemo } from 'react';
+import { useMemo } from "react";
 
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
-import { FONT, SPACING, makeText, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
-import type { AnswerCheckResult, Question, SubmissionPayload } from '@/types';
+import { FONT, SPACING, makeText, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { AnswerCheckResult, Question, SubmissionPayload } from "@/types";
 
 // ---------------------------------------------------------------------------
 // Shared props contract
 // ---------------------------------------------------------------------------
 
 /** Interaction mode of an exercise. */
-export type ExerciseMode = 'practice' | 'exam';
+export type ExerciseMode = "practice" | "exam";
 
 export interface ExerciseProps<Q extends Question = Question> {
   question: Q;
@@ -72,50 +72,50 @@ export const makeExerciseStyles = (C: Palette) =>
     codeSpacing: {
       marginTop: SPACING.xs,
     },
-  /** Wrapper spacing for note / explanation cards. */
-  noteCard: {
-    gap: SPACING.xs,
-  },
-  /** Body text inside note panels. */
-  noteText: {
-    fontFamily: FONT.regular,
-    fontSize: 14,
-    lineHeight: 21,
-    color: C.navy,
-  },
-  /** Inline monospace text (values, code fragments). */
-  mono: {
-    fontFamily: FONT.mono,
-    fontSize: 13.5,
-    lineHeight: 20,
-    color: C.navy,
-  },
-  /** Bold monospace text (variable names, code fragments in emphasis). */
-  monoBold: {
-    fontFamily: FONT.monoBold,
-    fontSize: 13.5,
-    lineHeight: 20,
-    color: C.navy,
-  },
-  /** Wrapping row of tappable chips (tokens, hints). */
-  chipRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  /** Horizontal row of action buttons. */
-  controlsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: SPACING.md,
-  },
-  /** Flexible button inside a controlsRow. */
-  controlButton: {
-    flex: 1,
-    minWidth: 110,
-  },
-});
+    /** Wrapper spacing for note / explanation cards. */
+    noteCard: {
+      gap: SPACING.xs,
+    },
+    /** Body text inside note panels. */
+    noteText: {
+      fontFamily: FONT.regular,
+      fontSize: 14,
+      lineHeight: 21,
+      color: C.navy,
+    },
+    /** Inline monospace text (values, code fragments). */
+    mono: {
+      fontFamily: FONT.mono,
+      fontSize: 13.5,
+      lineHeight: 20,
+      color: C.navy,
+    },
+    /** Bold monospace text (variable names, code fragments in emphasis). */
+    monoBold: {
+      fontFamily: FONT.monoBold,
+      fontSize: 13.5,
+      lineHeight: 20,
+      color: C.navy,
+    },
+    /** Wrapping row of tappable chips (tokens, hints). */
+    chipRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      alignItems: "center",
+      gap: SPACING.sm,
+    },
+    /** Horizontal row of action buttons. */
+    controlsRow: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: SPACING.md,
+    },
+    /** Flexible button inside a controlsRow. */
+    controlButton: {
+      flex: 1,
+      minWidth: 110,
+    },
+  });
 
 /** Palette-aware hook for the shared exercise styles. */
 export function useExerciseStyles() {
@@ -133,8 +133,9 @@ export function useExerciseStyles() {
  * back to "Save answer" as soon as anything is changed.
  */
 export function examCtaLabel(answered: boolean, dirty: boolean): string {
-  return answered && !dirty ? 'Answered' : 'Save answer';
+  return answered && !dirty ? "Answered" : "Save answer";
 }
 
 /** Formats the step indicator for step-based UIs (trace walkthroughs). */
-export const STEP_LABEL = (step: number, total: number): string => `Step ${step} of ${total}`;
+export const STEP_LABEL = (step: number, total: number): string =>
+  `Step ${step} of ${total}`;

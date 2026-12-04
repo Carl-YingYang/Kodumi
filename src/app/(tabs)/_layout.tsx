@@ -1,6 +1,6 @@
 import { Tabs } from 'expo-router';
 
-import { NeoTabBar } from '@/components/navigation/NeoTabBar';
+import { NeoTabBar } from "@/components/navigation/NeoTabBar";
 
 export default function TabsLayout() {
   return (

@@ -20,7 +20,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {
@@ -1170,7 +1170,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.md,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     backgroundColor: C.surface,

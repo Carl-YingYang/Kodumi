@@ -11,7 +11,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { checkAnswer } from '@/features/learning/answerValidation';
@@ -848,8 +848,8 @@ export default function ExamScreen() {
             accessibilityLabel={flagged ? 'Remove review flag' : 'Flag for review'}
             style={[styles.flagButton, flagged && styles.flagButtonActive]}
           >
-            <Ionicons name="flag" size={16} color={flagged ? C.white : C.navy} />
-            <Text style={[styles.flagText, flagged && { color: C.white }]}>
+            <Ionicons name="flag" size={16} color={flagged ? C.onFill : C.navy} />
+            <Text style={[styles.flagText, flagged && { color: C.onFill }]}>
               {flagged ? 'Flagged' : 'Flag'}
             </Text>
           </Pressable>
@@ -1019,7 +1019,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     flex: 1,
     backgroundColor: C.surface,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     alignItems: 'center',
@@ -1094,7 +1094,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     height: 14,
     borderRadius: 5,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     backgroundColor: C.surface,
   },
   dotAnswered: {
@@ -1126,7 +1126,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'center',
     gap: 5,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: 6,
@@ -1148,7 +1148,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   submitBar: {
     backgroundColor: C.surface,
     borderTopWidth: 2.5,
-    borderTopColor: C.navy,
+    borderTopColor: C.outline,
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
   },
@@ -1182,7 +1182,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     minWidth: 92,
     backgroundColor: C.surface,
     borderWidth: 2.5,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.lg,
     padding: SPACING.md,
     alignItems: 'center',
@@ -1260,7 +1260,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   correctBox: {
     backgroundColor: C.mint,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: RADIUS.sm,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,

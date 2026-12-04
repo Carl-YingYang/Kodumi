@@ -4,9 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { CompanionCard } from '@/components/cards/CompanionCard';
-import { CompanionDetailsModal } from '@/components/companions/CompanionDetailsModal';
-import { NeoCard, SectionTitle } from '@/components/ui/primitives';
-import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { CompanionDetailsModal } from "@/components/companions/CompanionDetailsModal";
+import { NeoCard, SectionTitle } from "@/components/ui/primitives";
+import { FONT, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { COMPANIONS, isCompanionUnlocked, unlockedCompanionIds } from '@/features/companions/companions';
 import { useAppState } from '@/state/AppStateProvider';
@@ -59,8 +59,8 @@ export default function CompanionsScreen() {
               <Text style={[styles.equippedName, { color: C.navy }]}>{equipped.name}</Text>
               <Text style={[styles.equippedRole, { color: C.navy }]}>{equipped.role}</Text>
             </View>
-            <View style={[styles.equippedStar, { backgroundColor: C.primary, borderColor: C.navy }]}>
-              <Ionicons name="star" size={14} color={C.white} />
+            <View style={[styles.equippedStar, { backgroundColor: C.primary, borderColor: C.outline }]}>
+              <Ionicons name="star" size={14} color={C.onFill} />
             </View>
           </View>
         </NeoCard>

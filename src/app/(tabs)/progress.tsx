@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { LayoutChangeEvent, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, SectionTitle } from '@/components/ui/primitives';
 import { CourseProgressCard } from '@/components/cards/CourseProgressCard';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import { availableCourses, getCourse, getModule } from '@/features/learning/courseRegistry';
@@ -38,6 +38,8 @@ export default function ProgressScreen() {
   const { width: windowWidth } = useWindowDimensions();
   const [activity, setActivity] = useState<RecentActivityItem[]>([]);
   const [expandedCourseId, setExpandedCourseId] = useState<string | null>(null);
+  // Real inner width of the achievements grid (inside a padded, bordered card).
+  const [achGridWidth, setAchGridWidth] = useState(0);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
@@ -63,10 +65,19 @@ export default function ProgressScreen() {
   const statTileWidth =
     (windowWidth - 2 * SPACING.lg - (statCols - 1) * statGap) / statCols;
 
-  const achievementCols = windowWidth >= 520 ? 3 : 2;
+  // The grid lives INSIDE a NeoCard (border + padding), so size the tiles from the
+  // grid's measured width, not the window width. Window-based math overflowed the
+  // card and wrapped everything into one half-width column.
   const achGap = SPACING.md;
+  const achievementCols = achGridWidth >= 460 ? 3 : 2;
   const achTileWidth =
-    (windowWidth - 2 * SPACING.lg - (achievementCols - 1) * achGap) / achievementCols;
+    achGridWidth > 0
+      ? Math.floor((achGridWidth - (achievementCols - 1) * achGap) / achievementCols)
+      : undefined;
+  const onAchGridLayout = (e: LayoutChangeEvent) => {
+    const w = Math.floor(e.nativeEvent.layout.width);
+    if (w !== achGridWidth) setAchGridWidth(w);
+  };
 
   const lessonTitle = (lessonId: string) => {
     for (const course of registryCourses) {
@@ -101,21 +112,21 @@ export default function ProgressScreen() {
       {/* Global stats - 2x2 on phones so labels never squeeze or truncate */}
       <View style={[styles.statGrid, { gap: statGap }]}>
         <NeoCard bg={C.yellow} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
             <Ionicons name="flash" size={17} color={C.navy} />
           </View>
           <Text style={[styles.statValue, { color: C.navy }]}>{state.totalXp}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Total XP</Text>
         </NeoCard>
         <NeoCard bg={C.coral} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
             <Ionicons name="flame" size={17} color={C.danger} />
           </View>
           <Text style={[styles.statValue, { color: C.navy }]}>{state.streak}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Day streak</Text>
         </NeoCard>
         <NeoCard bg={C.mint} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
             <Ionicons name="checkmark-circle" size={17} color={C.success} />
           </View>
           <Text style={[styles.statValue, { color: C.navy }]}>
@@ -127,7 +138,7 @@ export default function ProgressScreen() {
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Lessons done</Text>
         </NeoCard>
         <NeoCard bg={C.lavender} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
             <Ionicons name="medal" size={17} color={C.navy} />
           </View>
           <Text style={[styles.statValue, { color: C.navy }]}>
@@ -165,7 +176,7 @@ export default function ProgressScreen() {
                             : isToday
                               ? C.primary
                               : C.secondaryBlue,
-                          borderColor: C.navy,
+                          borderColor: C.outline,
                         },
                       ]}
                     />
@@ -194,7 +205,7 @@ export default function ProgressScreen() {
           </View>
         </View>
         <View style={[styles.legendRow, { borderTopColor: C.secondaryBlue }]}>
-          <View style={[styles.legendDot, { backgroundColor: C.primary, borderColor: C.navy }]} />
+          <View style={[styles.legendDot, { backgroundColor: C.primary, borderColor: C.outline }]} />
           <Text style={[styles.legendText, { color: C.textMuted }]}>XP per day</Text>
           <Text style={[styles.legendHint, { color: C.textFaint }]}>
             dashed line = daily goal, flat = 0 XP
@@ -231,9 +242,9 @@ export default function ProgressScreen() {
               return (
                 <View
                   key={`${item.refId}-${index}`}
-                  style={[styles.activityRow, { borderColor: C.navy, backgroundColor: C.surface }]}
+                  style={[styles.activityRow, { borderColor: C.outline, backgroundColor: C.surface }]}
                 >
-                  <View style={[styles.activityIcon, { borderColor: C.navy, backgroundColor: accents[KIND_BG[item.kind]] ?? C.secondaryBlue }]}>
+                  <View style={[styles.activityIcon, { borderColor: C.outline, backgroundColor: accents[KIND_BG[item.kind]] ?? C.secondaryBlue }]}>
                     <Ionicons name={meta.icon} size={15} color={C.navy} />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -260,7 +271,7 @@ export default function ProgressScreen() {
           title="Achievements"
           subtitle={`${achUnlocked} of ${ACHIEVEMENTS.length} unlocked`}
         />
-        <View style={[styles.achGrid, { gap: achGap }]}>
+        <View style={[styles.achGrid, { gap: achGap }]} onLayout={onAchGridLayout}>
           {ACHIEVEMENTS.map((ach) => {
             const unlockedAt = state.achievements.find((a) => a.id === ach.id);
             return (
@@ -270,16 +281,17 @@ export default function ProgressScreen() {
                   styles.achCard,
                   unlockedAt ? styles.achCardUnlocked : styles.achCardLocked,
                   {
-                    width: achTileWidth,
+                    // Before the first measurement, fall back to two columns.
+                    width: achTileWidth ?? '47%',
                     backgroundColor: unlockedAt
                       ? accents[ach.accent] ?? C.secondaryBlue
                       : C.lockedBg,
-                    borderColor: C.navy,
+                    borderColor: C.outline,
                   },
                 ]}
               >
                 <View style={styles.achHead}>
-                  <View style={[styles.achIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+                  <View style={[styles.achIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
                     <Ionicons
                       name={ach.icon as keyof typeof Ionicons.glyphMap}
                       size={18}
@@ -365,7 +377,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'flex-end',
       borderBottomWidth: 2,
-      borderBottomColor: C.navy,
+      borderBottomColor: C.outline,
     },
     goalLine: {
       position: 'absolute',

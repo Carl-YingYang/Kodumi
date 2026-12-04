@@ -12,7 +12,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { DebugCodeQuestion } from '@/types';
 
@@ -121,7 +121,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.md,
     minHeight: 44,
     borderWidth: 2,
-    borderColor: C.navy,
+    borderColor: C.outline,
     borderRadius: 8,
     marginBottom: 6,
     paddingVertical: SPACING.sm,

@@ -1,26 +1,35 @@
-import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { useMemo } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
-  FadeInDown,
-  FadeOutUp,
-  ReduceMotion,
-} from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
+    FadeInDown,
+    FadeOutUp,
+    ReduceMotion,
+} from "react-native-reanimated";
 
-import { ProgressBar } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import { ProgressBar } from "@/components/ui/primitives";
 import {
-  courseCompletionPercent,
-  courseOrder,
-  getModuleLessons,
-  isLessonCompleted,
-  isScopeTestedOut,
-  testedOutLessonCount,
-} from '@/features/learning/courseRegistry';
-import { examIdForCourse, examIdForModule } from '@/features/learning/examEngine';
-import type { Course, CourseProgressState } from '@/types';
-import { friendlyDate } from '@/utils/date';
+    FONT,
+    RADIUS,
+    SPACING,
+    accentBg,
+    type Palette,
+} from "@/constants/theme";
+import {
+    courseCompletionPercent,
+    courseOrder,
+    getModuleLessons,
+    isLessonCompleted,
+    isScopeTestedOut,
+    testedOutLessonCount,
+} from "@/features/learning/courseRegistry";
+import {
+    examIdForCourse,
+    examIdForModule,
+} from "@/features/learning/examEngine";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { Course, CourseProgressState } from "@/types";
+import { friendlyDate } from "@/utils/date";
 
 function formatDuration(totalSec: number): string {
   const hours = Math.floor(totalSec / 3600);
@@ -32,7 +41,7 @@ function formatDuration(totalSec: number): string {
 
 /** Display-only zero progress (used when a course has no saved rows yet). */
 const EMPTY_PROGRESS: CourseProgressState = {
-  courseId: '',
+  courseId: "",
   xp: 0,
   completedLessonIds: [],
   completedQuestionIds: [],
@@ -60,7 +69,12 @@ export interface CourseProgressCardProps {
  * saved progress rows still renders fully (display-only zero fallback read
  * from the course registry - nothing is written to the database).
  */
-export function CourseProgressCard({ course, progress, expanded, onToggle }: CourseProgressCardProps) {
+export function CourseProgressCard({
+  course,
+  progress,
+  expanded,
+  onToggle,
+}: CourseProgressCardProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
@@ -74,29 +88,50 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
   const doneTotal = completed + tested;
 
   const courseExamState = effective.exams[examIdForCourse(course.id)];
-  const moduleExamIds = course.modules.map((m) => examIdForModule(course.id, m.id));
+  const moduleExamIds = course.modules.map((m) =>
+    examIdForModule(course.id, m.id),
+  );
   const bestModuleScore = moduleExamIds.reduce(
     (best, id) => Math.max(best, Math.round(effective.exams[id]?.best ?? 0)),
-    0
+    0,
   );
 
   return (
-    <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.navy }]}>
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: C.surface, borderColor: C.outline },
+      ]}
+    >
       {/* Collapsed header - always visible, whole area tappable */}
       <Pressable
         onPress={onToggle}
         accessibilityRole="button"
-        accessibilityLabel={`${course.title}, ${percent} percent complete. ${expanded ? 'Hide details' : 'View details'}`}
+        accessibilityLabel={`${course.title}, ${percent} percent complete. ${expanded ? "Hide details" : "View details"}`}
         accessibilityState={{ expanded }}
-        style={({ pressed }) => [styles.header, pressed && styles.headerPressed]}
+        style={({ pressed }) => [
+          styles.header,
+          pressed && styles.headerPressed,
+        ]}
       >
         <View style={styles.headerTop}>
-          <View style={[styles.langBadge, { backgroundColor: accent, borderColor: C.navy }]}>
-            <Text style={[styles.langText, { color: C.navy }]}>{course.language}</Text>
+          <View
+            style={[
+              styles.langBadge,
+              { backgroundColor: accent, borderColor: C.outline },
+            ]}
+          >
+            <Text style={[styles.langText, { color: C.navy }]}>
+              {course.language}
+            </Text>
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.title, { color: C.navy }]}>{course.title}</Text>
-            <Text style={[styles.subtitle, { color: C.textMuted }]}>{course.description}</Text>
+            <Text style={[styles.title, { color: C.navy }]}>
+              {course.title}
+            </Text>
+            <Text style={[styles.subtitle, { color: C.textMuted }]}>
+              {course.description}
+            </Text>
           </View>
           <Text style={[styles.percent, { color: C.primary }]}>{percent}%</Text>
         </View>
@@ -112,10 +147,10 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
           </Text>
           <View style={styles.viewDetails}>
             <Text style={[styles.viewDetailsText, { color: C.primary }]}>
-              {expanded ? 'Hide details' : 'View details'}
+              {expanded ? "Hide details" : "View details"}
             </Text>
             <Ionicons
-              name={expanded ? 'chevron-up' : 'chevron-down'}
+              name={expanded ? "chevron-up" : "chevron-down"}
               size={16}
               color={C.primary}
             />
@@ -157,7 +192,11 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               styles={styles}
               icon="time"
               label="Time learning"
-              value={effective.timeSpentSec > 0 ? formatDuration(effective.timeSpentSec) : '0m'}
+              value={
+                effective.timeSpentSec > 0
+                  ? formatDuration(effective.timeSpentSec)
+                  : "0m"
+              }
             />
             <DetailCell
               C={C}
@@ -167,7 +206,7 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               value={
                 courseExamState
                   ? `${Math.round(courseExamState.best)}%`
-                  : 'Not attempted'
+                  : "Not attempted"
               }
             />
             <DetailCell
@@ -178,7 +217,7 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               value={
                 courseExamState
                   ? `${Math.round(courseExamState.latest)}%`
-                  : 'Not attempted'
+                  : "Not attempted"
               }
             />
             <DetailCell
@@ -186,7 +225,9 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               styles={styles}
               icon="library"
               label="Best module exam"
-              value={bestModuleScore > 0 ? `${bestModuleScore}%` : 'Not attempted'}
+              value={
+                bestModuleScore > 0 ? `${bestModuleScore}%` : "Not attempted"
+              }
             />
             <DetailCell
               C={C}
@@ -196,7 +237,7 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               value={
                 effective.lastActivityAt
                   ? friendlyDate(effective.lastActivityAt.slice(0, 10))
-                  : 'No activity yet'
+                  : "No activity yet"
               }
             />
           </View>
@@ -208,7 +249,7 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               const modDone = lessons.filter(
                 (l) =>
                   isLessonCompleted(course, l.id, effective) ||
-                  isScopeTestedOut(effective, 'lesson', l.id)
+                  isScopeTestedOut(effective, "lesson", l.id),
               ).length;
               const modPercent = lessons.length
                 ? Math.round((modDone / lessons.length) * 100)
@@ -216,7 +257,9 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
               return (
                 <View key={mod.id} style={styles.moduleRow}>
                   <View style={styles.moduleTextRow}>
-                    <Text style={[styles.moduleName, { color: C.navy }]}>{mod.title}</Text>
+                    <Text style={[styles.moduleName, { color: C.navy }]}>
+                      {mod.title}
+                    </Text>
                     <Text style={[styles.moduleCount, { color: C.textMuted }]}>
                       {modDone}/{lessons.length}
                     </Text>
@@ -225,17 +268,24 @@ export function CourseProgressCard({ course, progress, expanded, onToggle }: Cou
                     value={modDone}
                     max={lessons.length}
                     height={8}
-                    color={mod.accent === 'lavender' ? C.primary : C.success}
+                    color={mod.accent === "lavender" ? C.primary : C.success}
                     style={{ marginTop: 6 }}
                   />
-                  <Text style={[styles.modulePercent, { color: C.textFaint }]}>{modPercent}%</Text>
+                  <Text style={[styles.modulePercent, { color: C.textFaint }]}>
+                    {modPercent}%
+                  </Text>
                 </View>
               );
             })}
           </View>
 
           {doneTotal === 0 ? (
-            <View style={[styles.emptyNote, { backgroundColor: C.lockedBg, borderColor: C.navy }]}>
+            <View
+              style={[
+                styles.emptyNote,
+                { backgroundColor: C.lockedBg, borderColor: C.outline },
+              ]}
+            >
               <Ionicons name="sparkles" size={14} color={C.textMuted} />
               <Text style={[styles.emptyNoteText, { color: C.textMuted }]}>
                 No activity yet - open the course to start your first lesson.
@@ -264,11 +314,18 @@ function DetailCell({
   value: string;
 }) {
   return (
-    <View style={[styles.detailCell, { backgroundColor: C.secondaryBlue, borderColor: C.navy }]}>
+    <View
+      style={[
+        styles.detailCell,
+        { backgroundColor: C.secondaryBlue, borderColor: C.outline },
+      ]}
+    >
       <View style={styles.detailCellHead}>
         <Ionicons name={icon} size={13} color={C.textMuted} />
         {/* Full label, never truncated: cells wrap instead of cutting text. */}
-        <Text style={[styles.detailLabel, { color: C.textMuted }]}>{label}</Text>
+        <Text style={[styles.detailLabel, { color: C.textMuted }]}>
+          {label}
+        </Text>
       </View>
       <Text style={[styles.detailValue, { color: C.navy }]}>{value}</Text>
     </View>
@@ -280,7 +337,7 @@ const makeStyles = (C: Palette) =>
     card: {
       borderRadius: RADIUS.lg,
       borderWidth: 2.5,
-      overflow: 'hidden',
+      overflow: "hidden",
     },
     header: {
       padding: SPACING.lg,
@@ -289,8 +346,8 @@ const makeStyles = (C: Palette) =>
       backgroundColor: C.secondaryBlue,
     },
     headerTop: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.md,
     },
     langBadge: {
@@ -299,8 +356,8 @@ const makeStyles = (C: Palette) =>
       paddingVertical: 6,
       borderRadius: RADIUS.sm,
       borderWidth: 2,
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     langText: {
       fontFamily: FONT.bold,
@@ -321,9 +378,9 @@ const makeStyles = (C: Palette) =>
       fontSize: 17,
     },
     headerFooter: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
       marginTop: SPACING.md,
       gap: SPACING.sm,
     },
@@ -333,8 +390,8 @@ const makeStyles = (C: Palette) =>
       flex: 1,
     },
     viewDetails: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 3,
       minHeight: 32,
     },
@@ -350,21 +407,21 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
     },
     detailGrid: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
+      flexDirection: "row",
+      flexWrap: "wrap",
       gap: SPACING.sm,
     },
     detailCell: {
       flexGrow: 1,
-      flexBasis: '46%',
+      flexBasis: "46%",
       borderRadius: RADIUS.md,
       borderWidth: 2,
       padding: SPACING.md,
       gap: 6,
     },
     detailCellHead: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 5,
     },
     detailLabel: {
@@ -382,9 +439,9 @@ const makeStyles = (C: Palette) =>
     },
     moduleRow: {},
     moduleTextRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
+      flexDirection: "row",
+      justifyContent: "space-between",
+      alignItems: "center",
       gap: SPACING.sm,
     },
     moduleName: {
@@ -400,11 +457,11 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 11,
       marginTop: 4,
-      alignSelf: 'flex-end',
+      alignSelf: "flex-end",
     },
     emptyNote: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.sm,
       borderWidth: 2,
       borderRadius: RADIUS.md,

@@ -8,40 +8,54 @@
  * nothing is revealed and the arrangement stays editable.
  */
 
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
-import type { ArrangeCodeQuestion } from '@/types';
+import { NeoButton } from "@/components/ui/NeoButton";
+import { Chip } from "@/components/ui/primitives";
+import {
+  FONT,
+  RADIUS,
+  SPACING,
+  neoShadow,
+  type Palette,
+} from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { ArrangeCodeQuestion } from "@/types";
 
-import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from "./shared";
 
 export function ArrangeCodeExercise({
   question,
   onSubmit,
   result,
-  mode = 'practice',
+  mode = "practice",
   savedPayload,
   arrangeOrder,
 }: ExerciseProps<ArrangeCodeQuestion>) {
   const C = useThemeColors();
-  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
+  const styles = useMemo(
+    () => ({ ...makeExerciseStyles(C), ...makeStyles(C) }),
+    [C],
+  );
   // Seeded from the saved submission so Previous/Next navigation restores it.
-  const [placed, setPlaced] = useState<number[]>(() => savedPayload?.arranged ?? []);
-  const locked = mode !== 'exam' && result !== null;
+  const [placed, setPlaced] = useState<number[]>(
+    () => savedPayload?.arranged ?? [],
+  );
+  const locked = mode !== "exam" && result !== null;
 
   const savedArranged = savedPayload?.arranged ?? null;
-  const answered = savedArranged !== null && savedArranged.length === question.blocks.length;
+  const answered =
+    savedArranged !== null && savedArranged.length === question.blocks.length;
   const dirty =
-    mode === 'exam' && placed.join('|') !== (savedArranged ?? []).join('|');
+    mode === "exam" && placed.join("|") !== (savedArranged ?? []).join("|");
 
   // Pool display order comes from the session shuffle; default to the
   // authored block order when no order was provided.
   const displayOrder = arrangeOrder ?? question.blocks.map((_, index) => index);
-  const poolIndices = displayOrder.filter((blockIndex) => !placed.includes(blockIndex));
+  const poolIndices = displayOrder.filter(
+    (blockIndex) => !placed.includes(blockIndex),
+  );
   const remaining = question.blocks.length - placed.length;
   const allPlaced = placed.length === question.blocks.length;
 
@@ -60,7 +74,9 @@ export function ArrangeCodeExercise({
       <Text style={styles.prompt}>{question.prompt}</Text>
 
       <View style={styles.sectionHeader}>
-        <Text style={styles.sectionLabel}>Tap blocks to build your program</Text>
+        <Text style={styles.sectionLabel}>
+          Tap blocks to build your program
+        </Text>
         <Chip label={`${remaining} left in pool`} />
       </View>
 
@@ -72,13 +88,18 @@ export function ArrangeCodeExercise({
             disabled={locked}
             accessibilityRole="button"
             accessibilityLabel={`Add block: ${question.blocks[blockIndex]}`}
-            style={({ pressed }) => [styles.poolBlock, pressed ? styles.blockPressed : null]}
+            style={({ pressed }) => [
+              styles.poolBlock,
+              pressed ? styles.blockPressed : null,
+            ]}
           >
             <Text style={styles.blockText}>{question.blocks[blockIndex]}</Text>
           </Pressable>
         ))}
         {poolIndices.length === 0 ? (
-          <Text style={styles.caption}>Pool is empty - every block is placed.</Text>
+          <Text style={styles.caption}>
+            Pool is empty - every block is placed.
+          </Text>
         ) : null}
       </View>
 
@@ -96,10 +117,15 @@ export function ArrangeCodeExercise({
               disabled={locked}
               accessibilityRole="button"
               accessibilityLabel={`Remove block ${position + 1}: ${question.blocks[blockIndex]}`}
-              style={({ pressed }) => [styles.placedRow, pressed ? styles.blockPressed : null]}
+              style={({ pressed }) => [
+                styles.placedRow,
+                pressed ? styles.blockPressed : null,
+              ]}
             >
               <Text style={styles.blockNumber}>{position + 1}.</Text>
-              <Text style={styles.blockText}>{question.blocks[blockIndex]}</Text>
+              <Text style={styles.blockText}>
+                {question.blocks[blockIndex]}
+              </Text>
             </Pressable>
           ))
         )}
@@ -116,8 +142,10 @@ export function ArrangeCodeExercise({
             style={styles.controlButton}
           />
           <NeoButton
-            label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check order'}
-            icon={mode === 'exam' ? 'save' : 'checkmark'}
+            label={
+              mode === "exam" ? examCtaLabel(answered, dirty) : "Check order"
+            }
+            icon={mode === "exam" ? "save" : "checkmark"}
             disabled={!allPlaced}
             onPress={() => onSubmit({ arranged: placed })}
             style={styles.controlButton}
@@ -140,64 +168,65 @@ export function ArrangeCodeExercise({
   );
 }
 
-const makeStyles = (C: Palette) => StyleSheet.create({
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-  },
-  poolBlock: {
-    backgroundColor: C.surface,
-    borderWidth: 2.5,
-    borderColor: C.navy,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    marginBottom: 10,
-    minHeight: 44,
-    ...neoShadow(2, C.shadow),
-  },
-  blockPressed: {
-    transform: [{ translateY: 1 }],
-    shadowOffset: { width: 1, height: 1 },
-  },
-  placedRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: SPACING.sm,
-    backgroundColor: C.secondaryBlue,
-    borderWidth: 2.5,
-    borderColor: C.navy,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    marginBottom: 10,
-    minHeight: 44,
-  },
-  blockNumber: {
-    fontFamily: FONT.monoBold,
-    fontSize: 13.5,
-    lineHeight: 20,
-    color: C.navy,
-  },
-  blockText: {
-    fontFamily: FONT.mono,
-    fontSize: 13.5,
-    lineHeight: 20,
-    color: C.navy,
-    flex: 1,
-  },
-  revealArea: {
-    gap: SPACING.sm,
-  },
-  correctRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: SPACING.sm,
-    backgroundColor: C.mint,
-    borderWidth: 2,
-    borderColor: C.navy,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    sectionHeader: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      gap: SPACING.sm,
+    },
+    poolBlock: {
+      backgroundColor: C.surface,
+      borderWidth: 2.5,
+      borderColor: C.outline,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+      marginBottom: 10,
+      minHeight: 44,
+      ...neoShadow(2, C.shadow),
+    },
+    blockPressed: {
+      transform: [{ translateY: 1 }],
+      shadowOffset: { width: 1, height: 1 },
+    },
+    placedRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: SPACING.sm,
+      backgroundColor: C.secondaryBlue,
+      borderWidth: 2.5,
+      borderColor: C.outline,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+      marginBottom: 10,
+      minHeight: 44,
+    },
+    blockNumber: {
+      fontFamily: FONT.monoBold,
+      fontSize: 13.5,
+      lineHeight: 20,
+      color: C.navy,
+    },
+    blockText: {
+      fontFamily: FONT.mono,
+      fontSize: 13.5,
+      lineHeight: 20,
+      color: C.navy,
+      flex: 1,
+    },
+    revealArea: {
+      gap: SPACING.sm,
+    },
+    correctRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: SPACING.sm,
+      backgroundColor: C.mint,
+      borderWidth: 2,
+      borderColor: C.outline,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+    },
+  });

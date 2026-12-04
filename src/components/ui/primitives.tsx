@@ -1,25 +1,32 @@
-import { useEffect, useMemo } from 'react';
-import { Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useMemo } from "react";
+import {
+    Text,
+    View,
+    type StyleProp,
+    type TextStyle,
+    type ViewStyle,
+} from "react-native";
 import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
+    Easing,
+    useAnimatedStyle,
+    useSharedValue,
+    withTiming,
+} from "react-native-reanimated";
 
 import {
-  FONT,
-  RADIUS,
-  SPACING,
-  accentBg as accentBgOf,
-  makeText,
-  neoShadow,
-} from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+    FONT,
+    RADIUS,
+    SPACING,
+    accentBg as accentBgOf,
+    makeText,
+    neoShadow,
+} from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
 
 /** Accent background lookup for the ACTIVE palette. */
-export const useAccentBg = (): Record<string, string> => accentBgOf(useThemeColors());
+export const useAccentBg = (): Record<string, string> =>
+  accentBgOf(useThemeColors());
 
 // ---------------------------------------------------------------------------
 // NeoCard
@@ -38,7 +45,7 @@ export function NeoCard({ children, bg, shadow = 4, style }: NeoCardProps) {
     <View
       style={[
         styles.card,
-        { backgroundColor: bg ?? C.surface, borderColor: C.navy },
+        { backgroundColor: bg ?? C.surface, borderColor: C.outline },
         neoShadow(shadow, C.shadow),
         style,
       ]}
@@ -60,12 +67,27 @@ export interface ChipProps {
   textStyle?: TextStyle;
 }
 
-export function Chip({ label, icon, iconColor, bg, style, textStyle }: ChipProps) {
+export function Chip({
+  label,
+  icon,
+  iconColor,
+  bg,
+  style,
+  textStyle,
+}: ChipProps) {
   const C = useThemeColors();
   const text = useMemo(() => makeText(C), [C]);
   return (
-    <View style={[styles.chip, { backgroundColor: bg ?? C.secondaryBlue, borderColor: C.navy }, style]}>
-      {icon ? <Ionicons name={icon} size={13} color={iconColor ?? C.navy} /> : null}
+    <View
+      style={[
+        styles.chip,
+        { backgroundColor: bg ?? C.secondaryBlue, borderColor: C.outline },
+        style,
+      ]}
+    >
+      {icon ? (
+        <Ionicons name={icon} size={13} color={iconColor ?? C.navy} />
+      ) : null}
       <Text style={[text.chip, textStyle]}>{label}</Text>
     </View>
   );
@@ -81,7 +103,12 @@ export interface SectionTitleProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function SectionTitle({ title, subtitle, right, style }: SectionTitleProps) {
+export function SectionTitle({
+  title,
+  subtitle,
+  right,
+  style,
+}: SectionTitleProps) {
   const C = useThemeColors();
   const text = useMemo(() => makeText(C), [C]);
   return (
@@ -108,12 +135,21 @@ export interface ProgressBarProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function ProgressBar({ value, max, color, height = 14, style }: ProgressBarProps) {
+export function ProgressBar({
+  value,
+  max,
+  color,
+  height = 14,
+  style,
+}: ProgressBarProps) {
   const C = useThemeColors();
   const ratio = useSharedValue(0);
   useEffect(() => {
     const target = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
-    ratio.value = withTiming(target, { duration: 520, easing: Easing.out(Easing.quad) });
+    ratio.value = withTiming(target, {
+      duration: 520,
+      easing: Easing.out(Easing.quad),
+    });
   }, [value, max, ratio]);
 
   const fill = useAnimatedStyle(() => ({
@@ -121,8 +157,16 @@ export function ProgressBar({ value, max, color, height = 14, style }: ProgressB
   }));
 
   return (
-    <View style={[styles.track, { backgroundColor: C.secondaryBlue, borderColor: C.navy, height }, style]}>
-      <Animated.View style={[styles.fill, { backgroundColor: color ?? C.primary }, fill]} />
+    <View
+      style={[
+        styles.track,
+        { backgroundColor: C.secondaryBlue, borderColor: C.outline, height },
+        style,
+      ]}
+    >
+      <Animated.View
+        style={[styles.fill, { backgroundColor: color ?? C.primary }, fill]}
+      />
     </View>
   );
 }
@@ -139,14 +183,34 @@ export interface StatTileProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function StatTile({ label, value, icon, bg, iconColor, style }: StatTileProps) {
+export function StatTile({
+  label,
+  value,
+  icon,
+  bg,
+  iconColor,
+  style,
+}: StatTileProps) {
   const C = useThemeColors();
   return (
-    <NeoCard bg={bg ?? C.secondaryBlue} shadow={3} style={[styles.statTile, style]}>
-      <View style={[styles.statIconWrap, { borderColor: C.navy, backgroundColor: C.surface }]}>
+    <NeoCard
+      bg={bg ?? C.secondaryBlue}
+      shadow={3}
+      style={[styles.statTile, style]}
+    >
+      <View
+        style={[
+          styles.statIconWrap,
+          { borderColor: C.outline, backgroundColor: C.surface },
+        ]}
+      >
         <Ionicons name={icon} size={18} color={iconColor ?? C.navy} />
       </View>
-      <Text style={[styles.statValue, { color: C.navy }]} numberOfLines={1} adjustsFontSizeToFit>
+      <Text
+        style={[styles.statValue, { color: C.navy }]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
         {value}
       </Text>
       {/* Core metric labels must stay fully readable - never truncated. */}
@@ -158,7 +222,7 @@ export function StatTile({ label, value, icon, bg, iconColor, style }: StatTileP
 // ---------------------------------------------------------------------------
 // Empty / loading views
 // ---------------------------------------------------------------------------
-export function LoadingView({ label = 'Loading...' }: { label?: string }) {
+export function LoadingView({ label = "Loading..." }: { label?: string }) {
   const C = useThemeColors();
   const text = useMemo(() => makeText(C), [C]);
   return (
@@ -176,27 +240,27 @@ const styles = {
     padding: SPACING.lg,
   },
   chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 5,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: RADIUS.pill,
     borderWidth: 2,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   sectionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: SPACING.md,
   },
   track: {
     borderRadius: RADIUS.pill,
     borderWidth: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   fill: {
-    height: '100%',
+    height: "100%",
     borderRadius: RADIUS.pill,
   },
   statTile: {
@@ -209,8 +273,8 @@ const styles = {
     height: 34,
     borderRadius: 10,
     borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   statValue: {
     fontFamily: FONT.extrabold,
@@ -222,8 +286,8 @@ const styles = {
   },
   center: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: SPACING.xxl,
   },
 } as const;

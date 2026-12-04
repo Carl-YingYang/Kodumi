@@ -37,7 +37,7 @@ export function ConfirmDialog({
         accessibilityLabel={title}
       >
         <Pressable style={styles.centerWrap} onPress={() => {}} accessibilityRole="none">
-          <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.navy }, neoShadow(6, C.shadow)]}>
+          <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(6, C.shadow)]}>
             <Text style={[styles.title, { color: C.navy }]}>{title}</Text>
             <Text style={[styles.message, { color: C.navy }]}>{message}</Text>
             <View style={styles.buttonRow}>

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CodeBlockProps {
@@ -61,7 +61,7 @@ const makeStyles = (C: Palette) =>
     wrap: {
       backgroundColor: C.codeBg,
       borderWidth: 2.5,
-      borderColor: C.navy,
+      borderColor: C.outline,
       borderRadius: RADIUS.md,
       paddingVertical: SPACING.md,
       paddingHorizontal: SPACING.lg,
@@ -72,7 +72,7 @@ const makeStyles = (C: Palette) =>
       left: 12,
       backgroundColor: C.yellow,
       borderWidth: 2,
-      borderColor: C.navy,
+      borderColor: C.outline,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 8,
       paddingVertical: 1,

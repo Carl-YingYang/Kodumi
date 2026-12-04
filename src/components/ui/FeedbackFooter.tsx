@@ -13,29 +13,29 @@
  * The footer slides up with a spring on mount; there is no drag handle.
  */
 
-import { useEffect, useMemo, useState } from 'react';
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+    Pressable,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+    type StyleProp,
+    type ViewStyle,
+} from "react-native";
 import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+} from "react-native-reanimated";
 
-import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
-import type { CompanionId, Question, SpriteState } from '@/types';
+import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
+import { NeoButton } from "@/components/ui/NeoButton";
+import { Chip } from "@/components/ui/primitives";
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import type { CompanionId, Question, SpriteState } from "@/types";
 
 // ---------------------------------------------------------------------------
 // Props
@@ -66,15 +66,15 @@ export interface FeedbackFooterProps {
 }
 
 /** Question types whose correct answer is code (rendered monospace). */
-const MONO_ANSWER_TYPES: Question['type'][] = [
-  'missing_code',
-  'correct_syntax',
-  'find_error',
-  'debug_code',
-  'complete_code',
-  'arrange_code',
-  'write_code',
-  'mini_challenge',
+const MONO_ANSWER_TYPES: Question["type"][] = [
+  "missing_code",
+  "correct_syntax",
+  "find_error",
+  "debug_code",
+  "complete_code",
+  "arrange_code",
+  "write_code",
+  "mini_challenge",
 ];
 
 /** True when the question's correct answer should be shown in monospace. */
@@ -116,12 +116,15 @@ export function FeedbackFooter({
     transform: [{ translateY: enterY.value }],
   }));
 
-  const spriteState: SpriteState = correct ? 'happy' : 'confused';
-  const resolvedTitle = title ?? (correct ? 'Nice work!' : 'Not quite!');
+  const spriteState: SpriteState = correct ? "happy" : "confused";
+  const resolvedTitle = title ?? (correct ? "Nice work!" : "Not quite!");
   const showCorrectAnswer = !correct && Boolean(correctAnswerText);
 
   return (
-    <Animated.View style={[styles.footer, enterStyle, style]} accessibilityLiveRegion="polite">
+    <Animated.View
+      style={[styles.footer, enterStyle, style]}
+      accessibilityLiveRegion="polite"
+    >
       <View style={styles.statusRow}>
         <AnimatedSprite
           companion={companion}
@@ -148,7 +151,11 @@ export function FeedbackFooter({
           {showCorrectAnswer ? (
             <View style={styles.correctBox}>
               <Text style={styles.correctLabel}>Correct answer</Text>
-              <Text style={monospaceAnswer ? styles.correctMono : styles.correctText}>
+              <Text
+                style={
+                  monospaceAnswer ? styles.correctMono : styles.correctText
+                }
+              >
                 {correctAnswerText}
               </Text>
             </View>
@@ -168,107 +175,118 @@ export function FeedbackFooter({
               <Pressable
                 onPress={() => setExpanded((prev) => !prev)}
                 accessibilityRole="button"
-                accessibilityLabel={expanded ? 'Hide explanation' : 'Show explanation'}
+                accessibilityLabel={
+                  expanded ? "Hide explanation" : "Show explanation"
+                }
                 accessibilityState={{ expanded }}
                 hitSlop={8}
                 style={styles.toggle}
               >
                 <Ionicons
-                  name={expanded ? 'chevron-up' : 'help-circle'}
+                  name={expanded ? "chevron-up" : "help-circle"}
                   size={14}
                   color={C.primary}
                 />
-                <Text style={styles.toggleText}>{expanded ? 'Hide' : 'Why?'}</Text>
+                <Text style={styles.toggleText}>
+                  {expanded ? "Hide" : "Why?"}
+                </Text>
               </Pressable>
             </View>
           ) : null}
         </ScrollView>
       ) : null}
 
-      <NeoButton label={primaryLabel} icon="arrow-forward" size="lg" fullWidth onPress={onPrimary} />
+      <NeoButton
+        label={primaryLabel}
+        icon="arrow-forward"
+        size="lg"
+        fullWidth
+        onPress={onPrimary}
+      />
     </Animated.View>
   );
 }
 
-const makeStyles = (C: Palette) => StyleSheet.create({
-  footer: {
-    backgroundColor: C.surface,
-    borderTopWidth: 2.5,
-    borderTopColor: C.navy,
-    paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.md,
-    gap: SPACING.md,
-    maxHeight: '40%',
-  },
-  statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    flexShrink: 0,
-  },
-  sprite: {
-    transform: [{ scale: SPRITE_SCALE }],
-    marginHorizontal: SPRITE_NEGATIVE_MARGIN,
-    marginVertical: SPRITE_NEGATIVE_MARGIN,
-  },
-  title: {
-    flex: 1,
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
-  },
-  scroll: {
-    flexGrow: 0,
-    flexShrink: 1,
-  },
-  scrollContent: {
-    gap: SPACING.md,
-    paddingBottom: SPACING.xs,
-  },
-  correctBox: {
-    backgroundColor: C.mint,
-    borderWidth: 2,
-    borderColor: C.navy,
-    borderRadius: RADIUS.sm,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    gap: 4,
-  },
-  correctLabel: {
-    fontFamily: FONT.extrabold,
-    fontSize: 13,
-    color: C.navy,
-  },
-  correctText: {
-    fontFamily: FONT.semibold,
-    fontSize: 14,
-    lineHeight: 20,
-    color: C.navy,
-  },
-  correctMono: {
-    fontFamily: FONT.mono,
-    fontSize: 13,
-    lineHeight: 19,
-    color: C.navy,
-  },
-  explanationArea: {
-    gap: 4,
-  },
-  explanation: {
-    fontFamily: FONT.regular,
-    fontSize: 14.5,
-    lineHeight: 21,
-    color: C.navy,
-    opacity: 0.85,
-  },
-  toggle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    alignSelf: 'flex-start',
-  },
-  toggleText: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: C.primary,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    footer: {
+      backgroundColor: C.surface,
+      borderTopWidth: 2.5,
+      borderTopColor: C.outline,
+      paddingHorizontal: SPACING.lg,
+      paddingTop: SPACING.md,
+      gap: SPACING.md,
+      maxHeight: "40%",
+    },
+    statusRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: SPACING.sm,
+      flexShrink: 0,
+    },
+    sprite: {
+      transform: [{ scale: SPRITE_SCALE }],
+      marginHorizontal: SPRITE_NEGATIVE_MARGIN,
+      marginVertical: SPRITE_NEGATIVE_MARGIN,
+    },
+    title: {
+      flex: 1,
+      fontFamily: FONT.extrabold,
+      fontSize: 20,
+    },
+    scroll: {
+      flexGrow: 0,
+      flexShrink: 1,
+    },
+    scrollContent: {
+      gap: SPACING.md,
+      paddingBottom: SPACING.xs,
+    },
+    correctBox: {
+      backgroundColor: C.mint,
+      borderWidth: 2,
+      borderColor: C.outline,
+      borderRadius: RADIUS.sm,
+      paddingHorizontal: SPACING.md,
+      paddingVertical: SPACING.sm,
+      gap: 4,
+    },
+    correctLabel: {
+      fontFamily: FONT.extrabold,
+      fontSize: 13,
+      color: C.navy,
+    },
+    correctText: {
+      fontFamily: FONT.semibold,
+      fontSize: 14,
+      lineHeight: 20,
+      color: C.navy,
+    },
+    correctMono: {
+      fontFamily: FONT.mono,
+      fontSize: 13,
+      lineHeight: 19,
+      color: C.navy,
+    },
+    explanationArea: {
+      gap: 4,
+    },
+    explanation: {
+      fontFamily: FONT.regular,
+      fontSize: 14.5,
+      lineHeight: 21,
+      color: C.navy,
+      opacity: 0.85,
+    },
+    toggle: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 4,
+      alignSelf: "flex-start",
+    },
+    toggleText: {
+      fontFamily: FONT.bold,
+      fontSize: 13,
+      color: C.primary,
+    },
+  });

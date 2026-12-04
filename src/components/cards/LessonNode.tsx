@@ -1,17 +1,17 @@
-import { useEffect, useMemo } from 'react';
-import { Pressable, Text, View, StyleSheet } from 'react-native';
+import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useMemo } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
+    Easing,
+    useAnimatedStyle,
+    useSharedValue,
+    withRepeat,
+    withTiming,
+} from "react-native-reanimated";
 
-import { Lesson } from '@/types';
-import { FONT, SPACING, neoShadow, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import { FONT, SPACING, neoShadow, type Palette } from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
+import { Lesson } from "@/types";
 
 /**
  * Learning-path lesson states:
@@ -20,27 +20,62 @@ import { useThemeColors } from '@/state/ThemeProvider';
  * or all mistakes corrected).
  */
 export type LessonNodeStatus =
-  | 'locked'
-  | 'available'
-  | 'current'
-  | 'in_progress'
-  | 'completed'
-  | 'tested_out'
-  | 'mastered';
+  | "locked"
+  | "available"
+  | "current"
+  | "in_progress"
+  | "completed"
+  | "tested_out"
+  | "mastered";
 
 const metaFor = (
-  C: Palette
+  C: Palette,
 ): Record<
   LessonNodeStatus,
-  { bg: string; icon: keyof typeof Ionicons.glyphMap; iconColor: string; label: string }
+  {
+    bg: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    iconColor: string;
+    label: string;
+  }
 > => ({
-  locked: { bg: C.lockedBg, icon: 'lock-closed', iconColor: C.textFaint, label: 'Locked' },
-  available: { bg: C.primary, icon: 'play', iconColor: C.white, label: 'Start' },
-  current: { bg: C.yellow, icon: 'arrow-forward', iconColor: C.navy, label: 'Up next' },
-  in_progress: { bg: C.lavender, icon: 'hourglass', iconColor: C.navy, label: 'In progress' },
-  completed: { bg: C.mint, icon: 'checkmark', iconColor: C.success, label: 'Done' },
-  tested_out: { bg: C.lavender, icon: 'ribbon', iconColor: C.primary, label: 'Tested out' },
-  mastered: { bg: C.mint, icon: 'star', iconColor: C.gold, label: 'Mastered' },
+  locked: {
+    bg: C.lockedBg,
+    icon: "lock-closed",
+    iconColor: C.textFaint,
+    label: "Locked",
+  },
+  available: {
+    bg: C.primary,
+    icon: "play",
+    iconColor: C.onFill,
+    label: "Start",
+  },
+  current: {
+    bg: C.yellow,
+    icon: "arrow-forward",
+    iconColor: C.navy,
+    label: "Up next",
+  },
+  in_progress: {
+    bg: C.lavender,
+    icon: "hourglass",
+    iconColor: C.navy,
+    label: "In progress",
+  },
+  completed: {
+    bg: C.mint,
+    icon: "checkmark",
+    iconColor: C.success,
+    label: "Done",
+  },
+  tested_out: {
+    bg: C.lavender,
+    icon: "ribbon",
+    iconColor: C.primary,
+    label: "Tested out",
+  },
+  mastered: { bg: C.mint, icon: "star", iconColor: C.gold, label: "Mastered" },
 });
 
 export interface LessonNodeProps {
@@ -53,49 +88,65 @@ export interface LessonNodeProps {
 }
 
 /** One lesson node on the vertical learning path. */
-export function LessonNode({ lesson, status, xpTotal, onPress, indent }: LessonNodeProps) {
+export function LessonNode({
+  lesson,
+  status,
+  xpTotal,
+  onPress,
+  indent,
+}: LessonNodeProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const meta = metaFor(C)[status];
   const pulse = useSharedValue(1);
 
   useEffect(() => {
-    if (status === 'current') {
+    if (status === "current") {
       pulse.value = withRepeat(
         withTiming(1.12, { duration: 900, easing: Easing.inOut(Easing.quad) }),
         -1,
-        true
+        true,
       );
     } else {
       pulse.value = withTiming(1);
     }
   }, [status, pulse]);
 
-  const ring = useAnimatedStyle(() => ({ transform: [{ scale: pulse.value }] }));
+  const ring = useAnimatedStyle(() => ({
+    transform: [{ scale: pulse.value }],
+  }));
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`Lesson: ${lesson.title} (${meta.label})`}
-      disabled={status === 'locked'}
+      disabled={status === "locked"}
       style={[styles.row, { marginLeft: indent }]}
     >
       <View style={styles.nodeWrap}>
-        {status === 'current' ? <Animated.View style={[styles.pulseRing, ring]} /> : null}
-        <View style={[styles.badge, { backgroundColor: meta.bg }, neoShadow(3, C.shadow)]}>
+        {status === "current" ? (
+          <Animated.View style={[styles.pulseRing, ring]} />
+        ) : null}
+        <View
+          style={[
+            styles.badge,
+            { backgroundColor: meta.bg },
+            neoShadow(3, C.shadow),
+          ]}
+        >
           <Ionicons name={meta.icon} size={24} color={meta.iconColor} />
         </View>
       </View>
-      <View style={[styles.info, status === 'locked' && { opacity: 0.55 }]}>
+      <View style={[styles.info, status === "locked" && { opacity: 0.55 }]}>
         <Text style={styles.title} numberOfLines={1}>
           {lesson.title}
         </Text>
         <Text style={styles.subtitle} numberOfLines={2}>
-          {status === 'locked'
-            ? 'Complete the previous lesson to unlock'
-            : status === 'tested_out'
-              ? 'Passed the Jump Ahead diagnostic - tap to review anytime'
+          {status === "locked"
+            ? "Complete the previous lesson to unlock"
+            : status === "tested_out"
+              ? "Passed the Jump Ahead diagnostic - tap to review anytime"
               : lesson.subtitle}
         </Text>
         <View style={styles.metaRow}>
@@ -112,17 +163,17 @@ export function LessonNode({ lesson, status, xpTotal, onPress, indent }: LessonN
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     row: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.md,
       marginBottom: SPACING.lg,
     },
     nodeWrap: {
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
     },
     pulseRing: {
-      position: 'absolute',
+      position: "absolute",
       width: 74,
       height: 74,
       borderRadius: 37,
@@ -134,9 +185,9 @@ const makeStyles = (C: Palette) =>
       height: 62,
       borderRadius: 20,
       borderWidth: 2.5,
-      borderColor: C.navy,
-      alignItems: 'center',
-      justifyContent: 'center',
+      borderColor: C.outline,
+      alignItems: "center",
+      justifyContent: "center",
     },
     info: {
       flex: 1,
@@ -154,8 +205,8 @@ const makeStyles = (C: Palette) =>
       marginTop: 2,
     },
     metaRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: 4,
       marginTop: 6,
     },

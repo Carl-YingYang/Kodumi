@@ -1,28 +1,32 @@
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { useMemo, useState } from "react";
+import { Modal, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoSlider } from '@/components/ui/NeoSlider';
-import { Chip, NeoCard, SectionTitle } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { useToast } from '@/components/ui/Toast';
-import { LandingTutorial } from '@/components/onboarding/LandingTutorial';
-import { FONT, SPACING, type Palette, type ThemeMode } from '@/constants/theme';
-import { useTheme, useThemeColors } from '@/state/ThemeProvider';
-import { useAudio } from '@/features/audio/AudioProvider';
-import { DAILY_GOAL_DEFAULT_XP } from '@/features/gamification/xp';
-import { useAppState } from '@/state/AppStateProvider';
-import type { SfxName } from '@/assets/audio';
+import type { SfxName } from "@/assets/audio";
+import { LandingTutorial } from "@/components/onboarding/LandingTutorial";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { NeoButton } from "@/components/ui/NeoButton";
+import { NeoSlider } from "@/components/ui/NeoSlider";
+import { Chip, NeoCard, SectionTitle } from "@/components/ui/primitives";
+import { useToast } from "@/components/ui/Toast";
+import { FONT, SPACING, type Palette, type ThemeMode } from "@/constants/theme";
+import { useAudio } from "@/features/audio/AudioProvider";
+import { DAILY_GOAL_DEFAULT_XP } from "@/features/gamification/xp";
+import { useAppState } from "@/state/AppStateProvider";
+import { useTheme, useThemeColors } from "@/state/ThemeProvider";
 
 const GOAL_OPTIONS = [20, 30, 50, 75, 100];
 
-const MODE_OPTIONS: { value: ThemeMode; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { value: 'light', label: 'Light', icon: 'sunny' },
-  { value: 'dark', label: 'Dark', icon: 'moon' },
-  { value: 'system', label: 'System', icon: 'phone-portrait' },
+const MODE_OPTIONS: {
+  value: ThemeMode;
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+}[] = [
+  { value: "light", label: "Light", icon: "sunny" },
+  { value: "dark", label: "Dark", icon: "moon" },
+  { value: "system", label: "System", icon: "phone-portrait" },
 ];
 
 /** Settings: appearance, audio preferences, daily goal, progress management, app info. */
@@ -60,7 +64,10 @@ export default function SettingsScreen() {
           onPress={() => router.back()}
         />
       </View>
-      <SectionTitle title="Settings" subtitle="Appearance, audio, goals and your local data." />
+      <SectionTitle
+        title="Settings"
+        subtitle="Appearance, audio, goals and your local data."
+      />
 
       {/* Appearance */}
       <NeoCard>
@@ -69,9 +76,9 @@ export default function SettingsScreen() {
           subtitle="Pick light or dark mode, or follow your device."
           right={
             <Chip
-              label={resolved === 'dark' ? 'Dark on' : 'Light on'}
-              icon={resolved === 'dark' ? 'moon' : 'sunny'}
-              bg={resolved === 'dark' ? C.lavender : C.yellow}
+              label={resolved === "dark" ? "Dark on" : "Light on"}
+              icon={resolved === "dark" ? "moon" : "sunny"}
+              bg={resolved === "dark" ? C.lavender : C.yellow}
             />
           }
         />
@@ -84,7 +91,7 @@ export default function SettingsScreen() {
                 label={option.label}
                 icon={option.icon}
                 size="sm"
-                variant={active ? 'primary' : 'secondary'}
+                variant={active ? "primary" : "secondary"}
                 onPress={() => setMode(option.value)}
                 style={{ flex: 1, minWidth: 96 }}
               />
@@ -92,7 +99,8 @@ export default function SettingsScreen() {
           })}
         </View>
         <Text style={styles.modeHint}>
-          System matches your device&apos;s dark mode setting. Your choice is saved on this device.
+          System matches your device&apos;s dark mode setting. Your choice is
+          saved on this device.
         </Text>
       </NeoCard>
 
@@ -103,8 +111,8 @@ export default function SettingsScreen() {
           subtitle="All audio is bundled offline. Nothing streams."
           right={
             <Chip
-              label={prefs.masterMuted ? 'Muted' : 'On'}
-              icon={prefs.masterMuted ? 'volume-mute' : 'volume-high'}
+              label={prefs.masterMuted ? "Muted" : "On"}
+              icon={prefs.masterMuted ? "volume-mute" : "volume-high"}
               bg={prefs.masterMuted ? C.lockedBg : C.mint}
             />
           }
@@ -113,13 +121,17 @@ export default function SettingsScreen() {
         <View style={styles.audioRow}>
           <View style={{ flex: 1 }}>
             <Text style={styles.audioLabel}>Background music</Text>
-            <Text style={styles.audioHint}>Soft fantasy loop, keeps playing across all tabs.</Text>
+            <Text style={styles.audioHint}>
+              Soft fantasy loop, keeps playing across all tabs.
+            </Text>
           </View>
           <NeoButton
-            label={prefs.bgmEnabled && !prefs.masterMuted ? 'On' : 'Off'}
+            label={prefs.bgmEnabled && !prefs.masterMuted ? "On" : "Off"}
             icon="musical-notes"
             size="sm"
-            variant={prefs.bgmEnabled && !prefs.masterMuted ? 'primary' : 'secondary'}
+            variant={
+              prefs.bgmEnabled && !prefs.masterMuted ? "primary" : "secondary"
+            }
             onPress={() => updatePrefs({ bgmEnabled: !prefs.bgmEnabled })}
           />
         </View>
@@ -130,23 +142,31 @@ export default function SettingsScreen() {
               value={prefs.bgmVolume}
               label="Background music volume"
               disabled={!prefs.bgmEnabled || prefs.masterMuted}
-              onChange={(v) => updatePrefs({ bgmVolume: Math.round(v * 100) / 100 })}
+              onChange={(v) =>
+                updatePrefs({ bgmVolume: Math.round(v * 100) / 100 })
+              }
             />
           </View>
           <Ionicons name="volume-high" size={16} color={C.textMuted} />
-          <Text style={styles.sliderValue}>{Math.round(prefs.bgmVolume * 100)}%</Text>
+          <Text style={styles.sliderValue}>
+            {Math.round(prefs.bgmVolume * 100)}%
+          </Text>
         </View>
 
         <View style={[styles.audioRow, { marginTop: SPACING.lg }]}>
           <View style={{ flex: 1 }}>
             <Text style={styles.audioLabel}>Sound effects</Text>
-            <Text style={styles.audioHint}>Taps, answers, celebrations and exam sounds.</Text>
+            <Text style={styles.audioHint}>
+              Taps, answers, celebrations and exam sounds.
+            </Text>
           </View>
           <NeoButton
-            label={prefs.sfxEnabled && !prefs.masterMuted ? 'On' : 'Off'}
+            label={prefs.sfxEnabled && !prefs.masterMuted ? "On" : "Off"}
             icon="pulse"
             size="sm"
-            variant={prefs.sfxEnabled && !prefs.masterMuted ? 'primary' : 'secondary'}
+            variant={
+              prefs.sfxEnabled && !prefs.masterMuted ? "primary" : "secondary"
+            }
             onPress={() => updatePrefs({ sfxEnabled: !prefs.sfxEnabled })}
           />
         </View>
@@ -157,11 +177,15 @@ export default function SettingsScreen() {
               value={prefs.sfxVolume}
               label="Sound effects volume"
               disabled={!prefs.sfxEnabled || prefs.masterMuted}
-              onChange={(v) => updatePrefs({ sfxVolume: Math.round(v * 100) / 100 })}
+              onChange={(v) =>
+                updatePrefs({ sfxVolume: Math.round(v * 100) / 100 })
+              }
             />
           </View>
           <Ionicons name="volume-high" size={16} color={C.textMuted} />
-          <Text style={styles.sliderValue}>{Math.round(prefs.sfxVolume * 100)}%</Text>
+          <Text style={styles.sliderValue}>
+            {Math.round(prefs.sfxVolume * 100)}%
+          </Text>
         </View>
 
         <View style={[styles.audioRow, { marginTop: SPACING.lg }]}>
@@ -170,10 +194,10 @@ export default function SettingsScreen() {
             <Text style={styles.audioHint}>Silence everything at once.</Text>
           </View>
           <NeoButton
-            label={prefs.masterMuted ? 'Muted' : 'Sound on'}
-            icon={prefs.masterMuted ? 'volume-mute' : 'volume-high'}
+            label={prefs.masterMuted ? "Muted" : "Sound on"}
+            icon={prefs.masterMuted ? "volume-mute" : "volume-high"}
             size="sm"
-            variant={prefs.masterMuted ? 'coral' : 'secondary'}
+            variant={prefs.masterMuted ? "coral" : "secondary"}
             onPress={() => updatePrefs({ masterMuted: !prefs.masterMuted })}
           />
         </View>
@@ -181,14 +205,29 @@ export default function SettingsScreen() {
         <View style={[styles.previewRow, { marginTop: SPACING.lg }]}>
           <Text style={styles.audioLabel}>Preview effects:</Text>
           <View style={styles.previewChips}>
-            <NeoButton label="Tap" size="sm" variant="secondary" onPress={() => preview('tap')} />
-            <NeoButton label="Correct" size="sm" variant="mint" onPress={() => preview('correct')} />
-            <NeoButton label="XP" size="sm" variant="yellow" onPress={() => preview('xp')} />
+            <NeoButton
+              label="Tap"
+              size="sm"
+              variant="secondary"
+              onPress={() => preview("tap")}
+            />
+            <NeoButton
+              label="Correct"
+              size="sm"
+              variant="mint"
+              onPress={() => preview("correct")}
+            />
+            <NeoButton
+              label="XP"
+              size="sm"
+              variant="yellow"
+              onPress={() => preview("xp")}
+            />
             <NeoButton
               label="Fanfare"
               size="sm"
               variant="lavender"
-              onPress={() => preview('lesson_complete')}
+              onPress={() => preview("lesson_complete")}
             />
           </View>
         </View>
@@ -199,7 +238,9 @@ export default function SettingsScreen() {
         <SectionTitle
           title="Daily goal"
           subtitle="How much XP you aim to earn each day."
-          right={<Chip label={`${state.dailyGoalXp} XP`} icon="flag" bg={C.yellow} />}
+          right={
+            <Chip label={`${state.dailyGoalXp} XP`} icon="flag" bg={C.yellow} />
+          }
         />
         <View style={styles.goalRow}>
           {GOAL_OPTIONS.map((option) => {
@@ -209,7 +250,7 @@ export default function SettingsScreen() {
                 key={option}
                 label={`${option}`}
                 size="sm"
-                variant={active ? 'primary' : 'secondary'}
+                variant={active ? "primary" : "secondary"}
                 onPress={() => {
                   actions.changeDailyGoal(option);
                 }}
@@ -245,13 +286,17 @@ export default function SettingsScreen() {
 
       {/* Data management */}
       <NeoCard bg={C.coral}>
-        <SectionTitle title="Progress data" subtitle="Everything lives on this device only." />
+        <SectionTitle
+          title="Progress data"
+          subtitle="Everything lives on this device only."
+        />
         <Text style={styles.dataHint}>
-          Resetting erases XP, streaks, completed lessons, exam attempts, test-out records and
-          achievements. Audio settings, appearance and your companion stay. This cannot be undone.
+          Resetting erases XP, streaks, completed lessons, exam attempts,
+          test-out records and achievements. Audio settings, appearance and your
+          companion stay. This cannot be undone.
         </Text>
         <NeoButton
-          label={busy ? 'Resetting...' : 'Reset all progress'}
+          label={busy ? "Resetting..." : "Reset all progress"}
           icon="trash"
           variant="coral"
           fullWidth
@@ -270,7 +315,9 @@ export default function SettingsScreen() {
           </View>
           <View style={styles.aboutRow}>
             <Ionicons name="cloud-offline" size={15} color={C.primary} />
-            <Text style={styles.aboutText}>100% offline: no accounts, no tracking, no network</Text>
+            <Text style={styles.aboutText}>
+              100% offline: no accounts, no tracking, no network
+            </Text>
           </View>
           <View style={styles.aboutRow}>
             <Ionicons name="heart" size={15} color={C.primary} />
@@ -280,7 +327,9 @@ export default function SettingsScreen() {
           </View>
           <View style={styles.aboutRow}>
             <Ionicons name="musical-notes" size={15} color={C.primary} />
-            <Text style={styles.aboutText}>All music and sounds are original generated audio</Text>
+            <Text style={styles.aboutText}>
+              All music and sounds are original generated audio
+            </Text>
           </View>
         </View>
       </NeoCard>
@@ -311,7 +360,7 @@ export default function SettingsScreen() {
           setBusy(true);
           try {
             await actions.resetProgress();
-            show('Progress has been reset.', 'refresh');
+            show("Progress has been reset.", "refresh");
           } finally {
             setBusy(false);
           }
@@ -328,14 +377,14 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     headerRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
     },
     modeRow: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: SPACING.sm,
       marginTop: SPACING.md,
-      flexWrap: 'wrap',
+      flexWrap: "wrap",
     },
     modeHint: {
       fontFamily: FONT.semibold,
@@ -345,8 +394,8 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
     },
     audioRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.md,
       marginTop: SPACING.lg,
     },
@@ -362,8 +411,8 @@ const makeStyles = (C: Palette) =>
       marginTop: 2,
     },
     sliderRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.sm,
       marginTop: SPACING.md,
     },
@@ -372,21 +421,21 @@ const makeStyles = (C: Palette) =>
       fontSize: 12,
       color: C.navy,
       width: 40,
-      textAlign: 'right',
+      textAlign: "right",
     },
     previewRow: {
       gap: SPACING.sm,
     },
     previewChips: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: SPACING.sm,
-      flexWrap: 'wrap',
+      flexWrap: "wrap",
     },
     goalRow: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: SPACING.sm,
       marginTop: SPACING.md,
-      flexWrap: 'wrap',
+      flexWrap: "wrap",
     },
     goalHint: {
       fontFamily: FONT.semibold,
@@ -407,8 +456,8 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
     },
     aboutRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+      flexDirection: "row",
+      alignItems: "center",
       gap: SPACING.sm,
     },
     aboutText: {

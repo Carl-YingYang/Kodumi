@@ -1,21 +1,26 @@
 import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-import { useColorScheme } from 'react-native';
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+} from "react";
+import { useColorScheme } from "react-native";
 
-import { DARK_COLORS, LIGHT_COLORS, type Palette, type ThemeMode } from '@/constants/theme';
-import { getAppearanceMode, saveAppearanceMode } from '@/database/repository';
+import {
+    DARK_COLORS,
+    LIGHT_COLORS,
+    type Palette,
+    type ThemeMode,
+} from "@/constants/theme";
+import { getAppearanceMode, saveAppearanceMode } from "@/database/repository";
 
 interface ThemeContextValue {
   /** Persisted preference: 'light', 'dark' or 'system'. */
   mode: ThemeMode;
   /** Actively rendered palette after resolving 'system' against the OS. */
-  resolved: 'light' | 'dark';
+  resolved: "light" | "dark";
   /** Active semantic palette for styling (use this, never the static COLORS). */
   colors: Palette;
   isDark: boolean;
@@ -33,7 +38,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
  */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useColorScheme();
-  const [mode, setModeState] = useState<ThemeMode>('system');
+  const [mode, setModeState] = useState<ThemeMode>("system");
 
   // Load the persisted preference once. The database opens lazily and the
   // provider must never crash the UI over a storage failure, so any error
@@ -59,21 +64,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const resolved: 'light' | 'dark' =
-    mode === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : mode;
-  const colors = resolved === 'dark' ? DARK_COLORS : LIGHT_COLORS;
+  const resolved: "light" | "dark" =
+    mode === "system" ? (systemScheme === "dark" ? "dark" : "light") : mode;
+  const colors = resolved === "dark" ? DARK_COLORS : LIGHT_COLORS;
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ mode, resolved, colors, isDark: resolved === 'dark', setMode }),
-    [mode, resolved, colors, setMode]
+    () => ({ mode, resolved, colors, isDark: resolved === "dark", setMode }),
+    [mode, resolved, colors, setMode],
   );
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
+  if (!ctx) throw new Error("useTheme must be used inside ThemeProvider");
   return ctx;
 }
 

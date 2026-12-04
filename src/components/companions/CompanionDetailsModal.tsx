@@ -15,7 +15,7 @@ import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
 import { Chip } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { CompanionInfo } from '@/types';
@@ -82,7 +82,7 @@ export function CompanionDetailsModal({
             styles.sheet,
             {
               backgroundColor: C.background,
-              borderColor: C.navy,
+              borderColor: C.outline,
               paddingBottom: insets.bottom + SPACING.md,
               maxHeight: Dimensions.get('window').height * 0.86,
             },
@@ -98,7 +98,7 @@ export function CompanionDetailsModal({
               hitSlop={12}
               style={({ pressed }) => [
                 styles.closeButton,
-                { borderColor: C.navy, backgroundColor: C.surface },
+                { borderColor: C.outline, backgroundColor: C.surface },
                 pressed && styles.closePressed,
               ]}
             >
@@ -111,7 +111,7 @@ export function CompanionDetailsModal({
             showsVerticalScrollIndicator={false}
             bounces={false}
           >
-            <View style={[styles.spriteStage, { backgroundColor: accent, borderColor: C.navy }]}>
+            <View style={[styles.spriteStage, { backgroundColor: accent, borderColor: C.outline }]}>
               <AnimatedSprite companion={companion.id} size="hero" float={unlocked} />
             </View>
 
@@ -131,7 +131,7 @@ export function CompanionDetailsModal({
 
             {unlocked ? (
               selected ? (
-                <View style={[styles.stateBox, { backgroundColor: C.secondaryBlue, borderColor: C.navy }]}>
+                <View style={[styles.stateBox, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
                   <Ionicons name="star" size={16} color={C.navy} />
                   <Text style={[styles.stateText, { color: C.navy }]}>
                     Currently equipped - {companion.name} joins your lessons.

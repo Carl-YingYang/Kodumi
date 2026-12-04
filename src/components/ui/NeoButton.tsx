@@ -1,13 +1,31 @@
-import { Text, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
+import {
+    Pressable,
+    StyleSheet,
+    Text,
+    type StyleProp,
+    type ViewStyle,
+} from "react-native";
 
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
+import {
+    FONT,
+    RADIUS,
+    SPACING,
+    neoShadow,
+    type Palette,
+} from "@/constants/theme";
+import { useThemeColors } from "@/state/ThemeProvider";
 
-type Variant = 'primary' | 'secondary' | 'mint' | 'lavender' | 'yellow' | 'coral';
+type Variant =
+  | "primary"
+  | "secondary"
+  | "mint"
+  | "lavender"
+  | "yellow"
+  | "coral";
 
 const VARIANTS: Record<Variant, (C: Palette) => { bg: string; fg: string }> = {
-  primary: (C) => ({ bg: C.primary, fg: C.white }),
+  primary: (C) => ({ bg: C.primary, fg: C.onFill }),
   secondary: (C) => ({ bg: C.secondaryBlue, fg: C.navy }),
   mint: (C) => ({ bg: C.mint, fg: C.navy }),
   lavender: (C) => ({ bg: C.lavender, fg: C.navy }),
@@ -22,7 +40,7 @@ export interface NeoButtonProps {
   icon?: keyof typeof Ionicons.glyphMap;
   disabled?: boolean;
   fullWidth?: boolean;
-  size?: 'sm' | 'md' | 'lg';
+  size?: "sm" | "md" | "lg";
   style?: StyleProp<ViewStyle>;
 }
 
@@ -30,17 +48,17 @@ export interface NeoButtonProps {
 export function NeoButton({
   label,
   onPress,
-  variant = 'primary',
+  variant = "primary",
   icon,
   disabled = false,
   fullWidth = false,
-  size = 'md',
+  size = "md",
   style,
 }: NeoButtonProps) {
   const C = useThemeColors();
   const v = VARIANTS[variant](C);
-  const pad = size === 'lg' ? 18 : size === 'sm' ? 10 : 14;
-  const font = size === 'lg' ? 18 : size === 'sm' ? 13 : 15;
+  const pad = size === "lg" ? 18 : size === "sm" ? 10 : 14;
+  const font = size === "lg" ? 18 : size === "sm" ? 13 : 15;
 
   return (
     <Pressable
@@ -53,11 +71,11 @@ export function NeoButton({
         styles.base,
         {
           backgroundColor: disabled ? C.disabledBg : v.bg,
-          borderColor: C.navy,
+          borderColor: C.outline,
           paddingVertical: pad,
           paddingHorizontal: pad + 8,
         },
-        fullWidth && { alignSelf: 'stretch' },
+        fullWidth && { alignSelf: "stretch" },
         !disabled && neoShadow(4, C.shadow),
         !disabled && pressed && styles.pressed,
         style,
@@ -85,9 +103,9 @@ export function NeoButton({
 
 const styles = StyleSheet.create({
   base: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: SPACING.sm,
     borderRadius: RADIUS.md,
     borderWidth: 2.5,

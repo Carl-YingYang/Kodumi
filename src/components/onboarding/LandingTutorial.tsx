@@ -17,7 +17,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
 import { Chip } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useAudio } from '@/features/audio/AudioProvider';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompanionId } from '@/types';
@@ -187,13 +187,13 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
           <View
             style={[
               styles.stage,
-              { backgroundColor: accents[slide.accent] ?? C.secondaryBlue, borderColor: C.navy },
+              { backgroundColor: accents[slide.accent] ?? C.secondaryBlue, borderColor: C.outline },
             ]}
           >
             {slide.sprite ? (
               <AnimatedSprite companion={slide.sprite} size="lg" float />
             ) : (
-              <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.navy }]}>
+              <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.outline }]}>
                 <Ionicons name={slide.icon ?? 'book'} size={38} color={C.navy} />
               </View>
             )}
@@ -228,7 +228,7 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
               index === page && styles.dotActive,
               {
                 backgroundColor: index === page ? C.primary : C.textFaint,
-                borderColor: C.navy,
+                borderColor: C.outline,
               },
             ]}
           />
@@ -336,7 +336,7 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
       backgroundColor: C.surface,
       borderWidth: 2,
-      borderColor: C.navy,
+      borderColor: C.outline,
       borderRadius: RADIUS.md,
       paddingVertical: SPACING.sm,
       paddingHorizontal: SPACING.md,

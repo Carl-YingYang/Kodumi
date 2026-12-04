@@ -1,7 +1,7 @@
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 
 /**
@@ -29,7 +29,7 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
     <View
       style={[
         styles.wrap,
-        { backgroundColor: C.surface, borderTopColor: C.navy, paddingBottom: Math.max(insets.bottom, 10) },
+        { backgroundColor: C.surface, borderTopColor: C.outline, paddingBottom: Math.max(insets.bottom, 10) },
       ]}
     >
       {state.routes.map((route, index) => {
@@ -47,7 +47,7 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
               styles.item,
               focused && [
                 styles.itemActive,
-                { backgroundColor: C.primary, borderColor: C.navy, ...neoShadow(3, C.shadow) },
+                { backgroundColor: C.primary, borderColor: C.outline, ...neoShadow(3, C.shadow) },
               ],
               pressed && { transform: [{ translateY: 1 }] },
             ]}
@@ -55,9 +55,9 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
             <Ionicons
               name={meta.icon}
               size={21}
-              color={focused ? C.white : C.textMuted}
+              color={focused ? C.onFill : C.textMuted}
             />
-            <Text style={[styles.label, { color: C.textMuted }, focused && styles.labelActive]} numberOfLines={1}>
+            <Text style={[styles.label, { color: focused ? C.onFill : C.textMuted }]} numberOfLines={1}>
               {meta.label}
             </Text>
           </Pressable>
@@ -90,8 +90,5 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: FONT.bold,
     fontSize: 11,
-  },
-  labelActive: {
-    color: '#FFFFFF',
   },
 });
