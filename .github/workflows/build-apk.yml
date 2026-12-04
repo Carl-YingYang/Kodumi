@@ -3,10 +3,11 @@ name: Build Android APK
 on:
   # Manual run: Actions tab -> Build Android APK -> Run workflow (pick any branch)
   workflow_dispatch:
-  # Auto run: every push to main
+  # Auto run: every push to main or redesign-testing
   push:
     branches:
       - main
+      - redesign-testing
 
 permissions:
   contents: write
@@ -37,8 +38,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # NOTE: No "Setup Android SDK" step needed - the ubuntu runner already
+      # ships with the Android SDK, NDK, CMake and accepted licenses.
 
       - name: Install dependencies
         run: bun install
