@@ -4,7 +4,7 @@
  * The learner steps through the execution one line at a time: the executing
  * line is highlighted, the variable state and console output of the current
  * step are shown, and a short explanation narrates the step. Finishing the
- * walk submits the exercise.
+ * walk submits the exercise (practice) or saves the answer (exam).
  */
 
 import { useState } from 'react';
@@ -16,18 +16,24 @@ import { NeoCard } from '@/components/ui/primitives';
 import { COLORS, FONT, SPACING } from '@/constants/theme';
 import type { TraceCodeQuestion } from '@/types';
 
-import { LockedBanner, STEP_LABEL, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, STEP_LABEL, exerciseStyles, type ExerciseProps } from './shared';
 
 export function TraceCodeExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
 }: ExerciseProps<TraceCodeQuestion>) {
-  const [stepIndex, setStepIndex] = useState(0);
-  const locked = result !== null;
-
   const steps = question.steps;
   const totalSteps = steps.length;
+  // A traced attempt is restored parked on the final step.
+  const [stepIndex, setStepIndex] = useState(() =>
+    savedPayload?.typed === '__traced__' && totalSteps > 0 ? totalSteps - 1 : 0
+  );
+  const locked = mode !== 'exam' && result !== null;
+
+  const answered = savedPayload?.typed === '__traced__';
   const safeIndex = totalSteps > 0 ? Math.min(stepIndex, totalSteps - 1) : 0;
   const step = totalSteps > 0 ? steps[safeIndex] : null;
   const atLast = totalSteps > 0 && safeIndex >= totalSteps - 1;
@@ -35,7 +41,6 @@ export function TraceCodeExercise({
 
   return (
     <View style={exerciseStyles.container}>
-      {result ? <LockedBanner result={result} /> : null}
       <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
 
       <CodeBlock
@@ -101,8 +106,8 @@ export function TraceCodeExercise({
               />
               {atLast ? (
                 <NeoButton
-                  label="Finish tracing"
-                  icon="checkmark"
+                  label={mode === 'exam' ? examCtaLabel(answered, false) : 'Finish tracing'}
+                  icon={mode === 'exam' ? 'save' : 'checkmark'}
                   onPress={() => onSubmit({ typed: '__traced__' })}
                   style={exerciseStyles.controlButton}
                 />

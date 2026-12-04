@@ -3,19 +3,19 @@
  *
  * The code is rendered with its blank replaced by an inline highlighted slot
  * that mirrors the typed text. Tappable hint chips (when provided) insert
- * keywords into the input. After evaluation the input is locked and the
- * correct answer is revealed on a mint card.
+ * keywords into the input. The correct answer is revealed by the
+ * FeedbackFooter, not here; in exam mode the input stays unlocked and the
+ * previous submission is restored from savedPayload.
  */
 
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoCard } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
 import type { CompleteCodeQuestion } from '@/types';
 
-import { LockedBanner, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
 
 /**
  * Blank marker: a run of 3+ underscores. Authored content uses both "___"
@@ -30,9 +30,16 @@ export function CompleteCodeExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
 }: ExerciseProps<CompleteCodeQuestion>) {
-  const [value, setValue] = useState('');
-  const locked = result !== null;
+  // Seeded from the saved submission so Previous/Next navigation restores it.
+  const [value, setValue] = useState(() => savedPayload?.typed ?? '');
+  const locked = mode !== 'exam' && result !== null;
+
+  const savedTyped = savedPayload?.typed ?? '';
+  const answered = savedTyped.trim().length > 0;
+  const dirty = mode === 'exam' && value !== savedTyped;
 
   const lines = question.code.split('\n');
   const blankLineIndex = lines.findIndex((line) => BLANK.test(line));
@@ -50,14 +57,6 @@ export function CompleteCodeExercise({
 
   return (
     <View style={exerciseStyles.container}>
-      {result ? <LockedBanner result={result} /> : null}
-      {locked ? (
-        <NeoCard bg={COLORS.mint} style={exerciseStyles.noteCard}>
-          <Text style={exerciseStyles.sectionLabel}>Correct answer</Text>
-          <Text style={styles.correctCode}>{result.correctAnswerText}</Text>
-        </NeoCard>
-      ) : null}
-
       <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
 
       <View style={styles.codeArea}>
@@ -118,8 +117,8 @@ export function CompleteCodeExercise({
 
       {!locked ? (
         <NeoButton
-          label="Check answer"
-          icon="checkmark"
+          label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check answer'}
+          icon={mode === 'exam' ? 'save' : 'checkmark'}
           size="lg"
           fullWidth
           disabled={value.trim().length === 0}
@@ -131,12 +130,6 @@ export function CompleteCodeExercise({
 }
 
 const styles = StyleSheet.create({
-  correctCode: {
-    fontFamily: FONT.monoBold,
-    fontSize: 14,
-    lineHeight: 21,
-    color: COLORS.navy,
-  },
   codeArea: {
     backgroundColor: COLORS.codeBg,
     borderWidth: 2.5,

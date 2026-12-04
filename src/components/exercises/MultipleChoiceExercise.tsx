@@ -2,9 +2,10 @@
  * MultipleChoiceExercise renders the five legacy choice-based question types
  * (multiple_choice, predict_output, missing_code, correct_syntax, find_error).
  *
- * The learner picks one option and submits; after evaluation the options are
- * locked and colour-coded (correct / wrong / muted). No LockedBanner here -
- * the option statuses carry the feedback.
+ * The learner picks one option and submits. In practice mode the options are
+ * colour-coded after evaluation (correct / wrong / muted) and lock; in exam
+ * mode only a neutral selected state is shown and the answer stays editable
+ * until the exam is submitted.
  */
 
 import { useState } from 'react';
@@ -16,7 +17,7 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { SPACING } from '@/constants/theme';
 import type { Answer, ChoiceQuestion } from '@/types';
 
-import { exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
 
 /** Choice types whose answers are code snippets (rendered mono + multiline). */
 const MULTILINE_TYPES: ChoiceQuestion['type'][] = ['missing_code', 'correct_syntax', 'find_error'];
@@ -25,10 +26,17 @@ export function MultipleChoiceExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
   answerOrder,
 }: ExerciseProps<ChoiceQuestion>) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const locked = result !== null;
+  // Seeded from the saved submission so Previous/Next navigation restores it.
+  const [selectedId, setSelectedId] = useState<string | null>(savedPayload?.answerId ?? null);
+  const locked = mode !== 'exam' && result !== null;
+
+  const savedAnswerId = savedPayload?.answerId ?? null;
+  const answered = savedAnswerId !== null;
+  const dirty = mode === 'exam' && selectedId !== savedAnswerId;
 
   // Map the session answer-id order to answer objects; fall back to the
   // authored order when no shuffle order was provided.
@@ -72,8 +80,8 @@ export function MultipleChoiceExercise({
 
       {!locked ? (
         <NeoButton
-          label="Check answer"
-          icon="checkmark"
+          label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check answer'}
+          icon={mode === 'exam' ? 'save' : 'checkmark'}
           size="lg"
           fullWidth
           disabled={selectedId === null}

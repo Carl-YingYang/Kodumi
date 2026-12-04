@@ -3,8 +3,9 @@
  *
  * Shuffled blocks sit in a pool; tapping moves them into the answer area in
  * order, tapping a placed block returns it to the pool. Once every block is
- * placed the learner can check the order. After evaluation the correct order
- * is revealed as a read-only numbered list.
+ * placed the learner can check the order. In practice mode the correct order
+ * is revealed after evaluation as a read-only numbered list; in exam mode
+ * nothing is revealed and the arrangement stays editable.
  */
 
 import { useState } from 'react';
@@ -15,16 +16,24 @@ import { Chip } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
 import type { ArrangeCodeQuestion } from '@/types';
 
-import { LockedBanner, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
 
 export function ArrangeCodeExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
   arrangeOrder,
 }: ExerciseProps<ArrangeCodeQuestion>) {
-  const [placed, setPlaced] = useState<number[]>([]);
-  const locked = result !== null;
+  // Seeded from the saved submission so Previous/Next navigation restores it.
+  const [placed, setPlaced] = useState<number[]>(() => savedPayload?.arranged ?? []);
+  const locked = mode !== 'exam' && result !== null;
+
+  const savedArranged = savedPayload?.arranged ?? null;
+  const answered = savedArranged !== null && savedArranged.length === question.blocks.length;
+  const dirty =
+    mode === 'exam' && placed.join('|') !== (savedArranged ?? []).join('|');
 
   // Pool display order comes from the session shuffle; default to the
   // authored block order when no order was provided.
@@ -45,7 +54,6 @@ export function ArrangeCodeExercise({
 
   return (
     <View style={exerciseStyles.container}>
-      {result ? <LockedBanner result={result} /> : null}
       <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
 
       <View style={styles.sectionHeader}>
@@ -105,8 +113,8 @@ export function ArrangeCodeExercise({
             style={exerciseStyles.controlButton}
           />
           <NeoButton
-            label="Check order"
-            icon="checkmark"
+            label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check order'}
+            icon={mode === 'exam' ? 'save' : 'checkmark'}
             disabled={!allPlaced}
             onPress={() => onSubmit({ arranged: placed })}
             style={exerciseStyles.controlButton}

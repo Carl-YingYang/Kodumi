@@ -16,12 +16,16 @@ export function MiniChallengeExercise({
   question,
   onSubmit,
   result,
+  mode,
+  savedPayload,
 }: ExerciseProps<MiniChallengeQuestion>) {
   return (
     <CodeWritingBody
       question={question}
       onSubmit={onSubmit}
       result={result}
+      mode={mode}
+      savedPayload={savedPayload}
       headerChipLabel="MINI CHALLENGE"
       headerChipIcon="flag"
       requirementsLabel="The challenge:"

@@ -3,7 +3,8 @@
  *
  * The learner taps annotated tokens in the code to read short explanations;
  * every tapped token is marked as explored. Once all tokens have been
- * inspected the learner confirms with "I understand".
+ * inspected the learner confirms with "I understand" (practice) or saves the
+ * answer (exam). No verdict is shown here - the FeedbackFooter owns feedback.
  */
 
 import { useState } from 'react';
@@ -15,20 +16,27 @@ import { Chip, NeoCard } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
 import type { UnderstandCodeQuestion } from '@/types';
 
-import { LockedBanner, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
 
 export function UnderstandCodeExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
 }: ExerciseProps<UnderstandCodeQuestion>) {
-  const [explored, setExplored] = useState<number[]>([]);
+  // An answered attempt is restored as fully explored (the payload only
+  // carries the confirmation marker, not per-token detail).
+  const [explored, setExplored] = useState<number[]>(() =>
+    savedPayload?.typed === '__understood__' ? question.tokens.map((_, index) => index) : []
+  );
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const locked = result !== null;
+  const locked = mode !== 'exam' && result !== null;
 
   const total = question.tokens.length;
   const exploredCount = explored.length;
   const allExplored = exploredCount >= total;
+  const answered = savedPayload?.typed === '__understood__';
   const activeToken = activeIndex !== null ? question.tokens[activeIndex] : null;
 
   const tapToken = (index: number) => {
@@ -39,7 +47,6 @@ export function UnderstandCodeExercise({
 
   return (
     <View style={exerciseStyles.container}>
-      {result ? <LockedBanner result={result} /> : null}
       <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
 
       <CodeBlock code={question.code} lineNumbers style={exerciseStyles.codeSpacing} />
@@ -88,8 +95,8 @@ export function UnderstandCodeExercise({
 
       {!locked ? (
         <NeoButton
-          label="I understand"
-          icon="school"
+          label={mode === 'exam' ? examCtaLabel(answered, false) : 'I understand'}
+          icon={mode === 'exam' ? 'save' : 'school'}
           size="lg"
           fullWidth
           disabled={!allExplored}

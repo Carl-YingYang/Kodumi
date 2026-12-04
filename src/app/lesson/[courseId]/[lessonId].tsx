@@ -1,20 +1,17 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-} from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { ExerciseRenderer } from '@/components/exercises';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { COLORS, FONT, SPACING } from '@/constants/theme';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {
   arrangeOrderFor,
@@ -120,6 +117,15 @@ export default function LessonScreen() {
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [resuming, setResuming] = useState(false);
 
+  // The learn/fix ScrollView. When the feedback footer appears, the screen
+  // scrolls so the answered exercise area stays visible above the footer.
+  const scrollRef = useRef<ScrollViewInstance | null>(null);
+  useEffect(() => {
+    if (result || fixResult) {
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    }
+  }, [result, fixResult]);
+
   // Count-up active-learning timer, paused while the app is backgrounded.
   // All Date.now() calls live inside event handlers/effects, never in render.
   const startedAtRef = useRef<number>(0);
@@ -147,19 +153,6 @@ export default function LessonScreen() {
     const live = bgAtRef.current === null ? Math.floor((Date.now() - startedAtRef.current) / 1000) : 0;
     return activeSecRef.current + live;
   }, []);
-
-  const sheetY = useSharedValue(320);
-  useEffect(() => {
-    if (result || fixResult) {
-      sheetY.value = withSpring(0, { damping: 18, stiffness: 210 });
-    } else {
-      sheetY.value = 320;
-    }
-  }, [result, fixResult, sheetY]);
-
-  const sheetStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: sheetY.value }],
-  }));
 
   // ---------------------------------------------------------------- session bootstrap
   const beginLearn = useCallback(async () => {
@@ -619,6 +612,7 @@ export default function LessonScreen() {
         </View>
 
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={[styles.content, styles.quizContent]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
@@ -631,6 +625,7 @@ export default function LessonScreen() {
           </View>
 
           <ExerciseRenderer
+            key={fixQuestion.id}
             question={fixQuestion}
             result={fixResult}
             answerOrder={fixOrder ?? undefined}
@@ -641,54 +636,21 @@ export default function LessonScreen() {
             }
             onSubmit={handleFixSubmit}
           />
-          <View style={{ height: 130 }} />
         </ScrollView>
 
         {fixResult ? (
-          <Animated.View
-            style={[
-              styles.sheet,
-              { paddingBottom: insets.bottom + SPACING.lg },
-              sheetStyle,
-              neoShadow(5, COLORS.shadow),
-            ]}
-          >
-            <View style={styles.sheetDrag} />
-            <View style={styles.sheetBody}>
-              <CharacterStage
-                companion={companion}
-                state={fixResult.correct ? 'happy' : 'confused'}
-                size="md"
-                burstKey={fixResult.correct ? burst : 0}
-                style={styles.sheetSprite}
-              />
-              <View style={{ flex: 1, gap: 6 }}>
-                <Text
-                  style={[
-                    styles.sheetTitle,
-                    { color: fixResult.correct ? COLORS.success : COLORS.danger },
-                  ]}
-                >
-                  {fixResult.correct ? 'Fixed!' : 'Still tricky!'}
-                </Text>
-                <Text style={styles.fixSheetHint}>
-                  {fixResult.correct
-                    ? 'This mistake is corrected. Your original accuracy stays unchanged.'
-                    : 'Read the explanation - mastery grows with every review.'}
-                </Text>
-              </View>
-            </View>
-            <Text style={styles.explanation}>{fixQuestion.explanation}</Text>
-            <NeoButton
-              label={
-                fixSession.index + 1 < fixSession.questionIds.length ? 'Next mistake' : 'Finish correction'
-              }
-              icon="arrow-forward"
-              size="lg"
-              fullWidth
-              onPress={handleFixContinue}
-            />
-          </Animated.View>
+          <FeedbackFooter
+            companion={companion}
+            correct={fixResult.correct}
+            correctAnswerText={fixResult.correct ? null : fixResult.correctAnswerText}
+            monospaceAnswer={answerIsMonospace(fixQuestion)}
+            explanation={fixQuestion.explanation}
+            primaryLabel={
+              fixSession.index + 1 < fixSession.questionIds.length ? 'Next mistake' : 'Finish correction'
+            }
+            onPrimary={handleFixContinue}
+            style={{ paddingBottom: insets.bottom + SPACING.md }}
+          />
         ) : null}
       </View>
     );
@@ -779,6 +741,7 @@ export default function LessonScreen() {
       </View>
 
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={[styles.content, styles.quizContent]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -796,70 +759,35 @@ export default function LessonScreen() {
           </View>
         </View>
 
-        <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
-
         <ExerciseRenderer
+          key={currentQuestion.id}
           question={currentQuestion}
           result={result}
           answerOrder={answerOrder}
           arrangeOrder={arrangeOrder}
           onSubmit={handleSubmit}
         />
-        <View style={{ height: 130 }} />
       </ScrollView>
 
-      {/* Feedback sheet */}
+      {/* Feedback footer (normal flex child - never covers the exercise) */}
       {result ? (
-        <Animated.View
-          style={[
-            styles.sheet,
-            { paddingBottom: insets.bottom + SPACING.lg },
-            sheetStyle,
-            neoShadow(5, COLORS.shadow),
-          ]}
-        >
-          <View style={styles.sheetDrag} />
-          <View style={styles.sheetBody}>
-            <CharacterStage
-              companion={companion}
-              state={result.correct ? 'happy' : 'confused'}
-              size="md"
-              burstKey={result.correct ? burst : 0}
-              style={styles.sheetSprite}
-            />
-            <View style={{ flex: 1, gap: 6 }}>
-              <Text
-                style={[styles.sheetTitle, { color: result.correct ? COLORS.success : COLORS.danger }]}
-              >
-                {result.correct ? 'Nice work!' : 'Not quite!'}
-              </Text>
-              {result.correct ? (
-                <Chip
-                  label={lastAward && lastAward > 0 ? `+${lastAward} XP` : 'Already mastered - +0 XP'}
-                  icon="flash"
-                  bg={lastAward && lastAward > 0 ? COLORS.yellow : COLORS.secondaryBlue}
-                />
-              ) : (
-                <Text style={styles.fixSheetHint} numberOfLines={3}>
-                  Saved for the end: you can fix this in Fix Mistakes.
-                </Text>
-              )}
-            </View>
-          </View>
-          {!result.correct ? (
-            <Text style={styles.correctAnswerText} numberOfLines={4}>
-              Correct answer: {result.correctAnswerText}
-            </Text>
-          ) : null}
-          <Text style={styles.explanation}>{currentQuestion.explanation}</Text>
-          <NeoButton
-            label={session.index + 1 < questions.length ? 'Continue' : 'Finish lesson'}
-            icon="arrow-forward"
-            size="lg"
-            fullWidth
-            onPress={handleContinue}
-          />
-        </Animated.View>
+        <FeedbackFooter
+          companion={companion}
+          correct={result.correct}
+          xpLabel={
+            result.correct
+              ? lastAward && lastAward > 0
+                ? `+${lastAward} XP`
+                : 'Already mastered - +0 XP'
+              : null
+          }
+          correctAnswerText={result.correct ? null : result.correctAnswerText}
+          monospaceAnswer={answerIsMonospace(currentQuestion)}
+          explanation={currentQuestion.explanation}
+          primaryLabel={session.index + 1 < questions.length ? 'Continue' : 'Finish lesson'}
+          onPrimary={handleContinue}
+          style={{ paddingBottom: insets.bottom + SPACING.md }}
+        />
       ) : null}
     </View>
   );
@@ -987,69 +915,6 @@ const styles = StyleSheet.create({
     fontFamily: FONT.extrabold,
     fontSize: 15,
     color: COLORS.navy,
-  },
-  prompt: {
-    fontFamily: FONT.bold,
-    fontSize: 18,
-    lineHeight: 26,
-    color: COLORS.navy,
-  },
-  sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: COLORS.surface,
-    borderTopWidth: 2.5,
-    borderTopColor: COLORS.navy,
-    paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.sm,
-    gap: SPACING.md,
-    maxHeight: 420,
-  },
-  sheetDrag: {
-    alignSelf: 'center',
-    width: 44,
-    height: 5,
-    borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.shadow,
-  },
-  sheetBody: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-  },
-  sheetSprite: {
-    marginLeft: -14,
-  },
-  sheetTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
-  },
-  fixSheetHint: {
-    fontFamily: FONT.semibold,
-    fontSize: 13,
-    color: COLORS.navy,
-  },
-  correctAnswerText: {
-    fontFamily: FONT.monoBold,
-    fontSize: 13,
-    lineHeight: 19,
-    color: COLORS.navy,
-    backgroundColor: COLORS.mint,
-    borderWidth: 2,
-    borderColor: COLORS.navy,
-    borderRadius: RADIUS.sm,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    overflow: 'hidden',
-  },
-  explanation: {
-    fontFamily: FONT.regular,
-    fontSize: 14.5,
-    lineHeight: 21,
-    color: COLORS.navy,
-    opacity: 0.85,
   },
   resultsTitle: {
     fontFamily: FONT.extrabold,

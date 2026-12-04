@@ -1,12 +1,14 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { ExerciseRenderer } from '@/components/exercises';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
@@ -30,7 +32,12 @@ import {
   getModule,
 } from '@/features/learning/courseRegistry';
 import { diagnosticEligibility, recommendedLessons } from '@/features/learning/jumpAhead';
-import { TOPIC_LABELS, type Question, type SubmissionPayload } from '@/types';
+import {
+  TOPIC_LABELS,
+  type AnswerCheckResult,
+  type Question,
+  type SubmissionPayload,
+} from '@/types';
 import {
   clearActiveSession,
   createExamAttempt,
@@ -43,7 +50,11 @@ type Phase = 'intro' | 'running' | 'results' | 'review' | 'fix' | 'fixResults';
 
 interface StoredExamAnswer {
   payload: SubmissionPayload;
-  correct: boolean;
+  /**
+   * Legacy field kept so old persisted sessions still resume. Correctness is
+   * recomputed from the payload at submit/review time and never trusted here.
+   */
+  correct?: boolean;
 }
 
 interface ExamSessionPayload {
@@ -88,9 +99,11 @@ export default function ExamScreen() {
     durationSec: number;
     wrongQuestionIds: string[];
     attemptId: number;
+    /** questionId -> correctness, recomputed at submit; used by the review. */
+    correctByQid: Record<string, boolean>;
   } | null>(null);
   const [fixSession, setFixSession] = useState<ReturnType<typeof createFixSession> | null>(null);
-  const [fixResult, setFixResult] = useState<null | { correct: boolean }>(null);
+  const [fixResult, setFixResult] = useState<AnswerCheckResult | null>(null);
   const [fixDone, setFixDone] = useState<{ corrected: number; total: number } | null>(null);
   const [submitDialog, setSubmitDialog] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -159,8 +172,15 @@ export default function ExamScreen() {
       if (!session || !course || !parsed || !examIdRaw) return;
       setSubmitDialog(false);
       const duration = elapsedActiveSec();
+      // Correctness is computed here (and in the review), never while the
+      // learner is still answering - no feedback leaks during the exam.
+      const correctByQid: Record<string, boolean> = {};
+      for (const q of formQuestions) {
+        const saved = session.answers[q.id];
+        correctByQid[q.id] = saved ? checkAnswer(q, saved.payload).correct : false;
+      }
       const answers = Object.fromEntries(
-        Object.entries(session.answers).map(([qid, a]) => [qid, { correct: a.correct }])
+        formQuestions.map((q) => [q.id, { correct: correctByQid[q.id] }])
       );
       const examResult = await actions.submitExam(
         course,
@@ -182,6 +202,7 @@ export default function ExamScreen() {
         durationSec: examResult.durationSec,
         wrongQuestionIds: examResult.wrongQuestionIds,
         attemptId: session.attemptId,
+        correctByQid,
       });
       playSfx('exam_result');
       if (examResult.passed) playSfx('achievement');
@@ -274,15 +295,25 @@ export default function ExamScreen() {
 
   const currentQuestion = session ? questionById.get(session.questionIds[session.index]) : undefined;
 
+  // The exam-fix ScrollView. When its feedback footer appears, the screen
+  // scrolls so the answered exercise area stays visible above the footer.
+  const scrollRef = useRef<ScrollViewInstance | null>(null);
+  useEffect(() => {
+    if (fixResult) {
+      scrollRef.current?.scrollTo({ y: 0, animated: true });
+    }
+  }, [fixResult]);
+
   const handleSubmitAnswer = useCallback(
     (payload: SubmissionPayload) => {
-      if (!session || !currentQuestion || session.answers[currentQuestion.id]) return;
-      const check = checkAnswer(currentQuestion, payload);
+      // Exam mode: answers stay editable until submission - every save simply
+      // overwrites the stored payload. Correctness is recomputed at submit.
+      if (!session || !currentQuestion) return;
       void persistSession({
         ...session,
         answers: {
           ...session.answers,
-          [currentQuestion.id]: { payload, correct: check.correct },
+          [currentQuestion.id]: { payload },
         },
       });
       playSfx('tap');
@@ -575,25 +606,25 @@ export default function ExamScreen() {
         <ScrollView contentContainerStyle={[styles.content, styles.quizContent]}>
           {session.questionIds.map((qid, idx) => {
             const q = questionById.get(qid);
-            const answer = session.answers[qid];
             if (!q) return null;
+            const isCorrect = result.correctByQid[qid] ?? false;
             const correctText = correctAnswerPreview(q);
             return (
               <NeoCard key={qid} style={styles.reviewCard}>
                 <View style={styles.reviewHead}>
                   <Ionicons
-                    name={answer?.correct ? 'checkmark-circle' : 'close-circle'}
+                    name={isCorrect ? 'checkmark-circle' : 'close-circle'}
                     size={20}
-                    color={answer?.correct ? COLORS.success : COLORS.danger}
+                    color={isCorrect ? COLORS.success : COLORS.danger}
                   />
                   <Text style={styles.reviewCount}>Question {idx + 1}</Text>
                   <Chip
-                    label={answer?.correct ? 'Correct' : 'Incorrect'}
-                    bg={answer?.correct ? COLORS.mint : COLORS.coral}
+                    label={isCorrect ? 'Correct' : 'Incorrect'}
+                    bg={isCorrect ? COLORS.mint : COLORS.coral}
                   />
                 </View>
                 <Text style={styles.reviewPrompt}>{q.prompt}</Text>
-                {answer?.correct ? null : (
+                {isCorrect ? null : (
                   <View style={styles.correctBox}>
                     <Text style={styles.correctBoxText}>Correct: {correctText}</Text>
                   </View>
@@ -641,6 +672,7 @@ export default function ExamScreen() {
           <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={COLORS.mint} />
         </View>
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={[styles.content, styles.quizContent]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -655,10 +687,10 @@ export default function ExamScreen() {
               bg={COLORS.lavender}
             />
           </View>
-          <Text style={styles.prompt}>{question.prompt}</Text>
           <ExerciseRenderer
+            key={question.id}
             question={question}
-            result={fixResult as never}
+            result={fixResult}
             answerOrder={order ?? undefined}
             arrangeOrder={
               question.type === 'arrange_code'
@@ -672,49 +704,42 @@ export default function ExamScreen() {
                 results: { ...fixSession.results, [question.id]: check.correct },
               };
               setFixSession(nextFix);
-              setFixResult({ correct: check.correct });
+              setFixResult(check);
               playSfx(check.correct ? 'correct' : 'wrong');
               saveActiveSession(`examfix:${examIdRaw ?? ''}`, nextFix);
             }}
           />
-          <View style={{ height: 130 }} />
         </ScrollView>
 
         {fixResult ? (
-          <View
-            style={[styles.sheet, { paddingBottom: insets.bottom + SPACING.lg }, neoShadow(5, COLORS.shadow)]}
-          >
-            <View style={styles.sheetDrag} />
-            <Text style={[styles.sheetTitle, { color: fixResult.correct ? COLORS.success : COLORS.danger }]}>
-              {fixResult.correct ? 'Fixed!' : 'Still tricky!'}
-            </Text>
-            <Text style={styles.explanation}>{question.explanation}</Text>
-            <NeoButton
-              label={
-                fixSession.index + 1 < fixSession.questionIds.length ? 'Next question' : 'Finish correction'
-              }
-              icon="arrow-forward"
-              size="lg"
-              fullWidth
-              onPress={async () => {
-                const nextIndex = fixSession.index + 1;
-                if (nextIndex < fixSession.questionIds.length) {
-                  const nextFix = { ...fixSession, index: nextIndex };
-                  setFixSession(nextFix);
-                  setFixResult(null);
-                  await saveActiveSession(`examfix:${examIdRaw ?? ''}`, nextFix);
-                  return;
-                }
-                const corrected = Object.values(fixSession.results).filter(Boolean).length;
-                await clearActiveSession(`examfix:${examIdRaw ?? ''}`);
-                setFixDone({ corrected, total: fixSession.questionIds.length });
-                setFixSession(null);
+          <FeedbackFooter
+            companion={companion}
+            correct={fixResult.correct}
+            correctAnswerText={fixResult.correct ? null : fixResult.correctAnswerText}
+            monospaceAnswer={answerIsMonospace(question)}
+            explanation={question.explanation}
+            primaryLabel={
+              fixSession.index + 1 < fixSession.questionIds.length ? 'Next mistake' : 'Finish correction'
+            }
+            onPrimary={async () => {
+              const nextIndex = fixSession.index + 1;
+              if (nextIndex < fixSession.questionIds.length) {
+                const nextFix = { ...fixSession, index: nextIndex };
+                setFixSession(nextFix);
                 setFixResult(null);
-                playSfx('celebrate');
-                setPhase('fixResults');
-              }}
-            />
-          </View>
+                await saveActiveSession(`examfix:${examIdRaw ?? ''}`, nextFix);
+                return;
+              }
+              const corrected = Object.values(fixSession.results).filter(Boolean).length;
+              await clearActiveSession(`examfix:${examIdRaw ?? ''}`);
+              setFixDone({ corrected, total: fixSession.questionIds.length });
+              setFixSession(null);
+              setFixResult(null);
+              playSfx('celebrate');
+              setPhase('fixResults');
+            }}
+            style={{ paddingBottom: insets.bottom + SPACING.md }}
+          />
         ) : null}
       </View>
     );
@@ -827,11 +852,12 @@ export default function ExamScreen() {
           </Pressable>
         </View>
 
-        <Text style={styles.prompt}>{currentQuestion.prompt}</Text>
-
         <ExerciseRenderer
+          key={currentQuestion.id}
           question={currentQuestion}
-          result={currentAnswer ? { correct: currentAnswer.correct, correctAnswerText: '' } : null}
+          result={null}
+          mode="exam"
+          savedPayload={currentAnswer?.payload}
           answerOrder={order ?? undefined}
           arrangeOrder={arrangeOrder ?? undefined}
           onSubmit={handleSubmitAnswer}
@@ -859,10 +885,9 @@ export default function ExamScreen() {
             <View style={{ flex: 1 }} />
           )}
         </View>
-        <View style={{ height: 110 }} />
       </ScrollView>
 
-      {/* Sticky submit bar */}
+      {/* Submit bar (normal flex child below the ScrollView) */}
       <View style={[styles.submitBar, { paddingBottom: insets.bottom + SPACING.md }]}>
         <NeoButton
           label={`Submit exam (${answeredCount}/${formQuestions.length} answered)`}
@@ -1113,50 +1138,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.navy,
   },
-  prompt: {
-    fontFamily: FONT.bold,
-    fontSize: 18,
-    lineHeight: 26,
-    color: COLORS.navy,
-  },
   navRow: {
     flexDirection: 'row',
     gap: SPACING.md,
   },
   submitBar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     backgroundColor: COLORS.surface,
     borderTopWidth: 2.5,
     borderTopColor: COLORS.navy,
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
-  },
-  sheet: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: COLORS.surface,
-    borderTopWidth: 2.5,
-    borderTopColor: COLORS.navy,
-    paddingHorizontal: SPACING.lg,
-    paddingTop: SPACING.sm,
-    gap: SPACING.md,
-    maxHeight: 420,
-  },
-  sheetDrag: {
-    alignSelf: 'center',
-    width: 44,
-    height: 5,
-    borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.shadow,
-  },
-  sheetTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
   },
   explanation: {
     fontFamily: FONT.regular,

@@ -3,10 +3,11 @@
  * (write_code).
  *
  * The learner writes code in a monospace editor (optionally seeded with a
- * starter snippet) and submits it against requirement checks. After
- * evaluation the editor locks, each requirement shows its pass/fail result
- * (re-computed locally with the same static patterns), and a correct
- * submission also reveals the sample solution.
+ * starter snippet) and submits it against requirement checks. In practice
+ * mode the checklist shows its pass/fail result after evaluation and a
+ * correct submission reveals the sample solution; in exam mode the checklist
+ * stays neutral, no solution is revealed and the code stays editable (the
+ * previous submission is restored from savedPayload).
  *
  * Exports the shared CodeWritingBody + runCheck helper reused by
  * MiniChallengeExercise (both files keep their own exports).
@@ -26,7 +27,7 @@ import type {
   WriteCodeQuestion,
 } from '@/types';
 
-import { exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseMode, type ExerciseProps } from './shared';
 
 // ---------------------------------------------------------------------------
 // Local static check helper
@@ -66,6 +67,10 @@ export interface CodeWritingBodyProps {
   question: WriteCodeQuestion | MiniChallengeQuestion;
   onSubmit: (payload: SubmissionPayload) => void;
   result: AnswerCheckResult | null;
+  /** 'practice' (default) or 'exam'; exam hides pass/fail + sample solution. */
+  mode?: ExerciseMode;
+  /** Saved submission for this question (exam Previous/Next restore). */
+  savedPayload?: SubmissionPayload;
   /** Optional header chip label (mini challenge framing). */
   headerChipLabel?: string;
   /** Optional header chip icon. */
@@ -78,12 +83,19 @@ export function CodeWritingBody({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
   headerChipLabel,
   headerChipIcon,
   requirementsLabel,
 }: CodeWritingBodyProps) {
-  const [code, setCode] = useState<string>(() => question.starter ?? '');
-  const locked = result !== null;
+  // Seeded from the saved submission so Previous/Next navigation restores it.
+  const [code, setCode] = useState<string>(() => savedPayload?.typed ?? question.starter ?? '');
+  const locked = mode !== 'exam' && result !== null;
+
+  const savedTyped = savedPayload?.typed ?? '';
+  const answered = savedTyped.trim().length > 0;
+  const dirty = mode === 'exam' && code !== savedTyped;
 
   return (
     <View style={exerciseStyles.container}>
@@ -151,8 +163,8 @@ export function CodeWritingBody({
 
       {!locked ? (
         <NeoButton
-          label="Check my code"
-          icon="checkmark-circle"
+          label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check my code'}
+          icon={mode === 'exam' ? 'save' : 'checkmark-circle'}
           size="lg"
           fullWidth
           disabled={code.trim().length === 0}
@@ -180,6 +192,8 @@ export function WriteCodeExercise(props: ExerciseProps<WriteCodeQuestion>) {
       question={props.question}
       onSubmit={props.onSubmit}
       result={props.result}
+      mode={props.mode}
+      savedPayload={props.savedPayload}
       requirementsLabel="Your code must:"
     />
   );

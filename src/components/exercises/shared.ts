@@ -3,34 +3,37 @@
  *
  * Every exercise receives the same props (ExerciseProps): the narrowed
  * question, a single-shot onSubmit callback the parent evaluates, and the
- * evaluation result that locks the interaction once set. Common styles, the
- * locked feedback banner and small helpers live here so all exercises stay
- * visually and behaviourally consistent.
+ * evaluation result that locks the interaction in practice mode. Common
+ * styles and small helpers live here so all exercises stay visually and
+ * behaviourally consistent. Verdict feedback (title, correct answer,
+ * explanation) is owned by the FeedbackFooter, not by the exercises.
  */
 
-import { createElement } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet } from 'react-native';
 
-import { COLORS, FONT, RADIUS, SPACING, TEXT } from '@/constants/theme';
+import { COLORS, FONT, SPACING, TEXT } from '@/constants/theme';
 import type { AnswerCheckResult, Question, SubmissionPayload } from '@/types';
 
 // ---------------------------------------------------------------------------
 // Shared props contract
 // ---------------------------------------------------------------------------
 
+/** Interaction mode of an exercise. */
+export type ExerciseMode = 'practice' | 'exam';
+
 export interface ExerciseProps<Q extends Question = Question> {
   question: Q;
   /** Called ONCE when the learner submits. Parent evaluates + records. */
   onSubmit: (payload: SubmissionPayload) => void;
-  /** null while unanswered; set after evaluation (locks the exercise). */
+  /** null while unanswered; set after evaluation (locks the exercise in practice mode). */
   result: AnswerCheckResult | null;
+  /** 'practice' (default) shows in-place feedback; 'exam' hides every verdict. */
+  mode?: ExerciseMode;
+  /**
+   * Previously saved submission for this question (exam resume and
+   * Previous/Next navigation). Exercises seed their internal state from it.
+   */
+  savedPayload?: SubmissionPayload;
   /** Answer-id display order for choice questions (session shuffle). */
   answerOrder?: string[];
   /** Display order of block indices for arrange questions (session shuffle). */
@@ -46,7 +49,7 @@ export const exerciseStyles = StyleSheet.create({
   container: {
     gap: SPACING.lg,
   },
-  /** Question prompt text. */
+  /** Question prompt text (exercises own the prompt; screens never repeat it). */
   prompt: {
     ...TEXT.body,
     fontFamily: FONT.bold,
@@ -108,62 +111,20 @@ export const exerciseStyles = StyleSheet.create({
     flex: 1,
     minWidth: 110,
   },
-  /** Neo-brutalist one-line feedback banner row. */
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-  },
-  bannerText: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: COLORS.navy,
-  },
 });
-
-// ---------------------------------------------------------------------------
-// Locked feedback banner
-// ---------------------------------------------------------------------------
-
-export interface LockedBannerProps {
-  result: AnswerCheckResult;
-  style?: StyleProp<ViewStyle>;
-}
-
-/**
- * One-line feedback banner shown once an exercise is locked: mint background
- * with "Nice work!" and a checkmark when correct, coral background with
- * "Not quite" and a close icon otherwise.
- */
-export function LockedBanner({ result, style }: LockedBannerProps) {
-  const correct = result.correct;
-  return createElement(
-    View,
-    {
-      style: [
-        exerciseStyles.banner,
-        { backgroundColor: correct ? COLORS.mint : COLORS.coral },
-        style,
-      ],
-      accessibilityRole: 'text',
-      accessibilityLabel: correct ? 'Correct. Nice work!' : 'Not quite.',
-    },
-    createElement(Ionicons, {
-      name: correct ? 'checkmark-circle' : 'close-circle',
-      size: 20,
-      color: correct ? COLORS.success : COLORS.danger,
-    }),
-    createElement(Text, { style: exerciseStyles.bannerText }, correct ? 'Nice work!' : 'Not quite'),
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+/**
+ * Submit CTA label in exam mode: the button reads "Answered" while the saved
+ * submission matches what the learner currently has on screen, and switches
+ * back to "Save answer" as soon as anything is changed.
+ */
+export function examCtaLabel(answered: boolean, dirty: boolean): string {
+  return answered && !dirty ? 'Answered' : 'Save answer';
+}
 
 /** Formats the step indicator for step-based UIs (trace walkthroughs). */
 export const STEP_LABEL = (step: number, total: number): string => `Step ${step} of ${total}`;

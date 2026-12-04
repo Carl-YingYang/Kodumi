@@ -2,9 +2,9 @@
  * DebugCodeExercise: find and fix the bug (debug_code).
  *
  * Step 1: the learner taps the broken line of the code. Step 2: with a line
- * selected, the learner picks the correct fix among the options. After
- * evaluation both interactions lock; a wrong line choice reveals the correct
- * line on a mint background.
+ * selected, the learner picks the correct fix among the options. In practice
+ * mode a wrong line choice reveals the correct line on a mint background;
+ * in exam mode no highlights are shown and both selections stay editable.
  */
 
 import { useState } from 'react';
@@ -15,16 +15,27 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { COLORS, FONT, SPACING } from '@/constants/theme';
 import type { DebugCodeQuestion } from '@/types';
 
-import { LockedBanner, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
 
 export function DebugCodeExercise({
   question,
   onSubmit,
   result,
+  mode = 'practice',
+  savedPayload,
 }: ExerciseProps<DebugCodeQuestion>) {
-  const [selectedLine, setSelectedLine] = useState<number | null>(null);
-  const [selectedFix, setSelectedFix] = useState<string | null>(null);
-  const locked = result !== null;
+  // Seeded from the saved submission so Previous/Next navigation restores it.
+  const [selectedLine, setSelectedLine] = useState<number | null>(
+    savedPayload?.selectedLine ?? null
+  );
+  const [selectedFix, setSelectedFix] = useState<string | null>(savedPayload?.answerId ?? null);
+  const locked = mode !== 'exam' && result !== null;
+
+  const answered = savedPayload?.selectedLine != null && savedPayload?.answerId != null;
+  const dirty =
+    mode === 'exam' &&
+    (selectedLine !== (savedPayload?.selectedLine ?? null) ||
+      selectedFix !== (savedPayload?.answerId ?? null));
 
   const lines = question.code.split('\n');
 
@@ -43,7 +54,6 @@ export function DebugCodeExercise({
 
   return (
     <View style={exerciseStyles.container}>
-      {result ? <LockedBanner result={result} /> : null}
       <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
 
       <Text style={exerciseStyles.sectionLabel}>Tap the broken line</Text>
@@ -85,8 +95,8 @@ export function DebugCodeExercise({
 
       {!locked ? (
         <NeoButton
-          label="Check answer"
-          icon="checkmark"
+          label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check answer'}
+          icon={mode === 'exam' ? 'save' : 'checkmark'}
           size="lg"
           fullWidth
           disabled={selectedLine === null || selectedFix === null}
