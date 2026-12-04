@@ -9,7 +9,7 @@ The redesign was a structural overhaul, not a reskin: the content model, the lea
 | Area | Before | After |
 | ---- | ------ | ----- |
 | Identity | CodeQuest | Kodumi (app name, slug, scheme, package name, headers, copy) |
-| Scope | Single Python course (75 questions, 5 exercise types) | Multi-course platform; Python Foundations ships with 163 questions in 12 exercise types |
+| Scope | Single Python course (75 questions, 5 exercise types) | Multi-course platform; Python Foundations and C# Foundations each ship with 163 questions in 12 exercise types (326 total) |
 | Navigation | Tabs: home, learn, progress, companions | Tabs: home, courses, progress, companions |
 | Home | Generic dashboard | Continue-first dashboard built around "Pick up where you left off" |
 | Lessons | Immediate "Try Again" loop | Wrong answers lock in, mistakes are collected and corrected in a dedicated end-of-lesson Fix Mistakes session |
@@ -63,7 +63,7 @@ Old routes removed: `(tabs)/learn.tsx` and `lesson/[lessonId].tsx`.
 
 ### Courses (`src/app/(tabs)/courses.tsx`)
 
-- Catalog view: **Available** (Python Foundations, with progress summary and Continue/View actions) and **Coming soon** (locked, non-clickable cards for C# Foundations "In development", JavaScript Basics "Coming soon", SQL Fundamentals "Planned").
+- Catalog view: **Available** (Python Foundations and C# Foundations, each with progress summary and Continue/View actions) and **Coming soon** (locked, non-clickable cards for JavaScript Basics "Coming soon" and SQL Fundamentals "Planned").
 
 ### Course overview (`src/app/course/[courseId].tsx`)
 

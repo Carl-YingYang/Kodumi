@@ -29,7 +29,7 @@ Key properties:
 | Course id | Title | Status |
 | --------- | ----- | ------ |
 | `python-foundations` | Python Foundations | Available |
-| `csharp-foundations` | C# Foundations | In development (locked) |
+| `csharp-foundations` | C# Foundations | Available |
 | `javascript-basics` | JavaScript Basics | Coming soon (locked) |
 | `sql-fundamentals` | SQL Fundamentals | Planned (locked) |
 
@@ -53,7 +53,7 @@ An `ExamBlueprint` carries `questionCount`, `durationMinutes`, `passScore`, `pas
 `src/features/learning/courseRegistry.ts` is the single point where content enters the app:
 
 - `CATALOG` is loaded from `catalog.json`.
-- `AVAILABLE_COURSES` maps course ids to their JSON files (currently only `python-foundations`).
+- `AVAILABLE_COURSES` maps course ids to their JSON files (`python-foundations` and `csharp-foundations`).
 - Lookup helpers: `getCourse`, `requireCourse`, `availableCourses`, `catalogEntry`, `courseOrder`, `getLesson`, `getModule`, `getModuleLessons`, `moduleQuestions`, `courseQuestions`, `questionById`.
 - Progress predicates: `isLessonUnlocked`, `isLessonCompleted`, `isModuleCompleted`, `isModuleExamUnlocked`, `isCourseExamUnlocked`, `isCourseCompleted`, `getNextLesson`, `courseCompletionPercent`.
 - `resolveContinueTarget` powers the Home screen's continue card (most recently active incomplete course first).
@@ -193,13 +193,13 @@ Version 2 additions (append-only, backfilled for existing users):
 
 Full migration details, the data mapping for existing users and test results are in [DATABASE_MIGRATION.md](DATABASE_MIGRATION.md).
 
-## 10. Adding a future C# course WITHOUT duplicating the engine
+## 10. How C# Foundations was added WITHOUT duplicating the engine
 
-The learning engine is language-agnostic: it consumes the course JSON model and never branches on which language a course teaches. Adding **C# Foundations** requires only data changes plus two one-line registrations:
+The learning engine is language-agnostic: it consumes the course JSON model and never branches on which language a course teaches. **C# Foundations** shipped with exactly the recipe below - data changes plus two one-line registrations. The same recipe applies to any future course (for example JavaScript Basics).
 
 ### Step 1 - Create the content file
 
-Create `data/courses/csharp-foundations.json` following the same structure as `python-foundations.json`:
+The shipped `data/courses/csharp-foundations.json` follows the same structure as `python-foundations.json` (3 modules, 15 lessons, 163 questions, module + course exams). The shape it must follow:
 
 ```json
 {
@@ -288,7 +288,7 @@ In `data/courses/catalog.json`, set `"available": true` for `csharp-foundations`
 node tools/validate-content.mjs
 ```
 
-The validator checks the new file against the same contract (ids, references, blueprints, answer ids). `bun tools/smoke-test.mts` can be extended with the new course if desired.
+The validator checks the new file against the same contract (ids, references, blueprints, answer ids). One extra rule matters across courses: **question ids must be unique across ALL courses** - Python and C# both number their lessons `l01`...`l15`, so the C# bank namespaces every question id with its full lesson slug (and guided exercises use a `-csx` infix). `bun tools/smoke-test.mts` covers catalog integrity for both courses.
 
 ### Why nothing else changes
 

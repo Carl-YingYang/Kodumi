@@ -4,22 +4,22 @@ This document explains how learning works in Kodumi: every exercise type and its
 
 ## 1. Exercise types (12 total)
 
-Kodumi currently ships 163 Python questions across 12 exercise types. Per-type counts in the Python Foundations bank:
+Kodumi ships two full courses - Python Foundations (163 questions) and C# Foundations (163 questions) - for 326 questions across 12 exercise types. Per-type counts per course:
 
-| Type | Count | Kind |
-| ---- | ----- | ---- |
-| `multiple_choice` | 45 | Choice |
-| `predict_output` | 16 | Choice |
-| `missing_code` | 13 | Choice |
-| `correct_syntax` | 8 | Choice |
-| `find_error` | 8 | Choice |
-| `understand_code` | 15 | Interactive |
-| `trace_code` | 15 | Interactive |
-| `arrange_code` | 15 | Interactive |
-| `complete_code` | 15 | Interactive |
-| `debug_code` | 5 | Interactive |
-| `write_code` | 4 | Interactive |
-| `mini_challenge` | 4 | Interactive |
+| Type | Python | C# | Kind |
+| ---- | ------ | -- | ---- |
+| `multiple_choice` | 45 | 45 | Choice |
+| `predict_output` | 16 | 16 | Choice |
+| `missing_code` | 13 | 14 | Choice |
+| `correct_syntax` | 8 | 9 | Choice |
+| `find_error` | 8 | 6 | Choice |
+| `understand_code` | 15 | 15 | Interactive |
+| `trace_code` | 15 | 15 | Interactive |
+| `arrange_code` | 15 | 15 | Interactive |
+| `complete_code` | 15 | 15 | Interactive |
+| `debug_code` | 5 | 4 | Interactive |
+| `write_code` | 4 | 4 | Interactive |
+| `mini_challenge` | 4 | 5 | Interactive |
 
 ### How each type works
 
@@ -145,8 +145,12 @@ Exams are generated from coverage blueprints: each item names a topic and how ma
 | Module 2 exam (Logic and Conditions) | `module:python-foundations:m2` | 10 | 10 min | 70% | 40 XP |
 | Module 3 exam (Repetition and Reuse) | `module:python-foundations:m3` | 12 | 12 min | 70% | 40 XP |
 | Course exam (Python Foundations) | `course:python-foundations` | 16 | 25 min | 70% | 100 XP |
+| Module 1 exam (First Steps) | `module:csharp-foundations:m1` | 10 | 10 min | 70% | 40 XP |
+| Module 2 exam (Logic and Conditions) | `module:csharp-foundations:m2` | 10 | 10 min | 70% | 40 XP |
+| Module 3 exam (Repetition and Reuse) | `module:csharp-foundations:m3` | 10 | 10 min | 70% | 40 XP |
+| Course exam (C# Foundations) | `course:csharp-foundations` | 16 | 25 min | 70% | 100 XP |
 
-- Module exams draw from the module's lesson questions only (pools of roughly 53-55 questions per module). The course exam draws from the whole 163-question bank, covering all 14 topics.
+- Module exams draw from the module's lesson questions only (pools of roughly 53-55 questions per module). The course exam draws from the whole 163-question bank of its course, covering all 14 topics.
 - Blueprint items may prefer specific exercise types for a coverage slice; when the preferred subset is too small, the generator falls back to the rest of the topic pool (best effort by design).
 - Unlock rules: a module exam unlocks when every lesson of the module is completed or tested out; the course exam unlocks when every module is cleared.
 

@@ -42,7 +42,7 @@ All commands below were run inside the project root and exited 0.
 
 | Check | Command | Result |
 | ----- | ------- | ------ |
-| Content contract | `node tools/validate-content.mjs` | **OK: content contract satisfied.** 1 course, **163 questions**, 12 exercise types (arrange_code ×15, complete_code ×15, correct_syntax ×8, debug_code ×5, find_error ×8, mini_challenge ×4, missing_code ×13, multiple_choice ×45, predict_output ×16, trace_code ×15, understand_code ×15, write_code ×4) |
+| Content contract | `node tools/validate-content.mjs` | **OK: content contract satisfied.** 2 courses, **326 questions** (Python 163 + C# 163), 12 exercise types (arrange_code ×30, complete_code ×30, correct_syntax ×17, debug_code ×9, find_error ×14, mini_challenge ×9, missing_code ×27, multiple_choice ×90, predict_output ×32, trace_code ×30, understand_code ×30, write_code ×8) |
 
 The validator detects duplicate IDs, missing references, invalid answer IDs,
 empty prompts, missing explanations, invalid module/lesson relationships,

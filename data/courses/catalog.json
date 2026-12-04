@@ -14,11 +14,10 @@
     "title": "C# Foundations",
     "language": "csharp",
     "difficulty": "beginner",
-    "description": "Meet the language behind games and apps. Variables, conditions, loops and classes - the Kodumi way.",
-    "available": false,
+    "description": "Meet the language behind games and apps. Print, trace, variables, conditions, loops and methods - the Kodumi way across 15 lessons and 3 modules.",
+    "available": true,
     "accent": "lavender",
-    "icon": "terminal",
-    "statusNote": "In development"
+    "icon": "terminal"
   },
   {
     "id": "javascript-basics",

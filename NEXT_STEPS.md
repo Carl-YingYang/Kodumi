@@ -108,30 +108,39 @@ bun tools/smoke-test.mts  # Engine smoke test (expect: 14x PASS)  # if bun is in
 These are the honest gaps, in recommended order:
 
 1. **On-device QA pass** — complete §4 above on your phone; fix anything that
-   feels off (spacing, keyboard behavior, sound loudness).
+   feels off (spacing, keyboard behavior, sound loudness). Do the same walk
+   for the new C# Foundations course (it was machine-verified but not yet
+   played end-to-end on a device).
 2. **Audio polish** — if you want richer music, replace
    `assets/audio/bgm-kodumi-loop.wav` with an original track of your own
    (keep the filename/format) or tweak `tools/generate-audio.mjs`.
 3. **Exam question bank growth** — the current pools are sufficient for the
    blueprints, but 20–30 more questions per module would widen per-attempt
-   variety (see §8 for how).
+   variety.
 4. **Real offline code execution** — the big future milestone (§9).
-5. **Second course** — bring C# Foundations to life (§8).
+5. **Third course** — bring JavaScript Basics to life the same way C# was
+   added (see §8, which documents the recipe that already shipped once).
 
-## 8. Adding the next course (C# Foundations)
+## 8. Adding a course (done once for C# Foundations — the recipe)
 
-The engine is course-agnostic; no engine changes are needed. Steps:
+The engine is course-agnostic; no engine changes are needed. This exact
+recipe shipped C# Foundations (163 questions, 3 modules, module + course
+exams) without touching any engine code:
 
-1. Copy `data/courses/python-foundations.json` to
-   `data/courses/csharp-foundations.json` and rewrite the content (ids must
-   start with a stable `csharp-foundations` prefix; keep the schema: modules →
-   lessons → questions with `correctAnswerId`, topics, exams).
-2. Add an entry to `data/courses/catalog.json` with `available: true`.
-3. Register it in `src/features/learning/courseRegistry.ts` (`AVAILABLE_COURSES`).
-4. Validate: `node tools\validate-content.mjs` (it will check duplicates,
-   references, answer ids, exam blueprint sums).
+1. Author `data/courses/csharp-foundations.json` with the full schema:
+   modules → lessons → questions with `correctAnswerId`, topics, exams.
+   Question ids must be unique across ALL courses — the C# bank namespaces
+   every id with its full lesson slug and uses `-csx` for guided exercises.
+2. Flip the catalog entry in `data/courses/catalog.json` to
+   `available: true` (and drop the `statusNote`). ✅ done for C#.
+3. Register it in `src/features/learning/courseRegistry.ts`
+   (`AVAILABLE_COURSES`). ✅ done for C#.
+4. Validate: `node tools\validate-content.mjs` (it checks duplicates across
+   courses, references, answer ids, exam blueprint sums). ✅ passing.
 5. No database migration is needed — course-scoped tables key everything by
    `course_id`.
+
+Repeat steps 1–4 for JavaScript Basics when you are ready for course three.
 
 ## 9. The offline code-execution decision
 

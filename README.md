@@ -1,11 +1,11 @@
 # Kodumi
 
-Kodumi is an offline-first, gamified coding-learning app for Android (iOS friendly) built with React Native, Expo and TypeScript. Learn Python with original pixel-art companions, randomized examinations, and a fully multi-course content architecture - with no accounts and no network access.
+Kodumi is an offline-first, gamified coding-learning app for Android (iOS friendly) built with React Native, Expo and TypeScript. Learn Python and C# with original pixel-art companions, randomized examinations, and a fully multi-course content architecture - with no accounts and no network access.
 
 - Neo-brutalist UI in a soft blue light mode
 - Five original fantasy pixel-art companions with sprite animations
-- Multi-course catalog: Python Foundations available today; C#, JavaScript and SQL courses reserved for the future
-- 15 interactive Python lessons across 3 modules with 163 exercises in 12 exercise types
+- Multi-course catalog: Python Foundations and C# Foundations available today; JavaScript and SQL courses reserved for the future
+- Two full courses: 15 interactive Python lessons and 15 interactive C# lessons, 326 exercises in 12 exercise types across randomized module and course examinations
 - Module exams, a comprehensive course exam, and Jump Ahead diagnostics - all randomized per attempt
 - XP, streaks, daily goals, achievements and one-time bonuses with anti-farming guarantees
 - Original background music and sound effects (programmatically generated, license-free)
@@ -96,6 +96,7 @@ assets/
 data/
   courses/catalog.json          # Multi-course catalog (available + coming soon)
   courses/python-foundations.json  # The full Python course (modules, lessons, exams)
+  courses/csharp-foundations.json  # The full C# course (modules, lessons, exams)
   python-lessons.json           # Legacy single-course source (kept for the migration tool)
 tools/
   generate-sprites.mjs          # Pixel-art asset pipeline (Node, zero deps)
@@ -110,9 +111,9 @@ tools/
 
 ## Course content architecture
 
-Course content is data, not code. `data/courses/catalog.json` describes every course (available or planned); each available course is a full JSON file such as `data/courses/python-foundations.json` containing modules, lessons, questions, exam blueprints and metadata (topics, learning objectives, difficulty, XP).
+Course content is data, not code. `data/courses/catalog.json` describes every course (available or planned); each available course is a full JSON file such as `data/courses/python-foundations.json` or `data/courses/csharp-foundations.json` containing modules, lessons, questions, exam blueprints and metadata (topics, learning objectives, difficulty, XP).
 
-The learning engine (`src/features/learning/`) is language-agnostic: it reads whatever course JSON is registered. Adding a future course (for example C#) means adding one JSON file, one registry entry and one catalog entry - no engine changes. This is documented step by step in [ARCHITECTURE.md](ARCHITECTURE.md).
+The learning engine (`src/features/learning/`) is language-agnostic: it reads whatever course JSON is registered. Adding another future course (for example JavaScript) means adding one JSON file, one registry entry and one catalog entry - no engine changes. This is documented step by step in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 To edit or extend content, modify the JSON, then run:
 

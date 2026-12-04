@@ -124,7 +124,7 @@ check('all 12 exercise types present', expected.every((t) => typeSet.has(t)));
 
 // 6. Catalog integrity
 check('catalog has 4 entries', (catalog as unknown[]).length === 4);
-check('exactly one course available', (catalog as { available: boolean }[]).filter((c) => c.available).length === 1);
+check('two courses available (python + csharp)', (catalog as { available: boolean }[]).filter((c) => c.available).length === 2);
 
 console.log('---------------------------------------------');
 if (failures === 0) {
