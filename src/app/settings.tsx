@@ -337,7 +337,7 @@ export default function SettingsScreen() {
       {/* Tutorial replay overlay (does not touch the stored first-launch flag) */}
       <Modal
         visible={replayVisible}
-        animationType="slide"
+        animationType="fade"
         onRequestClose={() => setReplayVisible(false)}
         accessibilityLabel="Landing tutorial replay"
       >
