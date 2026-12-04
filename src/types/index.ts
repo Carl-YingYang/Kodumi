@@ -369,6 +369,12 @@ export interface FixSessionState {
   index: number;
   /** questionId -> corrected successfully? */
   results: Record<string, boolean>;
+  /**
+   * Optional questionId -> final submission recorded during fix passes
+   * (used for answer summaries in the results review). Older saved sessions
+   * may not carry it; resume stays backward compatible.
+   */
+  payloads?: Record<string, SubmissionPayload>;
   startedAt: string;
 }
 

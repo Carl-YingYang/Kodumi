@@ -1,6 +1,14 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AppState as RNAppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  AppState as RNAppState,
+  BackHandler,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,10 +16,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { ExerciseRenderer } from '@/components/exercises';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { COLORS, FONT, SPACING } from '@/constants/theme';
+import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {
   arrangeOrderFor,
@@ -20,6 +29,7 @@ import {
   createLessonSession,
   fixAsSessionState,
   fixSessionKey,
+  lessonLoopKey,
   lessonSessionKey,
   orderedQuestions,
   sessionStats,
@@ -46,7 +56,7 @@ import {
   type Question,
 } from '@/types';
 
-type Phase = 'intro' | 'learn' | 'results' | 'fix' | 'fixResults';
+type Phase = 'intro' | 'learn' | 'results' | 'fixIntro' | 'fix';
 
 const CELEBRATION_MESSAGES = {
   perfect: [
@@ -75,6 +85,59 @@ function pickMessage(list: string[]): string {
   return list[Math.floor(Math.random() * list.length)];
 }
 
+/** Shape of the lesson completion summary used by the results screen. */
+interface LessonFinishData {
+  xpFromQuestions: number;
+  durationSec: number;
+  submitted: number;
+  firstCorrect: number;
+  wrongQuestionIds: string[];
+  questionXp: number;
+  lessonBonus: number;
+  moduleBonus: number;
+  totalAwarded: number;
+  newAchievements: { id: string; title: string; requirement: string; icon: string }[];
+  newCompanions: string[];
+  courseCompleted: boolean;
+}
+
+/**
+ * Persisted while the mistake-fix loop is running (resume support). It exists
+ * only between the end of the learn phase and the first fully-correct fix
+ * pass, so a resumed session can never land on results with mistakes left.
+ */
+interface LessonLoopPayload {
+  /** 1 = first fix pass after the learn phase, 2 = second round, ... */
+  round: number;
+  /** Question ids the pending pass must fix (pass not started yet). */
+  pendingIds: string[];
+  /** Outcome of the previous pass (null right after the learn phase). */
+  lastPass: { correct: number; total: number } | null;
+  finished: LessonFinishData;
+}
+
+const FIX_INTRO_COPY = {
+  first: "Let's fix your mistakes!",
+  repeat: "So close — let's try those tricky ones again.",
+};
+
+/**
+ * Short summary of the learner's final submission for the results review
+ * rows. Code answers and guided-exercise markers have no compact summary;
+ * those rows show the verdict chip only.
+ */
+function learnerAnswerSummary(question: Question, payload: SubmissionPayload): string | null {
+  switch (question.type) {
+    case 'multiple_choice':
+    case 'predict_output':
+      return question.answers.find((a) => a.id === payload.answerId)?.text ?? null;
+    case 'complete_code':
+      return payload.typed && payload.typed.trim().length > 0 ? payload.typed.trim() : null;
+    default:
+      return null;
+  }
+}
+
 export default function LessonScreen() {
   const params = useLocalSearchParams<{ courseId: string; lessonId: string }>();
   const courseId = Array.isArray(params.courseId) ? params.courseId[0] : params.courseId;
@@ -97,23 +160,14 @@ export default function LessonScreen() {
   const [result, setResult] = useState<AnswerCheckResult | null>(null);
   const [lastAward, setLastAward] = useState<number | null>(null);
   const [burst, setBurst] = useState(0);
-  const [finished, setFinished] = useState<{
-    xpFromQuestions: number;
-    durationSec: number;
-    submitted: number;
-    firstCorrect: number;
-    wrongQuestionIds: string[];
-    questionXp: number;
-    lessonBonus: number;
-    moduleBonus: number;
-    totalAwarded: number;
-    newAchievements: { id: string; title: string; requirement: string; icon: string }[];
-    newCompanions: string[];
-    courseCompleted: boolean;
-  } | null>(null);
+  const [finished, setFinished] = useState<LessonFinishData | null>(null);
   const [fixSession, setFixSession] = useState<FixSessionState | null>(null);
   const [fixResult, setFixResult] = useState<AnswerCheckResult | null>(null);
-  const [fixDone, setFixDone] = useState<{ corrected: number; total: number } | null>(null);
+  /** Loop round: 1 = first fix pass after the learn phase. */
+  const [fixRound, setFixRound] = useState(1);
+  /** Outcome of the previous fix pass (drives the loop interstitial copy). */
+  const [lastFixPass, setLastFixPass] = useState<{ correct: number; total: number } | null>(null);
+  const [leaveDialog, setLeaveDialog] = useState(false);
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [resuming, setResuming] = useState(false);
 
@@ -125,6 +179,18 @@ export default function LessonScreen() {
       scrollRef.current?.scrollTo({ y: 0, animated: true });
     }
   }, [result, fixResult]);
+
+  // Leaving mid-loop asks for confirmation (header back + hardware back).
+  // While the dialog itself is open the listener is released so the modal's
+  // own back handling (cancel) works.
+  useEffect(() => {
+    if ((phase !== 'fix' && phase !== 'fixIntro') || leaveDialog) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setLeaveDialog(true);
+      return true;
+    });
+    return () => sub.remove();
+  }, [phase, leaveDialog]);
 
   // Count-up active-learning timer, paused while the app is backgrounded.
   // All Date.now() calls live inside event handlers/effects, never in render.
@@ -158,31 +224,74 @@ export default function LessonScreen() {
   const beginLearn = useCallback(async () => {
     if (!course || !lesson || !state) return;
     setResuming(true);
-    const key = lessonSessionKey(course.id, lesson.id);
-    const existing = await getActiveSession<LessonSessionState>(key);
-    if (existing && existing.questionIds.length > 0 && Object.keys(existing.outcomes).length > 0) {
-      // Resume the stored attempt (same seed, same order).
-      setSession(existing);
-      setQuestions(orderedQuestions(lesson, existing));
+    try {
+      const key = lessonSessionKey(course.id, lesson.id);
+      const loopKey = lessonLoopKey(course.id, lesson.id);
+
+      // Mid-loop resume: the loop payload exists only while mistakes remain,
+      // so a resumed session can never land directly on results.
+      const loop = await getActiveSession<LessonLoopPayload>(loopKey);
+      if (loop && Array.isArray(loop.pendingIds) && loop.pendingIds.length > 0 && loop.finished) {
+        const stored = await getActiveSession<LessonSessionState>(key);
+        if (stored) {
+          setSession(stored);
+          setQuestions(orderedQuestions(lesson, stored));
+        }
+        const id = await actions.startLessonAttempt(course.id, lesson.id);
+        setAttemptId(id);
+        setFinished(loop.finished);
+        setFixRound(loop.round);
+        setLastFixPass(loop.lastPass ?? null);
+        const fixKey = fixSessionKey(course.id, lesson.id);
+        const existingFix = await getActiveSession<FixSessionState>(fixKey);
+        if (existingFix && existingFix.questionIds.length > 0) {
+          // A pass is already running: restore it directly.
+          setFixSession(existingFix);
+          setFixResult(null);
+          setPhase('fix');
+        } else {
+          const fix = createFixSession(course, lesson, loop.pendingIds);
+          await saveActiveSession(fixKey, fix);
+          setFixSession(fix);
+          setFixResult(null);
+          setPhase('fixIntro');
+        }
+        return;
+      }
+
+      const existing = await getActiveSession<LessonSessionState>(key);
+      if (existing && existing.questionIds.length > 0 && Object.keys(existing.outcomes).length > 0) {
+        // Resume the stored attempt (same seed, same order). The active-time
+        // timer restarts so the recorded duration stays sane.
+        setSession(existing);
+        setQuestions(orderedQuestions(lesson, existing));
+        const id = await actions.startLessonAttempt(course.id, lesson.id);
+        setAttemptId(id);
+        startedAtRef.current = Date.now();
+        activeSecRef.current = 0;
+        setPhase('learn');
+        return;
+      }
+      if (existing) {
+        await clearActiveSession(key);
+      }
+      // Stale fix-loop leftovers from an abandoned run never resume.
+      await clearActiveSession(fixSessionKey(course.id, lesson.id));
+      await clearActiveSession(loopKey);
+      const fresh = createLessonSession(course, lesson);
+      setSession(fresh);
+      setQuestions(orderedQuestions(lesson, fresh));
+      await saveActiveSession(key, fresh);
       const id = await actions.startLessonAttempt(course.id, lesson.id);
       setAttemptId(id);
+      startedAtRef.current = Date.now();
+      activeSecRef.current = 0;
+      setFixRound(1);
+      setLastFixPass(null);
       setPhase('learn');
+    } finally {
       setResuming(false);
-      return;
     }
-    if (existing) {
-      await clearActiveSession(key);
-    }
-    const fresh = createLessonSession(course, lesson);
-    setSession(fresh);
-    setQuestions(orderedQuestions(lesson, fresh));
-    await saveActiveSession(key, fresh);
-    const id = await actions.startLessonAttempt(course.id, lesson.id);
-    setAttemptId(id);
-    startedAtRef.current = Date.now();
-    activeSecRef.current = 0;
-    setPhase('learn');
-    setResuming(false);
   }, [course, lesson, state, actions]);
 
   const currentQuestion: Question | undefined = useMemo(() => {
@@ -228,7 +337,7 @@ export default function LessonScreen() {
       await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
       return;
     }
-    // Finish the lesson.
+    // Finish the learn phase.
     const stats = sessionStats(session, questions);
     const durationSec = activeSeconds();
     const attempt = attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
@@ -249,8 +358,7 @@ export default function LessonScreen() {
       firstCorrect: stats.firstCorrect,
       mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
     });
-    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
-    setFinished({
+    const finishData: LessonFinishData = {
       xpFromQuestions: session.xpEarned,
       durationSec,
       submitted: stats.submitted,
@@ -268,29 +376,44 @@ export default function LessonScreen() {
       })),
       newCompanions: summary.newCompanions,
       courseCompleted: summary.courseCompleted,
-    });
+    };
+    if (stats.wrongQuestionIds.length > 0) {
+      // Mistakes remain: enter the fix loop instead of the results screen.
+      // The lesson completion summary rides along (persisted) so the results
+      // screen can be rendered once every pass is fully correct.
+      const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
+      await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
+      await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
+        round: 1,
+        pendingIds: stats.wrongQuestionIds,
+        lastPass: null,
+        finished: finishData,
+      });
+      setFinished(finishData);
+      setFixSession(fix);
+      setFixRound(1);
+      setLastFixPass(null);
+      playSfx('tap');
+      setPhase('fixIntro');
+      return;
+    }
+    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
+    await clearActiveSession(fixSessionKey(course.id, lesson.id));
+    await clearActiveSession(lessonLoopKey(course.id, lesson.id));
+    setFinished(finishData);
     playSfx('lesson_complete');
     setPhase('results');
     setBurst((b) => b + 1);
   }, [session, course, lesson, questions, attemptId, actions, activeSeconds, playSfx]);
 
-  // ------------------------------------------------------------------ fix mistakes
-  const startFix = useCallback(async () => {
-    if (!course || !lesson || !finished) return;
-    const key = fixSessionKey(course.id, lesson.id);
-    const existing = await getActiveSession<FixSessionState>(key);
-    let fix: FixSessionState;
-    if (existing && existing.questionIds.length > 0) {
-      fix = existing;
-    } else {
-      fix = createFixSession(course, lesson, finished.wrongQuestionIds);
-      await saveActiveSession(key, fix);
-    }
-    setFixSession(fix);
+  // ------------------------------------------------------------------ fix loop
+  /** Continue from the loop interstitial into the pending fix pass. */
+  const beginFixPass = useCallback(() => {
+    if (!fixSession) return;
     setFixResult(null);
     setPhase('fix');
     playSfx('tap');
-  }, [course, lesson, finished, playSfx]);
+  }, [fixSession, playSfx]);
 
   const handleFixSubmit = useCallback(
     async (payload: SubmissionPayload) => {
@@ -301,6 +424,7 @@ export default function LessonScreen() {
       const nextFix: FixSessionState = {
         ...fixSession,
         results: { ...fixSession.results, [question.id]: check.correct },
+        payloads: { ...fixSession.payloads, [question.id]: payload },
       };
       setFixResult(check);
       setFixSession(nextFix);
@@ -311,7 +435,7 @@ export default function LessonScreen() {
   );
 
   const handleFixContinue = useCallback(async () => {
-    if (!fixSession || !course || !lesson) return;
+    if (!fixSession || !course || !lesson || !finished) return;
     setFixResult(null);
     const nextIndex = fixSession.index + 1;
     if (nextIndex < fixSession.questionIds.length) {
@@ -320,16 +444,43 @@ export default function LessonScreen() {
       await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
       return;
     }
+    // The pass is complete. All correct ends the loop; otherwise loop again
+    // with a new fix session holding exactly the still-wrong questions.
     const corrected = Object.values(fixSession.results).filter(Boolean).length;
+    const passWrongIds = fixSession.questionIds.filter((id) => !fixSession.results[id]);
+    if (passWrongIds.length > 0) {
+      // Payloads carry over so the results review can show every fixed
+      // question's final answer, not just the last round's.
+      const nextFix: FixSessionState = {
+        ...createFixSession(course, lesson, passWrongIds),
+        payloads: { ...fixSession.payloads },
+      };
+      await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
+      await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
+        round: fixRound + 1,
+        pendingIds: passWrongIds,
+        lastPass: { correct: corrected, total: fixSession.questionIds.length },
+        finished,
+      });
+      setFixSession(nextFix);
+      setFixRound((r) => r + 1);
+      setLastFixPass({ correct: corrected, total: fixSession.questionIds.length });
+      playSfx('tap');
+      setPhase('fixIntro');
+      return;
+    }
+    // Loop complete: every mistake has been fixed. Record the total once
+    // (matching the previous single-pass behavior) and show the results.
     if (attemptId) {
-      await actions.recordCorrection(attemptId, corrected);
+      await actions.recordCorrection(attemptId, finished.wrongQuestionIds.length);
     }
     await clearActiveSession(fixSessionKey(course.id, lesson.id));
-    setFixDone({ corrected, total: fixSession.questionIds.length });
+    await clearActiveSession(lessonLoopKey(course.id, lesson.id));
+    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
     playSfx('celebrate');
-    setPhase('fixResults');
+    setPhase('results');
     setBurst((b) => b + 1);
-  }, [fixSession, course, lesson, attemptId, actions, playSfx]);
+  }, [fixSession, course, lesson, finished, fixRound, attemptId, actions, playSfx]);
 
   // ------------------------------------------------------------------ guards
   if (!state || !course || !lesson) {
@@ -507,29 +658,43 @@ export default function LessonScreen() {
             </NeoCard>
           ) : null}
 
-          {finished.wrongQuestionIds.length > 0 ? (
-            <NeoCard bg={COLORS.coral} style={styles.resultCard}>
-              <Text style={styles.fixTitle}>
-                {finished.wrongQuestionIds.length} mistake{finished.wrongQuestionIds.length === 1 ? '' : 's'} to fix
-              </Text>
-              <Text style={styles.fixHint}>
-                Your first-attempt accuracy stays as it is. Fixing mistakes shows real mastery.
-              </Text>
-              <NeoButton
-                label="Fix mistakes"
-                icon="build"
-                size="lg"
-                fullWidth
-                onPress={startFix}
-                style={{ marginTop: SPACING.md }}
-              />
-            </NeoCard>
-          ) : (
-            <NeoCard bg={COLORS.mint} style={styles.resultCard}>
-              <Text style={styles.fixTitle}>No mistakes to fix!</Text>
-              <Text style={styles.fixHint}>Every answer was right on the first try.</Text>
-            </NeoCard>
-          )}
+          <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
+            <Text style={styles.reviewHeading}>Your answers</Text>
+            <ScrollView
+              style={styles.reviewScroll}
+              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}
+            >
+              {questions.map((q, index) => {
+                const outcome = session?.outcomes[q.id];
+                if (!outcome) return null;
+                const payload = outcome.correct
+                  ? outcome.payload
+                  : (fixSession?.payloads?.[q.id] ?? outcome.payload);
+                const summary = learnerAnswerSummary(q, payload);
+                return (
+                  <View key={q.id} style={styles.reviewRow}>
+                    <Text style={styles.reviewIndex}>{index + 1}</Text>
+                    <View style={styles.reviewBody}>
+                      <Text style={styles.reviewPrompt} numberOfLines={2}>
+                        {q.prompt}
+                      </Text>
+                      {summary ? (
+                        <Text style={styles.reviewAnswer} numberOfLines={2}>
+                          {summary}
+                        </Text>
+                      ) : null}
+                    </View>
+                    <Chip
+                      label={outcome.correct ? 'First try' : 'Fixed'}
+                      icon={outcome.correct ? 'checkmark-circle' : 'build'}
+                      bg={outcome.correct ? COLORS.mint : COLORS.lavender}
+                    />
+                  </View>
+                );
+              })}
+            </ScrollView>
+          </NeoCard>
 
           {finished.newAchievements.length > 0 ? (
             <NeoCard bg={COLORS.yellow} style={styles.resultCard}>
@@ -577,6 +742,68 @@ export default function LessonScreen() {
     );
   }
 
+  // ------------------------------------------------------------------ fix loop interstitial
+  if (phase === 'fixIntro' && fixSession && finished) {
+    const repeat = fixRound > 1;
+    return (
+      <View style={styles.root}>
+        <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
+          <Pressable
+            onPress={() => setLeaveDialog(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Leave lesson"
+            hitSlop={12}
+          >
+            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+          </Pressable>
+          <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
+            <Text style={styles.quizTitle}>Fix mistakes</Text>
+          </View>
+          <Chip
+            label={`${fixSession.questionIds.length} to fix`}
+            icon="build"
+            bg={COLORS.coral}
+          />
+        </View>
+        <ScrollView
+          contentContainerStyle={[styles.content, styles.quizContent]}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
+          <CharacterStage companion={companion} state="confused" size="hero" />
+          <Text style={styles.companionMessage}>
+            {repeat ? FIX_INTRO_COPY.repeat : FIX_INTRO_COPY.first}
+          </Text>
+          {repeat && lastFixPass ? (
+            <Text style={styles.fixLoopHint}>
+              You fixed {lastFixPass.correct} of {lastFixPass.total} in the last round. Keep going!
+            </Text>
+          ) : null}
+          <NeoButton
+            label="Continue"
+            icon="arrow-forward"
+            size="lg"
+            fullWidth
+            onPress={beginFixPass}
+            style={{ marginTop: SPACING.md }}
+          />
+        </ScrollView>
+        <ConfirmDialog
+          visible={leaveDialog}
+          title="Leave this lesson?"
+          message="Your progress is saved. Resume the fix loop from this lesson anytime."
+          confirmLabel="Leave lesson"
+          cancelLabel="Keep fixing"
+          onConfirm={() => {
+            setLeaveDialog(false);
+            router.back();
+          }}
+          onCancel={() => setLeaveDialog(false)}
+        />
+      </View>
+    );
+  }
+
   // ------------------------------------------------------------------ fix phase
   if (phase === 'fix' && fixSession) {
     const fixQuestion = lesson.questions.find((q) => q.id === fixSession.questionIds[fixSession.index]);
@@ -589,13 +816,9 @@ export default function LessonScreen() {
       <View style={styles.root}>
         <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
           <Pressable
-            onPress={() => {
-              setPhase('results');
-              setFixSession(null);
-              setFixResult(null);
-            }}
+            onPress={() => setLeaveDialog(true)}
             accessibilityRole="button"
-            accessibilityLabel="Back to results"
+            accessibilityLabel="Leave lesson"
             hitSlop={12}
           >
             <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
@@ -652,55 +875,19 @@ export default function LessonScreen() {
             style={{ paddingBottom: insets.bottom + SPACING.md }}
           />
         ) : null}
-      </View>
-    );
-  }
 
-  // ------------------------------------------------------------------ fix results
-  if (phase === 'fixResults' && fixDone) {
-    const allFixed = fixDone.corrected === fixDone.total;
-    return (
-      <View style={styles.root}>
-        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>Mistakes reviewed!</Text>
-          <CharacterStage
-            companion={companion}
-            state={allFixed ? 'celebrate' : 'happy'}
-            size="hero"
-            burstKey={burst}
-          />
-          <Text style={styles.companionMessage}>
-            {allFixed
-              ? 'Every mistake corrected! That is real mastery.'
-              : 'You reviewed them all - revisit the lesson anytime to strengthen the tricky parts.'}
-          </Text>
-          <NeoCard bg={COLORS.secondaryBlue} style={styles.resultCard}>
-            <View style={styles.resultRow}>
-              <Ionicons name="build" size={16} color={COLORS.primary} />
-              <Text style={styles.resultRowText}>
-                Corrected: {fixDone.corrected}/{fixDone.total}
-              </Text>
-            </View>
-            <View style={styles.resultRow}>
-              <Ionicons name="shield-checkmark" size={16} color={COLORS.success} />
-              <Text style={styles.resultRowText}>First-attempt accuracy: unchanged</Text>
-            </View>
-          </NeoCard>
-          <NeoButton
-            label="Back to course path"
-            icon="map"
-            size="lg"
-            fullWidth
-            onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
-          />
-          <NeoButton
-            label="Dashboard"
-            variant="secondary"
-            icon="home"
-            fullWidth
-            onPress={() => router.replace('/(tabs)/home')}
-          />
-        </ScrollView>
+        <ConfirmDialog
+          visible={leaveDialog}
+          title="Leave this lesson?"
+          message="Your progress is saved. Resume the fix loop from this lesson anytime."
+          confirmLabel="Leave lesson"
+          cancelLabel="Keep fixing"
+          onConfirm={() => {
+            setLeaveDialog(false);
+            router.back();
+          }}
+          onCancel={() => setLeaveDialog(false)}
+        />
       </View>
     );
   }
@@ -962,17 +1149,60 @@ const styles = StyleSheet.create({
     marginTop: 6,
     textAlign: 'right',
   },
-  fixTitle: {
+  reviewPanel: {
+    maxHeight: 300,
+    gap: SPACING.sm,
+  },
+  reviewHeading: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
     color: COLORS.navy,
   },
-  fixHint: {
-    fontFamily: FONT.regular,
+  reviewScroll: {
+    flexGrow: 0,
+    flexShrink: 1,
+  },
+  reviewRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    borderWidth: 2,
+    borderColor: COLORS.navy,
+    borderRadius: RADIUS.md,
+    padding: SPACING.md,
+    backgroundColor: COLORS.surface,
+  },
+  reviewIndex: {
+    fontFamily: FONT.monoBold,
+    fontSize: 13.5,
+    color: COLORS.navy,
+    minWidth: 20,
+    textAlign: 'right',
+  },
+  reviewBody: {
+    flex: 1,
+    gap: 2,
+  },
+  reviewPrompt: {
+    fontFamily: FONT.semibold,
+    fontSize: 13.5,
+    lineHeight: 18,
+    color: COLORS.navy,
+  },
+  reviewAnswer: {
+    fontFamily: FONT.mono,
     fontSize: 12.5,
     lineHeight: 17,
+    color: COLORS.textMuted,
+  },
+  fixLoopHint: {
+    fontFamily: FONT.semibold,
+    fontSize: 13.5,
+    lineHeight: 19,
     color: COLORS.navy,
-    opacity: 0.75,
+    opacity: 0.8,
+    textAlign: 'center',
+    paddingHorizontal: SPACING.lg,
   },
   newBadgeTitle: {
     fontFamily: FONT.extrabold,

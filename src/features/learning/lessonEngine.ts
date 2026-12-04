@@ -26,6 +26,12 @@ import {
 
 export const lessonSessionKey = (courseId: string, lessonId: string) => `lesson:${courseId}:${lessonId}`;
 export const fixSessionKey = (courseId: string, lessonId: string) => `fix:${courseId}:${lessonId}`;
+/**
+ * Marker for the mistake-fix loop (learn finished with mistakes, results not
+ * reached yet). Exists only between the end of the learn phase and the first
+ * fully-correct fix pass, so resume can restore the loop directly.
+ */
+export const lessonLoopKey = (courseId: string, lessonId: string) => `lessonloop:${courseId}:${lessonId}`;
 
 /** Builds a fresh lesson session (seeded, persisted by the caller). */
 export function createLessonSession(course: { id: string }, lesson: Lesson): LessonSessionState {
