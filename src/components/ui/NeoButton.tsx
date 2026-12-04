@@ -1,17 +1,18 @@
 import { Text, Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 type Variant = 'primary' | 'secondary' | 'mint' | 'lavender' | 'yellow' | 'coral';
 
-const VARIANTS: Record<Variant, { bg: string; fg: string }> = {
-  primary: { bg: COLORS.primary, fg: COLORS.white },
-  secondary: { bg: COLORS.secondaryBlue, fg: COLORS.navy },
-  mint: { bg: COLORS.mint, fg: COLORS.navy },
-  lavender: { bg: COLORS.lavender, fg: COLORS.navy },
-  yellow: { bg: COLORS.yellow, fg: COLORS.navy },
-  coral: { bg: COLORS.coral, fg: COLORS.navy },
+const VARIANTS: Record<Variant, (C: Palette) => { bg: string; fg: string }> = {
+  primary: (C) => ({ bg: C.primary, fg: C.white }),
+  secondary: (C) => ({ bg: C.secondaryBlue, fg: C.navy }),
+  mint: (C) => ({ bg: C.mint, fg: C.navy }),
+  lavender: (C) => ({ bg: C.lavender, fg: C.navy }),
+  yellow: (C) => ({ bg: C.yellow, fg: C.navy }),
+  coral: (C) => ({ bg: C.coral, fg: C.navy }),
 };
 
 export interface NeoButtonProps {
@@ -36,7 +37,8 @@ export function NeoButton({
   size = 'md',
   style,
 }: NeoButtonProps) {
-  const v = VARIANTS[variant];
+  const C = useThemeColors();
+  const v = VARIANTS[variant](C);
   const pad = size === 'lg' ? 18 : size === 'sm' ? 10 : 14;
   const font = size === 'lg' ? 18 : size === 'sm' ? 13 : 15;
 
@@ -50,12 +52,13 @@ export function NeoButton({
       style={({ pressed }) => [
         styles.base,
         {
-          backgroundColor: disabled ? COLORS.disabledBg : v.bg,
+          backgroundColor: disabled ? C.disabledBg : v.bg,
+          borderColor: C.navy,
           paddingVertical: pad,
           paddingHorizontal: pad + 8,
         },
         fullWidth && { alignSelf: 'stretch' },
-        !disabled && neoShadow(4, COLORS.shadow),
+        !disabled && neoShadow(4, C.shadow),
         !disabled && pressed && styles.pressed,
         style,
       ]}
@@ -64,13 +67,13 @@ export function NeoButton({
         <Ionicons
           name={icon}
           size={font + 2}
-          color={disabled ? COLORS.textFaint : v.fg}
+          color={disabled ? C.textFaint : v.fg}
         />
       ) : null}
       <Text
         style={[
           styles.label,
-          { fontSize: font, color: disabled ? COLORS.textFaint : v.fg },
+          { fontSize: font, color: disabled ? C.textFaint : v.fg },
         ]}
         numberOfLines={1}
       >
@@ -88,7 +91,6 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     borderRadius: RADIUS.md,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
     minHeight: 44,
   },
   pressed: {
@@ -97,7 +99,6 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: FONT.extrabold,
-    color: COLORS.navy,
     letterSpacing: 0.2,
   },
 });

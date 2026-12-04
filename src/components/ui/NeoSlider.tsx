@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { COLORS, RADIUS } from '@/constants/theme';
+import { RADIUS } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface NeoSliderProps {
   value: number;
@@ -21,6 +22,7 @@ const KNOB = 26;
  * refs are involved.
  */
 export function NeoSlider({ value, onChange, label, disabled = false }: NeoSliderProps) {
+  const C = useThemeColors();
   const clamped = Math.max(0, Math.min(1, value));
   const [trackWidth, setTrackWidth] = useState(0);
 
@@ -39,12 +41,17 @@ export function NeoSlider({ value, onChange, label, disabled = false }: NeoSlide
       hitSlop={6}
     >
       <View
-        style={styles.track}
+        style={[styles.track, { borderColor: C.navy, backgroundColor: C.secondaryBlue }]}
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
       >
-        <View style={[styles.fill, { width: `${Math.round(clamped * 100)}%` }]} />
+        <View style={[styles.fill, { backgroundColor: C.primary, width: `${Math.round(clamped * 100)}%` }]} />
       </View>
-      <View style={[styles.knob, { left: `${Math.round(clamped * 100)}%` }]} />
+      <View
+        style={[
+          styles.knob,
+          { borderColor: C.navy, backgroundColor: C.yellow, left: `${Math.round(clamped * 100)}%` },
+        ]}
+      />
     </Pressable>
   );
 }
@@ -59,13 +66,10 @@ const styles = StyleSheet.create({
     height: TRACK_HEIGHT,
     borderRadius: RADIUS.pill,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.secondaryBlue,
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
-    backgroundColor: COLORS.primary,
   },
   knob: {
     position: 'absolute',
@@ -75,7 +79,5 @@ const styles = StyleSheet.create({
     height: KNOB,
     borderRadius: KNOB / 2,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.yellow,
   },
 });

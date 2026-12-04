@@ -1,7 +1,8 @@
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 /**
  * Minimal structural type matching the tabBar props expo-router provides.
@@ -23,8 +24,14 @@ const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyp
 
 /** Chunky neo-brutalist bottom navigation for the four main tabs. */
 export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
+  const C = useThemeColors();
   return (
-    <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+    <View
+      style={[
+        styles.wrap,
+        { backgroundColor: C.surface, borderTopColor: C.navy, paddingBottom: Math.max(insets.bottom, 10) },
+      ]}
+    >
       {state.routes.map((route, index) => {
         if (!(route.name in TAB_META)) return null;
         const meta = TAB_META[route.name];
@@ -38,16 +45,19 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
             accessibilityState={{ selected: focused }}
             style={({ pressed }) => [
               styles.item,
-              focused && styles.itemActive,
+              focused && [
+                styles.itemActive,
+                { backgroundColor: C.primary, borderColor: C.navy, ...neoShadow(3, C.shadow) },
+              ],
               pressed && { transform: [{ translateY: 1 }] },
             ]}
           >
             <Ionicons
               name={meta.icon}
               size={21}
-              color={focused ? COLORS.white : COLORS.textMuted}
+              color={focused ? C.white : C.textMuted}
             />
-            <Text style={[styles.label, focused && styles.labelActive]} numberOfLines={1}>
+            <Text style={[styles.label, { color: C.textMuted }, focused && styles.labelActive]} numberOfLines={1}>
               {meta.label}
             </Text>
           </Pressable>
@@ -63,9 +73,7 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
     paddingHorizontal: SPACING.md,
     paddingTop: SPACING.sm,
-    backgroundColor: COLORS.surface,
     borderTopWidth: 2.5,
-    borderTopColor: COLORS.navy,
   },
   item: {
     flex: 1,
@@ -78,17 +86,12 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
     minHeight: 52,
   },
-  itemActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.navy,
-    ...neoShadow(3, COLORS.shadow),
-  },
+  itemActive: {},
   label: {
     fontFamily: FONT.bold,
     fontSize: 11,
-    color: COLORS.textMuted,
   },
   labelActive: {
-    color: COLORS.white,
+    color: '#FFFFFF',
   },
 });

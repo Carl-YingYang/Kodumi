@@ -20,7 +20,8 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {
   arrangeOrderFor,
@@ -147,6 +148,8 @@ export default function LessonScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { playSfx } = useAudio();
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
 
   const course = useMemo(() => (courseId ? getCourse(courseId) : undefined), [courseId]);
   const lesson = useMemo(
@@ -510,10 +513,10 @@ export default function LessonScreen() {
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md }]}>
           <View style={styles.headerRow}>
             <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" hitSlop={12}>
-              <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+              <Ionicons name="chevron-back" size={26} color={C.navy} />
             </Pressable>
-            <Chip label={module?.title ?? ''} icon="map" bg={COLORS.secondaryBlue} />
-            <Chip label={course.title} icon="school" bg={COLORS.surface} />
+            <Chip label={module?.title ?? ''} icon="map" bg={C.secondaryBlue} />
+            <Chip label={course.title} icon="school" bg={C.surface} />
           </View>
           <Text style={styles.lessonTitle}>{lesson.title}</Text>
           <Text style={styles.lessonSubtitle}>{lesson.subtitle}</Text>
@@ -531,7 +534,7 @@ export default function LessonScreen() {
               </View>
             ) : null}
             {lesson.intro.code && !lesson.intro.output ? (
-              <Chip label="This snippet has a bug on purpose" icon="bug" bg={COLORS.coral} />
+              <Chip label="This snippet has a bug on purpose" icon="bug" bg={C.coral} />
             ) : null}
           </NeoCard>
 
@@ -540,25 +543,25 @@ export default function LessonScreen() {
               <Text style={styles.objectivesTitle}>In this lesson</Text>
               {lesson.objectives.map((o) => (
                 <View key={o} style={styles.objectiveRow}>
-                  <Ionicons name="sparkles" size={13} color={COLORS.gold} />
+                  <Ionicons name="sparkles" size={13} color={C.gold} />
                   <Text style={styles.objectiveText}>{o}</Text>
                 </View>
               ))}
             </NeoCard>
           ) : null}
 
-          <NeoCard bg={COLORS.secondaryBlue}>
+          <NeoCard bg={C.secondaryBlue}>
             <View style={styles.questMetaRow}>
               <CharacterStage companion={companion} size="md" style={styles.questSprite} />
               <View style={{ flex: 1, gap: 8 }}>
                 <Text style={styles.questMetaTitle}>Your quest</Text>
                 <View style={styles.questMetaList}>
                   <View style={styles.questMetaItem}>
-                    <Ionicons name="help-circle" size={14} color={COLORS.primary} />
+                    <Ionicons name="help-circle" size={14} color={C.primary} />
                     <Text style={styles.questMetaText}>{lesson.questions.length} exercises</Text>
                   </View>
                   <View style={styles.questMetaItem}>
-                    <Ionicons name="flash" size={14} color={COLORS.gold} />
+                    <Ionicons name="flash" size={14} color={C.gold} />
                     <Text style={styles.questMetaText}>up to {totalXpOfLesson + 20} XP</Text>
                   </View>
                 </View>
@@ -618,30 +621,30 @@ export default function LessonScreen() {
           <Text style={styles.companionMessage}>{pickMessage(messageList)}</Text>
 
           <View style={styles.resultChips}>
-            <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={COLORS.yellow} textStyle={{ fontSize: 14 }} />
+            <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={C.yellow} textStyle={{ fontSize: 14 }} />
             <Chip
               label={`${finished.firstCorrect}/${finished.submitted} correct`}
               icon="checkmark-circle"
-              bg={COLORS.mint}
+              bg={C.mint}
               textStyle={{ fontSize: 14 }}
             />
-            <Chip label={`${accuracy}% accuracy`} icon="stats-chart" bg={COLORS.secondaryBlue} textStyle={{ fontSize: 14 }} />
-            <Chip label={`${minutes} min`} icon="time" bg={COLORS.lavender} textStyle={{ fontSize: 14 }} />
+            <Chip label={`${accuracy}% accuracy`} icon="stats-chart" bg={C.secondaryBlue} textStyle={{ fontSize: 14 }} />
+            <Chip label={`${minutes} min`} icon="time" bg={C.lavender} textStyle={{ fontSize: 14 }} />
           </View>
 
           <NeoCard style={styles.resultCard}>
             <View style={styles.resultRow}>
-              <Ionicons name="flash" size={16} color={COLORS.gold} />
+              <Ionicons name="flash" size={16} color={C.gold} />
               <Text style={styles.resultRowText}>First-attempt XP: +{finished.questionXp}</Text>
             </View>
             <View style={styles.resultRow}>
-              <Ionicons name="ribbon" size={16} color={COLORS.success} />
+              <Ionicons name="ribbon" size={16} color={C.success} />
               <Text style={styles.resultRowText}>
                 Lesson bonus: +{finished.lessonBonus} {finished.lessonBonus === 0 ? '(already earned)' : ''}
               </Text>
             </View>
             <View style={styles.resultRow}>
-              <Ionicons name="cube" size={16} color={COLORS.primary} />
+              <Ionicons name="cube" size={16} color={C.primary} />
               <Text style={styles.resultRowText}>
                 Module bonus: +{finished.moduleBonus} {finished.moduleBonus > 0 ? '(module cleared!)' : ''}
               </Text>
@@ -649,7 +652,7 @@ export default function LessonScreen() {
           </NeoCard>
 
           {mod ? (
-            <NeoCard bg={COLORS.secondaryBlue} style={styles.resultCard}>
+            <NeoCard bg={C.secondaryBlue} style={styles.resultCard}>
               <Text style={styles.moduleProgressTitle}>{mod.title}</Text>
               <ProgressBar value={modDone} max={modLessons} style={{ marginTop: 8 }} />
               <Text style={styles.moduleProgressCount}>
@@ -688,7 +691,7 @@ export default function LessonScreen() {
                     <Chip
                       label={outcome.correct ? 'First try' : 'Fixed'}
                       icon={outcome.correct ? 'checkmark-circle' : 'build'}
-                      bg={outcome.correct ? COLORS.mint : COLORS.lavender}
+                      bg={outcome.correct ? C.mint : C.lavender}
                     />
                   </View>
                 );
@@ -697,11 +700,11 @@ export default function LessonScreen() {
           </NeoCard>
 
           {finished.newAchievements.length > 0 ? (
-            <NeoCard bg={COLORS.yellow} style={styles.resultCard}>
+            <NeoCard bg={C.yellow} style={styles.resultCard}>
               <Text style={styles.newBadgeTitle}>New achievements</Text>
               {finished.newAchievements.map((a) => (
                 <View key={a.id} style={styles.newBadgeRow}>
-                  <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={16} color={COLORS.navy} />
+                  <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
                   <Text style={styles.newBadgeText}>
                     {a.title} - {a.requirement}
                   </Text>
@@ -712,7 +715,7 @@ export default function LessonScreen() {
           ) : null}
 
           {finished.newCompanions.length > 0 ? (
-            <NeoCard bg={COLORS.lavender} style={styles.resultCard}>
+            <NeoCard bg={C.lavender} style={styles.resultCard}>
               <Text style={styles.newBadgeTitle}>New companion unlocked</Text>
               {finished.newCompanions.map((id) => (
                 <Text key={id} style={styles.newBadgeText}>
@@ -754,7 +757,7 @@ export default function LessonScreen() {
             accessibilityLabel="Leave lesson"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.navy} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Fix mistakes</Text>
@@ -762,7 +765,7 @@ export default function LessonScreen() {
           <Chip
             label={`${fixSession.questionIds.length} to fix`}
             icon="build"
-            bg={COLORS.coral}
+            bg={C.coral}
           />
         </View>
         <ScrollView
@@ -821,16 +824,16 @@ export default function LessonScreen() {
             accessibilityLabel="Leave lesson"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.navy} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Fix mistakes</Text>
-            <ProgressBar value={fixSession.index} max={fixSession.questionIds.length} height={10} color={COLORS.primary} />
+            <ProgressBar value={fixSession.index} max={fixSession.questionIds.length} height={10} color={C.primary} />
           </View>
           <Chip
             label={`${correctedSoFar}/${fixSession.questionIds.length}`}
             icon="build"
-            bg={COLORS.mint}
+            bg={C.mint}
           />
         </View>
 
@@ -844,7 +847,7 @@ export default function LessonScreen() {
             <Text style={styles.questionCount}>
               Mistake {fixSession.index + 1} of {fixSession.questionIds.length}
             </Text>
-            <Chip label="Second chance - no XP" icon="refresh" bg={COLORS.lavender} />
+            <Chip label="Second chance - no XP" icon="refresh" bg={C.lavender} />
           </View>
 
           <ExerciseRenderer
@@ -911,7 +914,7 @@ export default function LessonScreen() {
           accessibilityLabel="Leave lesson"
           hitSlop={12}
         >
-          <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+          <Ionicons name="chevron-back" size={26} color={C.navy} />
         </Pressable>
         <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
           <Text style={styles.quizTitle} numberOfLines={1}>
@@ -921,10 +924,10 @@ export default function LessonScreen() {
             value={session.index + (result ? 1 : 0)}
             max={questions.length}
             height={10}
-            color={COLORS.success}
+            color={C.success}
           />
         </View>
-        <Chip label={`+${session.xpEarned} XP`} icon="flash" bg={COLORS.yellow} />
+        <Chip label={`+${session.xpEarned} XP`} icon="flash" bg={C.yellow} />
       </View>
 
       <ScrollView
@@ -939,9 +942,9 @@ export default function LessonScreen() {
           </Text>
           <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
             {isMastered(currentQuestion.id) ? (
-              <Chip label="Mastered - 0 XP" icon="star" bg={COLORS.lavender} />
+              <Chip label="Mastered - 0 XP" icon="star" bg={C.lavender} />
             ) : (
-              <Chip label={`${currentQuestion.xp} XP`} icon="flash" bg={COLORS.secondaryBlue} />
+              <Chip label={`${currentQuestion.xp} XP`} icon="flash" bg={C.secondaryBlue} />
             )}
           </View>
         </View>
@@ -980,10 +983,10 @@ export default function LessonScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: C.background,
   },
   center: {
     alignItems: 'center',
@@ -1004,25 +1007,25 @@ const styles = StyleSheet.create({
   lessonTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 30,
-    color: COLORS.navy,
+    color: C.navy,
     marginTop: SPACING.md,
   },
   lessonSubtitle: {
     fontFamily: FONT.semibold,
     fontSize: 14,
-    color: COLORS.primary,
+    color: C.primary,
     marginTop: -SPACING.md + 4,
   },
   introBody: {
     fontFamily: FONT.regular,
     fontSize: 15,
     lineHeight: 23,
-    color: COLORS.navy,
+    color: C.navy,
   },
   objectivesTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
     marginBottom: SPACING.sm,
   },
   objectiveRow: {
@@ -1034,7 +1037,7 @@ const styles = StyleSheet.create({
   objectiveText: {
     fontFamily: FONT.semibold,
     fontSize: 13.5,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   questMetaRow: {
@@ -1048,7 +1051,7 @@ const styles = StyleSheet.create({
   questMetaTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   questMetaList: {
     flexDirection: 'row',
@@ -1062,18 +1065,18 @@ const styles = StyleSheet.create({
   questMetaText: {
     fontFamily: FONT.bold,
     fontSize: 13,
-    color: COLORS.navy,
+    color: C.navy,
   },
   questMetaHint: {
     fontFamily: FONT.regular,
     fontSize: 12,
     lineHeight: 17,
-    color: COLORS.textMuted,
+    color: C.textMuted,
   },
   replayHint: {
     fontFamily: FONT.semibold,
     fontSize: 12.5,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     textAlign: 'center',
   },
   quizHeader: {
@@ -1086,7 +1089,7 @@ const styles = StyleSheet.create({
   quizTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 16,
-    color: COLORS.navy,
+    color: C.navy,
     marginBottom: 6,
   },
   quizContent: {
@@ -1101,19 +1104,19 @@ const styles = StyleSheet.create({
   questionCount: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   resultsTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 32,
-    color: COLORS.navy,
+    color: C.navy,
     textAlign: 'center',
   },
   companionMessage: {
     fontFamily: FONT.bold,
     fontSize: 15,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
     textAlign: 'center',
     paddingHorizontal: SPACING.lg,
   },
@@ -1135,17 +1138,17 @@ const styles = StyleSheet.create({
   resultRowText: {
     fontFamily: FONT.semibold,
     fontSize: 14,
-    color: COLORS.navy,
+    color: C.navy,
   },
   moduleProgressTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   moduleProgressCount: {
     fontFamily: FONT.bold,
     fontSize: 12,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     marginTop: 6,
     textAlign: 'right',
   },
@@ -1156,7 +1159,7 @@ const styles = StyleSheet.create({
   reviewHeading: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   reviewScroll: {
     flexGrow: 0,
@@ -1167,15 +1170,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: SPACING.md,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
   },
   reviewIndex: {
     fontFamily: FONT.monoBold,
     fontSize: 13.5,
-    color: COLORS.navy,
+    color: C.navy,
     minWidth: 20,
     textAlign: 'right',
   },
@@ -1187,19 +1190,19 @@ const styles = StyleSheet.create({
     fontFamily: FONT.semibold,
     fontSize: 13.5,
     lineHeight: 18,
-    color: COLORS.navy,
+    color: C.navy,
   },
   reviewAnswer: {
     fontFamily: FONT.mono,
     fontSize: 12.5,
     lineHeight: 17,
-    color: COLORS.textMuted,
+    color: C.textMuted,
   },
   fixLoopHint: {
     fontFamily: FONT.semibold,
     fontSize: 13.5,
     lineHeight: 19,
-    color: COLORS.navy,
+    color: C.navy,
     opacity: 0.8,
     textAlign: 'center',
     paddingHorizontal: SPACING.lg,
@@ -1207,7 +1210,7 @@ const styles = StyleSheet.create({
   newBadgeTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   newBadgeRow: {
     flexDirection: 'row',
@@ -1217,22 +1220,22 @@ const styles = StyleSheet.create({
   newBadgeText: {
     fontFamily: FONT.bold,
     fontSize: 13.5,
-    color: COLORS.navy,
+    color: C.navy,
   },
   newBadgeHint: {
     fontFamily: FONT.regular,
     fontSize: 12,
-    color: COLORS.textMuted,
+    color: C.textMuted,
   },
   errorTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   errorBody: {
     fontFamily: FONT.regular,
     fontSize: 14,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     marginTop: 6,
   },
 });

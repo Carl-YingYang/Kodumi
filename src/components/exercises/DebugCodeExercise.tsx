@@ -7,15 +7,16 @@
  * in exam mode no highlights are shown and both selections stay editable.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { COLORS, FONT, SPACING } from '@/constants/theme';
+import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { DebugCodeQuestion } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
 export function DebugCodeExercise({
   question,
@@ -24,6 +25,8 @@ export function DebugCodeExercise({
   mode = 'practice',
   savedPayload,
 }: ExerciseProps<DebugCodeQuestion>) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [selectedLine, setSelectedLine] = useState<number | null>(
     savedPayload?.selectedLine ?? null
@@ -40,9 +43,9 @@ export function DebugCodeExercise({
   const lines = question.code.split('\n');
 
   const lineBg = (lineNo: number): string => {
-    if (locked && lineNo === question.buggyLine) return COLORS.mint;
-    if (selectedLine === lineNo) return COLORS.coral;
-    return COLORS.surface;
+    if (locked && lineNo === question.buggyLine) return C.mint;
+    if (selectedLine === lineNo) return C.coral;
+    return C.surface;
   };
 
   const fixStatus = (fixId: string): ChoiceStatus => {
@@ -53,10 +56,10 @@ export function DebugCodeExercise({
   };
 
   return (
-    <View style={exerciseStyles.container}>
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.prompt}</Text>
 
-      <Text style={exerciseStyles.sectionLabel}>Tap the broken line</Text>
+      <Text style={styles.sectionLabel}>Tap the broken line</Text>
       <View>
         {lines.map((line, index) => {
           const lineNo = index + 1;
@@ -78,7 +81,7 @@ export function DebugCodeExercise({
         })}
       </View>
 
-      <Text style={exerciseStyles.sectionLabel}>Choose the correct fix</Text>
+      <Text style={styles.sectionLabel}>Choose the correct fix</Text>
       <View style={styles.fixList}>
         {question.fixes.map((fix, index) => (
           <ChoiceOption
@@ -111,37 +114,37 @@ export function DebugCodeExercise({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   lineRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: SPACING.md,
     minHeight: 44,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: 8,
     marginBottom: 6,
     paddingVertical: SPACING.sm,
     paddingHorizontal: SPACING.md,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
   },
   lineNo: {
     fontFamily: FONT.mono,
     fontSize: 13,
     lineHeight: 20,
-    color: COLORS.textFaint,
+    color: C.textFaint,
     width: 24,
     textAlign: 'right',
   },
   lineNoActive: {
     fontFamily: FONT.monoBold,
-    color: COLORS.navy,
+    color: C.navy,
   },
   lineText: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
     flexWrap: 'wrap',
   },

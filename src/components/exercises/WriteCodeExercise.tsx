@@ -13,13 +13,14 @@
  * MiniChallengeExercise (both files keep their own exports).
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, NeoCard } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type {
   AnswerCheckResult,
   MiniChallengeQuestion,
@@ -27,7 +28,7 @@ import type {
   WriteCodeQuestion,
 } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseMode, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseMode, type ExerciseProps } from './shared';
 
 // ---------------------------------------------------------------------------
 // Local static check helper
@@ -89,6 +90,8 @@ export function CodeWritingBody({
   headerChipIcon,
   requirementsLabel,
 }: CodeWritingBodyProps) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [code, setCode] = useState<string>(() => savedPayload?.typed ?? question.starter ?? '');
   const locked = mode !== 'exam' && result !== null;
@@ -98,26 +101,26 @@ export function CodeWritingBody({
   const dirty = mode === 'exam' && code !== savedTyped;
 
   return (
-    <View style={exerciseStyles.container}>
+    <View style={styles.container}>
       {headerChipLabel ? (
         <Chip
           label={headerChipLabel}
           icon={headerChipIcon}
-          bg={COLORS.yellow}
+          bg={C.yellow}
           textStyle={styles.challengeChipText}
         />
       ) : null}
 
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+      <Text style={styles.prompt}>{question.prompt}</Text>
 
-      <NeoCard bg={COLORS.secondaryBlue} style={exerciseStyles.noteCard}>
-        <Text style={exerciseStyles.sectionLabel}>{requirementsLabel}</Text>
+      <NeoCard bg={C.secondaryBlue} style={styles.noteCard}>
+        <Text style={styles.sectionLabel}>{requirementsLabel}</Text>
         <View style={styles.checkList}>
           {question.checks.map((check) => {
             if (!locked) {
               return (
                 <View key={check.id} style={styles.checkRow}>
-                  <Ionicons name="checkmark-circle" size={18} color={COLORS.primary} />
+                  <Ionicons name="checkmark-circle" size={18} color={C.primary} />
                   <Text style={styles.checkLabel}>{check.label}</Text>
                 </View>
               );
@@ -128,14 +131,14 @@ export function CodeWritingBody({
                 <Ionicons
                   name={passed ? 'checkmark-circle' : 'close-circle'}
                   size={18}
-                  color={passed ? COLORS.success : COLORS.danger}
+                  color={passed ? C.success : C.danger}
                 />
                 <Text style={styles.checkLabel}>{check.label}</Text>
                 <View
-                  style={[styles.checkState, { backgroundColor: passed ? COLORS.mint : COLORS.coral }]}
+                  style={[styles.checkState, { backgroundColor: passed ? C.mint : C.coral }]}
                 >
                   <Text
-                    style={[styles.checkStateText, { color: passed ? COLORS.success : COLORS.danger }]}
+                    style={[styles.checkStateText, { color: passed ? C.success : C.danger }]}
                   >
                     {passed ? 'passed' : 'not yet'}
                   </Text>
@@ -157,7 +160,7 @@ export function CodeWritingBody({
         autoCorrect={false}
         spellCheck={false}
         placeholder="Type your code here..."
-        placeholderTextColor={COLORS.textFaint}
+        placeholderTextColor={C.textFaint}
         accessibilityLabel="Code editor"
       />
 
@@ -173,8 +176,8 @@ export function CodeWritingBody({
       ) : null}
 
       {result !== null && result.correct ? (
-        <NeoCard bg={COLORS.mint} style={exerciseStyles.noteCard}>
-          <Text style={exerciseStyles.sectionLabel}>Sample solution</Text>
+        <NeoCard bg={C.mint} style={styles.noteCard}>
+          <Text style={styles.sectionLabel}>Sample solution</Text>
           <Text style={styles.solutionCode}>{question.sampleSolution}</Text>
         </NeoCard>
       ) : null}
@@ -199,7 +202,7 @@ export function WriteCodeExercise(props: ExerciseProps<WriteCodeQuestion>) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   challengeChipText: {
     fontFamily: FONT.extrabold,
     fontSize: 12,
@@ -217,12 +220,12 @@ const styles = StyleSheet.create({
     fontFamily: FONT.semibold,
     fontSize: 14,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   checkState: {
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 2,
@@ -238,17 +241,17 @@ const styles = StyleSheet.create({
     lineHeight: 21,
     minHeight: 160,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     padding: SPACING.md,
-    color: COLORS.navy,
+    color: C.navy,
     textAlignVertical: 'top',
   },
   solutionCode: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
   },
 });

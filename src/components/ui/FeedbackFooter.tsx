@@ -13,7 +13,7 @@
  * The footer slides up with a spring on mount; there is no drag handle.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -33,7 +33,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompanionId, Question, SpriteState } from '@/types';
 
 // ---------------------------------------------------------------------------
@@ -100,6 +101,8 @@ export function FeedbackFooter({
   onPrimary,
   style,
 }: FeedbackFooterProps) {
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
   const [expanded, setExpanded] = useState(false);
 
   // Slide-up on mount: the footer mounts exactly when feedback appears, and
@@ -127,12 +130,12 @@ export function FeedbackFooter({
           style={styles.sprite}
         />
         <Text
-          style={[styles.title, { color: correct ? COLORS.success : COLORS.danger }]}
+          style={[styles.title, { color: correct ? C.success : C.danger }]}
           accessibilityRole="text"
         >
           {resolvedTitle}
         </Text>
-        {xpLabel ? <Chip label={xpLabel} icon="flash" bg={COLORS.yellow} /> : null}
+        {xpLabel ? <Chip label={xpLabel} icon="flash" bg={C.yellow} /> : null}
       </View>
 
       {showCorrectAnswer || explanation ? (
@@ -173,7 +176,7 @@ export function FeedbackFooter({
                 <Ionicons
                   name={expanded ? 'chevron-up' : 'help-circle'}
                   size={14}
-                  color={COLORS.primary}
+                  color={C.primary}
                 />
                 <Text style={styles.toggleText}>{expanded ? 'Hide' : 'Why?'}</Text>
               </Pressable>
@@ -187,11 +190,11 @@ export function FeedbackFooter({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   footer: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     borderTopWidth: 2.5,
-    borderTopColor: COLORS.navy,
+    borderTopColor: C.navy,
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
     gap: SPACING.md,
@@ -222,9 +225,9 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.xs,
   },
   correctBox: {
-    backgroundColor: COLORS.mint,
+    backgroundColor: C.mint,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.sm,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
@@ -233,19 +236,19 @@ const styles = StyleSheet.create({
   correctLabel: {
     fontFamily: FONT.extrabold,
     fontSize: 13,
-    color: COLORS.navy,
+    color: C.navy,
   },
   correctText: {
     fontFamily: FONT.semibold,
     fontSize: 14,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   correctMono: {
     fontFamily: FONT.mono,
     fontSize: 13,
     lineHeight: 19,
-    color: COLORS.navy,
+    color: C.navy,
   },
   explanationArea: {
     gap: 4,
@@ -254,7 +257,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
     opacity: 0.85,
   },
   toggle: {
@@ -266,6 +269,6 @@ const styles = StyleSheet.create({
   toggleText: {
     fontFamily: FONT.bold,
     fontSize: 13,
-    color: COLORS.primary,
+    color: C.primary,
   },
 });

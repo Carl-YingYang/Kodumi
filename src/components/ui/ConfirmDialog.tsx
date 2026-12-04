@@ -2,7 +2,8 @@ import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface ConfirmDialogProps {
   visible: boolean;
@@ -27,13 +28,18 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const C = useThemeColors();
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-      <Pressable style={styles.backdrop} onPress={onCancel} accessibilityLabel={title}>
+      <Pressable
+        style={styles.backdrop}
+        onPress={onCancel}
+        accessibilityLabel={title}
+      >
         <Pressable style={styles.centerWrap} onPress={() => {}} accessibilityRole="none">
-          <View style={[styles.card, neoShadow(6, COLORS.shadow)]}>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.message}>{message}</Text>
+          <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.navy }, neoShadow(6, C.shadow)]}>
+            <Text style={[styles.title, { color: C.navy }]}>{title}</Text>
+            <Text style={[styles.message, { color: C.navy }]}>{message}</Text>
             <View style={styles.buttonRow}>
               <NeoButton
                 label={cancelLabel}
@@ -58,7 +64,7 @@ export function ConfirmDialog({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(39, 52, 81, 0.45)',
+    backgroundColor: 'rgba(10, 15, 30, 0.55)',
   },
   centerWrap: {
     flex: 1,
@@ -69,9 +75,7 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 420,
-    backgroundColor: COLORS.surface,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
     borderRadius: RADIUS.lg,
     padding: SPACING.xl,
     gap: SPACING.md,
@@ -79,13 +83,11 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
-    color: COLORS.navy,
   },
   message: {
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: COLORS.navy,
     opacity: 0.85,
   },
   buttonRow: {

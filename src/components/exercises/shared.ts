@@ -9,9 +9,12 @@
  * explanation) is owned by the FeedbackFooter, not by the exercises.
  */
 
+import { useMemo } from 'react';
+
 import { StyleSheet } from 'react-native';
 
-import { COLORS, FONT, SPACING, TEXT } from '@/constants/theme';
+import { FONT, SPACING, makeText, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { AnswerCheckResult, Question, SubmissionPayload } from '@/types';
 
 // ---------------------------------------------------------------------------
@@ -44,30 +47,31 @@ export interface ExerciseProps<Q extends Question = Question> {
 // Shared styles (components may extend with their own StyleSheet)
 // ---------------------------------------------------------------------------
 
-export const exerciseStyles = StyleSheet.create({
-  /** Root vertical layout shared by every exercise. */
-  container: {
-    gap: SPACING.lg,
-  },
-  /** Question prompt text (exercises own the prompt; screens never repeat it). */
-  prompt: {
-    ...TEXT.body,
-    fontFamily: FONT.bold,
-    fontSize: 16,
-    lineHeight: 23,
-  },
-  /** Bold label above a labelled section. */
-  sectionLabel: {
-    ...TEXT.subheading,
-  },
-  /** Muted helper caption (progress lines, empty states). */
-  caption: {
-    ...TEXT.caption,
-  },
-  /** Wrapper giving code areas a touch of extra breathing room. */
-  codeSpacing: {
-    marginTop: SPACING.xs,
-  },
+export const makeExerciseStyles = (C: Palette) =>
+  StyleSheet.create({
+    /** Root vertical layout shared by every exercise. */
+    container: {
+      gap: SPACING.lg,
+    },
+    /** Question prompt text (exercises own the prompt; screens never repeat it). */
+    prompt: {
+      ...makeText(C).body,
+      fontFamily: FONT.bold,
+      fontSize: 16,
+      lineHeight: 23,
+    },
+    /** Bold label above a labelled section. */
+    sectionLabel: {
+      ...makeText(C).subheading,
+    },
+    /** Muted helper caption (progress lines, empty states). */
+    caption: {
+      ...makeText(C).caption,
+    },
+    /** Wrapper giving code areas a touch of extra breathing room. */
+    codeSpacing: {
+      marginTop: SPACING.xs,
+    },
   /** Wrapper spacing for note / explanation cards. */
   noteCard: {
     gap: SPACING.xs,
@@ -77,21 +81,21 @@ export const exerciseStyles = StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 14,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
   },
   /** Inline monospace text (values, code fragments). */
   mono: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   /** Bold monospace text (variable names, code fragments in emphasis). */
   monoBold: {
     fontFamily: FONT.monoBold,
     fontSize: 13.5,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   /** Wrapping row of tappable chips (tokens, hints). */
   chipRow: {
@@ -112,6 +116,12 @@ export const exerciseStyles = StyleSheet.create({
     minWidth: 110,
   },
 });
+
+/** Palette-aware hook for the shared exercise styles. */
+export function useExerciseStyles() {
+  const C = useThemeColors();
+  return useMemo(() => makeExerciseStyles(C), [C]);
+}
 
 // ---------------------------------------------------------------------------
 // Helpers

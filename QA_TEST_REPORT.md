@@ -183,3 +183,45 @@ The strongest honest statement about this delivery: **all offline logic —
 content, engines, randomization, validation and the v1→v2 database migration —
 is machine-verified; the on-device experience in Expo Go remains to be
 confirmed by following NEXT_STEPS.md.**
+
+---
+
+# Addendum - Progress & Companions UI/UX redesign + Dark mode (this round)
+
+Scope: Progress screen redesign (responsive stats grid, honest weekly chart,
+per-course accordion via the new `CourseProgressCard`, compact achievements
+grid), Companions screen redesign (roster grid + `CompanionDetailsModal`
+bottom sheet), and an app-wide light/dark theme system with a Settings
+option and a Home quick toggle. This round changed ~30 source files; every
+theme-consuming component now reads the active palette from
+`src/state/ThemeProvider.tsx` instead of the static light constant.
+
+## A. Automated checks executed (all exit 0)
+
+| Check | Command | Result |
+| ----- | ------- | ------ |
+| TypeScript (strict) | `npx tsc --noEmit` | 0 errors |
+| ESLint | `npx eslint src` | 0 errors, 0 warnings |
+| Content contract | `node tools/validate-content.mjs` | OK - 326 questions, contract satisfied |
+| Engine smoke test | `bun tools/smoke-test.mts` | all checks PASS (randomization, blueprints, exercise coverage, catalog) |
+
+## B. Code-level verified behaviors (reviewed, not device-run)
+
+1. Progress global stats render 2x2 on phones (>= 520 px: 4 columns) and no label uses `numberOfLines` truncation.
+2. Weekly chart: 0 XP days render a 3 px flat stub at the baseline; non-zero bars keep the bordered neo style; baseline + dashed goal line + today highlight present; chart reads only `state.week` (no invented history).
+3. Course accordion: one course expanded at a time; collapsed shows title/language/percent/bar/count/chevron; expanded shows XP, completed, tested out, best + latest final exam, best module exam, time learning, last activity, per-module progress.
+4. Courses without SQLite rows (e.g. C# Foundations on a fresh install) render from `courseRegistry` as display-only zero progress - no database writes, no migration.
+5. Companions: all five companions always visible; grid cards show sprite/name/state badge/role/"Tap to view" only; personality text moved into the details modal.
+6. Details modal: bottom sheet with backdrop tap, close button and Android back (`onRequestClose`) all closing it; "Choose <name>" calls the existing `actions.selectCompanion(id)` then closes; equipped shows a non-actionable note; locked shows a disabled button plus the exact `unlockHint`.
+7. Theme: `ThemeProvider` resolves 'light' | 'dark' | 'system' (system via `useColorScheme`), persists `appearance_mode` in the existing settings table (key/value - no schema change), and every migrated component rebuilds its styles from the palette.
+8. Dark palette keeps contrast: ink (`navy`) flips to light, pastel accents darken, hard shadows become near-black, StatusBar switches style, tab bar and toast adapt.
+9. Companion data (ids, personalities, unlock rules, persistence) untouched; achievement definitions untouched; no dependency added.
+10. Reanimated transitions (accordion FadeInDown/FadeOutUp, existing springs) carry `ReduceMotion.System` where applicable.
+
+## C. Not tested / blocked (environment)
+
+- No Android device/emulator in this sandbox: on-device rendering of the new
+  layouts (360x640 / 390x844 / 430x932), real tap behavior, modal animations
+  and the back gesture remain to be confirmed in Expo Go.
+- Native splash stays light in dark mode (brief flash; expo-splash-screen
+  config untouched by design).

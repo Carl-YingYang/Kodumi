@@ -8,14 +8,15 @@
  * previous submission is restored from savedPayload.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompleteCodeQuestion } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
 /**
  * Blank marker: a run of 3+ underscores. Authored content uses both "___"
@@ -33,6 +34,8 @@ export function CompleteCodeExercise({
   mode = 'practice',
   savedPayload,
 }: ExerciseProps<CompleteCodeQuestion>) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [value, setValue] = useState(() => savedPayload?.typed ?? '');
   const locked = mode !== 'exam' && result !== null;
@@ -56,8 +59,8 @@ export function CompleteCodeExercise({
   };
 
   return (
-    <View style={exerciseStyles.container}>
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.prompt}</Text>
 
       <View style={styles.codeArea}>
         {lines.map((line, index) =>
@@ -85,7 +88,7 @@ export function CompleteCodeExercise({
         onChangeText={setValue}
         editable={!locked}
         placeholder="Type the missing code"
-        placeholderTextColor={COLORS.textFaint}
+        placeholderTextColor={C.textFaint}
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
@@ -96,8 +99,8 @@ export function CompleteCodeExercise({
 
       {question.hintBank && question.hintBank.length > 0 && !locked ? (
         <View style={styles.hintArea}>
-          <Text style={exerciseStyles.sectionLabel}>Need a hint? Tap to insert:</Text>
-          <View style={exerciseStyles.chipRow}>
+          <Text style={styles.sectionLabel}>Need a hint? Tap to insert:</Text>
+          <View style={styles.chipRow}>
             {question.hintBank.map((hint, index) => (
               <Pressable
                 key={`hint-${index}-${hint}`}
@@ -129,11 +132,11 @@ export function CompleteCodeExercise({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   codeArea: {
-    backgroundColor: COLORS.codeBg,
+    backgroundColor: C.codeBg,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.lg,
@@ -147,13 +150,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT.mono,
     fontSize: 14,
     lineHeight: 22,
-    color: COLORS.navy,
+    color: C.navy,
     flexShrink: 1,
   },
   slot: {
-    backgroundColor: COLORS.yellow,
+    backgroundColor: C.yellow,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.sm,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -165,16 +168,16 @@ const styles = StyleSheet.create({
   slotText: {
     fontFamily: FONT.monoBold,
     fontSize: 13,
-    color: COLORS.navy,
+    color: C.navy,
   },
   input: {
     fontFamily: FONT.mono,
     fontSize: 14,
-    color: COLORS.navy,
+    color: C.navy,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     padding: SPACING.md,
     minHeight: 48,
   },
@@ -182,9 +185,9 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   hintChip: {
-    backgroundColor: COLORS.secondaryBlue,
+    backgroundColor: C.secondaryBlue,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -192,14 +195,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   hintChipPressed: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: C.primary,
   },
   hintText: {
     fontFamily: FONT.mono,
     fontSize: 13,
-    color: COLORS.navy,
+    color: C.navy,
   },
   hintTextPressed: {
-    color: COLORS.white,
+    color: C.white,
   },
 });

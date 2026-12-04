@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
@@ -8,33 +8,41 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 
-import { COLORS, FONT, RADIUS, SPACING, TEXT, neoBorder, neoShadow } from '@/constants/theme';
+import {
+  FONT,
+  RADIUS,
+  SPACING,
+  accentBg as accentBgOf,
+  makeText,
+  neoShadow,
+} from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
-// ---------------------------------------------------------------------------
-// Accent mapping
-// ---------------------------------------------------------------------------
-export const ACCENT_BG: Record<string, string> = {
-  blue: COLORS.secondaryBlue,
-  lavender: COLORS.lavender,
-  mint: COLORS.mint,
-  yellow: COLORS.yellow,
-  coral: COLORS.coral,
-};
+/** Accent background lookup for the ACTIVE palette. */
+export const useAccentBg = (): Record<string, string> => accentBgOf(useThemeColors());
 
 // ---------------------------------------------------------------------------
 // NeoCard
 // ---------------------------------------------------------------------------
 export interface NeoCardProps {
   children: React.ReactNode;
-  /** Background color override (defaults to white surface). */
+  /** Background color override (defaults to the themed surface). */
   bg?: string;
   shadow?: number;
   style?: StyleProp<ViewStyle>;
 }
 
-export function NeoCard({ children, bg = COLORS.surface, shadow = 4, style }: NeoCardProps) {
+export function NeoCard({ children, bg, shadow = 4, style }: NeoCardProps) {
+  const C = useThemeColors();
   return (
-    <View style={[styles.card, { backgroundColor: bg }, neoShadow(shadow), style]}>
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: bg ?? C.surface, borderColor: C.navy },
+        neoShadow(shadow, C.shadow),
+        style,
+      ]}
+    >
       {children}
     </View>
   );
@@ -52,11 +60,13 @@ export interface ChipProps {
   textStyle?: TextStyle;
 }
 
-export function Chip({ label, icon, iconColor = COLORS.navy, bg = COLORS.secondaryBlue, style, textStyle }: ChipProps) {
+export function Chip({ label, icon, iconColor, bg, style, textStyle }: ChipProps) {
+  const C = useThemeColors();
+  const text = useMemo(() => makeText(C), [C]);
   return (
-    <View style={[styles.chip, { backgroundColor: bg }, style]}>
-      {icon ? <Ionicons name={icon} size={13} color={iconColor} /> : null}
-      <Text style={[TEXT.chip, textStyle]}>{label}</Text>
+    <View style={[styles.chip, { backgroundColor: bg ?? C.secondaryBlue, borderColor: C.navy }, style]}>
+      {icon ? <Ionicons name={icon} size={13} color={iconColor ?? C.navy} /> : null}
+      <Text style={[text.chip, textStyle]}>{label}</Text>
     </View>
   );
 }
@@ -72,11 +82,15 @@ export interface SectionTitleProps {
 }
 
 export function SectionTitle({ title, subtitle, right, style }: SectionTitleProps) {
+  const C = useThemeColors();
+  const text = useMemo(() => makeText(C), [C]);
   return (
     <View style={[styles.sectionRow, style]}>
       <View style={{ flex: 1 }}>
-        <Text style={TEXT.heading}>{title}</Text>
-        {subtitle ? <Text style={[TEXT.caption, { marginTop: 2 }]}>{subtitle}</Text> : null}
+        <Text style={[text.heading, { color: C.navy }]}>{title}</Text>
+        {subtitle ? (
+          <Text style={[text.caption, { marginTop: 2 }]}>{subtitle}</Text>
+        ) : null}
       </View>
       {right}
     </View>
@@ -94,7 +108,8 @@ export interface ProgressBarProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function ProgressBar({ value, max, color = COLORS.primary, height = 14, style }: ProgressBarProps) {
+export function ProgressBar({ value, max, color, height = 14, style }: ProgressBarProps) {
+  const C = useThemeColors();
   const ratio = useSharedValue(0);
   useEffect(() => {
     const target = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
@@ -106,8 +121,8 @@ export function ProgressBar({ value, max, color = COLORS.primary, height = 14, s
   }));
 
   return (
-    <View style={[styles.track, { height }, style]}>
-      <Animated.View style={[styles.fill, { backgroundColor: color }, fill]} />
+    <View style={[styles.track, { backgroundColor: C.secondaryBlue, borderColor: C.navy, height }, style]}>
+      <Animated.View style={[styles.fill, { backgroundColor: color ?? C.primary }, fill]} />
     </View>
   );
 }
@@ -124,18 +139,18 @@ export interface StatTileProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function StatTile({ label, value, icon, bg = COLORS.secondaryBlue, iconColor = COLORS.navy, style }: StatTileProps) {
+export function StatTile({ label, value, icon, bg, iconColor, style }: StatTileProps) {
+  const C = useThemeColors();
   return (
-    <NeoCard bg={bg} shadow={3} style={[styles.statTile, style]}>
-      <View style={styles.statIconWrap}>
-        <Ionicons name={icon} size={18} color={iconColor} />
+    <NeoCard bg={bg ?? C.secondaryBlue} shadow={3} style={[styles.statTile, style]}>
+      <View style={[styles.statIconWrap, { borderColor: C.navy, backgroundColor: C.surface }]}>
+        <Ionicons name={icon} size={18} color={iconColor ?? C.navy} />
       </View>
-      <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit>
+      <Text style={[styles.statValue, { color: C.navy }]} numberOfLines={1} adjustsFontSizeToFit>
         {value}
       </Text>
-      <Text style={styles.statLabel} numberOfLines={1}>
-        {label}
-      </Text>
+      {/* Core metric labels must stay fully readable - never truncated. */}
+      <Text style={[styles.statLabel, { color: C.textMuted }]}>{label}</Text>
     </NeoCard>
   );
 }
@@ -144,10 +159,12 @@ export function StatTile({ label, value, icon, bg = COLORS.secondaryBlue, iconCo
 // Empty / loading views
 // ---------------------------------------------------------------------------
 export function LoadingView({ label = 'Loading...' }: { label?: string }) {
+  const C = useThemeColors();
+  const text = useMemo(() => makeText(C), [C]);
   return (
     <View style={styles.center}>
-      <Ionicons name="sparkles" size={28} color={COLORS.primary} />
-      <Text style={[TEXT.caption, { marginTop: SPACING.sm }]}>{label}</Text>
+      <Ionicons name="sparkles" size={28} color={C.primary} />
+      <Text style={[text.caption, { marginTop: SPACING.sm }]}>{label}</Text>
     </View>
   );
 }
@@ -156,7 +173,6 @@ const styles = {
   card: {
     borderRadius: RADIUS.lg,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
     padding: SPACING.lg,
   },
   chip: {
@@ -167,7 +183,6 @@ const styles = {
     paddingVertical: 5,
     borderRadius: RADIUS.pill,
     borderWidth: 2,
-    borderColor: COLORS.navy,
     alignSelf: 'flex-start',
   },
   sectionRow: {
@@ -176,10 +191,8 @@ const styles = {
     gap: SPACING.md,
   },
   track: {
-    backgroundColor: COLORS.secondaryBlue,
     borderRadius: RADIUS.pill,
     borderWidth: 2,
-    borderColor: COLORS.navy,
     overflow: 'hidden',
   },
   fill: {
@@ -196,20 +209,16 @@ const styles = {
     height: 34,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   statValue: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
-    color: COLORS.navy,
   },
   statLabel: {
     fontFamily: FONT.semibold,
     fontSize: 12,
-    color: COLORS.textMuted,
   },
   center: {
     flex: 1,
@@ -219,4 +228,4 @@ const styles = {
   },
 } as const;
 
-export { neoBorder, neoShadow };
+export { neoShadow };

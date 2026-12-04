@@ -1,4 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,7 +8,8 @@ import { LessonNode, type LessonNodeStatus } from '@/components/cards/LessonNode
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
-import { COLORS, FONT, SPACING } from '@/constants/theme';
+import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import {
   courseCompletionPercent,
   courseOrder,
@@ -40,6 +42,9 @@ export default function CourseOverviewScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { show } = useToast();
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
+  const accents = useMemo(() => accentBg(C), [C]);
 
   if (!state) return null;
   if (!courseId) {
@@ -84,7 +89,7 @@ export default function CourseOverviewScreen() {
 
   const openLesson = (lessonId: string, status: LessonNodeStatus) => {
     if (status === 'locked') {
-      show('Complete the previous lesson to unlock this one.', 'lock-closed', COLORS.textMuted);
+      show('Complete the previous lesson to unlock this one.', 'lock-closed');
       return;
     }
     router.push({
@@ -97,8 +102,7 @@ export default function CourseOverviewScreen() {
     router.push({ pathname: '/exam/[examId]', params: { examId } });
   };
 
-  const accentBg =
-    course.accent === 'lavender' ? COLORS.lavender : course.accent === 'mint' ? COLORS.mint : COLORS.secondaryBlue;
+  const accent = accents[course.accent] ?? C.secondaryBlue;
 
   return (
     <ScrollView
@@ -117,13 +121,13 @@ export default function CourseOverviewScreen() {
           hitSlop={10}
           style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
         >
-          <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+          <Ionicons name="chevron-back" size={26} color={C.navy} />
         </Pressable>
-        <Chip label={course.language} icon="code-slash" bg={accentBg} />
+        <Chip label={course.language} icon="code-slash" bg={accent} />
         <Chip
           label={course.difficulty}
           icon="barbell"
-          bg={COLORS.surface}
+          bg={C.surface}
           textStyle={{ textTransform: 'capitalize' }}
         />
       </View>
@@ -132,7 +136,7 @@ export default function CourseOverviewScreen() {
       <Text style={styles.courseDesc}>{course.description}</Text>
 
       {/* Progress summary */}
-      <NeoCard bg={accentBg}>
+      <NeoCard bg={accent}>
         <View style={styles.summaryTop}>
           <View style={{ flex: 1 }}>
             <Text style={styles.summaryTitle}>Course progress</Text>
@@ -140,16 +144,16 @@ export default function CourseOverviewScreen() {
               {completedCount} completed - {testedCount} tested out - {order.length} total lessons
             </Text>
           </View>
-          <Chip label={`${percent}%`} icon="stats-chart" bg={COLORS.surface} />
+          <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
         </View>
         <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
         <View style={styles.summaryChips}>
-          <Chip label={`${progress.xp} course XP`} icon="flash" bg={COLORS.yellow} />
+          <Chip label={`${progress.xp} course XP`} icon="flash" bg={C.yellow} />
           {course.courseExam ? (
             <Chip
               label={`Final exam: ${course.courseExam.questionCount} questions`}
               icon="library"
-              bg={COLORS.surface}
+              bg={C.surface}
             />
           ) : null}
         </View>
@@ -181,7 +185,7 @@ export default function CourseOverviewScreen() {
         <View style={styles.objectivesList}>
           {course.objectives.map((objective) => (
             <View key={objective} style={styles.objectiveRow}>
-              <Ionicons name="sparkles" size={14} color={COLORS.gold} />
+              <Ionicons name="sparkles" size={14} color={C.gold} />
               <Text style={styles.objectiveText}>{objective}</Text>
             </View>
           ))}
@@ -192,7 +196,7 @@ export default function CourseOverviewScreen() {
       <SectionTitle
         title="Learning path"
         subtitle="Finish or test out of a module to open the next one."
-        right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={COLORS.mint} />}
+        right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.mint} />}
       />
 
       {course.modules.map((mod) => {
@@ -203,22 +207,21 @@ export default function CourseOverviewScreen() {
         const moduleExamId = examIdForModule(course.id, mod.id);
         const moduleExamState = progress.exams[moduleExamId];
         const examUnlocked = isModuleExamUnlocked(course, mod.id, progress);
-        const modAccentBg =
-          mod.accent === 'lavender' ? COLORS.lavender : mod.accent === 'mint' ? COLORS.mint : COLORS.secondaryBlue;
+        const modAccent = accents[mod.accent] ?? C.secondaryBlue;
         return (
           <View key={mod.id} style={styles.moduleBlock}>
-            <NeoCard bg={modAccentBg} style={styles.moduleHeader}>
+            <NeoCard bg={modAccent} style={styles.moduleHeader}>
               <View style={styles.moduleHeaderTop}>
                 <View style={{ flex: 1 }}>
                   <View style={styles.moduleTitleRow}>
                     <Text style={styles.moduleTitle}>{mod.title}</Text>
                     {modTested ? (
-                      <Chip label="Tested out" icon="ribbon" bg={COLORS.surface} />
+                      <Chip label="Tested out" icon="ribbon" bg={C.surface} />
                     ) : null}
                   </View>
                   <Text style={styles.moduleDesc}>{mod.description}</Text>
                 </View>
-                <Chip label={`${modDone}/${lessons.length}`} icon="checkmark" bg={COLORS.surface} />
+                <Chip label={`${modDone}/${lessons.length}`} icon="checkmark" bg={C.surface} />
               </View>
               <ProgressBar value={modDone} max={lessons.length} height={12} style={{ marginTop: SPACING.md }} />
 
@@ -231,7 +234,7 @@ export default function CourseOverviewScreen() {
                   size="sm"
                   onPress={() => {
                     if (!examUnlocked) {
-                      show('Finish every lesson in the module first.', 'lock-closed', COLORS.textMuted);
+                      show('Finish every lesson in the module first.', 'lock-closed');
                       return;
                     }
                     openExam(moduleExamId);
@@ -272,9 +275,9 @@ export default function CourseOverviewScreen() {
 
       {/* Course final exam */}
       {course.courseExam ? (
-        <NeoCard bg={COLORS.yellow}>
+        <NeoCard bg={C.yellow}>
           <View style={styles.examHeader}>
-            <Ionicons name="library" size={20} color={COLORS.navy} />
+            <Ionicons name="library" size={20} color={C.navy} />
             <Text style={styles.examTitle}>Course examination</Text>
           </View>
           <Text style={styles.examBody}>
@@ -283,11 +286,11 @@ export default function CourseOverviewScreen() {
           </Text>
           {courseExamState ? (
             <View style={styles.examScoreRow}>
-              <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={COLORS.surface} />
+              <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={C.surface} />
               <Chip
                 label={courseExamState.passed ? 'Passed' : 'Needs review'}
                 icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
-                bg={courseExamState.passed ? COLORS.mint : COLORS.coral}
+                bg={courseExamState.passed ? C.mint : C.coral}
               />
             </View>
           ) : null}
@@ -298,7 +301,7 @@ export default function CourseOverviewScreen() {
             fullWidth
             onPress={() => {
               if (!courseExamUnlocked) {
-                show('Complete or test out of every module to unlock the final exam.', 'lock-closed', COLORS.textMuted);
+                show('Complete or test out of every module to unlock the final exam.', 'lock-closed');
                 return;
               }
               openExam(courseExamId);
@@ -316,154 +319,155 @@ export default function CourseOverviewScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
-  center: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: SPACING.xl,
-  },
-  errorTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
-    color: COLORS.navy,
-  },
-  content: {
-    paddingHorizontal: SPACING.lg,
-    gap: SPACING.lg,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  backButton: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  courseTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 28,
-    color: COLORS.navy,
-  },
-  courseDesc: {
-    fontFamily: FONT.regular,
-    fontSize: 14.5,
-    lineHeight: 21,
-    color: COLORS.navy,
-    opacity: 0.8,
-    marginTop: -SPACING.md,
-  },
-  summaryTop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-  },
-  summaryTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 16,
-    color: COLORS.navy,
-  },
-  summaryMeta: {
-    fontFamily: FONT.semibold,
-    fontSize: 12.5,
-    color: COLORS.navy,
-    opacity: 0.75,
-    marginTop: 2,
-  },
-  summaryChips: {
-    flexDirection: 'row',
-    gap: SPACING.sm,
-    marginTop: SPACING.md,
-    flexWrap: 'wrap',
-  },
-  objectivesList: {
-    gap: SPACING.md,
-    marginTop: SPACING.md,
-  },
-  objectiveRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    minHeight: 24,
-  },
-  objectiveText: {
-    fontFamily: FONT.semibold,
-    fontSize: 13.5,
-    color: COLORS.navy,
-    flex: 1,
-  },
-  moduleBlock: {
-    gap: SPACING.lg,
-  },
-  moduleHeader: {
-    gap: SPACING.sm,
-  },
-  moduleHeaderTop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-  },
-  moduleTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  moduleTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 18,
-    color: COLORS.navy,
-  },
-  moduleDesc: {
-    fontFamily: FONT.regular,
-    fontSize: 12.5,
-    lineHeight: 17,
-    color: COLORS.navy,
-    opacity: 0.75,
-    marginTop: 2,
-  },
-  moduleActions: {
-    flexDirection: 'row',
-    gap: SPACING.sm,
-    marginTop: SPACING.sm,
-  },
-  path: {
-    paddingTop: SPACING.sm,
-  },
-  examHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  examTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 18,
-    color: COLORS.navy,
-  },
-  examBody: {
-    fontFamily: FONT.regular,
-    fontSize: 13.5,
-    lineHeight: 19,
-    color: COLORS.navy,
-    opacity: 0.85,
-    marginTop: SPACING.sm,
-  },
-  examScoreRow: {
-    flexDirection: 'row',
-    gap: SPACING.sm,
-    marginTop: SPACING.md,
-    flexWrap: 'wrap',
-  },
-  examLockHint: {
-    fontFamily: FONT.semibold,
-    fontSize: 12,
-    color: COLORS.textMuted,
-    marginTop: SPACING.md,
-    textAlign: 'center',
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: C.background,
+    },
+    center: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: SPACING.xl,
+    },
+    errorTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 20,
+      color: C.navy,
+    },
+    content: {
+      paddingHorizontal: SPACING.lg,
+      gap: SPACING.lg,
+    },
+    headerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    backButton: {
+      width: 44,
+      height: 44,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    courseTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 28,
+      color: C.navy,
+    },
+    courseDesc: {
+      fontFamily: FONT.regular,
+      fontSize: 14.5,
+      lineHeight: 21,
+      color: C.navy,
+      opacity: 0.8,
+      marginTop: -SPACING.md,
+    },
+    summaryTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+    },
+    summaryTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 16,
+      color: C.navy,
+    },
+    summaryMeta: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      color: C.navy,
+      opacity: 0.75,
+      marginTop: 2,
+    },
+    summaryChips: {
+      flexDirection: 'row',
+      gap: SPACING.sm,
+      marginTop: SPACING.md,
+      flexWrap: 'wrap',
+    },
+    objectivesList: {
+      gap: SPACING.md,
+      marginTop: SPACING.md,
+    },
+    objectiveRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+      minHeight: 24,
+    },
+    objectiveText: {
+      fontFamily: FONT.semibold,
+      fontSize: 13.5,
+      color: C.navy,
+      flex: 1,
+    },
+    moduleBlock: {
+      gap: SPACING.lg,
+    },
+    moduleHeader: {
+      gap: SPACING.sm,
+    },
+    moduleHeaderTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+    },
+    moduleTitleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    moduleTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 18,
+      color: C.navy,
+    },
+    moduleDesc: {
+      fontFamily: FONT.regular,
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: C.navy,
+      opacity: 0.75,
+      marginTop: 2,
+    },
+    moduleActions: {
+      flexDirection: 'row',
+      gap: SPACING.sm,
+      marginTop: SPACING.sm,
+    },
+    path: {
+      paddingTop: SPACING.sm,
+    },
+    examHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    examTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 18,
+      color: C.navy,
+    },
+    examBody: {
+      fontFamily: FONT.regular,
+      fontSize: 13.5,
+      lineHeight: 19,
+      color: C.navy,
+      opacity: 0.85,
+      marginTop: SPACING.sm,
+    },
+    examScoreRow: {
+      flexDirection: 'row',
+      gap: SPACING.sm,
+      marginTop: SPACING.md,
+      flexWrap: 'wrap',
+    },
+    examLockHint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      color: C.textMuted,
+      marginTop: SPACING.md,
+      textAlign: 'center',
+    },
+  });

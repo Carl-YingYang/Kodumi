@@ -11,7 +11,8 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { checkAnswer } from '@/features/learning/answerValidation';
 import {
@@ -82,6 +83,8 @@ export default function ExamScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { playSfx } = useAudio();
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
 
   const course = parsed ? getCourse(parsed.courseId) : undefined;
   const moduleId = parsed?.moduleId;
@@ -375,12 +378,12 @@ export default function ExamScreen() {
               accessibilityLabel="Go back"
               hitSlop={12}
             >
-              <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+              <Ionicons name="chevron-back" size={26} color={C.navy} />
             </Pressable>
             <Chip
               label={kind === 'diagnostic' ? 'Diagnostic' : 'Examination'}
               icon={kind === 'diagnostic' ? 'rocket' : 'library'}
-              bg={kind === 'diagnostic' ? COLORS.mint : COLORS.lavender}
+              bg={kind === 'diagnostic' ? C.mint : C.lavender}
             />
           </View>
 
@@ -393,23 +396,23 @@ export default function ExamScreen() {
           </Text>
 
           {kind === 'diagnostic' ? (
-            <NeoCard bg={COLORS.mint}>
+            <NeoCard bg={C.mint}>
               <View style={styles.introRow}>
-                <Ionicons name="information-circle" size={18} color={COLORS.navy} />
+                <Ionicons name="information-circle" size={18} color={C.navy} />
                 <Text style={styles.introRowText}>
                   Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the module as tested out - you
                   keep review access and the module exam stays available. No XP is awarded.
                 </Text>
               </View>
               <View style={styles.introRow}>
-                <Ionicons name="close-circle" size={18} color={COLORS.navy} />
+                <Ionicons name="close-circle" size={18} color={C.navy} />
                 <Text style={styles.introRowText}>
                   Not passing changes nothing: Kodumi simply recommends the lessons to study.
                 </Text>
               </View>
             </NeoCard>
           ) : (
-            <NeoCard bg={COLORS.secondaryBlue}>
+            <NeoCard bg={C.secondaryBlue}>
               <View style={styles.introGrid}>
                 <View style={styles.introStat}>
                   <Text style={styles.introStatValue}>{blueprint?.questionCount ?? '?'}</Text>
@@ -427,7 +430,7 @@ export default function ExamScreen() {
                 </View>
               </View>
               <View style={[styles.introRow, { marginTop: SPACING.md }]}>
-                <Ionicons name="information-circle" size={18} color={COLORS.navy} />
+                <Ionicons name="information-circle" size={18} color={C.navy} />
                 <Text style={styles.introRowText}>
                   No feedback during the exam: answer, flag questions for review, and submit when
                   ready. Correct answers and explanations unlock after submission.
@@ -443,7 +446,7 @@ export default function ExamScreen() {
                 {blueprint.blueprint.map((item) => (
                   <View key={item.topicId} style={styles.coverageRow}>
                     <Text style={styles.coverageTopic}>{TOPIC_LABELS[item.topicId] ?? item.topicId}</Text>
-                    <Chip label={`${item.count}`} icon="help-circle" bg={COLORS.surface} />
+                    <Chip label={`${item.count}`} icon="help-circle" bg={C.surface} />
                   </View>
                 ))}
               </View>
@@ -488,7 +491,7 @@ export default function ExamScreen() {
           <Text style={styles.companionMessage}>{message}</Text>
 
           <View style={styles.scoreRow}>
-            <View style={[styles.scoreBox, { backgroundColor: result.passed ? COLORS.mint : COLORS.coral }]}>
+            <View style={[styles.scoreBox, { backgroundColor: result.passed ? C.mint : C.coral }]}>
               <Text style={styles.scoreValue}>{result.score}%</Text>
               <Text style={styles.scoreLabel}>score</Text>
             </View>
@@ -508,7 +511,7 @@ export default function ExamScreen() {
           </Text>
 
           {result.wrongQuestionIds.length > 0 ? (
-            <NeoCard bg={COLORS.coral} style={styles.resultCard}>
+            <NeoCard bg={C.coral} style={styles.resultCard}>
               <Text style={styles.fixTitle}>
                 {result.wrongQuestionIds.length} question
                 {result.wrongQuestionIds.length === 1 ? '' : 's'} to review
@@ -532,7 +535,7 @@ export default function ExamScreen() {
               </View>
             </NeoCard>
           ) : (
-            <NeoCard bg={COLORS.mint} style={styles.resultCard}>
+            <NeoCard bg={C.mint} style={styles.resultCard}>
               <Text style={styles.fixTitle}>Every answer correct!</Text>
               <NeoButton
                 label="Review answers"
@@ -553,7 +556,7 @@ export default function ExamScreen() {
                 wrongTopicsByCount(formQuestions, result.wrongQuestionIds)
               ).map((rec) => (
                 <View key={rec.lessonId} style={styles.recommendRow}>
-                  <Ionicons name="book" size={14} color={COLORS.primary} />
+                  <Ionicons name="book" size={14} color={C.primary} />
                   <Text style={styles.recommendText} numberOfLines={2}>
                     {rec.title}
                   </Text>
@@ -596,7 +599,7 @@ export default function ExamScreen() {
             accessibilityLabel="Back to results"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.navy} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Answer review</Text>
@@ -615,12 +618,12 @@ export default function ExamScreen() {
                   <Ionicons
                     name={isCorrect ? 'checkmark-circle' : 'close-circle'}
                     size={20}
-                    color={isCorrect ? COLORS.success : COLORS.danger}
+                    color={isCorrect ? C.success : C.danger}
                   />
                   <Text style={styles.reviewCount}>Question {idx + 1}</Text>
                   <Chip
                     label={isCorrect ? 'Correct' : 'Incorrect'}
-                    bg={isCorrect ? COLORS.mint : COLORS.coral}
+                    bg={isCorrect ? C.mint : C.coral}
                   />
                 </View>
                 <Text style={styles.reviewPrompt}>{q.prompt}</Text>
@@ -658,7 +661,7 @@ export default function ExamScreen() {
             accessibilityLabel="Back to results"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={COLORS.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.navy} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Fix exam mistakes</Text>
@@ -666,10 +669,10 @@ export default function ExamScreen() {
               value={fixSession.index}
               max={fixSession.questionIds.length}
               height={10}
-              color={COLORS.primary}
+              color={C.primary}
             />
           </View>
-          <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={COLORS.mint} />
+          <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={C.mint} />
         </View>
         <ScrollView
           ref={scrollRef}
@@ -684,7 +687,7 @@ export default function ExamScreen() {
             <Chip
               label="Corrections never change the official score"
               icon="shield-checkmark"
-              bg={COLORS.lavender}
+              bg={C.lavender}
             />
           </View>
           <ExerciseRenderer
@@ -787,16 +790,16 @@ export default function ExamScreen() {
           <Text style={styles.quizTitle} numberOfLines={1}>
             {examTitle}
           </Text>
-          <ProgressBar value={answeredCount} max={formQuestions.length} height={10} color={COLORS.primary} />
+          <ProgressBar value={answeredCount} max={formQuestions.length} height={10} color={C.primary} />
         </View>
         {durationSec > 0 ? (
           <Chip
             label={formatRemaining(remainingSec)}
             icon="time"
-            bg={remainingSec < 60 ? COLORS.coral : COLORS.yellow}
+            bg={remainingSec < 60 ? C.coral : C.yellow}
           />
         ) : (
-          <Chip label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" bg={COLORS.lavender} />
+          <Chip label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" bg={C.lavender} />
         )}
       </View>
 
@@ -845,8 +848,8 @@ export default function ExamScreen() {
             accessibilityLabel={flagged ? 'Remove review flag' : 'Flag for review'}
             style={[styles.flagButton, flagged && styles.flagButtonActive]}
           >
-            <Ionicons name="flag" size={16} color={flagged ? COLORS.white : COLORS.navy} />
-            <Text style={[styles.flagText, flagged && { color: COLORS.white }]}>
+            <Ionicons name="flag" size={16} color={flagged ? C.white : C.navy} />
+            <Text style={[styles.flagText, flagged && { color: C.white }]}>
               {flagged ? 'Flagged' : 'Flag'}
             </Text>
           </Pressable>
@@ -959,10 +962,10 @@ function correctAnswerPreview(q: Question): string {
   }
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: C.background,
   },
   center: {
     flex: 1,
@@ -983,14 +986,14 @@ const styles = StyleSheet.create({
   examTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 28,
-    color: COLORS.navy,
+    color: C.navy,
     marginTop: SPACING.md,
   },
   examDesc: {
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
     opacity: 0.8,
     marginTop: -SPACING.md + 2,
   },
@@ -1004,7 +1007,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 13,
     lineHeight: 18,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
     opacity: 0.85,
   },
@@ -1014,9 +1017,9 @@ const styles = StyleSheet.create({
   },
   introStat: {
     flex: 1,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     alignItems: 'center',
@@ -1024,18 +1027,18 @@ const styles = StyleSheet.create({
   introStatValue: {
     fontFamily: FONT.extrabold,
     fontSize: 16,
-    color: COLORS.navy,
+    color: C.navy,
   },
   introStatLabel: {
     fontFamily: FONT.semibold,
     fontSize: 11,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     marginTop: 2,
   },
   coverageTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   coverageList: {
     gap: SPACING.md,
@@ -1050,14 +1053,14 @@ const styles = StyleSheet.create({
   coverageTopic: {
     fontFamily: FONT.semibold,
     fontSize: 13.5,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   examNote: {
     fontFamily: FONT.semibold,
     fontSize: 12,
     lineHeight: 17,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     textAlign: 'center',
     paddingHorizontal: SPACING.md,
   },
@@ -1071,13 +1074,13 @@ const styles = StyleSheet.create({
   quizTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 16,
-    color: COLORS.navy,
+    color: C.navy,
     marginBottom: 6,
   },
   reviewNote: {
     fontFamily: FONT.semibold,
     fontSize: 12,
-    color: COLORS.textMuted,
+    color: C.textMuted,
   },
   dotsRow: {
     flexDirection: 'row',
@@ -1091,18 +1094,18 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 5,
     borderWidth: 2,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.surface,
+    borderColor: C.navy,
+    backgroundColor: C.surface,
   },
   dotAnswered: {
-    backgroundColor: COLORS.success,
+    backgroundColor: C.success,
   },
   dotCurrent: {
-    backgroundColor: COLORS.yellow,
+    backgroundColor: C.yellow,
     borderWidth: 2.5,
   },
   dotFlagged: {
-    backgroundColor: COLORS.lavender,
+    backgroundColor: C.lavender,
   },
   quizContent: {
     gap: SPACING.lg,
@@ -1116,36 +1119,36 @@ const styles = StyleSheet.create({
   questionCount: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   flagButton: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: 6,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     minHeight: 34,
   },
   flagButtonActive: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: C.primary,
   },
   flagText: {
     fontFamily: FONT.bold,
     fontSize: 12,
-    color: COLORS.navy,
+    color: C.navy,
   },
   navRow: {
     flexDirection: 'row',
     gap: SPACING.md,
   },
   submitBar: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     borderTopWidth: 2.5,
-    borderTopColor: COLORS.navy,
+    borderTopColor: C.navy,
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
   },
@@ -1153,20 +1156,20 @@ const styles = StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
     opacity: 0.85,
   },
   resultsTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 32,
-    color: COLORS.navy,
+    color: C.navy,
     textAlign: 'center',
   },
   companionMessage: {
     fontFamily: FONT.bold,
     fontSize: 15,
     lineHeight: 21,
-    color: COLORS.navy,
+    color: C.navy,
     textAlign: 'center',
     paddingHorizontal: SPACING.lg,
   },
@@ -1177,28 +1180,28 @@ const styles = StyleSheet.create({
   },
   scoreBox: {
     minWidth: 92,
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.lg,
     padding: SPACING.md,
     alignItems: 'center',
-    ...neoShadow(3, COLORS.shadow),
+    ...neoShadow(3, C.shadow),
   },
   scoreValue: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   scoreLabel: {
     fontFamily: FONT.semibold,
     fontSize: 11,
-    color: COLORS.textMuted,
+    color: C.textMuted,
   },
   passNote: {
     fontFamily: FONT.semibold,
     fontSize: 12.5,
-    color: COLORS.textMuted,
+    color: C.textMuted,
     textAlign: 'center',
   },
   resultCard: {
@@ -1213,13 +1216,13 @@ const styles = StyleSheet.create({
   fixTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: COLORS.navy,
+    color: C.navy,
   },
   fixHint: {
     fontFamily: FONT.regular,
     fontSize: 12.5,
     lineHeight: 17,
-    color: COLORS.navy,
+    color: C.navy,
     opacity: 0.75,
   },
   recommendRow: {
@@ -1231,7 +1234,7 @@ const styles = StyleSheet.create({
   recommendText: {
     fontFamily: FONT.bold,
     fontSize: 13.5,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   reviewCard: {
@@ -1245,19 +1248,19 @@ const styles = StyleSheet.create({
   reviewCount: {
     fontFamily: FONT.extrabold,
     fontSize: 14,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   reviewPrompt: {
     fontFamily: FONT.bold,
     fontSize: 15,
     lineHeight: 22,
-    color: COLORS.navy,
+    color: C.navy,
   },
   correctBox: {
-    backgroundColor: COLORS.mint,
+    backgroundColor: C.mint,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.sm,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
@@ -1265,11 +1268,11 @@ const styles = StyleSheet.create({
   correctBoxText: {
     fontFamily: FONT.monoBold,
     fontSize: 12.5,
-    color: COLORS.navy,
+    color: C.navy,
   },
   errorTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
 });

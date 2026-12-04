@@ -7,7 +7,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { useTheme } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import {
   courseCompletionPercent,
@@ -28,8 +29,10 @@ const TIPS = [
 
 export default function HomeScreen() {
   const { state } = useAppState();
+  const { colors: C, resolved, setMode } = useTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const styles = useMemo(() => makeStyles(C), [C]);
 
   const tip = useMemo(() => {
     const day = Number(new Date().getDate() + new Date().getMonth() * 31);
@@ -62,6 +65,9 @@ export default function HomeScreen() {
     });
   };
 
+  /** One-tap toggle: switching from 'system' starts an explicit light/dark choice. */
+  const toggleDark = () => setMode(resolved === 'dark' ? 'light' : 'dark');
+
   return (
     <ScrollView
       contentContainerStyle={[
@@ -77,8 +83,22 @@ export default function HomeScreen() {
           <Text style={styles.appTag}>Learn to code with pixel friends</Text>
         </View>
         <View style={styles.headerRight}>
-          <Chip label={`${state.totalXp} XP`} icon="flash" bg={COLORS.yellow} />
-          <Chip label={`${state.streak} day${state.streak === 1 ? '' : 's'}`} icon="flame" bg={COLORS.coral} />
+          <Chip label={`${state.totalXp} XP`} icon="flash" bg={C.yellow} />
+          <Chip label={`${state.streak} day${state.streak === 1 ? '' : 's'}`} icon="flame" bg={C.coral} />
+          <Pressable
+            onPress={toggleDark}
+            accessibilityRole="button"
+            accessibilityLabel={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            accessibilityState={{ selected: resolved === 'dark' }}
+            hitSlop={8}
+            style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
+          >
+            <Ionicons
+              name={resolved === 'dark' ? 'sunny' : 'moon'}
+              size={21}
+              color={C.navy}
+            />
+          </Pressable>
           <Pressable
             onPress={() => router.push('/settings')}
             accessibilityRole="button"
@@ -86,26 +106,26 @@ export default function HomeScreen() {
             hitSlop={8}
             style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
           >
-            <Ionicons name="settings" size={22} color={COLORS.navy} />
+            <Ionicons name="settings" size={22} color={C.navy} />
           </Pressable>
         </View>
       </View>
 
       {/* Mascot hero card */}
-      <NeoCard bg={COLORS.lavender} style={styles.heroCard}>
+      <NeoCard bg={C.lavender} style={styles.heroCard}>
         <CharacterStage companion={companion} size="hero" style={{ flex: 1 }} />
         <View style={styles.bubbleWrap}>
-          <View style={[styles.bubble, neoShadow(3, COLORS.shadow)]}>
-            <Text style={styles.bubbleText}>{tip}</Text>
+          <View style={[styles.bubble, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.navy }]}>
+            <Text style={[styles.bubbleText, { color: C.navy }]}>{tip}</Text>
           </View>
-          <View style={styles.bubbleTail} />
+          <View style={[styles.bubbleTail, { backgroundColor: C.surface, borderColor: C.navy }]} />
         </View>
       </NeoCard>
 
       {/* PICK UP WHERE YOU LEFT OFF - the most prominent section */}
-      <NeoCard bg={COLORS.secondaryBlue} style={styles.cardGap}>
+      <NeoCard bg={C.secondaryBlue} style={styles.cardGap}>
         <View style={styles.continueHeader}>
-          <Ionicons name="play-circle" size={18} color={COLORS.primary} />
+          <Ionicons name="play-circle" size={18} color={C.primary} />
           <Text style={styles.continueTitle}>Pick up where you left off</Text>
         </View>
         {targetCourse && targetLesson ? (
@@ -120,7 +140,7 @@ export default function HomeScreen() {
               <Chip
                 label={`${state.courses[targetCourse.id]?.xp ?? 0} XP in course`}
                 icon="flash"
-                bg={COLORS.yellow}
+                bg={C.yellow}
               />
             </View>
             <NeoButton
@@ -157,17 +177,17 @@ export default function HomeScreen() {
           <CharacterStage companion="moss" size="md" style={styles.goalSprite} />
           <View style={{ flex: 1, gap: 8 }}>
             <View style={styles.sectionMini}>
-              <Text style={TEXT_h}>Today&apos;s quest</Text>
+              <Text style={styles.todayQuest}>Today&apos;s quest</Text>
               <Chip
                 label={goalDone ? 'Goal reached' : `${Math.max(0, state.dailyGoalXp - state.todayXp)} XP to go`}
                 icon={goalDone ? 'checkmark-circle' : 'flag'}
-                bg={goalDone ? COLORS.mint : COLORS.secondaryBlue}
+                bg={goalDone ? C.mint : C.secondaryBlue}
               />
             </View>
             <Text style={styles.caption}>
               Earn {state.dailyGoalXp} XP today to keep your streak growing.
             </Text>
-            <ProgressBar value={state.todayXp} max={state.dailyGoalXp} color={COLORS.success} />
+            <ProgressBar value={state.todayXp} max={state.dailyGoalXp} color={C.success} />
             <Text style={styles.goalCount}>
               {state.todayXp} / {state.dailyGoalXp} XP
             </Text>
@@ -182,7 +202,7 @@ export default function HomeScreen() {
             title="Your courses"
             subtitle="Progress is tracked per course."
             right={
-              <Chip label={`${activeCourses.length} active`} icon="albums" bg={COLORS.mint} />
+              <Chip label={`${activeCourses.length} active`} icon="albums" bg={C.mint} />
             }
           />
           <View style={styles.moduleList}>
@@ -198,7 +218,7 @@ export default function HomeScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={`Open course ${course.title}`}
                 >
-                  <View style={[styles.moduleDot, { backgroundColor: COLORS.secondaryBlue }]} />
+                  <View style={[styles.moduleDot, { backgroundColor: C.secondaryBlue, borderColor: C.navy }]} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.moduleName} numberOfLines={1}>
                       {course.title}
@@ -206,22 +226,22 @@ export default function HomeScreen() {
                     <ProgressBar value={percent} max={100} height={10} style={{ marginTop: 6 }} />
                   </View>
                   <Text style={styles.moduleCount}>{percent}%</Text>
-                  <Ionicons name="chevron-forward" size={16} color={COLORS.textMuted} />
+                  <Ionicons name="chevron-forward" size={16} color={C.textMuted} />
                 </Pressable>
               );
             })}
           </View>
         </NeoCard>
       ) : (
-        <NeoCard bg={COLORS.mint} style={styles.cardGap}>
+        <NeoCard bg={C.mint} style={styles.cardGap}>
           <Pressable
             onPress={() => router.push('/(tabs)/courses')}
             accessibilityRole="button"
             accessibilityLabel="Discover courses"
             style={({ pressed }) => [styles.discoverRow, pressed && { opacity: 0.8 }]}
           >
-            <View style={styles.discoverIcon}>
-              <Ionicons name="compass" size={22} color={COLORS.navy} />
+            <View style={[styles.discoverIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
+              <Ionicons name="compass" size={22} color={C.navy} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.discoverTitle}>Discover courses</Text>
@@ -229,24 +249,24 @@ export default function HomeScreen() {
                 Start Python Foundations or peek at what comes next.
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={18} color={COLORS.navy} />
+            <Ionicons name="chevron-forward" size={18} color={C.navy} />
           </Pressable>
         </NeoCard>
       )}
 
       {/* Latest achievement */}
-      <NeoCard bg={COLORS.yellow} style={styles.cardGap}>
+      <NeoCard bg={C.yellow} style={styles.cardGap}>
         <Pressable
           onPress={() => router.push('/(tabs)/progress')}
           accessibilityRole="button"
           accessibilityLabel="View progress and achievements"
           style={({ pressed }) => [styles.achRow, pressed && { opacity: 0.85 }]}
         >
-          <View style={styles.achIcon}>
+          <View style={[styles.achIcon, { borderColor: C.navy, backgroundColor: C.surface }]}>
             <Ionicons
               name={latestAchDef ? (latestAchDef.icon as keyof typeof Ionicons.glyphMap) : 'medal'}
               size={22}
-              color={COLORS.navy}
+              color={C.navy}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -259,231 +279,225 @@ export default function HomeScreen() {
                 : 'Finish your first lesson to earn one.'}
             </Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={COLORS.navy} />
+          <Ionicons name="chevron-forward" size={18} color={C.navy} />
         </Pressable>
       </NeoCard>
     </ScrollView>
   );
 }
 
-const TEXT_h = { fontFamily: FONT.extrabold, fontSize: 16, color: COLORS.navy } as const;
-
-const styles = StyleSheet.create({
-  content: {
-    paddingHorizontal: SPACING.lg,
-    gap: SPACING.lg,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-  },
-  appName: {
-    fontFamily: FONT.extrabold,
-    fontSize: 28,
-    color: COLORS.navy,
-    letterSpacing: 0.3,
-  },
-  appTag: {
-    fontFamily: FONT.semibold,
-    fontSize: 12,
-    color: COLORS.textMuted,
-    marginTop: 2,
-  },
-  headerRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  gearButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  gearPressed: {
-    transform: [{ translateY: 1 }],
-    backgroundColor: COLORS.secondaryBlue,
-  },
-  heroCard: {
-    paddingVertical: SPACING.lg,
-    backgroundColor: COLORS.lavender,
-  },
-  bubbleWrap: {
-    alignItems: 'center',
-    marginTop: -6,
-  },
-  bubble: {
-    backgroundColor: COLORS.surface,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    borderRadius: RADIUS.md,
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    maxWidth: '92%',
-  },
-  bubbleTail: {
-    width: 12,
-    height: 12,
-    backgroundColor: COLORS.surface,
-    borderRightWidth: 2.5,
-    borderBottomWidth: 2.5,
-    borderColor: COLORS.navy,
-    transform: [{ rotate: '45deg' }],
-    marginTop: -8,
-  },
-  bubbleText: {
-    fontFamily: FONT.bold,
-    fontSize: 14,
-    color: COLORS.navy,
-    textAlign: 'center',
-  },
-  cardGap: {
-    gap: SPACING.lg,
-  },
-  continueHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  continueTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 14,
-    color: COLORS.primary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  continueCourse: {
-    fontFamily: FONT.extrabold,
-    fontSize: 22,
-    color: COLORS.navy,
-  },
-  continueMeta: {
-    fontFamily: FONT.semibold,
-    fontSize: 13.5,
-    lineHeight: 19,
-    color: COLORS.navy,
-    opacity: 0.75,
-    marginTop: 2,
-  },
-  progressRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: SPACING.md,
-    marginTop: SPACING.md,
-  },
-  progressLabel: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: COLORS.navy,
-  },
-  goalRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  goalSprite: {
-    marginLeft: -8,
-  },
-  sectionMini: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: SPACING.sm,
-  },
-  caption: {
-    fontFamily: FONT.regular,
-    fontSize: 13,
-    lineHeight: 18,
-    color: COLORS.textMuted,
-  },
-  goalCount: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: COLORS.navy,
-    textAlign: 'right',
-  },
-  moduleList: {
-    gap: SPACING.md,
-  },
-  courseRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-    minHeight: 44,
-  },
-  moduleDot: {
-    width: 14,
-    height: 14,
-    borderRadius: 5,
-    borderWidth: 2,
-    borderColor: COLORS.navy,
-  },
-  moduleName: {
-    fontFamily: FONT.bold,
-    fontSize: 14,
-    color: COLORS.navy,
-    flex: 1,
-  },
-  moduleCount: {
-    fontFamily: FONT.bold,
-    fontSize: 12,
-    color: COLORS.textMuted,
-    width: 38,
-    textAlign: 'right',
-  },
-  discoverRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-    minHeight: 44,
-  },
-  discoverIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  discoverTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: COLORS.navy,
-  },
-  achRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.md,
-    minHeight: 44,
-  },
-  achIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    backgroundColor: COLORS.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  achTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: COLORS.navy,
-  },
-  achSub: {
-    fontFamily: FONT.semibold,
-    fontSize: 12,
-    color: COLORS.navy,
-    opacity: 0.7,
-    marginTop: 2,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    content: {
+      paddingHorizontal: SPACING.lg,
+      gap: SPACING.lg,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+    },
+    appName: {
+      fontFamily: FONT.extrabold,
+      fontSize: 28,
+      color: C.navy,
+      letterSpacing: 0.3,
+    },
+    appTag: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      color: C.textMuted,
+      marginTop: 2,
+    },
+    headerRight: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    gearButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      borderWidth: 2.5,
+      borderColor: C.navy,
+      backgroundColor: C.surface,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gearPressed: {
+      transform: [{ translateY: 1 }],
+      backgroundColor: C.secondaryBlue,
+    },
+    heroCard: {
+      paddingVertical: SPACING.lg,
+      backgroundColor: C.lavender,
+    },
+    bubbleWrap: {
+      alignItems: 'center',
+      marginTop: -6,
+    },
+    bubble: {
+      borderWidth: 2.5,
+      borderRadius: RADIUS.md,
+      paddingHorizontal: SPACING.lg,
+      paddingVertical: SPACING.md,
+      maxWidth: '92%',
+    },
+    bubbleTail: {
+      width: 12,
+      height: 12,
+      borderRightWidth: 2.5,
+      borderBottomWidth: 2.5,
+      transform: [{ rotate: '45deg' }],
+      marginTop: -8,
+    },
+    bubbleText: {
+      fontFamily: FONT.bold,
+      fontSize: 14,
+      textAlign: 'center',
+    },
+    cardGap: {
+      gap: SPACING.lg,
+    },
+    continueHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    continueTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 14,
+      color: C.primary,
+      textTransform: 'uppercase',
+      letterSpacing: 0.5,
+    },
+    continueCourse: {
+      fontFamily: FONT.extrabold,
+      fontSize: 22,
+      color: C.navy,
+    },
+    continueMeta: {
+      fontFamily: FONT.semibold,
+      fontSize: 13.5,
+      lineHeight: 19,
+      color: C.navy,
+      opacity: 0.75,
+      marginTop: 2,
+    },
+    progressRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: SPACING.md,
+      marginTop: SPACING.md,
+    },
+    progressLabel: {
+      fontFamily: FONT.bold,
+      fontSize: 13,
+      color: C.navy,
+    },
+    goalRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    goalSprite: {
+      marginLeft: -8,
+    },
+    sectionMini: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: SPACING.sm,
+    },
+    todayQuest: {
+      fontFamily: FONT.extrabold,
+      fontSize: 16,
+      color: C.navy,
+    },
+    caption: {
+      fontFamily: FONT.regular,
+      fontSize: 13,
+      lineHeight: 18,
+      color: C.textMuted,
+    },
+    goalCount: {
+      fontFamily: FONT.bold,
+      fontSize: 13,
+      color: C.navy,
+      textAlign: 'right',
+    },
+    moduleList: {
+      gap: SPACING.md,
+    },
+    courseRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+      minHeight: 44,
+    },
+    moduleDot: {
+      width: 14,
+      height: 14,
+      borderRadius: 5,
+      borderWidth: 2,
+    },
+    moduleName: {
+      fontFamily: FONT.bold,
+      fontSize: 14,
+      color: C.navy,
+      flex: 1,
+    },
+    moduleCount: {
+      fontFamily: FONT.bold,
+      fontSize: 12,
+      color: C.textMuted,
+      width: 38,
+      textAlign: 'right',
+    },
+    discoverRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+      minHeight: 44,
+    },
+    discoverIcon: {
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      borderWidth: 2.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    discoverTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 15,
+      color: C.navy,
+    },
+    achRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+      minHeight: 44,
+    },
+    achIcon: {
+      width: 44,
+      height: 44,
+      borderRadius: 14,
+      borderWidth: 2.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    achTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 15,
+      color: C.navy,
+    },
+    achSub: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      color: C.navy,
+      opacity: 0.7,
+      marginTop: 2,
+    },
+  });

@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CodeBlockProps {
   code: string;
@@ -14,12 +16,14 @@ export interface CodeBlockProps {
 }
 
 /**
- * Readable monospace code area with a soft light-blue background.
- * Optional line numbers and an execution highlight support the tracing and
- * understanding exercise types. Long lines scroll horizontally with a clear
- * affordance instead of wrapping mid-token.
+ * Readable monospace code area on a themed code background. Optional line
+ * numbers and an execution highlight support the tracing and understanding
+ * exercise types. Long lines scroll horizontally with a clear affordance
+ * instead of wrapping mid-token.
  */
 export function CodeBlock({ code, tag, lineNumbers = false, highlightLine, style }: CodeBlockProps) {
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
   const lines = code.split('\n');
   return (
     <View style={[styles.wrap, style]}>
@@ -52,63 +56,64 @@ export function CodeBlock({ code, tag, lineNumbers = false, highlightLine, style
   );
 }
 
-const styles = StyleSheet.create({
-  wrap: {
-    backgroundColor: COLORS.codeBg,
-    borderWidth: 2.5,
-    borderColor: COLORS.navy,
-    borderRadius: RADIUS.md,
-    paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.lg,
-  },
-  tagRow: {
-    position: 'absolute',
-    top: -11,
-    left: 12,
-    backgroundColor: COLORS.yellow,
-    borderWidth: 2,
-    borderColor: COLORS.navy,
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: 8,
-    paddingVertical: 1,
-    zIndex: 1,
-  },
-  tag: {
-    fontFamily: FONT.monoBold,
-    fontSize: 10,
-    color: COLORS.navy,
-    textTransform: 'uppercase',
-  },
-  lineRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    borderRadius: 6,
-  },
-  lineHighlighted: {
-    backgroundColor: COLORS.yellow,
-  },
-  lineNo: {
-    fontFamily: FONT.mono,
-    fontSize: 13,
-    lineHeight: 22,
-    color: COLORS.textFaint,
-    width: 28,
-    textAlign: 'right',
-    marginRight: 10,
-  },
-  lineNoHighlight: {
-    color: COLORS.navy,
-    fontFamily: FONT.monoBold,
-  },
-  code: {
-    fontFamily: FONT.mono,
-    fontSize: 14,
-    lineHeight: 22,
-    color: COLORS.navy,
-    minWidth: '100%',
-    flexShrink: 1,
-  },
-  codeHighlight: {
-    fontFamily: FONT.monoBold,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    wrap: {
+      backgroundColor: C.codeBg,
+      borderWidth: 2.5,
+      borderColor: C.navy,
+      borderRadius: RADIUS.md,
+      paddingVertical: SPACING.md,
+      paddingHorizontal: SPACING.lg,
+    },
+    tagRow: {
+      position: 'absolute',
+      top: -11,
+      left: 12,
+      backgroundColor: C.yellow,
+      borderWidth: 2,
+      borderColor: C.navy,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 8,
+      paddingVertical: 1,
+      zIndex: 1,
+    },
+    tag: {
+      fontFamily: FONT.monoBold,
+      fontSize: 10,
+      color: C.navy,
+      textTransform: 'uppercase',
+    },
+    lineRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      borderRadius: 6,
+    },
+    lineHighlighted: {
+      backgroundColor: C.yellow,
+    },
+    lineNo: {
+      fontFamily: FONT.mono,
+      fontSize: 13,
+      lineHeight: 22,
+      color: C.textFaint,
+      width: 28,
+      textAlign: 'right',
+      marginRight: 10,
+    },
+    lineNoHighlight: {
+      color: C.navy,
+      fontFamily: FONT.monoBold,
+    },
+    code: {
+      fontFamily: FONT.mono,
+      fontSize: 14,
+      lineHeight: 22,
+      color: C.navy,
+      minWidth: '100%',
+      flexShrink: 1,
+    },
+    codeHighlight: {
+      fontFamily: FONT.monoBold,
+    },
+  });

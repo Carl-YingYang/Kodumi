@@ -8,15 +8,16 @@
  * nothing is revealed and the arrangement stays editable.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { ArrangeCodeQuestion } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
 export function ArrangeCodeExercise({
   question,
@@ -26,6 +27,8 @@ export function ArrangeCodeExercise({
   savedPayload,
   arrangeOrder,
 }: ExerciseProps<ArrangeCodeQuestion>) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [placed, setPlaced] = useState<number[]>(() => savedPayload?.arranged ?? []);
   const locked = mode !== 'exam' && result !== null;
@@ -53,11 +56,11 @@ export function ArrangeCodeExercise({
   };
 
   return (
-    <View style={exerciseStyles.container}>
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.prompt}</Text>
 
       <View style={styles.sectionHeader}>
-        <Text style={exerciseStyles.sectionLabel}>Tap blocks to build your program</Text>
+        <Text style={styles.sectionLabel}>Tap blocks to build your program</Text>
         <Chip label={`${remaining} left in pool`} />
       </View>
 
@@ -75,14 +78,14 @@ export function ArrangeCodeExercise({
           </Pressable>
         ))}
         {poolIndices.length === 0 ? (
-          <Text style={exerciseStyles.caption}>Pool is empty - every block is placed.</Text>
+          <Text style={styles.caption}>Pool is empty - every block is placed.</Text>
         ) : null}
       </View>
 
-      <Text style={exerciseStyles.sectionLabel}>Your program</Text>
+      <Text style={styles.sectionLabel}>Your program</Text>
       <View>
         {placed.length === 0 ? (
-          <Text style={exerciseStyles.caption}>
+          <Text style={styles.caption}>
             Nothing placed yet. Tap blocks above to build your program.
           </Text>
         ) : (
@@ -103,28 +106,28 @@ export function ArrangeCodeExercise({
       </View>
 
       {!locked ? (
-        <View style={exerciseStyles.controlsRow}>
+        <View style={styles.controlsRow}>
           <NeoButton
             label="Reset"
             icon="refresh"
             variant="secondary"
             disabled={placed.length === 0}
             onPress={() => setPlaced([])}
-            style={exerciseStyles.controlButton}
+            style={styles.controlButton}
           />
           <NeoButton
             label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check order'}
             icon={mode === 'exam' ? 'save' : 'checkmark'}
             disabled={!allPlaced}
             onPress={() => onSubmit({ arranged: placed })}
-            style={exerciseStyles.controlButton}
+            style={styles.controlButton}
           />
         </View>
       ) : null}
 
       {locked ? (
         <View style={styles.revealArea}>
-          <Text style={exerciseStyles.sectionLabel}>Correct order</Text>
+          <Text style={styles.sectionLabel}>Correct order</Text>
           {question.blocks.map((block, index) => (
             <View key={`correct-${index}`} style={styles.correctRow}>
               <Text style={styles.blockNumber}>{index + 1}.</Text>
@@ -137,7 +140,7 @@ export function ArrangeCodeExercise({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -146,14 +149,14 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   poolBlock: {
-    backgroundColor: COLORS.surface,
+    backgroundColor: C.surface,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     marginBottom: 10,
     minHeight: 44,
-    ...neoShadow(2),
+    ...neoShadow(2, C.shadow),
   },
   blockPressed: {
     transform: [{ translateY: 1 }],
@@ -163,9 +166,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: SPACING.sm,
-    backgroundColor: COLORS.secondaryBlue,
+    backgroundColor: C.secondaryBlue,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     marginBottom: 10,
@@ -175,13 +178,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT.monoBold,
     fontSize: 13.5,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
   },
   blockText: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 20,
-    color: COLORS.navy,
+    color: C.navy,
     flex: 1,
   },
   revealArea: {
@@ -191,9 +194,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: SPACING.sm,
-    backgroundColor: COLORS.mint,
+    backgroundColor: C.mint,
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
   },

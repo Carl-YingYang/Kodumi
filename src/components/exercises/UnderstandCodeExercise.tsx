@@ -7,16 +7,17 @@
  * answer (exam). No verdict is shown here - the FeedbackFooter owns feedback.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, NeoCard } from '@/components/ui/primitives';
-import { COLORS, FONT, RADIUS, SPACING } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { UnderstandCodeQuestion } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
 export function UnderstandCodeExercise({
   question,
@@ -25,6 +26,8 @@ export function UnderstandCodeExercise({
   mode = 'practice',
   savedPayload,
 }: ExerciseProps<UnderstandCodeQuestion>) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // An answered attempt is restored as fully explored (the payload only
   // carries the confirmation marker, not per-token detail).
   const [explored, setExplored] = useState<number[]>(() =>
@@ -46,13 +49,13 @@ export function UnderstandCodeExercise({
   };
 
   return (
-    <View style={exerciseStyles.container}>
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.prompt}</Text>
 
-      <CodeBlock code={question.code} lineNumbers style={exerciseStyles.codeSpacing} />
+      <CodeBlock code={question.code} lineNumbers style={styles.codeSpacing} />
 
-      <Text style={exerciseStyles.sectionLabel}>Tap a part of the code to inspect it</Text>
-      <View style={exerciseStyles.chipRow}>
+      <Text style={styles.sectionLabel}>Tap a part of the code to inspect it</Text>
+      <View style={styles.chipRow}>
         {question.tokens.map((token, index) => {
           const isExplored = explored.includes(index) || locked;
           return (
@@ -65,7 +68,7 @@ export function UnderstandCodeExercise({
               accessibilityState={{ disabled: locked, selected: explored.includes(index) }}
               style={({ pressed }) => [
                 styles.token,
-                { backgroundColor: isExplored ? COLORS.mint : COLORS.secondaryBlue },
+                { backgroundColor: isExplored ? C.mint : C.secondaryBlue },
                 pressed && !locked ? styles.tokenPressed : null,
               ]}
             >
@@ -79,17 +82,17 @@ export function UnderstandCodeExercise({
         })}
       </View>
 
-      <Text style={exerciseStyles.caption}>
+      <Text style={styles.caption}>
         Explored {exploredCount} of {total} parts
       </Text>
 
       {activeToken ? (
-        <NeoCard bg={COLORS.lavender} style={exerciseStyles.noteCard}>
+        <NeoCard bg={C.lavender} style={styles.noteCard}>
           <View style={styles.noteHeader}>
             <Text style={styles.noteToken}>{activeToken.text}</Text>
-            <Chip label={activeToken.kind} bg={COLORS.surface} />
+            <Chip label={activeToken.kind} bg={C.surface} />
           </View>
-          <Text style={exerciseStyles.noteText}>{activeToken.note}</Text>
+          <Text style={styles.noteText}>{activeToken.note}</Text>
         </NeoCard>
       ) : null}
 
@@ -107,27 +110,27 @@ export function UnderstandCodeExercise({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (C: Palette) => StyleSheet.create({
   token: {
     borderWidth: 2,
-    borderColor: COLORS.navy,
+    borderColor: C.navy,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 6,
     minHeight: 44,
     justifyContent: 'center',
-    backgroundColor: COLORS.secondaryBlue,
+    backgroundColor: C.secondaryBlue,
   },
   tokenPressed: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: C.primary,
   },
   tokenText: {
     fontFamily: FONT.mono,
     fontSize: 13,
-    color: COLORS.navy,
+    color: C.navy,
   },
   tokenTextPressed: {
-    color: COLORS.white,
+    color: C.white,
   },
   noteHeader: {
     flexDirection: 'row',
@@ -139,7 +142,7 @@ const styles = StyleSheet.create({
   noteToken: {
     fontFamily: FONT.monoBold,
     fontSize: 14,
-    color: COLORS.navy,
+    color: C.navy,
     flexShrink: 1,
   },
 });

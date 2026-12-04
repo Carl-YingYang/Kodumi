@@ -14,5 +14,5 @@ export { WriteCodeExercise } from './WriteCodeExercise';
 export { MiniChallengeExercise } from './MiniChallengeExercise';
 export { ExerciseRenderer } from './ExerciseRenderer';
 
-export { STEP_LABEL, examCtaLabel, exerciseStyles } from './shared';
+export { STEP_LABEL, examCtaLabel, makeExerciseStyles, useExerciseStyles } from './shared';
 export type { ExerciseProps, ExerciseMode } from './shared';

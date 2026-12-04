@@ -9,6 +9,7 @@ import {
   RecentActivityItem,
   AUDIO_DEFAULTS,
 } from '@/types';
+import type { ThemeMode } from '@/constants/theme';
 import { addDays, localDateStr, lastNDays } from '@/utils/date';
 import { getDb } from './database';
 
@@ -322,6 +323,28 @@ export async function unlockAchievements(ids: string[]): Promise<void> {
       await db.runAsync('INSERT OR IGNORE INTO achievements (achievement_id) VALUES (?)', [id]);
     }
   });
+}
+
+// ---------------------------------------------------------------------------
+// Appearance preference (stored in the settings table, survives restarts)
+// ---------------------------------------------------------------------------
+
+/** Light/dark/system appearance preference. 'system' follows the OS setting. */
+export async function getAppearanceMode(): Promise<ThemeMode> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ value: string }>(
+    "SELECT value FROM settings WHERE key = 'appearance_mode'"
+  );
+  return row?.value === 'dark' || row?.value === 'light' ? row.value : 'system';
+}
+
+export async function saveAppearanceMode(mode: ThemeMode): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    "INSERT INTO settings (key, value) VALUES ('appearance_mode', ?) " +
+      'ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+    [mode]
+  );
 }
 
 // ---------------------------------------------------------------------------

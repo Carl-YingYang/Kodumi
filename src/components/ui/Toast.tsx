@@ -16,7 +16,8 @@ import Animated, {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { COLORS, FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { useTheme } from '@/state/ThemeProvider';
 
 interface ToastData {
   key: number;
@@ -35,6 +36,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastData | null>(null);
   const progress = useSharedValue(0);
   const insets = useSafeAreaInsets();
+  const { colors: C, isDark } = useTheme();
 
   const show = useCallback((message: string, icon?: keyof typeof Ionicons.glyphMap, bg?: string) => {
     setToast({ key: Date.now(), message, icon, bg });
@@ -58,6 +60,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     };
   });
 
+  // Default background must keep the white text readable in BOTH palettes.
+  const defaultBg = isDark ? C.surface : C.navy;
+
   return (
     <ToastContext.Provider value={value}>
       {children}
@@ -68,13 +73,17 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           accessibilityLiveRegion="polite"
           style={[
             styles.toast,
-            { top: insets.top + 10, backgroundColor: toast.bg ?? COLORS.navy },
+            {
+              top: insets.top + 10,
+              backgroundColor: toast.bg ?? defaultBg,
+              borderColor: C.navy,
+            },
             animated,
-            neoShadow(4, COLORS.shadow),
+            neoShadow(4, C.shadow),
           ]}
         >
-          {toast.icon ? <Ionicons name={toast.icon} size={16} color={COLORS.white} /> : null}
-          <Text style={styles.text} numberOfLines={3}>
+          {toast.icon ? <Ionicons name={toast.icon} size={16} color={C.white} /> : null}
+          <Text style={[styles.text, { color: C.white }]} numberOfLines={3}>
             {toast.message}
           </Text>
         </Animated.View>
@@ -100,13 +109,11 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
     borderRadius: RADIUS.md,
     borderWidth: 2.5,
-    borderColor: COLORS.navy,
     maxWidth: '88%',
   },
   text: {
     fontFamily: FONT.bold,
     fontSize: 13,
-    color: COLORS.white,
     flexShrink: 1,
   },
 });

@@ -8,16 +8,17 @@
  * until the exam is submitted.
  */
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { SPACING } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 import type { Answer, ChoiceQuestion } from '@/types';
 
-import { examCtaLabel, exerciseStyles, type ExerciseProps } from './shared';
+import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
 /** Choice types whose answers are code snippets (rendered mono + multiline). */
 const MULTILINE_TYPES: ChoiceQuestion['type'][] = ['missing_code', 'correct_syntax', 'find_error'];
@@ -30,6 +31,8 @@ export function MultipleChoiceExercise({
   savedPayload,
   answerOrder,
 }: ExerciseProps<ChoiceQuestion>) {
+  const C = useThemeColors();
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles() }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [selectedId, setSelectedId] = useState<string | null>(savedPayload?.answerId ?? null);
   const locked = mode !== 'exam' && result !== null;
@@ -54,13 +57,13 @@ export function MultipleChoiceExercise({
   };
 
   return (
-    <View style={exerciseStyles.container}>
-      <Text style={exerciseStyles.prompt}>{question.prompt}</Text>
+    <View style={styles.container}>
+      <Text style={styles.prompt}>{question.prompt}</Text>
       {question.code ? (
         <CodeBlock
           code={question.code}
           tag={question.type === 'find_error' ? 'buggy code' : 'code'}
-          style={exerciseStyles.codeSpacing}
+          style={styles.codeSpacing}
         />
       ) : null}
 
@@ -96,7 +99,7 @@ export function MultipleChoiceExercise({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = () => StyleSheet.create({
   answers: {
     gap: SPACING.sm,
   },

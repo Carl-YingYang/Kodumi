@@ -165,6 +165,28 @@ XP anti-farming: `answerQuestion` re-checks the freshly persisted `completedQues
 - Preferences (`AudioPrefs`: bgm enabled/volume, sfx enabled/volume, master mute) default to BGM on at 15%, SFX on at 60%, master mute off, and persist through the settings table via `getAudioPrefs`/`saveAudioPrefs`.
 - `src/assets/audio.ts` is the registry mapping SFX names to `require()`d WAV files.
 
+## 8b. Theming (light / dark mode)
+
+- `src/constants/theme.ts` defines the `Palette` interface (one semantic key set for both modes), `LIGHT_COLORS` (soft-blue neo-brutalism) and `DARK_COLORS` (deep navy night surfaces, light ink, deepened pastel accents, near-black hard shadows). `navy` is the ink color: dark borders/text in light mode, light borders/text in dark mode; pastel accent keys darken in dark mode so text on accents stays readable.
+- `src/state/ThemeProvider.tsx` exposes `{ mode, resolved, colors, isDark, setMode }`. The preference (`'light' | 'dark' | 'system'`) persists as the `appearance_mode` key of the existing settings table (`getAppearanceMode`/`saveAppearanceMode` in `src/database/repository.ts`) - no schema change. `'system'` follows the OS through `useColorScheme()`.
+- Components never import the static palette: they call `useThemeColors()` (or `useTheme()`) and build styles via `makeStyles(C)` factories memoized on the palette, so a mode switch re-renders the whole themed tree.
+- The option lives in Settings > Appearance (Light / Dark / System) plus a one-tap sun/moon toggle in the Home header.
+- `app.json` sets `userInterfaceStyle: "automatic"` so the OS dark mode is detectable; the native splash stays light for the brief startup window.
+- Progress screen uses `useWindowDimensions()` for responsive grids: global stats 2x2 on phones (4 columns at >= 520 px), achievements 2 columns (3 at >= 520 px); labels are never truncated.
+
+## 8c. Progress screen structure
+
+- Layout order: header -> global stats -> weekly chart -> per-course accordion -> recent activity -> achievements.
+- The weekly chart draws honest bars: 0 XP days render a 3 px flat stub on the baseline (never a fake raised bar), a shared baseline line sits under the bars, a dashed guide line marks the daily goal, and today's bar/label are highlighted.
+- `src/components/cards/CourseProgressCard.tsx` is a compact accordion: collapsed shows title, language, percent, thin progress bar and lesson count; expanded (one course at a time, controlled by the screen) shows XP, completed/tested-out counts, best/latest final exam ("Not attempted" when missing), best module exam, time learning, last activity and per-module progress. Courses without saved rows render a display-only zero fallback from the registry - nothing is written to SQLite.
+- Achievements render as a compact card grid; locked cards use a dashed border plus lock icon and a "Locked - requirement" text line, so state never relies on color alone.
+
+## 8d. Companions screen structure
+
+- Roster layout: equipped-friend summary card, a real "N of 5 unlocked" line, then a responsive 2-column grid (3 columns at >= 520 px) of compact cards (sprite, name, Equipped/Unlocked/Locked badge, one-line role, "Tap to view").
+- `src/components/companions/CompanionDetailsModal.tsx` is a bottom sheet (slide-in Modal) showing the hero sprite, role, full personality and state. Unlocked-but-not-equipped companions offer "Choose <name>" wired to the existing `actions.selectCompanion(id)`; equipped ones show a non-actionable "Currently equipped" note; locked ones show a disabled button plus the exact unlock hint. Closes via backdrop tap, the close button, or the Android back gesture (`onRequestClose`).
+- Companion ids, personalities, unlock rules (`isCompanionUnlocked`) and persistence are untouched.
+
 ## 9. Database structure
 
 Opened by `src/database/database.ts` (`codequest.db`, WAL mode, versioned by `PRAGMA user_version`, one transaction per migration, damaged-file recreation fallback). Version 1 tables:
@@ -312,4 +334,4 @@ RootStack
     companions
 ```
 
-`src/app/index.tsx` redirects `/` to the Home tab. `src/app/_layout.tsx` mounts `AudioProvider`, `AppStateProvider` and `ToastProvider` above the navigator and registers the stack screens.
+`src/app/index.tsx` redirects `/` to the Home tab. `src/app/_layout.tsx` mounts `ThemeProvider`, `AudioProvider`, `AppStateProvider` and `ToastProvider` above the navigator and registers the stack screens.
