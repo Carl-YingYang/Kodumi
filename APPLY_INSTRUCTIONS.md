@@ -48,23 +48,62 @@ cd teacher-web && npm install && npm run build && cd ..
 
 ## 2. Apply the database migrations (hosted project)
 
-`00001`–`00004` are append-only and already applied — never edit them. The
-PENDING migration is `00005_game_discovery_upgrade_analytics.sql`. Pick one:
+**Hosted migration status (verified with a dry-run against the linked
+project): only `00001`–`00003` are applied. BOTH
+`00004_custom_courses.sql` and `00005_game_discovery_upgrade_analytics.sql`
+are PENDING.** Do not assume the hosted history from the local migration
+folder — always confirm against the linked project before deploying.
+
+**Order matters.** `00005` reads `public.game_custom_courses`, which is
+created by `00004`. `00004` must exist on the hosted database before
+`00005` runs. Never apply `00005` on its own.
+
+`supabase db push` applies pending migrations in filename order (`00004`,
+then `00005`). Verify with a dry run first:
 
 ```bash
 supabase login
 supabase link --project-ref <your-project-ref>
-supabase db push            # applies pending migrations only (00005)
+
+# 1. Compare local migration files against the hosted migration history.
+#    Expected: 00004 and 00005 listed as local-only (not yet on remote).
+supabase migration list
+
+# 2. DRY RUN - prints the deployment plan only. Nothing is executed and
+#    nothing on the hosted database changes.
+#    Expected output: 00004_custom_courses.sql and
+#    00005_game_discovery_upgrade_analytics.sql, in that order.
+npx supabase db push --dry-run --remote
+
+# 3. ACTUAL DEPLOYMENT - executes the pending migrations on the hosted
+#    database, in filename order. Run it only after the dry run above
+#    shows exactly 00004 and 00005 as the planned migrations.
+supabase db push
+
+# 4. Confirm both migrations now appear as applied on the remote.
+supabase migration list
 ```
 
-Or, from the Supabase Dashboard SQL editor, paste and run
-`00005_game_discovery_upgrade_analytics.sql` once.
+**Dry run vs deployment:** `--dry-run` only prints what WOULD be applied
+(no SQL is executed). `supabase db push` actually applies the migrations.
+Always run step 2 and read its output before step 3.
+
+Dashboard SQL editor fallback (only when the CLI is unavailable): paste and
+run `00004_custom_courses.sql` FIRST, then
+`00005_game_discovery_upgrade_analytics.sql` — in that order, once each.
+Running 00005 before 00004 fails: it queries `public.game_custom_courses`,
+which does not exist until 00004 is applied.
 
 What 00005 does (safe, additive; no existing rows are destroyed):
 - adds `games.visibility` (`'public' | 'private'`, default `'private'` — every
   existing game becomes private automatically);
 - replaces `create_game` with a version accepting an optional `p_visibility`
-  parameter (existing callers keep working via the default);
+  parameter. The old five-parameter signature is dropped in the same
+  migration so exactly ONE `create_game` exists — this prevents PostgREST
+  ambiguous-function (PGRST203) errors for older five-argument clients,
+  which keep working through the `p_visibility` default. The new signature
+  is granted to `authenticated` + `service_role` only (matching the 00002
+  lockdown);
 - adds discovery/preview/public-join RPCs
   (`discover_public_games`, `get_public_game_preview`, `join_public_game`)
   that expose ONLY whitelisted fields — private games and `join_code` can

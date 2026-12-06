@@ -2,8 +2,12 @@
 -- Game Discovery (public/private visibility), Game Master upgrade path,
 -- game status enforcement, and Game Master analytics rollups.
 --
--- APPEND-ONLY: 00001-00004 are already applied and are never edited.
--- This migration is additive or uses create or replace function (no
+-- HOSTED STATUS (verified with a dry-run against the linked hosted project):
+-- 00001-00003 are applied; 00004_custom_courses.sql is PENDING. This
+-- migration MUST run AFTER 00004 (it reads public.game_custom_courses,
+-- created there). 00001-00003 are append-only and never edited. This
+-- migration is additive or replaces functions outright (the only drop is
+-- the superseded create_game signature - see the comment below; no
 -- destructive drops of tables or columns).
 --
 -- Design notes (why RPC-only discovery):
@@ -25,6 +29,7 @@
 --   drop trigger if exists games_status_transition_guard on public.games;
 --   drop function if exists public.validate_game_status_transition();
 --   (re-apply on_attempt_submission from 00002 to remove the archived gate)
+--   (re-create the five-parameter create_game from 00002 to fully revert)
 
 -- ===========================================================================
 -- 1. GAME VISIBILITY (public discovery vs private join-code only)
@@ -51,6 +56,20 @@ comment on column public.games.visibility is
 
 -- create_game: optional visibility parameter (defaults to private so existing
 -- callers behave exactly as before).
+--
+-- Compatibility note: CREATE OR REPLACE FUNCTION matches on the FULL
+-- argument-type signature. The 00002 definition has five parameters, so the
+-- six-parameter version below would create a second OVERLOAD instead of
+-- replacing it. With two overloads, PostgREST raises PGRST203 (ambiguous
+-- function) for older five-argument rpc('create_game') payloads, because
+-- both signatures match (the new parameter has a default). The old
+-- five-parameter signature is therefore dropped first so exactly one
+-- create_game exists. SQL-level callers passing five arguments keep working
+-- through the p_visibility default, so existing Game creation remains
+-- backward-compatible. Grants for the new signature follow the function
+-- body (mirroring the 00002 lockdown).
+drop function if exists public.create_game(text, text, text, text[], integer);
+
 create or replace function public.create_game(
   p_name text,
   p_description text default '',
@@ -132,6 +151,12 @@ begin
   return v_id;
 end;
 $$;
+
+-- Lock down the replaced create_game the same way as 00002 did for the old
+-- signature (a fresh CREATE OR REPLACE would otherwise inherit PostgreSQL's
+-- default EXECUTE-to-public).
+revoke execute on function public.create_game(text, text, text, text[], integer, text) from public, anon;
+grant execute on function public.create_game(text, text, text, text[], integer, text) to authenticated, service_role;
 
 -- ===========================================================================
 -- 2. GAME STATUS TRANSITION ENFORCEMENT

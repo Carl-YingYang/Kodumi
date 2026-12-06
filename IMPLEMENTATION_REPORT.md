@@ -470,17 +470,24 @@ to the cloud with the custom course id as `course_id`, and the
 
 ## A9. Requires manual hosted deployment / verification
 
-1. Apply migrations 00003 (if pending) + 00004 on the hosted project
-   (`supabase db push` or SQL editor).
-2. Deploy functions: register-game-master, complete-game-master-setup,
-   save-custom-course, teacher-summary.
-3. Unset `GM_SIGNUP_MODE` / `GM_BOOTSTRAP_CODE` secrets; optionally set
-   `GM_SETUP_REDIRECT_URL` and `GM_WEB_ORIGINS`.
-4. Hosted Auth toggles: Confirm email ON, magic link enabled, Site URL +
-   Redirect URLs at the dashboard origin (APPLY_INSTRUCTIONS step 3).
-5. Real-inbox verification of both email paths (invitation + ownership
-   magic link) and the full smoke test (APPLY_INSTRUCTIONS step 8) on the
-   hosted project.
+Updated for this phase (hosted status verified by dry-run: 00001–00003
+applied; 00004 and 00005 PENDING):
+
+1. Verify and apply the PENDING migrations on the hosted project, in
+   filename order: `npx supabase db push --dry-run --remote` first, then
+   `supabase db push` (applies 00004, then 00005). 00005 must never run
+   before 00004 — it reads `public.game_custom_courses`. See
+   APPLY_INSTRUCTIONS step 2 for the full verification flow.
+2. Deploy functions: register-game-master, save-custom-course,
+   teacher-summary. (`complete-game-master-setup` was removed this phase;
+   delete the hosted copy if present.)
+3. Unset the retired `GM_SETUP_REDIRECT_URL` / `GM_SIGNUP_MODE` /
+   `GM_BOOTSTRAP_CODE` secrets; set `GM_WEB_ORIGINS`.
+4. Hosted Auth toggles: Confirm email OFF (single-step registration with
+   the password collected on the form), Site URL + Redirect URLs at the
+   dashboard origin (APPLY_INSTRUCTIONS step 3).
+5. Real-inbox verification of password recovery and the full smoke test
+   (APPLY_INSTRUCTIONS step 8) on the hosted project.
 
 ---
 
@@ -652,8 +659,11 @@ Tooling/docs:
 ## P4. Database migrations created
 
 - `00005_game_discovery_upgrade_analytics.sql` — the only new migration.
-  Append-only (column add + function replaces + trigger). Full purpose and
-  rollback notes are in the file header. NOT applied anywhere automatically.
+  Column add + function replacements + trigger; the superseded five-parameter
+  `create_game` signature is dropped so exactly one signature exists (no
+  PostgREST overload ambiguity). Full purpose and rollback notes are in the
+  file header. NOT applied anywhere automatically; 00005 must run after the
+  pending 00004.
 
 ## P5. Supabase functions changed
 
