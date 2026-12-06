@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
+import { NeoFieldLabel, NeoInput } from '@/components/ui/NeoInput';
 import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CATALOG, courseCompletionPercent, getCourse } from '@/features/learning/courseRegistry';
@@ -17,7 +18,7 @@ const DIFFICULTY_LABELS: Record<string, string> = {
   advanced: 'Advanced',
 };
 
-/** Course library: the central place to discover and enter courses. */
+/** Course library: discover, search and enter courses. */
 export default function CoursesScreen() {
   const { state } = useAppState();
   const router = useRouter();
@@ -26,10 +27,53 @@ export default function CoursesScreen() {
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
 
-  if (!state) return null;
+  const [search, setSearch] = useState('');
+  const [languageFilter, setLanguageFilter] = useState<string | null>(null);
+  const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'available' | 'planned'>('all');
 
-  const available = CATALOG.filter((c) => c.available);
-  const upcoming = CATALOG.filter((c) => !c.available);
+  const languages = useMemo(
+    () => Array.from(new Set(CATALOG.map((entry) => entry.language))).sort(),
+    [],
+  );
+  const difficulties = useMemo(
+    () => Array.from(new Set(CATALOG.map((entry) => entry.difficulty))).sort(),
+    [],
+  );
+
+  const filtersActive =
+    search.trim() !== '' || languageFilter !== null || difficultyFilter !== null || availabilityFilter !== 'all';
+
+  const match = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return (entryId: string): boolean => {
+      const entry = CATALOG.find((c) => c.id === entryId);
+      if (!entry) return false;
+      if (languageFilter && entry.language !== languageFilter) return false;
+      if (difficultyFilter && entry.difficulty !== difficultyFilter) return false;
+      if (availabilityFilter === 'available' && !entry.available) return false;
+      if (availabilityFilter === 'planned' && entry.available) return false;
+      if (!query) return true;
+      return (
+        entry.title.toLowerCase().includes(query) ||
+        entry.description.toLowerCase().includes(query) ||
+        entry.language.toLowerCase().includes(query)
+      );
+    };
+  }, [search, languageFilter, difficultyFilter, availabilityFilter]);
+
+  const filteredAvailable = CATALOG.filter((c) => c.available && match(c.id));
+  const filteredUpcoming = CATALOG.filter((c) => !c.available && match(c.id));
+  const resultCount = filteredAvailable.length + filteredUpcoming.length;
+
+  function clearFilters() {
+    setSearch('');
+    setLanguageFilter(null);
+    setDifficultyFilter(null);
+    setAvailabilityFilter('all');
+  }
+
+  if (!state) return null;
 
   return (
     <ScrollView
@@ -44,8 +88,86 @@ export default function CoursesScreen() {
         subtitle="Pick a course. Each one tracks its own progress."
       />
 
+      {/* Search and filters */}
+      <NeoCard>
+        <NeoFieldLabel text="Search courses" />
+        <NeoInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Course name, language or topic"
+          autoCapitalize="none"
+        />
+        <NeoFieldLabel text="Language" />
+        <View style={styles.filterRow}>
+          {languages.map((language) => (
+            <NeoButton
+              key={language}
+              label={language.charAt(0).toUpperCase() + language.slice(1)}
+              size="sm"
+              variant={languageFilter === language ? 'primary' : 'secondary'}
+              onPress={() => setLanguageFilter(languageFilter === language ? null : language)}
+            />
+          ))}
+        </View>
+        <NeoFieldLabel text="Difficulty" />
+        <View style={styles.filterRow}>
+          {difficulties.map((difficulty) => (
+            <NeoButton
+              key={difficulty}
+              label={DIFFICULTY_LABELS[difficulty] ?? difficulty}
+              size="sm"
+              variant={difficultyFilter === difficulty ? 'primary' : 'secondary'}
+              onPress={() => setDifficultyFilter(difficultyFilter === difficulty ? null : difficulty)}
+            />
+          ))}
+        </View>
+        <NeoFieldLabel text="Availability" />
+        <View style={styles.filterRow}>
+          {(
+            [
+              { key: 'all', label: 'All' },
+              { key: 'available', label: 'Available' },
+              { key: 'planned', label: 'Coming soon' },
+            ] as const
+          ).map((option) => (
+            <NeoButton
+              key={option.key}
+              label={option.label}
+              size="sm"
+              variant={availabilityFilter === option.key ? 'primary' : 'secondary'}
+              onPress={() => setAvailabilityFilter(option.key)}
+            />
+          ))}
+        </View>
+        <View style={styles.resultRow}>
+          <Chip
+            label={`${resultCount} course${resultCount === 1 ? '' : 's'}${filtersActive ? ' found' : ' in the library'}`}
+            icon="funnel"
+            bg={C.surface}
+          />
+          {filtersActive ? (
+            <NeoButton label="Clear filters" icon="close" size="sm" variant="secondary" onPress={clearFilters} />
+          ) : null}
+        </View>
+      </NeoCard>
+
+      {/* No-match state */}
+      {filtersActive && resultCount === 0 ? (
+        <NeoCard bg={C.lockedBg}>
+          <View style={styles.noMatchBox}>
+            <Ionicons name="search" size={24} color={C.textMuted} />
+            <Text style={styles.noMatchTitle}>No courses match</Text>
+            <Text style={styles.noMatchText}>
+              Nothing matches your search and filters. Try different words or clear
+              the filters to see the full library.
+            </Text>
+            <NeoButton label="Clear filters" icon="close" variant="secondary" onPress={clearFilters} style={{ marginTop: SPACING.md }} />
+          </View>
+        </NeoCard>
+      ) : null}
+
       {/* Available courses */}
-      {available.map((entry) => {
+      {filteredAvailable.map((entry) => {
         const course = getCourse(entry.id);
         const progress = state.courses[entry.id];
         const percent = course && progress ? courseCompletionPercent(course, progress) : 0;
@@ -95,44 +217,48 @@ export default function CoursesScreen() {
       })}
 
       {/* Coming soon */}
-      <SectionTitle
-        title="Coming soon"
-        subtitle="New courses are on the way."
-        style={{ marginTop: SPACING.md }}
-      />
-      <View style={styles.upcomingList}>
-        {upcoming.map((entry) => (
-          <View key={entry.id} style={[styles.upcomingCard, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
-            <View style={styles.upcomingTop}>
-              <View
-                style={[
-                  styles.iconBox,
-                  styles.iconBoxSmall,
-                  { backgroundColor: accents[entry.accent] ?? C.lockedBg, borderColor: C.outline },
-                ]}
-              >
-                <Ionicons name={entry.icon as keyof typeof Ionicons.glyphMap} size={20} color={C.textFaint} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <View style={styles.titleRow}>
-                  <Text style={[styles.courseTitle, styles.upcomingTitle]}>{entry.title}</Text>
-                  <View style={[styles.badge, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-                    <Ionicons name="time" size={12} color={C.textMuted} />
-                    <Text style={[styles.badgeText, { color: C.textMuted }]}>
-                      {entry.statusNote ?? 'Coming soon'}
-                    </Text>
+      {filteredUpcoming.length > 0 ? (
+        <>
+          <SectionTitle
+            title="Coming soon"
+            subtitle="New courses are on the way."
+            style={{ marginTop: SPACING.md }}
+          />
+          <View style={styles.upcomingList}>
+            {filteredUpcoming.map((entry) => (
+              <View key={entry.id} style={[styles.upcomingCard, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
+                <View style={styles.upcomingTop}>
+                  <View
+                    style={[
+                      styles.iconBox,
+                      styles.iconBoxSmall,
+                      { backgroundColor: accents[entry.accent] ?? C.lockedBg, borderColor: C.outline },
+                    ]}
+                  >
+                    <Ionicons name={entry.icon as keyof typeof Ionicons.glyphMap} size={20} color={C.textFaint} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <View style={styles.titleRow}>
+                      <Text style={[styles.courseTitle, styles.upcomingTitle]}>{entry.title}</Text>
+                      <View style={[styles.badge, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+                        <Ionicons name="time" size={12} color={C.textMuted} />
+                        <Text style={[styles.badgeText, { color: C.textMuted }]}>
+                          {entry.statusNote ?? 'Coming soon'}
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={[styles.courseDesc, styles.upcomingDesc]}>{entry.description}</Text>
                   </View>
                 </View>
-                <Text style={[styles.courseDesc, styles.upcomingDesc]}>{entry.description}</Text>
+                <View style={[styles.lockedBar, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+                  <Ionicons name="lock-closed" size={14} color={C.textMuted} />
+                  <Text style={styles.lockedText}>Not available yet</Text>
+                </View>
               </View>
-            </View>
-            <View style={[styles.lockedBar, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-              <Ionicons name="lock-closed" size={14} color={C.textMuted} />
-              <Text style={styles.lockedText}>Not available yet</Text>
-            </View>
+            ))}
           </View>
-        ))}
-      </View>
+        </>
+      ) : null}
 
       <Text style={styles.footnote}>
         Kodumi keeps every course&apos;s progress separate - finishing Python will never mix with
@@ -147,6 +273,40 @@ const makeStyles = (C: Palette) =>
     content: {
       paddingHorizontal: SPACING.lg,
       gap: SPACING.lg,
+    },
+    filterRow: {
+      flexDirection: 'row',
+      gap: SPACING.sm,
+      flexWrap: 'wrap',
+      marginTop: SPACING.sm,
+      marginBottom: SPACING.sm,
+    },
+    resultRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: SPACING.sm,
+      marginTop: SPACING.sm,
+      flexWrap: 'wrap',
+    },
+    noMatchBox: {
+      alignItems: 'center',
+      paddingVertical: SPACING.md,
+    },
+    noMatchTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 16,
+      color: C.navy,
+      marginTop: SPACING.sm,
+    },
+    noMatchText: {
+      fontFamily: FONT.regular,
+      fontSize: 13.5,
+      lineHeight: 19,
+      color: C.textMuted,
+      textAlign: 'center',
+      marginTop: SPACING.sm,
+      paddingHorizontal: SPACING.md,
     },
     courseCard: {
       gap: SPACING.lg,

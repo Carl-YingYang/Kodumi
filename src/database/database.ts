@@ -5,9 +5,14 @@ import { CURRENT_DB_VERSION, MIGRATIONS } from './migrations';
 let instance: SQLite.SQLiteDatabase | null = null;
 
 /**
- * Opens (and migrates) the app database. If the local file is missing or
- * corrupted beyond repair it is recreated from scratch so first-time users
- * and damaged installs always end up with a working database.
+ * Opens (and migrates) the app database.
+ *
+ * DATA-SAFETY RULE: a failed open or migration NEVER deletes or recreates the
+ * database file. Player progress is irreplaceable; deleting the file as a
+ * side effect of a transient error would erase it. Instead the error is
+ * surfaced to the app shell, which shows a recoverable error screen. Local
+ * progress is only ever erased by the explicit, user-confirmed
+ * "Reset all progress" action in Settings.
  */
 export function getDb(): SQLite.SQLiteDatabase {
   if (instance) return instance;
@@ -16,21 +21,9 @@ export function getDb(): SQLite.SQLiteDatabase {
 }
 
 function openAndMigrate(name: string): SQLite.SQLiteDatabase {
-  try {
-    const db = SQLite.openDatabaseSync(name);
-    migrate(db);
-    return db;
-  } catch {
-    // The database file may be corrupted; recreate it from scratch.
-    try {
-      SQLite.deleteDatabaseSync(name);
-    } catch {
-      // Nothing to delete; continue with a fresh file.
-    }
-    const db = SQLite.openDatabaseSync(name);
-    migrate(db);
-    return db;
-  }
+  const db = SQLite.openDatabaseSync(name);
+  migrate(db);
+  return db;
 }
 
 function migrate(db: SQLite.SQLiteDatabase): void {
@@ -39,6 +32,8 @@ function migrate(db: SQLite.SQLiteDatabase): void {
   const current = row?.user_version ?? 0;
   for (const migration of MIGRATIONS) {
     if (migration.version <= current) continue;
+    // Each migration runs in one transaction; a failure aborts that
+    // migration only and leaves earlier versions (and all data) intact.
     db.withTransactionSync(() => {
       for (const statement of migration.statements) {
         db.execSync(statement);
@@ -51,10 +46,17 @@ function migrate(db: SQLite.SQLiteDatabase): void {
   }
 }
 
-/** Test/dev helper: wipes the local database so the next open starts fresh. */
+/**
+ * Explicit, user-confirmed wipe (Settings > Reset all progress). The next
+ * open starts fresh. Never called automatically on errors.
+ */
 export function resetDb(): void {
   if (instance) {
-    instance.closeSync();
+    try {
+      instance.closeSync();
+    } catch {
+      // Already closed; nothing to do.
+    }
     instance = null;
   }
   try {

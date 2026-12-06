@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Modal, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -15,7 +15,10 @@ import { FONT, SPACING, type Palette, type ThemeMode } from "@/constants/theme";
 import { useAudio } from "@/features/audio/AudioProvider";
 import { DAILY_GOAL_DEFAULT_XP } from "@/features/gamification/xp";
 import { useAppState } from "@/state/AppStateProvider";
+import { useAuth } from "@/state/AuthProvider";
 import { useTheme, useThemeColors } from "@/state/ThemeProvider";
+import { signOutPlayer } from "@/service/authService";
+import { flushSyncQueue, getSyncStatus, type SyncStatus } from "@/service/syncService";
 
 const GOAL_OPTIONS = [20, 30, 50, 75, 100];
 
@@ -29,7 +32,7 @@ const MODE_OPTIONS: {
   { value: "system", label: "System", icon: "phone-portrait" },
 ];
 
-/** Settings: appearance, audio preferences, daily goal, progress management, app info. */
+/** Settings: account, appearance, audio, goals, sync and your local data. */
 export default function SettingsScreen() {
   const { state, actions } = useAppState();
   const { prefs, updatePrefs, playSfx } = useAudio();
@@ -37,11 +40,46 @@ export default function SettingsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { show } = useToast();
+  const { user, profile, configured, refresh } = useAuth();
   const [resetVisible, setResetVisible] = useState(false);
   const [replayVisible, setReplayVisible] = useState(false);
+  const [signOutVisible, setSignOutVisible] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [sync, setSync] = useState<SyncStatus | null>(null);
+  const [syncing, setSyncing] = useState(false);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+
+  useEffect(() => {
+    if (!user) return undefined;
+    let cancelled = false;
+    getSyncStatus()
+      .then((status) => {
+        if (!cancelled) setSync(status);
+      })
+      .catch(() => setSync(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [user, state]);
+
+  async function manualSync() {
+    setSyncing(true);
+    await flushSyncQueue();
+    try {
+      setSync(await getSyncStatus());
+    } catch {
+      // Keep previous status.
+    }
+    setSyncing(false);
+  }
+
+  async function handleSignOut() {
+    setSignOutVisible(false);
+    await signOutPlayer();
+    await refresh();
+    show("Signed out. Local progress stays on this device.", "log-out");
+  }
 
   if (!state) return null;
 
@@ -66,8 +104,102 @@ export default function SettingsScreen() {
       </View>
       <SectionTitle
         title="Settings"
-        subtitle="Appearance, audio, goals and your local data."
+        subtitle="Account, appearance, audio, goals and your local data."
       />
+
+      {/* Account (Player cloud identity) */}
+      <NeoCard>
+        <SectionTitle
+          title="Account"
+          subtitle="Connecting enables Games, quests and progress sync."
+          right={
+            user ? (
+              <Chip label={profile?.display_name ?? "Player"} icon="person" bg={C.mint} />
+            ) : (
+              <Chip label="Guest" icon="people" bg={C.yellow} />
+            )
+          }
+        />
+        {user ? (
+          <>
+            <Text style={styles.accountText}>
+              Signed in as {user.email ?? "your Player account"}
+            </Text>
+            <Text style={styles.accountHint}>
+              Progress syncs to your account when online. Learning keeps working
+              offline.
+            </Text>
+            <NeoButton
+              label="Sign out"
+              icon="log-out"
+              variant="secondary"
+              fullWidth
+              onPress={() => setSignOutVisible(true)}
+              style={{ marginTop: SPACING.md }}
+            />
+          </>
+        ) : configured ? (
+          <>
+            <Text style={styles.accountText}>
+              Guest mode: everything lives on this device only.
+            </Text>
+            <View style={styles.accountButtons}>
+              <NeoButton
+                label="Sign in"
+                icon="log-in"
+                onPress={() => router.push("/(auth)/sign-in")}
+                style={{ flex: 1 }}
+              />
+              <NeoButton
+                label="Create account"
+                icon="person-add"
+                variant="secondary"
+                onPress={() => router.push("/(auth)/sign-up")}
+                style={{ flex: 1 }}
+              />
+            </View>
+            <Text style={styles.accountHint}>
+              Creating an account never erases local progress. Existing guest
+              progress stays right where it is.
+            </Text>
+          </>
+        ) : (
+          <Text style={styles.accountHint}>
+            Cloud features are not configured on this device. Kodumi stays fully
+            functional offline.
+          </Text>
+        )}
+      </NeoCard>
+
+      {/* Sync status (signed-in only) */}
+      {user ? (
+        <NeoCard>
+          <SectionTitle
+            title="Progress sync"
+            subtitle="Finished lessons and exams upload automatically."
+            right={
+              sync && sync.pending > 0 ? (
+                <Chip label={`${sync.pending} pending`} icon="albums" bg={C.yellow} />
+              ) : (
+                <Chip label="Up to date" icon="checkmark" bg={C.mint} />
+              )
+            }
+          />
+          <View style={styles.syncRow}>
+            <Text style={styles.accountText}>
+              Last sync: {sync?.lastSyncAt ? new Date(sync.lastSyncAt).toLocaleString() : "Never"}
+            </Text>
+            <NeoButton
+              label={syncing ? "Syncing..." : "Sync now"}
+              icon="cloud-upload"
+              size="sm"
+              variant="secondary"
+              disabled={syncing}
+              onPress={manualSync}
+            />
+          </View>
+        </NeoCard>
+      ) : null}
 
       {/* Appearance */}
       <NeoCard>
@@ -292,8 +424,8 @@ export default function SettingsScreen() {
         />
         <Text style={styles.dataHint}>
           Resetting erases XP, streaks, completed lessons, exam attempts,
-          test-out records and achievements. Audio settings, appearance and your
-          companion stay. This cannot be undone.
+          test-out records, achievements and pending sync items. Audio settings,
+          appearance and your companion stay. This cannot be undone.
         </Text>
         <NeoButton
           label={busy ? "Resetting..." : "Reset all progress"}
@@ -316,7 +448,7 @@ export default function SettingsScreen() {
           <View style={styles.aboutRow}>
             <Ionicons name="cloud-offline" size={15} color={C.primary} />
             <Text style={styles.aboutText}>
-              100% offline: no accounts, no tracking, no network
+              Offline-first: full learning works offline, cloud sync is optional
             </Text>
           </View>
           <View style={styles.aboutRow}>
@@ -346,6 +478,20 @@ export default function SettingsScreen() {
           onFinish={() => setReplayVisible(false)}
         />
       </Modal>
+
+      {/* Sign-out confirmation (never deletes local progress) */}
+      <ConfirmDialog
+        visible={signOutVisible}
+        title="Sign out?"
+        message="Your progress stays safe on this device. Signing back in restores your cloud connection and syncs any offline progress."
+        confirmLabel="Sign out"
+        cancelLabel="Stay signed in"
+        destructive
+        onConfirm={() => {
+          void handleSignOut();
+        }}
+        onCancel={() => setSignOutVisible(false)}
+      />
 
       <ConfirmDialog
         visible={resetVisible}
@@ -379,6 +525,31 @@ const makeStyles = (C: Palette) =>
     headerRow: {
       flexDirection: "row",
       alignItems: "center",
+    },
+    accountText: {
+      fontFamily: FONT.bold,
+      fontSize: 13.5,
+      color: C.navy,
+      marginTop: SPACING.md,
+    },
+    accountHint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      lineHeight: 17,
+      color: C.textMuted,
+      marginTop: SPACING.md,
+    },
+    accountButtons: {
+      flexDirection: "row",
+      gap: SPACING.sm,
+      marginTop: SPACING.md,
+    },
+    syncRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      gap: SPACING.md,
+      marginTop: SPACING.md,
     },
     modeRow: {
       flexDirection: "row",

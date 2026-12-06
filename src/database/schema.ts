@@ -154,3 +154,35 @@ export const V2_STATEMENTS = [
   `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_sfx_volume', '0.6')`,
   `INSERT OR IGNORE INTO settings (key, value) VALUES ('audio_master_muted', '0')`,
 ];
+
+// ---------------------------------------------------------------------------
+// Version 3: cloud sync groundwork. Stable client event ids on submitted
+// attempts (idempotency keys that survive retries) plus a durable outbox
+// queue. Existing rows are preserved; the new columns stay NULL until the
+// attempt is submitted, then receive one permanent id.
+// ---------------------------------------------------------------------------
+export const V3_STATEMENTS = [
+  `ALTER TABLE lesson_attempts ADD COLUMN client_event_id TEXT`,
+  `ALTER TABLE exam_attempts ADD COLUMN client_event_id TEXT`,
+
+  `CREATE UNIQUE INDEX IF NOT EXISTS lesson_attempts_client_event_idx
+     ON lesson_attempts (client_event_id) WHERE client_event_id IS NOT NULL`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS exam_attempts_client_event_idx
+     ON exam_attempts (client_event_id) WHERE client_event_id IS NOT NULL`,
+
+  `CREATE TABLE IF NOT EXISTS sync_outbox (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      event_type TEXT NOT NULL CHECK (event_type IN ('lesson_attempt', 'exam_attempt')),
+      payload TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'synced', 'error')),
+      attempts INTEGER NOT NULL DEFAULT 0,
+      last_error TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`,
+
+  `CREATE INDEX IF NOT EXISTS sync_outbox_status_idx ON sync_outbox (status, id)`,
+
+  // Cloud sync bookkeeping (user-visible timestamps live in settings too).
+  `INSERT OR IGNORE INTO settings (key, value) VALUES ('last_sync_at', '')`,
+];

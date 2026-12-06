@@ -10,6 +10,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="home" />
       <Tabs.Screen name="courses" />
+      <Tabs.Screen name="gamemaster" />
       <Tabs.Screen name="progress" />
       <Tabs.Screen name="companions" />
     </Tabs>

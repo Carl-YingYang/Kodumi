@@ -12,6 +12,7 @@ import {
 } from "@/types";
 import { addDays, lastNDays, localDateStr } from "@/utils/date";
 import { getDb } from "./database";
+import { makeEventId } from "@/utils/eventId";
 
 const PERMANENT_PYTHON_COURSE = "python-foundations";
 
@@ -571,6 +572,14 @@ export async function finishLessonAttempt(
       attemptId,
     ],
   );
+
+  // Submitted runs enter the cloud sync outbox with one permanent event id.
+  // Cloud sync is never blocking and never affects the local result.
+  if (data.submitted > 0) {
+    await ensureAttemptEventId("lesson_attempt", attemptId);
+    await enqueueSyncEvent("lesson_attempt", attemptId);
+    notifySyncHook();
+  }
 }
 
 /** Records how many of the lesson's mistakes were later fixed (no XP impact). */
@@ -682,6 +691,11 @@ export async function finishExamAttempt(
       attemptId,
     ],
   );
+
+  // Every finished exam run is queued for cloud sync with a stable event id.
+  await ensureAttemptEventId("exam_attempt", attemptId);
+  await enqueueSyncEvent("exam_attempt", attemptId);
+  notifySyncHook();
 }
 
 /** All submitted attempts for one exam id (for review history). */
@@ -787,6 +801,7 @@ export async function resetAllProgress(): Promise<void> {
     await db.runAsync("DELETE FROM exam_attempts");
     await db.runAsync("DELETE FROM test_out_records");
     await db.runAsync("DELETE FROM active_sessions");
+    await db.runAsync("DELETE FROM sync_outbox");
     await db.runAsync(
       "UPDATE profile SET total_xp = 0, streak = 0, last_learn_date = NULL, daily_goal_xp = 30, last_course_id = NULL, last_lesson_id = NULL WHERE id = 1",
     );
@@ -794,4 +809,202 @@ export async function resetAllProgress(): Promise<void> {
       "UPDATE course_progress SET xp = 0, time_spent_sec = 0, last_activity_at = NULL",
     );
   });
+}
+
+// ---------------------------------------------------------------------------
+// Cloud sync: durable outbox + stable client event ids
+// ---------------------------------------------------------------------------
+// Submitted lesson/exam attempts get one permanent client_event_id and an
+// outbox row. The sync service (src/service/syncService.ts) drains the
+// queue; the cloud deduplicates on (student_id, client_event_id) so retries
+// can never duplicate attempts, XP or assignment submissions.
+
+/** Hook set by the sync service so attempts can trigger a non-blocking flush. */
+let syncHook: (() => void) | null = null;
+
+export function setSyncHook(fn: (() => void) | null): void {
+  syncHook = fn;
+}
+
+function notifySyncHook(): void {
+  try {
+    syncHook?.();
+  } catch {
+    // Sync must never break the learning flow.
+  }
+}
+
+interface OutboxRow {
+  id: number;
+  event_type: string;
+  payload: string;
+  status: string;
+  attempts: number;
+  last_error: string | null;
+}
+
+/** Assigns a stable client_event_id once and returns it. */
+async function ensureAttemptEventId(
+  kind: 'lesson_attempt' | 'exam_attempt',
+  attemptId: number,
+): Promise<string | null> {
+  const db = getDb();
+  const table = kind === 'lesson_attempt' ? 'lesson_attempts' : 'exam_attempts';
+  const row = await db.getFirstAsync<{ client_event_id: string | null }>(
+    `SELECT client_event_id FROM ${table} WHERE id = ?`,
+    [attemptId],
+  );
+  if (!row) return null; // row vanished (reset) - nothing to sync
+  if (row.client_event_id) return row.client_event_id;
+
+  const eventId = makeEventId();
+  await db.runAsync(
+    `UPDATE ${table} SET client_event_id = ? WHERE id = ? AND client_event_id IS NULL`,
+    [eventId, attemptId],
+  );
+  const stored = await db.getFirstAsync<{ client_event_id: string | null }>(
+    `SELECT client_event_id FROM ${table} WHERE id = ?`,
+    [attemptId],
+  );
+  return stored?.client_event_id ?? eventId;
+}
+
+async function enqueueSyncEvent(eventType: 'lesson_attempt' | 'exam_attempt', attemptId: number): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    `INSERT INTO sync_outbox (event_type, payload) VALUES (?, ?)`,
+    [eventType, JSON.stringify({ attemptId })],
+  );
+}
+
+export async function pendingSyncCount(): Promise<number> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ n: number }>(
+    `SELECT COUNT(*) as n FROM sync_outbox WHERE status = 'pending'`,
+  );
+  return row?.n ?? 0;
+}
+
+/** Oldest pending + errored events, bounded per flush cycle. */
+export async function pendingSyncEvents(limit = 100): Promise<OutboxRow[]> {
+  const db = getDb();
+  return db.getAllAsync<OutboxRow>(
+    `SELECT id, event_type, payload, status, attempts, last_error
+     FROM sync_outbox
+     WHERE status IN ('pending', 'error')
+     ORDER BY id ASC
+     LIMIT ?`,
+    [limit],
+  );
+}
+
+export async function markSyncEventsSynced(ids: number[]): Promise<void> {
+  if (ids.length === 0) return;
+  const db = getDb();
+  await db.withTransactionAsync(async () => {
+    for (const id of ids) {
+      await db.runAsync(
+        `UPDATE sync_outbox SET status = 'synced', updated_at = CURRENT_TIMESTAMP, last_error = NULL WHERE id = ?`,
+        [id],
+      );
+    }
+  });
+}
+
+export async function markSyncEventsFailed(ids: number[], error: string): Promise<void> {
+  if (ids.length === 0) return;
+  const db = getDb();
+  for (const id of ids) {
+    await db.runAsync(
+      `UPDATE sync_outbox
+       SET attempts = attempts + 1, last_error = ?, updated_at = CURRENT_TIMESTAMP,
+           status = CASE WHEN attempts + 1 >= 8 THEN 'error' ELSE 'pending' END
+       WHERE id = ?`,
+      [error.slice(0, 300), id],
+    );
+  }
+}
+
+/** Manual retry: returns errored events to the pending queue. */
+export async function retryErroredSyncEvents(): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    `UPDATE sync_outbox SET status = 'pending', updated_at = CURRENT_TIMESTAMP WHERE status = 'error'`,
+  );
+}
+
+/** Housekeeping: drop acknowledged events (they live in the cloud now). */
+export async function clearSyncedSyncEvents(): Promise<void> {
+  const db = getDb();
+  await db.runAsync(`DELETE FROM sync_outbox WHERE status = 'synced'`);
+}
+
+export async function getLastSyncAt(): Promise<string | null> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ value: string }>(
+    `SELECT value FROM settings WHERE key = 'last_sync_at'`,
+  );
+  return row?.value ? row.value : null;
+}
+
+export async function setLastSyncAt(iso: string): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    `INSERT INTO settings (key, value) VALUES ('last_sync_at', ?)
+     ON CONFLICT (key) DO UPDATE SET value = excluded.value`,
+    [iso],
+  );
+}
+
+/** Full local lesson attempt row for building the cloud payload. */
+export async function getLessonAttemptById(attemptId: number) {
+  const db = getDb();
+  return db.getFirstAsync<{
+    id: number;
+    client_event_id: string | null;
+    course_id: string;
+    lesson_id: string;
+    started_at: string;
+    finished_at: string | null;
+    duration_sec: number;
+    submitted: number;
+    first_correct: number;
+    total: number;
+    accuracy: number;
+    xp_earned: number;
+    mistakes_json: string;
+    corrected: number;
+  }>(
+    `SELECT id, client_event_id, course_id, lesson_id, started_at, finished_at,
+            duration_sec, submitted, first_correct, total, accuracy, xp_earned,
+            mistakes_json, corrected
+     FROM lesson_attempts WHERE id = ?`,
+    [attemptId],
+  );
+}
+
+/** Full local exam attempt row for building the cloud payload. */
+export async function getExamAttemptById(attemptId: number) {
+  const db = getDb();
+  return db.getFirstAsync<{
+    id: number;
+    client_event_id: string | null;
+    course_id: string;
+    exam_id: string;
+    kind: string;
+    seed: string;
+    question_ids: string;
+    started_at: string;
+    finished_at: string | null;
+    duration_sec: number;
+    answers: string;
+    score: number;
+    passed: number;
+    submitted: number;
+  }>(
+    `SELECT id, client_event_id, course_id, exam_id, kind, seed, question_ids,
+            started_at, finished_at, duration_sec, answers, score, passed, submitted
+     FROM exam_attempts WHERE id = ?`,
+    [attemptId],
+  );
 }

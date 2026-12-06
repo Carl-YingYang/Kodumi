@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack, DefaultTheme, ThemeProvider as ExpoThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import {
   Nunito_400Regular,
@@ -13,16 +13,25 @@ import {
 import { JetBrainsMono_400Regular, JetBrainsMono_700Bold } from '@expo-google-fonts/jetbrains-mono';
 
 import { AppStateProvider, useAppState } from '@/state/AppStateProvider';
+import { AuthProvider } from '@/state/AuthProvider';
 import { AudioProvider } from '@/features/audio/AudioProvider';
 import { ThemeProvider, useTheme } from '@/state/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoCard } from '@/components/ui/primitives';
+import { startSyncService } from '@/service/syncService';
+import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 
 SplashScreen.preventAutoHideAsync();
 
-function InitErrorView({ message, onRetry }: { message: string; onRetry: () => void }) {
+/**
+ * Recoverable init error screen. A failed open/migration NEVER deletes the
+ * database automatically - the Player chooses between a safe retry and an
+ * explicit, confirmed reset as a last resort.
+ */
+function InitErrorView({ message, onRetry, onReset }: { message: string; onRetry: () => void; onReset: () => void }) {
   const { colors: C } = useTheme();
+  const [resetVisible, setResetVisible] = useState(false);
   return (
     <View style={{ flex: 1, backgroundColor: C.background, justifyContent: 'center', padding: 24 }}>
       <NeoCard>
@@ -30,13 +39,34 @@ function InitErrorView({ message, onRetry }: { message: string; onRetry: () => v
           Something went wrong
         </Text>
         <Text style={{ fontFamily: 'Nunito_400Regular', fontSize: 14, color: C.textMuted, marginTop: 8 }}>
-          Local progress data could not be opened. Resetting it will erase progress but restore the app.
+          Your local progress data could not be opened right now. Your progress is safe -
+          try again first. Resetting is only a last resort and erases local progress.
         </Text>
         <Text style={{ fontFamily: 'JetBrainsMono_400Regular', fontSize: 11, color: C.textFaint, marginTop: 8 }}>
           {message}
         </Text>
-        <NeoButton label="Reset local data" icon="refresh" onPress={onRetry} style={{ marginTop: 16 }} />
+        <NeoButton label="Try again" icon="refresh" onPress={onRetry} style={{ marginTop: 16 }} />
+        <NeoButton
+          label="Reset local data"
+          icon="trash"
+          variant="coral"
+          onPress={() => setResetVisible(true)}
+          style={{ marginTop: 12 }}
+        />
       </NeoCard>
+      <ConfirmDialog
+        visible={resetVisible}
+        title="Reset local data?"
+        message="This erases all progress on this device (XP, lessons, exams, achievements). Only continue if retrying did not help."
+        confirmLabel="Erase everything"
+        cancelLabel="Keep my progress"
+        destructive
+        onConfirm={() => {
+          setResetVisible(false);
+          onReset();
+        }}
+        onCancel={() => setResetVisible(false)}
+      />
     </View>
   );
 }
@@ -59,6 +89,13 @@ function RootNavigator() {
     }
   }, [fontsLoaded, ready]);
 
+  // Offline-first sync engine: foreground triggers + post-attempt hook.
+  useEffect(() => {
+    if (ready) {
+      startSyncService();
+    }
+  }, [ready]);
+
   const navTheme = {
     ...DefaultTheme,
     colors: {
@@ -73,7 +110,13 @@ function RootNavigator() {
   };
 
   if (error) {
-    return <InitErrorView message={error} onRetry={() => actions.retryInit()} />;
+    return (
+      <InitErrorView
+        message={error}
+        onRetry={() => actions.retryOpen()}
+        onReset={() => actions.resetProgress()}
+      />
+    );
   }
 
   if (!fontsLoaded || !ready) {
@@ -96,6 +139,10 @@ function RootNavigator() {
         <Stack.Screen name="lesson/[courseId]/[lessonId]" />
         <Stack.Screen name="exam/[examId]" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="game/[gameId]" />
+        <Stack.Screen name="(auth)/sign-in" />
+        <Stack.Screen name="(auth)/sign-up" />
+        <Stack.Screen name="(auth)/forgot-password" />
       </Stack>
     </ExpoThemeProvider>
   );
@@ -106,9 +153,11 @@ export default function RootLayout() {
     <ThemeProvider>
       <AudioProvider>
         <AppStateProvider>
-          <ToastProvider>
-            <RootNavigator />
-          </ToastProvider>
+          <AuthProvider>
+            <ToastProvider>
+              <RootNavigator />
+            </ToastProvider>
+          </AuthProvider>
         </AppStateProvider>
       </AudioProvider>
     </ThemeProvider>

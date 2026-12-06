@@ -104,6 +104,9 @@ interface AppActions {
   completeTutorial(): Promise<void>;
   resetProgress(): Promise<void>;
   refresh(): Promise<void>;
+  /** Safe retry: re-opens the database without deleting anything. */
+  retryOpen(): Promise<void>;
+  /** Last resort behind a confirmation: wipe + reopen (explicit reset only). */
   retryInit(): Promise<void>;
 }
 
@@ -384,6 +387,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       completeTutorial,
       resetProgress,
       refresh,
+      retryOpen: async () => {
+        setReady(false);
+        await init();
+      },
       retryInit: async () => {
         setReady(false);
         resetDb();

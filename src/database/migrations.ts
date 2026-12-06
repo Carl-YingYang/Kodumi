@@ -1,4 +1,4 @@
-import { SEED_STATEMENTS, TABLES, V2_STATEMENTS } from './schema';
+import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS } from './schema';
 
 export interface Migration {
   version: number;
@@ -16,6 +16,9 @@ export interface Migration {
  *     attempts, test-out records, active session persistence and audio
  *     preferences. All v1 rows are preserved and backfilled to the permanent
  *     `python-foundations` course id.
+ * v3: cloud sync groundwork - stable client event ids on lesson/exam attempts
+ *     (idempotency keys) and the durable sync_outbox queue. Existing progress
+ *     rows are untouched; new columns stay NULL until an attempt is submitted.
  */
 export const MIGRATIONS: Migration[] = [
   {
@@ -34,6 +37,10 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 2,
     statements: V2_STATEMENTS,
+  },
+  {
+    version: 3,
+    statements: V3_STATEMENTS,
   },
 ];
 
