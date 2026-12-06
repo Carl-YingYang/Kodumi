@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, LogOut, Map, Moon, Sun, UserRound, Users } from 'lucide-react';
+import { ClipboardList, Gamepad2, LayoutDashboard, LogOut, Map, Moon, Sun, UserRound, Users } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 import { useThemeMode } from '../state/ThemeMode';
 
@@ -12,8 +12,10 @@ type Props = {
 
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/students', label: 'Students', icon: Users, end: false },
+  { to: '/games', label: 'Games', icon: Gamepad2, end: false },
+  { to: '/players', label: 'Players', icon: Users, end: false },
   { to: '/courses', label: 'Courses', icon: Map, end: false },
+  { to: '/assignments', label: 'Assignments', icon: ClipboardList, end: false },
   { to: '/account', label: 'Account', icon: UserRound, end: false },
 ] as const;
 
@@ -69,7 +71,7 @@ export default function Layout({ session, children }: Props) {
       </header>
       <main className="content">{children}</main>
       <footer className="footer">
-        <span>Kodumi Game Master Dashboard - web control center of the Kodumi Student App learning world.</span>
+        <span>Kodumi Game Master Dashboard - the web control center of the Kodumi learning world.</span>
       </footer>
     </div>
   );

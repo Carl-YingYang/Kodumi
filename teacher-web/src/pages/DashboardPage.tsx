@@ -3,13 +3,16 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   BarChart3,
+  CirclePlay,
   ClipboardList,
+  Gamepad2,
   GraduationCap,
   Map as MapIcon,
   Target,
   Users,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
+import { countDistinctActivePlayers } from '../lib/api';
 import {
   AvatarTile,
   Chip,
@@ -26,7 +29,10 @@ import { EXAM_KIND_LABELS, formatDate, formatPercent } from '../theme';
 import type { ExamAttemptWithStudent, LessonAttemptWithStudent } from '../types';
 
 type Stats = {
-  students: number;
+  games: number;
+  activeGames: number;
+  players: number;
+  publishedAssignments: number;
   lessonAttempts: number;
   examAttempts: number;
   /** Overall average accuracy over submitted lesson runs (null when no data). */
@@ -47,7 +53,10 @@ type CourseAverage = {
  */
 export default function DashboardPage() {
   const [stats, setStats] = useState<Stats>({
-    students: 0,
+    games: 0,
+    activeGames: 0,
+    players: 0,
+    publishedAssignments: 0,
     lessonAttempts: 0,
     examAttempts: 0,
     averageAccuracy: null,
@@ -69,12 +78,26 @@ export default function DashboardPage() {
         setLoading(true);
         setError(null);
 
-        const [{ count: studentCount }, { count: lessonCount }, { count: examCount }] =
-          await Promise.all([
-            supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student'),
-            supabase.from('lesson_attempts').select('id', { count: 'exact', head: true }),
-            supabase.from('exam_attempts').select('id', { count: 'exact', head: true }),
-          ]);
+        // Game management totals (RLS returns owned rows only).
+        const [gameCount, activeGameCount, publishedCount, playerCount] = await Promise.all([
+          supabase.from('games').select('id', { count: 'exact', head: true }),
+          supabase.from('games').select('id', { count: 'exact', head: true }).eq('status', 'active'),
+          supabase
+            .from('game_assignments')
+            .select('id', { count: 'exact', head: true })
+            .eq('status', 'published'),
+          countDistinctActivePlayers(),
+        ]);
+
+        const [{ count: lessonCount }, { count: examCount }] = await Promise.all([
+          supabase.from('lesson_attempts').select('id', { count: 'exact', head: true }),
+          supabase.from('exam_attempts').select('id', { count: 'exact', head: true }),
+        ]);
+        if (gameCount.error) throw gameCount.error;
+        if (activeGameCount.error) throw activeGameCount.error;
+        if (publishedCount.error) throw publishedCount.error;
+        if (lessonCount === null) throw new Error('Could not count lesson attempts.');
+        if (examCount === null) throw new Error('Could not count exam attempts.');
 
         // Accuracy is only meaningful for submitted runs.
         const { data: accuracyRows, error: accuracyError } = await supabase
@@ -89,7 +112,7 @@ export default function DashboardPage() {
           .order('title');
         if (courseError) throw courseError;
 
-        // Recent student activity: latest lesson runs with the student name
+        // Recent Player activity: latest lesson runs with the player name
         // resolved through the foreign key to profiles.
         const { data: lessonRows, error: lessonError } = await supabase
           .from('lesson_attempts')
@@ -121,7 +144,10 @@ export default function DashboardPage() {
         const totalRuns = (accuracyRows ?? []).length;
 
         setStats({
-          students: studentCount ?? 0,
+          games: gameCount.count ?? 0,
+          activeGames: activeGameCount.count ?? 0,
+          players: playerCount,
+          publishedAssignments: publishedCount.count ?? 0,
           lessonAttempts: lessonCount ?? 0,
           examAttempts: examCount ?? 0,
           averageAccuracy: totalRuns === 0 ? null : totalSum / totalRuns,
@@ -160,7 +186,7 @@ export default function DashboardPage() {
       <PageHeader
         kicker="Game Master Control Center"
         title="Overview"
-        subtitle="The current state of your Kodumi learning world, synced from the Student App."
+        subtitle="The current state of your Kodumi learning world, synced from the mobile app."
         right={
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setReloadTick((t) => t + 1)} disabled={loading}>
             <Activity size={14} aria-hidden="true" />
@@ -180,7 +206,13 @@ export default function DashboardPage() {
       {!loading && !error ? (
         <>
           <div className="stat-grid">
-            <StatTile label="Total students" value={String(stats.students)} icon={Users} bg="blue" />
+            <StatTile label="Total games" value={String(stats.games)} icon={Gamepad2} bg="blue" />
+            <StatTile label="Active games" value={String(stats.activeGames)} icon={CirclePlay} bg="mint" iconColor="success" />
+            <StatTile label="Players" value={String(stats.players)} icon={Users} bg="lavender" />
+            <StatTile label="Published assignments" value={String(stats.publishedAssignments)} icon={ClipboardList} bg="yellow" />
+          </div>
+
+          <div className="stat-grid">
             <StatTile label="Lesson attempts" value={String(stats.lessonAttempts)} icon={MapIcon} bg="lavender" />
             <StatTile label="Exam attempts" value={String(stats.examAttempts)} icon={ClipboardList} bg="yellow" />
             <StatTile
@@ -192,21 +224,22 @@ export default function DashboardPage() {
             />
           </div>
           <p className="footnote">
-            Accuracy covers submitted lesson runs only. Cards stay empty instead of
-            showing placeholder numbers when no data exists yet.
+            The Players count is the number of distinct Players with an active membership in
+            at least one of your Games. Accuracy covers submitted lesson runs only. Cards stay
+            at 0 or "--" instead of placeholder numbers when no data exists yet.
           </p>
 
           <NeoCard>
             <SectionTitle
               title="Course performance"
-              subtitle="Average lesson accuracy per course across all students."
+              subtitle="Average lesson accuracy per course across all Players."
               right={<Chip label={`${averages.length} course${averages.length === 1 ? '' : 's'}`} icon={BarChart3} bg="surface" />}
             />
             <div style={{ marginTop: 14 }}>
               {averages.length === 0 ? (
                 <EmptyState
                   title="No submitted lesson runs yet."
-                  note="Course performance appears automatically once students sync their first finished lesson."
+                  note="Course performance appears automatically once Players sync their first finished lesson."
                 />
               ) : (
                 <div className="stack" style={{ gap: 14 }}>
@@ -231,21 +264,21 @@ export default function DashboardPage() {
 
           <NeoCard>
             <SectionTitle
-              title="Recent student activity"
-              subtitle="The latest lesson runs synced from the Student App."
+              title="Recent Player activity"
+              subtitle="The latest lesson runs synced from the mobile app."
             />
             <div className="activity-list" style={{ marginTop: 10 }}>
               {recentLessons.length === 0 ? (
                 <EmptyState
                   title="No lesson activity yet."
-                  note="As soon as students finish lessons with the cloud sync enabled, their runs appear here."
+                  note="As soon as Players finish lessons with the cloud sync enabled, their runs appear here."
                 />
               ) : (
                 recentLessons.map((attempt) => (
-                  <Link key={attempt.id} to={`/students/${attempt.student_id}`} className="activity-item">
+                  <Link key={attempt.id} to={`/players/${attempt.student_id}`} className="activity-item">
                     <AvatarTile name={attempt.student?.display_name} />
                     <span className="activity-item-text">
-                      <span className="activity-name">{attempt.student?.display_name ?? 'Student'}</span>
+                      <span className="activity-name">{attempt.student?.display_name ?? 'Player'}</span>
                       <span className="activity-meta">
                         {titleFor(attempt.course_id)}
                         <span className="code-chip">{attempt.lesson_id}</span>
@@ -277,10 +310,10 @@ export default function DashboardPage() {
                 />
               ) : (
                 recentExams.map((exam) => (
-                  <Link key={exam.id} to={`/students/${exam.student_id}`} className="activity-item">
+                  <Link key={exam.id} to={`/players/${exam.student_id}`} className="activity-item">
                     <AvatarTile name={exam.student?.display_name} />
                     <span className="activity-item-text">
-                      <span className="activity-name">{exam.student?.display_name ?? 'Student'}</span>
+                      <span className="activity-name">{exam.student?.display_name ?? 'Player'}</span>
                       <span className="activity-meta">
                         {titleFor(exam.course_id)}
                         <Chip

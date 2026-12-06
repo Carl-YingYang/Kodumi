@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Search, Users } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
+import { fetchActiveMemberIds, listGameSummaries, type GameSummary } from '../lib/api';
 import {
   AvatarTile,
   EmptyState,
@@ -18,13 +19,17 @@ type Row = Profile & { lesson_runs: number; exam_runs: number };
 const PAGE_SIZE = 10;
 
 /**
- * Game roster / player management interface. Search runs server-side
+ * Game roster / Player management interface. Search runs server-side
  * (PostgREST ilike under RLS) with debounce; attempt volumes are counted for
- * the current page only, so the roster stays fast as it grows.
+ * the current page only, so the roster stays fast as it grows. A Game filter
+ * narrows the list to active members of that Game (member ids are fetched
+ * first, then the profiles query is scoped with `.in('id', ids)`).
  */
-export default function StudentsPage() {
+export default function PlayersPage() {
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
+  const [gameFilter, setGameFilter] = useState('');
+  const [games, setGames] = useState<GameSummary[]>([]);
   const [page, setPage] = useState(0);
   const [rows, setRows] = useState<Row[]>([]);
   const [total, setTotal] = useState(0);
@@ -41,6 +46,27 @@ export default function StudentsPage() {
     return () => clearTimeout(timer);
   }, [queryInput]);
 
+  // Owned games for the filter select (RLS returns owned rows only).
+  useEffect(() => {
+    let cancelled = false;
+    listGameSummaries()
+      .then((rows_) => {
+        if (!cancelled) setGames(rows_);
+      })
+      .catch(() => {
+        // The filter select simply stays empty; the roster itself still works.
+        if (!cancelled) setGames([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadTick]);
+
+  // Switching the Game filter restarts at page 0.
+  useEffect(() => {
+    setPage(0);
+  }, [gameFilter]);
+
   const load = useCallback(async () => {
     const supabase = getSupabase();
     const trimmed = query.trim();
@@ -50,12 +76,28 @@ export default function StudentsPage() {
       setLoading(true);
       setError(null);
 
+      // Game filter: member ids first, then scope profiles with .in().
+      let memberIds: string[] | null = null;
+      if (gameFilter) {
+        memberIds = await fetchActiveMemberIds(gameFilter);
+        if (memberIds.length === 0) {
+          setTotal(0);
+          setRows([]);
+          setLoading(false);
+          return;
+        }
+      }
+
       let countQuery = supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'student');
       let pageQuery = supabase
         .from('profiles')
         .select('*')
         .eq('role', 'student')
         .order('display_name', { ascending: true });
+      if (memberIds) {
+        countQuery = countQuery.in('id', memberIds);
+        pageQuery = pageQuery.in('id', memberIds);
+      }
       if (pattern) {
         countQuery = countQuery.ilike('display_name', pattern);
         pageQuery = pageQuery.ilike('display_name', pattern);
@@ -68,7 +110,7 @@ export default function StudentsPage() {
       ]);
       if (profilesError) throw profilesError;
 
-      // Per-student attempt volumes for exactly this page's students.
+      // Per-Player attempt volumes for exactly this page's Players.
       const lessonCounts = new Map<string, number>();
       const examCounts = new Map<string, number>();
       const ids = (profiles ?? []).map((profile) => profile.id);
@@ -98,19 +140,14 @@ export default function StudentsPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, query]);
+  }, [page, query, gameFilter]);
 
   useEffect(() => {
-    let cancelled = false;
-    void load().then(() => {
-      if (cancelled) return;
-    });
-    return () => {
-      cancelled = true;
-    };
+    void load();
   }, [load, reloadTick]);
 
   const trimmed = query.trim();
+  const filterName = games.find((game) => game.id === gameFilter)?.name ?? null;
   const from = total === 0 ? 0 : page * PAGE_SIZE + 1;
   const to = Math.min(total, (page + 1) * PAGE_SIZE);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -119,8 +156,8 @@ export default function StudentsPage() {
     <div className="stack">
       <PageHeader
         kicker="Game roster"
-        title="Students"
-        subtitle="Every player in your learning world, with their activity at a glance."
+        title="Players"
+        subtitle="Every Player in your learning world, with their activity at a glance."
       />
 
       <NeoCard>
@@ -129,14 +166,29 @@ export default function StudentsPage() {
             <Search size={15} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Search by student name"
+              placeholder="Search by player name"
               value={queryInput}
               onChange={(e) => setQueryInput(e.target.value)}
-              aria-label="Search students by name"
+              aria-label="Search players by name"
             />
           </span>
+          <span>
+            <select
+              value={gameFilter}
+              onChange={(e) => setGameFilter(e.target.value)}
+              aria-label="Filter Players by Game"
+            >
+              <option value="">All Games</option>
+              {games.map((game) => (
+                <option key={game.id} value={game.id}>
+                  {game.name}
+                </option>
+              ))}
+            </select>
+          </span>
           <span className="muted" style={{ fontSize: 13 }}>
-            {total} student{total === 1 ? '' : 's'}
+            {total} player{total === 1 ? '' : 's'}
+            {filterName ? ` in ${filterName}` : ''}
             {trimmed ? ` matching "${trimmed}"` : ''}
           </span>
         </div>
@@ -150,12 +202,16 @@ export default function StudentsPage() {
             {rows.length === 0 ? (
               <EmptyState
                 icon={Users}
-                mascot={trimmed ? undefined : '/companions/moss.png'}
-                title={trimmed ? `No students match "${trimmed}".` : 'No students have joined yet.'}
+                mascot={trimmed || gameFilter ? undefined : '/companions/moss.png'}
+                title={
+                  trimmed || gameFilter
+                    ? 'No Players match your filters.'
+                    : 'No Players have joined yet.'
+                }
                 note={
-                  trimmed
-                    ? 'Try a different name; matching is case-insensitive.'
-                    : 'Accounts created in the Student App appear here automatically. Make sure the app has the Supabase environment configured.'
+                  trimmed || gameFilter
+                    ? 'Try a different name or Game; matching is case-insensitive.'
+                    : 'Player accounts are created in the mobile app. Share a join code from one of your Games to bring Players in.'
                 }
               />
             ) : (
@@ -164,7 +220,7 @@ export default function StudentsPage() {
                   <table className="table-cards">
                     <thead>
                       <tr>
-                        <th scope="col">Student</th>
+                        <th scope="col">Player</th>
                         <th scope="col">Joined</th>
                         <th scope="col">Lesson runs</th>
                         <th scope="col">Exam attempts</th>
@@ -174,7 +230,7 @@ export default function StudentsPage() {
                     <tbody>
                       {rows.map((row) => (
                         <tr key={row.id}>
-                          <td data-label="Student">
+                          <td data-label="Player">
                             <span className="cell-name">
                               <AvatarTile name={row.display_name} />
                               <span className="cell-name-text">{row.display_name}</span>
@@ -184,7 +240,7 @@ export default function StudentsPage() {
                           <td data-label="Lesson runs">{row.lesson_runs}</td>
                           <td data-label="Exam attempts">{row.exam_runs}</td>
                           <td data-label="" className="no-label cell-actions">
-                            <Link className="btn btn-secondary btn-sm" to={`/students/${row.id}`}>
+                            <Link className="btn btn-secondary btn-sm" to={`/players/${row.id}`}>
                               View
                             </Link>
                           </td>

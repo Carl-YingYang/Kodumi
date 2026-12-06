@@ -5,11 +5,13 @@ import {
   ClipboardList,
   Clock,
   Flame,
+  Gamepad2,
   Map as MapIcon,
   Target,
   Zap,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
+import { GAME_STATUS_LABELS, TARGET_LABELS, listPlayerGames, listSubmissionsForPlayer } from '../lib/api';
 import {
   AvatarTile,
   Chip,
@@ -30,20 +32,31 @@ import {
   formatPercent,
 } from '../theme';
 import type { ExamAttempt, LessonAttempt, Profile } from '../types';
+import type { PlayerGameMembership, SubmissionWithAssignment } from '../types';
+
+/** True only when a due date exists and the submission finished after it. */
+function isLate(submission: SubmissionWithAssignment): boolean {
+  const dueAt = submission.assignment?.due_at;
+  if (!dueAt) return false;
+  return new Date(submission.completed_at).getTime() > new Date(dueAt).getTime();
+}
 
 /**
- * Per-student learning profile: real counts, real accuracy, real mistakes.
- * XP, time and accuracy aggregates are computed from the recent runs kept in
- * the cloud (limit 50) and labeled accordingly - nothing is invented, and no
- * character levels or ranks are shown because the database does not store them.
+ * Per-Player learning profile: real counts, real accuracy, real mistakes, the
+ * Games this Player belongs to and their assignment submissions. XP, time and
+ * accuracy aggregates are computed from the recent runs kept in the cloud
+ * (limit 50) and labeled accordingly - nothing is invented, and no character
+ * levels or ranks are shown because the database does not store them.
  */
-export default function StudentDetailPage() {
+export default function PlayerDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [student, setStudent] = useState<Profile | null>(null);
+  const [player, setPlayer] = useState<Profile | null>(null);
   const [lessons, setLessons] = useState<LessonAttempt[]>([]);
   const [exams, setExams] = useState<ExamAttempt[]>([]);
   const [lessonTotal, setLessonTotal] = useState(0);
   const [examTotal, setExamTotal] = useState(0);
+  const [memberships, setMemberships] = useState<PlayerGameMembership[]>([]);
+  const [submissions, setSubmissions] = useState<SubmissionWithAssignment[]>([]);
   const [courseTitles, setCourseTitles] = useState<Map<string, string>>(new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -51,6 +64,8 @@ export default function StudentDetailPage() {
 
   useEffect(() => {
     if (!id) return;
+    // Captured after the guard so load() sees a plain string id.
+    const playerId = id;
     let cancelled = false;
     const supabase = getSupabase();
 
@@ -85,20 +100,23 @@ export default function StudentDetailPage() {
         if (lessonError) throw lessonError;
         if (examError) throw examError;
 
-        const { data: courseRows, error: courseError } = await supabase
-          .from('courses')
-          .select('id, title')
-          .order('title');
-        if (courseError) throw courseError;
+        const [membershipRows, submissionRows, courseRows] = await Promise.all([
+          listPlayerGames(playerId),
+          listSubmissionsForPlayer(playerId),
+          supabase.from('courses').select('id, title').order('title'),
+        ]);
+        if (courseRows.error) throw courseRows.error;
 
         if (cancelled) return;
-        setStudent(profile as Profile);
+        setPlayer(profile as Profile);
         setLessons((lessonRows as LessonAttempt[]) ?? []);
         setExams((examRows as ExamAttempt[]) ?? []);
         setLessonTotal(lessonCount ?? 0);
         setExamTotal(examCount ?? 0);
+        setMemberships(membershipRows);
+        setSubmissions(submissionRows);
         setCourseTitles(
-          new Map((courseRows ?? []).map((course) => [course.id, course.title as string])),
+          new Map(((courseRows.data as { id: string; title: string }[]) ?? []).map((course) => [course.id, course.title])),
         );
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err));
@@ -131,10 +149,10 @@ export default function StudentDetailPage() {
     );
   }
 
-  if (!student) {
+  if (!player) {
     return (
       <div className="stack">
-        <EmptyState title="Student not found." note="The profile may have been removed from the learning world." />
+        <EmptyState title="Player not found." note="The profile may have been removed from the learning world." />
       </div>
     );
   }
@@ -175,7 +193,7 @@ export default function StudentDetailPage() {
   return (
     <div className="stack">
       <p>
-        <Link to="/students" className="btn btn-ghost btn-sm">
+        <Link to="/players" className="btn btn-ghost btn-sm">
           <ChevronLeft size={14} aria-hidden="true" />
           Back to roster
         </Link>
@@ -183,10 +201,10 @@ export default function StudentDetailPage() {
 
       <NeoCard bg="lavender">
         <div className="cell-name" style={{ gap: 16 }}>
-          <AvatarTile name={student.display_name} size="lg" />
+          <AvatarTile name={player.display_name} size="lg" />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h1 className="page-title">{student.display_name}</h1>
-            <p className="page-subtitle">Joined the learning world on {formatDate(student.created_at)}</p>
+            <h1 className="page-title">{player.display_name}</h1>
+            <p className="page-subtitle">Joined the learning world on {formatDate(player.created_at)}</p>
             <div className="meta-row" style={{ marginTop: 8 }}>
               <Chip label={`${lessonTotal} lesson run${lessonTotal === 1 ? '' : 's'}`} bg="surface" />
               <Chip label={`${examTotal} exam attempt${examTotal === 1 ? '' : 's'}`} bg="surface" />
@@ -214,12 +232,122 @@ export default function StudentDetailPage() {
       </p>
 
       <NeoCard>
-        <SectionTitle title="Course activity" subtitle="Where this student spends learning time." />
+        <SectionTitle title="Games" subtitle="This Player's active memberships in your Games." />
+        <div style={{ marginTop: 10 }}>
+          {memberships.length === 0 ? (
+            <EmptyState
+              icon={Gamepad2}
+              title="This Player has not joined any of your Games yet."
+              note="They can join with a join code from a Game's Join Code tab."
+            />
+          ) : (
+            <div className="table-wrap">
+              <table className="table-cards">
+                <thead>
+                  <tr>
+                    <th scope="col">Game</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Joined</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {memberships.map((membership) => (
+                    <tr key={membership.id}>
+                      <td data-label="Game">
+                        <Link className="cell-name-text" to={`/games/${membership.game_id}`}>
+                          {membership.game?.name ?? membership.game_id}
+                        </Link>
+                      </td>
+                      <td data-label="Status">
+                        <Chip
+                          className={`status-${membership.game?.status ?? 'draft'}`}
+                          bg="surface"
+                          label={membership.game ? GAME_STATUS_LABELS[membership.game.status] : 'Unknown'}
+                        />
+                      </td>
+                      <td data-label="Joined">{formatDate(membership.joined_at)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle
+          title="Assignment submissions"
+          subtitle="Completed assignments, newest first. Submissions come from synced attempts."
+        />
+        <div style={{ marginTop: 10 }}>
+          {submissions.length === 0 ? (
+            <EmptyState
+              icon={ClipboardList}
+              title="No assignment submissions yet."
+              note="Submissions appear here once the Player completes published assignments in the mobile app."
+            />
+          ) : (
+            <div className="table-wrap">
+              <table className="table-cards">
+                <thead>
+                  <tr>
+                    <th scope="col">Assignment</th>
+                    <th scope="col">Course</th>
+                    <th scope="col">Completed</th>
+                    <th scope="col">Timing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {submissions.map((submission) => (
+                    <tr key={submission.id}>
+                      <td data-label="Assignment">
+                        <span className="cell-name-text">
+                          {submission.assignment?.title ?? submission.assignment_id}
+                        </span>
+                      </td>
+                      <td data-label="Course">
+                        {submission.assignment
+                          ? titleFor(submission.assignment.course_id)
+                          : '-'}
+                        {submission.assignment ? (
+                          <span className="faint" style={{ marginLeft: 8, fontSize: 12 }}>
+                            {TARGET_LABELS[submission.assignment.target_type]}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td data-label="Completed">{formatDateTime(submission.completed_at)}</td>
+                      <td data-label="Timing">
+                        {submission.assignment?.due_at ? (
+                          <Chip
+                            className={isLate(submission) ? 'status-late' : 'status-completed'}
+                            bg="surface"
+                            label={isLate(submission) ? 'Late' : 'On time'}
+                          />
+                        ) : (
+                          <span className="faint" style={{ fontSize: 12 }}>No due date</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+        <p className="faint" style={{ fontSize: 12, marginTop: 8 }}>
+          "Late" is shown only when the assignment has a due date and the submission finished
+          after it. The latest 50 submissions are listed.
+        </p>
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle title="Course activity" subtitle="Where this Player spends learning time." />
         <div style={{ marginTop: 14 }}>
           {courseActivity.length === 0 ? (
             <EmptyState
               title="No finished lesson runs yet."
-              note="Once the student completes lessons with cloud sync on, per-course accuracy appears here."
+              note="Once the Player completes lessons with cloud sync on, per-course accuracy appears here."
             />
           ) : (
             <div className="stack" style={{ gap: 14 }}>
@@ -245,7 +373,7 @@ export default function StudentDetailPage() {
       <NeoCard>
         <SectionTitle
           title="Mistake hotspots"
-          subtitle="Questions this student missed most across recent runs."
+          subtitle="Questions this Player missed most across recent runs."
           right={<Chip label="Recent runs" bg="surface" />}
         />
         <div style={{ marginTop: 14 }}>

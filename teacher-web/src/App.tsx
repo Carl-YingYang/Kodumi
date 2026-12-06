@@ -4,10 +4,16 @@ import type { Session } from '@supabase/supabase-js';
 import { getSupabase, isSupabaseConfigured } from './lib/supabase';
 import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
+import SignUpPage from './pages/SignUpPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
-import StudentsPage from './pages/StudentsPage';
-import StudentDetailPage from './pages/StudentDetailPage';
+import GamesPage from './pages/GamesPage';
+import GameDetailPage from './pages/GameDetailPage';
+import PlayersPage from './pages/PlayersPage';
+import PlayerDetailPage from './pages/PlayerDetailPage';
 import CoursesPage from './pages/CoursesPage';
+import AssignmentsPage from './pages/AssignmentsPage';
 import AccountPage from './pages/AccountPage';
 
 type AccessState = 'idle' | 'checking' | 'ok' | 'rejected';
@@ -15,7 +21,7 @@ type AccessState = 'idle' | 'checking' | 'ok' | 'rejected';
 /**
  * Routing + auth/authorization gate for the Game Master Dashboard.
  *
- * Security model (Phase 1 requirements, unchanged):
+ * Security model (unchanged):
  * - A valid authenticated account is required (Supabase Auth).
  * - Trusted Game Master authorization: once a session exists, the app
  *   verifies the caller's profile role server-side (the profiles table,
@@ -24,10 +30,15 @@ type AccessState = 'idle' | 'checking' | 'ok' | 'rejected';
  *   back to the login screen. Fail closed on verification errors too.
  * - The real security boundary stays in RLS (`is_teacher()` policies) on the
  *   backend; this gate only prevents rendering the shell.
- * - No self-registration anywhere in this app.
+ * - Sign-up runs through the register-game-master Edge Function (bootstrap or
+ *   invite code required), so /signup, /forgot and /reset are reachable
+ *   without a session. /reset always mounts its own page: it shows the reset
+ *   form when a recovery session exists and a "link not active" state when
+ *   none does, regardless of the gate.
  *
- * Visible product identity says "Game Master" everywhere; internal database
- * role identifiers keep the legacy 'teacher' value for compatibility.
+ * Visible product identity says "Game Master" and "Player" everywhere;
+ * internal database role identifiers keep the legacy 'teacher' value for
+ * compatibility.
  */
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -76,7 +87,7 @@ export default function App() {
           setAuthError(
             role === null
               ? 'Could not verify Game Master access. Please try again.'
-              : 'This account does not have Game Master access. Students sign in from the mobile app.',
+              : 'This account does not have Game Master access. Players sign in from the mobile app.',
           );
           setAccess('rejected');
           void supabase.auth.signOut();
@@ -102,7 +113,7 @@ export default function App() {
             then restart the dev server or rebuild.
           </p>
           <p className="muted">
-            Credentials come from the shared Supabase project used by the Student App
+            Credentials come from the shared Supabase project used by the Kodumi mobile app
             (Project Settings &gt; API). Only the public anon key belongs here.
           </p>
         </section>
@@ -122,7 +133,22 @@ export default function App() {
     );
   }
 
-  if (session && access !== 'ok') {
+  if (!session) {
+    // Not signed in: the public auth screens are reachable (sign-up with
+    // bootstrap/invite code, forgot password, password reset). They carry
+    // their own focused shells, like gates before the dashboard.
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage initialError={authError} />} />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/forgot" element={<ForgotPasswordPage />} />
+        <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    );
+  }
+
+  if (access !== 'ok') {
     // A session exists but the Game Master role check has not approved it yet
     // (idle -> checking, or rejected while sign-out is in flight). No routes
     // are mounted during verification: nothing is revealed and deep links
@@ -138,28 +164,32 @@ export default function App() {
     );
   }
 
-  if (!session) {
-    // Not signed in: only the login screen is reachable. It carries its own
-    // focused shell like a gate before the dashboard.
-    return (
-      <Routes>
-        <Route path="/login" element={<LoginPage initialError={authError} />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    );
-  }
-
   return (
-    <Layout session={session}>
-      <Routes>
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/students" element={<StudentsPage />} />
-        <Route path="/students/:id" element={<StudentDetailPage />} />
-        <Route path="/courses" element={<CoursesPage />} />
-        <Route path="/account" element={<AccountPage session={session} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Layout>
+    <Routes>
+      {/* /reset is public even with a session: it renders its own state
+          (reset form when a recovery session exists, guidance otherwise). */}
+      <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+      <Route
+        path="*"
+        element={
+          <Layout session={session}>
+            <Routes>
+              <Route path="/login" element={<Navigate to="/" replace />} />
+              <Route path="/signup" element={<Navigate to="/" replace />} />
+              <Route path="/forgot" element={<Navigate to="/" replace />} />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/games" element={<GamesPage />} />
+              <Route path="/games/:id" element={<GameDetailPage />} />
+              <Route path="/players" element={<PlayersPage />} />
+              <Route path="/players/:id" element={<PlayerDetailPage />} />
+              <Route path="/courses" element={<CoursesPage />} />
+              <Route path="/assignments" element={<AssignmentsPage />} />
+              <Route path="/account" element={<AccountPage session={session} />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Layout>
+        }
+      />
+    </Routes>
   );
 }

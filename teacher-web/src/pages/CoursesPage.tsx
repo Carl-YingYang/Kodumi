@@ -7,8 +7,10 @@ import {
   Database,
   Dumbbell,
   FileCode,
+  Filter,
   Lock,
   Map as MapIcon,
+  Search,
   Terminal,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
@@ -55,8 +57,10 @@ function accentLabel(accent: AccentName): string {
   }
 }
 
+type AvailabilityFilter = 'all' | 'available' | 'planned';
+
 /**
- * Course catalog overview using the same card language as the Student App
+ * Course catalog overview using the same card language as the mobile app
  * course library: accent surfaces from data/courses/catalog.json, difficulty
  * and language chips, lesson counts and availability badges.
  * Display only - no course management actions exist in the product yet.
@@ -66,6 +70,12 @@ export default function CoursesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
+
+  // Client-side filters (the catalog is small and read-only).
+  const [queryInput, setQueryInput] = useState('');
+  const [languageFilter, setLanguageFilter] = useState('');
+  const [difficultyFilter, setDifficultyFilter] = useState('');
+  const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>('all');
 
   useEffect(() => {
     let cancelled = false;
@@ -94,15 +104,88 @@ export default function CoursesPage() {
     };
   }, [reloadTick]);
 
-  const available = courses.filter((course) => course.is_available);
-  const planned = courses.filter((course) => !course.is_available);
+  const query = queryInput.trim().toLowerCase();
+  const languages = Array.from(new Set(courses.map((course) => course.language))).sort();
+  const difficulties = Array.from(new Set(courses.map((course) => course.difficulty))).sort();
+
+  const filtered = courses.filter((course) => {
+    if (languageFilter && course.language !== languageFilter) return false;
+    if (difficultyFilter && course.difficulty !== difficultyFilter) return false;
+    if (availabilityFilter === 'available' && !course.is_available) return false;
+    if (availabilityFilter === 'planned' && course.is_available) return false;
+    if (query) {
+      const haystack = `${course.title} ${course.description}`.toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
+  });
+
+  const available = filtered.filter((course) => course.is_available);
+  const planned = filtered.filter((course) => !course.is_available);
+  const filtersActive =
+    query !== '' ||
+    languageFilter !== '' ||
+    difficultyFilter !== '' ||
+    availabilityFilter !== 'all';
+
+  function clearFilters() {
+    setQueryInput('');
+    setLanguageFilter('');
+    setDifficultyFilter('');
+    setAvailabilityFilter('all');
+  }
+
+  function renderCourseCard(course: Course, isAvailableCourse: boolean) {
+    const Icon = iconForLanguage(course.language);
+    const accent = courseAccent(course.id);
+    return (
+      <article key={course.id} className={`neo-card course-card ${ACCENT_CLASS[accent]}`}>
+        <div className="course-top">
+          <span className="course-icon">
+            <Icon size={isAvailableCourse ? 26 : 20} aria-hidden="true" style={isAvailableCourse ? undefined : { color: 'var(--text-faint)' }} />
+          </span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="course-title-row">
+              <h2 className={`course-title${isAvailableCourse ? '' : ' muted'}`}>{course.title}</h2>
+              {isAvailableCourse ? (
+                <span className="badge">
+                  <Check size={12} aria-hidden="true" style={{ color: 'var(--success)' }} />
+                  Available
+                </span>
+              ) : (
+                <span className="badge badge-planned">
+                  <Clock size={12} aria-hidden="true" />
+                  Planned
+                </span>
+              )}
+            </div>
+            <p className="course-desc">{course.description}</p>
+          </div>
+        </div>
+        <div className="meta-row">
+          <span className="lang-badge" style={{ background: 'var(--surface)' }}>
+            {course.language}
+          </span>
+          <Chip label={course.difficulty} icon={Dumbbell} bg="surface" />
+          <Chip label={`${course.lesson_count} lessons`} icon={BookOpen} bg="surface" />
+          <Chip label={accentLabel(accent)} bg="surface" />
+        </div>
+        {isAvailableCourse ? null : (
+          <div className="locked-bar">
+            <Lock size={14} aria-hidden="true" />
+            Not available yet
+          </div>
+        )}
+      </article>
+    );
+  }
 
   return (
     <div className="stack">
       <PageHeader
         kicker="Learning world map"
         title="Courses"
-        subtitle="The course catalog mirrored from the Student App bundle."
+        subtitle="The course catalog mirrored from the mobile app bundle."
       />
 
       {loading ? (
@@ -120,95 +203,110 @@ export default function CoursesPage() {
               <EmptyState
                 icon={MapIcon}
                 title="No courses in the database yet."
-                note="Apply the backend seed first: supabase/seed.sql (see supabase/README.md). The catalog then mirrors the Student App bundle."
+                note="Apply the backend seed first: supabase/seed.sql (see supabase/README.md). The catalog then mirrors the mobile app bundle."
               />
             </NeoCard>
           ) : (
             <>
-              <SectionTitle
-                title="Available worlds"
-                subtitle="Courses students can play right now."
-                right={<Chip label={`${available.length} available`} bg="mint" />}
-              />
-              {available.length === 0 ? (
-                <EmptyState title="No available courses seeded yet." />
-              ) : (
-                <div className="course-grid">
-                  {available.map((course) => {
-                    const Icon = iconForLanguage(course.language);
-                    const accent = courseAccent(course.id);
-                    return (
-                      <article key={course.id} className={`neo-card course-card ${ACCENT_CLASS[accent]}`}>
-                        <div className="course-top">
-                          <span className="course-icon">
-                            <Icon size={26} aria-hidden="true" />
-                          </span>
-                          <div style={{ flex: 1, minWidth: 0 }}>
-                            <div className="course-title-row">
-                              <h2 className="course-title">{course.title}</h2>
-                              <span className="badge">
-                                <Check size={12} aria-hidden="true" style={{ color: 'var(--success)' }} />
-                                Available
-                              </span>
-                            </div>
-                            <p className="course-desc">{course.description}</p>
-                          </div>
-                        </div>
-                        <div className="meta-row">
-                          <span className="lang-badge" style={{ background: 'var(--surface)' }}>
-                            {course.language}
-                          </span>
-                          <Chip label={course.difficulty} icon={Dumbbell} bg="surface" />
-                          <Chip label={`${course.lesson_count} lessons`} icon={BookOpen} bg="surface" />
-                          <Chip label={accentLabel(accent)} bg="surface" />
-                        </div>
-                      </article>
-                    );
-                  })}
+              <NeoCard>
+                <div className="filters-row">
+                  <span className="search-wrap">
+                    <Search size={15} aria-hidden="true" />
+                    <input
+                      type="search"
+                      placeholder="Search by title or description"
+                      value={queryInput}
+                      onChange={(e) => setQueryInput(e.target.value)}
+                      aria-label="Search courses by title or description"
+                    />
+                  </span>
+                  <span>
+                    <select
+                      value={languageFilter}
+                      onChange={(e) => setLanguageFilter(e.target.value)}
+                      aria-label="Filter by language"
+                    >
+                      <option value="">All languages</option>
+                      {languages.map((language) => (
+                        <option key={language} value={language}>
+                          {language}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                  <span>
+                    <select
+                      value={difficultyFilter}
+                      onChange={(e) => setDifficultyFilter(e.target.value)}
+                      aria-label="Filter by difficulty"
+                    >
+                      <option value="">All difficulties</option>
+                      {difficulties.map((difficulty) => (
+                        <option key={difficulty} value={difficulty}>
+                          {difficulty}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                  <span>
+                    <select
+                      value={availabilityFilter}
+                      onChange={(e) => setAvailabilityFilter(e.target.value as AvailabilityFilter)}
+                      aria-label="Filter by availability"
+                    >
+                      <option value="all">All courses</option>
+                      <option value="available">Available</option>
+                      <option value="planned">Planned</option>
+                    </select>
+                  </span>
+                  <Chip label={`${filtered.length} of ${courses.length} course${courses.length === 1 ? '' : 's'}`} icon={Filter} bg="surface" />
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={clearFilters} disabled={!filtersActive}>
+                    Clear filters
+                  </button>
                 </div>
-              )}
+              </NeoCard>
 
-              {planned.length > 0 ? (
+              {filtered.length === 0 ? (
+                <NeoCard>
+                  <EmptyState
+                    icon={Filter}
+                    title="No courses match your filters."
+                    note="Try a different search term or clear the filters."
+                    centered
+                  />
+                </NeoCard>
+              ) : (
                 <>
                   <SectionTitle
-                    title="Coming soon"
-                    subtitle="New worlds are on the way."
-                    right={<Chip label={`${planned.length} planned`} bg="surface" />}
+                    title="Available worlds"
+                    subtitle="Courses Players can play right now."
+                    right={<Chip label={`${available.length} available`} bg="mint" />}
                   />
-                  <div className="course-grid">
-                    {planned.map((course) => {
-                      const Icon = iconForLanguage(course.language);
-                      const accent = courseAccent(course.id);
-                      return (
-                        <article key={course.id} className={`neo-card course-card ${ACCENT_CLASS[accent]}`}>
-                          <div className="course-top">
-                            <span className="course-icon">
-                              <Icon size={20} aria-hidden="true" style={{ color: 'var(--text-faint)' }} />
-                            </span>
-                            <div style={{ flex: 1, minWidth: 0 }}>
-                              <div className="course-title-row">
-                                <h2 className="course-title muted">{course.title}</h2>
-                                <span className="badge badge-planned">
-                                  <Clock size={12} aria-hidden="true" />
-                                  Planned
-                                </span>
-                              </div>
-                              <p className="course-desc">{course.description}</p>
-                            </div>
-                          </div>
-                          <div className="locked-bar">
-                            <Lock size={14} aria-hidden="true" />
-                            Not available yet
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
+                  {available.length === 0 ? (
+                    <EmptyState title="No available courses match the current filters." />
+                  ) : (
+                    <div className="course-grid">
+                      {available.map((course) => renderCourseCard(course, true))}
+                    </div>
+                  )}
+
+                  {planned.length > 0 ? (
+                    <>
+                      <SectionTitle
+                        title="Coming soon"
+                        subtitle="New worlds are on the way."
+                        right={<Chip label={`${planned.length} planned`} bg="surface" />}
+                      />
+                      <div className="course-grid">
+                        {planned.map((course) => renderCourseCard(course, false))}
+                      </div>
+                    </>
+                  ) : null}
                 </>
-              ) : null}
+              )}
 
               <p className="footnote">
-                Catalog metadata mirrors the Student App bundle. Run
+                Catalog metadata mirrors the mobile app bundle. Run
                 <code> supabase/seed.sql </code>
                 to populate or refresh these rows - the dashboard never edits courses.
               </p>

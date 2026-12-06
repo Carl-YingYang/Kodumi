@@ -66,3 +66,110 @@ export type LessonAttemptWithStudent = LessonAttempt & {
 export type ExamAttemptWithStudent = ExamAttempt & {
   student?: { display_name: string } | null;
 };
+
+// ---------------------------------------------------------------------------
+// Games + assignments contract (supabase/migrations/00002). Column names and
+// enum values mirror the backend exactly; join_code is deliberately absent
+// because no client select can read it (codes come from RPCs only).
+// ---------------------------------------------------------------------------
+
+export type GameStatus = 'draft' | 'active' | 'paused' | 'archived';
+
+export type Game = {
+  id: string;
+  owner_id: string;
+  name: string;
+  description: string;
+  status: GameStatus;
+  max_players: number | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type GameMemberRow = {
+  id: string;
+  game_id: string;
+  player_id: string;
+  status: 'active' | 'removed';
+  joined_at: string;
+  left_at: string | null;
+};
+
+export type TargetType = 'lesson' | 'module_exam' | 'course_exam';
+
+export type AssignmentStatus = 'draft' | 'published' | 'archived';
+
+export type GameAssignment = {
+  id: string;
+  game_id: string;
+  course_id: string;
+  target_type: TargetType;
+  target_id: string;
+  title: string;
+  instructions: string;
+  status: AssignmentStatus;
+  start_at: string | null;
+  due_at: string | null;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type AssignmentSubmission = {
+  id: string;
+  assignment_id: string;
+  student_id: string;
+  status: 'completed';
+  source_type: 'lesson' | 'exam';
+  source_attempt_id: string | null;
+  completed_at: string;
+};
+
+export type GameMasterInvite = {
+  id: string;
+  code: string;
+  created_by: string;
+  email: string | null;
+  max_uses: number;
+  use_count: number;
+  expires_at: string;
+  used_by: string | null;
+  used_at: string | null;
+  created_at: string;
+};
+
+// ---------------------------------------------------------------------------
+// PostgREST embedding shapes used by the new pages.
+// ---------------------------------------------------------------------------
+
+/** game_members embed: `player:profiles(display_name)`. */
+export type GameMemberWithPlayer = GameMemberRow & {
+  player?: { display_name: string } | null;
+};
+
+/** game_members embed for a Player profile: `game:games(id, name, status)`. */
+export type PlayerGameMembership = GameMemberRow & {
+  game?: { id: string; name: string; status: GameStatus } | null;
+};
+
+/** game_courses embed: `course:courses(id, title)`. */
+export type GameCourseRow = {
+  game_id: string;
+  course_id: string;
+  course?: { id: string; title: string } | null;
+};
+
+/** game_assignments embed: `game:games(id, name)`. */
+export type AssignmentWithGame = GameAssignment & {
+  game?: { id: string; name: string } | null;
+};
+
+/** assignment_submissions embed: `assignment:game_assignments(...)`. */
+export type SubmissionWithAssignment = AssignmentSubmission & {
+  assignment?: {
+    title: string;
+    course_id: string;
+    target_type: TargetType;
+    due_at: string | null;
+  } | null;
+};

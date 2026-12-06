@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { LogIn } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 
@@ -16,9 +16,9 @@ type Props = {
  *
  * The App-level gate verifies the caller's profile role after sign-in (fail
  * closed) and re-renders this page with a message when access is denied.
- * There is no self-registration here; Game Master accounts are provisioned
- * by the project owner in Supabase. Backend authorization is enforced by
- * RLS (`is_teacher()`) regardless of what this UI shows.
+ * New Game Masters register through the /signup page (bootstrap or invite
+ * code required). Backend authorization is enforced by RLS (`is_teacher()`)
+ * regardless of what this UI shows.
  */
 export default function LoginPage({ initialError = null }: Props) {
   const navigate = useNavigate();
@@ -59,7 +59,7 @@ export default function LoginPage({ initialError = null }: Props) {
             <p className="login-title">Kodumi Game Master Dashboard</p>
             <p className="login-copy">
               Your web control center for the Kodumi learning world: rosters, lesson
-              runs and exam results from the Student App.
+              runs and exam results from the mobile app.
             </p>
           </div>
         </section>
@@ -101,9 +101,18 @@ export default function LoginPage({ initialError = null }: Props) {
               {busy ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
+          <div className="login-links">
+            <Link to="/signup" className="btn btn-secondary btn-block">
+              Create Game Master Account
+            </Link>
+            <Link to="/forgot" className="login-forgot">
+              Forgot password?
+            </Link>
+          </div>
           <p className="login-note">
-            Game Master accounts are provisioned by the project owner in Supabase.
-            Student accounts sign in from the mobile app only.
+            The first Game Master registers with a one-time bootstrap code;
+            additional Game Masters need an invite code from an existing Game
+            Master. Players always sign in from the mobile app.
           </p>
         </section>
       </div>

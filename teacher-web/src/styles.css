@@ -1446,3 +1446,538 @@ input::placeholder {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --------------------------------------------------------------------------- */
+/* Game management additions: selects, filters, forms, modals, tabs, join      */
+/* code panel, status chips, invites, assignment cards. Tokens only.           */
+/* --------------------------------------------------------------------------- */
+
+select,
+textarea {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2.5px solid var(--outline);
+  border-radius: 14px;
+  padding: 11px 14px;
+  min-height: 44px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 88px;
+  line-height: 1.45;
+}
+
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--on-fill);
+}
+
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+/* Filters row (wrapping selects / inputs / chip buttons) */
+.filters-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filters-row .search-wrap {
+  min-width: 200px;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.chip-btn:hover {
+  background: var(--accent-blue);
+  color: var(--ink);
+}
+
+.chip-btn.active {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-2);
+}
+
+.chip-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Two-column form grid (stacks on small screens) */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field > label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.form-field .helper {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+
+.form-span-2 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modal overlay + neo modal card */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(11, 16, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card-sm {
+  max-width: 460px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-card {
+    max-height: calc(100vh - 20px);
+  }
+}
+
+/* Detail tabs (horizontal bar, scrolls on small screens) */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  flex-shrink: 0;
+  border: 2.5px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.tab-btn:hover {
+  background: var(--accent-blue);
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-3);
+}
+
+/* Join code panel (mono letters + copy) */
+.join-code-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.join-code-value {
+  font-family: var(--font-mono);
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: var(--code-bg);
+  border: 2.5px solid var(--outline);
+  border-radius: 16px;
+  padding: 18px 24px;
+  box-shadow: var(--neo-shadow-4);
+  color: var(--ink);
+  word-break: break-all;
+  max-width: 100%;
+}
+
+.join-code-meta {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Status chips (draft/published/archived/active/paused/late/invites) */
+.status-draft {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.status-active,
+.status-published,
+.status-completed {
+  background: var(--mint);
+}
+
+.status-paused {
+  background: var(--yellow);
+}
+
+.status-archived {
+  background: var(--locked-bg);
+  color: var(--text-muted);
+}
+
+.status-late {
+  background: var(--coral);
+}
+
+.status-expired {
+  background: var(--coral);
+  color: var(--danger);
+}
+
+.status-used {
+  background: var(--locked-bg);
+  color: var(--text-muted);
+}
+
+.status-pending {
+  background: var(--accent-blue);
+}
+
+/* Assignment + generic row cards */
+.row-card {
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assignment-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.assignment-title {
+  font-weight: 800;
+  font-size: 15.5px;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.assignment-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assignment-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assignment-note {
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.due-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Roster rows (Game detail roster tab) */
+.roster-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--locked-bg);
+}
+
+.roster-row:last-child {
+  border-bottom: none;
+}
+
+.roster-main {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roster-name {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.roster-meta {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.roster-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  background: var(--coral);
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+
+/* Invite list rows */
+.invite-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--locked-bg);
+}
+
+.invite-row:last-child {
+  border-bottom: none;
+}
+
+.invite-main {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invite-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Course checkbox tiles (create game / attach course) */
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.check-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px 12px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.check-tile input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.check-tile.checked {
+  background: var(--accent-blue);
+  box-shadow: var(--neo-shadow-2);
+}
+
+/* Success flash (mirrors .error-box but mint) */
+.success-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--mint);
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--success);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.success-text {
+  flex: 1;
+  min-width: 160px;
+}
+
+/* Auth pages (signup / forgot / reset reuse the login shell) */
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+}
+
+.login-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.login-forgot {
+  text-align: center;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary);
+}
+
+/* Game cards reuse .course-grid; card body helpers */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-title {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.game-desc {
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.danger-zone {
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--coral);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .assignment-actions,
+  .assignment-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
