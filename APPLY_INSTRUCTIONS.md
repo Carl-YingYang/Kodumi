@@ -58,35 +58,54 @@ folder — always confirm against the linked project before deploying.
 created by `00004`. `00004` must exist on the hosted database before
 `00005` runs. Never apply `00005` on its own.
 
-`supabase db push` applies pending migrations in filename order (`00004`,
-then `00005`). Verify with a dry run first:
+**CLI v3 target flag — `--remote` is REQUIRED.** In the current Supabase
+CLI, database commands default to the LOCAL stack: running
+`supabase migration list` or `supabase db push` without `--remote`
+inspects and migrates the local `supabase start` database — never the
+linked hosted project. Every database command below therefore passes
+`--remote` (the dry run additionally passes `--dry-run`). Omitting the
+flag does not error out — it silently targets the wrong database, which
+is why it is spelled out on every line.
+
+Prerequisites (one-time login + linking; nothing is applied here):
 
 ```bash
 supabase login
 supabase link --project-ref <your-project-ref>
+```
 
-# 1. Compare local migration files against the hosted migration history.
-#    Expected: 00004 and 00005 listed as local-only (not yet on remote).
-supabase migration list
+Final deployment sequence:
+
+```bash
+# 1. List migrations ON THE HOSTED project (local files vs remote history).
+#    Expected: 00004 and 00005 local-only (not yet on the remote).
+npx supabase migration list --remote
 
 # 2. DRY RUN - prints the deployment plan only. Nothing is executed and
 #    nothing on the hosted database changes.
-#    Expected output: 00004_custom_courses.sql and
-#    00005_game_discovery_upgrade_analytics.sql, in that order.
 npx supabase db push --dry-run --remote
+```
 
-# 3. ACTUAL DEPLOYMENT - executes the pending migrations on the hosted
-#    database, in filename order. Run it only after the dry run above
-#    shows exactly 00004 and 00005 as the planned migrations.
-supabase db push
+3. **Inspect and verify** the dry-run plan: it must list EXACTLY
+   `00004_custom_courses.sql` and
+   `00005_game_discovery_upgrade_analytics.sql`, in that order — nothing
+   else. If anything differs, stop.
 
-# 4. Confirm both migrations now appear as applied on the remote.
-supabase migration list
+4. **Only after explicit user approval**, execute the deployment:
+
+```bash
+# 4. ACTUAL DEPLOYMENT - executes the pending migrations on the hosted
+#    database, in filename order (00004, then 00005).
+npx supabase db push --remote
+
+# 5. Verify again on the hosted project: both migrations now applied.
+npx supabase migration list --remote
 ```
 
 **Dry run vs deployment:** `--dry-run` only prints what WOULD be applied
-(no SQL is executed). `supabase db push` actually applies the migrations.
-Always run step 2 and read its output before step 3.
+(no SQL is executed). `npx supabase db push --remote` actually applies
+the migrations on the hosted project. Always run steps 1–3 and read the
+dry-run output before approving step 4.
 
 Dashboard SQL editor fallback (only when the CLI is unavailable): paste and
 run `00004_custom_courses.sql` FIRST, then

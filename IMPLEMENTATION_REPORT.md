@@ -474,10 +474,13 @@ Updated for this phase (hosted status verified by dry-run: 00001–00003
 applied; 00004 and 00005 PENDING):
 
 1. Verify and apply the PENDING migrations on the hosted project, in
-   filename order: `npx supabase db push --dry-run --remote` first, then
-   `supabase db push` (applies 00004, then 00005). 00005 must never run
-   before 00004 — it reads `public.game_custom_courses`. See
-   APPLY_INSTRUCTIONS step 2 for the full verification flow.
+   filename order: `npx supabase migration list --remote` first, then
+   `npx supabase db push --dry-run --remote` (plan only), and — only after
+   explicit user approval — `npx supabase db push --remote` (applies 00004,
+   then 00005). `--remote` is REQUIRED: without it the CLI v3 defaults to
+   the LOCAL database. 00005 must never run before 00004 — it reads
+   `public.game_custom_courses`. See APPLY_INSTRUCTIONS step 2 for the full
+   verification flow.
 2. Deploy functions: register-game-master, save-custom-course,
    teacher-summary. (`complete-game-master-setup` was removed this phase;
    delete the hosted copy if present.)
@@ -724,7 +727,10 @@ NOT executed here (cannot be, honestly):
 
 See `APPLY_INSTRUCTIONS.md` (rewritten). Short version:
 1. Pull the branch; `cd teacher-web && npm install && npm run build`.
-2. `supabase db push` (applies 00005) or run the file in the SQL editor.
+2. `npx supabase db push --remote` (applies pending 00004, then 00005;
+   verify with `npx supabase db push --dry-run --remote` first per
+   APPLY_INSTRUCTIONS step 2) or run both files in the SQL editor
+   (00004 before 00005).
 3. Hosted Dashboard: Auth > Providers > Email > "Confirm email" OFF; Site
    URL + Redirect URLs at your dashboard origin; optional custom SMTP.
 4. Deploy: `register-game-master`, `save-custom-course`, `teacher-summary`;
