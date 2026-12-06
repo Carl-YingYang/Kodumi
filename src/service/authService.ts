@@ -22,7 +22,11 @@ export interface PlayerProfile {
 
 export interface SignUpResult {
   ok: boolean;
-  /** True when the project requires email confirmation before sign-in. */
+  /**
+   * Defensive only: email confirmations are DISABLED server-side, so a fresh
+   * sign-up returns a session immediately. This stays true just in case a
+   * project is (re)configured to require confirmation (no session returned).
+   */
   confirmationPending: boolean;
   error: string | null;
 }
@@ -52,7 +56,7 @@ export const AUTH_ERROR_MESSAGES: Record<AuthError, string> = {
   not_configured: 'Cloud features are not configured on this device.',
   invalid_credentials: 'Email or password is incorrect.',
   email_in_use: 'That email already has a Player account. Try signing in.',
-  weak_password: 'Password must be at least 6 characters.',
+  weak_password: 'Use at least 8 characters with a letter and a number.',
   email_not_confirmed: 'Confirm your email first - check your inbox.',
   rate_limited: 'Too many attempts. Please wait a moment and try again.',
   network: 'Could not reach Kodumi cloud. Check your connection.',
@@ -63,7 +67,11 @@ export function canUseCloud(): boolean {
   return isSupabaseConfigured();
 }
 
-/** Creates a Player account. The server always assigns the Player role. */
+/**
+ * Creates a Player account. The server always assigns the Player role.
+ * With email confirmations disabled the session comes back immediately;
+ * `confirmationPending` remains as a defensive signal (no session returned).
+ */
 export async function signUpPlayer(input: {
   email: string;
   password: string;
@@ -84,7 +92,7 @@ export async function signUpPlayer(input: {
   if (error) {
     return { ok: false, confirmationPending: false, error: AUTH_ERROR_MESSAGES[mapAuthError(error.message)] };
   }
-  // When email confirmations are enabled there is no session yet.
+  // Defensive: only true when a project still requires email confirmation.
   const confirmationPending = !data.session;
   return { ok: true, confirmationPending, error: null };
 }
@@ -137,7 +145,7 @@ export async function getCurrentUser(): Promise<{ id: string; email: string | nu
   return { id: data.user.id, email: data.user.email ?? null };
 }
 
-/** Reads the Player's profile row (role is always 'student' from the server). */
+/** Reads the Player's profile row (role comes from the server, never the client). */
 export async function getOwnProfile(userId: string): Promise<PlayerProfile | null> {
   const client = getSupabaseClient();
   if (!client) return null;
@@ -148,4 +156,48 @@ export async function getOwnProfile(userId: string): Promise<PlayerProfile | nul
     .maybeSingle();
   if (error || !data) return null;
   return data as PlayerProfile;
+}
+
+export interface GameMasterUpgrade {
+  status: 'upgraded' | 'already_game_master';
+  displayName: string;
+}
+
+const UPGRADE_RPC_ERRORS: Record<string, string> = {
+  not_authenticated: 'You need to be signed in to become a Game Master.',
+  profile_not_found: 'No Player profile was found for this account.',
+};
+
+/**
+ * Promotes the signed-in Player to the Game Master role via the
+ * upgrade_to_game_master() RPC (SECURITY DEFINER, server-side role switch).
+ * Same login afterwards; all local progress, XP and games are kept. Games are
+ * created from the web dashboard, never from the app.
+ */
+export async function upgradeToGameMaster(): Promise<GameMasterUpgrade> {
+  const client = getSupabaseClient();
+  if (!client) {
+    throw new Error(AUTH_ERROR_MESSAGES.not_configured);
+  }
+  const { data, error } = await client.rpc('upgrade_to_game_master');
+  if (error) {
+    throw new Error(AUTH_ERROR_MESSAGES[mapAuthError(error.message)]);
+  }
+  const payload = (data ?? {}) as {
+    error?: string | null;
+    status?: string;
+    display_name?: string;
+  };
+  if (payload.error) {
+    throw new Error(
+      UPGRADE_RPC_ERRORS[payload.error] ?? 'Could not complete the upgrade. Please try again.',
+    );
+  }
+  if (payload.status !== 'upgraded' && payload.status !== 'already_game_master') {
+    throw new Error('Could not complete the upgrade. Please try again.');
+  }
+  return {
+    status: payload.status,
+    displayName: payload.display_name ?? '',
+  };
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  BookCopy,
   BookOpen,
   Braces,
   Check,
@@ -186,6 +188,12 @@ export default function CoursesPage() {
         kicker="Learning world map"
         title="Courses"
         subtitle="The course catalog mirrored from the mobile app bundle."
+        right={
+          <Link className="btn btn-secondary btn-sm" to="/my-courses">
+            <BookCopy size={14} aria-hidden="true" />
+            My custom courses
+          </Link>
+        }
       />
 
       {loading ? (

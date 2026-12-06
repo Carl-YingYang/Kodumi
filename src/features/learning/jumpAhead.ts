@@ -49,13 +49,16 @@ export function diagnosticEligibility(course: Course, moduleId: string): Diagnos
 
 /**
  * After a failed diagnostic: recommend lessons, weakest topics first.
+ * `courseOverride` supports custom Game Master courses (not in the bundled
+ * registry); bundled courses resolve as before when it is omitted.
  */
 export function recommendedLessons(
   courseId: string,
   moduleId: string,
-  wrongByTopic: Record<string, number>
+  wrongByTopic: Record<string, number>,
+  courseOverride?: Course
 ): { lessonId: string; title: string; topicLabel: string; misses: number }[] {
-  const course = getCourse(courseId);
+  const course = courseOverride && courseOverride.id === courseId ? courseOverride : getCourse(courseId);
   if (!course) return [];
   const mod = course.modules.find((m) => m.id === moduleId);
   if (!mod) return [];

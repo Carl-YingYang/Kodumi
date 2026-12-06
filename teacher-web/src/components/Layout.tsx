@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ClipboardList, Gamepad2, LayoutDashboard, LogOut, Map, Moon, Sun, UserRound, Users } from 'lucide-react';
+import { BookCopy, ClipboardList, Gamepad2, LayoutDashboard, LogOut, Map, Moon, Sun, UserRound, Users } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 import { useThemeMode } from '../state/ThemeMode';
 
@@ -15,6 +15,7 @@ const NAV_ITEMS = [
   { to: '/games', label: 'Games', icon: Gamepad2, end: false },
   { to: '/players', label: 'Players', icon: Users, end: false },
   { to: '/courses', label: 'Courses', icon: Map, end: false },
+  { to: '/my-courses', label: 'My Courses', icon: BookCopy, end: false },
   { to: '/assignments', label: 'Assignments', icon: ClipboardList, end: false },
   { to: '/account', label: 'Account', icon: UserRound, end: false },
 ] as const;

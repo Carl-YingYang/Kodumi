@@ -6,6 +6,24 @@ import { attachCustomCourse, createGame, describeError, listCourses } from '../l
 import CustomCourseBuilder from '../components/CustomCourseBuilder';
 import { Chip, EmptyState, NeoCard, PageHeader, SectionTitle } from '../components/ui';
 import { DIFFICULTY_LABELS } from '../lib/customCourseSchema';
+import type { GameVisibility } from '../types';
+
+/**
+ * Discovery options for the visibility selector (step 1). Copy mirrors the
+ * Settings tab of the Game detail page.
+ */
+const VISIBILITY_OPTIONS: { value: GameVisibility; label: string; note: string }[] = [
+  {
+    value: 'public',
+    label: 'Public',
+    note: "Listed in Player discovery — any Player can find and join it while it's active.",
+  },
+  {
+    value: 'private',
+    label: 'Private',
+    note: 'Hidden from discovery — Players join with your join code.',
+  },
+];
 
 /**
  * The multi-step Create Game experience:
@@ -26,6 +44,7 @@ export default function CreateGamePage() {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState<'draft' | 'active'>('draft');
+  const [visibility, setVisibility] = useState<GameVisibility>('private');
   const [capacity, setCapacity] = useState('');
   const [stepError, setStepError] = useState<string | null>(null);
 
@@ -111,6 +130,7 @@ export default function CreateGamePage() {
         status,
         courseIds: Array.from(selectedCourses),
         maxPlayers,
+        visibility,
       });
       // Attach the custom courses created during this wizard session.
       for (const custom of createdCustom) {
@@ -169,7 +189,7 @@ export default function CreateGamePage() {
         <NeoCard>
           <SectionTitle
             title="Basic game information"
-            subtitle="Players see these details when they join with the join code."
+            subtitle="Players see these details when they join - with your join code or from Player discovery (public Games)."
           />
           <form
             onSubmit={(event) => {
@@ -221,6 +241,41 @@ export default function CreateGamePage() {
                 onChange={(e) => setCapacity(e.target.value)}
                 placeholder="Leave empty for no limit"
               />
+            </div>
+            <div
+              className="form-field form-span-2"
+              role="radiogroup"
+              aria-labelledby="game-visibility-title"
+            >
+              <span id="game-visibility-title" style={{ fontWeight: 700, fontSize: 14, color: 'var(--ink)' }}>
+                Visibility
+              </span>
+              <div className="check-grid">
+                {VISIBILITY_OPTIONS.map((option) => (
+                  <label
+                    key={option.value}
+                    className={`check-tile${visibility === option.value ? ' checked' : ''}`}
+                  >
+                    <input
+                      type="radio"
+                      name="game-visibility"
+                      value={option.value}
+                      checked={visibility === option.value}
+                      onChange={() => setVisibility(option.value)}
+                    />
+                    <span>
+                      {option.label}
+                      <span className="faint" style={{ display: 'block', fontSize: 11.5, fontWeight: 600 }}>
+                        {option.note}
+                      </span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <span className="helper">
+                Private is the default so nothing is discoverable by accident. You can change this
+                later in the Game's settings.
+              </span>
             </div>
             {stepError ? (
               <div className="form-field form-span-2">

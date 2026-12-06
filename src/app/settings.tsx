@@ -17,7 +17,7 @@ import { DAILY_GOAL_DEFAULT_XP } from "@/features/gamification/xp";
 import { useAppState } from "@/state/AppStateProvider";
 import { useAuth } from "@/state/AuthProvider";
 import { useTheme, useThemeColors } from "@/state/ThemeProvider";
-import { signOutPlayer } from "@/service/authService";
+import { signOutPlayer, upgradeToGameMaster } from "@/service/authService";
 import { flushSyncQueue, getSyncStatus, type SyncStatus } from "@/service/syncService";
 
 const GOAL_OPTIONS = [20, 30, 50, 75, 100];
@@ -47,6 +47,11 @@ export default function SettingsScreen() {
   const [busy, setBusy] = useState(false);
   const [sync, setSync] = useState<SyncStatus | null>(null);
   const [syncing, setSyncing] = useState(false);
+  // Become a Game Master upgrade flow (Players only).
+  const [upgradeVisible, setUpgradeVisible] = useState(false);
+  const [upgradeSuccessVisible, setUpgradeSuccessVisible] = useState(false);
+  const [upgrading, setUpgrading] = useState(false);
+  const [upgradeError, setUpgradeError] = useState<string | null>(null);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
@@ -79,6 +84,28 @@ export default function SettingsScreen() {
     await signOutPlayer();
     await refresh();
     show("Signed out. Local progress stays on this device.", "log-out");
+  }
+
+  /**
+   * Calls the upgrade_to_game_master() RPC, then refreshes the auth profile so
+   * the role flip (student -> teacher) takes effect immediately and this card
+   * hides itself on the next render.
+   */
+  async function handleUpgrade() {
+    setUpgradeVisible(false);
+    setUpgrading(true);
+    setUpgradeError(null);
+    try {
+      await upgradeToGameMaster();
+      await refresh();
+      setUpgrading(false);
+      setUpgradeSuccessVisible(true);
+    } catch (e) {
+      setUpgrading(false);
+      setUpgradeError(
+        e instanceof Error ? e.message : "Could not complete the upgrade. Please try again.",
+      );
+    }
   }
 
   if (!state) return null;
@@ -170,6 +197,38 @@ export default function SettingsScreen() {
           </Text>
         )}
       </NeoCard>
+
+      {/* Become a Game Master - only signed-in Players (role === 'student').
+          Guests and existing Game Masters never see this card. */}
+      {user && profile?.role === "student" ? (
+        <NeoCard bg={C.lavender}>
+          <SectionTitle
+            title="Become a Game Master"
+            subtitle="Create games and quests for your learners."
+            right={<Chip label="Player" icon="school" bg={C.surface} />}
+          />
+          <Text style={styles.accountText}>
+            Upgrading turns this account into a Game Master - same login, all
+            progress and games kept.
+          </Text>
+          <Text style={styles.accountHint}>
+            Games are created from the web dashboard. You keep every lesson,
+            exam and companion you already earned.
+          </Text>
+          {upgradeError ? <Text style={styles.upgradeError}>{upgradeError}</Text> : null}
+          <NeoButton
+            label={upgrading ? "Upgrading..." : "Become a Game Master"}
+            icon="shield"
+            fullWidth
+            disabled={upgrading}
+            onPress={() => {
+              setUpgradeError(null);
+              setUpgradeVisible(true);
+            }}
+            style={{ marginTop: SPACING.md }}
+          />
+        </NeoCard>
+      ) : null}
 
       {/* Sync status (signed-in only) */}
       {user ? (
@@ -512,6 +571,29 @@ export default function SettingsScreen() {
           }
         }}
       />
+
+      {/* Become a Game Master: confirm -> RPC -> refreshed profile hides the card */}
+      <ConfirmDialog
+        visible={upgradeVisible}
+        title="Become a Game Master?"
+        message="This switches your account to the Game Master role. Same login, all progress and games kept. Games are created from the web dashboard."
+        confirmLabel="Upgrade"
+        cancelLabel="Not now"
+        onConfirm={() => {
+          void handleUpgrade();
+        }}
+        onCancel={() => setUpgradeVisible(false)}
+      />
+
+      <ConfirmDialog
+        visible={upgradeSuccessVisible}
+        title="You're now a Game Master!"
+        message="Same login, everything kept. Open the web dashboard to create your first game, and the Game Master tab here to connect players."
+        confirmLabel="Got it"
+        cancelLabel="Close"
+        onConfirm={() => setUpgradeSuccessVisible(false)}
+        onCancel={() => setUpgradeSuccessVisible(false)}
+      />
     </ScrollView>
   );
 }
@@ -537,6 +619,13 @@ const makeStyles = (C: Palette) =>
       fontSize: 12,
       lineHeight: 17,
       color: C.textMuted,
+      marginTop: SPACING.md,
+    },
+    upgradeError: {
+      fontFamily: FONT.semibold,
+      fontSize: 13,
+      lineHeight: 18,
+      color: C.danger,
       marginTop: SPACING.md,
     },
     accountButtons: {

@@ -18,7 +18,7 @@ interface TabBarProps {
 const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyphMap }> = {
   home: { label: 'Home', icon: 'home' },
   courses: { label: 'Courses', icon: 'map' },
-  gamemaster: { label: 'Game Master', icon: 'game-controller' },
+  gamemaster: { label: 'Games', icon: 'game-controller' },
   progress: { label: 'Progress', icon: 'stats-chart' },
   companions: { label: 'Companions', icon: 'heart' },
 };

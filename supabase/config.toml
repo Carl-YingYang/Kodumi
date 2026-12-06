@@ -53,26 +53,25 @@ enable_anonymous_sign_ins = false
 # current CLI and signup is governed by [auth] enable_signup above (same
 # intended behavior: email signup stays enabled).
 double_confirm_changes = true
-# Email confirmations MUST stay enabled: the Game Master registration flow
-# relies on real invitation emails (auth.admin.inviteUserByEmail only sends
-# an email when confirmations are on - otherwise Supabase Auth silently
-# auto-confirms and no email is sent). The hosted project needs the same
-# setting enabled manually (Dashboard > Auth > Providers > Email > Confirm
-# email). Player sign-up already handles the confirmation step in-app.
-enable_confirmations = true
+# Email confirmations are DISABLED: registration collects a password on the
+# signup form itself, so no confirmation step exists. Game Master accounts
+# are created confirmed through the register-game-master Edge Function
+# (admin API, email_confirm: true) regardless of this setting, and Player
+# sign-up returns a session immediately. Password RECOVERY emails still
+# work and are unaffected by this setting.
+# The hosted project needs the same change applied manually
+# (Dashboard > Auth > Providers > Email > "Confirm email" OFF).
+enable_confirmations = false
 
 # Edge Functions
 # health and register-game-master are public endpoints (they implement their
-# own validation); complete-game-master-setup and teacher-summary validate
-# the caller's JWT.
+# own validation); save-custom-course and teacher-summary validate the
+# caller's JWT.
 [functions.health]
 verify_jwt = false
 
 [functions.register-game-master]
 verify_jwt = false
-
-[functions.complete-game-master-setup]
-verify_jwt = true
 
 [functions.save-custom-course]
 verify_jwt = true

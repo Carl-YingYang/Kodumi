@@ -15,8 +15,7 @@ the Student APK (excluded by `/.easignore`) and never built by the Teacher Web a
 | `migrations/` | Ordered SQL migrations (schema version source of truth) |
 | `seed.sql` | One-time demo/course-catalog seed data (independent of migrations) |
 | `functions/health/` | Public smoke-test Edge Function |
-| `functions/register-game-master/` | Public OPEN Game Master registration (real invitation email for new emails; magic-link ownership email for existing Player accounts; no trusted role granted here) |
-| `functions/complete-game-master-setup/` | JWT-verified final step of Game Master registration (re-checks email verification, grants the trusted role, marks the registration completed) |
+| `functions/register-game-master/` | Public OPEN single-step Game Master registration: validates name/email/password, creates a CONFIRMED auth user through the admin API, grants the trusted `teacher` role server-side (no email verification step) |
 | `functions/save-custom-course/` | JWT-validated persistence for Game Master custom JSON learning content (server-side schema validation, safe deletion policy) |
 | `functions/teacher-summary/` | Teacher-only aggregated analytics Edge Function |
 | `config.toml` | Supabase CLI project configuration |
@@ -48,51 +47,52 @@ Current migrations:
 - `00001_initial_schema.sql` - profiles, catalog metadata, attempts, RLS.
 - `00002_roles_games_assignments_sync.sql` - Games domain, join codes,
   assignments, idempotent Player progress sync.
-- `00003_game_master_email_verification.sql` - pending-registration table.
+- `00003_game_master_email_verification.sql` - pending-registration table
+  (legacy; the current flow no longer uses it).
 - `00004_custom_courses.sql` - Game Master custom JSON courses
   (`custom_courses` + `game_custom_courses`, read-only RLS for clients, all
   writes through the validating Edge Function), custom-course assignment
   targets and the extended `get_game_overview`.
+- `00005_game_discovery_upgrade_analytics.sql` - game `visibility`
+  (public/private), discovery/preview/public-join RPCs, status-transition
+  guard, archived-game participation gate, `upgrade_to_game_master` and
+  `gm_player_rollups` RPCs.
 
 ## Auth
 
+- Email confirmations are DISABLED (`enable_confirmations = false` in
+  `config.toml`; the hosted project needs the same change in Dashboard >
+  Auth > Providers > Email). Registration collects a password on the form
+  itself; password RECOVERY emails still work.
 - Players sign up through the app (role defaults to `student` via the
   `on_auth_user_created` trigger; migration 00002 hardened it so client
-  metadata can never set a role). Email confirmations are enabled
-  (`enable_confirmations = true`): Players receive a confirmation email and
-  the app already handles the "check your inbox" + "email not confirmed"
-  states.
-- Game Masters register through the web dashboard with OPEN registration (no
-  bootstrap or invite codes):
-  - A brand-new email receives a real invitation email (Supabase Auth
-    `inviteUserByEmail`); the link lands on the dashboard `/setup` page, the
-    Game Master sets a password, and complete-game-master-setup grants the
-    internal `teacher` role ONLY for the verified account.
-  - An email that already belongs to an existing Player account receives a
-    REAL magic-link ownership email (public `/otp` endpoint with
-    `create_user: false` - it can only email existing accounts). Opening it
-    verifies ownership; the same `/setup` flow upgrades the account to Game
-    Master without touching its progress or password history.
-  - Unverified accounts never hold the role; `profiles.role` only ever changes
-    inside complete-game-master-setup (service role) behind the
-    `protect_profiles_role` trigger.
-- Existing Game Master invite codes (`game_master_invites` + Account page) and
-  Player join codes remain untouched; registration simply no longer requires
-  any code.
+  metadata can never set a role). Sign-up returns a session immediately.
+- Game Masters register through the web dashboard with OPEN single-step
+  registration: `register-game-master` validates the input, creates the auth
+  user with `email_confirm: true` through the admin API (deterministic
+  regardless of hosted confirmation settings), and grants the internal
+  `teacher` role with the service role behind the `protect_profiles_role`
+  trigger. The client signs in with the chosen password immediately.
+- An existing Player upgrades through the explicit self-serve path:
+  `upgrade_to_game_master()` (migration 00005, authenticated-only RPC) moves
+  `student -> teacher` for the SAME user id - no duplicate account, learning
+  history and memberships preserved. The dashboard shows an upgrade screen
+  to Player-role sign-ins; the mobile app offers it in Settings.
+- Player join codes and public-game discovery remain separate features;
+  registration requires no codes.
 
 ## Edge Functions
 
 ```bash
-supabase secrets unset GM_SIGNUP_MODE || true   # REMOVED - open registration
-supabase secrets unset GM_BOOTSTRAP_CODE || true # REMOVED - open registration
-# Optional: land verification links directly on the dashboard setup page
-supabase secrets set GM_SETUP_REDIRECT_URL=https://<dashboard-origin>/setup
 supabase functions deploy health
 supabase functions deploy register-game-master
-supabase functions deploy complete-game-master-setup
 supabase functions deploy save-custom-course
 supabase functions deploy teacher-summary
 ```
+
+(The legacy `complete-game-master-setup` function was removed with the
+email-verification flow. If it is still deployed on the hosted project it is
+unused and harmless; optionally delete it from the Supabase dashboard.)
 
 `SERVICE_ROLE_KEY` is a server-side secret. It must exist only here and in the
 function secrets - never in the Student APK, never in the Teacher Web build.

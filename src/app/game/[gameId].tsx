@@ -200,6 +200,7 @@ export default function GameDetailScreen() {
   }
 
   const headerTitle = overview?.name ?? 'Game';
+  const isArchived = overview?.status === 'archived';
 
   return (
     <ScrollView
@@ -223,6 +224,29 @@ export default function GameDetailScreen() {
 
       {!loading && overview ? (
         <>
+          {/* Status honesty banners */}
+          {overview.status === 'archived' ? (
+            <NeoCard bg={C.coral}>
+              <Text style={styles.bannerText}>
+                This game is archived. Learning history stays on your device, but
+                quests no longer count.
+              </Text>
+            </NeoCard>
+          ) : null}
+          {overview.status === 'paused' ? (
+            <NeoCard bg={C.lavender}>
+              <Text style={styles.bannerText}>
+                This game is paused. You can keep learning — new players can&apos;t
+                join right now.
+              </Text>
+            </NeoCard>
+          ) : null}
+          {overview.status === 'draft' ? (
+            <NeoCard bg={C.lockedBg}>
+              <Text style={styles.bannerText}>This game is still a draft.</Text>
+            </NeoCard>
+          ) : null}
+
           <NeoCard bg={overview.status === 'active' ? C.mint : C.lockedBg}>
             <View style={styles.headerRow}>
               <View style={{ flex: 1 }}>
@@ -332,7 +356,15 @@ export default function GameDetailScreen() {
               </Text>
             </NeoCard>
           ) : (
-            assignments.map((assignment) => {
+            <>
+              {isArchived ? (
+                <NeoCard bg={C.lockedBg}>
+                  <Text style={styles.questClosedText}>
+                    Quests are closed — this Game is archived, so quests no longer count.
+                  </Text>
+                </NeoCard>
+              ) : null}
+              {assignments.map((assignment) => {
               const completedAt = submissions.get(assignment.id);
               const late =
                 Boolean(completedAt) &&
@@ -365,6 +397,7 @@ export default function GameDetailScreen() {
                       label="Start quest"
                       icon="play"
                       fullWidth
+                      disabled={isArchived}
                       onPress={() => openAssignmentTarget(assignment)}
                       style={{ marginTop: SPACING.md }}
                     />
@@ -380,7 +413,8 @@ export default function GameDetailScreen() {
                   )}
                 </NeoCard>
               );
-            })
+              })}
+            </>
           )}
 
           {/* Leave game */}
@@ -519,5 +553,18 @@ const makeStyles = (C: Palette) =>
       fontSize: 13,
       lineHeight: 18,
       color: C.danger,
+    },
+    bannerText: {
+      fontFamily: FONT.semibold,
+      fontSize: 13.5,
+      lineHeight: 19,
+      color: C.navy,
+    },
+    questClosedText: {
+      fontFamily: FONT.semibold,
+      fontSize: 13,
+      lineHeight: 18,
+      color: C.textMuted,
+      textAlign: 'center',
     },
   });

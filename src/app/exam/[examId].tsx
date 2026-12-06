@@ -113,6 +113,7 @@ export default function ExamScreen() {
   const [fixDone, setFixDone] = useState<{ corrected: number; total: number } | null>(null);
   const [submitDialog, setSubmitDialog] = useState(false);
   const [starting, setStarting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Timer (timed exams count down; untimed exams record elapsed active time).
   const durationSec = course ? examDurationSec(course, kind, moduleId) : 0;
@@ -255,7 +256,7 @@ export default function ExamScreen() {
         playSfx('tap');
         return;
       }
-      const form = generateExamForm(examIdRaw);
+      const form = generateExamForm(examIdRaw, undefined, course);
       const attemptId = await createExamAttempt(
         course.id,
         form.examId,
@@ -284,6 +285,12 @@ export default function ExamScreen() {
       pausedSecRef.current = 0;
       setPhase('running');
       playSfx('tap');
+    } catch (err) {
+      // Never leave the Player on a frozen screen: surface the reason and
+      // let them retry or leave. Exam generation can legitimately fail for
+      // custom courses whose blueprint no longer matches their questions.
+      const message = err instanceof Error ? err.message : 'Could not start the exam';
+      setFormError(message);
     } finally {
       setStarting(false);
     }
@@ -460,6 +467,15 @@ export default function ExamScreen() {
             </NeoCard>
           ) : null}
 
+          {formError ? (
+            <NeoCard bg={C.coral}>
+              <View style={styles.introRow}>
+                <Ionicons name="warning" size={18} color={C.navy} />
+                <Text style={styles.introRowText}>{formError}</Text>
+              </View>
+            </NeoCard>
+          ) : null}
+
           <NeoButton
             label={starting ? 'Preparing...' : 'Start assessment'}
             icon="play"
@@ -560,7 +576,8 @@ export default function ExamScreen() {
               {recommendedLessons(
                 course.id,
                 moduleId,
-                wrongTopicsByCount(formQuestions, result.wrongQuestionIds)
+                wrongTopicsByCount(formQuestions, result.wrongQuestionIds),
+                course
               ).map((rec) => (
                 <View key={rec.lessonId} style={styles.recommendRow}>
                   <Ionicons name="book" size={14} color={C.primary} />

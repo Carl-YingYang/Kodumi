@@ -12,7 +12,12 @@ import {
   Users,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
-import { countDistinctActivePlayers } from '../lib/api';
+import {
+  countDistinctActivePlayers,
+  fetchTeacherSummary,
+  listOwnCustomCourses,
+  type TeacherSummary,
+} from '../lib/api';
 import {
   AvatarTile,
   Chip,
@@ -47,8 +52,10 @@ type CourseAverage = {
 
 /**
  * Overview: the current state of the learning environment, built exclusively
- * from real Supabase rows (counts + client-side aggregation of the accuracy
- * values that RLS lets this Game Master read). Nothing here is fabricated;
+ * from real database rows. Course accuracy and exam pass rates come from the
+ * server-side teacher-summary Edge Function (bounded queries); if that call
+ * fails the page still works and falls back to client-side aggregation of the
+ * accuracy values that RLS lets this Game Master read. Nothing is fabricated;
  * empty data renders honest empty states instead of placeholder numbers.
  */
 export default function DashboardPage() {
@@ -65,6 +72,12 @@ export default function DashboardPage() {
   const [recentLessons, setRecentLessons] = useState<LessonAttemptWithStudent[]>([]);
   const [recentExams, setRecentExams] = useState<ExamAttemptWithStudent[]>([]);
   const [courseTitles, setCourseTitles] = useState<Map<string, string>>(new Map());
+  /** Custom-course id -> title, so owned custom courses never show as uuids. */
+  const [customTitles, setCustomTitles] = useState<Map<string, string>>(new Map());
+  /** Server-aggregated exam rows (course_id + kind). Empty when unavailable. */
+  const [examsByCourse, setExamsByCourse] = useState<TeacherSummary['per_course_exams']>([]);
+  /** Inline note when the teacher-summary Edge Function could not be loaded. */
+  const [summaryNote, setSummaryNote] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -78,16 +91,35 @@ export default function DashboardPage() {
         setLoading(true);
         setError(null);
 
-        // Game management totals (RLS returns owned rows only).
-        const [gameCount, activeGameCount, publishedCount, playerCount] = await Promise.all([
-          supabase.from('games').select('id', { count: 'exact', head: true }),
-          supabase.from('games').select('id', { count: 'exact', head: true }).eq('status', 'active'),
-          supabase
-            .from('game_assignments')
-            .select('id', { count: 'exact', head: true })
-            .eq('status', 'published'),
-          countDistinctActivePlayers(),
-        ]);
+        // Teacher-summary outcome is captured out-of-band: a failure here
+        // must never block the rest of the dashboard.
+        const summaryState: { summary: TeacherSummary | null; message: string | null } = {
+          summary: null,
+          message: null,
+        };
+
+        // Game management totals (RLS returns owned rows only). The server
+        // summary and custom-course titles load in parallel; both degrade
+        // gracefully instead of failing the whole page.
+        const [gameCount, activeGameCount, publishedCount, playerCount, customCourseRows] =
+          await Promise.all([
+            supabase.from('games').select('id', { count: 'exact', head: true }),
+            supabase.from('games').select('id', { count: 'exact', head: true }).eq('status', 'active'),
+            supabase
+              .from('game_assignments')
+              .select('id', { count: 'exact', head: true })
+              .eq('status', 'published'),
+            countDistinctActivePlayers(),
+            listOwnCustomCourses().catch(() => []),
+            fetchTeacherSummary().then(
+              (summary) => {
+                summaryState.summary = summary;
+              },
+              (err: unknown) => {
+                summaryState.message = err instanceof Error ? err.message : String(err);
+              },
+            ),
+          ]);
 
         const [{ count: lessonCount }, { count: examCount }] = await Promise.all([
           supabase.from('lesson_attempts').select('id', { count: 'exact', head: true }),
@@ -98,13 +130,6 @@ export default function DashboardPage() {
         if (publishedCount.error) throw publishedCount.error;
         if (lessonCount === null) throw new Error('Could not count lesson attempts.');
         if (examCount === null) throw new Error('Could not count exam attempts.');
-
-        // Accuracy is only meaningful for submitted runs.
-        const { data: accuracyRows, error: accuracyError } = await supabase
-          .from('lesson_attempts')
-          .select('course_id, accuracy')
-          .eq('submitted', true);
-        if (accuracyError) throw accuracyError;
 
         const { data: courseRows, error: courseError } = await supabase
           .from('courses')
@@ -131,17 +156,65 @@ export default function DashboardPage() {
 
         if (cancelled) return;
 
-        const perCourse = new Map<string, { sum: number; runs: number }>();
-        let totalSum = 0;
-        for (const row of accuracyRows ?? []) {
-          const value = Number(row.accuracy ?? 0);
-          totalSum += value;
-          const entry = perCourse.get(row.course_id) ?? { sum: 0, runs: 0 };
-          entry.sum += value;
-          entry.runs += 1;
-          perCourse.set(row.course_id, entry);
+        // Course performance prefers the bounded server-side summary. When it
+        // is unavailable, fall back to the legacy client-side aggregation over
+        // submitted lesson rows so the page keeps working end to end.
+        let overallAccuracy: number | null = null;
+        let courseAverages: CourseAverage[] = [];
+        let examSummaryRows: TeacherSummary['per_course_exams'] = [];
+        let note: string | null = null;
+
+        if (summaryState.summary) {
+          const perCourse = summaryState.summary.per_course_accuracy;
+          const totalRuns = perCourse.reduce((sum, row) => sum + row.runs, 0);
+          courseAverages = perCourse
+            .map((row) => ({
+              courseId: row.course_id,
+              runs: row.runs,
+              averageAccuracy: row.average_accuracy,
+            }))
+            .sort((a, b) => b.averageAccuracy - a.averageAccuracy);
+          overallAccuracy =
+            totalRuns === 0
+              ? null
+              : perCourse.reduce((sum, row) => sum + row.average_accuracy * row.runs, 0) /
+                totalRuns;
+          examSummaryRows = [...summaryState.summary.per_course_exams].sort(
+            (a, b) => a.course_id.localeCompare(b.course_id) || a.kind.localeCompare(b.kind),
+          );
+        } else {
+          note = `Live summary unavailable, so course accuracy is computed in the browser instead. (${summaryState.message ?? 'unknown error'})`;
+          try {
+            // Accuracy is only meaningful for submitted runs.
+            const { data: accuracyRows, error: accuracyError } = await supabase
+              .from('lesson_attempts')
+              .select('course_id, accuracy')
+              .eq('submitted', true);
+            if (accuracyError) throw accuracyError;
+
+            const perCourse = new Map<string, { sum: number; runs: number }>();
+            let totalSum = 0;
+            for (const row of accuracyRows ?? []) {
+              const value = Number(row.accuracy ?? 0);
+              totalSum += value;
+              const entry = perCourse.get(row.course_id) ?? { sum: 0, runs: 0 };
+              entry.sum += value;
+              entry.runs += 1;
+              perCourse.set(row.course_id, entry);
+            }
+            const totalRuns = (accuracyRows ?? []).length;
+            overallAccuracy = totalRuns === 0 ? null : totalSum / totalRuns;
+            courseAverages = Array.from(perCourse.entries())
+              .map(([courseId, v]) => ({
+                courseId,
+                runs: v.runs,
+                averageAccuracy: v.sum / v.runs,
+              }))
+              .sort((a, b) => b.averageAccuracy - a.averageAccuracy);
+          } catch (fallbackErr) {
+            note = `${note} Course accuracy could not be loaded either. (${fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr)})`;
+          }
         }
-        const totalRuns = (accuracyRows ?? []).length;
 
         setStats({
           games: gameCount.count ?? 0,
@@ -150,19 +223,21 @@ export default function DashboardPage() {
           publishedAssignments: publishedCount.count ?? 0,
           lessonAttempts: lessonCount ?? 0,
           examAttempts: examCount ?? 0,
-          averageAccuracy: totalRuns === 0 ? null : totalSum / totalRuns,
+          averageAccuracy: overallAccuracy,
         });
-        setAverages(
-          Array.from(perCourse.entries())
-            .map(([courseId, v]) => ({
-              courseId,
-              runs: v.runs,
-              averageAccuracy: v.sum / v.runs,
-            }))
-            .sort((a, b) => b.averageAccuracy - a.averageAccuracy),
-        );
+        setAverages(courseAverages);
+        setExamsByCourse(examSummaryRows);
+        setSummaryNote(note);
         setCourseTitles(
           new Map((courseRows ?? []).map((course) => [course.id, course.title as string])),
+        );
+        setCustomTitles(
+          new Map(
+            (customCourseRows as { id: string; title: string }[]).map((course) => [
+              course.id,
+              course.title,
+            ]),
+          ),
         );
         setRecentLessons((lessonRows as unknown as LessonAttemptWithStudent[]) ?? []);
         setRecentExams((examRows as unknown as ExamAttemptWithStudent[]) ?? []);
@@ -179,7 +254,13 @@ export default function DashboardPage() {
     };
   }, [reloadTick]);
 
-  const titleFor = (courseId: string) => courseTitles.get(courseId) ?? courseId;
+  // Custom courses win over the catalog: their titles live in a separate
+  // table, so a catalog-only lookup would render the raw uuid.
+  const titleFor = (courseId: string) => {
+    const custom = customTitles.get(courseId);
+    if (custom) return `${custom} (custom)`;
+    return courseTitles.get(courseId) ?? courseId;
+  };
 
   return (
     <div className="stack">
@@ -229,6 +310,12 @@ export default function DashboardPage() {
             at 0 or "--" instead of placeholder numbers when no data exists yet.
           </p>
 
+          {summaryNote ? (
+            <p className="faint" style={{ fontSize: 12.5 }} role="note">
+              {summaryNote}
+            </p>
+          ) : null}
+
           <NeoCard>
             <SectionTitle
               title="Course performance"
@@ -261,6 +348,48 @@ export default function DashboardPage() {
               )}
             </div>
           </NeoCard>
+
+          {examsByCourse.length > 0 ? (
+            <NeoCard>
+              <SectionTitle
+                title="Exam results by course"
+                subtitle="Submitted exams aggregated per course and kind, computed server-side."
+                right={
+                  <Chip
+                    label={`${examsByCourse.length} row${examsByCourse.length === 1 ? '' : 's'}`}
+                    icon={GraduationCap}
+                    bg="surface"
+                  />
+                }
+              />
+              <div className="table-wrap" style={{ marginTop: 14 }}>
+                <table className="table-cards">
+                  <thead>
+                    <tr>
+                      <th scope="col">Course</th>
+                      <th scope="col">Kind</th>
+                      <th scope="col">Submitted</th>
+                      <th scope="col">Pass rate</th>
+                      <th scope="col">Avg score</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {examsByCourse.map((row) => (
+                      <tr key={`${row.course_id}-${row.kind}`}>
+                        <td data-label="Course">{titleFor(row.course_id)}</td>
+                        <td data-label="Kind">
+                          <Chip label={EXAM_KIND_LABELS[row.kind] ?? row.kind} bg="surface" />
+                        </td>
+                        <td data-label="Submitted">{row.submitted}</td>
+                        <td data-label="Pass rate">{formatPercent(row.pass_rate, 1)}</td>
+                        <td data-label="Avg score">{formatPercent(row.average_score, 1)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </NeoCard>
+          ) : null}
 
           <NeoCard>
             <SectionTitle

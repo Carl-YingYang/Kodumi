@@ -77,6 +77,7 @@ export default function SignInScreen() {
               value={password}
               onChangeText={setPassword}
               secureTextEntry
+              secureToggle
               autoComplete="password"
               placeholder="Your password"
               invalid={Boolean(error)}

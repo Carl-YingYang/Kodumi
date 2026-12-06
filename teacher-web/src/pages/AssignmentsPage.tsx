@@ -12,9 +12,11 @@ import {
   TARGET_LABELS,
   countCompletedByAssignment,
   describeError,
+  fetchActiveMembersByGame,
   listAssignments,
   listCourses,
   listGameSummaries,
+  listOwnCustomCourses,
   type GameSummary,
 } from '../lib/api';
 import {
@@ -38,13 +40,19 @@ const STATUS_FILTERS: { value: 'all' | AssignmentStatus; label: string }[] = [
 /**
  * Global assignments view across every owned Game (RLS scoping): filter by
  * Game, course, status or title search, see completed counts per assignment
- * and jump straight into the owning Game's Assignments tab.
+ * ("X of Y Players", where Y is the Game's active membership) and jump
+ * straight into the owning Game's Assignments tab. Custom-course titles are
+ * merged into the course lookup so they never render as raw uuids.
  */
 export default function AssignmentsPage() {
   const [assignments, setAssignments] = useState<AssignmentWithGame[]>([]);
   const [games, setGames] = useState<GameSummary[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [completedCounts, setCompletedCounts] = useState<Map<string, number>>(new Map());
+  /** game_id -> active member ids: the completion denominator per assignment. */
+  const [memberCounts, setMemberCounts] = useState<Map<string, string[]>>(new Map());
+  /** Custom-course id -> title, so owned custom courses never show as uuids. */
+  const [customTitles, setCustomTitles] = useState<Map<string, string>>(new Map());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -65,16 +73,41 @@ export default function AssignmentsPage() {
     try {
       setLoading(true);
       setError(null);
-      const [rows, gameRows, courseRows] = await Promise.all([
+      const [rows, gameRows, courseRows, customCourseRows] = await Promise.all([
         listAssignments(),
         listGameSummaries(),
         listCourses(),
+        // Custom course titles; a failure only loses titles (raw ids show),
+        // never the page.
+        listOwnCustomCourses().catch(() => []),
       ]);
       const counts = await countCompletedByAssignment(rows.map((row) => row.id));
+
+      // Active members per referenced Game give the honest "of Y" denominator.
+      // A failure degrades to denominators of 0 (plain "X players" wording,
+      // no Overdue/Complete chips) instead of breaking the page.
+      let members = new Map<string, string[]>();
+      try {
+        members = await fetchActiveMembersByGame(
+          Array.from(new Set(rows.map((row) => row.game_id))),
+        );
+      } catch {
+        members = new Map();
+      }
+
       setAssignments(rows);
       setGames(gameRows);
       setCourses(courseRows);
+      setCustomTitles(
+        new Map(
+          (customCourseRows as { id: string; title: string }[]).map((course) => [
+            course.id,
+            course.title,
+          ]),
+        ),
+      );
       setCompletedCounts(counts);
+      setMemberCounts(members);
     } catch (err) {
       setError(describeError(err));
     } finally {
@@ -88,8 +121,13 @@ export default function AssignmentsPage() {
 
   const gameNameFor = (gameId: string) =>
     games.find((game) => game.id === gameId)?.name ?? gameId;
-  const courseTitleFor = (courseId: string) =>
-    courses.find((course) => course.id === courseId)?.title ?? courseId;
+  // Custom courses win over the catalog: their titles live in a separate
+  // table, so a catalog-only lookup would render the raw uuid.
+  const courseTitleFor = (courseId: string) => {
+    const custom = customTitles.get(courseId);
+    if (custom) return `${custom} (custom)`;
+    return courses.find((course) => course.id === courseId)?.title ?? courseId;
+  };
 
   const filtered = assignments.filter((assignment) => {
     if (gameFilter && assignment.game_id !== gameFilter) return false;
@@ -197,6 +235,14 @@ export default function AssignmentsPage() {
             <div className="stack" style={{ gap: 12 }}>
               {filtered.map((assignment) => {
                 const completed = completedCounts.get(assignment.id) ?? 0;
+                const playerTotal = memberCounts.get(assignment.game_id)?.length ?? 0;
+                const dueTime = assignment.due_at ? new Date(assignment.due_at).getTime() : null;
+                const overdue =
+                  dueTime !== null &&
+                  dueTime < Date.now() &&
+                  playerTotal > 0 &&
+                  completed < playerTotal;
+                const allDone = playerTotal > 0 && completed >= playerTotal;
                 return (
                   <div key={assignment.id} className="row-card">
                     <div className="assignment-head">
@@ -224,8 +270,12 @@ export default function AssignmentsPage() {
                     <div className="assignment-meta">
                       <span className="faint" style={{ fontSize: 12.5 }}>
                         Due: {assignment.due_at ? formatDateTime(assignment.due_at) : 'not set'} | Completed by{' '}
-                        {completed} player{completed === 1 ? '' : 's'}
+                        {playerTotal > 0
+                          ? `${completed} of ${playerTotal} player${playerTotal === 1 ? '' : 's'}`
+                          : `${completed} player${completed === 1 ? '' : 's'}`}
                       </span>
+                      {overdue ? <Chip label="Overdue" bg="coral" /> : null}
+                      {allDone ? <Chip label="Complete" bg="mint" /> : null}
                     </div>
                     <div className="assignment-actions">
                       <Link

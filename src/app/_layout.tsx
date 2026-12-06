@@ -140,6 +140,7 @@ function RootNavigator() {
         <Stack.Screen name="exam/[examId]" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="game/[gameId]" />
+        <Stack.Screen name="discover/[gameId]" />
         <Stack.Screen name="(auth)/sign-in" />
         <Stack.Screen name="(auth)/sign-up" />
         <Stack.Screen name="(auth)/forgot-password" />

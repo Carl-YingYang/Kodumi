@@ -130,6 +130,53 @@ function blueprint(stored: StoredBlueprint | undefined): ExamBlueprint | undefin
   };
 }
 
+/** Tap-to-inspect token shapes understood by the Player renderer. */
+const TOKEN_KINDS = ['variable', 'value', 'operator', 'function', 'keyword', 'syntax'] as const;
+
+interface RawToken {
+  text?: unknown;
+  note?: unknown;
+  kind?: unknown;
+}
+
+function isUsableToken(token: unknown): token is { text: string; note: string; kind: string } {
+  const t = token as RawToken | null;
+  return (
+    !!t &&
+    typeof t.text === 'string' && t.text.trim().length > 0 &&
+    typeof t.note === 'string' && t.note.trim().length > 0 &&
+    (TOKEN_KINDS as readonly string[]).includes(typeof t.kind === 'string' ? t.kind : '')
+  );
+}
+
+/**
+ * understand_code renders tap-to-inspect tokens. Documents saved before the
+ * validators enforced tokens (or fetched from an older deployment) would
+ * crash the app when the renderer read `question.tokens` unguarded - so the
+ * mapping layer guarantees a usable token list, deriving one from the code
+ * as a safe last resort.
+ */
+function safeUnderstandTokens(
+  raw: StoredQuestion,
+): { text: string; note: string; kind: string }[] {
+  if (Array.isArray(raw.tokens)) {
+    const usable = raw.tokens.filter(isUsableToken);
+    if (usable.length > 0) return usable;
+  }
+  // Emergency fallback: derive chips from the code so the walkthrough stays
+  // usable (with generic notes) instead of crashing the whole lesson.
+  const code = typeof raw.code === 'string' ? raw.code : '';
+  const words = [...new Set(code.split(/[^A-Za-z0-9_]+/).filter((w) => w.length > 0))].slice(0, 8);
+  if (words.length === 0) {
+    return [{ text: 'code', note: 'Inspect the code shown above.', kind: 'syntax' }];
+  }
+  return words.map((word) => ({
+    text: word,
+    note: 'Part of the code. This walkthrough has no per-part notes yet.',
+    kind: /^\d+$/.test(word) ? 'value' : 'variable',
+  }));
+}
+
 function storedQuestion(
   question: StoredQuestion,
   courseId: string,
@@ -147,6 +194,9 @@ function storedQuestion(
   delete extras.xp;
   delete extras.learningObjective;
   if (extras.code === undefined || extras.code === '') delete extras.code;
+  if (question.type === 'understand_code') {
+    extras.tokens = safeUnderstandTokens(question);
+  }
   return {
     id: question.id,
     courseId,

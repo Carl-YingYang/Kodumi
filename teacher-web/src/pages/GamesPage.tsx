@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
+  EyeOff,
   Gamepad2,
+  Globe,
   Plus,
   RefreshCw,
   Search,
@@ -26,6 +28,18 @@ const STATUS_FILTERS: { value: 'all' | GameStatus; label: string }[] = [
   { value: 'paused', label: 'Paused' },
   { value: 'archived', label: 'Archived' },
 ];
+
+/** Public games are listed in Player discovery while active; private need the join code. */
+function VisibilityChip({ visibility }: { visibility: Game['visibility'] }) {
+  const isPublic = visibility === 'public';
+  return (
+    <Chip
+      label={isPublic ? 'Public' : 'Private'}
+      icon={isPublic ? Globe : EyeOff}
+      bg={isPublic ? 'mint' : 'lavender'}
+    />
+  );
+}
 
 /**
  * Games list: every Game this Game Master owns (RLS scoping), with live member
@@ -177,6 +191,7 @@ export default function GamesPage() {
                         bg="surface"
                         label={GAME_STATUS_LABELS[game.status]}
                       />
+                      <VisibilityChip visibility={game.visibility} />
                     </div>
                     <p className="game-desc">
                       {game.description ? game.description : 'No description yet.'}

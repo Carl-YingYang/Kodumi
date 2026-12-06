@@ -481,3 +481,253 @@ to the cloud with the custom course id as `course_id`, and the
 5. Real-inbox verification of both email paths (invitation + ownership
    magic link) and the full smoke test (APPLY_INSTRUCTIONS step 8) on the
    hosted project.
+
+---
+
+# PLATFORM OVERHAUL — Discovery, simplified auth, custom-course reliability, GM analytics
+
+## P0. Scope
+
+Audit-first overhaul of the whole platform on `feature/game-master-account-system`
+only. Four parallel audits (auth, games/RLS, custom courses, dashboard/player
+app) preceded any code change; working features were preserved and all fixes
+target the actual root causes found.
+
+## P1. Summary of what changed
+
+### Authentication (simplified, single form, no email verification)
+- `register-game-master` Edge Function rewritten: takes `{display_name, email,
+  password}`, validates server-side (8+ chars, letter+number), rate-limits
+  per IP (unchanged ledger), creates the auth user with `email_confirm: true`
+  via the admin API (deterministic regardless of hosted confirmation
+  settings), and grants the trusted `teacher` role with the service role. If
+  the role promotion ever fails, the account still exists as a Player and the
+  explicit upgrade path recovers it — nobody is stranded.
+- Web `SignUpPage` rewritten as one form (display name, email, password,
+  confirm, per-field show/hide toggles, inline validation); it calls the
+  function then signs in immediately. `SetupAccountPage` and the
+  `pending_setup` gate were deleted. `LoginPage` gained the password toggle.
+- New dashboard `UpgradePage`: a signed-in Player-role user gets a clear,
+  secure upgrade surface instead of a dead end (uses the new
+  `upgrade_to_game_master` RPC).
+- Mobile sign-up keeps its single form and gained show/hide toggles, the
+  unified 8-char password policy, and an honest fallback dialog (confirmation
+  flows are gone because confirmations are disabled). Settings gained the
+  "Become a Game Master" upgrade card (student-role users only).
+- `supabase/config.toml`: `enable_confirmations = false`; obsolete
+  `complete-game-master-setup` function and its config removed.
+- All security hardening from previous phases is intact: password hashing via
+  Supabase Auth, RLS everywhere, `protect_profiles_role` trigger (only
+  service contexts change roles), rate limiting, no service-role keys in
+  clients.
+
+### Game discovery (public/private)
+- Migration `00005`: `games.visibility` ('public'|'private', default
+  'private'), `create_game` accepts `p_visibility`.
+- Discovery is RPC-only by design: `discover_public_games` (search, paging,
+  member counts, course counts, joined/owner flags),
+  `get_public_game_preview` (details + attached course lists),
+  `join_public_game` (capacity + status + visibility + rate-limit checks,
+  reactivates returning Players, owner cannot join own game). No new
+  table-level SELECT policy exists, so private games and the `join_code`
+  column can never leak through client queries.
+- Mobile: the games hub tab (renamed "Games") gained a Discover section with
+  debounced search, Load more pagination, capacity/course chips, join
+  buttons and mapped error messages; a new `/discover/[gameId]` preview
+  screen; deep links (`kodumi://join?code=…` or `https://…/join?code=…`)
+  prefill + auto-join; archived/paused/draft banners on the game screen;
+  "Start quest" disabled for archived games.
+- Web: visibility choice in the create-game wizard, Public/Private chips in
+  the games list and game detail, visibility radio in Settings, and corrected
+  status copy (paused = no NEW joins, learning continues; archived = quests
+  close, history preserved).
+
+### Game status enforcement (server-side)
+- New `validate_game_status_transition` trigger on `games` (every writer):
+  draft→active|archived, active→paused|archived, paused→active|archived,
+  archived→active restore; back to draft is rejected.
+- `on_attempt_submission` replaced (append-only): archived games stop
+  creating assignment submissions while raw lesson/exam attempts still sync —
+  Player learning history is never broken.
+
+### Game Master analytics (real data, no mocks)
+- Dashboard now calls the previously-dead `teacher-summary` Edge Function
+  (bounded server-side aggregates) for per-course accuracy and a new
+  "Exam results by course" section (submitted / pass rate / average score),
+  with an honest client-side fallback if the call fails.
+- New `gm_player_rollups` RPC (lifetime, ownership-scoped): Players page
+  gained Lessons done / XP (synced runs) / Last activity columns + sort;
+  PlayerDetail uses lifetime totals instead of the recent-50 approximation.
+- Assignments page: "Completed by X of Y players", Overdue/Complete chips;
+  custom-course titles resolve everywhere (Dashboard, Assignments, rollups)
+  instead of raw uuids.
+
+### Custom course reliability (P0 fixes)
+- **Custom-course exams could never start**: `generateExamForm` resolved
+  courses only from the bundled registry, so every custom-course exam threw
+  `Unknown course: <uuid>` (unhandled). Now the exam screen threads the
+  already-resolved custom course into `generateExamForm` / `recommendedLessons`,
+  and exam start failures surface as an inline error card instead of a
+  frozen screen. Module exams, the final exam, Jump Ahead diagnostics and
+  exam-type assignments all work for custom courses.
+- **`understand_code` crashed the Player app**: validators accepted the type
+  without `tokens` (and the server sanitizer silently dropped tokens even
+  when present), while the renderer read `question.tokens` unguarded. Fixed
+  in three layers: both validators (server + web mirror) now require and
+  preserve strictly-shaped tokens with exact field-level error messages, and
+  the mobile mapping layer guarantees a usable token list (deriving a safe
+  fallback from the code) so legacy content can never crash a lesson.
+- Guided builder gains: course/module/lesson objectives editors, course
+  language, module exam + final exam blueprint editors (with inline
+  under-coverage warning), per-question XP/difficulty, JSON-only type hints,
+  double-save guard, and a fix for the inverted edit-loading indicator.
+- New "My Courses" page (`/my-courses` + nav): lists every owned custom
+  course (previously unattached courses were unreachable), with Edit /
+  Export / Attach-to-game / Delete (progress-guarded) and search.
+- Player app: joined-game courses (catalog + custom) now appear in the
+  Courses library ("From your Games"), in the Progress accordion, and in
+  Home's "Pick up where you left off" (async custom-course resolution).
+
+## P2. Root causes of the original problems
+
+1. **Complicated auth** — the GM flow inherited the email-verification
+   lifecycle built to fix an earlier fake-verification bug (invite email →
+   /setup password page → promotion function). That machinery, not
+   registration itself, created the friction.
+2. **No discovery** — `games` had no visibility column and RLS only allowed
+   owner/member reads, so the only join path was an externally shared code.
+3. **Broken custom-course exams** — the exam engine hard-wired the bundled
+   course registry while custom courses live in Supabase; the resolution
+   step added in the custom-course phase never reached the exam engine.
+4. **understand_code crash** — the mobile renderer assumed a field that the
+   validators neither required nor preserved (the bundled content validator
+   did require it; the custom-course copies drifted).
+5. **Dashboard gaps** — `teacher-summary` was deployed but never wired in;
+   lifetime player aggregates simply did not exist server-side.
+
+## P3. Files changed
+
+Backend:
+- `supabase/migrations/00005_game_discovery_upgrade_analytics.sql` (NEW)
+- `supabase/functions/register-game-master/index.ts` (rewritten)
+- `supabase/functions/complete-game-master-setup/` (DELETED)
+- `supabase/functions/save-custom-course/validator.ts` (tokens validation +
+  preservation)
+- `supabase/config.toml`, `supabase/README.md`
+
+Web (`teacher-web/src`):
+- `pages/SignUpPage.tsx` (rewritten), `pages/SetupAccountPage.tsx` (DELETED),
+  `pages/UpgradePage.tsx` (NEW), `pages/LoginPage.tsx`, `App.tsx` (gate +
+  routes), `pages/AccountPage.tsx` (dead invite UI removed)
+- `pages/CreateGamePage.tsx`, `pages/GamesPage.tsx`, `pages/GameDetailPage.tsx`
+  (visibility + corrected status copy)
+- `pages/DashboardPage.tsx`, `pages/PlayersPage.tsx`, `pages/PlayerDetailPage.tsx`,
+  `pages/AssignmentsPage.tsx` (analytics)
+- `components/CustomCourseBuilder.tsx` (guided exams/objectives/XP),
+  `pages/MyCoursesPage.tsx` (NEW), `components/Layout.tsx`,
+  `pages/CoursesPage.tsx`
+- `lib/api.ts` (registerGameMaster, upgradeToGameMaster, gmPlayerRollups,
+  fetchTeacherSummary, visibility plumbing, custom-title helper data),
+  `lib/customCourseSchema.ts` (tokens validation mirror), `types.ts`
+  (GameVisibility)
+
+Mobile (`src`):
+- `features/learning/examEngine.ts`, `features/learning/jumpAhead.ts`,
+  `app/exam/[examId].tsx` (custom-course exam fix + error card)
+- `features/learning/customCourses.ts` (tokens guarantee)
+- `app/(tabs)/gamemaster.tsx` (Games hub + Discover + deep links),
+  `app/discover/[gameId].tsx` (NEW), `app/game/[gameId].tsx` (banners +
+  archived quest gating), `app/_layout.tsx` (route),
+  `components/navigation/NeoTabBar.tsx` (label)
+- `features/learning/joinedCourses.ts` (NEW), `app/(tabs)/courses.tsx`,
+  `app/(tabs)/progress.tsx`, `app/(tabs)/home.tsx`
+- `service/authService.ts`, `app/(auth)/sign-up.tsx`, `app/(auth)/sign-in.tsx`,
+  `app/settings.tsx` (upgrade path), `components/ui/NeoInput.tsx` (toggles)
+
+Tooling/docs:
+- `tools/verify-gm-registration.mjs` (NEW — replaces the retired email-flow
+  suite), `APPLY_INSTRUCTIONS.md` (rewritten for this phase),
+  `IMPLEMENTATION_REPORT.md` (this section)
+
+## P4. Database migrations created
+
+- `00005_game_discovery_upgrade_analytics.sql` — the only new migration.
+  Append-only (column add + function replaces + trigger). Full purpose and
+  rollback notes are in the file header. NOT applied anywhere automatically.
+
+## P5. Supabase functions changed
+
+- `register-game-master` — rewritten (single-step registration). Deploy:
+  `supabase functions deploy register-game-master`.
+- `save-custom-course` — validator change (tokens). Deploy:
+  `supabase functions deploy save-custom-course`.
+- `teacher-summary` — unchanged code; now actually consumed by the dashboard.
+- `complete-game-master-setup` — removed from the repo; optionally delete the
+  deployed copy (harmless if left).
+- Nothing was deployed to the hosted project from here.
+
+## P6. Tests performed and actual results
+
+Executed in this environment:
+- Mobile TypeScript check (`npx tsc --noEmit` at repo root): PASS (0 errors).
+- Web TypeScript check (`teacher-web npx tsc --noEmit`): PASS (0 errors).
+- Web production build (`npx vite build`): PASS (1648 modules, built in 2.3s).
+- Root ESLint (`bun run lint`): PASS (0 errors, 0 warnings after fixes).
+- Migration SQL structural parse (sqlglot envelope): 25 statements parse OK;
+  PL/pgSQL bodies reviewed manually (sqlglot cannot fully parse plpgsql).
+- Builder round-trip smoke (agent-run, node against the real validator):
+  guided-edited docs re-validate, blueprints/objectives/XP survive, an
+  under-covered blueprint is correctly rejected.
+
+NOT executed here (cannot be, honestly):
+- `tools/verify-gm-registration.mjs` — written for a LOCAL Supabase stack;
+  requires `supabase start` + `supabase functions serve` which are not
+  available in this environment. Static inspection only.
+- Any hosted/real-device test: real registration through the deployed
+  function, real email delivery (password recovery), RLS behavior against
+  the hosted project, mobile flows on a device/emulator, discovery against
+  live data.
+
+## P7. Remaining issues / known limitations
+
+- Password recovery from the mobile app lands on the dashboard's `/reset`
+  page (Site URL). A native in-app reset screen would need deep-link session
+  handling — future work.
+- "XP (synced runs)" intentionally excludes device-only bonuses (lesson/
+  module bonuses, exam passBonus) — those exist only in local SQLite; the
+  label is honest about this.
+- Rollups cover active members of owned games only; a removed member's
+  history disappears from the GM view by existing RLS design (attempts of
+  ex-members are invisible) — unchanged, documented.
+- Deep links need the OS-level scheme registration for `kodumi://` on real
+  devices (`app.json` already declares the scheme; intent filters for
+  universal links are a build-time step).
+- Guided builder still covers 7/12 question types (understand_code,
+  trace_code, debug_code, write_code, mini_challenge remain JSON-tab-only,
+  now clearly hinted).
+- Registration rate limiting still trusts `x-forwarded-for` (platform
+  behavior, unchanged).
+- `game_master_invites` table/RPC remain but no UI consumes them (invite
+  codes are decorative since registration is open).
+
+## P8. Exact manual steps required from you
+
+See `APPLY_INSTRUCTIONS.md` (rewritten). Short version:
+1. Pull the branch; `cd teacher-web && npm install && npm run build`.
+2. `supabase db push` (applies 00005) or run the file in the SQL editor.
+3. Hosted Dashboard: Auth > Providers > Email > "Confirm email" OFF; Site
+   URL + Redirect URLs at your dashboard origin; optional custom SMTP.
+4. Deploy: `register-game-master`, `save-custom-course`, `teacher-summary`;
+   optionally delete `complete-game-master-setup`.
+5. `supabase secrets set GM_WEB_ORIGINS=<dashboard origins>` (lock CORS).
+6. Rebuild/redeploy the web dashboard and the Android build.
+7. Run the smoke test in APPLY_INSTRUCTIONS step 8 (registration, discovery,
+   join, upgrade, custom-course exams, analytics).
+
+## P9. Production configuration changes needed
+
+- Hosted Auth: "Confirm email" OFF (required for the new Player flow).
+- Hosted Auth: Site URL / Redirect URLs pointing at the dashboard origin.
+- Edge Function secrets: set `GM_WEB_ORIGINS`; remove the obsolete
+  `GM_SETUP_REDIRECT_URL` secret if present.
+- No database secrets change; the anon key remains the only client-side key.

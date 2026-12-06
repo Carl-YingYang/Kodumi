@@ -7,7 +7,9 @@ import {
   ClipboardList,
   Copy,
   Download,
+  EyeOff,
   FileJson,
+  Globe,
   KeyRound,
   Pause,
   CirclePlay,
@@ -71,6 +73,7 @@ import type {
   GameCourseRow,
   GameMemberWithPlayer,
   GameStatus,
+  GameVisibility,
   TargetType,
 } from '../types';
 
@@ -102,6 +105,31 @@ function StatusChip({ status }: { status: GameStatus | AssignmentStatus }) {
     />
   );
 }
+
+/** Public games are listed in Player discovery while active; private need the join code. */
+function VisibilityChip({ visibility }: { visibility: GameVisibility }) {
+  const isPublic = visibility === 'public';
+  return (
+    <Chip
+      label={isPublic ? 'Public' : 'Private'}
+      icon={isPublic ? Globe : EyeOff}
+      bg={isPublic ? 'mint' : 'lavender'}
+    />
+  );
+}
+
+const VISIBILITY_OPTIONS: { value: GameVisibility; label: string; note: string }[] = [
+  {
+    value: 'public',
+    label: 'Public',
+    note: "Listed in Player discovery — any Player can find and join it while it's active.",
+  },
+  {
+    value: 'private',
+    label: 'Private',
+    note: 'Hidden from discovery — Players join with your join code.',
+  },
+];
 
 /**
  * Game detail: one Game with six tabs (Overview, Roster, Courses,
@@ -190,7 +218,10 @@ export default function GameDetailPage() {
                   Created {formatDate(game.created_at)} - last updated {formatDateTime(game.updated_at)}
                 </p>
               </div>
-              <StatusChip status={game.status} />
+              <div className="meta-row" style={{ justifyContent: 'flex-end' }}>
+                <StatusChip status={game.status} />
+                <VisibilityChip visibility={game.visibility} />
+              </div>
             </div>
             {game.description ? (
               <p className="game-desc" style={{ marginTop: 10 }}>
@@ -316,6 +347,14 @@ function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void })
             label="Player capacity"
             value={game.max_players === null ? 'No limit' : String(game.max_players)}
           />
+          <DetailCell
+            label="Visibility"
+            value={
+              game.visibility === 'public'
+                ? 'Public - listed in discovery while active'
+                : 'Private - join code only'
+            }
+          />
         </div>
       </NeoCard>
 
@@ -367,14 +406,15 @@ function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void })
           )}
         </div>
         <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>
-          Current status: {game.status}. Pausing and archiving both ask for confirmation.
+          Current status: {game.status}. Pausing keeps Players learning but blocks new joins;
+          archiving closes the Game. Both ask for confirmation.
         </p>
       </NeoCard>
 
       {confirm === 'pause' ? (
         <ConfirmDialog
           title="Pause this game?"
-          message="Players cannot make progress in a paused Game. Pausing is reversible: activate the Game again at any time."
+          message="Players keep full access and can keep learning. New players can't join until you activate the Game again."
           confirmLabel="Pause game"
           onConfirm={() => setStatus('paused')}
           onCancel={() => setConfirm(null)}
@@ -384,7 +424,7 @@ function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void })
       {confirm === 'archive' ? (
         <ConfirmDialog
           title="Archive this game?"
-          message="The Game moves out of the active list while every member, course and assignment stays preserved. You can restore it from this tab."
+          message="Archived closes the Game: quests stop completing and new joins are blocked. Your Players keep their history. You can restore it from this tab."
           confirmLabel="Archive game"
           danger
           onConfirm={() => setStatus('archived')}
@@ -1558,6 +1598,10 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
   const [name, setName] = useState(game.name);
   const [description, setDescription] = useState(game.description ?? '');
   const [capacity, setCapacity] = useState(game.max_players === null ? '' : String(game.max_players));
+  const [visibility, setVisibility] = useState<GameVisibility>(game.visibility);
+  const [visibilityBusy, setVisibilityBusy] = useState(false);
+  const [visibilityError, setVisibilityError] = useState<string | null>(null);
+  const [visibilitySaved, setVisibilitySaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -1596,6 +1640,21 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
       setError(describeError(err));
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function saveVisibility() {
+    setVisibilityBusy(true);
+    setVisibilityError(null);
+    setVisibilitySaved(false);
+    try {
+      await updateGame(game.id, { visibility });
+      setVisibilitySaved(true);
+      onChanged();
+    } catch (err) {
+      setVisibilityError(describeError(err));
+    } finally {
+      setVisibilityBusy(false);
     }
   }
 
@@ -1671,6 +1730,65 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
       </NeoCard>
 
       <NeoCard>
+        <SectionTitle
+          title="Visibility"
+          subtitle="Who can discover this Game in the Player app."
+        />
+        <div
+          className="check-grid"
+          role="radiogroup"
+          aria-label="Game visibility"
+          style={{ marginTop: 12 }}
+        >
+          {VISIBILITY_OPTIONS.map((option) => (
+            <label
+              key={option.value}
+              className={`check-tile${visibility === option.value ? ' checked' : ''}`}
+            >
+              <input
+                type="radio"
+                name="settings-visibility"
+                value={option.value}
+                checked={visibility === option.value}
+                onChange={() => setVisibility(option.value)}
+                disabled={visibilityBusy}
+              />
+              <span>
+                {option.label}
+                <span className="faint" style={{ display: 'block', fontSize: 11.5, fontWeight: 600 }}>
+                  {option.note}
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>
+          Public games appear in Player discovery only while the Game is active. Private games are
+          never listed - Players always join with your join code.
+        </p>
+        {visibilitySaved ? (
+          <div className="success-box" role="status" aria-live="polite" style={{ marginTop: 10 }}>
+            <span className="success-text">Visibility saved.</span>
+          </div>
+        ) : null}
+        {visibilityError ? (
+          <p className="error-box" role="alert" style={{ marginTop: 10 }}>
+            <span className="error-text">{visibilityError}</span>
+          </p>
+        ) : null}
+        <div className="modal-actions" style={{ marginTop: 8, justifyContent: 'flex-start' }}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={saveVisibility}
+            disabled={visibilityBusy || visibility === game.visibility}
+          >
+            {visibilityBusy ? 'Saving...' : 'Save visibility'}
+          </button>
+        </div>
+      </NeoCard>
+
+      <NeoCard>
         <SectionTitle title="Danger zone" subtitle="One-way doors live here." />
         {game.status === 'archived' ? (
           <p className="faint" style={{ fontSize: 13 }}>
@@ -1681,8 +1799,9 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
             <div className="danger-zone" style={{ marginTop: 12 }}>
               <span className="assignment-title">Archive this game</span>
               <p className="assignment-note">
-                Archiving preserves every member, course and assignment. The Game leaves the
-                active list; you can restore it from the Overview tab at any time.
+                Archiving closes the Game: quests stop completing and new joins are blocked. Every
+                member, course and assignment is preserved and you can restore it from the Overview
+                tab at any time.
               </p>
               <button
                 type="button"
@@ -1702,7 +1821,7 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
       {confirmArchive ? (
         <ConfirmDialog
           title="Archive this game?"
-          message="History is fully preserved. Players stop seeing an archived Game; restore any time from Overview."
+          message="Archived closes the Game: quests stop completing and new joins are blocked. Your Players keep their history. Restore any time from Overview."
           confirmLabel="Archive game"
           danger
           onConfirm={archive}

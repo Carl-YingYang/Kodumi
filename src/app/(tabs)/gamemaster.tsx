@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -15,9 +16,10 @@ import { getSupabaseClient } from '@/service/supabaseClient';
 import { getSyncStatus, flushSyncQueue, type SyncStatus } from '@/service/syncService';
 
 /**
- * Game Master tab (Player-facing): connect to a learning Game with a Join
- * Code, manage joined Games and see cloud sync status. This is a connection
- * area for Players - the Game Master admin dashboard lives on the web.
+ * Games tab (Player-facing): discover public Games, connect to a learning
+ * Game with a Join Code (manual or deep link), manage joined Games and see
+ * cloud sync status. This is a connection area for Players - the Game Master
+ * admin dashboard lives on the web.
  */
 
 interface JoinedGame {
@@ -30,10 +32,49 @@ interface JoinedGame {
   courseCount: number | null;
 }
 
+/** Row of the discover_public_games RPC result (migration 00005). */
+interface DiscoverGame {
+  id: string;
+  name: string;
+  description: string;
+  status: string;
+  visibility: string;
+  owner_name: string | null;
+  member_count: number;
+  max_players: number | null;
+  course_count: number;
+  joined: boolean;
+  is_owner: boolean;
+  created_at: string;
+}
+
+/** supabase-js v2 returns the jsonb payload of discover_public_games directly. */
+interface DiscoverRpcResult {
+  error: 'not_authenticated' | null;
+  games: DiscoverGame[] | null;
+}
+
+/** jsonb payload of join_public_game (error codes mirror join_game_by_code). */
+interface JoinPublicRpcResult {
+  error: string | null;
+  game?: {
+    id: string;
+    name: string;
+    description: string;
+    status: string;
+    owner_name: string | null;
+  };
+}
+
+const DISCOVER_PAGE_SIZE = 20;
+
 type JoinErrorCode =
   | 'not_authenticated'
   | 'too_many_attempts'
   | 'invalid_code'
+  | 'not_found'
+  | 'not_public'
+  | 'is_owner'
   | 'game_archived'
   | 'game_not_open'
   | 'game_paused'
@@ -45,6 +86,9 @@ const JOIN_ERROR_MESSAGES: Record<JoinErrorCode, string> = {
   not_authenticated: 'Sign in with a Player account before joining a Game.',
   too_many_attempts: 'Too many code attempts. Wait a few minutes and try again.',
   invalid_code: 'That code is not valid. Check it with your Game Master.',
+  not_found: 'That game no longer exists. Double-check the code or link.',
+  not_public: 'This game is private — ask the Game Master for a join code.',
+  is_owner: 'You own this game.',
   game_archived: 'This Game is archived and no longer accepts Players.',
   game_not_open: 'This Game has not opened yet. Ask your Game Master to activate it.',
   game_paused: 'This Game is paused right now. Ask your Game Master to activate it.',
@@ -52,6 +96,27 @@ const JOIN_ERROR_MESSAGES: Record<JoinErrorCode, string> = {
   already_joined: 'You are already a member of this Game.',
   unknown: 'Could not connect right now. Try again later.',
 };
+
+/**
+ * Extracts a join code from a Kodumi deep link: kodumi://join?code=XXXX or
+ * https://<host>/join?code=XXXX. Returns null for anything else (defensive).
+ */
+function joinCodeFromUrl(url: string): string | null {
+  try {
+    const parsed = Linking.parse(url);
+    const segments = (parsed.path ?? '').split('/').filter(Boolean);
+    const isJoinRoute = parsed.hostname === 'join' || segments[0] === 'join';
+    if (!isJoinRoute) return null;
+    const raw = parsed.queryParams?.code;
+    if (typeof raw !== 'string') return null;
+    const value = raw.trim().toUpperCase();
+    // Same local format check as manual code entry; the server validates the rest.
+    if (value.length < 4 || value.length > 16) return null;
+    return value;
+  } catch {
+    return null;
+  }
+}
 
 const GAME_STATUS_LABELS: Record<string, string> = {
   active: 'Active',
@@ -84,6 +149,23 @@ export default function GameMasterScreen() {
   const [sync, setSync] = useState<SyncStatus | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [welcomeGame, setWelcomeGame] = useState<{ name: string; ownerName: string | null } | null>(null);
+
+  // --- Discover public games -------------------------------------------
+  const [discoverSearch, setDiscoverSearch] = useState('');
+  const [debouncedDiscoverSearch, setDebouncedDiscoverSearch] = useState('');
+  const [discoverGames, setDiscoverGames] = useState<DiscoverGame[]>([]);
+  const [discoverLoading, setDiscoverLoading] = useState(false);
+  const [discoverError, setDiscoverError] = useState<string | null>(null);
+  const [discoverLoadingMore, setDiscoverLoadingMore] = useState(false);
+  const [discoverLoadMoreError, setDiscoverLoadMoreError] = useState<string | null>(null);
+  const [discoverExhausted, setDiscoverExhausted] = useState(false);
+  const [discoverTick, setDiscoverTick] = useState(0);
+  const [joiningDiscoverId, setJoiningDiscoverId] = useState<string | null>(null);
+  const [discoverJoinError, setDiscoverJoinError] = useState<{ gameId: string; message: string } | null>(null);
+
+  // --- Deep-link join (kodumi://join?code=... / https://.../join?code=...)
+  const lastLinkUrl = useRef<string | null>(null);
+  const [pendingLinkCode, setPendingLinkCode] = useState<string | null>(null);
 
   const loadGames = useCallback(async () => {
     const supabase = getSupabaseClient();
@@ -162,6 +244,76 @@ export default function GameMasterScreen() {
     void loadSync();
   }, [loadGames, loadSync]);
 
+  // --- Discover: debounced search input --------------------------------
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedDiscoverSearch(discoverSearch.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [discoverSearch]);
+
+  const loadDiscover = useCallback(async () => {
+    const supabase = getSupabaseClient();
+    if (!supabase || !user) {
+      // Guests never fetch discovery - the UI shows the signed-out state.
+      setDiscoverGames([]);
+      setDiscoverError(null);
+      setDiscoverExhausted(true);
+      return;
+    }
+    setDiscoverLoading(true);
+    setDiscoverError(null);
+    setDiscoverLoadMoreError(null);
+    try {
+      const { data, error } = await supabase.rpc('discover_public_games', {
+        p_search: debouncedDiscoverSearch.length > 0 ? debouncedDiscoverSearch : null,
+        p_limit: DISCOVER_PAGE_SIZE,
+        p_offset: 0,
+      });
+      const result = (data ?? {}) as DiscoverRpcResult;
+      if (error) throw error;
+      if (result.error) {
+        throw new Error(
+          result.error === 'not_authenticated'
+            ? JOIN_ERROR_MESSAGES.not_authenticated
+            : JOIN_ERROR_MESSAGES.unknown,
+        );
+      }
+      const page = result.games ?? [];
+      setDiscoverGames(page);
+      // A full page means more results may exist -> offer "Load more".
+      setDiscoverExhausted(page.length < DISCOVER_PAGE_SIZE);
+    } catch (err) {
+      setDiscoverError(err instanceof Error ? err.message : 'Could not load public Games.');
+    } finally {
+      setDiscoverLoading(false);
+    }
+  }, [user, debouncedDiscoverSearch]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- same pattern as loadGames above: async load with a sync UI reset
+    void loadDiscover();
+  }, [loadDiscover, discoverTick]);
+
+  useEffect(() => {
+    // Join-code deep links: prefill the input and auto-attempt the join once
+    // per link. The listener is registered on mount and the initial URL is
+    // handled too. Invalid or unrelated URLs are ignored.
+    const processLink = (url: string) => {
+      const parsedCode = joinCodeFromUrl(url);
+      if (!parsedCode) return;
+      if (lastLinkUrl.current === url) return; // auto-join only once per link
+      lastLinkUrl.current = url;
+      setCode(parsedCode); // prefill the join-code input
+      setPendingLinkCode(parsedCode);
+    };
+    void Linking.getInitialURL()
+      .then((url) => {
+        if (url) processLink(url);
+      })
+      .catch(() => {});
+    const subscription = Linking.addEventListener('url', ({ url }) => processLink(url));
+    return () => subscription.remove();
+  }, []);
+
   const filteredGames = useMemo(() => {
     const query = search.trim().toLowerCase();
     return games.filter((game) => {
@@ -175,9 +327,9 @@ export default function GameMasterScreen() {
     });
   }, [games, search, statusFilter]);
 
-  async function joinGame() {
+  async function joinGame(forcedCode?: string) {
     const supabase = getSupabaseClient();
-    const value = code.trim().toUpperCase();
+    const value = (typeof forcedCode === 'string' ? forcedCode : code).trim().toUpperCase();
     if (!supabase) {
       setJoinError('Cloud is not configured on this device.');
       return;
@@ -201,10 +353,6 @@ export default function GameMasterScreen() {
         setJoinError(JOIN_ERROR_MESSAGES[codeKey] ?? JOIN_ERROR_MESSAGES.unknown);
         return;
       }
-      if (result.error === 'already_joined') {
-        setJoinError(JOIN_ERROR_MESSAGES.already_joined);
-        return;
-      }
       setCode('');
       setWelcomeGame({ name: result.game?.name ?? 'Game', ownerName: result.game?.owner_name ?? null });
       await loadGames();
@@ -212,6 +360,86 @@ export default function GameMasterScreen() {
       setJoinError('Could not reach Kodumi cloud. Check your connection.');
     } finally {
       setJoining(false);
+    }
+  }
+
+  useEffect(() => {
+    // Auto-join from a deep link once the auth state has settled.
+    if (!pendingLinkCode || loading) return;
+    const linkCode = pendingLinkCode;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- consuming the queued deep-link code requires clearing it here
+    setPendingLinkCode(null);
+    void joinGame(linkCode);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingLinkCode, loading]);
+
+  async function loadMoreDiscover() {
+    const supabase = getSupabaseClient();
+    if (!supabase || !user) return;
+    if (discoverLoading || discoverLoadingMore || discoverExhausted) return;
+    setDiscoverLoadingMore(true);
+    setDiscoverLoadMoreError(null);
+    try {
+      const { data, error } = await supabase.rpc('discover_public_games', {
+        p_search: debouncedDiscoverSearch.length > 0 ? debouncedDiscoverSearch : null,
+        p_limit: DISCOVER_PAGE_SIZE,
+        p_offset: discoverGames.length,
+      });
+      const result = (data ?? {}) as DiscoverRpcResult;
+      if (error || result.error) throw new Error(JOIN_ERROR_MESSAGES.unknown);
+      const page = result.games ?? [];
+      setDiscoverGames((prev) => [...prev, ...page]);
+      setDiscoverExhausted(page.length < DISCOVER_PAGE_SIZE);
+    } catch {
+      setDiscoverLoadMoreError('Could not load more public Games. Check your connection and try again.');
+    } finally {
+      setDiscoverLoadingMore(false);
+    }
+  }
+
+  function openDiscoverGame(game: DiscoverGame) {
+    // Joined players and owners go straight into the game; everyone else
+    // sees the public preview screen first.
+    if (game.joined || game.is_owner) {
+      router.push({ pathname: '/game/[gameId]', params: { gameId: game.id } });
+      return;
+    }
+    router.push({ pathname: '/discover/[gameId]', params: { gameId: game.id } });
+  }
+
+  async function joinDiscoverGame(game: DiscoverGame) {
+    const supabase = getSupabaseClient();
+    if (!supabase) {
+      setDiscoverJoinError({ gameId: game.id, message: 'Cloud is not configured on this device.' });
+      return;
+    }
+    if (!user) {
+      setDiscoverJoinError({ gameId: game.id, message: JOIN_ERROR_MESSAGES.not_authenticated });
+      return;
+    }
+    setJoiningDiscoverId(game.id);
+    setDiscoverJoinError(null);
+    try {
+      const { data, error } = await supabase.rpc('join_public_game', { p_game_id: game.id });
+      const result = (data ?? {}) as JoinPublicRpcResult;
+      if (error || result.error) {
+        const codeKey = (result.error ?? 'unknown') as JoinErrorCode;
+        setDiscoverJoinError({
+          gameId: game.id,
+          message: JOIN_ERROR_MESSAGES[codeKey] ?? JOIN_ERROR_MESSAGES.unknown,
+        });
+        return;
+      }
+      setWelcomeGame({
+        name: result.game?.name ?? game.name,
+        ownerName: result.game?.owner_name ?? game.owner_name,
+      });
+      setDiscoverTick((t) => t + 1); // refresh discover list (joined flags)
+      await loadGames(); // refresh My Games
+    } catch {
+      setDiscoverJoinError({ gameId: game.id, message: 'Could not reach Kodumi cloud. Check your connection.' });
+    } finally {
+      setJoiningDiscoverId(null);
     }
   }
 
@@ -230,7 +458,7 @@ export default function GameMasterScreen() {
         showsVerticalScrollIndicator={false}
       >
         <SectionTitle
-          title="Game Master"
+          title="Games"
           subtitle="Connect to your learning Games."
         />
         <NeoCard bg={C.lockedBg}>
@@ -257,8 +485,8 @@ export default function GameMasterScreen() {
       showsVerticalScrollIndicator={false}
     >
       <SectionTitle
-        title="Game Master"
-        subtitle="Connect to your learning Games."
+        title="Games"
+        subtitle="Join with a code or discover public Games."
         right={
           user && profile ? <Chip label={profile.display_name} icon="person" bg={C.lavender} /> : undefined
         }
@@ -285,7 +513,7 @@ export default function GameMasterScreen() {
               icon="link"
               fullWidth
               disabled={joining}
-              onPress={joinGame}
+              onPress={() => void joinGame()}
               style={{ marginTop: SPACING.md }}
             />
           </View>
@@ -313,6 +541,166 @@ export default function GameMasterScreen() {
           </View>
         )}
       </NeoCard>
+
+      {/* Discover public games */}
+      <SectionTitle
+        title="Discover public games"
+        subtitle={
+          user
+            ? 'Browse and join open Games from the Kodumi community.'
+            : 'Available after you sign in.'
+        }
+      />
+
+      {!user ? (
+        <NeoCard bg={C.lockedBg}>
+          <View style={styles.emptyIconRow}>
+            <Ionicons name="compass" size={26} color={C.textMuted} />
+          </View>
+          <Text style={styles.emptyTitle}>Discover public Games</Text>
+          <Text style={styles.emptyText}>
+            Sign in with a Player account to browse and join Games that Game
+            Masters have opened to everyone.
+          </Text>
+        </NeoCard>
+      ) : (
+        <>
+          <NeoCard>
+            <NeoFieldLabel text="Search public games" />
+            <NeoInput
+              value={discoverSearch}
+              onChangeText={setDiscoverSearch}
+              placeholder="Game name or topic"
+              autoCapitalize="none"
+              autoCorrect={false}
+              returnKeyType="search"
+            />
+          </NeoCard>
+
+          {discoverLoading ? (
+            <NeoCard>
+              <Text style={styles.mutedText}>Searching public Games...</Text>
+            </NeoCard>
+          ) : null}
+
+          {discoverError ? (
+            <NeoCard bg={C.coral}>
+              <Text style={styles.errorText}>{discoverError}</Text>
+              <NeoButton
+                label="Retry"
+                icon="refresh"
+                size="sm"
+                variant="secondary"
+                onPress={() => setDiscoverTick((t) => t + 1)}
+                style={{ marginTop: SPACING.md }}
+              />
+            </NeoCard>
+          ) : null}
+
+          {!discoverLoading && !discoverError && discoverGames.length === 0 ? (
+            <NeoCard bg={C.lockedBg}>
+              <View style={styles.emptyIconRow}>
+                <Ionicons name="compass" size={26} color={C.textMuted} />
+              </View>
+              <Text style={styles.emptyTitle}>
+                {debouncedDiscoverSearch ? 'No public games match your search' : 'No public games yet'}
+              </Text>
+              <Text style={styles.emptyText}>
+                {debouncedDiscoverSearch
+                  ? 'Try a different search term.'
+                  : 'When Game Masters open Games to everyone, they show up here.'}
+              </Text>
+            </NeoCard>
+          ) : null}
+
+          {!discoverLoading && !discoverError
+            ? discoverGames.map((game) => (
+                <Pressable
+                  key={game.id}
+                  onPress={() => openDiscoverGame(game)}
+                  accessibilityRole="button"
+                  accessibilityLabel={
+                    game.joined || game.is_owner
+                      ? `Open ${game.name}`
+                      : `Preview ${game.name}`
+                  }
+                >
+                  <NeoCard>
+                    <View style={styles.gameHeader}>
+                      <View style={{ flex: 1 }}>
+                        <Text style={styles.gameName}>{game.name}</Text>
+                        <Text style={styles.gameOwner}>
+                          by {game.owner_name ?? 'Unknown'}
+                        </Text>
+                      </View>
+                    </View>
+                    {game.description ? (
+                      <Text style={styles.gameDesc} numberOfLines={2}>
+                        {game.description}
+                      </Text>
+                    ) : null}
+                    <View style={styles.gameMeta}>
+                      <Chip
+                        label={`${game.course_count} course${game.course_count === 1 ? '' : 's'}`}
+                        icon="map"
+                        bg={C.surface}
+                      />
+                      <Chip
+                        label={
+                          game.max_players !== null
+                            ? `${game.member_count}/${game.max_players}`
+                            : `${game.member_count} players · Unlimited`
+                        }
+                        icon="people"
+                        bg={C.surface}
+                      />
+                      {game.joined ? <Chip label="Joined" icon="checkmark" bg={C.mint} /> : null}
+                      {game.is_owner ? <Chip label="Your game" icon="star" bg={C.yellow} /> : null}
+                    </View>
+                    {discoverJoinError?.gameId === game.id ? (
+                      <Text style={styles.errorText}>{discoverJoinError.message}</Text>
+                    ) : null}
+                    {!game.joined && !game.is_owner ? (
+                      <NeoButton
+                        label={joiningDiscoverId === game.id ? 'Joining...' : 'Join'}
+                        icon="add-circle"
+                        fullWidth
+                        disabled={joiningDiscoverId === game.id}
+                        onPress={() => void joinDiscoverGame(game)}
+                        style={{ marginTop: SPACING.md }}
+                      />
+                    ) : null}
+                  </NeoCard>
+                </Pressable>
+              ))
+            : null}
+
+          {!discoverLoading && !discoverError && !discoverExhausted && discoverGames.length > 0 ? (
+            <NeoButton
+              label={discoverLoadingMore ? 'Loading more...' : 'Load more'}
+              icon="chevron-down"
+              variant="secondary"
+              fullWidth
+              disabled={discoverLoadingMore}
+              onPress={() => void loadMoreDiscover()}
+            />
+          ) : null}
+
+          {discoverLoadMoreError ? (
+            <NeoCard bg={C.coral}>
+              <Text style={styles.errorText}>{discoverLoadMoreError}</Text>
+              <NeoButton
+                label="Retry"
+                icon="refresh"
+                size="sm"
+                variant="secondary"
+                onPress={() => void loadMoreDiscover()}
+                style={{ marginTop: SPACING.md }}
+              />
+            </NeoCard>
+          ) : null}
+        </>
+      )}
 
       {/* Joined games */}
       <SectionTitle

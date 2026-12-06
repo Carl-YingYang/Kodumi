@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LayoutChangeEvent, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { LayoutChangeEvent, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { Chip, NeoCard, SectionTitle } from '@/components/ui/primitives';
+import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { CourseProgressCard } from '@/components/cards/CourseProgressCard';
 import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -13,8 +14,10 @@ import {
   displayNameForCourse,
   preheatCustomCourseTitles,
 } from '@/features/learning/customCourses';
+import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
 import { loadRecentActivity } from '@/database/repository';
 import { useAppState } from '@/state/AppStateProvider';
+import { useAuth } from '@/state/AuthProvider';
 import { RecentActivityItem } from '@/types';
 import { weekdayLetter, friendlyDate } from '@/utils/date';
 
@@ -38,10 +41,14 @@ const BAR_MAX = 84;
  *  accordion, recent activity and achievements. */
 export default function ProgressScreen() {
   const { state } = useAppState();
+  const { user } = useAuth();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
   const [activity, setActivity] = useState<RecentActivityItem[]>([]);
   const [expandedCourseId, setExpandedCourseId] = useState<string | null>(null);
+  // Custom courses from Games the Player joined (empty for guests / offline).
+  const [joinedCustom, setJoinedCustom] = useState<JoinedCourse[]>([]);
   // Real inner width of the achievements grid (inside a padded, bordered card).
   const [achGridWidth, setAchGridWidth] = useState(0);
   const C = useThemeColors();
@@ -62,6 +69,17 @@ export default function ProgressScreen() {
       alive = false;
     };
   }, [state]);
+
+  useEffect(() => {
+    // Joined courses read through RLS; offline-safe (errors resolve to []).
+    let alive = true;
+    loadJoinedCourses().then((rows) => {
+      if (alive) setJoinedCustom(rows.filter((course) => course.type === 'custom'));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [user]);
 
   if (!state) return null;
   const goal = Math.max(1, state.dailyGoalXp);
@@ -235,6 +253,50 @@ export default function ProgressScreen() {
             }
           />
         ))}
+
+        {/* Joined custom courses - same collapsed row pattern, open the
+            course screen on tap (it resolves custom content via cache/RLS). */}
+        {joinedCustom.map((course) => {
+          const progress = state.courses[course.courseId];
+          const done = progress?.completedLessonIds.length ?? 0;
+          const total = Math.max(course.lessonCount, done);
+          const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+          return (
+            <View
+              key={course.courseId}
+              style={[styles.customCard, { backgroundColor: C.surface, borderColor: C.outline }]}
+            >
+              <Pressable
+                onPress={() =>
+                  router.push({ pathname: '/course/[courseId]', params: { courseId: course.courseId } })
+                }
+                accessibilityRole="button"
+                accessibilityLabel={`Open custom course ${course.title}, ${percent} percent complete`}
+                style={({ pressed }) => [styles.customRow, pressed && styles.customRowPressed]}
+              >
+                <View style={styles.customTop}>
+                  <View style={[styles.customLangBadge, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+                    <Text style={styles.customLangText}>{course.language}</Text>
+                  </View>
+                  <View style={styles.customMain}>
+                    <Text style={[styles.customTitle, { color: C.navy }]} numberOfLines={1}>
+                      {course.title}
+                    </Text>
+                    <View style={styles.customChips}>
+                      <Chip label="Custom course" icon="sparkles" bg={C.lavender} />
+                      <Chip label={`From ${course.gameName}`} icon="game-controller" bg={C.secondaryBlue} />
+                    </View>
+                  </View>
+                  <Text style={[styles.customPercent, { color: C.primary }]}>{percent}%</Text>
+                </View>
+                <ProgressBar value={percent} max={100} height={10} style={{ marginTop: SPACING.md }} />
+                <Text style={[styles.customLessons, { color: C.textMuted }]}>
+                  {done} / {total} lessons complete
+                </Text>
+              </Pressable>
+            </View>
+          );
+        })}
       </View>
 
       {/* Recent activity */}
@@ -457,6 +519,59 @@ const makeStyles = (C: Palette) =>
     },
     courseList: {
       gap: SPACING.md,
+    },
+    customCard: {
+      borderRadius: RADIUS.lg,
+      borderWidth: 2.5,
+      overflow: 'hidden',
+    },
+    customRow: {
+      padding: SPACING.lg,
+    },
+    customRowPressed: {
+      backgroundColor: C.secondaryBlue,
+    },
+    customTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+    },
+    customLangBadge: {
+      minWidth: 46,
+      paddingHorizontal: 8,
+      paddingVertical: 6,
+      borderRadius: RADIUS.sm,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    customLangText: {
+      fontFamily: FONT.bold,
+      fontSize: 11,
+      color: C.navy,
+    },
+    customMain: {
+      flex: 1,
+    },
+    customTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 16,
+    },
+    customChips: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+      flexWrap: 'wrap',
+      marginTop: 4,
+    },
+    customPercent: {
+      fontFamily: FONT.extrabold,
+      fontSize: 17,
+    },
+    customLessons: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      marginTop: SPACING.sm,
     },
     activityList: {
       gap: SPACING.sm,

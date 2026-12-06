@@ -322,6 +322,7 @@ export function validateCustomCourseDocument(raw: unknown): ValidationResult {
 
   const lessonIds = new Set<string>();
   const lessonModule = new Map<string, string>();
+  const questionIds = new Set<string>();
   interface LessonDraft {
     id: string;
     moduleId: string;
@@ -387,7 +388,15 @@ export function validateCustomCourseDocument(raw: unknown): ValidationResult {
     } else {
       entry.questions.forEach((questionEntry, qIndex) => {
         const question = validateQuestion(questionEntry, `Lesson ${index + 1}, question ${qIndex + 1}`, fail);
-        if (question) questions.push(question);
+        if (question) {
+          const questionId = String(question.id);
+          if (questionIds.has(questionId)) {
+            fail(`Duplicate question id "${questionId}".`);
+          } else {
+            questionIds.add(questionId);
+          }
+          questions.push(question);
+        }
       });
     }
 
@@ -414,6 +423,7 @@ export function validateCustomCourseDocument(raw: unknown): ValidationResult {
     fail(`Too many questions in total (max ${LIMITS.questions}). Split the course.`);
   }
 
+  const listedUnder = new Map<string, string>();
   modules.forEach((mod, index) => {
     const where = `Module ${index + 1}`;
     const seen = new Set<string>();
@@ -436,9 +446,25 @@ export function validateCustomCourseDocument(raw: unknown): ValidationResult {
       }
       seen.add(ref);
       ordered.push(ref);
+      listedUnder.set(ref, mod.id);
     });
     mod.lessons = ordered;
     if (ordered.length === 0) fail(`${where} has no lessons.`);
+  });
+
+  // Every lesson must be reachable: a lesson that exists in the lessons
+  // array but is never listed in its module's lesson list would silently
+  // disappear from the Player's ordered path. (Kept in sync with the
+  // server validator - supabase/functions/save-custom-course/validator.ts.)
+  lessons.forEach((lesson) => {
+    if (!lesson.id || !lesson.moduleId) return;
+    const listedModuleId = listedUnder.get(lesson.id);
+    if (!listedModuleId) {
+      fail(
+        `Lesson "${lesson.id}" is never listed in module "${lesson.moduleId}". ` +
+          'Add it to that module\'s lesson list (module order drives the Player path).',
+      );
+    }
   });
 
   modules.forEach((mod, index) => {
@@ -694,6 +720,49 @@ function validateQuestion(
         fail(`${where} needs code for the understand_code walkthrough.`);
         return null;
       }
+      // Keep in sync with the server validator: tokens drive the Player's
+      // tap-to-inspect renderer. They used to be optional (and were silently
+      // dropped), which crashed the Player app - now they are required,
+      // strictly shaped, and preserved.
+      if (!Array.isArray(raw.tokens) || raw.tokens.length < 1) {
+        fail(`${where} understand_code needs a tokens list (annotated code parts the Player can tap; 3+ recommended).`);
+        return null;
+      }
+      if (raw.tokens.length > 40) {
+        fail(`${where} understand_code has too many tokens (max 40).`);
+        return null;
+      }
+      const tokens: Record<string, unknown>[] = [];
+      let tokensOk = true;
+      raw.tokens.forEach((token, index) => {
+        if (!isObj(token)) {
+          fail(`${where} token ${index + 1} must be an object with text, note and kind.`);
+          tokensOk = false;
+          return;
+        }
+        const text = trimmed(token.text);
+        const note = trimmed(token.note);
+        const kind = trimmed(token.kind);
+        if (!text || text.length > 120 || !note || note.length > 300) {
+          fail(`${where} token ${index + 1} needs text (1-120 chars) and a note (1-300 chars).`);
+          tokensOk = false;
+          return;
+        }
+        if (!['variable', 'value', 'operator', 'function', 'keyword', 'syntax'].includes(kind)) {
+          fail(`${where} token ${index + 1} kind must be variable, value, operator, function, keyword or syntax.`);
+          tokensOk = false;
+          return;
+        }
+        const unsafeToken = unsafeReason(`${text} ${note}`);
+        if (unsafeToken) {
+          fail(`${where} token ${index + 1} contains unsafe content (${unsafeToken}).`);
+          tokensOk = false;
+          return;
+        }
+        tokens.push({ text, note, kind });
+      });
+      if (!tokensOk || tokens.length === 0) return null;
+      question.tokens = tokens;
       break;
     }
     case 'trace_code': {

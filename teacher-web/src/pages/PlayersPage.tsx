@@ -2,7 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Search, Users } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
-import { fetchActiveMemberIds, listGameSummaries, type GameSummary } from '../lib/api';
+import {
+  describeError,
+  fetchActiveMemberIds,
+  gmPlayerRollups,
+  listGameSummaries,
+  type GameSummary,
+  type PlayerRollup,
+} from '../lib/api';
 import {
   AvatarTile,
   EmptyState,
@@ -16,6 +23,8 @@ import type { Profile } from '../types';
 
 type Row = Profile & { lesson_runs: number; exam_runs: number };
 
+type PlayerSortKey = 'name' | 'last_activity' | 'xp';
+
 const PAGE_SIZE = 10;
 
 /**
@@ -24,6 +33,10 @@ const PAGE_SIZE = 10;
  * the current page only, so the roster stays fast as it grows. A Game filter
  * narrows the list to active members of that Game (member ids are fetched
  * first, then the profiles query is scoped with `.in('id', ids)`).
+ * Lifetime XP / lessons-done / last-activity come from the gm_player_rollups
+ * RPC for exactly the Players on the current page; when that RPC fails the
+ * columns degrade to "--" with a small inline note and the roster stays usable.
+ * The sort dropdown re-orders the current page client-side only.
  */
 export default function PlayersPage() {
   const [queryInput, setQueryInput] = useState('');
@@ -33,6 +46,10 @@ export default function PlayersPage() {
   const [page, setPage] = useState(0);
   const [rows, setRows] = useState<Row[]>([]);
   const [total, setTotal] = useState(0);
+  /** player_id -> lifetime rollup for the current page's Players. */
+  const [rollups, setRollups] = useState<Map<string, PlayerRollup>>(new Map());
+  const [rollupsError, setRollupsError] = useState<string | null>(null);
+  const [sortKey, setSortKey] = useState<PlayerSortKey>('name');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -127,6 +144,21 @@ export default function PlayersPage() {
         }
       }
 
+      // Lifetime rollups (XP, distinct lessons completed, last activity) for
+      // exactly this page's Players. Cleared first so cells read "--" while
+      // loading; a failure only degrades these columns, never the roster.
+      setRollups(new Map());
+      setRollupsError(null);
+      if (ids.length > 0) {
+        try {
+          const rollupRows = await gmPlayerRollups(ids);
+          setRollups(new Map(rollupRows.map((rollup) => [rollup.player_id, rollup])));
+        } catch (rollupErr) {
+          setRollups(new Map());
+          setRollupsError(describeError(rollupErr));
+        }
+      }
+
       setTotal(count ?? 0);
       setRows(
         (profiles ?? []).map((profile) => ({
@@ -151,6 +183,23 @@ export default function PlayersPage() {
   const from = total === 0 ? 0 : page * PAGE_SIZE + 1;
   const to = Math.min(total, (page + 1) * PAGE_SIZE);
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  // Client-side sort of the current page's rows. Players without a rollup
+  // (no synced activity, or not an active member of one of your Games) sort
+  // last and display "--".
+  const lastActivityTs = (playerId: string): number => {
+    const value = rollups.get(playerId)?.last_activity;
+    if (!value) return 0;
+    const time = new Date(value).getTime();
+    return Number.isNaN(time) ? 0 : time;
+  };
+  const sortedRows = [...rows].sort((a, b) => {
+    if (sortKey === 'xp') {
+      return (rollups.get(b.id)?.xp_from_runs ?? -1) - (rollups.get(a.id)?.xp_from_runs ?? -1);
+    }
+    if (sortKey === 'last_activity') return lastActivityTs(b.id) - lastActivityTs(a.id);
+    return a.display_name.localeCompare(b.display_name);
+  });
 
   return (
     <div className="stack">
@@ -186,6 +235,17 @@ export default function PlayersPage() {
               ))}
             </select>
           </span>
+          <span>
+            <select
+              value={sortKey}
+              onChange={(e) => setSortKey(e.target.value as PlayerSortKey)}
+              aria-label="Sort Players"
+            >
+              <option value="name">Name</option>
+              <option value="last_activity">Last activity</option>
+              <option value="xp">XP</option>
+            </select>
+          </span>
           <span className="muted" style={{ fontSize: 13 }}>
             {total} player{total === 1 ? '' : 's'}
             {filterName ? ` in ${filterName}` : ''}
@@ -199,6 +259,12 @@ export default function PlayersPage() {
 
         {!loading && !error ? (
           <>
+            {rollupsError ? (
+              <p className="faint" style={{ fontSize: 12.5 }} role="note">
+                XP, lessons-done and last-activity could not be loaded: {rollupsError}
+              </p>
+            ) : null}
+
             {rows.length === 0 ? (
               <EmptyState
                 icon={Users}
@@ -224,31 +290,51 @@ export default function PlayersPage() {
                         <th scope="col">Joined</th>
                         <th scope="col">Lesson runs</th>
                         <th scope="col">Exam attempts</th>
+                        <th scope="col">Lessons done</th>
+                        <th scope="col">XP (synced runs)</th>
+                        <th scope="col">Last activity</th>
                         <th scope="col" aria-label="Actions" />
                       </tr>
                     </thead>
                     <tbody>
-                      {rows.map((row) => (
-                        <tr key={row.id}>
-                          <td data-label="Player">
-                            <span className="cell-name">
-                              <AvatarTile name={row.display_name} />
-                              <span className="cell-name-text">{row.display_name}</span>
-                            </span>
-                          </td>
-                          <td data-label="Joined">{formatDate(row.created_at)}</td>
-                          <td data-label="Lesson runs">{row.lesson_runs}</td>
-                          <td data-label="Exam attempts">{row.exam_runs}</td>
-                          <td data-label="" className="no-label cell-actions">
-                            <Link className="btn btn-secondary btn-sm" to={`/players/${row.id}`}>
-                              View
-                            </Link>
-                          </td>
-                        </tr>
-                      ))}
+                      {sortedRows.map((row) => {
+                        const rollup = rollups.get(row.id);
+                        return (
+                          <tr key={row.id}>
+                            <td data-label="Player">
+                              <span className="cell-name">
+                                <AvatarTile name={row.display_name} />
+                                <span className="cell-name-text">{row.display_name}</span>
+                              </span>
+                            </td>
+                            <td data-label="Joined">{formatDate(row.created_at)}</td>
+                            <td data-label="Lesson runs">{row.lesson_runs}</td>
+                            <td data-label="Exam attempts">{row.exam_runs}</td>
+                            <td data-label="Lessons done">
+                              {rollup ? rollup.lessons_completed : '--'}
+                            </td>
+                            <td data-label="XP (synced runs)">
+                              {rollup ? rollup.xp_from_runs : '--'}
+                            </td>
+                            <td data-label="Last activity">
+                              {rollup?.last_activity ? formatDate(rollup.last_activity) : '--'}
+                            </td>
+                            <td data-label="" className="no-label cell-actions">
+                              <Link className="btn btn-secondary btn-sm" to={`/players/${row.id}`}>
+                                View
+                              </Link>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
+
+                <p className="faint" style={{ fontSize: 12 }}>
+                  Sorting applies to the Players on this page only. "--" marks Players with no
+                  synced submitted runs yet (or who are not active in one of your Games).
+                </p>
 
                 <div className="pagination">
                   <span className="muted" style={{ fontSize: 13 }}>

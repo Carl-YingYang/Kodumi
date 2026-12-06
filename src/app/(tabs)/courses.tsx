@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useRouter, useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,7 +9,9 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoFieldLabel, NeoInput } from '@/components/ui/NeoInput';
 import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
+import { useAuth } from '@/state/AuthProvider';
 import { CATALOG, courseCompletionPercent, getCourse } from '@/features/learning/courseRegistry';
+import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
 import { useAppState } from '@/state/AppStateProvider';
 
 const DIFFICULTY_LABELS: Record<string, string> = {
@@ -26,11 +28,32 @@ export default function CoursesScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
+  // Signed-in only: courses assigned to Games the Player joined (guests never see them).
+  const { user } = useAuth();
 
   const [search, setSearch] = useState('');
   const [languageFilter, setLanguageFilter] = useState<string | null>(null);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
   const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'available' | 'planned'>('all');
+  const [joinedCourses, setJoinedCourses] = useState<JoinedCourse[]>([]);
+
+  // Reload on every focus (cheap, RLS-guarded) so freshly joined games show up.
+  // user is referenced so the effect re-runs after sign-in/sign-out.
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      if (!user) {
+        setJoinedCourses([]);
+        return;
+      }
+      loadJoinedCourses().then((rows) => {
+        if (alive) setJoinedCourses(rows);
+      });
+      return () => {
+        alive = false;
+      };
+    }, [user]),
+  );
 
   const languages = useMemo(
     () => Array.from(new Set(CATALOG.map((entry) => entry.language))).sort(),
@@ -65,6 +88,19 @@ export default function CoursesScreen() {
   const filteredAvailable = CATALOG.filter((c) => c.available && match(c.id));
   const filteredUpcoming = CATALOG.filter((c) => !c.available && match(c.id));
   const resultCount = filteredAvailable.length + filteredUpcoming.length;
+
+  // "From your Games" follows the search box only (language/difficulty filters
+  // stay catalog-only); matching is case-insensitive on title and game name.
+  const joinedMatches = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!user) return [];
+    if (!query) return joinedCourses;
+    return joinedCourses.filter(
+      (course) =>
+        course.title.toLowerCase().includes(query) ||
+        course.gameName.toLowerCase().includes(query),
+    );
+  }, [joinedCourses, search, user]);
 
   function clearFilters() {
     setSearch('');
@@ -152,7 +188,7 @@ export default function CoursesScreen() {
       </NeoCard>
 
       {/* No-match state */}
-      {filtersActive && resultCount === 0 ? (
+      {filtersActive && resultCount === 0 && joinedMatches.length === 0 ? (
         <NeoCard bg={C.lockedBg}>
           <View style={styles.noMatchBox}>
             <Ionicons name="search" size={24} color={C.textMuted} />
@@ -164,6 +200,74 @@ export default function CoursesScreen() {
             <NeoButton label="Clear filters" icon="close" variant="secondary" onPress={clearFilters} style={{ marginTop: SPACING.md }} />
           </View>
         </NeoCard>
+      ) : null}
+
+      {/* From your Games - assigned to games the Player joined (signed-in only) */}
+      {joinedMatches.length > 0 ? (
+        <>
+          <SectionTitle
+            title="From your Games"
+            subtitle="Courses your Game Master assigned to you."
+          />
+          {joinedMatches.map((course) => (
+            <NeoCard
+              key={`${course.gameId}-${course.courseId}`}
+              bg={course.type === 'custom' ? C.lavender : C.mint}
+              style={styles.courseCard}
+            >
+              <View style={styles.courseTop}>
+                <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                  <Ionicons
+                    name={course.type === 'custom' ? 'sparkles' : 'library'}
+                    size={26}
+                    color={C.navy}
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <View style={styles.titleRow}>
+                    <Text style={styles.courseTitle}>{course.title}</Text>
+                    <View style={[styles.badge, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                      <Ionicons
+                        name={course.type === 'custom' ? 'happy' : 'game-controller'}
+                        size={12}
+                        color={C.textMuted}
+                      />
+                      <Text style={styles.badgeText}>
+                        {course.type === 'custom' ? 'Custom course' : 'Course'} · {course.gameName}
+                      </Text>
+                    </View>
+                  </View>
+                  {course.description ? (
+                    <Text style={styles.courseDesc} numberOfLines={2}>
+                      {course.description}
+                    </Text>
+                  ) : null}
+                  <View style={styles.metaRow}>
+                    <Chip
+                      label={DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}
+                      icon="barbell"
+                      bg={C.surface}
+                    />
+                    <Chip
+                      label={`${course.lessonCount} lesson${course.lessonCount === 1 ? '' : 's'}`}
+                      icon="list"
+                      bg={C.surface}
+                    />
+                  </View>
+                </View>
+              </View>
+              <NeoButton
+                label="View course"
+                icon="arrow-forward"
+                fullWidth
+                size="lg"
+                onPress={() =>
+                  router.push({ pathname: '/course/[courseId]', params: { courseId: course.courseId } })
+                }
+              />
+            </NeoCard>
+          ))}
+        </>
       ) : null}
 
       {/* Available courses */}

@@ -1,137 +1,252 @@
 import { useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { UserPlus } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, UserPlus } from 'lucide-react';
+import { registerGameMaster } from '../lib/api';
+import { getSupabase } from '../lib/supabase';
 
 /**
- * Friendly human messages for every error code the register-game-master
- * Edge Function can return (plus generic network failures). Registration is
- * OPEN: there are no bootstrap or invite codes anymore, so those error codes
- * no longer exist.
+ * Single-form Game Master registration.
+ *
+ * The register-game-master Edge Function takes {display_name, email, password},
+ * creates a CONFIRMED account with the trusted Game Master role server-side,
+ * and this page signs the new Game Master in immediately with the same
+ * password. There is no email verification step and no separate password
+ * setup page: pick a password here, land on the dashboard right away.
+ * (Visible identity says "Game Master"; the internal role value is the legacy
+ * 'teacher'. Players use the mobile app, or upgrade a Player account from the
+ * upgrade screen the gate shows them.)
  */
-const SIGNUP_ERROR_MESSAGES: Record<string, string> = {
-  missing_fields: 'Please fill in every field to create your account.',
-  invalid_email: 'That email address does not look valid. Please check it and try again.',
-  bad_display_name: 'Display names need 2 to 40 characters. Letters, numbers, spaces and simple punctuation work best.',
-  email_in_use: 'A Game Master account with that email already exists. Try signing in instead.',
-  rate_limited: 'Too many sign-up attempts right now. Please wait a moment and try again.',
-  email_verification_disabled:
-    'The backend could not send a setup email because email confirmations are disabled on the Supabase project. Ask the project operator to enable "Confirm email" (Auth > Providers > Email), then register again.',
-  ownership_email_failed:
-    'We found your existing account but could not send the confirmation email just now (it may have been sent too recently). Please wait a minute and try again.',
-  server_error: 'Something went wrong on the backend while sending your setup email. Please try again.',
+
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+type FieldKey = 'name' | 'email' | 'password' | 'confirm';
+type FieldErrors = Partial<Record<FieldKey, string>>;
+
+function validateName(value: string): string | null {
+  const trimmed = value.trim();
+  if (trimmed.length < 2 || trimmed.length > 40) {
+    return 'Display names need 2 to 40 characters.';
+  }
+  return null;
+}
+
+function validateEmail(value: string): string | null {
+  if (!EMAIL_PATTERN.test(value.trim())) {
+    return 'That email address does not look valid. Please check it and try again.';
+  }
+  return null;
+}
+
+function validatePassword(value: string): string | null {
+  if (value.length < 8) {
+    return 'Passwords need at least 8 characters.';
+  }
+  if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value)) {
+    return 'Passwords need at least one letter and one number.';
+  }
+  return null;
+}
+
+function validateConfirm(confirm: string, password: string): string | null {
+  if (confirm !== password) {
+    return 'The two passwords do not match.';
+  }
+  return null;
+}
+
+/** Tiny dependency-free spinner (SMIL, no CSS keyframes needed). */
+function Spinner({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
+      <path
+        d="M21 12a9 9 0 0 0-9-9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+      >
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 12 12"
+          to="360 12 12"
+          dur="0.8s"
+          repeatCount="indefinite"
+        />
+      </path>
+    </svg>
+  );
+}
+
+type PasswordFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  autoComplete: 'new-password';
+  placeholder: string;
+  error?: string;
+  onBlur: () => void;
 };
 
-type SentState = 'verification_email_sent' | 'ownership_verification_sent';
+/** Password input with a per-field show/hide eye toggle (>=44px touch target). */
+function PasswordField({
+  id,
+  label,
+  value,
+  onChange,
+  autoComplete,
+  placeholder,
+  error,
+  onBlur,
+}: PasswordFieldProps) {
+  const [visible, setVisible] = useState(false);
+  const errorId = `${id}-error`;
+  return (
+    <>
+      <label htmlFor={id}>{label}</label>
+      <div style={{ position: 'relative' }}>
+        <input
+          id={id}
+          type={visible ? 'text' : 'password'}
+          autoComplete={autoComplete}
+          required
+          spellCheck={false}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
+          placeholder={placeholder}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          style={{ paddingRight: 58, width: '100%' }}
+        />
+        <button
+          type="button"
+          onClick={() => setVisible((v) => !v)}
+          aria-label={visible ? 'Hide password' : 'Show password'}
+          aria-pressed={visible}
+          style={{
+            position: 'absolute',
+            top: '50%',
+            right: 5,
+            transform: 'translateY(-50%)',
+            width: 44,
+            height: 44,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            border: 'none',
+            background: 'transparent',
+            cursor: 'pointer',
+            color: 'var(--ink)',
+            borderRadius: 12,
+          }}
+        >
+          {visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+        </button>
+      </div>
+      {error ? (
+        <p
+          id={errorId}
+          role="alert"
+          style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
+        >
+          {error}
+        </p>
+      ) : null}
+    </>
+  );
+}
 
-/**
- * OPEN Game Master sign-up through the public register-game-master Edge
- * Function (plain fetch with the anon key; supabase-js functions.invoke is
- * deliberately not used). Only a display name and an email are required.
- *
- * No password is collected here. The backend sends a REAL verification email
- * via Supabase Auth (the "check your email" state below is only shown after
- * the email delivery request actually succeeded):
- *   - brand-new email -> invitation email -> /setup password page
- *   - email that already belongs to a Player account -> ownership magic-link
- *     email; signing in through it verifies ownership and the same /setup
- *     page upgrades the verified account to a Game Master without touching
- *     its progress.
- */
 export default function SignUpPage() {
+  const navigate = useNavigate();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [sentStatus, setSentStatus] = useState<SentState | null>(null);
 
-  async function onSubmit(event: FormEvent) {
-    event.preventDefault();
-    setError(null);
-
-    const trimmedName = displayName.trim();
-    if (trimmedName.length < 2 || trimmedName.length > 40) {
-      setError('Display names need 2 to 40 characters.');
-      return;
-    }
-
-    setBusy(true);
-    try {
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-      const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
-      const body = {
-        display_name: trimmedName,
-        email: email.trim(),
-      };
-
-      const response = await fetch(`${supabaseUrl}/functions/v1/register-game-master`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: anonKey },
-        body: JSON.stringify(body),
-      });
-
-      let payload: { status?: string; error?: string } | null = null;
-      try {
-        payload = (await response.json()) as { status?: string; error?: string };
-      } catch {
-        payload = null;
-      }
-
-      if (!response.ok) {
-        const errorCode = payload?.error ?? 'server_error';
-        setError(SIGNUP_ERROR_MESSAGES[errorCode] ?? 'Sign-up failed. Please try again.');
-        setBusy(false);
-        return;
-      }
-
-      if (payload?.status === 'verification_email_sent' || payload?.status === 'ownership_verification_sent') {
-        // The email delivery request actually succeeded - only now is the
-        // "check your email" state shown.
-        setSentStatus(payload.status);
-        setBusy(false);
-        return;
-      }
-
-      setError(SIGNUP_ERROR_MESSAGES.server_error);
-      setBusy(false);
-    } catch {
-      setError('Could not reach the sign-up service. Check your connection and try again.');
-      setBusy(false);
+  function checkField(key: FieldKey): string | null {
+    switch (key) {
+      case 'name':
+        return validateName(displayName);
+      case 'email':
+        return validateEmail(email);
+      case 'password':
+        return validatePassword(password);
+      case 'confirm':
+        return validateConfirm(confirmPassword, password);
     }
   }
 
-  if (sentStatus) {
-    const ownership = sentStatus === 'ownership_verification_sent';
-    return (
-      <main className="login-shell">
-        <section className="neo-card login-card auth-card" aria-labelledby="signup-sent-heading">
-          <img src="/companions/mochi.png" alt="" className="mascot mascot-sm" />
-          <h1 id="signup-sent-heading" style={{ marginTop: 12 }}>Check your email</h1>
-          <p className="muted" style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>
-            {ownership ? (
-              <>
-                An account already exists for <strong>{email.trim()}</strong>, so we sent a
-                sign-in link to it instead. Open the link to confirm you own the account,
-                then set your password - your Game Master access unlocks automatically and
-                all existing Player progress is kept.
-              </>
-            ) : (
-              <>
-                Your Game Master account is one step away. We emailed a setup link to{' '}
-                <strong>{email.trim()}</strong>. Open it to verify your email, set your
-                password, and your Game Master access is unlocked automatically.
-              </>
-            )}
-          </p>
-          <p className="faint" style={{ fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>
-            The link expires. If nothing arrives after a few minutes, register again on this
-            page - registering the same email sends a fresh link.
-          </p>
-          <Link to="/login" className="btn btn-secondary btn-block" style={{ marginTop: 16 }}>
-            Back to sign in
-          </Link>
-        </section>
-      </main>
-    );
+  function onFieldBlur(key: FieldKey) {
+    const issue = checkField(key);
+    setFieldErrors((current) => ({ ...current, [key]: issue ?? undefined }));
+  }
+
+  function onFieldChange(key: FieldKey, value: string) {
+    if (key === 'name') setDisplayName(value);
+    if (key === 'email') setEmail(value);
+    if (key === 'password') setPassword(value);
+    if (key === 'confirm') setConfirmPassword(value);
+    // Typing invalidates the previous verdict; let blur/submit re-check.
+    setFieldErrors((current) => ({ ...current, [key]: undefined }));
+  }
+
+  function validateAll(): FieldErrors {
+    const issues: FieldErrors = {
+      name: validateName(displayName) ?? undefined,
+      email: validateEmail(email) ?? undefined,
+      password: validatePassword(password) ?? undefined,
+      confirm: validateConfirm(confirmPassword, password) ?? undefined,
+    };
+    return issues;
+  }
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    setFormError(null);
+
+    const issues = validateAll();
+    setFieldErrors(issues);
+    if (issues.name || issues.email || issues.password || issues.confirm) {
+      return;
+    }
+
+    const trimmedName = displayName.trim();
+    const trimmedEmail = email.trim();
+
+    setBusy(true);
+    try {
+      // Creates a confirmed account with the Game Master role server-side.
+      // Server error codes are mapped to readable messages inside this helper.
+      await registerGameMaster(trimmedName, trimmedEmail, password);
+    } catch (err) {
+      setBusy(false);
+      setFormError(err instanceof Error && err.message ? err.message : 'Registration failed. Please try again.');
+      return;
+    }
+
+    // Account exists and is confirmed: sign in immediately with the same
+    // password. No email verification, no extra setup step.
+    const { error: signInError } = await getSupabase().auth.signInWithPassword({
+      email: trimmedEmail,
+      password,
+    });
+    if (signInError) {
+      setBusy(false);
+      setFormError(
+        `Your account was created, but automatic sign-in failed (${signInError.message}). ` +
+          'The account exists and works - sign in with your email and password.',
+      );
+      return;
+    }
+    // Session is set; the App-level gate verifies the role and enters the
+    // dashboard. Navigate so no stale form stays mounted in between.
+    navigate('/');
   }
 
   return (
@@ -146,20 +261,19 @@ export default function SignUpPage() {
           <div>
             <p className="login-title">Create your Game Master account</p>
             <p className="login-copy">
-              Registration is open to everyone. We email you a secure setup link to verify
-              your address and set your password. Then you can build Games, invite Players
-              and follow every lesson run from the dashboard.
+              You&rsquo;ll pick a password now and can sign in right away. Players use the
+              mobile app instead.
             </p>
           </div>
         </section>
 
         <section className="neo-card login-card" aria-labelledby="signup-heading">
           <p className="kicker">Game Master Registration</p>
-          <h1 id="signup-heading">Create Game Master Account</h1>
+          <h1 id="signup-heading">Create your Game Master account</h1>
           <p className="muted" style={{ marginTop: 4, fontWeight: 600, fontSize: 13.5 }}>
-            No access code needed - just your display name and email.
+            One quick form - the dashboard opens right after.
           </p>
-          <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }}>
+          <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }} noValidate>
             <label htmlFor="signup-display-name">Display name</label>
             <input
               id="signup-display-name"
@@ -169,32 +283,79 @@ export default function SignUpPage() {
               minLength={2}
               maxLength={40}
               value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
+              onChange={(e) => onFieldChange('name', e.target.value)}
+              onBlur={() => onFieldBlur('name')}
               placeholder="e.g. Nova the Game Master"
+              aria-invalid={fieldErrors.name ? true : undefined}
+              aria-describedby={fieldErrors.name ? 'signup-display-name-error' : undefined}
             />
+            {fieldErrors.name ? (
+              <p
+                id="signup-display-name-error"
+                role="alert"
+                style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
+              >
+                {fieldErrors.name}
+              </p>
+            ) : null}
+
             <label htmlFor="signup-email">Email</label>
             <input
               id="signup-email"
               type="email"
               autoComplete="email"
               required
+              spellCheck={false}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => onFieldChange('email', e.target.value)}
+              onBlur={() => onFieldBlur('email')}
               placeholder="gamemaster@example.com"
+              aria-invalid={fieldErrors.email ? true : undefined}
+              aria-describedby={fieldErrors.email ? 'signup-email-error' : undefined}
             />
-            <p className="faint" style={{ fontSize: 12, marginTop: 2, lineHeight: 1.45 }}>
-              Your password is set in the next step from the email link. Already teaching
-              with the Kodumi app under this email? Registering upgrades that account to
-              Game Master after a quick ownership check by email.
+            {fieldErrors.email ? (
+              <p
+                id="signup-email-error"
+                role="alert"
+                style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
+              >
+                {fieldErrors.email}
+              </p>
+            ) : null}
+
+            <PasswordField
+              id="signup-password"
+              label="Password"
+              value={password}
+              onChange={(value) => onFieldChange('password', value)}
+              onBlur={() => onFieldBlur('password')}
+              autoComplete="new-password"
+              placeholder="At least 8 characters, one letter and one number"
+              error={fieldErrors.password}
+            />
+            <p className="faint" style={{ fontSize: 12, margin: '2px 0 0', lineHeight: 1.45 }}>
+              At least 8 characters, including a letter and a number.
             </p>
-            {error && (
+
+            <PasswordField
+              id="signup-confirm-password"
+              label="Confirm password"
+              value={confirmPassword}
+              onChange={(value) => onFieldChange('confirm', value)}
+              onBlur={() => onFieldBlur('confirm')}
+              autoComplete="new-password"
+              placeholder="Repeat your password"
+              error={fieldErrors.confirm}
+            />
+
+            {formError && (
               <p className="error-box" role="alert" style={{ marginTop: 8 }}>
-                <span className="error-text">{error}</span>
+                <span className="error-text">{formError}</span>
               </p>
             )}
             <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
-              <UserPlus size={16} aria-hidden="true" />
-              {busy ? 'Sending setup email...' : 'Create account'}
+              {busy ? <Spinner /> : <UserPlus size={16} aria-hidden="true" />}
+              {busy ? 'Creating account...' : 'Create account'}
             </button>
           </form>
           <div className="login-links">

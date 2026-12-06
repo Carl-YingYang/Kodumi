@@ -6,12 +6,20 @@ import {
   Clock,
   Flame,
   Gamepad2,
+  GraduationCap,
   Map as MapIcon,
   Target,
   Zap,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
-import { GAME_STATUS_LABELS, TARGET_LABELS, listPlayerGames, listSubmissionsForPlayer } from '../lib/api';
+import {
+  GAME_STATUS_LABELS,
+  TARGET_LABELS,
+  gmPlayerRollups,
+  listPlayerGames,
+  listSubmissionsForPlayer,
+  type PlayerRollup,
+} from '../lib/api';
 import {
   AvatarTile,
   Chip,
@@ -43,10 +51,12 @@ function isLate(submission: SubmissionWithAssignment): boolean {
 
 /**
  * Per-Player learning profile: real counts, real accuracy, real mistakes, the
- * Games this Player belongs to and their assignment submissions. XP, time and
- * accuracy aggregates are computed from the recent runs kept in the cloud
- * (limit 50) and labeled accordingly - nothing is invented, and no character
- * levels or ranks are shown because the database does not store them.
+ * Games this Player belongs to and their assignment submissions. Lifetime
+ * totals (lesson runs, exam runs, XP, distinct lessons completed, average
+ * accuracy, last activity) come from the gm_player_rollups RPC over every
+ * synced attempt; the run lists below show only the most recent 50. Nothing
+ * is invented, and no character levels or ranks are shown because the
+ * database does not store them.
  */
 export default function PlayerDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -58,6 +68,8 @@ export default function PlayerDetailPage() {
   const [memberships, setMemberships] = useState<PlayerGameMembership[]>([]);
   const [submissions, setSubmissions] = useState<SubmissionWithAssignment[]>([]);
   const [courseTitles, setCourseTitles] = useState<Map<string, string>>(new Map());
+  /** Lifetime rollup from gm_player_rollups; null when unavailable. */
+  const [rollup, setRollup] = useState<PlayerRollup | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -100,10 +112,13 @@ export default function PlayerDetailPage() {
         if (lessonError) throw lessonError;
         if (examError) throw examError;
 
-        const [membershipRows, submissionRows, courseRows] = await Promise.all([
+        const [membershipRows, submissionRows, courseRows, rollupRows] = await Promise.all([
           listPlayerGames(playerId),
           listSubmissionsForPlayer(playerId),
           supabase.from('courses').select('id, title').order('title'),
+          // Lifetime aggregates; a failure here degrades the stat tiles to
+          // count-query fallbacks and "--" without breaking the page.
+          gmPlayerRollups([playerId]).catch(() => [] as PlayerRollup[]),
         ]);
         if (courseRows.error) throw courseRows.error;
 
@@ -115,6 +130,7 @@ export default function PlayerDetailPage() {
         setExamTotal(examCount ?? 0);
         setMemberships(membershipRows);
         setSubmissions(submissionRows);
+        setRollup(rollupRows[0] ?? null);
         setCourseTitles(
           new Map(((courseRows.data as { id: string; title: string }[]) ?? []).map((course) => [course.id, course.title])),
         );
@@ -159,12 +175,16 @@ export default function PlayerDetailPage() {
 
   const titleFor = (courseId: string) => courseTitles.get(courseId) ?? courseId;
 
-  // Aggregates over the recent runs (cloud keeps the latest 50 per fetch).
+  // Lifetime totals from the gm_player_rollups RPC (server-side aggregates
+  // over every synced attempt). Falls back to the exact count queries for
+  // run/exam totals when the rollup is unavailable; accuracy/XP/lessons then
+  // render "--" honestly instead of slicing the recent-50 list.
+  const lessonRunsTotal = rollup?.lesson_runs ?? lessonTotal;
+  const examRunsTotal = rollup?.exam_runs ?? examTotal;
+
+  // Submitted runs within the recent-50 slice feed the per-course breakdown
+  // and the "Run details" card below (the rollup has no per-course data).
   const submittedRuns = lessons.filter((lesson) => lesson.submitted);
-  const accuracySum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.accuracy ?? 0), 0);
-  const averageAccuracy = submittedRuns.length === 0 ? null : accuracySum / submittedRuns.length;
-  const xpSum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.xp_earned ?? 0), 0);
-  const timeSum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.duration_sec ?? 0), 0);
 
   // Course activity: group the fetched lesson runs by course.
   const perCourse = new Map<string, { sum: number; runs: number }>();
@@ -206,29 +226,48 @@ export default function PlayerDetailPage() {
             <h1 className="page-title">{player.display_name}</h1>
             <p className="page-subtitle">Joined the learning world on {formatDate(player.created_at)}</p>
             <div className="meta-row" style={{ marginTop: 8 }}>
-              <Chip label={`${lessonTotal} lesson run${lessonTotal === 1 ? '' : 's'}`} bg="surface" />
-              <Chip label={`${examTotal} exam attempt${examTotal === 1 ? '' : 's'}`} bg="surface" />
+              <Chip label={`${lessonRunsTotal} lesson run${lessonRunsTotal === 1 ? '' : 's'}`} bg="surface" />
+              <Chip label={`${examRunsTotal} exam attempt${examRunsTotal === 1 ? '' : 's'}`} bg="surface" />
+              <Chip
+                label={
+                  rollup?.last_activity
+                    ? `Last activity ${formatDate(rollup.last_activity)}`
+                    : 'Last activity --'
+                }
+                bg="surface"
+              />
             </div>
           </div>
         </div>
       </NeoCard>
 
       <div className="stat-grid">
-        <StatTile label="Lesson runs" value={String(lessonTotal)} icon={MapIcon} bg="blue" />
-        <StatTile label="Exam attempts" value={String(examTotal)} icon={ClipboardList} bg="yellow" />
+        <StatTile label="Lesson runs" value={String(lessonRunsTotal)} icon={MapIcon} bg="blue" />
+        <StatTile label="Exam attempts" value={String(examRunsTotal)} icon={ClipboardList} bg="yellow" />
+        <StatTile
+          label="Lessons completed"
+          value={rollup ? String(rollup.lessons_completed) : '--'}
+          icon={GraduationCap}
+          bg="lavender"
+        />
         <StatTile
           label="Average accuracy"
-          value={averageAccuracy === null ? '--' : formatPercent(averageAccuracy, 1)}
+          value={rollup?.avg_accuracy == null ? '--' : formatPercent(rollup.avg_accuracy, 1)}
           icon={Target}
           bg="mint"
           iconColor="success"
         />
-        <StatTile label="XP earned" value={String(xpSum)} icon={Zap} bg="coral" iconColor="gold" />
-        <StatTile label="Time learning" value={formatDuration(timeSum)} icon={Clock} bg="lavender" />
+        <StatTile
+          label="XP (synced runs)"
+          value={rollup ? String(rollup.xp_from_runs) : '--'}
+          icon={Zap}
+          bg="coral"
+          iconColor="gold"
+        />
       </div>
       <p className="footnote">
-        Accuracy, XP and time reflect the recent lesson runs kept in the cloud (up to the
-        latest 50). Totals for runs and exams are exact.
+        Totals come from a server-side rollup over every synced attempt. The lists below show
+        only the most recent runs; cards stay at "--" when nothing has been synced yet.
       </p>
 
       <NeoCard>
@@ -342,7 +381,11 @@ export default function PlayerDetailPage() {
       </NeoCard>
 
       <NeoCard>
-        <SectionTitle title="Course activity" subtitle="Where this Player spends learning time." />
+        <SectionTitle
+          title="Course activity"
+          subtitle="Where this Player spends learning time."
+          right={<Chip label="Recent runs" bg="surface" />}
+        />
         <div style={{ marginTop: 14 }}>
           {courseActivity.length === 0 ? (
             <EmptyState

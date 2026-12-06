@@ -75,12 +75,16 @@ export type ExamAttemptWithStudent = ExamAttempt & {
 
 export type GameStatus = 'draft' | 'active' | 'paused' | 'archived';
 
+/** public: listed in Player discovery while active. private: join code only. */
+export type GameVisibility = 'public' | 'private';
+
 export type Game = {
   id: string;
   owner_id: string;
   name: string;
   description: string;
   status: GameStatus;
+  visibility: GameVisibility;
   max_players: number | null;
   created_at: string;
   updated_at: string;

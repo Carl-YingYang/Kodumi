@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,10 +12,14 @@ import { useTheme } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import {
   courseCompletionPercent,
+  courseOrder,
   getCourse,
   getModule,
   resolveContinueTarget,
+  type CourseProgressStateLike,
 } from '@/features/learning/courseRegistry';
+import { isCustomCourseId, resolveCourse } from '@/features/learning/customCourses';
+import type { Course, Lesson } from '@/types';
 import { useAppState } from '@/state/AppStateProvider';
 import { friendlyDate } from '@/utils/date';
 
@@ -26,6 +30,52 @@ const TIPS = [
   'Bugs are just puzzles in disguise.',
   'Consistency beats intensity.',
 ];
+
+interface ContinueTarget {
+  course: Course;
+  lesson: Lesson;
+}
+
+/**
+ * Async continue-target resolution for Home:
+ *  - Bundled courses behave exactly like resolveContinueTarget.
+ *  - When the last active course is a Game Master custom course (uuid id, not
+ *    in the bundled registry), it is resolved through the custom-course loader
+ *    (SQLite cache first, Supabase refresh when online) and the continue card
+ *    points at its first incomplete lesson.
+ *  - Unresolvable ids fall back to the plain bundled logic (discover card).
+ */
+async function resolveContinueTargetAsync(
+  courses: Record<string, CourseProgressStateLike>,
+  lastCourseId: string | null,
+  lastLessonId: string | null,
+): Promise<ContinueTarget | undefined> {
+  if (lastCourseId && !getCourse(lastCourseId) && isCustomCourseId(lastCourseId)) {
+    const custom = await resolveCourse(lastCourseId);
+    if (custom && custom.lessons.length > 0) {
+      const progress = courses[lastCourseId];
+      const completed = new Set(progress?.completedLessonIds ?? []);
+      const tested = new Set(
+        (progress?.testedOut ?? [])
+          .filter((scope) => scope.scopeType === 'lesson')
+          .map((scope) => scope.scopeId),
+      );
+      // Prefer the stored last lesson when it is still incomplete.
+      const stored = lastLessonId
+        ? custom.lessons.find((lesson) => lesson.id === lastLessonId)
+        : undefined;
+      if (stored && !completed.has(stored.id) && !tested.has(stored.id)) {
+        return { course: custom, lesson: stored };
+      }
+      const next = courseOrder(custom).find(
+        (lesson) => !completed.has(lesson.id) && !tested.has(lesson.id),
+      );
+      if (next) return { course: custom, lesson: next };
+      // Custom course fully completed: fall through to bundled behavior.
+    }
+  }
+  return resolveContinueTarget(courses, lastCourseId, lastLessonId);
+}
 
 export default function HomeScreen() {
   const { state } = useAppState();
@@ -39,6 +89,24 @@ export default function HomeScreen() {
     return TIPS[day % TIPS.length];
   }, []);
 
+  // Continue-first target: starts with the bundled computation for an instant
+  // first paint, then the async refinement lets Game Master custom courses
+  // take over (see resolveContinueTargetAsync).
+  const [target, setTarget] = useState<ContinueTarget | undefined>(() =>
+    state ? resolveContinueTarget(state.courses, state.lastCourseId, state.lastLessonId) : undefined,
+  );
+
+  useEffect(() => {
+    if (!state) return;
+    let alive = true;
+    resolveContinueTargetAsync(state.courses, state.lastCourseId, state.lastLessonId).then((next) => {
+      if (alive) setTarget(next);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [state]);
+
   if (!state) return null;
 
   const companion = state.selectedCompanion;
@@ -46,8 +114,6 @@ export default function HomeScreen() {
   const latestAch = state.achievements[state.achievements.length - 1];
   const latestAchDef = latestAch ? ACHIEVEMENTS.find((a) => a.id === latestAch.id) : undefined;
 
-  // Continue-first: most recently active incomplete lesson of the active course.
-  const target = resolveContinueTarget(state.courses, state.lastCourseId, state.lastLessonId);
   const targetCourse = target?.course;
   const targetLesson = target?.lesson;
   const targetModule = targetCourse && targetLesson ? getModule(targetCourse, targetLesson.moduleId) : undefined;

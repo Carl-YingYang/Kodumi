@@ -27,6 +27,7 @@ import {
   customCourseOutline,
   validateCustomCourseDocument,
   validateCustomCourseJson,
+  type CustomCourseBlueprint,
   type CustomCourseDoc,
 } from '../lib/customCourseSchema';
 import { ConfirmDialog } from './Modal';
@@ -73,6 +74,238 @@ function newId(prefix: string, existing: Set<string>): string {
 
 const GUIDED_TYPES = [...CHOICE_QUESTION_TYPES, 'complete_code', 'arrange_code'];
 
+/** Guided tab only shows the JSON-tab hint for the remaining question types. */
+const JSON_ONLY_TYPES = QUESTION_TYPES.filter(
+  (option) => !GUIDED_TYPES.includes(option as (typeof GUIDED_TYPES)[number]),
+);
+
+const OBJECTIVE_MAX_LENGTH = 200;
+/** The validator caps blueprint lists at 30 items (schema LIMITS.blueprintItems). */
+const MAX_BLUEPRINT_ROWS = 30;
+
+/** Exact guided-tab hint for the question types that only exist in the JSON editor. */
+const JSON_ONLY_HINT = `${JSON_ONLY_TYPES.slice(0, -1).join(', ')} and ${
+  JSON_ONLY_TYPES[JSON_ONLY_TYPES.length - 1]
+} questions can be added from the JSON tab.`;
+
+/** Fresh exam blueprint whose topic slots already cover the question count. */
+function blankBlueprint(): CustomCourseBlueprint {
+  return {
+    questionCount: 5,
+    durationMinutes: 10,
+    passScore: 70,
+    passBonusXp: 0,
+    blueprint: [{ topicId: 't-problem-solving', count: 5 }],
+  };
+}
+
+/** Shared string-list editor for course / module / lesson objectives. */
+function ObjectivesEditor({
+  heading,
+  values,
+  max,
+  onChange,
+}: {
+  heading: string;
+  values: string[];
+  max: number;
+  onChange: (next: string[]) => void;
+}) {
+  return (
+    <div className="form-field form-span-2">
+      <label>{heading}</label>
+      {values.map((objective, index) => (
+        <div key={index} className="builder-answer-row">
+          <input
+            type="text"
+            value={objective}
+            maxLength={OBJECTIVE_MAX_LENGTH}
+            onChange={(e) => onChange(values.map((value, i) => (i === index ? e.target.value : value)))}
+            placeholder={`Objective ${index + 1}`}
+            aria-label={`${heading} ${index + 1}`}
+          />
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={`Remove ${heading.toLowerCase()} ${index + 1}`}
+            onClick={() => onChange(values.filter((_, i) => i !== index))}
+          >
+            <Trash2 size={14} aria-hidden="true" />
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        className="btn btn-ghost btn-sm"
+        onClick={() => onChange([...values, ''])}
+        disabled={values.length >= max}
+      >
+        <Plus size={14} aria-hidden="true" />
+        Add objective ({values.length}/{max})
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Editor for a module exam or the course-level final exam (Blueprint shape).
+ * Row edits spread the existing item so optional `types` filters authored in
+ * the JSON tab survive the round-trip.
+ */
+function BlueprintEditor({
+  heading,
+  note,
+  value,
+  onChange,
+}: {
+  heading: string;
+  note: string;
+  value: CustomCourseBlueprint | undefined;
+  onChange: (next: CustomCourseBlueprint | undefined) => void;
+}) {
+  const enabled = Boolean(value);
+  const rows = value?.blueprint ?? [];
+  const covered = rows.reduce((sum, item) => sum + item.count, 0);
+
+  function patchNumber(field: 'questionCount' | 'durationMinutes' | 'passScore' | 'passBonusXp', raw: string) {
+    if (!value) return;
+    const parsed = Number.parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return;
+    onChange({ ...value, [field]: parsed });
+  }
+
+  function patchRowCount(index: number, raw: string) {
+    if (!value) return;
+    const parsed = Number.parseInt(raw, 10);
+    if (Number.isNaN(parsed)) return;
+    onChange({
+      ...value,
+      blueprint: value.blueprint.map((item, i) => (i === index ? { ...item, count: parsed } : item)),
+    });
+  }
+
+  function patchRowTopic(index: number, topicId: string) {
+    if (!value) return;
+    onChange({
+      ...value,
+      blueprint: value.blueprint.map((item, i) => (i === index ? { ...item, topicId } : item)),
+    });
+  }
+
+  return (
+    <div className="form-field form-span-2">
+      <label className="builder-radio">
+        <input
+          type="checkbox"
+          checked={enabled}
+          onChange={(e) => onChange(e.target.checked ? blankBlueprint() : undefined)}
+        />
+        {heading}
+      </label>
+      <span className="helper">{note}</span>
+      {enabled && value ? (
+        <>
+          <div className="form-grid" style={{ width: '100%' }}>
+            <div className="form-field">
+              <label>Questions (1-50)</label>
+              <input
+                type="number"
+                min={1}
+                max={50}
+                value={String(value.questionCount ?? 5)}
+                onChange={(e) => patchNumber('questionCount', e.target.value)}
+                aria-label="Exam question count"
+              />
+            </div>
+            <div className="form-field">
+              <label>Duration (minutes, 1-180)</label>
+              <input
+                type="number"
+                min={1}
+                max={180}
+                value={String(value.durationMinutes ?? 10)}
+                onChange={(e) => patchNumber('durationMinutes', e.target.value)}
+                aria-label="Exam duration in minutes"
+              />
+            </div>
+            <div className="form-field">
+              <label>Pass score % (1-100)</label>
+              <input
+                type="number"
+                min={1}
+                max={100}
+                value={String(value.passScore ?? 70)}
+                onChange={(e) => patchNumber('passScore', e.target.value)}
+                aria-label="Exam pass score percent"
+              />
+            </div>
+            <div className="form-field">
+              <label>Pass bonus XP (0-1000)</label>
+              <input
+                type="number"
+                min={0}
+                max={1000}
+                value={String(value.passBonusXp ?? 0)}
+                onChange={(e) => patchNumber('passBonusXp', e.target.value)}
+                aria-label="Exam pass bonus XP"
+              />
+            </div>
+          </div>
+          <label style={{ fontWeight: 700, fontSize: 13, marginTop: 4 }}>Topic slots (questions drawn per topic)</label>
+          {value.blueprint.map((item, index) => (
+            <div key={index} className="builder-answer-row">
+              <select
+                value={item.topicId}
+                onChange={(e) => patchRowTopic(index, e.target.value)}
+                aria-label={`Topic slot ${index + 1}`}
+                style={{ flex: 1, minWidth: 0 }}
+              >
+                {TOPIC_IDS.map((topic) => (
+                  <option key={topic} value={topic}>
+                    {topic}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="number"
+                min={1}
+                max={50}
+                value={String(item.count ?? 1)}
+                onChange={(e) => patchRowCount(index, e.target.value)}
+                aria-label={`Questions from topic slot ${index + 1}`}
+                style={{ maxWidth: 90 }}
+              />
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={`Remove topic slot ${index + 1}`}
+                onClick={() => onChange({ ...value, blueprint: value.blueprint.filter((_, i) => i !== index) })}
+                disabled={value.blueprint.length <= 1}
+              >
+                <Trash2 size={14} aria-hidden="true" />
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => onChange({ ...value, blueprint: [...value.blueprint, { topicId: TOPIC_IDS[0], count: 1 }] })}
+            disabled={value.blueprint.length >= MAX_BLUEPRINT_ROWS}
+          >
+            <Plus size={14} aria-hidden="true" />
+            Add topic slot
+          </button>
+          {covered < (value.questionCount ?? 0) ? (
+            <p className="helper" role="status" style={{ color: 'var(--danger)' }}>
+              Blueprint covers {covered} of {value.questionCount ?? 0} questions — add more topic slots.
+            </p>
+          ) : null}
+        </>
+      ) : null}
+    </div>
+  );
+}
+
 /**
  * The custom course builder: guided form editing for educators, a full JSON
  * editor for advanced content, and a live preview - shared by the Create
@@ -108,6 +341,8 @@ export default function CustomCourseBuilder({
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  /** Double-submit guard: stays true from validate to save completion. */
+  const saveInFlightRef = useRef(false);
   const [expandedLesson, setExpandedLesson] = useState<string | null>(null);
   /** Edit mode loads an existing course; create mode starts blank. */
   const isEdit = Boolean(courseId);
@@ -181,8 +416,12 @@ export default function CustomCourseBuilder({
   }
 
   async function onSave() {
+    // Double-submit prevention: a second click while the request is in flight
+    // is ignored, and the Save button is disabled through `busy` as well.
+    if (saveInFlightRef.current) return;
     const validDoc = validateCurrent();
     if (!validDoc) return;
+    saveInFlightRef.current = true;
     setBusy(true);
     setSaveError(null);
     try {
@@ -212,6 +451,8 @@ export default function CustomCourseBuilder({
         setSaveError(describeError(err));
       }
       setBusy(false);
+    } finally {
+      saveInFlightRef.current = false;
     }
   }
 
@@ -481,7 +722,8 @@ export default function CustomCourseBuilder({
           </p>
         ) : null}
 
-        {busy && !doc.lessons.length && !isEdit ? <p className="muted">Loading...</p> : null}
+        {/* Edit mode: the course is still being fetched (doc is still blank). */}
+        {busy && isEdit && !doc.lessons.length && !loadError ? <p className="muted">Loading...</p> : null}
 
         {validationErrors ? (
           <div className="error-box" role="alert" style={{ marginTop: 10 }}>
@@ -559,7 +801,39 @@ export default function CustomCourseBuilder({
                       ))}
                     </select>
                   </div>
+                  <div className="form-field">
+                    <label htmlFor="cc-language">Language</label>
+                    <input
+                      id="cc-language"
+                      type="text"
+                      value={doc.course.language || 'en'}
+                      maxLength={24}
+                      onChange={(e) => setCourseField('language', e.target.value || 'en')}
+                      placeholder="en"
+                    />
+                  </div>
                 </div>
+                <ObjectivesEditor
+                  heading="Course objectives"
+                  values={doc.course.objectives ?? []}
+                  max={12}
+                  onChange={(next) => setCourseField('objectives', next)}
+                />
+              </fieldset>
+
+              <fieldset className="builder-fieldset">
+                <legend>Final exam</legend>
+                <BlueprintEditor
+                  heading="Enable final exam"
+                  note="Optional exam Players take after finishing the whole course."
+                  value={doc.courseExam}
+                  onChange={(next) =>
+                    update((draft) => {
+                      if (next) draft.courseExam = next;
+                      else delete draft.courseExam;
+                    })
+                  }
+                />
               </fieldset>
 
               <div className="builder-section-head">
@@ -636,6 +910,29 @@ export default function CustomCourseBuilder({
                         placeholder="What this module covers"
                       />
                     </div>
+                    <ObjectivesEditor
+                      heading="Module objectives"
+                      values={mod.objectives ?? []}
+                      max={8}
+                      onChange={(next) =>
+                        update((draft) => {
+                          draft.modules[modIndex].objectives = next;
+                        })
+                      }
+                    />
+                    <BlueprintEditor
+                      heading="Enable module exam"
+                      note="Optional exam Players take after finishing this module."
+                      value={mod.exam}
+                      onChange={(next) =>
+                        update((draft) => {
+                          const target = draft.modules[modIndex];
+                          if (!target) return;
+                          if (next) target.exam = next;
+                          else delete target.exam;
+                        })
+                      }
+                    />
                   </div>
 
                   <div className="builder-section-head" style={{ marginTop: 8 }}>
@@ -652,6 +949,11 @@ export default function CustomCourseBuilder({
                       const lesson = doc.lessons.find((l) => l.id === lessonId);
                       if (!lesson) return null;
                       const expanded = expandedLesson === lessonId;
+                      // Questions of JSON-only types are shown read-only below;
+                      // count them so the guided view never silently hides them.
+                      const unsupportedCount = lesson.questions.filter(
+                        (question) => !GUIDED_TYPES.includes(String(question.type) as (typeof GUIDED_TYPES)[number]),
+                      ).length;
                       return (
                         <div key={lessonId} className="builder-lesson">
                           <div className="builder-lesson-head">
@@ -776,6 +1078,17 @@ export default function CustomCourseBuilder({
                                     placeholder="Hello Kodumi!"
                                   />
                                 </div>
+                                <ObjectivesEditor
+                                  heading="Lesson objectives"
+                                  values={lesson.objectives ?? []}
+                                  max={6}
+                                  onChange={(next) =>
+                                    update((draft) => {
+                                      const target = draft.lessons.find((l) => l.id === lessonId);
+                                      if (target) target.objectives = next;
+                                    })
+                                  }
+                                />
                               </div>
 
                               <div className="builder-section-head">
@@ -785,6 +1098,13 @@ export default function CustomCourseBuilder({
                                   Add question
                                 </button>
                               </div>
+                              <p className="helper">{JSON_ONLY_HINT}</p>
+                              {unsupportedCount > 0 ? (
+                                <p className="helper" role="status">
+                                  This lesson has {unsupportedCount} question{unsupportedCount === 1 ? '' : 's'} of a
+                                  type edited in the JSON tab.
+                                </p>
+                              ) : null}
                               {lesson.questions.length === 0 ? (
                                 <p className="faint">No questions yet - add at least one activity.</p>
                               ) : null}
@@ -861,6 +1181,49 @@ export default function CustomCourseBuilder({
                                           ))}
                                         </select>
                                       </div>
+                                      {guided ? (
+                                        <>
+                                          <div className="form-field">
+                                            <label htmlFor={`q-xp-${question.id}`}>XP (0-100)</label>
+                                            <input
+                                              id={`q-xp-${question.id}`}
+                                              type="number"
+                                              min={0}
+                                              max={100}
+                                              value={String(question.xp ?? 10)}
+                                              onChange={(e) => {
+                                                const parsed = Number.parseInt(e.target.value, 10);
+                                                if (Number.isNaN(parsed)) return;
+                                                update((draft) => {
+                                                  const target = draft.lessons
+                                                    .find((l) => l.id === lessonId)
+                                                    ?.questions.find((q) => q.id === question.id);
+                                                  if (target) target.xp = Math.max(0, Math.min(100, parsed));
+                                                });
+                                              }}
+                                            />
+                                          </div>
+                                          <div className="form-field">
+                                            <label htmlFor={`q-difficulty-${question.id}`}>Difficulty</label>
+                                            <select
+                                              id={`q-difficulty-${question.id}`}
+                                              value={String(question.difficulty ?? 1)}
+                                              onChange={(e) =>
+                                                update((draft) => {
+                                                  const target = draft.lessons
+                                                    .find((l) => l.id === lessonId)
+                                                    ?.questions.find((q) => q.id === question.id);
+                                                  if (target) target.difficulty = Number(e.target.value);
+                                                })
+                                              }
+                                            >
+                                              <option value="1">Easy</option>
+                                              <option value="2">Medium</option>
+                                              <option value="3">Hard</option>
+                                            </select>
+                                          </div>
+                                        </>
+                                      ) : null}
                                       <div className="form-field form-span-2">
                                         <label htmlFor={`q-prompt-${question.id}`}>Prompt</label>
                                         <textarea

@@ -13,10 +13,21 @@ import { useAuth } from '@/state/AuthProvider';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 /**
+ * Password policy: at least 8 characters with a letter and a number.
+ * (Kept in sync with the client-side check below and the auth error copy.)
+ */
+const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+const PASSWORD_MESSAGE = 'Use at least 8 characters with a letter and a number.';
+
+/**
  * Player registration. Only safe display metadata is sent; the server always
  * assigns the Player role (never a client-provided role). Signing up never
  * touches local progress - the offline profile stays intact and syncs once
  * the Player connects.
+ *
+ * Email confirmations are disabled server-side, so a fresh sign-up returns a
+ * session immediately and the "Account created" dialog is shown right away.
+ * The only fallback is an honest notice for the (unexpected) no-session case.
  */
 export default function SignUpScreen() {
   const router = useRouter();
@@ -31,7 +42,7 @@ export default function SignUpScreen() {
   const [confirm, setConfirm] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [pendingVisible, setPendingVisible] = useState(false);
+  const [fallbackVisible, setFallbackVisible] = useState(false);
   const [doneVisible, setDoneVisible] = useState(false);
 
   async function submit() {
@@ -44,8 +55,8 @@ export default function SignUpScreen() {
       setError('Enter a valid email address.');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
+    if (!PASSWORD_PATTERN.test(password)) {
+      setError(PASSWORD_MESSAGE);
       return;
     }
     if (password !== confirm) {
@@ -62,7 +73,8 @@ export default function SignUpScreen() {
     }
     setBusy(false);
     if (result.confirmationPending) {
-      setPendingVisible(true);
+      // Defensive only (confirmations are disabled): no session came back.
+      setFallbackVisible(true);
       return;
     }
     await refresh();
@@ -109,15 +121,18 @@ export default function SignUpScreen() {
               value={password}
               onChangeText={setPassword}
               secureTextEntry
+              secureToggle
               autoComplete="new-password"
-              placeholder="At least 6 characters"
+              placeholder="At least 8 characters"
               invalid={Boolean(error)}
             />
+            <Text style={styles.passwordHint}>{PASSWORD_MESSAGE}</Text>
             <NeoFieldLabel text="Confirm password" />
             <NeoInput
               value={confirm}
               onChangeText={setConfirm}
               secureTextEntry
+              secureToggle
               autoComplete="new-password"
               placeholder="Repeat your password"
               invalid={Boolean(error)}
@@ -151,23 +166,24 @@ export default function SignUpScreen() {
         </Text>
       </ScrollView>
 
+      {/* Defensive fallback: session missing means confirmation is still on. */}
       <ConfirmDialog
-        visible={pendingVisible}
-        title="Check your inbox"
-        message="We sent a confirmation link to your email. Confirm your address, then sign in to connect to Games."
+        visible={fallbackVisible}
+        title="Account created"
+        message="Account created. If your project still requires email confirmation, check your inbox, then sign in."
         confirmLabel="Back to sign in"
         cancelLabel="Stay here"
         onConfirm={() => {
-          setPendingVisible(false);
+          setFallbackVisible(false);
           router.replace('/(auth)/sign-in');
         }}
-        onCancel={() => setPendingVisible(false)}
+        onCancel={() => setFallbackVisible(false)}
       />
 
       <ConfirmDialog
         visible={doneVisible}
         title="Account created"
-        message="Welcome to Kodumi. You can now join Games with a Join Code from your Game Master - open the Game Master tab to connect."
+        message="Welcome to Kodumi. You are signed in right away - you can now join Games with a Join Code from your Game Master."
         confirmLabel="Start connecting"
         cancelLabel="Close"
         onConfirm={() => {
@@ -201,6 +217,13 @@ const makeStyles = (C: Palette) =>
     form: {
       marginTop: SPACING.lg,
       gap: SPACING.md,
+    },
+    passwordHint: {
+      fontFamily: FONT.regular,
+      fontSize: 12,
+      lineHeight: 16,
+      color: C.textFaint,
+      marginTop: -SPACING.sm,
     },
     errorText: {
       fontFamily: FONT.semibold,

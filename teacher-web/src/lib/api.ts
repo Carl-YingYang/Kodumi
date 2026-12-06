@@ -8,6 +8,7 @@ import type {
   GameMasterInvite,
   GameMemberWithPlayer,
   GameStatus,
+  GameVisibility,
   PlayerGameMembership,
   SubmissionWithAssignment,
   TargetType,
@@ -58,6 +59,9 @@ const RPC_MESSAGES: Record<string, string> = {
   forbidden_role: 'Only Game Masters can do this.',
   invalid_name: 'Game names must be between 1 and 80 characters.',
   invalid_status: 'That status is not allowed here.',
+  invalid_visibility: 'Visibility must be public or private.',
+  invalid_status_transition:
+    'That status change is not allowed. Drafts can only be activated or archived; paused Games can be resumed or archived; archived Games can be restored to Active.',
   invalid_course: 'That course does not exist or is not available to attach.',
   invalid_capacity: 'Capacity must be between 1 and 1000.',
   not_owner: 'You do not own this Game.',
@@ -181,6 +185,7 @@ export type CreateGameInput = {
   status: 'draft' | 'active';
   courseIds: string[];
   maxPlayers: number | null;
+  visibility: GameVisibility;
 };
 
 /** RPC create_game; the join code is generated server-side. */
@@ -191,6 +196,7 @@ export async function createGame(input: CreateGameInput): Promise<string> {
     p_status: input.status,
     p_course_ids: input.courseIds,
     p_max_players: input.maxPlayers,
+    p_visibility: input.visibility,
   });
   if (error) throw error;
   const newId = typeof data === 'string' ? data : null;
@@ -204,6 +210,7 @@ export type GamePatch = {
   name?: string;
   description?: string;
   status?: GameStatus;
+  visibility?: GameVisibility;
   max_players?: number | null;
 };
 
@@ -243,6 +250,146 @@ export async function revokeJoinCode(gameId: string): Promise<void> {
     p_game_id: gameId,
   });
   if (error) throw error;
+}
+
+// ---------------------------------------------------------------------------
+// Analytics rollups + platform summary (migration 00005 / teacher-summary)
+// ---------------------------------------------------------------------------
+
+export type PlayerRollup = {
+  player_id: string;
+  display_name: string;
+  lesson_runs: number;
+  exam_runs: number;
+  xp_from_runs: number;
+  lessons_completed: number;
+  avg_accuracy: number | null;
+  last_activity: string | null;
+};
+
+/**
+ * Lifetime per-player aggregates over synced attempts, restricted to Players
+ * who are active members of a game owned by the caller (migration 00005).
+ */
+export async function gmPlayerRollups(playerIds: string[]): Promise<PlayerRollup[]> {
+  if (playerIds.length === 0) return [];
+  const { data, error } = await getSupabase().rpc('gm_player_rollups', {
+    p_player_ids: playerIds,
+  });
+  if (error) throw error;
+  const payload = (data ?? {}) as { error?: string | null; players?: PlayerRollup[] };
+  if (payload.error) throw new Error(payload.error);
+  return payload.players ?? [];
+}
+
+export type TeacherSummary = {
+  generated_at: string;
+  games: number;
+  players: number;
+  lesson_attempts: number;
+  exam_attempts: number;
+  per_course_accuracy: { course_id: string; runs: number; average_accuracy: number }[];
+  per_course_exams: {
+    course_id: string;
+    kind: string;
+    submitted: number;
+    pass_rate: number;
+    average_score: number;
+  }[];
+};
+
+/**
+ * Platform overview metrics computed server-side by the teacher-summary Edge
+ * Function (bounded queries, includes exam pass rates the client cannot
+ * cheaply compute).
+ */
+export async function fetchTeacherSummary(): Promise<TeacherSummary> {
+  const { data: sessionData } = await getSupabase().auth.getSession();
+  const token = sessionData.session?.access_token;
+  if (!token) throw new Error('Your session has expired. Please sign in again.');
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  if (!supabaseUrl) throw new Error('The dashboard is not configured (VITE_SUPABASE_URL missing).');
+  const response = await fetch(`${supabaseUrl}/functions/v1/teacher-summary`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: import.meta.env.VITE_SUPABASE_ANON_KEY as string,
+    },
+  });
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => ({}))) as { error?: string };
+    throw new Error(payload.error ?? 'The learning summary could not be loaded.');
+  }
+  return (await response.json()) as TeacherSummary;
+}
+
+// ---------------------------------------------------------------------------
+// Game Master registration + Player upgrade (single-step, no email flow)
+// ---------------------------------------------------------------------------
+
+export type RegisterGameMasterResult = {
+  status: string;
+  email: string;
+  role_promoted: boolean;
+};
+
+/**
+ * Single-step Game Master registration through the register-game-master Edge
+ * Function: the account is created confirmed (password chosen on the form)
+ * and receives the trusted Game Master role server-side. The caller then
+ * signs in with the same password.
+ */
+export async function registerGameMaster(
+  displayName: string,
+  email: string,
+  password: string,
+): Promise<RegisterGameMasterResult> {
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  if (!supabaseUrl) throw new Error('The dashboard is not configured (VITE_SUPABASE_URL missing).');
+  const response = await fetch(`${supabaseUrl}/functions/v1/register-game-master`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: import.meta.env.VITE_SUPABASE_ANON_KEY as string,
+    },
+    body: JSON.stringify({ display_name: displayName, email, password }),
+  });
+  const payload = (await response.json().catch(() => ({}))) as { error?: string } & Partial<RegisterGameMasterResult>;
+  if (!response.ok) {
+    const messages: Record<string, string> = {
+      missing_fields: 'Please fill in every field.',
+      invalid_email: 'That email address is not valid.',
+      bad_display_name: 'Display names must be between 2 and 40 characters.',
+      weak_password: 'Passwords need at least 8 characters with a letter and a number.',
+      email_in_use: 'That email already has an account. Sign in instead - Player accounts can upgrade from the dashboard after signing in.',
+      rate_limited: 'Too many attempts from this network. Please try again in an hour.',
+      server_error: 'The account could not be created. Please try again.',
+    };
+    throw new Error(messages[payload.error ?? ''] ?? payload.error ?? 'Registration failed. Please try again.');
+  }
+  return {
+    status: payload.status ?? 'account_created',
+    email: payload.email ?? email,
+    role_promoted: payload.role_promoted ?? false,
+  };
+}
+
+export type UpgradeResult = { status: 'upgraded' | 'already_game_master'; display_name: string };
+
+/**
+ * Secure self-serve Player -> Game Master upgrade (migration 00005 RPC): the
+ * same account keeps its email, progress and memberships; only the internal
+ * role moves student -> teacher.
+ */
+export async function upgradeToGameMaster(): Promise<UpgradeResult> {
+  const { data, error } = await getSupabase().rpc('upgrade_to_game_master');
+  if (error) throw error;
+  const payload = (data ?? {}) as { error?: string | null; status?: string; display_name?: string };
+  if (payload.error) throw new Error(payload.error);
+  return {
+    status: payload.status === 'already_game_master' ? 'already_game_master' : 'upgraded',
+    display_name: payload.display_name ?? '',
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -566,14 +713,14 @@ export async function listGameCustomCourses(gameId: string): Promise<GameCustomC
 
 /** Every custom course this Game Master owns (metadata only). */
 export async function listOwnCustomCourses(): Promise<
-  Pick<CustomCourseRow, 'id' | 'title' | 'lesson_count' | 'difficulty' | 'updated_at'>[]
+  Pick<CustomCourseRow, 'id' | 'title' | 'description' | 'lesson_count' | 'difficulty' | 'updated_at'>[]
 > {
   const { data, error } = await getSupabase()
     .from('custom_courses')
-    .select('id, title, lesson_count, difficulty, updated_at')
+    .select('id, title, description, lesson_count, difficulty, updated_at')
     .order('updated_at', { ascending: false });
   if (error) throw error;
-  return ((data ?? []) as unknown as Pick<CustomCourseRow, 'id' | 'title' | 'lesson_count' | 'difficulty' | 'updated_at'>[]);
+  return ((data ?? []) as unknown as Pick<CustomCourseRow, 'id' | 'title' | 'description' | 'lesson_count' | 'difficulty' | 'updated_at'>[]);
 }
 
 /** Full custom course row (including the validated JSON content). */

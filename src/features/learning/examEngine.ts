@@ -102,11 +102,19 @@ function drawFromBlueprint(
 /**
  * Generates a randomized exam form. Each call represents one attempt;
  * retakes call this again with a fresh seed.
+ *
+ * `courseOverride` lets callers that already resolved a course (bundled OR
+ * custom Game Master course) supply it directly - custom courses are not in
+ * the bundled registry, so without the override every custom exam used to
+ * throw "Unknown course".
  */
-export function generateExamForm(examId: string, seed?: number): ExamForm {
+export function generateExamForm(examId: string, seed?: number, courseOverride?: Course): ExamForm {
   const parsed = parseExamId(examId);
   if (!parsed) throw new Error(`Invalid exam id: ${examId}`);
-  const course = getCourse(parsed.courseId);
+  const course =
+    courseOverride && courseOverride.id === parsed.courseId
+      ? courseOverride
+      : getCourse(parsed.courseId);
   if (!course) throw new Error(`Unknown course: ${parsed.courseId}`);
 
   const blueprint =

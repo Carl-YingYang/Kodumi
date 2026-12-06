@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogIn } from 'lucide-react';
+import { Eye, EyeOff, LogIn } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 
 type Props = {
@@ -15,15 +15,16 @@ type Props = {
  * Email/password sign-in via Supabase Auth.
  *
  * The App-level gate verifies the caller's profile role after sign-in (fail
- * closed) and re-renders this page with a message when access is denied.
- * New Game Masters register through the OPEN /signup page (no access code
- * required - email verification only). Backend authorization is enforced by
- * RLS (`is_teacher()`) regardless of what this UI shows.
+ * closed) and either enters the dashboard or shows the Player-upgrade screen.
+ * New Game Masters register through the OPEN /signup page (display name,
+ * email and a password chosen on the form). Backend authorization is enforced
+ * by RLS (`is_teacher()`) regardless of what this UI shows.
  */
 export default function LoginPage({ initialError = null }: Props) {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(initialError);
   const [busy, setBusy] = useState(false);
 
@@ -82,15 +83,46 @@ export default function LoginPage({ initialError = null }: Props) {
               placeholder="gamemaster@example.com"
             />
             <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Your password"
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Your password"
+                style={{ paddingRight: 58, width: '100%' }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                style={{
+                  position: 'absolute',
+                  top: '50%',
+                  right: 5,
+                  transform: 'translateY(-50%)',
+                  width: 44,
+                  height: 44,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  border: 'none',
+                  background: 'transparent',
+                  cursor: 'pointer',
+                  color: 'var(--ink)',
+                  borderRadius: 12,
+                }}
+              >
+                {showPassword ? (
+                  <EyeOff size={18} aria-hidden="true" />
+                ) : (
+                  <Eye size={18} aria-hidden="true" />
+                )}
+              </button>
+            </div>
             {error && (
               <p className="error-box" role="alert">
                 <span className="error-text">{error}</span>
@@ -111,8 +143,8 @@ export default function LoginPage({ initialError = null }: Props) {
           </div>
           <p className="login-note">
             Registration is open - anyone with a valid email can create a Game
-            Master account (verified by email). Players always sign in from the
-            mobile app.
+            Master account by picking a password on the sign-up page. Players
+            always sign in from the mobile app.
           </p>
         </section>
       </div>
