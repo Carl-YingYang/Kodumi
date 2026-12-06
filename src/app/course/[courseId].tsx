@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { LessonNode, type LessonNodeStatus } from '@/components/cards/LessonNode';
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
+import { Chip, LoadingView, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
 import { FONT, SPACING, accentBg, type Palette } from "@/constants/theme";
@@ -21,8 +21,8 @@ import {
   isModuleCompleted,
   isModuleExamUnlocked,
   isScopeTestedOut,
-  requireCourse,
 } from '@/features/learning/courseRegistry';
+import { useResolvedCourse } from '@/features/learning/customCourses';
 import { examIdForCourse, examIdForModule } from '@/features/learning/examEngine';
 import { useAppState } from '@/state/AppStateProvider';
 import { Lesson } from '@/types';
@@ -46,6 +46,10 @@ export default function CourseOverviewScreen() {
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
 
+  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // hydrate from the offline cache and refresh from Supabase.
+  const resolved = useResolvedCourse(courseId);
+
   if (!state) return null;
   if (!courseId) {
     return (
@@ -58,7 +62,24 @@ export default function CourseOverviewScreen() {
     );
   }
 
-  const course = requireCourse(courseId);
+  const course = resolved.course;
+  if (resolved.loading) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <LoadingView label="Loading your course..." />
+      </View>
+    );
+  }
+  if (!course) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <NeoCard>
+          <Text style={styles.errorTitle}>{resolved.error ?? 'Course not found'}</Text>
+          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </NeoCard>
+      </View>
+    );
+  }
   const progress = state.courses[course.id] ?? {
     courseId: course.id,
     xp: 0,

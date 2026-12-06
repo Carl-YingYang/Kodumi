@@ -58,7 +58,7 @@ const RPC_MESSAGES: Record<string, string> = {
   forbidden_role: 'Only Game Masters can do this.',
   invalid_name: 'Game names must be between 1 and 80 characters.',
   invalid_status: 'That status is not allowed here.',
-  invalid_course: 'Courses must exist and be available in the catalog.',
+  invalid_course: 'That course does not exist or is not available to attach.',
   invalid_capacity: 'Capacity must be between 1 and 1000.',
   not_owner: 'You do not own this Game.',
   code_generation_failed: 'Could not generate a unique code. Please try again.',
@@ -516,6 +516,186 @@ export async function listPlayerGames(playerId: string): Promise<PlayerGameMembe
     .order('joined_at', { ascending: false });
   if (error) throw error;
   return ((data ?? []) as unknown as PlayerGameMembership[]);
+}
+
+// ---------------------------------------------------------------------------
+// Custom courses (Game Master created JSON learning content)
+// ---------------------------------------------------------------------------
+
+export type CustomCourseRow = {
+  id: string;
+  owner_id: string;
+  title: string;
+  description: string;
+  language: string;
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  lesson_count: number;
+  content: unknown;
+  created_at: string;
+  updated_at: string;
+};
+
+/** game_custom_courses embed: `custom_course:custom_courses(...)` metadata. */
+export type GameCustomCourseRow = {
+  game_id: string;
+  custom_course_id: string;
+  added_at: string;
+  custom_course?: {
+    id: string;
+    title: string;
+    description: string;
+    language: string;
+    difficulty: 'beginner' | 'intermediate' | 'advanced';
+    lesson_count: number;
+    updated_at: string;
+  } | null;
+};
+
+/** Custom courses attached to one Game (metadata only, content excluded). */
+export async function listGameCustomCourses(gameId: string): Promise<GameCustomCourseRow[]> {
+  const { data, error } = await getSupabase()
+    .from('game_custom_courses')
+    .select(
+      'game_id, custom_course_id, added_at, custom_course:custom_courses(id, title, description, language, difficulty, lesson_count, updated_at)',
+    )
+    .eq('game_id', gameId)
+    .order('added_at');
+  if (error) throw error;
+  return ((data ?? []) as unknown as GameCustomCourseRow[]);
+}
+
+/** Every custom course this Game Master owns (metadata only). */
+export async function listOwnCustomCourses(): Promise<
+  Pick<CustomCourseRow, 'id' | 'title' | 'lesson_count' | 'difficulty' | 'updated_at'>[]
+> {
+  const { data, error } = await getSupabase()
+    .from('custom_courses')
+    .select('id, title, lesson_count, difficulty, updated_at')
+    .order('updated_at', { ascending: false });
+  if (error) throw error;
+  return ((data ?? []) as unknown as Pick<CustomCourseRow, 'id' | 'title' | 'lesson_count' | 'difficulty' | 'updated_at'>[]);
+}
+
+/** Full custom course row (including the validated JSON content). */
+export async function getCustomCourse(id: string): Promise<CustomCourseRow> {
+  const { data, error } = await getSupabase()
+    .from('custom_courses')
+    .select('*')
+    .eq('id', id)
+    .single();
+  if (error) throw error;
+  return data as CustomCourseRow;
+}
+
+export type SaveCustomCourseError = {
+  code: string;
+  errors?: string[];
+  message?: string;
+};
+
+/**
+ * Creates or updates a custom course through the save-custom-course Edge
+ * Function (server-side validation is mandatory - clients never write
+ * custom_courses rows directly). Returns the new course id on create.
+ */
+export async function saveCustomCourse(input: {
+  action: 'create' | 'update';
+  id?: string;
+  gameId?: string | null;
+  content: unknown;
+}): Promise<{ id?: string }> {
+  const { data: sessionData } = await getSupabase().auth.getSession();
+  const accessToken = sessionData.session?.access_token;
+  if (!accessToken) {
+    throw new Error('not_authenticated');
+  }
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+  const response = await fetch(`${supabaseUrl}/functions/v1/save-custom-course`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: anonKey,
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({
+      action: input.action,
+      ...(input.id ? { id: input.id } : {}),
+      game_id: input.gameId ?? null,
+      content: input.content,
+    }),
+  });
+
+  let payload: { ok?: boolean; id?: string; error?: string; errors?: string[] } | null = null;
+  try {
+    payload = (await response.json()) as { ok?: boolean; id?: string; error?: string; errors?: string[] };
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok || !payload?.ok) {
+    const err = new Error(payload?.error ?? 'server_error') as Error & SaveCustomCourseError;
+    err.code = payload?.error ?? 'server_error';
+    err.errors = payload?.errors;
+    throw err;
+  }
+  return { id: payload.id };
+}
+
+/**
+ * Deletes a custom course through the Edge Function. The server refuses with
+ * `course_has_player_progress` while Players still have attempt history in
+ * the course - detach it from Games instead.
+ */
+export async function deleteCustomCourse(id: string): Promise<void> {
+  const { data: sessionData } = await getSupabase().auth.getSession();
+  const accessToken = sessionData.session?.access_token;
+  if (!accessToken) {
+    throw new Error('not_authenticated');
+  }
+  const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
+  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+  const response = await fetch(`${supabaseUrl}/functions/v1/save-custom-course`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: anonKey,
+      Authorization: `Bearer ${accessToken}`,
+    },
+    body: JSON.stringify({ action: 'delete', id }),
+  });
+
+  let payload: { ok?: boolean; error?: string } | null = null;
+  try {
+    payload = (await response.json()) as { ok?: boolean; error?: string };
+  } catch {
+    payload = null;
+  }
+  if (!response.ok || !payload?.ok) {
+    const err = new Error(payload?.error ?? 'server_error') as Error & SaveCustomCourseError;
+    err.code = payload?.error ?? 'server_error';
+    throw err;
+  }
+}
+
+/** Attaches an existing custom course to a Game (association row via RLS). */
+export async function attachCustomCourse(gameId: string, customCourseId: string): Promise<void> {
+  const { error } = await getSupabase()
+    .from('game_custom_courses')
+    .insert({ game_id: gameId, custom_course_id: customCourseId });
+  if (error) throw error;
+}
+
+/** Removes a custom course from a Game. The content itself is kept. */
+export async function detachCustomCourse(gameId: string, customCourseId: string): Promise<void> {
+  const { error } = await getSupabase()
+    .from('game_custom_courses')
+    .delete()
+    .eq('game_id', gameId)
+    .eq('custom_course_id', customCourseId);
+  if (error) throw error;
 }
 
 // ---------------------------------------------------------------------------

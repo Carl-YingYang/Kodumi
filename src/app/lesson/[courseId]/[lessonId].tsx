@@ -38,11 +38,11 @@ import {
 } from '@/features/learning/lessonEngine';
 import { checkAnswer } from '@/features/learning/answerValidation';
 import {
-  getCourse,
   getModule,
   getModuleLessons,
   isLessonCompleted,
 } from '@/features/learning/courseRegistry';
+import { useResolvedCourse } from '@/features/learning/customCourses';
 import {
   clearActiveSession,
   getActiveSession,
@@ -151,7 +151,10 @@ export default function LessonScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  const course = useMemo(() => (courseId ? getCourse(courseId) : undefined), [courseId]);
+  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // hydrate from the offline cache and refresh from Supabase.
+  const { course: resolvedCourse, loading: courseLoading, error: courseError } = useResolvedCourse(courseId);
+  const course = resolvedCourse;
   const lesson = useMemo(
     () => (course ? course.lessons.find((l) => l.id === lessonId) : undefined),
     [course, lessonId]
@@ -486,12 +489,18 @@ export default function LessonScreen() {
   }, [fixSession, course, lesson, finished, fixRound, attemptId, actions, playSfx]);
 
   // ------------------------------------------------------------------ guards
-  if (!state || !course || !lesson) {
+  if (!state) return null;
+  if (!course && courseLoading) {
+    return <LoadingView label="Loading your lesson..." />;
+  }
+  if (!course || !lesson) {
     return (
       <View style={[styles.root, styles.center]}>
         <NeoCard>
           <Text style={styles.errorTitle}>Lesson not found</Text>
-          <Text style={styles.errorBody}>This quest does not exist. Head back to the path.</Text>
+          <Text style={styles.errorBody}>
+            {courseError ?? 'This quest does not exist. Head back to the path.'}
+          </Text>
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>

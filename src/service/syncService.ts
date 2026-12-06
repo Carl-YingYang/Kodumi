@@ -90,7 +90,10 @@ async function buildExamPayload(attemptId: number) {
     client_event_id: row.client_event_id,
     course_id: row.course_id,
     exam_id: row.exam_id,
-    kind: row.kind,
+    // The cloud exam_attempts.kind check accepts ('module','course','jump_ahead');
+    // local diagnostics map onto the cloud 'jump_ahead' kind (they never complete
+    // assignments server-side, matching local behavior).
+    kind: row.kind === 'diagnostic' ? 'jump_ahead' : row.kind,
     seed: row.seed,
     question_ids: questionIds,
     started_at: row.started_at,

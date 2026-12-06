@@ -16,9 +16,9 @@ type Props = {
  *
  * The App-level gate verifies the caller's profile role after sign-in (fail
  * closed) and re-renders this page with a message when access is denied.
- * New Game Masters register through the /signup page (bootstrap or invite
- * code required). Backend authorization is enforced by RLS (`is_teacher()`)
- * regardless of what this UI shows.
+ * New Game Masters register through the OPEN /signup page (no access code
+ * required - email verification only). Backend authorization is enforced by
+ * RLS (`is_teacher()`) regardless of what this UI shows.
  */
 export default function LoginPage({ initialError = null }: Props) {
   const navigate = useNavigate();
@@ -110,9 +110,9 @@ export default function LoginPage({ initialError = null }: Props) {
             </Link>
           </div>
           <p className="login-note">
-            The first Game Master registers with a one-time bootstrap code;
-            additional Game Masters need an invite code from an existing Game
-            Master. Players always sign in from the mobile app.
+            Registration is open - anyone with a valid email can create a Game
+            Master account (verified by email). Players always sign in from the
+            mobile app.
           </p>
         </section>
       </div>

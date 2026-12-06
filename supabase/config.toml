@@ -74,5 +74,8 @@ verify_jwt = false
 [functions.complete-game-master-setup]
 verify_jwt = true
 
+[functions.save-custom-course]
+verify_jwt = true
+
 [functions.teacher-summary]
 verify_jwt = true

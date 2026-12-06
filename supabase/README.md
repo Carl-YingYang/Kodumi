@@ -15,8 +15,9 @@ the Student APK (excluded by `/.easignore`) and never built by the Teacher Web a
 | `migrations/` | Ordered SQL migrations (schema version source of truth) |
 | `seed.sql` | One-time demo/course-catalog seed data (independent of migrations) |
 | `functions/health/` | Public smoke-test Edge Function |
-| `functions/register-game-master/` | Public Game Master registration (sends a real invitation email via Supabase Auth; no trusted role granted here) |
-| `functions/complete-game-master-setup/` | JWT-verified final step of Game Master registration (re-checks email verification, grants the trusted role, consumes invites) |
+| `functions/register-game-master/` | Public OPEN Game Master registration (real invitation email for new emails; magic-link ownership email for existing Player accounts; no trusted role granted here) |
+| `functions/complete-game-master-setup/` | JWT-verified final step of Game Master registration (re-checks email verification, grants the trusted role, marks the registration completed) |
+| `functions/save-custom-course/` | JWT-validated persistence for Game Master custom JSON learning content (server-side schema validation, safe deletion policy) |
 | `functions/teacher-summary/` | Teacher-only aggregated analytics Edge Function |
 | `config.toml` | Supabase CLI project configuration |
 | `.env.example` | Developer-side CLI credentials (NEVER shipped to any client) |
@@ -42,6 +43,16 @@ supabase db execute --file supabase/seed.sql   # apply seed data (or paste in St
 
 Migrations are applied in filename order and must never be edited after they
 have shipped - create a new migration instead (`supabase migration new <name>`).
+Current migrations:
+
+- `00001_initial_schema.sql` - profiles, catalog metadata, attempts, RLS.
+- `00002_roles_games_assignments_sync.sql` - Games domain, join codes,
+  assignments, idempotent Player progress sync.
+- `00003_game_master_email_verification.sql` - pending-registration table.
+- `00004_custom_courses.sql` - Game Master custom JSON courses
+  (`custom_courses` + `game_custom_courses`, read-only RLS for clients, all
+  writes through the validating Edge Function), custom-course assignment
+  targets and the extended `get_game_overview`.
 
 ## Auth
 
@@ -51,26 +62,35 @@ have shipped - create a new migration instead (`supabase migration new <name>`).
   (`enable_confirmations = true`): Players receive a confirmation email and
   the app already handles the "check your inbox" + "email not confirmed"
   states.
-- Game Masters register through the web dashboard: register-game-master sends
-  a real invitation email (Supabase Auth `inviteUserByEmail`), the invite
-  link lands on the dashboard `/setup` page, the Game Master sets a password,
-  and complete-game-master-setup grants the internal `teacher` role ONLY for
-  the verified account. Unverified accounts never hold the role.
-- The bootstrap/invite code check and the "first Game Master" lock live in
-  the Edge Functions, so abandoned registrations can never permanently lock
-  the bootstrap flow.
+- Game Masters register through the web dashboard with OPEN registration (no
+  bootstrap or invite codes):
+  - A brand-new email receives a real invitation email (Supabase Auth
+    `inviteUserByEmail`); the link lands on the dashboard `/setup` page, the
+    Game Master sets a password, and complete-game-master-setup grants the
+    internal `teacher` role ONLY for the verified account.
+  - An email that already belongs to an existing Player account receives a
+    REAL magic-link ownership email (public `/otp` endpoint with
+    `create_user: false` - it can only email existing accounts). Opening it
+    verifies ownership; the same `/setup` flow upgrades the account to Game
+    Master without touching its progress or password history.
+  - Unverified accounts never hold the role; `profiles.role` only ever changes
+    inside complete-game-master-setup (service role) behind the
+    `protect_profiles_role` trigger.
+- Existing Game Master invite codes (`game_master_invites` + Account page) and
+  Player join codes remain untouched; registration simply no longer requires
+  any code.
 
 ## Edge Functions
 
 ```bash
-supabase secrets set SERVICE_ROLE_KEY=<service_role key>   # required by teacher-summary
-supabase secrets set GM_SIGNUP_MODE=bootstrap
-supabase secrets set GM_BOOTSTRAP_CODE=<one-time code>      # first Game Master only
-# Optional: land invitation links directly on the dashboard setup page
+supabase secrets unset GM_SIGNUP_MODE || true   # REMOVED - open registration
+supabase secrets unset GM_BOOTSTRAP_CODE || true # REMOVED - open registration
+# Optional: land verification links directly on the dashboard setup page
 supabase secrets set GM_SETUP_REDIRECT_URL=https://<dashboard-origin>/setup
 supabase functions deploy health
 supabase functions deploy register-game-master
 supabase functions deploy complete-game-master-setup
+supabase functions deploy save-custom-course
 supabase functions deploy teacher-summary
 ```
 

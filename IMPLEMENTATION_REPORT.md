@@ -316,3 +316,168 @@ remains a manual step (see R5).
   SMTP recommended for production volume); the built-in sender rate-limits.
 - End-to-end pass of the smoke test in APPLY_INSTRUCTIONS step 8 on the
   hosted project.
+
+---
+
+# PHASE ADDENDUM — Open GM registration, custom JSON course builder & cross-platform responsive pass
+
+Phase: Open Game Master registration + custom learning content + Player
+integration + responsive hardening, all on `feature/game-master-account-system`
+(committed on top of the email-verification lifecycle fix `bf59521`).
+`main` and `redesign-testing` remain untouched.
+
+## A1. Summary of completed features
+
+1. **OPEN Game Master registration (no codes).** The bootstrap/invite-code
+   requirement is removed from the complete frontend and backend registration
+   flow. `GM_SIGNUP_MODE` and `GM_BOOTSTRAP_CODE` no longer exist anywhere.
+   Email verification remains mandatory and trusted role assignment is
+   unchanged (only `complete-game-master-setup` promotes, only for verified
+   emails with a pending registration). A NEW secure path upgrades existing
+   Player accounts: registering an email that already belongs to an
+   authenticated Player sends a REAL magic-link ownership email (public
+   `/otp` endpoint, `create_user: false` - it can only email existing
+   accounts); opening it signs the owner in and the same `/setup` password
+   flow completes the upgrade. The account and its progress are never
+   deleted, overwritten or duplicated.
+2. **Custom JSON course system.** A versioned document schema
+   (schemaVersion "1.0") shaped after the Player app's actual course model;
+   dual validation (browser + trusted backend), server-side persistence
+   through the new `save-custom-course` Edge Function, ownership-scoped RLS
+   (clients are read-only), safe deletion (blocked while Player progress
+   exists; detaching never deletes), template + example documents, import /
+   export, guided editor + full JSON editor + preview.
+3. **Create Game overhaul.** New multi-step wizard page (`/games/new`):
+   Step 1 basic Game information (all previous settings kept), Step 2
+   learning content with catalog courses, custom courses, or any mix. Games
+   are no longer restricted to catalog courses.
+4. **Player app integration.** Custom courses appear in the joined Game with
+   a "Custom" badge, open through the same course/lesson/exam screens, render
+   via the standard learning engine, track progress in SQLite (now
+   course-scoped so ids like `lesson-1` can never collide between two custom
+   courses), cache offline (previously synchronized content stays playable
+   without a connection), and sync through the existing idempotent outbox.
+   Assignment completion works for custom courses (server trigger matches
+   course_id + target; dashboard provides a target picker so ids always
+   match what the app records). Also fixes a real sync bug: diagnostic exam
+   attempts now map to the cloud `jump_ahead` kind instead of erroring.
+5. **Responsive / cross-platform hardening.** The builder becomes a
+   full-viewport sheet on phones, modals use `100dvh` + safe areas, action
+   buttons stretch to 44px+ touch targets, the wizard stacks vertically,
+   custom-course actions wrap into full-width buttons, and long titles wrap
+   with `overflow-wrap`. The existing mobile navigation (bottom tab bar
+   <=760px, table->card transforms) is preserved; no desktop-only patterns
+   were introduced.
+
+## A2. Files created
+
+- `supabase/migrations/00004_custom_courses.sql`
+- `supabase/functions/save-custom-course/index.ts`
+- `supabase/functions/save-custom-course/validator.ts` (server validator)
+- `teacher-web/src/lib/customCourseSchema.ts` (client validator mirror +
+  template + example + outline helper)
+- `teacher-web/src/components/CustomCourseBuilder.tsx`
+- `teacher-web/src/pages/CreateGamePage.tsx`
+- `src/features/learning/customCourses.ts` (mobile mapper/resolver/hook)
+
+## A3. Files modified
+
+Backend: `supabase/functions/register-game-master/index.ts` (rewritten for
+open registration + ownership path), `supabase/functions/complete-game-master-setup/index.ts`
+(simplified to open-only lifecycle), `supabase/config.toml`
+(+save-custom-course), `supabase/.env.example` (codes removed),
+`supabase/README.md`.
+
+Web: `src/pages/SignUpPage.tsx` (code field removed, honest statuses),
+`src/pages/LoginPage.tsx`, `src/pages/SetupAccountPage.tsx`,
+`src/pages/GamesPage.tsx` (wizard navigation), `src/pages/GameDetailPage.tsx`
+(Courses tab custom management, assignment target picker),
+`src/pages/AccountPage.tsx` (invite copy), `src/pages/CreateGamePage.tsx`
+(new), `src/App.tsx` (`/games/new` route), `src/lib/api.ts` (custom course
+APIs), `src/styles.css` (builder/wizard/responsive), `README.md`.
+
+Mobile: `src/database/schema.ts` + `migrations.ts` (v4: composite progress
+keys + offline custom cache), `src/database/repository.ts` (course-scoped
+lesson completion + cache helpers), `src/features/learning/customCourses.ts`
+(new), screens `src/app/course/[courseId].tsx`, `src/app/lesson/[courseId]/[lessonId].tsx`,
+`src/app/exam/[examId].tsx`, `src/app/game/[gameId].tsx` (custom course
+listing + friendly names), `src/app/(tabs)/progress.tsx` (custom course
+titles), `src/service/syncService.ts` (diagnostic kind mapping).
+
+Docs: `APPLY_INSTRUCTIONS.md`, `IMPLEMENTATION_REPORT.md` (this addendum),
+`supabase/README.md`, `teacher-web/README.md`.
+
+## A4. Registration flow explanation
+
+`register-game-master` (public, rate-limited 8/h/IP):
+1. validate + normalize email, validate display name;
+2. NEW email -> `auth.admin.inviteUserByEmail` -> Supabase Auth sends the
+   invitation -> autoconfirm guard (delete + `email_verification_disabled` if
+   confirmations are off - never a fake "check your email") -> pending row
+   (mode 'open', 72h) -> `200 { status: 'verification_email_sent' }`;
+3. email exists -> admin `generateLink` lookup (returns the user, sends
+   nothing) -> already teacher? -> `409 email_in_use`; otherwise the public
+   `/auth/v1/otp` endpoint with `create_user: false` sends a REAL magic-link
+   ownership email honoring `GM_SETUP_REDIRECT_URL` -> pending row bound to
+   the existing user id -> `200 { status: 'ownership_verification_sent' }`;
+4. `/setup` sets the password; `complete-game-master-setup` (JWT) re-checks
+   verification + pending registration + expiry via the admin API, promotes
+   to `teacher`, marks the row completed (idempotent; failed registration
+   simply re-registers - nothing is consumed).
+
+## A5. Custom JSON schema documentation + examples
+
+Documented in `teacher-web/src/lib/customCourseSchema.ts` (schemaVersion
+"1.0", course/modules/lessons/questions mirroring the app model, 12 question
+types, topicId enumeration, size limits, unsafe-content rejection). The
+downloadable template and a complete working example live in the same module
+(`CUSTOM_COURSE_TEMPLATE`, `CUSTOM_COURSE_EXAMPLE`) and are loadable from the
+builder UI (JSON editor tab -> Load template / Load example).
+
+## A6. How custom courses reach the Player app
+
+Dashboard (builder -> save-custom-course -> `custom_courses` JSONB, attached
+via `game_custom_courses`) -> Player joins the Game -> `get_game_overview`
+(extended in 00004) returns catalog + custom course metadata -> opening a
+custom course fetches the content through RLS (member or owner) -> content is
+mapped into the standard `Course` model and cached in SQLite
+(`custom_courses_cache`) -> identical lesson/quiz/exam engines, progress
+tables, XP, achievements and sync outbox as bundled courses -> attempts sync
+to the cloud with the custom course id as `course_id`, and the
+`on_attempt_submission` trigger auto-completes matching assignments.
+
+## A7. Build and test results (executed)
+
+- Mobile: `tsc --noEmit` PASS, `expo lint` PASS (0 errors).
+- Web: `tsc` PASS, `vite build` PASS (362 kB JS bundle).
+- Custom course validator: 5 scripted scenarios PASS (valid example incl.
+  exams + 5 question types; missing title/answer ref/bad regex/ghost lesson
+  refs; malformed JSON; unsafe `<script>` rejection; duplicate ids) - run
+  against the server validator with bun.
+- Web validator mirror: template + example validate PASS.
+- NOT executed (no Docker/local Supabase in this environment): hosted DB
+  migration run, hosted email delivery, real device run. See A9.
+
+## A8. Known limitations
+
+- The guided editor covers the common question types (choice family,
+  complete_code, arrange_code); the advanced types (understand_code,
+  trace_code, debug_code, write_code, mini_challenge) are created/edited via
+  the JSON tab. Validation and rendering fully support all 12 types.
+- Custom course titles in Player progress "recent activity" come from the
+  offline cache; a never-opened custom course shows its id until first open.
+- `random_join_code` still uses `random()` (existing behavior, unchanged).
+
+## A9. Requires manual hosted deployment / verification
+
+1. Apply migrations 00003 (if pending) + 00004 on the hosted project
+   (`supabase db push` or SQL editor).
+2. Deploy functions: register-game-master, complete-game-master-setup,
+   save-custom-course, teacher-summary.
+3. Unset `GM_SIGNUP_MODE` / `GM_BOOTSTRAP_CODE` secrets; optionally set
+   `GM_SETUP_REDIRECT_URL` and `GM_WEB_ORIGINS`.
+4. Hosted Auth toggles: Confirm email ON, magic link enabled, Site URL +
+   Redirect URLs at the dashboard origin (APPLY_INSTRUCTIONS step 3).
+5. Real-inbox verification of both email paths (invitation + ownership
+   magic link) and the full smoke test (APPLY_INSTRUCTIONS step 8) on the
+   hosted project.

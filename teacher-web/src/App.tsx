@@ -10,6 +10,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
 import GamesPage from './pages/GamesPage';
+import CreateGamePage from './pages/CreateGamePage';
 import GameDetailPage from './pages/GameDetailPage';
 import PlayersPage from './pages/PlayersPage';
 import PlayerDetailPage from './pages/PlayerDetailPage';
@@ -216,6 +217,7 @@ export default function App() {
               <Route path="/forgot" element={<Navigate to="/" replace />} />
               <Route path="/" element={<DashboardPage />} />
               <Route path="/games" element={<GamesPage />} />
+              <Route path="/games/new" element={<CreateGamePage />} />
               <Route path="/games/:id" element={<GameDetailPage />} />
               <Route path="/players" element={<PlayersPage />} />
               <Route path="/players/:id" element={<PlayerDetailPage />} />

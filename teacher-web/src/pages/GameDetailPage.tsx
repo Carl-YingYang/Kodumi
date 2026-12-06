@@ -6,11 +6,16 @@ import {
   ChevronLeft,
   ClipboardList,
   Copy,
+  Download,
+  FileJson,
   KeyRound,
   Pause,
   CirclePlay,
+  Pencil,
   Plus,
   RotateCcw,
+  Sparkles,
+  Trash2,
   UserMinus,
   Users,
 } from 'lucide-react';
@@ -25,13 +30,17 @@ import {
   datetimeLocalToIso,
   describeError,
   detachCourse,
+  detachCustomCourse,
+  deleteCustomCourse,
   getJoinCode,
+  getCustomCourse,
   getGame,
   isoToDatetimeLocal,
   listActiveMembers,
   listAssignments,
   listCourses,
   listGameCourses,
+  listGameCustomCourses,
   regenerateJoinCode,
   removeMember,
   revokeJoinCode,
@@ -39,7 +48,9 @@ import {
   updateGame,
 } from '../lib/api';
 import type { AssignmentPatch, GamePatch } from '../lib/api';
+import type { CustomCourseRow, GameCustomCourseRow } from '../lib/api';
 import { ConfirmDialog, Modal } from '../components/Modal';
+import CustomCourseBuilder from '../components/CustomCourseBuilder';
 import {
   AvatarTile,
   Chip,
@@ -538,6 +549,7 @@ function RosterTab({ gameId }: { gameId: string }) {
 
 function CoursesTab({ gameId }: { gameId: string }) {
   const [attached, setAttached] = useState<GameCourseRow[]>([]);
+  const [customAttached, setCustomAttached] = useState<GameCustomCourseRow[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -546,6 +558,11 @@ function CoursesTab({ gameId }: { gameId: string }) {
   const [busyDetach, setBusyDetach] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
+  const [builderOpen, setBuilderOpen] = useState(false);
+  const [editCustomId, setEditCustomId] = useState<string | null>(null);
+  const [confirmDetachCustom, setConfirmDetachCustom] = useState<GameCustomCourseRow | null>(null);
+  const [confirmDeleteCustom, setConfirmDeleteCustom] = useState<GameCustomCourseRow | null>(null);
+  const [busyCustom, setBusyCustom] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -553,13 +570,15 @@ function CoursesTab({ gameId }: { gameId: string }) {
       try {
         setLoading(true);
         setError(null);
-        const [attachedRows, courseRows] = await Promise.all([
+        const [attachedRows, courseRows, customRows] = await Promise.all([
           listGameCourses(gameId),
           listCourses(),
+          listGameCustomCourses(gameId),
         ]);
         if (cancelled) return;
         setAttached(attachedRows);
         setCourses(courseRows);
+        setCustomAttached(customRows);
       } catch (err) {
         if (!cancelled) setError(describeError(err));
       } finally {
@@ -603,12 +622,68 @@ function CoursesTab({ gameId }: { gameId: string }) {
     }
   }
 
+  async function detachCustom(custom: GameCustomCourseRow) {
+    setBusyCustom(true);
+    setActionError(null);
+    try {
+      await detachCustomCourse(gameId, custom.custom_course_id);
+      setConfirmDetachCustom(null);
+      setReloadTick((t) => t + 1);
+    } catch (err) {
+      setActionError(describeError(err));
+    } finally {
+      setBusyCustom(false);
+    }
+  }
+
+  async function deleteCustom(custom: GameCustomCourseRow) {
+    setBusyCustom(true);
+    setActionError(null);
+    try {
+      await deleteCustomCourse(custom.custom_course_id);
+      setConfirmDeleteCustom(null);
+      setReloadTick((t) => t + 1);
+    } catch (err) {
+      setConfirmDeleteCustom(null);
+      const coded = err as Error & { code?: string };
+      if (coded.code === 'course_has_player_progress') {
+        setActionError(
+          'Players already have progress in this course, so deleting it is blocked. Remove it from this Game instead - that keeps the learning content.',
+        );
+      } else {
+        setActionError(describeError(err));
+      }
+    } finally {
+      setBusyCustom(false);
+    }
+  }
+
+  /** Export one attached custom course's JSON as a downloadable file. */
+  async function exportCustom(custom: GameCustomCourseRow) {
+    setActionError(null);
+    try {
+      const row: CustomCourseRow = await getCustomCourse(custom.custom_course_id);
+      const blob = new Blob([JSON.stringify(row.content, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      const safeName = row.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'custom-course';
+      anchor.href = url;
+      anchor.download = `${safeName}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setActionError(describeError(err));
+    }
+  }
+
   return (
     <NeoCard>
       <SectionTitle
         title="Courses"
         subtitle="Courses attached to this Game. Players see exactly these worlds."
-        right={<Chip label={`${attached.length} attached`} icon={BookOpen} bg="surface" />}
+        right={<Chip label={`${attached.length + customAttached.length} attached`} icon={BookOpen} bg="surface" />}
       />
 
       {actionError ? <ErrorState message={actionError} /> : null}
@@ -617,10 +692,12 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
       {!loading && !error ? (
         <>
-          <div className="meta-row" style={{ marginTop: 12 }}>
+          {/* ---- Kodumi catalog courses ---- */}
+          <h3 style={{ marginTop: 8 }}>Kodumi catalog courses</h3>
+          <div className="meta-row" style={{ marginTop: 8 }}>
             {attached.length === 0 ? (
               <span className="faint" style={{ fontSize: 13 }}>
-                No courses attached yet.
+                No catalog courses attached yet.
               </span>
             ) : (
               attached.map((row) => (
@@ -640,7 +717,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
             )}
           </div>
 
-          <div className="filters-row" style={{ marginTop: 16 }}>
+          <div className="filters-row" style={{ marginTop: 12 }}>
             <span>
               <select
                 value={attachId}
@@ -669,11 +746,141 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
           {candidates.length === 0 ? (
             <p className="faint" style={{ fontSize: 12.5, marginTop: 10 }}>
-              Every available course is already part of this Game (planned courses cannot be
+              Every available catalog course is already part of this Game (planned courses cannot be
               attached yet).
             </p>
           ) : null}
+
+          {/* ---- Game Master custom courses ---- */}
+          <h3 style={{ marginTop: 20 }}>Your custom courses</h3>
+          <p className="faint" style={{ fontSize: 12.5, marginTop: 4 }}>
+            JSON learning content you created with the course builder. Removing one from this Game
+            keeps the content; deleting is only possible while no Player progress exists.
+          </p>
+
+          <div className="meta-row" style={{ marginTop: 8 }}>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilderOpen(true)}>
+              <Sparkles size={14} aria-hidden="true" />
+              Create custom course
+            </button>
+          </div>
+
+          {customAttached.length === 0 ? (
+            <p className="faint" style={{ fontSize: 13, marginTop: 10 }}>
+              No custom courses attached to this Game yet.
+            </p>
+          ) : (
+            <div className="custom-course-list">
+              {customAttached.map((row) => {
+                const meta = row.custom_course;
+                return (
+                  <div key={row.custom_course_id} className="neo-card custom-course-item">
+                    <div className="custom-course-head">
+                      <span className="course-icon" style={{ width: 38, height: 38, borderRadius: 12 }}>
+                        <FileJson size={17} aria-hidden="true" />
+                      </span>
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <strong style={{ display: 'block', overflowWrap: 'anywhere' }}>
+                          {meta?.title ?? 'Custom course'}
+                        </strong>
+                        <span className="faint" style={{ fontSize: 12 }}>
+                          {meta?.lesson_count ?? 0} lesson{meta?.lesson_count === 1 ? '' : 's'}
+                          {meta ? ` - updated ${formatDate(meta.updated_at)}` : ''}
+                        </span>
+                      </div>
+                      <Chip label="Custom" bg="surface" />
+                    </div>
+                    <div className="meta-row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setEditCustomId(row.custom_course_id)}
+                        aria-label={`Edit ${meta?.title ?? 'custom course'}`}
+                      >
+                        <Pencil size={14} aria-hidden="true" />
+                        Edit JSON
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => exportCustom(row)}
+                        aria-label={`Export ${meta?.title ?? 'custom course'} as JSON`}
+                      >
+                        <Download size={14} aria-hidden="true" />
+                        Export
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setConfirmDetachCustom(row)}
+                        disabled={busyCustom}
+                        aria-label={`Remove ${meta?.title ?? 'custom course'} from this Game`}
+                      >
+                        Remove from Game
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-danger btn-sm"
+                        onClick={() => setConfirmDeleteCustom(row)}
+                        disabled={busyCustom}
+                        aria-label={`Delete ${meta?.title ?? 'custom course'} permanently`}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </>
+      ) : null}
+
+      {builderOpen ? (
+        <CustomCourseBuilder
+          gameId={gameId}
+          onClose={() => setBuilderOpen(false)}
+          onSaved={() => {
+            setBuilderOpen(false);
+            setReloadTick((t) => t + 1);
+          }}
+        />
+      ) : null}
+
+      {editCustomId ? (
+        <CustomCourseBuilder
+          courseId={editCustomId}
+          gameId={gameId}
+          onClose={() => setEditCustomId(null)}
+          onSaved={() => {
+            setEditCustomId(null);
+            setReloadTick((t) => t + 1);
+          }}
+        />
+      ) : null}
+
+      {confirmDetachCustom ? (
+        <ConfirmDialog
+          title="Remove this custom course from the Game?"
+          message="Players will no longer see it in this Game. The course content itself is kept - you can attach it again or edit it later."
+          confirmLabel="Remove from Game"
+          busy={busyCustom}
+          onConfirm={() => confirmDetachCustom && detachCustom(confirmDetachCustom)}
+          onCancel={() => setConfirmDetachCustom(null)}
+        />
+      ) : null}
+
+      {confirmDeleteCustom ? (
+        <ConfirmDialog
+          title="Delete this custom course permanently?"
+          message="The JSON content will be permanently removed. This is refused while Players still have progress in the course - remove it from the Game instead."
+          confirmLabel="Delete permanently"
+          danger
+          busy={busyCustom}
+          onConfirm={() => confirmDeleteCustom && deleteCustom(confirmDeleteCustom)}
+          onCancel={() => setConfirmDeleteCustom(null)}
+        />
       ) : null}
     </NeoCard>
   );
@@ -688,16 +895,18 @@ const TARGET_OPTIONS: TargetType[] = ['lesson', 'module_exam', 'course_exam'];
 function CreateAssignmentForm({
   gameId,
   attached,
+  customAttached,
   onClose,
   onCreated,
 }: {
   gameId: string;
   attached: GameCourseRow[];
+  customAttached: GameCustomCourseRow[];
   onClose: () => void;
   onCreated: () => void;
 }) {
   const [title, setTitle] = useState('');
-  const [courseId, setCourseId] = useState(attached.length === 1 ? attached[0].course_id : '');
+  const [courseId, setCourseId] = useState('');
   const [targetType, setTargetType] = useState<TargetType>('lesson');
   const [targetId, setTargetId] = useState('');
   const [instructions, setInstructions] = useState('');
@@ -705,6 +914,63 @@ function CreateAssignmentForm({
   const [dueAt, setDueAt] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // Custom course content for the target picker (fetched when a custom
+  // course is selected; ids must match what the Player app stores so the
+  // completion trigger can match attempts).
+  const [customDoc, setCustomDoc] = useState<{
+    modules: { id: string; title: string; lessons: string[] }[];
+    lessons: { id: string; title: string; moduleId: string }[];
+    hasCourseExam: boolean;
+  } | null>(null);
+  const [customLoading, setCustomLoading] = useState(false);
+
+  const selectedCustom = customAttached.find((row) => row.custom_course_id === courseId);
+  const isCustomCourse = Boolean(selectedCustom);
+
+  useEffect(() => {
+    if (!selectedCustom) {
+      setCustomDoc(null);
+      return;
+    }
+    let cancelled = false;
+    setCustomLoading(true);
+    getCustomCourse(selectedCustom.custom_course_id)
+      .then((row) => {
+        if (cancelled) return;
+        const content = row.content as {
+          modules?: { id: string; title: string; lessons?: string[] }[];
+          lessons?: { id: string; title: string; moduleId: string }[];
+          courseExam?: unknown;
+        };
+        setCustomDoc({
+          modules: (content.modules ?? []).map((mod) => ({
+            id: mod.id,
+            title: mod.title,
+            lessons: mod.lessons ?? [],
+          })),
+          lessons: (content.lessons ?? []).map((lesson) => ({
+            id: lesson.id,
+            title: lesson.title,
+            moduleId: lesson.moduleId,
+          })),
+          hasCourseExam: Boolean(content.courseExam),
+        });
+        setTargetId('');
+      })
+      .catch((err) => {
+        if (!cancelled) setError(describeError(err));
+      })
+      .finally(() => {
+        if (!cancelled) setCustomLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCustom]);
+
+  const customLessonsForModule = (moduleId: string) =>
+    (customDoc?.lessons ?? []).filter((lesson) => lesson.moduleId === moduleId);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -718,7 +984,7 @@ function CreateAssignmentForm({
       return;
     }
     if (!targetId.trim()) {
-      setError('Enter the exact lesson or exam id.');
+      setError(isCustomCourse ? 'Pick the lesson or exam Players should complete.' : 'Enter the exact lesson or exam id.');
       return;
     }
     setBusy(true);
@@ -755,22 +1021,38 @@ function CreateAssignmentForm({
             placeholder="e.g. Loops practice run"
           />
         </div>
-        <div className="form-field">
+        <div className="form-field form-span-2">
           <label htmlFor="assignment-course">Course</label>
           <select
             id="assignment-course"
             value={courseId}
-            onChange={(e) => setCourseId(e.target.value)}
-            disabled={attached.length === 0}
+            onChange={(e) => {
+              setCourseId(e.target.value);
+              setTargetId('');
+            }}
+            disabled={attached.length === 0 && customAttached.length === 0}
           >
             <option value="">Choose a course</option>
-            {attached.map((row) => (
-              <option key={row.course_id} value={row.course_id}>
-                {row.course?.title ?? row.course_id}
-              </option>
-            ))}
+            {attached.length > 0 ? (
+              <optgroup label="Kodumi catalog">
+                {attached.map((row) => (
+                  <option key={row.course_id} value={row.course_id}>
+                    {row.course?.title ?? row.course_id}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
+            {customAttached.length > 0 ? (
+              <optgroup label="Your custom courses">
+                {customAttached.map((row) => (
+                  <option key={row.custom_course_id} value={row.custom_course_id}>
+                    {row.custom_course?.title ?? row.custom_course_id}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
           </select>
-          {attached.length === 0 ? (
+          {attached.length === 0 && customAttached.length === 0 ? (
             <span className="helper">Attach a course first (Courses tab).</span>
           ) : null}
         </div>
@@ -779,7 +1061,10 @@ function CreateAssignmentForm({
           <select
             id="assignment-target-type"
             value={targetType}
-            onChange={(e) => setTargetType(e.target.value as TargetType)}
+            onChange={(e) => {
+              setTargetType(e.target.value as TargetType);
+              setTargetId('');
+            }}
           >
             {TARGET_OPTIONS.map((option) => (
               <option key={option} value={option}>
@@ -789,16 +1074,61 @@ function CreateAssignmentForm({
           </select>
         </div>
         <div className="form-field form-span-2">
-          <label htmlFor="assignment-target-id">Target id</label>
-          <input
-            id="assignment-target-id"
-            type="text"
-            required
-            value={targetId}
-            onChange={(e) => setTargetId(e.target.value)}
-            placeholder="py-l03"
-          />
-          <span className="helper">Exact lesson id e.g. py-l03 or exam id.</span>
+          <label htmlFor="assignment-target-id">Target</label>
+          {isCustomCourse ? (
+            customLoading ? (
+              <span className="helper">Loading the course outline...</span>
+            ) : (
+              <select
+                id="assignment-target-id"
+                value={targetId}
+                onChange={(e) => setTargetId(e.target.value)}
+              >
+                <option value="">
+                  {targetType === 'lesson'
+                    ? 'Choose a lesson'
+                    : targetType === 'module_exam'
+                      ? 'Choose a module exam'
+                      : 'The course exam'}
+                </option>
+                {targetType === 'lesson'
+                  ? customDoc?.modules.map((mod) => (
+                      <optgroup key={mod.id} label={mod.title || mod.id}>
+                        {customLessonsForModule(mod.id).map((lesson) => (
+                          <option key={lesson.id} value={lesson.id}>
+                            {lesson.title || lesson.id}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))
+                  : null}
+                {targetType === 'module_exam'
+                  ? customDoc?.modules.map((mod) => (
+                      <option key={mod.id} value={`module:${courseId}:${mod.id}`}>
+                        {mod.title || mod.id} exam
+                      </option>
+                    ))
+                  : null}
+                {targetType === 'course_exam' && customDoc?.hasCourseExam ? (
+                  <option value={`course:${courseId}`}>Course exam</option>
+                ) : null}
+              </select>
+            )
+          ) : (
+            <input
+              id="assignment-target-id"
+              type="text"
+              required
+              value={targetId}
+              onChange={(e) => setTargetId(e.target.value)}
+              placeholder="py-l03"
+            />
+          )}
+          <span className="helper">
+            {isCustomCourse
+              ? 'Targets are picked from the course content so the Player app records completion automatically.'
+              : 'Exact lesson id e.g. py-l03 or exam id (module:{course}:{moduleId} or course:{course}).'}
+          </span>
         </div>
         <div className="form-field form-span-2">
           <label htmlFor="assignment-instructions">Instructions</label>
@@ -852,6 +1182,7 @@ function CreateAssignmentForm({
 function AssignmentsTab({ gameId }: { gameId: string }) {
   const [assignments, setAssignments] = useState<AssignmentWithGame[]>([]);
   const [attached, setAttached] = useState<GameCourseRow[]>([]);
+  const [customAttached, setCustomAttached] = useState<GameCustomCourseRow[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [completedCounts, setCompletedCounts] = useState<Map<string, number>>(new Map());
   const [loading, setLoading] = useState(true);
@@ -869,16 +1200,18 @@ function AssignmentsTab({ gameId }: { gameId: string }) {
       try {
         setLoading(true);
         setError(null);
-        const [rows, courseRows, allCourses] = await Promise.all([
+        const [rows, courseRows, allCourses, customRows] = await Promise.all([
           listAssignments(gameId),
           listGameCourses(gameId),
           listCourses(),
+          listGameCustomCourses(gameId),
         ]);
         const counts = await countCompletedByAssignment(rows.map((row) => row.id));
         if (cancelled) return;
         setAssignments(rows);
         setAttached(courseRows);
         setCourses(allCourses);
+        setCustomAttached(customRows);
         setCompletedCounts(counts);
       } catch (err) {
         if (!cancelled) setError(describeError(err));
@@ -893,7 +1226,9 @@ function AssignmentsTab({ gameId }: { gameId: string }) {
   }, [gameId, reloadTick]);
 
   const courseTitleFor = (courseId: string) =>
-    courses.find((course) => course.id === courseId)?.title ?? courseId;
+    courses.find((course) => course.id === courseId)?.title ??
+    customAttached.find((row) => row.custom_course_id === courseId)?.custom_course?.title ??
+    courseId;
 
   async function patchAssignment(assignmentId: string, patch: AssignmentPatch) {
     setBusyId(assignmentId);
@@ -1044,6 +1379,7 @@ function AssignmentsTab({ gameId }: { gameId: string }) {
         <CreateAssignmentForm
           gameId={gameId}
           attached={attached}
+          customAttached={customAttached}
           onClose={() => setShowCreate(false)}
           onCreated={() => setReloadTick((t) => t + 1)}
         />

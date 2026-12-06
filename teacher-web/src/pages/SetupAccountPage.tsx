@@ -12,9 +12,6 @@ type Props = {
 type CompletionError =
   | 'no_pending_registration'
   | 'registration_expired'
-  | 'invite_expired'
-  | 'invite_exhausted'
-  | 'bootstrap_closed'
   | 'email_not_verified'
   | 'not_authenticated'
   | 'server_error';
@@ -24,12 +21,6 @@ const COMPLETION_ERROR_MESSAGES: Record<CompletionError, string> = {
     'This setup link has already been used or is not linked to a pending Game Master registration. If your account is already set up, just sign in.',
   registration_expired:
     'This registration has expired. Register again on the sign-up page and open the newest setup link from your inbox.',
-  invite_expired:
-    'The invite behind this registration has expired. Ask an existing Game Master for a fresh invite and register again.',
-  invite_exhausted:
-    'The invite behind this registration has already been used up. Ask an existing Game Master for a fresh invite and register again.',
-  bootstrap_closed:
-    'The first Game Master slot has already been claimed while this registration was pending. Ask an existing Game Master for an invite instead.',
   email_not_verified:
     'Your email is not verified yet. Open the verification link from your inbox, then return here.',
   not_authenticated:
@@ -49,10 +40,12 @@ function passwordProblem(password: string): string | null {
 }
 
 /**
- * Game Master password setup page - the verification callback of the
- * invitation flow. The invitation email link lands here (via the Supabase
- * Auth verify endpoint) and supabase-js (detectSessionInUrl) turns it into
- * a session, so the password form renders whenever a session exists -
+ * Game Master password setup page - the verification callback of the open
+ * registration flow. Both verification email types land here (via the
+ * Supabase Auth verify endpoint): the invitation email for brand-new
+ * accounts and the ownership magic-link email for existing Player accounts
+ * upgrading to Game Master. supabase-js (detectSessionInUrl) turns the link
+ * into a session, so the password form renders whenever a session exists -
  * including sessions created right now by the link. Without any session the
  * page shows a clear "link not active" state instead of a dead form.
  *

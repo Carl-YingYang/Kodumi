@@ -186,3 +186,62 @@ export const V3_STATEMENTS = [
   // Cloud sync bookkeeping (user-visible timestamps live in settings too).
   `INSERT OR IGNORE INTO settings (key, value) VALUES ('last_sync_at', '')`,
 ];
+
+// ---------------------------------------------------------------------------
+// Version 4: Game Master custom courses.
+//   1. completed_lessons / completed_questions get course-scoped primary keys
+//      ((course_id, lesson_id) / (course_id, question_id)). Bundled catalog
+//      courses already use unique lesson/question ids, but custom JSON
+//      courses authored by different Game Masters legitimately reuse ids
+//      like "lesson-1" - with the old single-column primary keys two custom
+//      courses would overwrite each other's progress. The rebuild copies
+//      every existing row verbatim (nothing is dropped or reset).
+//   2. custom_courses_cache stores fetched Game Master custom course JSON so
+//      previously synchronized content stays playable offline.
+// ---------------------------------------------------------------------------
+export const V4_STATEMENTS = [
+  // -- completed_lessons: rebuild with composite primary key
+  `CREATE TABLE completed_lessons_v4 (
+      lesson_id TEXT NOT NULL,
+      module_id TEXT NOT NULL,
+      course_id TEXT NOT NULL DEFAULT '',
+      xp_earned INTEGER NOT NULL DEFAULT 0,
+      correct_count INTEGER NOT NULL DEFAULT 0,
+      total_questions INTEGER NOT NULL DEFAULT 0,
+      completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (course_id, lesson_id)
+    )`,
+  `INSERT OR IGNORE INTO completed_lessons_v4
+      (lesson_id, module_id, course_id, xp_earned, correct_count, total_questions, completed_at)
+    SELECT lesson_id, module_id, COALESCE(NULLIF(course_id, ''), 'python-foundations'),
+           xp_earned, correct_count, total_questions, completed_at
+    FROM completed_lessons`,
+  `DROP TABLE completed_lessons`,
+  `ALTER TABLE completed_lessons_v4 RENAME TO completed_lessons`,
+  `CREATE INDEX IF NOT EXISTS completed_lessons_course_idx ON completed_lessons (course_id)`,
+
+  // -- completed_questions: rebuild with composite primary key
+  `CREATE TABLE completed_questions_v4 (
+      question_id TEXT NOT NULL,
+      lesson_id TEXT NOT NULL,
+      course_id TEXT NOT NULL DEFAULT '',
+      completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (course_id, question_id)
+    )`,
+  `INSERT OR IGNORE INTO completed_questions_v4
+      (question_id, lesson_id, course_id, completed_at)
+    SELECT question_id, lesson_id, COALESCE(NULLIF(course_id, ''), 'python-foundations'), completed_at
+    FROM completed_questions`,
+  `DROP TABLE completed_questions`,
+  `ALTER TABLE completed_questions_v4 RENAME TO completed_questions`,
+  `CREATE INDEX IF NOT EXISTS completed_questions_course_idx ON completed_questions (course_id)`,
+
+  // -- offline cache for Game Master custom course content
+  `CREATE TABLE IF NOT EXISTS custom_courses_cache (
+      course_id TEXT PRIMARY KEY,
+      title TEXT NOT NULL DEFAULT '',
+      content TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT '',
+      fetched_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`,
+];

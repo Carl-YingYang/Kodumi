@@ -304,7 +304,7 @@ export default function AccountPage({ session }: Props) {
           <NeoCard>
             <SectionTitle
               title="Game Master invites"
-              subtitle="Invite codes let additional Game Masters register. Bound emails keep the code single-invite."
+              subtitle="Registration is open, so codes are optional now - they still work for invited colleagues. Bound emails keep the code single-invite."
               right={<Chip label={`${invites.length} invite${invites.length === 1 ? '' : 's'}`} icon={Ticket} bg="surface" />}
             />
             <div className="form-grid" style={{ marginTop: 12 }}>

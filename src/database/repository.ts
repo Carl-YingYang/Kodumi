@@ -282,9 +282,11 @@ export async function markLessonCompleted(
   const db = getDb();
   let isNew = false;
   await db.withTransactionAsync(async () => {
+    // Course-scoped: custom courses from different Game Masters can reuse
+    // ids like "lesson-1" - completion is tracked per course.
     const existing = await db.getFirstAsync<{ lesson_id: string }>(
-      "SELECT lesson_id FROM completed_lessons WHERE lesson_id = ?",
-      [lessonId],
+      "SELECT lesson_id FROM completed_lessons WHERE lesson_id = ? AND course_id = ?",
+      [lessonId, courseId],
     );
     if (existing) return;
     isNew = true;
@@ -1007,4 +1009,61 @@ export async function getExamAttemptById(attemptId: number) {
      FROM exam_attempts WHERE id = ?`,
     [attemptId],
   );
+}
+
+// ---------------------------------------------------------------------------
+// Game Master custom course offline cache
+// ---------------------------------------------------------------------------
+
+export interface CachedCustomCourse {
+  courseId: string;
+  title: string;
+  content: unknown;
+  updatedAt: string;
+}
+
+/** Caches a fetched custom course so it stays playable offline. */
+export async function cacheCustomCourse(
+  courseId: string,
+  title: string,
+  content: unknown,
+  updatedAt: string,
+): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    `INSERT INTO custom_courses_cache (course_id, title, content, updated_at, fetched_at)
+     VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+     ON CONFLICT (course_id) DO UPDATE SET
+       title = excluded.title,
+       content = excluded.content,
+       updated_at = excluded.updated_at,
+       fetched_at = CURRENT_TIMESTAMP`,
+    [courseId, title, JSON.stringify(content), updatedAt],
+  );
+}
+
+/** Reads a cached custom course (undefined when never fetched). */
+export async function getCachedCustomCourse(courseId: string): Promise<CachedCustomCourse | undefined> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ course_id: string; title: string; content: string; updated_at: string }>(
+    'SELECT course_id, title, content, updated_at FROM custom_courses_cache WHERE course_id = ?',
+    [courseId],
+  );
+  if (!row) return undefined;
+  let content: unknown = null;
+  try {
+    content = JSON.parse(row.content);
+  } catch {
+    return undefined;
+  }
+  return { courseId: row.course_id, title: row.title, content, updatedAt: row.updated_at };
+}
+
+/** Cached titles only (no content) for friendly course-name fallbacks. */
+export async function getCachedCustomCourseTitles(): Promise<Map<string, string>> {
+  const db = getDb();
+  const rows = await db.getAllAsync<{ course_id: string; title: string }>(
+    'SELECT course_id, title FROM custom_courses_cache',
+  );
+  return new Map(rows.map((row) => [row.course_id, row.title]));
 }

@@ -1,4 +1,4 @@
-import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS } from './schema';
+import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS, V4_STATEMENTS } from './schema';
 
 export interface Migration {
   version: number;
@@ -19,6 +19,9 @@ export interface Migration {
  * v3: cloud sync groundwork - stable client event ids on lesson/exam attempts
  *     (idempotency keys) and the durable sync_outbox queue. Existing progress
  *     rows are untouched; new columns stay NULL until an attempt is submitted.
+ * v4: Game Master custom courses - course-scoped primary keys on completed
+ *     lessons/questions (rebuild, every row preserved) and the offline
+ *     custom_courses_cache table.
  */
 export const MIGRATIONS: Migration[] = [
   {
@@ -41,6 +44,10 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 3,
     statements: V3_STATEMENTS,
+  },
+  {
+    version: 4,
+    statements: V4_STATEMENTS,
   },
 ];
 

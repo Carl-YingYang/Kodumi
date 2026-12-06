@@ -1,12 +1,12 @@
 # Kodumi Game Master Dashboard
 
 Independent React + Vite web control center for the Kodumi learning world:
-student roster, per-student lesson progress, wrong-answer hotspots and exam
-results. The people managing classrooms are **Game Masters** in the Kodumi
-product experience - that is the visible identity across the UI, login copy,
-navigation and notifications. (Internal database identifiers keep the legacy
-`teacher` role value for backward compatibility; see the terminology note
-below.)
+Games, rosters, join codes, assignments, custom learning content and per-player
+progress analytics. The people managing classrooms are **Game Masters** in the
+Kodumi product experience - that is the visible identity across the UI, login
+copy, navigation and notifications. (Internal database identifiers keep the
+legacy `teacher` role value for backward compatibility; see the terminology
+note below.)
 
 The dashboard is the web-based counterpart of the Student Mobile App and uses
 the app's actual design system: neo-brutalism (2.5px ink outlines, hard offset
@@ -24,11 +24,42 @@ with it.
 | Route | Purpose |
 | --- | --- |
 | `/login` | "Welcome, Game Master" sign-in with fail-closed role verification |
-| `/` | Overview: totals, average accuracy, course performance, recent student activity, recent exam results |
-| `/students` | Game roster: server-side name search, pagination, per-student activity |
-| `/students/:id` | Player profile: course activity, accuracy, mistake hotspots, exam performance |
-| `/courses` | Course worlds in the Student App card style (accent, difficulty, language, lessons, availability) |
-| `/account` | Game Master Account: identity, appearance (light/dark/system), session facts, sign out |
+| `/signup` | OPEN Game Master registration (display name + email only; a real verification email is sent - no access codes) |
+| `/setup` | Verification callback: password setup; grants the trusted role server-side for verified accounts |
+| `/forgot`, `/reset` | Password recovery |
+| `/` | Overview: totals, average accuracy, course performance, recent player activity, recent exam results |
+| `/games` | Games list with rosters, statuses and attached courses |
+| `/games/new` | Multi-step Create Game wizard: basic info + learning content (Kodumi catalog courses, custom JSON courses, or both) |
+| `/games/:id` | Game detail: Overview, Roster, Courses (catalog + custom course management), Assignments, Join Code, Settings |
+| `/players` | Player roster: server-side name search, pagination, per-player activity |
+| `/players/:id` | Player profile: course activity, accuracy, mistake hotspots, exam performance |
+| `/courses` | Course catalog card view (read-only metadata; custom courses live inside their Games) |
+| `/assignments` | Cross-game assignment overview |
+| `/account` | Game Master Account: identity, optional invite codes, appearance (light/dark/system), session facts, sign out |
+
+## Custom course builder
+
+Game Masters create their own learning content with the JSON-based custom
+course system (schemaVersion "1.0", shaped after the Player app's bundled
+course model):
+
+- **Guided editor**: course meta, modules, lessons, code snippets and the
+  common question types (multiple choice family, complete-the-code,
+  arrange-the-code) - no JSON knowledge required.
+- **JSON editor**: full control for advanced content (all 12 question types,
+  module/course exams), with a downloadable template, a working example,
+  `.json` import/export, formatting and instant validation.
+- **Preview**: human-readable outline before saving.
+- Validation runs in the browser AND again on the trusted backend
+  (`save-custom-course` Edge Function) before anything is persisted; unsafe
+  content (scripts, event handlers, javascript: URLs) is rejected with clear
+  messages.
+- The Course detail's Courses tab distinguishes "Kodumi catalog courses" from
+  "Your custom courses" (edit JSON, export, remove from Game, delete with a
+  Player-progress-safe policy).
+
+See `src/lib/customCourseSchema.ts` for the exact schema and the mirrored
+server validator in `supabase/functions/save-custom-course/validator.ts`.
 
 ## Setup
 
@@ -57,7 +88,7 @@ Security.
 Every number on the dashboard comes from real Supabase rows. Cards render
 honest empty states instead of placeholder statistics when no data exists.
 Accuracy aggregates cover submitted runs only; roster counts are exact
-(`count` queries); XP/time on a student profile reflect the recent runs kept
+(`count` queries); XP/time on a player profile reflect the recent runs kept
 in the cloud (up to 50) and are labeled as such.
 
 ## Terminology note (Game Master vs. legacy `teacher`)
@@ -72,12 +103,18 @@ in the cloud (up to 50) and are labeled as such.
 
 ## Security
 
-- Email/password sign-in via Supabase Auth; no self-registration in the web
-  app. Game Master accounts are provisioned by the project owner.
+- OPEN self-registration with mandatory email verification through the
+  register-game-master Edge Function; the trusted Game Master role is granted
+  only by the complete-game-master-setup function for a verified email with a
+  pending registration. Client-side role manipulation is impossible
+  (`profiles.role` is protected by triggers + column grants).
 - After sign-in the app verifies the caller's profile role (fail closed):
   anything other than the internal Game Master role is signed out immediately.
 - Backend authorization stays with RLS (`is_teacher()` policies) - a UI check
   is convenience, not the security boundary.
+- Custom course content is written ONLY through the save-custom-course Edge
+  Function (validated server-side); `custom_courses` rows are read-only for
+  browser clients via RLS.
 - Only the publishable anon key is used in the browser; service role keys
   live exclusively in Edge Function secrets.
 

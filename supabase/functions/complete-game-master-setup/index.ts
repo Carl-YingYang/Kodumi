@@ -1,26 +1,26 @@
 // Kodumi backend - Edge Function: complete-game-master-setup
 //
-// Final step of the Game Master email verification lifecycle. The web
-// dashboard /setup page calls this AFTER the Game Master:
-//   1. opened the invitation email link (email verified by Supabase Auth),
+// Final step of the Game Master email verification lifecycle (open
+// registration - no bootstrap or invite codes). The web dashboard /setup page
+// calls this AFTER the Game Master:
+//   1. opened the verification email link (invitation email for brand-new
+//      accounts, magic-link ownership email for existing Player accounts),
 //   2. got a session from the verification redirect,
 //   3. set their password with supabase.auth.updateUser({ password }).
 //
-// This function is the ONLY place that grants the trusted 'teacher' role in
-// the invitation flow. It re-checks, through the admin API, that the caller
-// is a real, VERIFIED auth user with a pending game_master_registrations row
-// (created by register-game-master), then:
-//   - bootstrap mode: refuses if any Game Master already exists (the
-//     bootstrap slot closes exactly when the first Game Master completes),
-//   - invite mode: re-validates the invite (exists, unexpired, uses left,
-//     email binding) and consumes one use,
+// This function is the ONLY place that grants the trusted 'teacher' role. It
+// re-checks, through the admin API, that the caller is a real, VERIFIED auth
+// user with a pending game_master_registrations row (created by
+// register-game-master), then:
+//   - refuses expired registrations (register again to receive a fresh email),
 //   - promotes the caller's profile to 'teacher',
-//   - marks the registration row completed.
+//   - marks the registration row completed (idempotent: after completion the
+//     pending row no longer matches, so a retry can never re-promote).
 //
-// A Player account (or any random authenticated user) has no pending
-// registration row and is rejected. An expired/abandoned registration is
-// refused; the Game Master simply registers again (re-invite) - the
-// bootstrap code stays available until a verified Game Master completes.
+// A Player account (or any random authenticated user) with no pending
+// registration row is rejected - client-side role manipulation is impossible
+// because profiles.role only changes here (service role) and the
+// protect_profiles_role trigger blocks every other writer.
 //
 // Deploy:
 //   supabase functions deploy complete-game-master-setup
@@ -34,7 +34,6 @@
 //   200 { status: 'ok' }
 //   4xx/5xx { error: 'not_authenticated' | 'email_not_verified' |
 //              'no_pending_registration' | 'registration_expired' |
-//              'invite_expired' | 'invite_exhausted' | 'bootstrap_closed' |
 //              'server_error' }
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
@@ -117,7 +116,7 @@ Deno.serve(async (req: Request) => {
   // ---- pending registration created by register-game-master --------------
   const { data: registration } = await admin
     .from('game_master_registrations')
-    .select('id, mode, email, invite_id, expires_at')
+    .select('id, mode, email, expires_at')
     .eq('user_id', user.id)
     .eq('status', 'invited')
     .maybeSingle();
@@ -129,43 +128,10 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'no_pending_registration' }, 404, cors);
   }
   if (new Date(registration.expires_at as string).getTime() < Date.now()) {
+    // Safe recovery: the person simply registers again on the dashboard and
+    // receives a fresh verification email (the row is refreshed, never
+    // consumed by an abandoned attempt).
     return json({ error: 'registration_expired' }, 410, cors);
-  }
-
-  // ---- mode-specific trusted checks --------------------------------------
-  let inviteRow: { id: string; use_count: number; max_uses: number } | null = null;
-
-  if (registration.mode === 'bootstrap') {
-    const { count: teacherCount } = await admin
-      .from('profiles')
-      .select('id', { count: 'exact', head: true })
-      .eq('role', 'teacher');
-    if ((teacherCount ?? 0) > 0) {
-      // Only the first, fully provisioned Game Master completes bootstrap.
-      return json({ error: 'bootstrap_closed' }, 403, cors);
-    }
-  } else if (registration.mode === 'invite') {
-    if (!registration.invite_id) {
-      return json({ error: 'no_pending_registration' }, 404, cors);
-    }
-    const { data: invite } = await admin
-      .from('game_master_invites')
-      .select('id, email, max_uses, use_count, expires_at')
-      .eq('id', registration.invite_id as string)
-      .maybeSingle();
-    if (!invite) {
-      return json({ error: 'no_pending_registration' }, 404, cors);
-    }
-    if (new Date(invite.expires_at as string).getTime() < Date.now()) {
-      return json({ error: 'invite_expired' }, 410, cors);
-    }
-    if ((invite.use_count as number) >= (invite.max_uses as number)) {
-      return json({ error: 'invite_exhausted' }, 410, cors);
-    }
-    if (invite.email && (invite.email as string).trim().toLowerCase() !== email) {
-      return json({ error: 'no_pending_registration' }, 404, cors);
-    }
-    inviteRow = invite as { id: string; use_count: number; max_uses: number };
   }
 
   // ---- trusted promotion to Game Master ----------------------------------
@@ -178,18 +144,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'server_error' }, 500, cors);
   }
 
-  // ---- consume the invitation (only after full success) ------------------
-  if (inviteRow) {
-    await admin
-      .from('game_master_invites')
-      .update({
-        use_count: (inviteRow.use_count as number) + 1,
-        used_by: user.id,
-        used_at: new Date().toISOString(),
-      })
-      .eq('id', inviteRow.id);
-  }
-
+  // ---- completion (idempotency boundary) ---------------------------------
   await admin
     .from('game_master_registrations')
     .update({ status: 'completed', completed_at: new Date().toISOString() })

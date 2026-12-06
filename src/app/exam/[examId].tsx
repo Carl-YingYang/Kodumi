@@ -29,9 +29,9 @@ import {
   parseExamId,
 } from '@/features/learning/examEngine';
 import {
-  getCourse,
   getModule,
 } from '@/features/learning/courseRegistry';
+import { useResolvedCourse } from '@/features/learning/customCourses';
 import { diagnosticEligibility, recommendedLessons } from '@/features/learning/jumpAhead';
 import {
   TOPIC_LABELS,
@@ -86,7 +86,10 @@ export default function ExamScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  const course = parsed ? getCourse(parsed.courseId) : undefined;
+  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // hydrate from the offline cache and refresh from Supabase.
+  const { course: resolvedCourse, loading: courseLoading, error: courseError } = useResolvedCourse(parsed?.courseId);
+  const course = parsed ? resolvedCourse : undefined;
   const moduleId = parsed?.moduleId;
   const kind = parsed?.kind ?? 'module';
 
@@ -343,11 +346,15 @@ export default function ExamScreen() {
     playSfx('tap');
   }, [course, result, examIdRaw, formQuestions, playSfx, setFixSession, setFixResult, setPhase]);
 
-  if (!state || !course || !parsed) {
+  if (!state) return null;
+  if (!course && courseLoading && parsed) {
+    return <LoadingView label="Loading your exam..." />;
+  }
+  if (!course || !parsed) {
     return (
       <View style={[styles.root, styles.center]}>
         <NeoCard>
-          <Text style={styles.errorTitle}>Exam not found</Text>
+          <Text style={styles.errorTitle}>{courseError ?? 'Exam not found'}</Text>
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>

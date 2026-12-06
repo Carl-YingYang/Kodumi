@@ -1611,10 +1611,20 @@ textarea:focus {
 @media (max-width: 640px) {
   .modal-overlay {
     padding: 10px;
+    /* Keep dialog content reachable above mobile keyboards and safe areas. */
+    align-items: flex-start;
   }
 
   .modal-card {
-    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    margin-top: auto;
+    margin-bottom: auto;
+    max-width: 100%;
+  }
+
+  .modal-actions .btn {
+    flex: 1;
+    min-height: 44px;
   }
 }
 
@@ -1979,5 +1989,349 @@ textarea:focus {
   .assignment-head {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+/* ==========================================================================
+   Custom course builder (guided / JSON / preview) + Create Game wizard
+   ========================================================================== */
+
+.builder-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px;
+  z-index: 90;
+  overflow-y: auto;
+}
+
+.builder-card {
+  width: min(860px, 100%);
+  max-height: calc(100dvh - 48px);
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.builder-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.builder-body {
+  margin-top: 12px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-right: 2px;
+}
+
+.builder-actions {
+  border-top: 2px solid var(--outline);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.builder-guided {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.builder-fieldset {
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  padding: 12px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.builder-fieldset legend {
+  font-weight: 800;
+  padding: 0 8px;
+  background: var(--surface);
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  box-shadow: var(--neo-shadow-2);
+}
+
+.builder-fieldset h4 {
+  margin: 6px 0 2px;
+  font-weight: 800;
+}
+
+.builder-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.builder-section-head h3,
+.builder-section-head h4 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.builder-row-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.builder-lesson {
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--bg, var(--surface));
+  padding: 8px;
+  min-width: 0;
+}
+
+.builder-lesson-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.builder-lesson-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 6px 2px;
+  min-height: 44px;
+  color: var(--ink);
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.builder-lesson-body {
+  border-top: 2px dashed var(--outline);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.builder-question {
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.builder-answer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.builder-answer-row input[type='text'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.builder-radio {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.builder-json {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.builder-toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.builder-json-textarea {
+  width: 100%;
+  min-height: 320px;
+  flex: 1;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 12px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  resize: vertical;
+  tab-size: 2;
+}
+
+.builder-errors {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  list-style: disc;
+}
+
+.builder-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.builder-preview h3 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.builder-preview-module {
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.builder-preview-module h4 {
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.builder-preview-module ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mono-input {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 12.5px;
+}
+
+.custom-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.custom-course-item {
+  padding: 12px;
+}
+
+.custom-course-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.create-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.create-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--outline);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px 14px;
+  font-weight: 800;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+  min-height: 44px;
+  box-shadow: var(--neo-shadow-2);
+}
+
+.create-step.active {
+  background: var(--mint);
+  box-shadow: var(--neo-shadow-3);
+}
+
+.create-step:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.create-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--bg, var(--surface));
+  font-size: 12px;
+  flex: none;
+}
+
+.create-step-sep {
+  align-self: center;
+  width: 14px;
+  height: 2px;
+  background: var(--outline);
+}
+
+@media (max-width: 640px) {
+  .builder-overlay {
+    padding: 0;
+  }
+
+  /* Full-viewport builder sheet on phones so the editor stays usable. */
+  .builder-card {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 14px;
+  }
+
+  .create-steps {
+    flex-direction: column;
+  }
+
+  .create-step {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .create-step-sep {
+    display: none;
+  }
+
+  .custom-course-item .meta-row {
+    align-items: stretch;
+  }
+
+  .custom-course-item .meta-row .btn {
+    width: 100%;
   }
 }

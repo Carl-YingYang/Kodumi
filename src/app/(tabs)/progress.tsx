@@ -9,6 +9,10 @@ import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme
 import { useThemeColors } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import { availableCourses, getCourse, getModule } from '@/features/learning/courseRegistry';
+import {
+  displayNameForCourse,
+  preheatCustomCourseTitles,
+} from '@/features/learning/customCourses';
 import { loadRecentActivity } from '@/database/repository';
 import { useAppState } from '@/state/AppStateProvider';
 import { RecentActivityItem } from '@/types';
@@ -46,8 +50,13 @@ export default function ProgressScreen() {
 
   useEffect(() => {
     let alive = true;
-    loadRecentActivity((courseId) => getCourse(courseId)?.title ?? courseId).then((items) => {
-      if (alive) setActivity(items);
+    // Hydrate the custom-course title cache first so recent activity rows from
+    // Game Master custom courses show friendly names instead of raw ids.
+    preheatCustomCourseTitles().then(() => {
+      if (!alive) return;
+      loadRecentActivity((courseId) => displayNameForCourse(courseId) ?? courseId).then((items) => {
+        if (alive) setActivity(items);
+      });
     });
     return () => {
       alive = false;

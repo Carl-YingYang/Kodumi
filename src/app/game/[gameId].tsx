@@ -18,6 +18,16 @@ import { getSupabaseClient } from '@/service/supabaseClient';
  * shared Supabase backend under RLS (membership-scoped).
  */
 
+interface CustomCourseSummary {
+  id: string;
+  title: string;
+  description: string;
+  language: string;
+  difficulty: string;
+  lesson_count: number;
+  updated_at: string;
+}
+
 interface GameOverview {
   id: string;
   name: string;
@@ -33,6 +43,7 @@ interface GameOverview {
     is_available: boolean;
     lesson_count: number;
   }[];
+  custom_courses?: CustomCourseSummary[];
 }
 
 interface GameAssignment {
@@ -167,6 +178,14 @@ export default function GameDetailScreen() {
     router.push({ pathname: '/exam/[examId]', params: { examId } });
   }
 
+  /** Friendly course name for quest rows (catalog or custom courses). */
+  function courseNameFor(courseId: string): string {
+    const custom = overview?.custom_courses?.find((course) => course.id === courseId);
+    if (custom) return custom.title;
+    const catalog = overview?.courses.find((course) => course.id === courseId);
+    return catalog?.title ?? courseId;
+  }
+
   async function leaveGame() {
     const supabase = getSupabaseClient();
     if (!supabase || typeof gameId !== 'string') return;
@@ -224,27 +243,59 @@ export default function GameDetailScreen() {
             title="Courses in this Game"
             subtitle="What your Game Master set up for this world."
           />
-          {overview.courses.length === 0 ? (
+          {overview.courses.length === 0 && (overview.custom_courses ?? []).length === 0 ? (
             <NeoCard bg={C.lockedBg}>
               <Text style={styles.emptyText}>No courses attached to this Game yet.</Text>
             </NeoCard>
           ) : (
-            overview.courses.map((course) => (
-              <Card key={course.id} bg={C.secondaryBlue}>
-                <View style={styles.courseRow}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.courseTitle}>{course.title}</Text>
-                    <Text style={styles.courseMeta}>
-                      {course.language} - {course.difficulty}
-                    </Text>
+            <>
+              {overview.courses.map((course) => (
+                <Card key={course.id} bg={C.secondaryBlue}>
+                  <View style={styles.courseRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.courseTitle}>{course.title}</Text>
+                      <Text style={styles.courseMeta}>
+                        {course.language} - {course.difficulty}
+                      </Text>
+                    </View>
+                    {course.is_available ? (
+                      <Chip label="Available" icon="checkmark" bg={C.mint} />
+                    ) : (
+                      <Chip label="Coming soon" icon="time" bg={C.lockedBg} />
+                    )}
                   </View>
                   {course.is_available ? (
-                    <Chip label="Available" icon="checkmark" bg={C.mint} />
-                  ) : (
-                    <Chip label="Coming soon" icon="time" bg={C.lockedBg} />
-                  )}
-                </View>
-                {course.is_available ? (
+                    <NeoButton
+                      label="Open course"
+                      icon="play"
+                      size="sm"
+                      variant="secondary"
+                      onPress={() =>
+                        router.push({
+                          pathname: '/course/[courseId]',
+                          params: { courseId: course.id },
+                        })
+                      }
+                      style={{ marginTop: SPACING.md }}
+                    />
+                  ) : null}
+                </Card>
+              ))}
+              {(overview.custom_courses ?? []).map((course) => (
+                <Card key={course.id} bg={C.lavender}>
+                  <View style={styles.courseRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.courseTitle}>{course.title}</Text>
+                      <Text style={styles.courseMeta} numberOfLines={2}>
+                        {course.description || 'Custom course from your Game Master'}
+                      </Text>
+                      <Text style={styles.courseMeta}>
+                        {course.language} - {course.difficulty} - {course.lesson_count} lesson
+                        {course.lesson_count === 1 ? '' : 's'}
+                      </Text>
+                    </View>
+                    <Chip label="Custom" icon="sparkles" bg={C.surface} />
+                  </View>
                   <NeoButton
                     label="Open course"
                     icon="play"
@@ -258,9 +309,9 @@ export default function GameDetailScreen() {
                     }
                     style={{ marginTop: SPACING.md }}
                   />
-                ) : null}
-              </Card>
-            ))
+                </Card>
+              ))}
+            </>
           )}
 
           {/* Assignments / quests */}
@@ -294,7 +345,7 @@ export default function GameDetailScreen() {
                       <Text style={styles.assignmentTitle}>{assignment.title}</Text>
                       <Text style={styles.assignmentMeta}>
                         {TARGET_LABELS[assignment.target_type] ?? assignment.target_type} -{' '}
-                        {assignment.course_id}
+                        {courseNameFor(assignment.course_id)}
                       </Text>
                     </View>
                     {completedAt ? (
