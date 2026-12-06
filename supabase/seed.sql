@@ -45,8 +45,11 @@ on conflict (id) do update set
   lesson_count = excluded.lesson_count;
 
 -- ---------------------------------------------------------------------------
--- Optional demo accounts (uncomment to create demo students + teacher)
+-- Optional demo accounts (uncomment to create demo Players)
 -- Accounts created here use password auth; change the passwords afterwards.
+-- NOTE: raw_user_meta_data.role is intentionally IGNORED since migration
+-- 00002 - every new account starts as a Player ('student'). The first Game
+-- Master must register through the web dashboard's bootstrap/invite flow.
 --
 -- insert into auth.users (
 --   instance_id, id, aud, role, email, encrypted_password,
@@ -55,13 +58,10 @@ on conflict (id) do update set
 --   email_change_token_new, email_change
 -- ) values (
 --   '00000000-0000-0000-0000-000000000000', gen_random_uuid(),
---   'authenticated', 'authenticated', 'teacher@kodumi.local',
---   crypt('change-me-teacher', gen_salt('bf')),
+--   'authenticated', 'authenticated', 'player1@kodumi.local',
+--   crypt('change-me-player', gen_salt('bf')),
 --   now(), '{"provider":"email","providers":["email"]}',
---   '{"role":"teacher","display_name":"Demo Teacher"}',
+--   '{"display_name":"Demo Player 1"}',
 --   now(), now(), '', '', '', ''
 -- );
---
--- Repeat with 'student1@kodumi.local' and raw_user_meta_data '{"role":"student","display_name":"Demo Student 1"}'
--- (the on_auth_user_created trigger creates matching profiles rows automatically).
 -- ---------------------------------------------------------------------------

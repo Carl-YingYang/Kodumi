@@ -47,8 +47,12 @@ double_confirm_changes = true
 enable_confirmations = false
 
 # Edge Functions
-# health is a public smoke-test endpoint, teacher-summary validates JWTs.
+# health and register-game-master are public endpoints (they implement their
+# own validation); teacher-summary validates JWTs.
 [functions.health]
+verify_jwt = false
+
+[functions.register-game-master]
 verify_jwt = false
 
 [functions.teacher-summary]
