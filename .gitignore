@@ -31,7 +31,9 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +43,8 @@ example
 # generated native folders
 /ios
 /android
+
+# supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env

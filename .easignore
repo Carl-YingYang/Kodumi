@@ -1,0 +1,85 @@
+# Kodumi - EAS build ignore file
+#
+# IMPORTANT: when this file is present, EAS CLI uses it INSTEAD of .gitignore
+# for the build upload. It is therefore self-contained: the first block mirrors
+# .gitignore 1:1 (dependencies, local artifacts, native signing secrets) and the
+# second block adds the monorepo isolation rules. Keep this file in sync with
+# .gitignore whenever .gitignore changes. The EAS upload context can be verified
+# at any time with:  node scripts/verify-eas-context.mjs
+
+# ---------------------------------------------------------------------
+# Mirrored from .gitignore - keep both files in sync
+# ---------------------------------------------------------------------
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# ---------------------------------------------------------------------
+# Monorepo isolation - independent components never enter the APK build
+# ---------------------------------------------------------------------
+# Teacher Web app (own package.json, own pipeline, own deployment)
+/teacher-web
+
+# Supabase backend (migrations, seed, functions, CLI state)
+/supabase
+
+# Documentation, repository tooling and CI (not needed by the mobile build)
+/docs
+/scripts
+/tools
+/.github
+/.vscode
+
+# Local logs and OS artifacts
+*.log
+dev.log
+
+# NOTE: never un-ignore or remove anything that the Student App needs:
+#   src/, assets/, data/, app.json, eas.json, package.json, package-lock.json,
+#   bun.lock, tsconfig.json, eslint.config.js must remain part of the upload.

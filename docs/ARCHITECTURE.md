@@ -1,3 +1,36 @@
+# Architecture
+
+## Monorepo overview
+
+Kodumi is organized as a monorepo with three strictly isolated components. Each has its own
+dependencies, build commands, deployment pipeline and version number.
+
+1. **Student Mobile App** (repository root, Expo + React Native): offline-first learning app.
+   Builds APK/AAB from the repository root via EAS (`eas.json`) or GitHub Actions. Communicates
+   with Supabase only through the optional client in `src/services/supabaseClient.ts` using the
+   public publishable (anon) key from `EXPO_PUBLIC_*` environment variables.
+2. **Teacher Web App** (`teacher-web/`, React + Vite): teacher dashboard for students, course
+   progress and exam results. Own `package.json`, own build (`npm run build`), own deployment
+   (any static host). Communicates with the same Supabase project through its own Supabase
+   client using `VITE_*` public credentials only.
+3. **Supabase Backend** (`supabase/`): PostgreSQL schema (ordered migrations), Row Level
+   Security policies, seed data and Edge Functions. Deployed exclusively through the Supabase
+   CLI. Secrets (service role key) live only here - never in the mobile or web client builds.
+
+### Isolation guarantees
+
+- No file in `src/` imports from `teacher-web/` or `supabase/`.
+- No file in `teacher-web/src` imports from the Expo application source.
+- `teacher-web` and `supabase` ship their own `package.json`; Expo never installs their
+  dependencies and they never install Expo dependencies.
+- `/.easignore` excludes `teacher-web/`, `supabase/`, docs and tooling from the EAS upload so
+  the Student APK build context contains only Student App files. EAS CLI uses `.easignore`
+  instead of `.gitignore` when it exists, so it mirrors `.gitignore` 1:1 plus the monorepo
+  rules (self-contained).
+- Updating Teacher Web or the Supabase backend does not require rebuilding the Student APK,
+  and updating the Student App does not redeploy Teacher Web or the database.
+
+---
 # Kodumi Architecture
 
 Kodumi is an offline-first React Native (Expo) application. This document describes the course architecture, the exercise engine, the content model, the randomization system, exam generation, progress tracking, the audio architecture and the database structure - and explains how to add a new course (for example C#) without touching the learning engine.

@@ -1,0 +1,387 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import {
+  ChevronLeft,
+  ClipboardList,
+  Clock,
+  Flame,
+  Map as MapIcon,
+  Target,
+  Zap,
+} from 'lucide-react';
+import { getSupabase } from '../lib/supabase';
+import {
+  AvatarTile,
+  Chip,
+  DetailCell,
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  NeoCard,
+  ProgressBar,
+  SectionTitle,
+  StatTile,
+} from '../components/ui';
+import {
+  EXAM_KIND_LABELS,
+  formatDate,
+  formatDateTime,
+  formatDuration,
+  formatPercent,
+} from '../theme';
+import type { ExamAttempt, LessonAttempt, Profile } from '../types';
+
+/**
+ * Per-student learning profile: real counts, real accuracy, real mistakes.
+ * XP, time and accuracy aggregates are computed from the recent runs kept in
+ * the cloud (limit 50) and labeled accordingly - nothing is invented, and no
+ * character levels or ranks are shown because the database does not store them.
+ */
+export default function StudentDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const [student, setStudent] = useState<Profile | null>(null);
+  const [lessons, setLessons] = useState<LessonAttempt[]>([]);
+  const [exams, setExams] = useState<ExamAttempt[]>([]);
+  const [lessonTotal, setLessonTotal] = useState(0);
+  const [examTotal, setExamTotal] = useState(0);
+  const [courseTitles, setCourseTitles] = useState<Map<string, string>>(new Map());
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    if (!id) return;
+    let cancelled = false;
+    const supabase = getSupabase();
+
+    async function load() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const [{ data: profile, error: profileError }, { count: lessonCount }, { count: examCount }] =
+          await Promise.all([
+            supabase.from('profiles').select('*').eq('id', id).single(),
+            supabase.from('lesson_attempts').select('id', { count: 'exact', head: true }).eq('student_id', id),
+            supabase.from('exam_attempts').select('id', { count: 'exact', head: true }).eq('student_id', id),
+          ]);
+        if (profileError) throw profileError;
+
+        const [{ data: lessonRows, error: lessonError }, { data: examRows, error: examError }] =
+          await Promise.all([
+            supabase
+              .from('lesson_attempts')
+              .select('*')
+              .eq('student_id', id)
+              .order('created_at', { ascending: false })
+              .limit(50),
+            supabase
+              .from('exam_attempts')
+              .select('*')
+              .eq('student_id', id)
+              .order('created_at', { ascending: false })
+              .limit(50),
+          ]);
+        if (lessonError) throw lessonError;
+        if (examError) throw examError;
+
+        const { data: courseRows, error: courseError } = await supabase
+          .from('courses')
+          .select('id, title')
+          .order('title');
+        if (courseError) throw courseError;
+
+        if (cancelled) return;
+        setStudent(profile as Profile);
+        setLessons((lessonRows as LessonAttempt[]) ?? []);
+        setExams((examRows as ExamAttempt[]) ?? []);
+        setLessonTotal(lessonCount ?? 0);
+        setExamTotal(examCount ?? 0);
+        setCourseTitles(
+          new Map((courseRows ?? []).map((course) => [course.id, course.title as string])),
+        );
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [id, reloadTick]);
+
+  if (loading) {
+    return (
+      <div className="stack">
+        <NeoCard>
+          <LoadingState label="Loading player profile..." rows={4} />
+        </NeoCard>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="stack">
+        <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} />
+      </div>
+    );
+  }
+
+  if (!student) {
+    return (
+      <div className="stack">
+        <EmptyState title="Student not found." note="The profile may have been removed from the learning world." />
+      </div>
+    );
+  }
+
+  const titleFor = (courseId: string) => courseTitles.get(courseId) ?? courseId;
+
+  // Aggregates over the recent runs (cloud keeps the latest 50 per fetch).
+  const submittedRuns = lessons.filter((lesson) => lesson.submitted);
+  const accuracySum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.accuracy ?? 0), 0);
+  const averageAccuracy = submittedRuns.length === 0 ? null : accuracySum / submittedRuns.length;
+  const xpSum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.xp_earned ?? 0), 0);
+  const timeSum = submittedRuns.reduce((sum, lesson) => sum + Number(lesson.duration_sec ?? 0), 0);
+
+  // Course activity: group the fetched lesson runs by course.
+  const perCourse = new Map<string, { sum: number; runs: number }>();
+  for (const lesson of submittedRuns) {
+    const entry = perCourse.get(lesson.course_id) ?? { sum: 0, runs: 0 };
+    entry.sum += Number(lesson.accuracy ?? 0);
+    entry.runs += 1;
+    perCourse.set(lesson.course_id, entry);
+  }
+  const courseActivity = Array.from(perCourse.entries())
+    .map(([courseId, v]) => ({ courseId, runs: v.runs, averageAccuracy: v.sum / v.runs }))
+    .sort((a, b) => b.averageAccuracy - a.averageAccuracy);
+
+  // Mistake hotspots: aggregated from the mistakes array of recent runs.
+  const mistakeCounts = new Map<string, number>();
+  for (const lesson of lessons) {
+    for (const mistakeId of lesson.mistakes ?? []) {
+      mistakeCounts.set(mistakeId, (mistakeCounts.get(mistakeId) ?? 0) + 1);
+    }
+  }
+  const hotspots = Array.from(mistakeCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 10);
+  const hotspotMax = hotspots.length > 0 ? hotspots[0][1] : 0;
+
+  return (
+    <div className="stack">
+      <p>
+        <Link to="/students" className="btn btn-ghost btn-sm">
+          <ChevronLeft size={14} aria-hidden="true" />
+          Back to roster
+        </Link>
+      </p>
+
+      <NeoCard bg="lavender">
+        <div className="cell-name" style={{ gap: 16 }}>
+          <AvatarTile name={student.display_name} size="lg" />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h1 className="page-title">{student.display_name}</h1>
+            <p className="page-subtitle">Joined the learning world on {formatDate(student.created_at)}</p>
+            <div className="meta-row" style={{ marginTop: 8 }}>
+              <Chip label={`${lessonTotal} lesson run${lessonTotal === 1 ? '' : 's'}`} bg="surface" />
+              <Chip label={`${examTotal} exam attempt${examTotal === 1 ? '' : 's'}`} bg="surface" />
+            </div>
+          </div>
+        </div>
+      </NeoCard>
+
+      <div className="stat-grid">
+        <StatTile label="Lesson runs" value={String(lessonTotal)} icon={MapIcon} bg="blue" />
+        <StatTile label="Exam attempts" value={String(examTotal)} icon={ClipboardList} bg="yellow" />
+        <StatTile
+          label="Average accuracy"
+          value={averageAccuracy === null ? '--' : formatPercent(averageAccuracy, 1)}
+          icon={Target}
+          bg="mint"
+          iconColor="success"
+        />
+        <StatTile label="XP earned" value={String(xpSum)} icon={Zap} bg="coral" iconColor="gold" />
+        <StatTile label="Time learning" value={formatDuration(timeSum)} icon={Clock} bg="lavender" />
+      </div>
+      <p className="footnote">
+        Accuracy, XP and time reflect the recent lesson runs kept in the cloud (up to the
+        latest 50). Totals for runs and exams are exact.
+      </p>
+
+      <NeoCard>
+        <SectionTitle title="Course activity" subtitle="Where this student spends learning time." />
+        <div style={{ marginTop: 14 }}>
+          {courseActivity.length === 0 ? (
+            <EmptyState
+              title="No finished lesson runs yet."
+              note="Once the student completes lessons with cloud sync on, per-course accuracy appears here."
+            />
+          ) : (
+            <div className="stack" style={{ gap: 14 }}>
+              {courseActivity.map((row) => (
+                <div key={row.courseId}>
+                  <div className="section-row" style={{ marginBottom: 6 }}>
+                    <span className="cell-name-text">{titleFor(row.courseId)}</span>
+                    <span className="activity-value">{formatPercent(row.averageAccuracy, 1)}</span>
+                  </div>
+                  <ProgressBar value={row.averageAccuracy * 100} />
+                  <div style={{ marginTop: 6 }}>
+                    <span className="faint" style={{ fontSize: 12 }}>
+                      {row.runs} submitted run{row.runs === 1 ? '' : 's'}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle
+          title="Mistake hotspots"
+          subtitle="Questions this student missed most across recent runs."
+          right={<Chip label="Recent runs" bg="surface" />}
+        />
+        <div style={{ marginTop: 14 }}>
+          {hotspots.length === 0 ? (
+            <EmptyState
+              title="No recorded mistakes."
+              note="Either nothing was missed yet, or the recent runs had no wrong answers."
+            />
+          ) : (
+            <div className="stack" style={{ gap: 2 }}>
+              {hotspots.map(([questionId, count], index) => (
+                <div key={questionId} className="hotspot-row">
+                  <span className="hotspot-rank" aria-hidden="true">{index + 1}</span>
+                  <div className="hotspot-main">
+                    <span className="code-chip">{questionId}</span>
+                    <ProgressBar value={(count / hotspotMax) * 100} color="gold" height="xs" />
+                  </div>
+                  <span className="hotspot-count">
+                    missed {count}x
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle title="Recent lesson runs" subtitle="The latest synced runs, newest first." />
+        <div className="table-wrap" style={{ marginTop: 12 }}>
+          {lessons.length === 0 ? (
+            <EmptyState title="No lesson runs synced yet." />
+          ) : (
+            <table className="table-cards">
+              <thead>
+                <tr>
+                  <th scope="col">Course</th>
+                  <th scope="col">Lesson</th>
+                  <th scope="col">Accuracy</th>
+                  <th scope="col">XP</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">When</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lessons.slice(0, 15).map((lesson) => (
+                  <tr key={lesson.id}>
+                    <td data-label="Course">{titleFor(lesson.course_id)}</td>
+                    <td data-label="Lesson">
+                      <span className="code-chip">{lesson.lesson_id}</span>
+                    </td>
+                    <td data-label="Accuracy">
+                      {lesson.submitted
+                        ? `${formatPercent(Number(lesson.accuracy))} (${lesson.first_correct}/${lesson.total})`
+                        : 'In progress'}
+                    </td>
+                    <td data-label="XP">{lesson.submitted ? lesson.xp_earned : '-'}</td>
+                    <td data-label="Duration">{formatDuration(lesson.duration_sec)}</td>
+                    <td data-label="When">{formatDate(lesson.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+        {lessons.length > 15 ? (
+          <p className="faint" style={{ fontSize: 12.5, marginTop: 10 }}>
+            Showing the 15 most recent of {lessons.length} synced runs.
+          </p>
+        ) : null}
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle title="Exam performance" subtitle="Submitted module, course and jump-ahead exams." />
+        <div className="table-wrap" style={{ marginTop: 12 }}>
+          {exams.length === 0 ? (
+            <EmptyState title="No exam attempts synced yet." />
+          ) : (
+            <table className="table-cards">
+              <thead>
+                <tr>
+                  <th scope="col">Course</th>
+                  <th scope="col">Kind</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">When</th>
+                </tr>
+              </thead>
+              <tbody>
+                {exams.map((exam) => (
+                  <tr key={exam.id}>
+                    <td data-label="Course">{titleFor(exam.course_id)}</td>
+                    <td data-label="Kind">
+                      <Chip label={EXAM_KIND_LABELS[exam.kind] ?? exam.kind} bg="surface" />
+                    </td>
+                    <td data-label="Score">
+                      {exam.submitted ? formatPercent(Number(exam.score)) : 'In progress'}
+                    </td>
+                    <td data-label="Result">
+                      {exam.submitted ? (
+                        <span className={exam.passed ? 'detail-value' : 'hotspot-count'}>
+                          {exam.passed ? 'Passed' : 'Not passed'}
+                        </span>
+                      ) : (
+                        '-'
+                      )}
+                    </td>
+                    <td data-label="When">{formatDateTime(exam.created_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </NeoCard>
+
+      <NeoCard>
+        <SectionTitle title="Run details" subtitle="Timing of the most recent submitted run." />
+        <div className="detail-grid" style={{ marginTop: 14 }}>
+          <DetailCell
+            label="Last submitted run"
+            value={submittedRuns.length > 0 ? formatDateTime(submittedRuns[0].created_at) : 'No runs yet'}
+            icon={Clock}
+          />
+          <DetailCell
+            label="Mistakes corrected"
+            value={String(submittedRuns.reduce((sum, lesson) => sum + Number(lesson.corrected ?? 0), 0))}
+            icon={Flame}
+          />
+          <DetailCell
+            label="Course count"
+            value={String(courseActivity.length)}
+            icon={MapIcon}
+          />
+        </div>
+      </NeoCard>
+    </div>
+  );
+}

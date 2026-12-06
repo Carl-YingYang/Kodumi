@@ -1,4 +1,18 @@
-# Kodumi
+# Kodumi - Monorepo Overview
+
+This repository is a monorepo with three independent, separately deployable components:
+
+| Component | Location | Stack | Responsibility |
+| --- | --- | --- | --- |
+| Student Mobile App | repository root (`src/`, `app.json`, `eas.json`) | Expo + React Native + TypeScript | Student learning experience, offline-first, APK/AAB builds |
+| Teacher Web App | `teacher-web/` | React + Vite + TypeScript | Teacher dashboard: students, course progress, exam results |
+| Backend | `supabase/` | Supabase (PostgreSQL, Auth, Edge Functions) | Shared, secured data layer for both applications |
+
+Isolation rules: no source imports across components, no shared build tooling, no shared version numbers. Updating one component never forces rebuilding another. Full details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/VERSIONING.md](docs/VERSIONING.md).
+
+---
+
+# Kodumi Student App
 
 Kodumi is an offline-first, gamified coding-learning app for Android (iOS friendly) built with React Native, Expo and TypeScript. Learn Python and C# with original pixel-art companions, randomized examinations, and a fully multi-course content architecture - with no accounts and no network access.
 
@@ -22,7 +36,7 @@ npx expo start
 
 Then either press `a` in the terminal to launch an Android emulator, or scan the QR code shown in the terminal with Expo Go (Android). The whole application runs inside Expo Go - no custom development build required.
 
-More detailed, step-by-step setup instructions for Windows live in [NEXT_STEPS.md](NEXT_STEPS.md).
+More detailed, step-by-step setup instructions for Windows live in [NEXT_STEPS.md](docs/NEXT_STEPS.md).
 
 ## Main features
 
@@ -165,7 +179,7 @@ Everything else user-visible (app name, slug, scheme, headers, README) has been 
 - [LEARNING_AND_EXAM_SYSTEM.md](LEARNING_AND_EXAM_SYSTEM.md) - exercise types, XP rules, exams
 - [AUDIO_ASSETS_AND_LICENSES.md](AUDIO_ASSETS_AND_LICENSES.md) - audio files and licensing
 - [QA_TEST_REPORT.md](QA_TEST_REPORT.md) - what was tested and what was not
-- [NEXT_STEPS.md](NEXT_STEPS.md) - setup and next development steps
+- [NEXT_STEPS.md](docs/NEXT_STEPS.md) - setup and next development steps
 
 ## Regenerating the pixel art
 

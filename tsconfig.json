@@ -14,5 +14,17 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "teacher-web",
+    "supabase",
+    "scripts",
+    "docs",
+    "tools",
+    "android",
+    "ios",
+    ".expo",
+    "example"
   ]
 }

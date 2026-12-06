@@ -18,6 +18,6 @@ module.exports = defineConfig([
   },
   {
     // TypeScript smoke test script executed directly with bun; excluded from RN lint.
-    ignores: ['dist/*', 'tools/*.mts'],
+    ignores: ['dist/*', 'tools/*.mts', 'teacher-web/**', 'supabase/**', 'scripts/**', 'docs/**'],
   },
 ]);
