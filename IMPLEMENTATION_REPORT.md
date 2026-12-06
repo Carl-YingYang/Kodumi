@@ -143,22 +143,32 @@ terminology-only role migration).
 ## 5. Account / registration flows
 
 - **Game Master web registration** (`register-game-master`, public endpoint):
-  validates fields + password policy (8+ chars, letter+number), IP rate
-  limit (8/hour), then per `GM_SIGNUP_MODE` secret: `invite` (default) checks
-  `game_master_invites` (expiry, uses, optional email binding; consumed only
-  after success), `bootstrap` accepts `GM_BOOTSTRAP_CODE` only while zero
-  Game Masters exist, `open` is dev-only. Admin createUser carries ONLY
-  `display_name` metadata; the DB trigger creates the Player profile; the
-  function then promotes with the service key and DELETES the auth user if
-  promotion fails (no half-provisioned accounts). Service key resolves from
-  the built-in `SUPABASE_SECRET_KEYS` map with legacy fallbacks; no secret is
-  ever shipped to a client.
+  validates fields, IP rate limit (8/hour), then per `GM_SIGNUP_MODE` secret:
+  `invite` (default) checks `game_master_invites` (expiry, uses, optional
+  email binding), `bootstrap` accepts `GM_BOOTSTRAP_CODE` only while zero
+  VERIFIED Game Masters exist, `open` is dev-only. No password is collected:
+  the function requests a REAL invitation email through Supabase Auth
+  (`auth.admin.inviteUserByEmail`) and records a pending row in
+  `game_master_registrations` (migration 00003). It never reports success
+  unless the email delivery request succeeded, detects and refuses the
+  silently-autoconfirmed case (`email_verification_disabled`, stranded
+  passwordless account cleaned up), and never grants the trusted role.
+  `complete-game-master-setup` (JWT-verified) re-checks the email
+  confirmation through the admin API, re-validates the mode/invite, and is
+  the only place that promotes the profile to `teacher` (after the Game
+  Master set a password on the dashboard /setup page). Invites are consumed
+  only at completion, so abandoned or expired registrations never consume an
+  invite or lock the bootstrap code. Service key resolves from the built-in
+  `SUPABASE_SECRET_KEYS` map with legacy fallbacks; no secret is ever
+  shipped to a client.
 - **Player registration (mobile)**: `signUp` with safe display metadata only;
   handles confirmation-pending and duplicate email. Sessions persist through
   the SQLite storage adapter. Guest mode untouched; sign-up never wipes local
   progress.
 - **Player → web rejection**: the dashboard role gate rejects any non-Game-
-  Master session before mounting anything (unchanged fail-closed behavior).
+  Master session before mounting anything (fail-closed behavior preserved;
+  the only exception is the caller's own pending Game Master registration
+  row, readable via RLS, which routes them to /setup).
 
 ## 6. Offline sync architecture
 
@@ -209,7 +219,100 @@ NOT executed here (needs the owner's hosted project / devices):
    submitted runs; the dashboard Overview uses direct RLS-scoped queries and
    does not depend on this function.
 5. Email deliverability depends on the project's SMTP configuration
-   (confirmations/recovery); default rate limits apply.
+   (confirmations/recovery); default rate limits apply. With confirmations
+   now required ON, the built-in sender's rate limits apply to invitation
+   and Player confirmation emails until custom SMTP is configured.
 6. Expo app requires `EXPO_PUBLIC_SUPABASE_URL` +
    `EXPO_PUBLIC_SUPABASE_ANON_KEY` at build time for cloud features; without
    them the app stays fully offline (explicit in-UI state, no crash).
+
+---
+
+# FOLLOW-UP REPAIR — Game Master email verification lifecycle
+
+## R1. Why (critical issue found in review)
+
+The original `register-game-master` created the auth user with
+`admin.auth.admin.createUser()` and later read `created.user.email_confirmed_at`.
+`createUser` NEVER sends an email, yet the frontend showed a "Check your email"
+state whenever the function returned `confirmation_pending` (i.e. whenever the
+hosted project had email confirmations enabled). Result: an unverified account
+that already carried the internal `teacher` role, the bootstrap lock ("refuse
+while a Game Master exists") consumed by that unverified registration, and a
+permanently locked initial registration flow.
+
+## R2. What changed
+
+| Area | File | Change |
+| --- | --- | --- |
+| Migration (append-only) | `supabase/migrations/00003_game_master_email_verification.sql` | NEW. `game_master_registrations` table (pending/complete registration state, mode, invite binding, `invite_sent_at`, soft `expires_at`), RLS "user reads own row", `updated_at` trigger. No existing schema object touched. |
+| Edge Function (rewrite) | `supabase/functions/register-game-master/index.ts` | `createUser` replaced by `auth.admin.inviteUserByEmail` (Supabase Auth sends the invitation email itself). No password collected (legacy `password` field accepted and ignored). Autoconfirm guard: if the invite call returns an already-confirmed user (confirmations disabled), the stranded passwordless account is deleted and `email_verification_disabled` (503) is returned — never a fake success. `email_exists` mapped to 409. Pending registration row recorded/refreshed; invite NOT consumed here. Success payload: `{ status: 'verification_email_sent' }`. |
+| Edge Function (new) | `supabase/functions/complete-game-master-setup/index.ts` | JWT-verified final step. Re-fetches the caller via the admin API and refuses unless `email_confirmed_at` is set, a pending `game_master_registrations` row exists for the caller (email-matched, unexpired), and the mode checks pass (bootstrap: no GM yet; invite: unexpired, uses left, email binding). Only then promotes the profile to `teacher`, consumes the invite, marks the registration completed. |
+| Auth config | `supabase/config.toml` | Removed the deprecated `auth.email.enable_signup` key (signup governed by `[auth] enable_signup` — same behavior). `enable_confirmations = true` (required for real invitation emails; without it Supabase Auth silently auto-confirms and sends nothing). Wildcard redirect URLs for the dashboard auth routes (`http://localhost:5173/**`). `[functions.complete-game-master-setup] verify_jwt = true`. |
+| Web page (new) | `teacher-web/src/pages/SetupAccountPage.tsx` | `/setup` verification callback: detects the session created by the invitation link, password setup (`updateUser`), then calls `complete-game-master-setup` and reports per-error states ("link not active", expired/used invite, bootstrap closed...). |
+| Web page (rewrite) | `teacher-web/src/pages/SignUpPage.tsx` | Password fields removed (password is set after verification). "Check your email" state is shown ONLY for `verification_email_sent` (a real delivery request succeeded). New error copy for `email_verification_disabled`. |
+| Web gate | `teacher-web/src/App.tsx` | New `pending_setup` access state: a session whose account has a pending registration row (RLS-readable own row) is routed to `/setup` instead of being rejected; everything else keeps failing closed. `/setup` registered in all three routing states. |
+| Docs | `APPLY_INSTRUCTIONS.md`, `IMPLEMENTATION_REPORT.md`, `supabase/README.md` | Hosted Auth settings checklist (Confirm email ON, Site URL/Redirect URLs, optional custom SMTP), migration 00003 + three function deploys, `GM_SETUP_REDIRECT_URL` secret, rewritten smoke test, honest manual-verification list. |
+| Test tooling | `tools/verify-gm-email-flow.mjs` | Runnable integration suite for a LOCAL Supabase stack (with Mailpit), covering the full registration matrix and clearly separating email-GENERATION assertions from email-DELIVERED assertions (see R4). |
+
+## R3. Lifecycle guarantees (mapped to requirements)
+
+1. A real invitation email is generated and sent by Supabase Auth
+   (`inviteUserByEmail`) — `createUser` is gone.
+2. `{ status: 'verification_email_sent' }` (and the "Check your email" UI)
+   is returned ONLY when the invite API call succeeded; the autoconfirm
+   case returns `email_verification_disabled` instead.
+3. No silent auto-confirm: the function detects and refuses it (and cleans
+   the stranded passwordless user); `enable_confirmations = true` locally and
+   hosted "Confirm email" ON are required.
+4. No privileged credentials exposed: only the anon key is used by clients;
+   the service role stays inside the Edge Functions; no secret reaches any
+   client bundle.
+5. Trusted role assignment preserved: only `complete-game-master-setup`
+   (server-side, admin-API-rechecked) grants `teacher`.
+6. Bootstrap can no longer be consumed by an abandoned registration: the
+   lock is `profiles.role='teacher' count > 0`, and that role now exists only
+   for verified accounts.
+7. Safe recovery: unconfirmed emails are re-invited (fresh email + refreshed
+   expiry); expired/abandoned registrations are refused at completion with a
+   clear message and can be re-registered.
+8. Password setup + sign-in: invitation link -> /setup -> `updateUser`
+   password -> completion -> sign-in with email+password works.
+9. The verified account receives the internal `teacher` role at completion.
+10. Bootstrap stays strictly one-time: the first fully provisioned Game
+    Master closes it; until then retries are allowed (that is the recovery,
+    not a leak — the code is a secret only the operator holds).
+
+## R4. Registration test matrix
+
+Executable locally with `node tools/verify-gm-email-flow.mjs` (against a
+`supabase start` stack — see the script header for env vars). Email-GENERATION
+tests assert the API-level outcome; email-DELIVERED tests read the actual
+messages out of Mailpit (locally delivered). Hosted delivery to real inboxes
+remains a manual step (see R5).
+
+| # | Case | Level | Expected |
+| --- | --- | --- | --- |
+| 1 | Valid first GM registration (bootstrap) | generation + delivered | 200 `verification_email_sent`; pending row; Mailpit message to the address with a `type=invite` link |
+| 2 | Actual verification email/link generation | generation | Invite API success + pending row with `invite_sent_at` |
+| 3 | Verification callback | integration | Verify link -> session fragment -> `/setup` reachable; role gate shows setup form (pending row RLS) |
+| 4 | Password setup | integration | `updateUser` ok; completion function returns `ok` |
+| 5 | Successful GM login | integration | `grant_type=password` ok; profile role `teacher` |
+| 6 | Bootstrap retry after abandoned registration | integration | Register + never verify -> second bootstrap registration still allowed; after a verified GM exists, bootstrap returns `invalid_code` |
+| 7 | Duplicate email (confirmed account) | integration | `email_in_use` (409) |
+| 8 | Invalid bootstrap code | generation | `invalid_code` (403) |
+| 9 | Expired invitation | generation | Invite with past `expires_at` -> `expired_code` (403) |
+| 10 | Additional GM through an invite | generation + delivered | Invite mode registration -> invite email delivered -> completion -> second `teacher` |
+| 11 | Player cannot register as GM without valid invitation | generation | Invite mode + wrong/no code -> `invalid_code`; Player session calling completion -> `no_pending_registration` (404) |
+
+## R5. What still requires manual hosted verification
+
+- Dashboard toggles: **Confirm email ON**, Site URL + Redirect URLs
+  (`https://<dashboard-origin>/**`) — see APPLY_INSTRUCTIONS step 3.
+- Apply migration 00003 and deploy all three functions (steps 2 and 4).
+- Optional `GM_SETUP_REDIRECT_URL` secret (otherwise Site URL must point at
+  the dashboard).
+- Real-inbox delivery of invitation and Player confirmation emails (custom
+  SMTP recommended for production volume); the built-in sender rate-limits.
+- End-to-end pass of the smoke test in APPLY_INSTRUCTIONS step 8 on the
+  hosted project.

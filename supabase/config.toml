@@ -34,26 +34,45 @@ file_size_limit = "50MiB"
 
 [auth]
 enabled = true
+# Site URL: the Game Master Dashboard origin. Invitation + recovery links
+# redirect here when no explicit redirect target is set. On the HOSTED
+# project this must be updated in the Dashboard (Auth > URL Configuration) -
+# local config changes do not propagate to hosted Auth settings.
 site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:8081"]
+# Wildcard patterns keep every dashboard auth route (/setup password setup,
+# /reset recovery) allowlisted. Hosted equivalent: add your dashboard origin
+# with /** under Auth > URL Configuration > Redirect URLs.
+additional_redirect_urls = ["http://localhost:5173/**", "http://localhost:8081", "http://localhost:8081/**"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true
 enable_anonymous_sign_ins = false
 
 [auth.email]
-enable_signup = true
+# NOTE: auth.email.enable_signup was removed - the key is deprecated by the
+# current CLI and signup is governed by [auth] enable_signup above (same
+# intended behavior: email signup stays enabled).
 double_confirm_changes = true
-enable_confirmations = false
+# Email confirmations MUST stay enabled: the Game Master registration flow
+# relies on real invitation emails (auth.admin.inviteUserByEmail only sends
+# an email when confirmations are on - otherwise Supabase Auth silently
+# auto-confirms and no email is sent). The hosted project needs the same
+# setting enabled manually (Dashboard > Auth > Providers > Email > Confirm
+# email). Player sign-up already handles the confirmation step in-app.
+enable_confirmations = true
 
 # Edge Functions
 # health and register-game-master are public endpoints (they implement their
-# own validation); teacher-summary validates JWTs.
+# own validation); complete-game-master-setup and teacher-summary validate
+# the caller's JWT.
 [functions.health]
 verify_jwt = false
 
 [functions.register-game-master]
 verify_jwt = false
+
+[functions.complete-game-master-setup]
+verify_jwt = true
 
 [functions.teacher-summary]
 verify_jwt = true

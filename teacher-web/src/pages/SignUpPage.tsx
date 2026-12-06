@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
-import { getSupabase } from '../lib/supabase';
 
 /**
  * Friendly human messages for every error code the register-game-master
@@ -9,7 +8,6 @@ import { getSupabase } from '../lib/supabase';
  */
 const SIGNUP_ERROR_MESSAGES: Record<string, string> = {
   missing_fields: 'Please fill in every field to create your account.',
-  weak_password: 'Passwords need at least 8 characters, including at least one letter and one number.',
   invalid_email: 'That email address does not look valid. Please check it and try again.',
   bad_display_name: 'Display names need 2 to 40 characters. Letters, numbers, spaces and simple punctuation work best.',
   invalid_code: 'That code is not recognized. Double-check the bootstrap or invite code and try again.',
@@ -19,37 +17,31 @@ const SIGNUP_ERROR_MESSAGES: Record<string, string> = {
   email_in_use: 'An account with that email already exists. Try signing in instead.',
   rate_limited: 'Too many sign-up attempts right now. Please wait a moment and try again.',
   signup_disabled: 'Game Master sign-up is currently disabled on the backend.',
-  server_error: 'Something went wrong on the backend while creating your account. Please try again.',
+  email_verification_disabled:
+    'The backend could not send a setup email because email confirmations are disabled on the Supabase project. Ask the project operator to enable "Confirm email" (Auth > Providers > Email), then register again.',
+  server_error: 'Something went wrong on the backend while sending your setup email. Please try again.',
 };
-
-function passwordProblem(password: string): string | null {
-  if (password.length < 8) {
-    return 'Passwords need at least 8 characters.';
-  }
-  if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
-    return 'Passwords need at least one letter and one number.';
-  }
-  return null;
-}
 
 /**
  * Game Master sign-up through the public register-game-master Edge Function
  * (plain fetch with the anon key; supabase-js functions.invoke is not used).
  * A bootstrap code creates the very first Game Master; later Game Masters
- * register with an invite code. On success the new account is signed in with
- * email + password. When email confirmation is enabled the backend answers
- * confirmation_pending and the page shows a "check your email" state.
+ * register with an invite code.
+ *
+ * No password is collected here. The backend sends a REAL invitation email
+ * via Supabase Auth (the request only succeeds when an actual email was
+ * generated), and the "check your email" state below is only shown after
+ * that succeeded. The Game Master opens the email link, lands on /setup,
+ * sets their password, and the complete-game-master-setup function grants
+ * the trusted Game Master role for the verified account.
  */
 export default function SignUpPage() {
-  const navigate = useNavigate();
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [pendingConfirmation, setPendingConfirmation] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -60,15 +52,6 @@ export default function SignUpPage() {
       setError('Display names need 2 to 40 characters.');
       return;
     }
-    const passwordIssue = passwordProblem(password);
-    if (passwordIssue) {
-      setError(passwordIssue);
-      return;
-    }
-    if (password !== confirmPassword) {
-      setError('The two passwords do not match.');
-      return;
-    }
 
     setBusy(true);
     try {
@@ -77,7 +60,6 @@ export default function SignUpPage() {
       const body: Record<string, string> = {
         display_name: trimmedName,
         email: email.trim(),
-        password,
       };
       const trimmedCode = code.trim();
       if (trimmedCode) body.code = trimmedCode;
@@ -102,47 +84,35 @@ export default function SignUpPage() {
         return;
       }
 
-      if (payload?.status === 'confirmation_pending') {
-        setPendingConfirmation(true);
+      if (payload?.status === 'verification_email_sent') {
+        // The invitation email delivery request actually succeeded.
+        setEmailSent(true);
         setBusy(false);
         return;
       }
 
-      if (payload?.status !== 'ok') {
-        setError(SIGNUP_ERROR_MESSAGES.server_error);
-        setBusy(false);
-        return;
-      }
-
-      // Account created without a session; sign in with the new credentials.
-      const { error: signInError } = await getSupabase().auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-      if (signInError) {
-        setError(
-          'Your account was created, but signing in failed. Please sign in from the login page.',
-        );
-        setBusy(false);
-        return;
-      }
+      setError(SIGNUP_ERROR_MESSAGES.server_error);
       setBusy(false);
-      navigate('/');
     } catch {
       setError('Could not reach the sign-up service. Check your connection and try again.');
       setBusy(false);
     }
   }
 
-  if (pendingConfirmation) {
+  if (emailSent) {
     return (
       <main className="login-shell">
-        <section className="neo-card login-card auth-card" aria-labelledby="signup-pending-heading">
+        <section className="neo-card login-card auth-card" aria-labelledby="signup-sent-heading">
           <img src="/companions/mochi.png" alt="" className="mascot mascot-sm" />
-          <h1 id="signup-pending-heading" style={{ marginTop: 12 }}>Check your email</h1>
+          <h1 id="signup-sent-heading" style={{ marginTop: 12 }}>Check your email</h1>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>
-            Your Game Master account is almost ready. We sent a confirmation link to{' '}
-            <strong>{email.trim()}</strong>. Confirm your email, then sign in.
+            Your Game Master account is one step away. We emailed a setup link to{' '}
+            <strong>{email.trim()}</strong>. Open it to verify your email, set your password,
+            and your Game Master access is unlocked automatically.
+          </p>
+          <p className="faint" style={{ fontSize: 12, marginTop: 8, lineHeight: 1.45 }}>
+            The link expires. If nothing arrives after a few minutes, register again on this
+            page - registering the same email sends a fresh link.
           </p>
           <Link to="/login" className="btn btn-secondary btn-block" style={{ marginTop: 16 }}>
             Back to sign in
@@ -164,7 +134,8 @@ export default function SignUpPage() {
           <div>
             <p className="login-title">Create your Game Master account</p>
             <p className="login-copy">
-              Build Games, invite Players and follow every lesson run and exam from the
+              We email you a secure setup link to verify your address and set your password.
+              Then you can build Games, invite Players and follow every lesson run from the
               dashboard.
             </p>
           </div>
@@ -199,26 +170,6 @@ export default function SignUpPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="gamemaster@example.com"
             />
-            <label htmlFor="signup-password">Password</label>
-            <input
-              id="signup-password"
-              type="password"
-              autoComplete="new-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 8 characters, one letter and one number"
-            />
-            <label htmlFor="signup-confirm-password">Confirm password</label>
-            <input
-              id="signup-confirm-password"
-              type="password"
-              autoComplete="new-password"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Repeat your password"
-            />
             <label htmlFor="signup-code">Bootstrap or invite code</label>
             <input
               id="signup-code"
@@ -229,7 +180,7 @@ export default function SignUpPage() {
             />
             <p className="faint" style={{ fontSize: 12, marginTop: 2, lineHeight: 1.45 }}>
               First Game Master? Use the one-time bootstrap code. Have an invite? Paste your
-              invite code.
+              invite code. Your password is set in the next step from the email link.
             </p>
             {error && (
               <p className="error-box" role="alert" style={{ marginTop: 8 }}>
@@ -238,7 +189,7 @@ export default function SignUpPage() {
             )}
             <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
               <UserPlus size={16} aria-hidden="true" />
-              {busy ? 'Creating account...' : 'Create account'}
+              {busy ? 'Sending setup email...' : 'Send setup email'}
             </button>
           </form>
           <div className="login-links">

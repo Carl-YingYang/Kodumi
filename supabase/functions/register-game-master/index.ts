@@ -7,15 +7,37 @@
 //
 //   GM_SIGNUP_MODE   'invite' (default) | 'bootstrap' | 'open'
 //   GM_BOOTSTRAP_CODE  one-time bootstrap code for the FIRST Game Master
-//                      (bootstrap mode refuses once a Game Master exists)
+//                      (bootstrap mode refuses once a VERIFIED Game Master
+//                      exists - abandoned registrations never lock it)
 //   GM_WEB_ORIGINS   optional comma-separated allowed CORS origins;
 //                    when unset the request origin is reflected (dev mode)
+//   GM_SETUP_REDIRECT_URL  optional full URL of the dashboard /setup page
+//                    (e.g. https://your-dashboard-origin/setup). When set it
+//                    is passed to the invitation email so the verification
+//                    link lands directly on the password-setup page. When
+//                    unset, Supabase Auth redirects to the project Site URL,
+//                    which must point at the dashboard (the dashboard routes
+//                    a pending Game Master session to /setup itself).
 //
-// Flow: validate -> rate limit -> verify mode/code -> admin createUser
-// (display_name metadata only, never a role) -> the DB trigger creates the
-// profile as Player -> this function promotes the fresh profile to
-// 'teacher' with the service key -> on promotion failure the auth user is
-// deleted so no half-provisioned account is left behind.
+// Flow (real email verification lifecycle):
+//   validate -> rate limit -> verify mode/code ->
+//   auth.admin.inviteUserByEmail (Supabase Auth SENDS the invitation email;
+//   no password is collected at registration - the Game Master sets one after
+//   clicking the email link) -> if the invite API returns an already-confirmed
+//   user, email confirmations are DISABLED on the project: the stranded
+//   passwordless account is deleted and 'email_verification_disabled' is
+//   returned (never a fake "check your email") -> a pending row is recorded
+//   in game_master_registrations (service role) -> response
+//   { status: 'verification_email_sent' } only after the invite request
+//   succeeded.
+//
+// The trusted 'teacher' role is NOT granted here. The invite link lands on
+// the dashboard /setup page where the Game Master sets a password, and the
+// JWT-verified complete-game-master-setup Edge Function re-checks the email
+// confirmation through the admin API before promoting the profile. Verified
+// accounts therefore receive the role; unverified ones never do. Duplicate
+// confirmed emails return 'email_in_use'; a still-unconfirmed email is
+// re-invited (safe recovery for expired or abandoned registrations).
 //
 // Deploy:
 //   supabase functions deploy register-game-master
@@ -24,16 +46,18 @@
 // Call:
 //   POST /functions/v1/register-game-master
 //   Headers: Content-Type: application/json, apikey: <anon key>
-//   Body: { display_name, email, password, code? }
-//   200 { status: 'ok' } | { status: 'confirmation_pending' }
-//   4xx { error: 'missing_fields' | 'weak_password' | 'invalid_email' |
-//                'bad_display_name' | 'invalid_code' | 'expired_code' |
-//                'used_code' | 'email_bound_mismatch' | 'email_in_use' |
-//                'rate_limited' | 'signup_disabled' | 'server_error' }
+//   Body: { display_name, email, code? }   (password is ignored for backward
+//          compatibility - passwords are set on the /setup page)
+//   200 { status: 'verification_email_sent', email }
+//   4xx/5xx { error: 'missing_fields' | 'invalid_email' | 'bad_display_name' |
+//              'invalid_code' | 'expired_code' | 'used_code' |
+//              'email_bound_mismatch' | 'email_in_use' | 'rate_limited' |
+//              'signup_disabled' | 'email_verification_disabled' |
+//              'server_error' }
 
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
-const PASSWORD_MIN = 8;
+const REGISTRATION_TTL_MS = 72 * 60 * 60 * 1000; // bootstrap / open mode row expiry
 
 function json(body: unknown, status: number, cors: Record<string, string>): Response {
   return new Response(JSON.stringify(body), {
@@ -85,14 +109,16 @@ function validEmail(email: string): boolean {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
 }
 
-function validPassword(password: string): boolean {
-  return password.length >= PASSWORD_MIN && /[A-Za-z]/.test(password) && /\d/.test(password);
-}
-
 function clientIp(req: Request): string {
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) return forwarded.split(',')[0].trim();
   return req.headers.get('cf-connecting-ip') ?? '';
+}
+
+/** Optional dashboard /setup redirect URL for the invitation email. */
+function setupRedirectUrl(): string | null {
+  const value = (Deno.env.get('GM_SETUP_REDIRECT_URL') ?? '').trim();
+  return /^https?:\/\//.test(value) ? value : null;
 }
 
 Deno.serve(async (req: Request) => {
@@ -122,18 +148,17 @@ Deno.serve(async (req: Request) => {
 
   const displayName = (body.display_name ?? '').trim();
   const email = (body.email ?? '').trim().toLowerCase();
-  const password = body.password ?? '';
   const code = (body.code ?? '').trim().toUpperCase();
+  // NOTE: `password` is accepted (old clients) but intentionally IGNORED.
+  // Passwords are set by the Game Master on the /setup page after verifying
+  // the email link; registration never creates a password-bearing account.
 
   // ---- input validation -------------------------------------------------
-  if (!email || !password || !displayName || password.length < PASSWORD_MIN) {
+  if (!email || !displayName) {
     return json({ error: 'missing_fields' }, 400, cors);
   }
   if (!validEmail(email)) {
     return json({ error: 'invalid_email' }, 400, cors);
-  }
-  if (!validPassword(password)) {
-    return json({ error: 'weak_password' }, 400, cors);
   }
   if (displayName.length < 2 || displayName.length > 40) {
     return json({ error: 'bad_display_name' }, 400, cors);
@@ -154,6 +179,7 @@ Deno.serve(async (req: Request) => {
   // ---- registration mode / code validation ------------------------------
   const mode = (Deno.env.get('GM_SIGNUP_MODE') ?? 'invite').toLowerCase();
   let inviteId: string | null = null;
+  let inviteExpiresAt: string | null = null;
 
   if (mode === 'open') {
     // Explicitly configured open mode (development only, not recommended).
@@ -167,7 +193,10 @@ Deno.serve(async (req: Request) => {
       .select('id', { count: 'exact', head: true })
       .eq('role', 'teacher');
     if ((teacherCount ?? 0) > 0) {
-      // Bootstrap is strictly for the FIRST Game Master; afterwards invites only.
+      // Bootstrap is strictly for the FIRST Game Master. Because 'teacher'
+      // is granted only after email verification (complete-game-master-
+      // setup), this lock closes exactly when a real, verified Game Master
+      // exists - an abandoned or expired registration can never consume it.
       return json({ error: 'invalid_code' }, 403, cors);
     }
     if (!code || !constantTimeEqual(code, bootstrapCode.trim().toUpperCase())) {
@@ -192,54 +221,89 @@ Deno.serve(async (req: Request) => {
     if ((invite.use_count as number) >= (invite.max_uses as number)) {
       return json({ error: 'used_code' }, 403, cors);
     }
-    if (invite.email && invite.email !== email) {
+    if (invite.email && invite.email.toLowerCase() !== email) {
       return json({ error: 'email_bound_mismatch' }, 403, cors);
     }
     inviteId = invite.id as string;
+    inviteExpiresAt = invite.expires_at as string;
   }
 
-  // ---- account creation (server-trusted; never trust client role data) --
-  const { data: created, error: createError } = await admin.auth.admin.createUser({
-    email,
-    password,
-    user_metadata: { display_name: displayName },
-    // email confirmation stays governed by the project's auth settings
-  });
+  // ---- invitation email (real verification; no silent auto-confirm) -----
+  // Supabase Auth sends the invitation email itself. admin.createUser()
+  // (the previous implementation) never sends email and was the root cause
+  // of the fake "Check your email" state.
+  const redirectTo = setupRedirectUrl();
+  const inviteOptions: { data: Record<string, string>; redirectTo?: string } = {
+    data: { display_name: displayName },
+  };
+  if (redirectTo) inviteOptions.redirectTo = redirectTo;
 
-  if (createError || !created?.user) {
-    const err = createError as { code?: string; message?: string } | null;
-    if (err && (err.code === 'email_exists' || /already|exists/i.test(err.message ?? ''))) {
+  const { data: invited, error: inviteEmailError } = await admin.auth.admin.inviteUserByEmail(
+    email,
+    inviteOptions,
+  );
+
+  if (inviteEmailError || !invited?.user) {
+    const err = inviteEmailError as { code?: string; status?: number; message?: string } | null;
+    const alreadyRegistered =
+      err?.code === 'email_exists' ||
+      (err?.status === 422 && /already|registered|in use/i.test(err?.message ?? ''));
+    if (alreadyRegistered) {
       return json({ error: 'email_in_use' }, 409, cors);
     }
     return json({ error: 'server_error' }, 500, cors);
   }
 
-  const userId = created.user.id;
-
-  // ---- trusted promotion to Game Master ---------------------------------
-  const { error: promoteError } = await admin
-    .from('profiles')
-    .update({ role: 'teacher' })
-    .eq('id', userId);
-
-  if (promoteError) {
-    // Compensating cleanup: never leave a half-provisioned Game Master.
-    await admin.auth.admin.deleteUser(userId);
-    return json({ error: 'server_error' }, 500, cors);
+  // Autoconfirm guard: when the project has email confirmations DISABLED,
+  // inviteUserByEmail silently confirms the user and sends NO email. The
+  // returned account would be confirmed yet passwordless (unsignable, never
+  // promoted). Never report success for that: clean it up and tell the
+  // operator to enable email confirmations.
+  if (invited.user.email_confirmed_at) {
+    await admin.auth.admin.deleteUser(invited.user.id);
+    return json({ error: 'email_verification_disabled' }, 503, cors);
   }
 
-  // ---- consume the invitation (only after full success) ------------------
-  if (inviteId) {
+  // ---- record / refresh the pending registration -------------------------
+  // The invite is NOT consumed here - only complete-game-master-setup
+  // consumes it after the email is verified, so an abandoned registration
+  // leaves the code (and the bootstrap slot) usable.
+  const nowIso = new Date().toISOString();
+  const expiresAt =
+    inviteExpiresAt ?? new Date(Date.now() + REGISTRATION_TTL_MS).toISOString();
+  const { data: pending } = await admin
+    .from('game_master_registrations')
+    .select('id')
+    .eq('status', 'invited')
+    .eq('email', email)
+    .maybeSingle();
+
+  if (pending?.id) {
+    // Re-registration (recovery for expired/abandoned invites): refresh the
+    // user id, expiry and invite binding so the newest email works.
     await admin
-      .from('game_master_invites')
-      .update({ use_count: 1, used_by: userId, used_at: new Date().toISOString() })
-      .eq('id', inviteId);
+      .from('game_master_registrations')
+      .update({
+        mode,
+        display_name: displayName,
+        user_id: invited.user.id,
+        invite_id: inviteId,
+        invite_sent_at: nowIso,
+        expires_at: expiresAt,
+      })
+      .eq('id', pending.id);
+  } else {
+    await admin.from('game_master_registrations').insert({
+      mode,
+      email,
+      display_name: displayName,
+      user_id: invited.user.id,
+      invite_id: inviteId,
+      invite_sent_at: nowIso,
+      expires_at: expiresAt,
+    });
   }
 
-  const pendingConfirmation = !created.user.email_confirmed_at;
-  return json(
-    { status: pendingConfirmation ? 'confirmation_pending' : 'ok' },
-    200,
-    cors,
-  );
+  // Success: the invitation email delivery request actually succeeded.
+  return json({ status: 'verification_email_sent', email }, 200, cors);
 });

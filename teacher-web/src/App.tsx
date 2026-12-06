@@ -5,6 +5,7 @@ import { getSupabase, isSupabaseConfigured } from './lib/supabase';
 import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
+import SetupAccountPage from './pages/SetupAccountPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import DashboardPage from './pages/DashboardPage';
@@ -16,7 +17,7 @@ import CoursesPage from './pages/CoursesPage';
 import AssignmentsPage from './pages/AssignmentsPage';
 import AccountPage from './pages/AccountPage';
 
-type AccessState = 'idle' | 'checking' | 'ok' | 'rejected';
+type AccessState = 'idle' | 'checking' | 'ok' | 'pending_setup' | 'rejected';
 
 /**
  * Routing + auth/authorization gate for the Game Master Dashboard.
@@ -31,10 +32,17 @@ type AccessState = 'idle' | 'checking' | 'ok' | 'rejected';
  * - The real security boundary stays in RLS (`is_teacher()` policies) on the
  *   backend; this gate only prevents rendering the shell.
  * - Sign-up runs through the register-game-master Edge Function (bootstrap or
- *   invite code required), so /signup, /forgot and /reset are reachable
- *   without a session. /reset always mounts its own page: it shows the reset
- *   form when a recovery session exists and a "link not active" state when
- *   none does, regardless of the gate.
+ *   invite code required), so /signup, /forgot, /reset and /setup are
+ *   reachable without a session. /setup (Game Master password setup after the
+ *   invitation email link) and /reset always mount their own page: they show
+ *   their form when a matching session exists and a "link not active" state
+ *   when none does, regardless of the gate.
+ * - A session created by an invitation link belongs to an account that has
+ *   verified its email but not yet set a password (and therefore does not
+ *   hold the Game Master role yet). For those, the gate reads the caller's
+ *   own pending registration row (RLS: user reads own) and routes them to
+ *   /setup instead of rejecting. Every other non-Game-Master session is
+ *   signed out immediately and sent back to the login screen.
  *
  * Visible product identity says "Game Master" and "Player" everywhere;
  * internal database role identifiers keep the legacy 'teacher' value for
@@ -84,13 +92,31 @@ export default function App() {
         if (cancelled) return;
         const role = error ? null : (data as { role?: string } | null)?.role ?? null;
         if (role !== 'teacher') {
-          setAuthError(
-            role === null
-              ? 'Could not verify Game Master access. Please try again.'
-              : 'This account does not have Game Master access. Players sign in from the mobile app.',
-          );
-          setAccess('rejected');
-          void supabase.auth.signOut();
+          // A pending Game Master (email verified via the invitation link,
+          // password setup not finished) still holds the Player role. Detect
+          // their own pending registration row through RLS and let them
+          // finish /setup instead of rejecting. Anything else (including read
+          // errors) fails closed.
+          supabase
+            .from('game_master_registrations')
+            .select('id')
+            .eq('user_id', session.user.id)
+            .eq('status', 'invited')
+            .maybeSingle()
+            .then(({ data: pending, error: pendingError }) => {
+              if (cancelled) return;
+              if (!pendingError && pending) {
+                setAccess('pending_setup');
+                return;
+              }
+              setAuthError(
+                role === null
+                  ? 'Could not verify Game Master access. Please try again.'
+                  : 'This account does not have Game Master access. Players sign in from the mobile app.',
+              );
+              setAccess('rejected');
+              void supabase.auth.signOut();
+            });
           return;
         }
         setAccess('ok');
@@ -141,11 +167,19 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage initialError={authError} />} />
         <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/setup" element={<SetupAccountPage session={session} />} />
         <Route path="/forgot" element={<ForgotPasswordPage />} />
         <Route path="/reset" element={<ResetPasswordPage session={session} />} />
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     );
+  }
+
+  if (access === 'pending_setup') {
+    // A verified, not-yet-provisioned Game Master: the only screen that
+    // matters is the password setup callback. Rendered for any path so deep
+    // links to dashboard pages cannot leak the shell either.
+    return <SetupAccountPage session={session} />;
   }
 
   if (access !== 'ok') {
@@ -166,9 +200,12 @@ export default function App() {
 
   return (
     <Routes>
-      {/* /reset is public even with a session: it renders its own state
-          (reset form when a recovery session exists, guidance otherwise). */}
+      {/* /reset and /setup are public even with a session: they render their
+          own state (reset/setup forms when a matching session exists,
+          guidance otherwise). A fully provisioned Game Master opening /setup
+          is simply sent to the dashboard. */}
       <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+      <Route path="/setup" element={<Navigate to="/" replace />} />
       <Route
         path="*"
         element={
