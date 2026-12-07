@@ -11,8 +11,7 @@ import { useMemo, useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { CodeBlock } from "@/components/ui/CodeBlock";
-import { NeoButton } from "@/components/ui/NeoButton";
-import { NeoCard } from "@/components/ui/primitives";
+import { Button, Card } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 import type { TraceCodeQuestion } from "@/types";
@@ -64,7 +63,7 @@ export function TraceCodeExercise({
 
       {step ? (
         <>
-          <NeoCard style={styles.noteCard}>
+          <Card style={styles.noteCard}>
             <Text style={styles.sectionLabel}>Variables</Text>
             {variableNames.length > 0 ? (
               <View style={styles.variableList}>
@@ -81,20 +80,20 @@ export function TraceCodeExercise({
             ) : (
               <Text style={styles.caption}>No variables yet</Text>
             )}
-          </NeoCard>
+          </Card>
 
-          <NeoCard bg={C.primarySoft} style={styles.noteCard}>
+          <Card bg={C.primarySoft} style={styles.noteCard}>
             <Text style={styles.sectionLabel}>Output</Text>
             {step.output ? (
               <Text style={styles.outputText}>{step.output}</Text>
             ) : (
               <Text style={styles.caption}>(nothing printed yet)</Text>
             )}
-          </NeoCard>
+          </Card>
 
-          <NeoCard bg={C.warningSoft} style={styles.noteCard}>
+          <Card bg={C.warningSoft} style={styles.noteCard}>
             <Text style={styles.noteText}>{step.explanation}</Text>
-          </NeoCard>
+          </Card>
 
           <Text style={styles.stepLabel}>
             {STEP_LABEL(safeIndex + 1, totalSteps)}
@@ -102,14 +101,14 @@ export function TraceCodeExercise({
 
           {!locked ? (
             <View style={styles.controlsRow}>
-              <NeoButton
+              <Button
                 label="Replay"
                 icon="refresh"
                 variant="secondary"
                 onPress={() => setStepIndex(0)}
                 style={styles.controlButton}
               />
-              <NeoButton
+              <Button
                 label="Back"
                 icon="chevron-back"
                 variant="secondary"
@@ -118,7 +117,7 @@ export function TraceCodeExercise({
                 style={styles.controlButton}
               />
               {atLast ? (
-                <NeoButton
+                <Button
                   label={
                     mode === "exam"
                       ? examCtaLabel(answered, false)
@@ -129,7 +128,7 @@ export function TraceCodeExercise({
                   style={styles.controlButton}
                 />
               ) : (
-                <NeoButton
+                <Button
                   label="Next step"
                   icon="chevron-forward"
                   variant="secondary"

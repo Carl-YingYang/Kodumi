@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CourseStatusBadge } from '@/components/courses/CourseTile';
@@ -58,7 +57,7 @@ export function CourseCard({
           ) : null}
           <View style={styles.metaRow}>
             {metaChips.map((chip) => (
-              <Chip key={chip.label} label={chip.label} icon={chip.icon} bg={C.surface} />
+              <Badge key={chip.label} label={chip.label} icon={chip.icon} tone="neutral" />
             ))}
           </View>
         </View>
@@ -77,15 +76,15 @@ export function CourseCard({
         </View>
       ) : null}
 
-      <NeoButton label={cta.label} icon={cta.icon} fullWidth size="lg" onPress={cta.onPress} />
+      <Button label={cta.label} icon={cta.icon} fullWidth size="lg" onPress={cta.onPress} />
     </>
   );
 
   if (!onPressCard) {
     return (
-      <NeoCard bg={accentBg} style={styles.card}>
+      <Card bg={accentBg} style={styles.card}>
         {card}
-      </NeoCard>
+      </Card>
     );
   }
 
@@ -96,9 +95,9 @@ export function CourseCard({
       accessibilityLabel={`Open course ${title}`}
       style={({ pressed }) => [pressed && styles.cardPressed]}
     >
-      <NeoCard bg={accentBg} style={styles.card}>
+      <Card bg={accentBg} style={styles.card}>
         {card}
-      </NeoCard>
+      </Card>
     </Pressable>
   );
 }

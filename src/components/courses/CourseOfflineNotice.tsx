@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 
 export interface CourseOfflineNoticeProps {
   /** Re-runs the Game course fetch. */
@@ -28,7 +28,7 @@ export function CourseOfflineNotice({ onRetry }: CourseOfflineNoticeProps) {
         <Text style={styles.title}>Game courses couldn&apos;t refresh</Text>
         <Text style={styles.body}>Showing saved content - retry when you&apos;re back online.</Text>
       </View>
-      <NeoButton label="Retry" icon="refresh" variant="secondary" size="sm" onPress={onRetry} />
+      <Button label="Retry" icon="refresh" variant="secondary" size="sm" onPress={onRetry} />
     </View>
   );
 }

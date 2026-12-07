@@ -5,14 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CharacterStage } from '@/components/characters/CharacterStage';
-import {
-    Card,
-    IconTile,
-    ProgressBar,
-    SectionHeader,
-    Skeleton,
-    makeText,
-} from '@/components/ui/core';
+import { Card, IconTile, ProgressBar, SectionHeader, Skeleton, makeText } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';

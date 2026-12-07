@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { CompanionCard } from '@/components/cards/CompanionCard';
 import { CompanionDetailsModal } from "@/components/companions/CompanionDetailsModal";
-import { NeoCard, SectionTitle } from "@/components/ui/primitives";
+import { Card, SectionTitle } from '@/components/ui/core';
 import { FONT, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { COMPANIONS, isCompanionUnlocked, unlockedCompanionIds } from '@/features/companions/companions';
@@ -51,7 +51,7 @@ export default function CompanionsScreen() {
 
       {/* Currently equipped summary */}
       {equipped ? (
-        <NeoCard bg={accents[equipped.accent] ?? C.primarySoft} style={styles.equippedCard}>
+        <Card bg={accents[equipped.accent] ?? C.primarySoft} style={styles.equippedCard}>
           <View style={styles.equippedRow}>
             <AnimatedSprite companion={equipped.id} size="md" float />
             <View style={{ flex: 1, gap: 4 }}>
@@ -63,7 +63,7 @@ export default function CompanionsScreen() {
               <Ionicons name="star" size={14} color={C.onPrimary} />
             </View>
           </View>
-        </NeoCard>
+        </Card>
       ) : null}
 
       <Text style={[styles.unlockSummary, { color: C.textMuted }]}>

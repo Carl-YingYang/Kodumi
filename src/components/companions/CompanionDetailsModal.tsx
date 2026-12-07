@@ -19,8 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { Chip } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button } from '@/components/ui/core';
 import { useToast } from '@/components/ui/Toast';
 import { FONT, RADIUS, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -192,11 +191,11 @@ export function CompanionDetailsModal({
             <View style={styles.titleRow}>
               <Text style={[styles.name, { color: C.text }]}>{active.name}</Text>
               {snapshot.selected ? (
-                <Chip label="Equipped" icon="star" bg={C.primary} />
+                <Badge label="Equipped" icon="star" tone="neutral" />
               ) : snapshot.unlocked ? (
-                <Chip label="Unlocked" icon="checkmark" bg={C.successSoft} />
+                <Badge label="Unlocked" icon="checkmark" tone="success" />
               ) : (
-                <Chip label="Locked" icon="lock-closed" bg={C.surfaceAlt} />
+                <Badge label="Locked" icon="lock-closed" tone="neutral" />
               )}
             </View>
 
@@ -212,7 +211,7 @@ export function CompanionDetailsModal({
                   </Text>
                 </View>
               ) : (
-                <NeoButton
+                <Button
                   label={`Choose ${active.name}`}
                   icon="happy"
                   size="lg"
@@ -222,7 +221,7 @@ export function CompanionDetailsModal({
               )
             ) : (
               <View style={styles.lockedActions}>
-                <NeoButton
+                <Button
                   label="Locked"
                   icon="lock-closed"
                   size="lg"

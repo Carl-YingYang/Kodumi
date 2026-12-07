@@ -5,12 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { LandingTutorial } from '@/components/onboarding/LandingTutorial';
-import {
-    Button,
-    Card,
-    Header,
-    ListRow,
-} from '@/components/ui/core';
+import { Button, Card, Header, ListRow } from '@/components/ui/core';
 import { Slider } from '@/components/ui/Slider';
 import { FONT, SPACING, type Palette, type ThemeMode } from "@/constants/theme";
 import { useTheme } from '@/state/ThemeProvider';

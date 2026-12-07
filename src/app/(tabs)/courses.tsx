@@ -11,16 +11,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import {
-    Badge,
-    Button,
-    EmptyState,
-    IconTile,
-    ProgressBar,
-    SegmentedControl,
-    Skeleton,
-    makeText,
-} from '@/components/ui/core';
+import { Badge, Button, EmptyState, IconTile, ProgressBar, SegmentedControl, Skeleton, makeText } from '@/components/ui/core';
 import { TextField } from '@/components/ui/inputs';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";

@@ -9,8 +9,7 @@ import { CharacterStage } from '@/components/characters/CharacterStage';
 import { ExerciseRenderer } from '@/components/exercises';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { Badge, Button, Card, LoadingView, ProgressBar } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, cardShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -360,10 +359,10 @@ export default function ExamScreen() {
   if (!course || !parsed) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>{courseError ?? 'Test not found'}</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -394,10 +393,10 @@ export default function ExamScreen() {
             >
               <Ionicons name="chevron-back" size={26} color={C.text} />
             </Pressable>
-            <Chip
+            <Badge
               label={kind === 'diagnostic' ? 'Skip ahead' : 'Test'}
               icon={kind === 'diagnostic' ? 'rocket' : 'library'}
-              bg={kind === 'diagnostic' ? C.successSoft : C.primarySoft}
+              tone="success"
             />
           </View>
 
@@ -410,7 +409,7 @@ export default function ExamScreen() {
           </Text>
 
           {kind === 'diagnostic' ? (
-            <NeoCard bg={C.successSoft}>
+            <Card bg={C.successSoft}>
               <View style={styles.introRow}>
                 <Ionicons name="information-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
@@ -424,9 +423,9 @@ export default function ExamScreen() {
                   Not passing changes nothing - Kodumi simply recommends lessons to study.
                 </Text>
               </View>
-            </NeoCard>
+            </Card>
           ) : (
-            <NeoCard bg={C.primarySoft}>
+            <Card bg={C.primarySoft}>
               <View style={styles.introGrid}>
                 <View style={styles.introStat}>
                   <Text style={styles.introStatValue}>{blueprint?.questionCount ?? '?'}</Text>
@@ -449,33 +448,33 @@ export default function ExamScreen() {
                   Answers stay hidden until you submit. Flag questions to review them before submitting.
                 </Text>
               </View>
-            </NeoCard>
+            </Card>
           )}
 
           {kind !== 'diagnostic' && blueprint ? (
-            <NeoCard>
+            <Card>
               <Text style={styles.coverageTitle}>What it covers</Text>
               <View style={styles.coverageList}>
                 {blueprint.blueprint.map((item) => (
                   <View key={item.topicId} style={styles.coverageRow}>
                     <Text style={styles.coverageTopic}>{TOPIC_LABELS[item.topicId] ?? item.topicId}</Text>
-                    <Chip label={`${item.count}`} icon="help-circle" bg={C.surface} />
+                    <Badge label={`${item.count}`} icon="help-circle" tone="neutral" />
                   </View>
                 ))}
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {formError ? (
-            <NeoCard bg={C.dangerSoft}>
+            <Card bg={C.dangerSoft}>
               <View style={styles.introRow}>
                 <Ionicons name="warning" size={18} color={C.text} />
                 <Text style={styles.introRowText}>{formError}</Text>
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoButton
+          <Button
             label={starting ? 'Preparing...' : 'Start assessment'}
             icon="play"
             size="lg"
@@ -533,7 +532,7 @@ export default function ExamScreen() {
           </Text>
 
           {result.wrongQuestionIds.length > 0 ? (
-            <NeoCard bg={C.dangerSoft} style={styles.resultCard}>
+            <Card bg={C.dangerSoft} style={styles.resultCard}>
               <Text style={styles.fixTitle}>
                 {result.wrongQuestionIds.length} question
                 {result.wrongQuestionIds.length === 1 ? '' : 's'} to review
@@ -542,7 +541,7 @@ export default function ExamScreen() {
                 The official score never changes. Review mistakes below, or retake for a fresh set of questions.
               </Text>
               <View style={styles.resultButtons}>
-                <NeoButton
+                <Button
                   label="Review answers"
                   icon="eye"
                   variant="secondary"
@@ -552,24 +551,24 @@ export default function ExamScreen() {
                   }}
                   style={{ flex: 1 }}
                 />
-                <NeoButton label="Review mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
+                <Button label="Review mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
               </View>
-            </NeoCard>
+            </Card>
           ) : (
-            <NeoCard bg={C.successSoft} style={styles.resultCard}>
+            <Card bg={C.successSoft} style={styles.resultCard}>
               <Text style={styles.fixTitle}>Every answer correct!</Text>
-              <NeoButton
+              <Button
                 label="Review answers"
                 icon="eye"
                 variant="secondary"
                 onPress={() => setPhase('review')}
                 style={{ marginTop: SPACING.md }}
               />
-            </NeoCard>
+            </Card>
           )}
 
           {kind === 'diagnostic' && moduleId && !result.passed ? (
-            <NeoCard>
+            <Card>
               <Text style={styles.fixTitle}>Recommended lessons</Text>
               {recommendedLessons(
                 course.id,
@@ -582,7 +581,7 @@ export default function ExamScreen() {
                   <Text style={styles.recommendText} numberOfLines={2}>
                     {rec.title}
                   </Text>
-                  <NeoButton
+                  <Button
                     label="Study"
                     size="sm"
                     variant="secondary"
@@ -595,10 +594,10 @@ export default function ExamScreen() {
                   />
                 </View>
               ))}
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoButton
+          <Button
             label="Back to course path"
             icon="map"
             size="lg"
@@ -635,7 +634,7 @@ export default function ExamScreen() {
             const isCorrect = result.correctByQid[qid] ?? false;
             const correctText = correctAnswerPreview(q);
             return (
-              <NeoCard key={qid} style={styles.reviewCard}>
+              <Card key={qid} style={styles.reviewCard}>
                 <View style={styles.reviewHead}>
                   <Ionicons
                     name={isCorrect ? 'checkmark-circle' : 'close-circle'}
@@ -643,9 +642,9 @@ export default function ExamScreen() {
                     color={isCorrect ? C.success : C.danger}
                   />
                   <Text style={styles.reviewCount}>Question {idx + 1}</Text>
-                  <Chip
+                  <Badge
                     label={isCorrect ? 'Correct' : 'Incorrect'}
-                    bg={isCorrect ? C.successSoft : C.dangerSoft}
+                    tone="success"
                   />
                 </View>
                 <Text style={styles.reviewPrompt}>{q.prompt}</Text>
@@ -655,10 +654,10 @@ export default function ExamScreen() {
                   </View>
                 )}
                 <Text style={styles.explanation}>{q.explanation}</Text>
-              </NeoCard>
+              </Card>
             );
           })}
-          <NeoButton label="Back to results" icon="arrow-back" fullWidth onPress={() => setPhase('results')} />
+          <Button label="Back to results" icon="arrow-back" fullWidth onPress={() => setPhase('results')} />
         </ScrollView>
       </View>
     );
@@ -694,7 +693,7 @@ export default function ExamScreen() {
               color={C.primary}
             />
           </View>
-          <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={C.successSoft} />
+          <Badge label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" tone="success" />
         </View>
         <ScrollView
           ref={scrollRef}
@@ -706,10 +705,10 @@ export default function ExamScreen() {
             <Text style={styles.questionCount}>
               Question {fixSession.index + 1} of {fixSession.questionIds.length}
             </Text>
-            <Chip
+            <Badge
               label="Reviewing mistakes never changes the official score"
               icon="shield-checkmark"
-              bg={C.primarySoft}
+              tone="primary"
             />
           </View>
           <ExerciseRenderer
@@ -781,7 +780,7 @@ export default function ExamScreen() {
             You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
             stays exactly as it was - retake the exam anytime for a fresh score.
           </Text>
-          <NeoButton
+          <Button
             label="Back to course path"
             icon="map"
             size="lg"
@@ -815,13 +814,13 @@ export default function ExamScreen() {
           <ProgressBar value={answeredCount} max={formQuestions.length} height={10} color={C.primary} />
         </View>
         {durationSec > 0 ? (
-          <Chip
+          <Badge
             label={formatRemaining(remainingSec)}
             icon="time"
-            bg={remainingSec < 60 ? C.dangerSoft : C.warningSoft}
+            tone="warning"
           />
         ) : (
-          <Chip label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" bg={C.primarySoft} />
+          <Badge label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" tone="primary" />
         )}
       </View>
 
@@ -890,7 +889,7 @@ export default function ExamScreen() {
         <View style={{ height: 40 }} />
 
         <View style={styles.navRow}>
-          <NeoButton
+          <Button
             label="Previous"
             icon="chevron-back"
             variant="secondary"
@@ -899,7 +898,7 @@ export default function ExamScreen() {
             style={{ flex: 1 }}
           />
           {session.index + 1 < formQuestions.length ? (
-            <NeoButton
+            <Button
               label="Next"
               icon="chevron-forward"
               variant="secondary"
@@ -914,7 +913,7 @@ export default function ExamScreen() {
 
       {/* Submit bar (normal flex child below the ScrollView) */}
       <View style={[styles.submitBar, { paddingBottom: insets.bottom + SPACING.md }]}>
-        <NeoButton
+        <Button
           label={`Submit exam (${answeredCount}/${formQuestions.length} answered)`}
           icon="checkmark-done"
           size="lg"

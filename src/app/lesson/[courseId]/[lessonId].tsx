@@ -18,9 +18,8 @@ import { ExerciseRenderer } from '@/components/exercises';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
-import { Button, Card, IconButton, ProgressBar, Badge, makeText, Skeleton } from '@/components/ui/core';
-import { LoadingView } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { Badge, Button, Card, IconButton, ProgressBar, LoadingView } from '@/components/ui/core';
+import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {

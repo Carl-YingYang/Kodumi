@@ -13,9 +13,9 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 
 export interface CourseFilterSheetProps {
   visible: boolean;
@@ -204,7 +204,7 @@ export function CourseFilterSheet({
             </FilterSection>
           </ScrollView>
 
-          <NeoButton
+          <Button
             label={`Show ${resultCount} course${resultCount === 1 ? '' : 's'}`}
             icon="checkmark"
             size="lg"

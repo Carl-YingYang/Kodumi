@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
@@ -68,7 +67,7 @@ export function LearningPathModule({
 
   return (
     <View style={styles.block}>
-      <NeoCard bg={accentBg} style={styles.banner}>
+      <Card bg={accentBg} style={styles.banner}>
         <Pressable
           onPress={onToggleExpanded}
           accessibilityRole="button"
@@ -86,9 +85,9 @@ export function LearningPathModule({
                 {module.title}
               </Text>
               <View style={styles.bannerChips}>
-                {testedOut ? <Chip label="Tested out" icon="ribbon" bg={C.surface} /> : null}
+                {testedOut ? <Badge label="Tested out" icon="ribbon" tone="neutral" /> : null}
                 {complete && !testedOut ? (
-                  <Chip label="Complete" icon="checkmark-circle" bg={C.successSoft} />
+                  <Badge label="Complete" icon="checkmark-circle" tone="success" />
                 ) : null}
               </View>
             </View>
@@ -114,26 +113,26 @@ export function LearningPathModule({
         </Pressable>
 
         <View style={styles.actions}>
-          <NeoButton
+          <Button
             label={examLabel}
             icon="library"
-            variant={examComplete ? 'mint' : examUnlocked ? 'primary' : 'secondary'}
+            variant={examComplete ? 'secondary' : examUnlocked ? 'primary' : 'secondary'}
             size="sm"
             onPress={onOpenExam}
             style={{ flex: 1 }}
           />
           {showJumpAhead ? (
-            <NeoButton
+            <Button
               label={complete ? 'Skip ahead' : 'Skip ahead test'}
               icon="rocket"
-              variant="lavender"
+              variant="secondary"
               size="sm"
               onPress={onOpenJumpAhead}
               style={{ flex: 1 }}
             />
           ) : null}
         </View>
-      </NeoCard>
+      </Card>
 
       {expanded ? (
         <View style={styles.path}>

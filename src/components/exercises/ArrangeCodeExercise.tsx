@@ -11,8 +11,7 @@
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip } from "@/components/ui/primitives";
+import { Badge, Button } from '@/components/ui/core';
 import {
   FONT,
   RADIUS,
@@ -77,7 +76,7 @@ export function ArrangeCodeExercise({
         <Text style={styles.sectionLabel}>
           Tap blocks to build your program
         </Text>
-        <Chip label={`${remaining} left in pool`} />
+        <Badge label={`${remaining} left in pool`} />
       </View>
 
       <View>
@@ -133,7 +132,7 @@ export function ArrangeCodeExercise({
 
       {!locked ? (
         <View style={styles.controlsRow}>
-          <NeoButton
+          <Button
             label="Reset"
             icon="refresh"
             variant="secondary"
@@ -141,7 +140,7 @@ export function ArrangeCodeExercise({
             onPress={() => setPlaced([])}
             style={styles.controlButton}
           />
-          <NeoButton
+          <Button
             label={
               mode === "exam" ? examCtaLabel(answered, dirty) : "Check order"
             }

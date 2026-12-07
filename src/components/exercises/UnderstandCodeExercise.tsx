@@ -11,8 +11,7 @@ import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { CodeBlock } from "@/components/ui/CodeBlock";
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip, NeoCard } from "@/components/ui/primitives";
+import { Badge, Button, Card } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 import type { UnderstandCodeQuestion } from "@/types";
@@ -103,17 +102,17 @@ export function UnderstandCodeExercise({
       </Text>
 
       {activeToken ? (
-        <NeoCard bg={C.primarySoft} style={styles.noteCard}>
+        <Card bg={C.primarySoft} style={styles.noteCard}>
           <View style={styles.noteHeader}>
             <Text style={styles.noteToken}>{activeToken.text}</Text>
-            <Chip label={activeToken.kind} bg={C.surface} />
+            <Badge label={activeToken.kind} tone="neutral" />
           </View>
           <Text style={styles.noteText}>{activeToken.note}</Text>
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!locked ? (
-        <NeoButton
+        <Button
           label={
             mode === "exam" ? examCtaLabel(answered, false) : "I understand"
           }

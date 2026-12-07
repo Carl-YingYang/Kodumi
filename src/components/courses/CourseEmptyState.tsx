@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 
 export type CourseEmptyVariant =
   | 'no-learning'
@@ -26,7 +26,7 @@ const CONTENT: Record<
   'no-learning': {
     icon: 'sparkles',
     title: 'Nothing here yet',
-    body: 'Courses you start - or courses your Game Master assigns to your Games - will appear here with their progress.',
+    body: 'Courses you start - or courses from your classes - will appear here with their progress.',
   },
   'no-results': {
     icon: 'search',
@@ -41,7 +41,7 @@ const CONTENT: Record<
   offline: {
     icon: 'cloud-offline',
     title: "Couldn't refresh Game courses",
-    body: 'Your saved courses are still here. Reconnect to the internet and retry to load the courses your Game Master assigned.',
+    body: 'Your saved courses are still here. Reconnect to the internet and retry to load your class courses.',
   },
 };
 
@@ -59,10 +59,10 @@ export function CourseEmptyState({ variant, actionLabel, onAction }: CourseEmpty
       <Text style={styles.title}>{content.title}</Text>
       <Text style={styles.body}>{content.body}</Text>
       {actionLabel && onAction ? (
-        <NeoButton
+        <Button
           label={actionLabel}
           icon={variant === 'offline' ? 'refresh' : 'arrow-forward'}
-          variant={variant === 'offline' ? 'coral' : 'secondary'}
+          variant={variant === 'offline' ? 'danger' : 'secondary'}
           size="md"
           onPress={onAction}
           style={{ marginTop: SPACING.md }}

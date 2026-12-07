@@ -5,8 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, LoadingView, NeoCard, SectionTitle } from '@/components/ui/primitives';
+import { Badge, Button, Card, LoadingView, SectionTitle } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -199,10 +198,10 @@ export default function DiscoverGameScreen() {
       contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 }]}
       showsVerticalScrollIndicator={false}
     >
-      <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+      <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
       {notAvailable ? (
-        <NeoCard bg={C.surfaceAlt}>
+        <Card bg={C.surfaceAlt}>
           <View style={styles.emptyIconRow}>
             <Ionicons name="eye-off" size={26} color={C.textMuted} />
           </View>
@@ -210,20 +209,20 @@ export default function DiscoverGameScreen() {
           <Text style={styles.emptyText}>
             This game is not available right now. It may be private, paused or archived.
           </Text>
-          <NeoButton
+          <Button
             label="Back"
             icon="chevron-back"
             variant="secondary"
             onPress={() => router.back()}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!notAvailable && loadError ? (
-        <NeoCard bg={C.dangerSoft}>
+        <Card bg={C.dangerSoft}>
           <Text style={styles.errorText}>{loadError}</Text>
-          <NeoButton
+          <Button
             label="Retry"
             icon="refresh"
             size="sm"
@@ -231,49 +230,49 @@ export default function DiscoverGameScreen() {
             onPress={() => setReloadTick((t) => t + 1)}
             style={{ marginTop: SPACING.md }}
           />
-          <NeoButton
+          <Button
             label="Back"
             icon="chevron-back"
             variant="secondary"
             onPress={() => router.back()}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!notAvailable && !loadError && preview ? (
         <>
           {/* Title header */}
-          <NeoCard bg={C.successSoft}>
+          <Card bg={C.successSoft}>
             <Text style={styles.pageTitle}>{preview.name}</Text>
             <Text style={styles.ownerText}>
               Instructor: {preview.owner_name ?? 'Unknown'}
             </Text>
             {preview.description ? <Text style={styles.descText}>{preview.description}</Text> : null}
             <View style={styles.metaRow}>
-              <Chip
+              <Badge
                 label={
                   preview.max_players !== null
                     ? `${preview.member_count} of ${preview.max_players} learners`
                     : `${preview.member_count} learners · No limit`
                 }
                 icon="people"
-                bg={C.surface}
+                tone="neutral"
               />
-              <Chip label={`Created ${friendlyDate(preview.created_at)}`} icon="calendar" bg={C.surface} />
+              <Badge label={`Created ${friendlyDate(preview.created_at)}`} icon="calendar" tone="neutral" />
             </View>
-          </NeoCard>
+          </Card>
 
           {/* Already a member / owner states */}
           {preview.joined ? (
-            <NeoCard bg={C.successSoft}>
+            <Card bg={C.successSoft}>
               <View style={styles.stateRow}>
                 <Ionicons name="checkmark-circle" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You&apos;re already in this class</Text>
                 <Text style={styles.stateText}>
                   Courses and assignments are waiting for you inside.
                 </Text>
-                <NeoButton
+                <Button
                   label="Open game"
                   icon="arrow-forward"
                   fullWidth
@@ -281,18 +280,18 @@ export default function DiscoverGameScreen() {
                   style={{ marginTop: SPACING.md }}
                 />
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {preview.is_owner ? (
-            <NeoCard bg={C.primarySoft}>
+            <Card bg={C.primarySoft}>
               <View style={styles.stateRow}>
                 <Ionicons name="star" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You own this game</Text>
                 <Text style={styles.stateText}>
                   Manage courses and assignments from the web dashboard.
                 </Text>
-                <NeoButton
+                <Button
                   label="Open game"
                   icon="arrow-forward"
                   fullWidth
@@ -300,15 +299,15 @@ export default function DiscoverGameScreen() {
                   style={{ marginTop: SPACING.md }}
                 />
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {/* Join (hidden for members and owners) */}
           {!preview.joined && !preview.is_owner ? (
             joinError ? (
-              <NeoCard bg={C.dangerSoft}>
+              <Card bg={C.dangerSoft}>
                 <Text style={styles.errorText}>{joinError}</Text>
-                <NeoButton
+                <Button
                   label={joining ? 'Joining...' : 'Try again'}
                   icon="add-circle"
                   fullWidth
@@ -316,10 +315,10 @@ export default function DiscoverGameScreen() {
                   onPress={() => void joinGame()}
                   style={{ marginTop: SPACING.md }}
                 />
-              </NeoCard>
+              </Card>
             ) : (
-              <NeoCard>
-                <NeoButton
+              <Card>
+                <Button
                   label={joining ? 'Joining...' : 'Join this class'}
                   icon="add-circle"
                   fullWidth
@@ -329,7 +328,7 @@ export default function DiscoverGameScreen() {
                 <Text style={styles.joinNote}>
                   No invite code needed - this class is open to everyone.
                 </Text>
-              </NeoCard>
+              </Card>
             )
           ) : null}
 
@@ -339,16 +338,16 @@ export default function DiscoverGameScreen() {
             subtitle="Set up by the instructor."
           />
           {(preview.courses ?? []).length === 0 && (preview.custom_courses ?? []).length === 0 ? (
-            <NeoCard bg={C.surfaceAlt}>
+            <Card bg={C.surfaceAlt}>
               <View style={styles.emptyIconRow}>
                 <Ionicons name="map" size={24} color={C.textMuted} />
               </View>
               <Text style={styles.emptyText}>No courses attached yet.</Text>
-            </NeoCard>
+            </Card>
           ) : (
             <>
               {(preview.courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.primarySoft}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -356,12 +355,12 @@ export default function DiscoverGameScreen() {
                         {course.language} - {course.difficulty}
                       </Text>
                     </View>
-                    <Chip label="Catalog" icon="map" bg={C.surface} />
+                    <Badge label="Catalog" icon="map" tone="neutral" />
                   </View>
-                </NeoCard>
+                </Card>
               ))}
               {(preview.custom_courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.primarySoft}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -370,9 +369,9 @@ export default function DiscoverGameScreen() {
                         {course.language} - {course.difficulty}
                       </Text>
                     </View>
-                    <Chip label="Custom" icon="sparkles" bg={C.surface} />
+                    <Badge label="Custom" icon="sparkles" tone="neutral" />
                   </View>
-                </NeoCard>
+                </Card>
               ))}
             </>
           )}

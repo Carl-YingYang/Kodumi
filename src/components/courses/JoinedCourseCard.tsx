@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CourseStatusBadge } from '@/components/courses/CourseTile';
@@ -25,7 +24,7 @@ export function JoinedCourseCard({ course, progress, onPress }: JoinedCourseCard
   const completed = progress ? progress.percent >= 100 : false;
 
   return (
-    <NeoCard bg={isCustom ? C.primarySoft : C.successSoft} style={styles.card}>
+    <Card bg={isCustom ? C.primarySoft : C.successSoft} style={styles.card}>
       <View style={styles.top}>
         <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
           <Ionicons name={isCustom ? 'sparkles' : 'library'} size={24} color={C.text} />
@@ -63,14 +62,14 @@ export function JoinedCourseCard({ course, progress, onPress }: JoinedCourseCard
           ) : null}
         </View>
       </View>
-      <NeoButton
+      <Button
         label={completed ? 'Review course' : progress ? 'Continue course' : 'View course'}
         icon={completed ? 'eye' : progress ? 'play' : 'arrow-forward'}
         fullWidth
         size="lg"
         onPress={onPress}
       />
-    </NeoCard>
+    </Card>
   );
 }
 

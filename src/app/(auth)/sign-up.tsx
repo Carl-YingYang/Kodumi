@@ -4,9 +4,8 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoFieldLabel, NeoInput } from '@/components/ui/NeoInput';
-import { NeoCard } from '@/components/ui/primitives';
+import { Button, Card } from '@/components/ui/core';
+import { TextField } from '@/components/ui/inputs';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { signUpPlayer } from '@/service/authService';
 import { useAuth } from '@/state/AuthProvider';
@@ -88,9 +87,9 @@ export default function SignUpScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+        <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
-        <NeoCard>
+        <Card>
           <Text style={styles.title}>Create Learner account</Text>
           <Text style={styles.subtitle}>
             An account connects you to classes and backs up your progress. Everything
@@ -98,47 +97,44 @@ export default function SignUpScreen() {
           </Text>
 
           <View style={styles.form}>
-            <NeoFieldLabel text="Display name" />
-            <NeoInput
+            <TextField
+              label="Display name"
               value={displayName}
               onChangeText={setDisplayName}
               placeholder="How classmates and instructors see you"
               maxLength={40}
               autoCapitalize="words"
             />
-            <NeoFieldLabel text="Email" />
-            <NeoInput
+            <TextField
+              label="Email"
               value={email}
               onChangeText={setEmail}
               autoCapitalize="none"
               autoComplete="email"
               keyboardType="email-address"
-              placeholder="player@example.com"
-              invalid={Boolean(error)}
+              placeholder="you@example.com"
             />
-            <NeoFieldLabel text="Password" />
-            <NeoInput
+            <TextField
+              label="Password"
               value={password}
               onChangeText={setPassword}
               secureTextEntry
               secureToggle
               autoComplete="new-password"
               placeholder="At least 8 characters"
-              invalid={Boolean(error)}
             />
             <Text style={styles.passwordHint}>{PASSWORD_MESSAGE}</Text>
-            <NeoFieldLabel text="Confirm password" />
-            <NeoInput
+            <TextField
+              label="Confirm password"
               value={confirm}
               onChangeText={setConfirm}
               secureTextEntry
               secureToggle
               autoComplete="new-password"
               placeholder="Repeat your password"
-              invalid={Boolean(error)}
             />
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
-            <NeoButton
+            <Button
               label={busy ? 'Creating account...' : 'Create account'}
               icon="person-add"
               fullWidth
@@ -147,18 +143,18 @@ export default function SignUpScreen() {
               style={{ marginTop: SPACING.sm }}
             />
           </View>
-        </NeoCard>
+        </Card>
 
-        <NeoCard bg={C.primarySoft}>
+        <Card bg={C.primarySoft}>
           <Text style={styles.infoTitle}>Already have an account?</Text>
-          <NeoButton
+          <Button
             label="Sign in instead"
             variant="secondary"
             fullWidth
             onPress={() => router.replace('/(auth)/sign-in')}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
 
         <Text style={styles.footnote}>
           Kodumi only stores your display name, email and learning progress. No

@@ -11,9 +11,9 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 import type { CompleteCodeQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
@@ -119,7 +119,7 @@ export function CompleteCodeExercise({
       ) : null}
 
       {!locked ? (
-        <NeoButton
+        <Button
           label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check answer'}
           icon={mode === 'exam' ? 'save' : 'checkmark'}
           size="lg"

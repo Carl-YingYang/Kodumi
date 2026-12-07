@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard } from '@/components/ui/primitives';
+import { Badge, Card } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
@@ -21,7 +21,7 @@ export function LearningPathObjectives({ objectives, defaultExpanded = false }: 
   if (objectives.length === 0) return null;
 
   return (
-    <NeoCard style={styles.card}>
+    <Card style={styles.card}>
       <Pressable
         onPress={() => setExpanded((v) => !v)}
         accessibilityRole="button"
@@ -31,7 +31,7 @@ export function LearningPathObjectives({ objectives, defaultExpanded = false }: 
       >
         <Ionicons name="sparkles" size={16} color={C.warning} />
         <Text style={styles.title}>What you will learn</Text>
-        <Chip label={String(objectives.length)} bg={C.primarySoft} />
+        <Badge label={String(objectives.length)} tone="primary" />
         <View style={styles.spacer} />
         <View
           style={[styles.chevron, { backgroundColor: C.surfaceAlt, borderColor: C.border }, expanded && styles.chevronExpanded]}
@@ -49,7 +49,7 @@ export function LearningPathObjectives({ objectives, defaultExpanded = false }: 
           ))}
         </View>
       ) : null}
-    </NeoCard>
+    </Card>
   );
 }
 

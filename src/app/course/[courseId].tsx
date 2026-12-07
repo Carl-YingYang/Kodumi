@@ -12,8 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar, SectionTitle } from '@/components/ui/core';
 import { useToast } from '@/components/ui/Toast';
 import {
   LearningPathModule,
@@ -173,10 +172,10 @@ export default function CourseOverviewScreen() {
   if (!courseId) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>Course not found</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -191,10 +190,10 @@ export default function CourseOverviewScreen() {
   if (!course) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>{resolved.error ?? 'Course not found'}</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -243,12 +242,11 @@ export default function CourseOverviewScreen() {
           >
             <Ionicons name="chevron-back" size={26} color={C.text} />
           </Pressable>
-          <Chip label={course.language} icon="code-slash" bg={accent} />
-          <Chip
+          <Badge label={course.language} icon="code-slash" tone="neutral" />
+          <Badge
             label={course.difficulty}
             icon="barbell"
-            bg={C.surface}
-            textStyle={{ textTransform: 'capitalize' }}
+            tone="neutral"
           />
         </View>
 
@@ -256,7 +254,7 @@ export default function CourseOverviewScreen() {
         <Text style={styles.courseDesc}>{course.description}</Text>
 
         {/* Progress summary + continue action */}
-        <NeoCard bg={accent}>
+        <Card bg={accent}>
           <View style={styles.summaryTop}>
             <View style={{ flex: 1 }}>
               <Text style={styles.summaryTitle}>Course progress</Text>
@@ -264,21 +262,21 @@ export default function CourseOverviewScreen() {
                 {completedCount} completed · {testedCount} skipped ahead · {order.length} lessons
               </Text>
             </View>
-            <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
+            <Badge label={`${percent}%`} icon="stats-chart" tone="neutral" />
           </View>
           <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
           <View style={styles.summaryChips}>
-            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.warningSoft} />
+            <Badge label={`${activeProgress.xp} course XP`} icon="flash" tone="warning" />
             {course.courseExam ? (
-              <Chip
+              <Badge
                 label={`Final test: ${course.courseExam.questionCount} questions`}
                 icon="library"
-                bg={C.surface}
+                tone="neutral"
               />
             ) : null}
           </View>
           {nextLesson ? (
-            <NeoButton
+            <Button
               label={
                 courseStarted
                   ? `Continue: ${nextLesson.title}`
@@ -291,17 +289,17 @@ export default function CourseOverviewScreen() {
               style={{ marginTop: SPACING.lg }}
             />
           ) : (
-            <NeoButton
+            <Button
               label="Course finished - review any lesson"
               icon="checkmark-circle"
-              variant="mint"
+              variant="secondary"
               size="lg"
               fullWidth
               onPress={() => openLesson(order[0].id, 'completed')}
               style={{ marginTop: SPACING.lg }}
             />
           )}
-        </NeoCard>
+        </Card>
 
         {/* Objectives - collapsible so the trail is reached faster */}
         <LearningPathObjectives objectives={course.objectives} defaultExpanded={false} />
@@ -310,7 +308,7 @@ export default function CourseOverviewScreen() {
         <SectionTitle
           title="Learning path"
           subtitle="Finish a unit to open the next one."
-          right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.successSoft} />}
+          right={<Badge label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" tone="success" />}
         />
 
         {course.modules.map((mod, index) => {
@@ -360,7 +358,7 @@ export default function CourseOverviewScreen() {
 
         {/* Course final test */}
         {course.courseExam ? (
-          <NeoCard bg={C.warningSoft}>
+          <Card bg={C.warningSoft}>
             <View style={styles.examHeader}>
               <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.border }]}>
                 <Ionicons name="school" size={17} color={C.text} />
@@ -374,15 +372,15 @@ export default function CourseOverviewScreen() {
             </Text>
             {courseExamState ? (
               <View style={styles.examScoreRow}>
-                <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={C.surface} />
-                <Chip
+                <Badge label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" tone="neutral" />
+                <Badge
                   label={courseExamState.passed ? 'Passed' : 'Needs review'}
                   icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
-                  bg={courseExamState.passed ? C.successSoft : C.dangerSoft}
+                  tone="success"
                 />
               </View>
             ) : null}
-            <NeoButton
+            <Button
               label={courseExamState ? 'Retake final test' : 'Take final test'}
               icon="school"
               size="lg"
@@ -401,7 +399,7 @@ export default function CourseOverviewScreen() {
                 Unlocks when every unit is finished.
               </Text>
             ) : null}
-          </NeoCard>
+          </Card>
         ) : null}
 
         {courseFinished ? (

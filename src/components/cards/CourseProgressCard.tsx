@@ -7,7 +7,7 @@ import Animated, {
     ReduceMotion,
 } from "react-native-reanimated";
 
-import { ProgressBar } from "@/components/ui/primitives";
+import { ProgressBar } from '@/components/ui/core';
 import {
     FONT,
     RADIUS,

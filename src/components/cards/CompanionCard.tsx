@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
-import { NeoCard } from "@/components/ui/primitives";
+import { Card } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from "@/state/ThemeProvider";
 import { CompanionInfo } from "@/types";
@@ -46,7 +46,7 @@ export function CompanionCard({
         pressed && styles.pressed,
       ]}
     >
-      <NeoCard style={styles.card}>
+      <Card style={styles.card}>
         <View
           style={[
             styles.spriteWrap,
@@ -117,7 +117,7 @@ export function CompanionCard({
             <Ionicons name="chevron-forward" size={13} color={C.primary} />
           </View>
         </View>
-      </NeoCard>
+      </Card>
     </Pressable>
   );
 }
@@ -136,7 +136,7 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
       padding: SPACING.md,
     },
-    /** Mirrors NeoButton's pressed feel: sink 2px, smaller hard shadow. */
+    /** Mirrors Button's pressed feel: sink 2px, smaller hard shadow. */
     pressed: {
       transform: [{ translateY: 2 }],
       opacity: 0.97,

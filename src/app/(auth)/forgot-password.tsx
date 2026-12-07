@@ -3,9 +3,8 @@ import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoFieldLabel, NeoInput } from '@/components/ui/NeoInput';
-import { NeoCard } from '@/components/ui/primitives';
+import { Button, Card } from '@/components/ui/core';
+import { TextField } from '@/components/ui/inputs';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { sendPasswordReset } from '@/service/authService';
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -48,41 +47,40 @@ export default function ForgotPasswordScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+        <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
         {sent ? (
-          <NeoCard bg={C.successSoft}>
+          <Card bg={C.successSoft}>
             <Text style={styles.sentTitle}>Check your inbox</Text>
             <Text style={styles.sentText}>
               If an account exists for {email.trim()}, a password reset link is on its way.
               The link opens in the Kodumi web dashboard.
             </Text>
-            <NeoButton
+            <Button
               label="Back to sign in"
               fullWidth
               onPress={() => router.replace('/(auth)/sign-in')}
               style={{ marginTop: SPACING.lg }}
             />
-          </NeoCard>
+          </Card>
         ) : (
-          <NeoCard>
+          <Card>
             <Text style={styles.title}>Forgot password</Text>
             <Text style={styles.subtitle}>
-              Enter your Player account email and we will send you a reset link.
+              Enter your account email and we will send you a reset link.
             </Text>
-            <NeoFieldLabel text="Email" />
-            <NeoInput
+            <TextField
+              label="Email"
               value={email}
               onChangeText={setEmail}
               autoCapitalize="none"
               autoComplete="email"
               keyboardType="email-address"
-              placeholder="player@example.com"
-              invalid={Boolean(error)}
+              placeholder="you@example.com"
               style={{ marginTop: SPACING.md }}
             />
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
-            <NeoButton
+            <Button
               label={busy ? 'Sending...' : 'Send reset link'}
               icon="paper-plane"
               fullWidth
@@ -90,7 +88,7 @@ export default function ForgotPasswordScreen() {
               onPress={submit}
               style={{ marginTop: SPACING.md }}
             />
-          </NeoCard>
+          </Card>
         )}
 
         <Text style={styles.footnote}>

@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
+import { Badge, Card, ProgressBar, SectionTitle } from '@/components/ui/core';
 import { CourseProgressCard } from '@/components/cards/CourseProgressCard';
 import { FONT, RADIUS, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -92,7 +92,7 @@ export default function ProgressScreen() {
   const statTileWidth =
     (windowWidth - 2 * SPACING.lg - (statCols - 1) * statGap) / statCols;
 
-  // The grid lives INSIDE a NeoCard (border + padding), so size the tiles from the
+  // The grid lives INSIDE a Card (border + padding), so size the tiles from the
   // grid's measured width, not the window width. Window-based math overflowed the
   // card and wrapped everything into one half-width column.
   const achGap = SPACING.md;
@@ -138,21 +138,21 @@ export default function ProgressScreen() {
 
       {/* Global stats - 2x2 on phones so labels never squeeze or truncate */}
       <View style={[styles.statGrid, { gap: statGap }]}>
-        <NeoCard bg={C.warningSoft} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
+        <Card bg={C.warningSoft} style={[styles.statTile, { width: statTileWidth }]}>
           <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="flash" size={17} color={C.text} />
           </View>
           <Text style={[styles.statValue, { color: C.text }]}>{state.totalXp}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Total XP</Text>
-        </NeoCard>
-        <NeoCard bg={C.dangerSoft} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
+        </Card>
+        <Card bg={C.dangerSoft} style={[styles.statTile, { width: statTileWidth }]}>
           <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="flame" size={17} color={C.danger} />
           </View>
           <Text style={[styles.statValue, { color: C.text }]}>{state.streak}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Day streak</Text>
-        </NeoCard>
-        <NeoCard bg={C.successSoft} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
+        </Card>
+        <Card bg={C.successSoft} style={[styles.statTile, { width: statTileWidth }]}>
           <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="checkmark-circle" size={17} color={C.success} />
           </View>
@@ -163,8 +163,8 @@ export default function ProgressScreen() {
             )}
           </Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Lessons done</Text>
-        </NeoCard>
-        <NeoCard bg={C.primarySoft} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
+        </Card>
+        <Card bg={C.primarySoft} style={[styles.statTile, { width: statTileWidth }]}>
           <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="medal" size={17} color={C.text} />
           </View>
@@ -172,15 +172,15 @@ export default function ProgressScreen() {
             {achUnlocked}/{ACHIEVEMENTS.length}
           </Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Achievements</Text>
-        </NeoCard>
+        </Card>
       </View>
 
       {/* Weekly goal history - honest zero bars, baseline and goal line */}
-      <NeoCard>
+      <Card>
         <SectionTitle
           title="Last 7 days"
           subtitle={`Daily goal: ${state.dailyGoalXp} XP`}
-          right={<Chip label={`${state.todayXp} XP today`} icon="today" bg={C.primarySoft} />}
+          right={<Badge label={`${state.todayXp} XP today`} icon="today" tone="primary" />}
         />
         <View style={styles.chartArea}>
           {/* Bars row: the bottom border doubles as the shared baseline. */}
@@ -238,7 +238,7 @@ export default function ProgressScreen() {
             line = daily goal
           </Text>
         </View>
-      </NeoCard>
+      </Card>
 
       {/* Courses - compact accordion, one expanded at a time */}
       <View style={styles.courseList}>
@@ -283,8 +283,8 @@ export default function ProgressScreen() {
                       {course.title}
                     </Text>
                     <View style={styles.customChips}>
-                      <Chip label="Custom course" icon="sparkles" bg={C.primarySoft} />
-                      <Chip label={`From ${course.gameName}`} icon="game-controller" bg={C.primarySoft} />
+                      <Badge label="Custom course" icon="sparkles" tone="primary" />
+                      <Badge label={`From ${course.gameName}`} icon="game-controller" tone="primary" />
                     </View>
                   </View>
                   <Text style={[styles.customPercent, { color: C.primary }]}>{percent}%</Text>
@@ -300,7 +300,7 @@ export default function ProgressScreen() {
       </View>
 
       {/* Recent activity */}
-      <NeoCard>
+      <Card>
         <SectionTitle title="Recent activity" subtitle="Your latest sessions and exams." />
         {activity.length === 0 ? (
           <Text style={[styles.emptyText, { color: C.textMuted }]}>
@@ -334,10 +334,10 @@ export default function ProgressScreen() {
             })}
           </View>
         )}
-      </NeoCard>
+      </Card>
 
       {/* Achievements - compact 2-column grid (3 columns on wide screens) */}
-      <NeoCard>
+      <Card>
         <SectionTitle
           title="Achievements"
           subtitle={`${achUnlocked} of ${ACHIEVEMENTS.length} unlocked`}
@@ -396,7 +396,7 @@ export default function ProgressScreen() {
             );
           })}
         </View>
-      </NeoCard>
+      </Card>
     </ScrollView>
   );
 }

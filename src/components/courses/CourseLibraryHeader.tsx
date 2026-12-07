@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Chip } from '@/components/ui/primitives';
+import { Badge } from '@/components/ui/core';
 import { SPACING, makeText, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
@@ -41,15 +41,15 @@ export function CourseLibraryHeader({ activeCourses, totalXp, streak }: CourseLi
       </Text>
       {showStats ? (
         <View style={styles.statRow}>
-          {totalXp > 0 ? <Chip label={`${totalXp} XP`} icon="flash" bg={C.warningSoft} /> : null}
+          {totalXp > 0 ? <Badge label={`${totalXp} XP`} icon="flash" tone="warning" /> : null}
           {streak > 0 ? (
-            <Chip label={`${streak} day${streak === 1 ? '' : 's'} streak`} icon="flame" bg={C.dangerSoft} />
+            <Badge label={`${streak} day${streak === 1 ? '' : 's'} streak`} icon="flame" tone="danger" />
           ) : null}
           {activeCourses > 0 ? (
-            <Chip
+            <Badge
               label={`${activeCourses} active course${activeCourses === 1 ? '' : 's'}`}
               icon="albums"
-              bg={C.successSoft}
+              tone="success"
             />
           ) : null}
         </View>

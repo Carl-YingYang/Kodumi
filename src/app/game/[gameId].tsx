@@ -5,8 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, NeoCard, NeoCard as Card, SectionTitle } from '@/components/ui/primitives';
+import { Badge, Button, Card, SectionTitle } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -207,58 +206,58 @@ export default function GameDetailScreen() {
       contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 }]}
       showsVerticalScrollIndicator={false}
     >
-      <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+      <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
       {loading ? (
-        <NeoCard>
+        <Card>
           <Text style={styles.mutedText}>Loading...</Text>
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!loading && error ? (
-        <NeoCard bg={C.dangerSoft}>
+        <Card bg={C.dangerSoft}>
           <Text style={styles.errorText}>{error}</Text>
-          <NeoButton label="Retry" icon="refresh" size="sm" variant="secondary" onPress={() => setReloadTick((t) => t + 1)} style={{ marginTop: SPACING.md }} />
-        </NeoCard>
+          <Button label="Retry" icon="refresh" size="sm" variant="secondary" onPress={() => setReloadTick((t) => t + 1)} style={{ marginTop: SPACING.md }} />
+        </Card>
       ) : null}
 
       {!loading && overview ? (
         <>
           {/* Status honesty banners */}
           {overview.status === 'archived' ? (
-            <NeoCard bg={C.dangerSoft}>
+            <Card bg={C.dangerSoft}>
               <Text style={styles.bannerText}>
                 This class is archived. Your history stays, but assignments no longer count.
               </Text>
-            </NeoCard>
+            </Card>
           ) : null}
           {overview.status === 'paused' ? (
-            <NeoCard bg={C.primarySoft}>
+            <Card bg={C.primarySoft}>
               <Text style={styles.bannerText}>
                 Joining is closed. You can keep learning - new learners can&apos;t join right now.
               </Text>
-            </NeoCard>
+            </Card>
           ) : null}
           {overview.status === 'draft' ? (
-            <NeoCard bg={C.surfaceAlt}>
+            <Card bg={C.surfaceAlt}>
               <Text style={styles.bannerText}>This class is still a draft.</Text>
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoCard bg={overview.status === 'active' ? C.successSoft : C.surfaceAlt}>
+          <Card bg={overview.status === 'active' ? C.successSoft : C.surfaceAlt}>
             <View style={styles.headerRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gameName}>{headerTitle}</Text>
                 <Text style={styles.gameOwner}>Instructor: {overview.owner_name}</Text>
               </View>
-              <Chip label={GAME_STATUS_LABELS[overview.status] ?? overview.status} bg={C.surface} />
+              <Badge label={GAME_STATUS_LABELS[overview.status] ?? overview.status} tone="neutral" />
             </View>
             {overview.description ? <Text style={styles.gameDesc}>{overview.description}</Text> : null}
             <View style={styles.metaRow}>
-              <Chip label={`Joined ${friendlyDate(joinedAt)}`} icon="calendar" bg={C.surface} />
-              <Chip label={`${assignments.length} assignment${assignments.length === 1 ? '' : 's'}`} icon="flag" bg={C.surface} />
+              <Badge label={`Joined ${friendlyDate(joinedAt)}`} icon="calendar" tone="neutral" />
+              <Badge label={`${assignments.length} assignment${assignments.length === 1 ? '' : 's'}`} icon="flag" tone="neutral" />
             </View>
-          </NeoCard>
+          </Card>
 
           {/* Courses */}
           <SectionTitle
@@ -266,9 +265,9 @@ export default function GameDetailScreen() {
             subtitle="Set up by your instructor."
           />
           {overview.courses.length === 0 && (overview.custom_courses ?? []).length === 0 ? (
-            <NeoCard bg={C.surfaceAlt}>
+            <Card bg={C.surfaceAlt}>
               <Text style={styles.emptyText}>No courses in this class yet.</Text>
-            </NeoCard>
+            </Card>
           ) : (
             <>
               {overview.courses.map((course) => (
@@ -281,13 +280,13 @@ export default function GameDetailScreen() {
                       </Text>
                     </View>
                     {course.is_available ? (
-                      <Chip label="Available" icon="checkmark" bg={C.successSoft} />
+                      <Badge label="Available" icon="checkmark" tone="success" />
                     ) : (
-                      <Chip label="Coming soon" icon="time" bg={C.surfaceAlt} />
+                      <Badge label="Coming soon" icon="time" tone="neutral" />
                     )}
                   </View>
                   {course.is_available ? (
-                    <NeoButton
+                    <Button
                       label="Open course"
                       icon="play"
                       size="sm"
@@ -316,9 +315,9 @@ export default function GameDetailScreen() {
                         {course.lesson_count === 1 ? '' : 's'}
                       </Text>
                     </View>
-                    <Chip label="Custom" icon="sparkles" bg={C.surface} />
+                    <Badge label="Custom" icon="sparkles" tone="neutral" />
                   </View>
-                  <NeoButton
+                  <Button
                     label="Open course"
                     icon="play"
                     size="sm"
@@ -340,10 +339,10 @@ export default function GameDetailScreen() {
           <SectionTitle
             title="Assignments"
             subtitle="Published by your instructor."
-            right={<Chip label={`${submissions.size}/${assignments.length} done`} bg={submissions.size === assignments.length && assignments.length > 0 ? C.successSoft : C.warningSoft} />}
+            right={<Badge label={`${submissions.size}/${assignments.length} done`} tone="success" />}
           />
           {assignments.length === 0 ? (
-            <NeoCard bg={C.surfaceAlt}>
+            <Card bg={C.surfaceAlt}>
               <View style={styles.emptyIconRow}>
                 <Ionicons name="flag" size={24} color={C.textMuted} />
               </View>
@@ -352,15 +351,15 @@ export default function GameDetailScreen() {
                 When your instructor publishes an assignment, it appears here with its
                 due date.
               </Text>
-            </NeoCard>
+            </Card>
           ) : (
             <>
               {isArchived ? (
-                <NeoCard bg={C.surfaceAlt}>
+                <Card bg={C.surfaceAlt}>
                   <Text style={styles.questClosedText}>
                     Assignments are closed - this class is archived, so they no longer count.
                   </Text>
-                </NeoCard>
+                </Card>
               ) : null}
               {assignments.map((assignment) => {
               const completedAt = submissions.get(assignment.id);
@@ -369,7 +368,7 @@ export default function GameDetailScreen() {
                 Boolean(assignment.due_at) &&
                 new Date(completedAt as string) > new Date(assignment.due_at as string);
               return (
-                <NeoCard key={assignment.id} bg={completedAt ? C.successSoft : C.surface}>
+                <Card key={assignment.id} bg={completedAt ? C.successSoft : C.surface}>
                   <View style={styles.headerRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.assignmentTitle}>{assignment.title}</Text>
@@ -379,19 +378,19 @@ export default function GameDetailScreen() {
                       </Text>
                     </View>
                     {completedAt ? (
-                      <Chip label={late ? 'Completed late' : 'Completed'} icon="checkmark" bg={late ? C.warningSoft : C.successSoft} />
+                      <Badge label={late ? 'Completed late' : 'Completed'} icon="checkmark" tone="success" />
                     ) : (
-                      <Chip label="To do" icon="flag" bg={C.warningSoft} />
+                      <Badge label="To do" icon="flag" tone="warning" />
                     )}
                   </View>
                   {assignment.instructions ? (
                     <Text style={styles.assignmentInstructions}>{assignment.instructions}</Text>
                   ) : null}
                   <View style={styles.metaRow}>
-                    <Chip label={`Due ${friendlyDate(assignment.due_at)}`} icon="calendar" bg={C.surface} />
+                    <Badge label={`Due ${friendlyDate(assignment.due_at)}`} icon="calendar" tone="neutral" />
                   </View>
                   {!completedAt ? (
-                    <NeoButton
+                    <Button
                       label="Start"
                       icon="play"
                       fullWidth
@@ -400,7 +399,7 @@ export default function GameDetailScreen() {
                       style={{ marginTop: SPACING.md }}
                     />
                   ) : (
-                    <NeoButton
+                    <Button
                       label="Open again"
                       icon="refresh"
                       size="sm"
@@ -409,28 +408,28 @@ export default function GameDetailScreen() {
                       style={{ marginTop: SPACING.md }}
                     />
                   )}
-                </NeoCard>
+                </Card>
               );
               })}
             </>
           )}
 
           {/* Leave game */}
-          <NeoCard bg={C.dangerSoft}>
+          <Card bg={C.dangerSoft}>
             <SectionTitle
               title="Leave this class"
               subtitle="Your progress is never deleted - only the connection ends."
             />
-            <NeoButton
+            <Button
               label={leaving ? 'Leaving...' : 'Leave class'}
               icon="log-out"
-              variant="coral"
+              variant="danger"
               fullWidth
               disabled={leaving}
               onPress={() => setLeaveVisible(true)}
               style={{ marginTop: SPACING.md }}
             />
-          </NeoCard>
+          </Card>
         </>
       ) : null}
 

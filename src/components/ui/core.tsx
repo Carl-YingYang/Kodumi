@@ -620,6 +620,69 @@ export function FormField({
     );
 }
 
+
+// ---------------------------------------------------------------------------
+// SectionTitle - title + optional subtitle + right slot
+// ---------------------------------------------------------------------------
+export interface SectionTitleProps {
+    title: string;
+    subtitle?: string;
+    right?: React.ReactNode;
+    style?: StyleProp<ViewStyle>;
+}
+
+export function SectionTitle({ title, subtitle, right, style }: SectionTitleProps) {
+    const C = useThemeColors();
+    const text = useMemo(() => makeText(C), [C]);
+    return (
+        <View style={[styles.sectionRow, style]}>
+            <View style={{ flex: 1, gap: 2 }}>
+                <Text style={text.heading}>{title}</Text>
+                {subtitle ? <Text style={text.caption}>{subtitle}</Text> : null}
+            </View>
+            {right}
+        </View>
+    );
+}
+
+// ---------------------------------------------------------------------------
+// StatTile - compact metric tile
+// ---------------------------------------------------------------------------
+export interface StatTileProps {
+    label: string;
+    value: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    bg?: string;
+    iconColor?: string;
+    style?: StyleProp<ViewStyle>;
+}
+
+export function StatTile({ label, value, icon, bg, iconColor, style }: StatTileProps) {
+    const C = useThemeColors();
+    return (
+        <Card bg={bg ?? C.primarySoft} style={[styles.statTile, style]} padding={SPACING.md}>
+            <Ionicons name={icon} size={18} color={iconColor ?? C.textMuted} />
+            <Text style={[styles.statValue, { color: C.text }]} numberOfLines={1} adjustsFontSizeToFit>
+                {value}
+            </Text>
+            <Text style={[styles.statLabel, { color: C.textMuted }]}>{label}</Text>
+        </Card>
+    );
+}
+
+// ---------------------------------------------------------------------------
+// LoadingView - quiet centered loading state
+// ---------------------------------------------------------------------------
+export function LoadingView({ label = "Loading..." }: { label?: string }) {
+    const C = useThemeColors();
+    return (
+        <View style={styles.center}>
+            <Skeleton width={28} height={28} round />
+            <Text style={[makeText(C).caption, { marginTop: SPACING.sm }]}>{label}</Text>
+        </View>
+    );
+}
+
 // ---------------------------------------------------------------------------
 // Friendly error helper - maps any thrown error to plain language
 // ---------------------------------------------------------------------------
@@ -773,6 +836,24 @@ const styles = StyleSheet.create({
     },
     emptyAction: {
         marginTop: SPACING.xs,
+    },
+    statTile: {
+        flex: 1,
+        gap: 6,
+    },
+    statValue: {
+        fontFamily: FONT.bold,
+        fontSize: 20,
+    },
+    statLabel: {
+        fontFamily: FONT.semibold,
+        fontSize: 12,
+    },
+    center: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        padding: SPACING.xxl,
     },
     field: {
         gap: 6,
