@@ -1,23 +1,23 @@
 import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, neoShadow } from '@/constants/theme';
+import { Button } from '@/components/ui/core';
+import { FONT, RADIUS, SPACING, cardShadow } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface ConfirmDialogProps {
   visible: boolean;
   title: string;
+  /** One or two short lines of plain-language consequences. */
   message: string;
   confirmLabel: string;
   cancelLabel?: string;
-  /** Destructive actions tint the confirm button in coral. */
   destructive?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-/** Neo-brutalist confirmation dialog for irreversible actions (reset, submit exam). */
+/** Confirmation dialog, only for destructive or irreversible actions. */
 export function ConfirmDialog({
   visible,
   title,
@@ -37,19 +37,25 @@ export function ConfirmDialog({
         accessibilityLabel={title}
       >
         <Pressable style={styles.centerWrap} onPress={() => {}} accessibilityRole="none">
-          <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(6, C.shadow)]}>
-            <Text style={[styles.title, { color: C.navy }]}>{title}</Text>
-            <Text style={[styles.message, { color: C.navy }]}>{message}</Text>
+          <View
+            style={[
+              styles.card,
+              { backgroundColor: C.surface },
+              cardShadow(C, 2),
+            ]}
+          >
+            <Text style={[styles.title, { color: C.text }]}>{title}</Text>
+            <Text style={[styles.message, { color: C.textMuted }]}>{message}</Text>
             <View style={styles.buttonRow}>
-              <NeoButton
+              <Button
                 label={cancelLabel}
                 variant="secondary"
                 onPress={onCancel}
                 style={{ flex: 1 }}
               />
-              <NeoButton
+              <Button
                 label={confirmLabel}
-                variant={destructive ? 'coral' : 'primary'}
+                variant={destructive ? 'danger' : 'primary'}
                 onPress={onConfirm}
                 style={{ flex: 1 }}
               />
@@ -64,7 +70,7 @@ export function ConfirmDialog({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(10, 15, 30, 0.55)',
+    backgroundColor: 'rgba(10, 12, 16, 0.55)',
   },
   centerWrap: {
     flex: 1,
@@ -75,20 +81,19 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 420,
-    borderWidth: 2.5,
     borderRadius: RADIUS.lg,
     padding: SPACING.xl,
     gap: SPACING.md,
   },
   title: {
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
+    fontFamily: FONT.bold,
+    fontSize: 18,
+    lineHeight: 24,
   },
   message: {
     fontFamily: FONT.regular,
-    fontSize: 14.5,
-    lineHeight: 21,
-    opacity: 0.85,
+    fontSize: 14,
+    lineHeight: 20,
   },
   buttonRow: {
     flexDirection: 'row',

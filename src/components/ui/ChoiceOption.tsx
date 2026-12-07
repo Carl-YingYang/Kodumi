@@ -9,7 +9,7 @@ import {
     type ViewStyle,
 } from "react-native";
 
-import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { FONT, RADIUS, SPACING, TOUCH_TARGET, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 
 export type ChoiceStatus = "idle" | "selected" | "correct" | "wrong" | "muted";
@@ -28,37 +28,37 @@ const statusStyles = (
 > => ({
   idle: {
     bg: C.surface,
-    border: C.outline,
-    text: C.navy,
-    prefixBg: C.secondaryBlue,
-    prefixText: C.navy,
+    border: C.border,
+    text: C.text,
+    prefixBg: C.surfaceAlt,
+    prefixText: C.textMuted,
   },
   selected: {
-    bg: C.secondaryBlue,
+    bg: C.primarySoft,
     border: C.primary,
-    text: C.navy,
+    text: C.text,
     prefixBg: C.primary,
-    prefixText: C.onFill,
+    prefixText: C.onPrimary,
   },
   correct: {
-    bg: C.mint,
+    bg: C.successSoft,
     border: C.success,
-    text: C.navy,
+    text: C.text,
     prefixBg: C.success,
-    prefixText: C.onFill,
+    prefixText: C.onPrimary,
   },
   wrong: {
-    bg: C.coral,
+    bg: C.dangerSoft,
     border: C.danger,
-    text: C.navy,
+    text: C.text,
     prefixBg: C.danger,
-    prefixText: C.onFill,
+    prefixText: C.onPrimary,
   },
   muted: {
     bg: C.surface,
-    border: C.shadow,
+    border: C.border,
     text: C.textFaint,
-    prefixBg: C.disabledBg,
+    prefixBg: C.surfaceAlt,
     prefixText: C.textFaint,
   },
 });
@@ -74,8 +74,9 @@ export interface ChoiceOptionProps {
 }
 
 /**
- * Answer choice row with an A/B/C/D prefix badge. The status drives the
- * neo-brutalist feedback colors (selected / correct / wrong / muted).
+ * Answer choice row with an A/B/C/D prefix. Status drives a quiet state
+ * treatment (selected / correct / wrong / muted); color is never the only
+ * signal (check/close icons confirm the state).
  */
 export function ChoiceOption({
   label,
@@ -135,28 +136,25 @@ const makeStyles = (C: Palette) =>
       flexDirection: "row",
       alignItems: "center",
       gap: SPACING.md,
-      borderWidth: 2.5,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       paddingHorizontal: SPACING.md,
       paddingVertical: SPACING.md,
-      minHeight: 52,
+      minHeight: TOUCH_TARGET,
     },
     pressed: {
-      transform: [{ translateY: 1 }],
-      backgroundColor: C.secondaryBlue,
+      backgroundColor: C.surfaceAlt,
     },
     prefix: {
-      width: 30,
-      height: 30,
-      borderRadius: 9,
-      borderWidth: 2,
-      borderColor: C.outline,
+      width: 28,
+      height: 28,
+      borderRadius: RADIUS.sm,
       alignItems: "center",
       justifyContent: "center",
     },
     prefixText: {
-      fontFamily: FONT.extrabold,
-      fontSize: 14,
+      fontFamily: FONT.bold,
+      fontSize: 13,
     },
     label: {
       flex: 1,

@@ -5,12 +5,11 @@
  * = column: header, ScrollView flex:1, footer), so it never covers the
  * exercise - options, checklists and sample solutions stay fully visible.
  *
- * Contents: a status row (small companion sprite, verdict title, XP chip),
+ * Contents: a status row (small companion sprite, verdict title, XP text),
  * the FULL correct answer for wrong submissions (no truncation; the footer
  * content scrolls inside a 40%-of-window-height cap), and the explanation
  * collapsed to two lines with a "Why?" toggle that expands it inline. One
  * context-specific primary CTA closes the footer (label varies by screen).
- * The footer slides up with a spring on mount; there is no drag handle.
  */
 
 import { Ionicons } from "@expo/vector-icons";
@@ -25,15 +24,16 @@ import {
     type ViewStyle,
 } from "react-native";
 import Animated, {
+    Easing,
     useAnimatedStyle,
     useSharedValue,
-    withSpring,
+    withTiming,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip } from "@/components/ui/primitives";
-import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { Button } from "@/components/ui/core";
+import { FONT, MOTION, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 import type { CompanionId, Question, SpriteState } from "@/types";
 
@@ -48,7 +48,7 @@ export interface FeedbackFooterProps {
   correct: boolean;
   /** Verdict title override; defaults to "Nice work!" / "Not quite!". */
   title?: string;
-  /** XP chip label (e.g. "+15 XP"); omit for no chip. */
+  /** XP text (e.g. "+15 XP"); omit for none. */
   xpLabel?: string | null;
   /**
    * Full correct answer text, shown in the "Correct answer" box on wrong
@@ -102,14 +102,18 @@ export function FeedbackFooter({
   style,
 }: FeedbackFooterProps) {
   const C = useThemeColors();
+  const insets = useSafeAreaInsets();
   const styles = useMemo(() => makeStyles(C), [C]);
   const [expanded, setExpanded] = useState(false);
 
   // Slide-up on mount: the footer mounts exactly when feedback appears, and
-  // the same spring serves lesson learn, lesson fix and exam fix.
+  // the same timing serves lesson learn, lesson fix and exam fix.
   const enterY = useSharedValue(140);
   useEffect(() => {
-    enterY.value = withSpring(0, { damping: 18, stiffness: 210 });
+    enterY.value = withTiming(0, {
+      duration: MOTION.base,
+      easing: Easing.out(Easing.quad),
+    });
   }, [enterY]);
 
   const enterStyle = useAnimatedStyle(() => ({
@@ -122,7 +126,12 @@ export function FeedbackFooter({
 
   return (
     <Animated.View
-      style={[styles.footer, enterStyle, style]}
+      style={[
+        styles.footer,
+        { backgroundColor: C.surface, borderTopColor: C.border, paddingBottom: insets.bottom + SPACING.md },
+        enterStyle,
+        style,
+      ]}
       accessibilityLiveRegion="polite"
     >
       <View style={styles.statusRow}>
@@ -138,7 +147,9 @@ export function FeedbackFooter({
         >
           {resolvedTitle}
         </Text>
-        {xpLabel ? <Chip label={xpLabel} icon="flash" bg={C.yellow} /> : null}
+        {xpLabel ? (
+          <Text style={[styles.xpLabel, { color: C.success }]}>{xpLabel}</Text>
+        ) : null}
       </View>
 
       {showCorrectAnswer || explanation ? (
@@ -149,11 +160,13 @@ export function FeedbackFooter({
           showsVerticalScrollIndicator
         >
           {showCorrectAnswer ? (
-            <View style={styles.correctBox}>
-              <Text style={styles.correctLabel}>Correct answer</Text>
+            <View style={[styles.correctBox, { backgroundColor: correct ? C.successSoft : C.dangerSoft }]}>
+              <Text style={[styles.correctLabel, { color: C.textMuted }]}>Correct answer</Text>
               <Text
                 style={
-                  monospaceAnswer ? styles.correctMono : styles.correctText
+                  monospaceAnswer
+                    ? [styles.correctMono, { color: C.text }]
+                    : [styles.correctText, { color: C.text }]
                 }
               >
                 {correctAnswerText}
@@ -164,7 +177,7 @@ export function FeedbackFooter({
           {explanation ? (
             <View style={styles.explanationArea}>
               <Text
-                style={styles.explanation}
+                style={[styles.explanation, { color: C.textMuted }]}
                 numberOfLines={expanded ? undefined : 2}
                 accessibilityLabel={
                   expanded ? explanation : `Explanation hidden. ${explanation}`
@@ -187,7 +200,7 @@ export function FeedbackFooter({
                   size={14}
                   color={C.primary}
                 />
-                <Text style={styles.toggleText}>
+                <Text style={[styles.toggleText, { color: C.primary }]}>
                   {expanded ? "Hide" : "Why?"}
                 </Text>
               </Pressable>
@@ -196,7 +209,7 @@ export function FeedbackFooter({
         </ScrollView>
       ) : null}
 
-      <NeoButton
+      <Button
         label={primaryLabel}
         icon="arrow-forward"
         size="lg"
@@ -210,9 +223,7 @@ export function FeedbackFooter({
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     footer: {
-      backgroundColor: C.surface,
-      borderTopWidth: 2.5,
-      borderTopColor: C.outline,
+      borderTopWidth: StyleSheet.hairlineWidth,
       paddingHorizontal: SPACING.lg,
       paddingTop: SPACING.md,
       gap: SPACING.md,
@@ -231,8 +242,13 @@ const makeStyles = (C: Palette) =>
     },
     title: {
       flex: 1,
-      fontFamily: FONT.extrabold,
-      fontSize: 20,
+      fontFamily: FONT.bold,
+      fontSize: 18,
+      lineHeight: 24,
+    },
+    xpLabel: {
+      fontFamily: FONT.bold,
+      fontSize: 14,
     },
     scroll: {
       flexGrow: 0,
@@ -243,50 +259,43 @@ const makeStyles = (C: Palette) =>
       paddingBottom: SPACING.xs,
     },
     correctBox: {
-      backgroundColor: C.mint,
-      borderWidth: 2,
-      borderColor: C.outline,
       borderRadius: RADIUS.sm,
       paddingHorizontal: SPACING.md,
       paddingVertical: SPACING.sm,
       gap: 4,
     },
     correctLabel: {
-      fontFamily: FONT.extrabold,
-      fontSize: 13,
-      color: C.navy,
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+      textTransform: 'uppercase',
     },
     correctText: {
       fontFamily: FONT.semibold,
       fontSize: 14,
       lineHeight: 20,
-      color: C.navy,
     },
     correctMono: {
       fontFamily: FONT.mono,
       fontSize: 13,
       lineHeight: 19,
-      color: C.navy,
     },
     explanationArea: {
       gap: 4,
     },
     explanation: {
       fontFamily: FONT.regular,
-      fontSize: 14.5,
-      lineHeight: 21,
-      color: C.navy,
-      opacity: 0.85,
+      fontSize: 14,
+      lineHeight: 20,
     },
     toggle: {
       flexDirection: "row",
       alignItems: "center",
       gap: 4,
       alignSelf: "flex-start",
+      minHeight: 32,
     },
     toggleText: {
-      fontFamily: FONT.bold,
+      fontFamily: FONT.semibold,
       fontSize: 13,
-      color: C.primary,
     },
   });
