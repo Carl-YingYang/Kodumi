@@ -15,17 +15,17 @@
 //   { action: 'update', id: string, content: <document> }
 //     -> validates the document, updates the row (caller must own it).
 //   { action: 'delete', id: string }
-//     -> safe deletion policy: refused while any Player lesson/exam attempt
-//        still references the course (course_has_player_progress); otherwise
-//        deletes the row (associations cascade away, content is never
-//        silently removed while Players still have history).
+//     -> refused while any Game Assignment or Player lesson/exam attempt
+//        references the course (course_has_assignments or
+//        course_has_player_progress); otherwise deletes the row.
 //
 // Responses:
 //   200 { ok: true, id?, updated_at? }
 //   4xx/5xx { error: code, errors?: string[] }
 //     codes: not_authenticated | forbidden_role | missing_fields |
 //            invalid_json | validation_failed | game_not_found |
-//            not_owner | course_has_player_progress | server_error
+//            not_owner | course_has_assignments |
+//            course_has_player_progress | server_error
 //
 // Deploy:
 //   supabase functions deploy save-custom-course
@@ -41,20 +41,25 @@ function json(body: unknown, status: number, cors: Record<string, string>): Resp
   });
 }
 
+
 function corsHeaders(req: Request): Record<string, string> {
   const configured = (Deno.env.get('GM_WEB_ORIGINS') ?? '')
     .split(',')
     .map((value) => value.trim())
     .filter(Boolean);
+
   const origin = req.headers.get('Origin') ?? '';
   const allow = configured.length === 0 || configured.includes(origin) ? origin : '';
+
   return {
     'Access-Control-Allow-Origin': allow,
-    'Access-Control-Allow-Headers': 'Content-Type, apikey, Authorization',
+    'Access-Control-Allow-Headers':
+      'authorization, x-client-info, apikey, content-type, x-retry-count, traceparent, tracestate, baggage',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
   };
 }
+
 
 /** Resolves the server-only secret key from the current Supabase key maps. */
 function resolveSecretKey(): string | null {
@@ -76,7 +81,7 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 Deno.serve(async (req: Request) => {
   const cors = corsHeaders(req);
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: cors, status: 204 });
+    return new Response(null, { headers: cors, status: 204 });
   }
   if (req.method !== 'POST') {
     return json({ error: 'missing_fields' }, 405, cors);
@@ -97,7 +102,7 @@ Deno.serve(async (req: Request) => {
   if (!token) {
     return json({ error: 'not_authenticated' }, 401, cors);
   }
-  const { data: fetched, error: userError } = await admin.auth.admin.getUser(token);
+  const { data: fetched, error: userError } = await admin.auth.getUser(token);
   if (userError || !fetched?.user) {
     return json({ error: 'not_authenticated' }, 401, cors);
   }
@@ -145,14 +150,29 @@ Deno.serve(async (req: Request) => {
     if (!existing || existing.owner_id !== user.id) {
       return json({ error: 'not_owner' }, 403, cors);
     }
-    const { count: attemptCount } = await admin
+    // Prevent deletion while Game Assignments still reference this course.
+    const { count: assignmentCount, error: assignmentError } = await admin
+      .from('game_assignments')
+      .select('course_id', { count: 'exact', head: true })
+      .eq('course_id', customCourseId);
+    if (assignmentError) {
+      return json({ error: 'server_error' }, 500, cors);
+    }
+    if ((assignmentCount ?? 0) > 0) {
+      return json({ error: 'course_has_assignments' }, 409, cors);
+    }
+
+    const { count: attemptCount, error: attemptError } = await admin
       .from('lesson_attempts')
       .select('id', { count: 'exact', head: true })
       .eq('course_id', customCourseId);
-    const { count: examCount } = await admin
+    const { count: examCount, error: examError } = await admin
       .from('exam_attempts')
       .select('id', { count: 'exact', head: true })
       .eq('course_id', customCourseId);
+    if (attemptError || examError) {
+      return json({ error: 'server_error' }, 500, cors);
+    }
     if (((attemptCount ?? 0) > 0) || ((examCount ?? 0) > 0)) {
       // Safe and explicit: Players still have history in this course.
       // Detach it from Games instead of deleting learning content.

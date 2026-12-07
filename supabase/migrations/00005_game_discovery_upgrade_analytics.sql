@@ -89,6 +89,8 @@ declare
   v_tries integer := 0;
   v_status text := coalesce(p_status, 'draft');
   v_visibility text := coalesce(p_visibility, 'private');
+  v_name text;
+  v_description text;
 begin
   if auth.uid() is null then
     raise exception 'not_authenticated';
@@ -297,41 +299,66 @@ begin
     'error', null,
     'games', coalesce(
       (
-        select jsonb_agg(jsonb_build_object(
-          'id', g.id,
-          'name', g.name,
-          'description', g.description,
-          'status', g.status,
-          'visibility', g.visibility,
-          'owner_name', gm.display_name,
-          'member_count', (select count(*) from public.game_members mem
-                           where mem.game_id = g.id and mem.status = 'active'),
-          'max_players', g.max_players,
-          'course_count', (
-            select count(*) from public.game_courses gc where gc.game_id = g.id
-          ) + (
-            select count(*) from public.game_custom_courses gcc where gcc.game_id = g.id
-          ),
-          'joined', exists (
-            select 1 from public.game_members mem2
-            where mem2.game_id = g.id
-              and mem2.player_id = auth.uid()
-              and mem2.status = 'active'
-          ),
-          'is_owner', g.owner_id = auth.uid(),
-          'created_at', g.created_at
-        ) order by g.created_at desc)
-        from public.games g
-        join public.profiles gm on gm.id = g.owner_id
-        where g.visibility = 'public'
-          and g.status = 'active'
-          and (
-            p_search is null
-            or g.name ilike '%' || p_search || '%'
-            or g.description ilike '%' || p_search || '%'
+        select jsonb_agg(
+          jsonb_build_object(
+            'id', page.id,
+            'name', page.name,
+            'description', page.description,
+            'status', page.status,
+            'visibility', page.visibility,
+            'owner_name', page.owner_name,
+            'member_count', (
+              select count(*)
+              from public.game_members mem
+              where mem.game_id = page.id
+                and mem.status = 'active'
+            ),
+            'max_players', page.max_players,
+            'course_count', (
+              select count(*)
+              from public.game_courses gc
+              where gc.game_id = page.id
+            ) + (
+              select count(*)
+              from public.game_custom_courses gcc
+              where gcc.game_id = page.id
+            ),
+            'joined', exists (
+              select 1
+              from public.game_members mem2
+              where mem2.game_id = page.id
+                and mem2.player_id = auth.uid()
+                and mem2.status = 'active'
+            ),
+            'is_owner', page.owner_id = auth.uid(),
+            'created_at', page.created_at
           )
-        limit least(greatest(coalesce(p_limit, 20), 1), 50)
-        offset greatest(coalesce(p_offset, 0), 0)
+          order by page.created_at desc, page.id desc
+        )
+        from (
+          select
+            g.id,
+            g.name,
+            g.description,
+            g.status,
+            g.visibility,
+            gm.display_name as owner_name,
+            g.owner_id,
+            g.max_players,
+            g.created_at
+          from public.games g
+          join public.profiles gm on gm.id = g.owner_id
+          where g.visibility = 'public'
+            and g.status = 'active'
+            and (
+              p_search is null
+              or g.name ilike '%' || p_search || '%'
+              or g.description ilike '%' || p_search || '%'
+            )
+          order by g.created_at desc, g.id desc
+          limit least(greatest(coalesce(p_limit, 20), 1), 50)
+          offset greatest(coalesce(p_offset, 0), 0)
+        ) page
       ),
       '[]'::jsonb
     )
@@ -601,14 +628,6 @@ begin
         ) order by p.display_name)
         from unnest(coalesce(p_player_ids, array[]::uuid[])) as u(pid)
         join public.profiles p on p.id = u.pid
-        where exists (
-          select 1
-          from public.game_members mem
-          join public.games g on g.id = mem.game_id
-          where mem.player_id = u.pid
-            and g.owner_id = auth.uid()
-            and mem.status = 'active'
-        )
         left join lateral (
           select
             count(*) as runs,
@@ -626,6 +645,14 @@ begin
           from public.exam_attempts ea2
           where ea2.student_id = u.pid and ea2.submitted = true
         ) ea on true
+        where exists (
+          select 1
+          from public.game_members mem
+          join public.games g on g.id = mem.game_id
+          where mem.player_id = u.pid
+            and g.owner_id = auth.uid()
+            and mem.status = 'active'
+        )
       ),
       '[]'::jsonb
     )
