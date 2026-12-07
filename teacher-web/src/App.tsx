@@ -1,50 +1,61 @@
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase, isSupabaseConfigured } from './lib/supabase';
 import Layout from './components/Layout';
-import LoginPage from './pages/LoginPage';
-import SignUpPage from './pages/SignUpPage';
-import UpgradePage from './pages/UpgradePage';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
-import DashboardPage from './pages/DashboardPage';
-import GamesPage from './pages/GamesPage';
-import CreateGamePage from './pages/CreateGamePage';
-import GameDetailPage from './pages/GameDetailPage';
-import PlayersPage from './pages/PlayersPage';
-import PlayerDetailPage from './pages/PlayerDetailPage';
-import CoursesPage from './pages/CoursesPage';
-import MyCoursesPage from './pages/MyCoursesPage';
-import AssignmentsPage from './pages/AssignmentsPage';
-import AccountPage from './pages/AccountPage';
+
+// Every page is code-split; route chunks load behind a shared page skeleton.
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const SignUpPage = lazy(() => import('./pages/SignUpPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+const UpgradePage = lazy(() => import('./pages/UpgradePage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const GamesPage = lazy(() => import('./pages/GamesPage'));
+const CreateGamePage = lazy(() => import('./pages/CreateGamePage'));
+const GameDetailPage = lazy(() => import('./pages/GameDetailPage'));
+const PlayerDetailPage = lazy(() => import('./pages/PlayerDetailPage'));
+const CoursesPage = lazy(() => import('./pages/CoursesPage'));
+const MyCoursesPage = lazy(() => import('./pages/MyCoursesPage'));
+const AccountPage = lazy(() => import('./pages/AccountPage'));
 
 type AccessState = 'idle' | 'checking' | 'ok' | 'needs_upgrade';
 
+/** Full-page placeholder shown while a lazily loaded route chunk arrives. */
+function PageSkeleton() {
+  return (
+    <div className="page-skeleton" role="status" aria-live="polite" aria-label="Loading page">
+      <span className="page-skeleton-bar" style={{ width: '36%' }} />
+      <span className="page-skeleton-bar" style={{ width: '62%' }} />
+      <span className="page-skeleton-bar" style={{ width: '48%' }} />
+    </div>
+  );
+}
+
 /**
- * Routing + auth/authorization gate for the Game Master Dashboard.
+ * Routing + auth/authorization gate for the instructor web app.
  *
  * Security model (unchanged in substance):
  * - A valid authenticated account is required (Supabase Auth).
- * - Trusted Game Master authorization: once a session exists, the app
+ * - Trusted instructor authorization: once a session exists, the app
  *   verifies the caller's profile role via the profiles table (readable
  *   through RLS). While verifying, nothing is rendered. A teacher-role
- *   profile unlocks the dashboard shell; any other profile (student, or a
- *   missing profile row treated as a student) gets the full-screen Player
- *   upgrade page instead of the shell. Real verification errors fail closed:
- *   the session is signed out and the login screen shows an error.
+ *   profile unlocks the dashboard shell; any other profile (a learner
+ *   account, or a missing profile row treated as a learner) gets the
+ *   full-screen upgrade page instead of the shell. Real verification errors
+ *   fail closed: the session is signed out and the login screen shows an
+ *   error.
  * - The real security boundary stays in RLS (`is_teacher()`) policies on the
  *   backend; this gate only prevents rendering the shell.
  * - Sign-up runs through the register-game-master Edge Function, which
- *   creates a confirmed Game Master account (password chosen on the form) and
+ *   creates a confirmed instructor account (password chosen on the form) and
  *   the client signs in immediately - there is no email verification, no
  *   password-setup page and no game_master_registrations flow anymore.
  *   /signup, /forgot and /reset are reachable without a session; /reset also
  *   stays reachable with a session and always mounts its own page.
  *
- * Visible product identity says "Game Master" and "Player" everywhere;
- * internal database role identifiers keep the legacy 'teacher' value for
- * compatibility.
+ * All pages are lazily loaded behind <Suspense>. Internal database role
+ * identifiers keep the legacy 'teacher' value for compatibility.
  */
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -73,7 +84,7 @@ export default function App() {
     };
   }, []);
 
-  // Trusted Game Master authorization: verify the profile role for every
+  // Trusted instructor authorization: verify the profile role for every
   // session before any dashboard content is rendered. Fail closed on errors.
   useEffect(() => {
     if (!session) {
@@ -89,13 +100,13 @@ export default function App() {
       .select('role')
       .eq('id', session.user.id)
       // maybeSingle: a session without a profile row must be distinguishable
-      // from a read error. Missing row (no error, no data) -> treat as student.
+      // from a read error. Missing row (no error, no data) -> treat as learner.
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
           // Fail closed: sign out and explain on the login screen.
-          setAuthError('Could not verify Game Master access. Please try signing in again.');
+          setAuthError('We couldn’t confirm your instructor account. Please sign in again.');
           setAccess('idle');
           void supabase.auth.signOut();
           return;
@@ -119,16 +130,16 @@ export default function App() {
       <main className="notice-wrap">
         <section className="neo-card notice-card accent-lavender">
           <img src="/companions/ember.png" alt="Ember, a Kodumi pixel companion" className="mascot" />
-          <h1>Kodumi Game Master Dashboard</h1>
+          <h1>Kodumi for Instructors</h1>
           <p>
             Supabase is not configured yet. Copy <code>.env.example</code> to{' '}
-            <code>.env.local</code> inside <code>teacher-web/</code> and set{' '}
-            <code>VITE_SUPABASE_URL</code> plus <code>VITE_SUPABASE_ANON_KEY</code>,
-            then restart the dev server or rebuild.
+            <code>.env.local</code> inside <code>teacher-web/</code>, set{' '}
+            <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code>, then
+            restart the dev server or rebuild.
           </p>
           <p className="muted">
-            Credentials come from the shared Supabase project used by the Kodumi mobile app
-            (Project Settings &gt; API). Only the public anon key belongs here.
+            Copy both values from the shared Supabase project used by the Kodumi mobile
+            app (Project Settings &gt; API) - only the public anon key belongs here.
           </p>
         </section>
       </main>
@@ -139,7 +150,7 @@ export default function App() {
     return (
       <main className="notice-wrap">
         <div className="loading-state" role="status" aria-live="polite" style={{ width: 260 }}>
-          <span className="loading-label">Loading your learning world...</span>
+          <span className="loading-label">Signing you in...</span>
           <span className="skeleton" />
           <span className="skeleton" style={{ width: '80%' }} />
         </div>
@@ -152,38 +163,43 @@ export default function App() {
     // password, forgot password, password reset). They carry their own focused
     // shells, like gates before the dashboard.
     return (
-      <Routes>
-        <Route path="/login" element={<LoginPage initialError={authError} />} />
-        <Route path="/signup" element={<SignUpPage />} />
-        <Route path="/forgot" element={<ForgotPasswordPage />} />
-        <Route path="/reset" element={<ResetPasswordPage session={session} />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
+      <Suspense fallback={<PageSkeleton />}>
+        <Routes>
+          <Route path="/login" element={<LoginPage initialError={authError} />} />
+          <Route path="/signup" element={<SignUpPage />} />
+          <Route path="/forgot" element={<ForgotPasswordPage />} />
+          <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </Suspense>
     );
   }
 
   if (access === 'needs_upgrade') {
-    // Authenticated Player (or a session without a profile row, treated as a
-    // student): the clear upgrade surface is the ONLY screen, rendered without
-    // the dashboard shell so deep links cannot leak it. /reset keeps working
-    // for signed-in users exactly as it does inside the shell.
+    // Authenticated learner account (or a session without a profile row,
+    // treated as a learner): the clear upgrade surface is the ONLY screen,
+    // rendered without the dashboard shell so deep links cannot leak it.
+    // /reset keeps working for signed-in users exactly as it does inside the
+    // shell.
     return (
-      <Routes>
-        <Route path="/reset" element={<ResetPasswordPage session={session} />} />
-        <Route path="*" element={<UpgradePage onUpgraded={handleUpgraded} />} />
-      </Routes>
+      <Suspense fallback={<PageSkeleton />}>
+        <Routes>
+          <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+          <Route path="*" element={<UpgradePage onUpgraded={handleUpgraded} />} />
+        </Routes>
+      </Suspense>
     );
   }
 
   if (access !== 'ok') {
-    // A session exists but the Game Master role check has not approved it yet
+    // A session exists but the instructor role check has not approved it yet
     // (idle -> checking, or a fail-closed sign-out in flight). No routes are
     // mounted during verification: nothing is revealed and deep links keep
     // their path (no bounce to /login and back to /).
     return (
       <main className="notice-wrap">
         <div className="loading-state" role="status" aria-live="polite" style={{ width: 260 }}>
-          <span className="loading-label">Verifying Game Master access...</span>
+          <span className="loading-label">Checking your account...</span>
           <span className="skeleton" />
           <span className="skeleton" style={{ width: '70%' }} />
         </div>
@@ -192,33 +208,40 @@ export default function App() {
   }
 
   return (
-    <Routes>
-      {/* /reset is public even with a session: it renders its own state (reset
-          form when a matching session exists, guidance otherwise). */}
-      <Route path="/reset" element={<ResetPasswordPage session={session} />} />
-      <Route
-        path="*"
-        element={
-          <Layout session={session}>
-            <Routes>
-              <Route path="/login" element={<Navigate to="/" replace />} />
-              <Route path="/signup" element={<Navigate to="/" replace />} />
-              <Route path="/forgot" element={<Navigate to="/" replace />} />
-              <Route path="/" element={<DashboardPage />} />
-              <Route path="/games" element={<GamesPage />} />
-              <Route path="/games/new" element={<CreateGamePage />} />
-              <Route path="/games/:id" element={<GameDetailPage />} />
-              <Route path="/players" element={<PlayersPage />} />
-              <Route path="/players/:id" element={<PlayerDetailPage />} />
-              <Route path="/courses" element={<CoursesPage />} />
-              <Route path="/my-courses" element={<MyCoursesPage />} />
-              <Route path="/assignments" element={<AssignmentsPage />} />
-              <Route path="/account" element={<AccountPage session={session} />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Layout>
-        }
-      />
-    </Routes>
+    <Suspense fallback={<PageSkeleton />}>
+      <Routes>
+        {/* /reset is public even with a session: it renders its own state (reset
+            form when a matching session exists, guidance otherwise). */}
+        <Route path="/reset" element={<ResetPasswordPage session={session} />} />
+        <Route
+          path="*"
+          element={
+            <Layout session={session}>
+              <Suspense fallback={<PageSkeleton />}>
+                <Routes>
+                  <Route path="/login" element={<Navigate to="/" replace />} />
+                  <Route path="/signup" element={<Navigate to="/" replace />} />
+                  <Route path="/forgot" element={<Navigate to="/" replace />} />
+                  <Route path="/" element={<DashboardPage />} />
+                  <Route path="/games" element={<GamesPage />} />
+                  <Route path="/games/new" element={<CreateGamePage />} />
+                  <Route path="/games/:id" element={<GameDetailPage />} />
+                  {/* /players and /assignments duplicated the per-class tabs;
+                      old bookmarks now redirect home. Learner detail stays
+                      reachable at /players/:id. */}
+                  <Route path="/players" element={<Navigate to="/" replace />} />
+                  <Route path="/players/:id" element={<PlayerDetailPage />} />
+                  <Route path="/courses" element={<CoursesPage />} />
+                  <Route path="/my-courses" element={<MyCoursesPage />} />
+                  <Route path="/assignments" element={<Navigate to="/" replace />} />
+                  <Route path="/account" element={<AccountPage session={session} />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+              </Suspense>
+            </Layout>
+          }
+        />
+      </Routes>
+    </Suspense>
   );
 }

@@ -53,10 +53,39 @@ export const TARGET_LABELS: Record<TargetType, string> = {
  * their original message through so nothing is silently hidden.
  */
 
+// ---------------------------------------------------------------------------
+// Tiny session cache (stale-while-revalidate for the Home/Classes loads)
+// ---------------------------------------------------------------------------
+
+const apiCache = new Map<string, { data: unknown; at: number; inflight?: Promise<unknown> }>();
+const API_CACHE_TTL = 45_000;
+
+/**
+ * Returns cached data within the TTL, joins an in-flight load, or runs the
+ * loader once and stores the result. Mutations call `invalidateApiCache`.
+ */
+export function cached<T>(key: string, loader: () => Promise<T>): Promise<T> {
+  const hit = apiCache.get(key);
+  const now = Date.now();
+  if (hit && now - hit.at < API_CACHE_TTL && hit.data !== undefined) return Promise.resolve(hit.data as T);
+  if (hit?.inflight) return hit.inflight as Promise<T>;
+  const inflight = loader()
+    .then((data) => { apiCache.set(key, { data, at: Date.now() }); return data; })
+    .finally(() => { if (apiCache.has(key)) { const entry = apiCache.get(key)!; delete entry.inflight; } });
+  apiCache.set(key, { data: hit?.data, at: hit?.at ?? 0, inflight });
+  return inflight;
+}
+
+/** Clears the whole session cache, or only entries whose key starts with `prefix`. */
+export function invalidateApiCache(prefix?: string): void {
+  if (!prefix) { apiCache.clear(); return; }
+  for (const k of Array.from(apiCache.keys())) if (k.startsWith(prefix)) apiCache.delete(k);
+}
+
 /** Readable sentences for the server-side RPC validation messages. */
 const RPC_MESSAGES: Record<string, string> = {
   not_authenticated: 'Sign in to continue.',
-  forbidden_role: 'Only Game Masters can do this.',
+  forbidden_role: 'Only instructor accounts can do this.',
   invalid_name: 'Game names must be between 1 and 80 characters.',
   invalid_status: 'That status is not allowed here.',
   invalid_visibility: 'Visibility must be public or private.',
@@ -203,6 +232,7 @@ export async function createGame(input: CreateGameInput): Promise<string> {
   if (!newId) {
     throw new Error('The Game was created but no id came back. Refresh the Games list.');
   }
+  invalidateApiCache();
   return newId;
 }
 
@@ -220,6 +250,7 @@ export async function updateGame(gameId: string, patch: GamePatch): Promise<void
     .update({ ...patch, updated_at: new Date().toISOString() })
     .eq('id', gameId);
   if (error) throw error;
+  invalidateApiCache();
 }
 
 // ---------------------------------------------------------------------------
@@ -427,6 +458,7 @@ export async function removeMember(memberRowId: string): Promise<void> {
     .update({ status: 'removed', left_at: new Date().toISOString() })
     .eq('id', memberRowId);
   if (error) throw error;
+  invalidateApiCache();
 }
 
 const MEMBER_PAGE = 1000;
@@ -521,6 +553,7 @@ export async function attachCourse(gameId: string, courseId: string): Promise<vo
     .from('game_courses')
     .insert({ game_id: gameId, course_id: courseId });
   if (error) throw error;
+  invalidateApiCache();
 }
 
 export async function detachCourse(gameId: string, courseId: string): Promise<void> {
@@ -530,6 +563,7 @@ export async function detachCourse(gameId: string, courseId: string): Promise<vo
     .eq('game_id', gameId)
     .eq('course_id', courseId);
   if (error) throw error;
+  invalidateApiCache();
 }
 
 // ---------------------------------------------------------------------------
@@ -586,6 +620,27 @@ export async function createAssignment(input: AssignmentInput): Promise<void> {
     .from('game_assignments')
     .insert({ ...input, status: 'draft' as AssignmentStatus });
   if (error) throw error;
+  invalidateApiCache();
+}
+
+/**
+ * Draft-first insert that also returns the new row id, for callers that
+ * publish immediately afterwards with an explicit second updateAssignment
+ * call (the insert itself never writes a published status).
+ */
+export async function createDraftAssignment(input: AssignmentInput): Promise<string> {
+  const { data, error } = await getSupabase()
+    .from('game_assignments')
+    .insert({ ...input, status: 'draft' as AssignmentStatus })
+    .select('id')
+    .single();
+  if (error) throw error;
+  invalidateApiCache();
+  const newId = (data as { id: string } | null)?.id;
+  if (!newId) {
+    throw new Error('The assignment was created but no id came back. Refresh the list.');
+  }
+  return newId;
 }
 
 export type AssignmentPatch = {
@@ -605,6 +660,7 @@ export async function updateAssignment(
     .update(patch)
     .eq('id', assignmentId);
   if (error) throw error;
+  invalidateApiCache();
 }
 
 // ---------------------------------------------------------------------------
@@ -833,6 +889,7 @@ export async function attachCustomCourse(gameId: string, customCourseId: string)
     .from('game_custom_courses')
     .insert({ game_id: gameId, custom_course_id: customCourseId });
   if (error) throw error;
+  invalidateApiCache();
 }
 
 /** Removes a custom course from a Game. The content itself is kept. */
@@ -843,6 +900,7 @@ export async function detachCustomCourse(gameId: string, customCourseId: string)
     .eq('game_id', gameId)
     .eq('custom_course_id', customCourseId);
   if (error) throw error;
+  invalidateApiCache();
 }
 
 // ---------------------------------------------------------------------------

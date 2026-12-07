@@ -211,7 +211,7 @@ export function initialsOf(name: string | null | undefined): string {
 
 /** Human labels for exam kinds (values match the exam_attempts check). */
 export const EXAM_KIND_LABELS: Record<string, string> = {
-  module: 'Module exam',
-  course: 'Course exam',
-  jump_ahead: 'Jump ahead',
+  module: 'Unit test',
+  course: 'Final test',
+  jump_ahead: 'Skip ahead',
 };

@@ -302,16 +302,6 @@ img {
   padding: 24px 20px 48px;
 }
 
-.footer {
-  margin-top: auto;
-  padding: 14px 20px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 12.5px;
-}
-
 .stack {
   display: grid;
   gap: 20px;
@@ -1129,6 +1119,32 @@ input::placeholder {
   }
 }
 
+/* Full-page placeholder shown while a lazily loaded route chunk arrives. */
+.page-skeleton {
+  width: 100%;
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.page-skeleton-bar {
+  height: 16px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton-bar {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
 /* --------------------------------------------------------------------------- */
 /* Login screen */
 /* --------------------------------------------------------------------------- */
@@ -1139,66 +1155,6 @@ input::placeholder {
   justify-content: center;
   padding: 24px 16px;
   background: var(--background);
-}
-
-.login-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  width: 100%;
-  max-width: 900px;
-  align-items: stretch;
-}
-
-.login-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  text-align: center;
-}
-
-.login-title {
-  font-weight: 700;
-  font-size: 24px;
-  color: var(--ink);
-}
-
-.login-copy {
-  font-weight: 600;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  max-width: 320px;
-}
-
-.speech-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -6px;
-}
-
-.speech-bubble {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 16px;
-  font-weight: 700;
-  font-size: 13.5px;
-  color: var(--ink);
-  max-width: 92%;
-  box-shadow: var(--neo-shadow-3);
-}
-
-.speech-tail {
-  width: 12px;
-  height: 12px;
-  border-right: 2.5px solid var(--outline);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-  transform: rotate(45deg);
-  margin-top: -8px;
 }
 
 .login-card {
@@ -1433,6 +1389,7 @@ input::placeholder {
     background: var(--surface);
     border-top: 1px solid var(--border);
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
   }
 
   .nav-link {
@@ -1441,21 +1398,14 @@ input::placeholder {
     justify-content: center;
     gap: 2px;
     min-height: 52px;
+    min-width: 0;
     padding: 6px 4px;
     font-size: 11px;
   }
 
+  /* Reserve room above the fixed bottom tab bar (there is no footer). */
   .content {
-    padding: 16px 14px 32px;
-  }
-
-  .footer {
-    margin-bottom: 0;
-    padding-bottom: calc(14px + 76px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .login-layout {
-    grid-template-columns: 1fr;
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom, 0px));
   }
 
   .page-title {
@@ -1967,6 +1917,29 @@ textarea:focus {
 .auth-card {
   width: 100%;
   max-width: 470px;
+}
+
+/* Plain text-styled button used for quiet links (e.g. the upgrade screen). */
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.link-btn:disabled {
+  color: var(--text-faint);
+  text-decoration: none;
+  cursor: default;
 }
 
 .login-links {
@@ -2525,5 +2498,420 @@ textarea:focus {
 
   .course-group-body {
     padding: 10px;
+  }
+}
+
+/* =========================================================================== */
+/* Home + Classes additions (Task 4-b): skeletons, checklist, list rows,        */
+/* collapsed "More options", class card grid.                                   */
+/* =========================================================================== */
+
+/* Loading placeholders (reuses the existing skeleton-pulse keyframes) */
+.skeleton-bar {
+  height: 14px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-tile {
+  min-height: 104px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar,
+  .skeleton-tile {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Class card grid (Home "Your classes" + Classes page) */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.class-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.class-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.class-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.class-card-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.class-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* "Needs attention" one-line rows (icon + text + action) */
+.list-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.list-row:first-child {
+  border-top: none;
+}
+
+.list-row-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--warning);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.list-row-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* First-run checklist (Home, 0 classes) */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.checklist-row:first-child {
+  border-top: none;
+}
+
+.checklist-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checklist-row.done .checklist-badge {
+  background: var(--success-soft);
+  border-color: transparent;
+  color: var(--success);
+}
+
+.checklist-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checklist-step {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.checklist-hint {
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.checklist-action {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Collapsed "More options" (CreateGamePage) */
+.more-options {
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.more-options summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.more-options summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-options summary::before {
+  content: '+';
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.more-options[open] summary::before {
+  content: '\2212';
+}
+
+.more-options[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.more-options-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================================== */
+/* Courses page additions (Task 4-d): segmented course tabs and the shared      */
+/* "Add to class" modal. The builder JSON textarea stays unchanged.             */
+/* =========================================================================== */
+
+/* Segmented tab control (CoursesPage: Library | Your courses) */
+.course-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 3px;
+  gap: 3px;
+}
+
+.course-tabs button {
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  padding: 9px 16px;
+  min-height: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.course-tabs button:hover {
+  background: var(--accent-blue);
+  color: var(--ink);
+}
+
+.course-tabs button.active {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-3);
+}
+
+/* Shared "Add to class" modal body (Library + Your courses tabs) */
+.add-to-class-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .course-tabs {
+    width: 100%;
+  }
+
+  .course-tabs button {
+    flex: 1;
+  }
+}
+
+/* ===========================================================================
+   Class detail page (GameDetailPage) additions: invite code card,
+   segmented status buttons, attention dot, cascading pickers, and the
+   new-assignment sheet sizing.
+   =========================================================================== */
+
+/* Big invite code card (Overview tab) */
+.invite-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px 16px 8px;
+}
+
+.invite-code {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: var(--neo-shadow-4);
+  color: var(--ink);
+  word-break: break-all;
+  max-width: 100%;
+}
+
+/* Segmented status buttons (Open / Close joining / Archive) */
+.seg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg-btn {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.seg-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+.seg-btn.current {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-3);
+  cursor: default;
+}
+
+.seg-btn:disabled:not(.current) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Attention dot for learners inactive 7+ days (always paired with a title
+   and an aria-label so it never relies on color alone). */
+.attention-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex-shrink: 0;
+}
+
+.last-active-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cascading Unit -> Target selects (New assignment): one column on phones,
+   two side-by-side selects from tablet widths up. */
+.cascade-selects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 641px) {
+  .cascade-selects {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Due-date preset buttons inside the New assignment sheet */
+.due-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* New assignment sheet: a little wider than the default modal on desktop */
+@media (min-width: 641px) {
+  .modal-card:has(.assignment-sheet) {
+    max-width: 720px;
   }
 }

@@ -5,16 +5,15 @@ import { registerGameMaster } from '../lib/api';
 import { getSupabase } from '../lib/supabase';
 
 /**
- * Single-form Game Master registration.
+ * Single-form instructor registration.
  *
  * The register-game-master Edge Function takes {display_name, email, password},
- * creates a CONFIRMED account with the trusted Game Master role server-side,
- * and this page signs the new Game Master in immediately with the same
+ * creates a CONFIRMED account with the trusted instructor role server-side,
+ * and this page signs the new instructor in immediately with the same
  * password. There is no email verification step and no separate password
  * setup page: pick a password here, land on the dashboard right away.
- * (Visible identity says "Game Master"; the internal role value is the legacy
- * 'teacher'. Players use the mobile app, or upgrade a Player account from the
- * upgrade screen the gate shows them.)
+ * (The internal role value remains the legacy 'teacher'; learner accounts
+ * from the mobile app can be upgraded from the screen the gate shows them.)
  */
 
 const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -221,7 +220,7 @@ export default function SignUpPage() {
 
     setBusy(true);
     try {
-      // Creates a confirmed account with the Game Master role server-side.
+      // Creates a confirmed account with the instructor role server-side.
       // Server error codes are mapped to readable messages inside this helper.
       await registerGameMaster(trimmedName, trimmedEmail, password);
     } catch (err) {
@@ -251,120 +250,104 @@ export default function SignUpPage() {
 
   return (
     <main className="login-shell">
-      <div className="login-layout">
-        <section className="neo-card login-hero accent-lavender" aria-hidden="true">
-          <img src="/companions/nimbus.png" alt="" className="mascot" />
-          <div className="speech-wrap">
-            <div className="speech-bubble">A new Game Master joins the world!</div>
-            <div className="speech-tail" />
-          </div>
-          <div>
-            <p className="login-title">Create your Game Master account</p>
-            <p className="login-copy">
-              You&rsquo;ll pick a password now and can sign in right away. Players use the
-              mobile app instead.
+      <section className="neo-card login-card auth-card" aria-labelledby="signup-heading">
+        <img src="/companions/nimbus.png" alt="" className="mascot mascot-sm" />
+        <p className="kicker" style={{ marginTop: 10 }}>Sign up</p>
+        <h1 id="signup-heading">Create your instructor account</h1>
+        <p className="muted" style={{ marginTop: 4, fontWeight: 600, fontSize: 13.5 }}>
+          One quick form and you&rsquo;re in.
+        </p>
+        <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }} noValidate>
+          <label htmlFor="signup-display-name">Display name</label>
+          <input
+            id="signup-display-name"
+            type="text"
+            autoComplete="name"
+            required
+            minLength={2}
+            maxLength={40}
+            value={displayName}
+            onChange={(e) => onFieldChange('name', e.target.value)}
+            onBlur={() => onFieldBlur('name')}
+            placeholder="e.g. Sam Lee"
+            aria-invalid={fieldErrors.name ? true : undefined}
+            aria-describedby={fieldErrors.name ? 'signup-display-name-error' : undefined}
+          />
+          {fieldErrors.name ? (
+            <p
+              id="signup-display-name-error"
+              role="alert"
+              style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
+            >
+              {fieldErrors.name}
             </p>
-          </div>
-        </section>
+          ) : null}
 
-        <section className="neo-card login-card" aria-labelledby="signup-heading">
-          <p className="kicker">Game Master Registration</p>
-          <h1 id="signup-heading">Create your Game Master account</h1>
-          <p className="muted" style={{ marginTop: 4, fontWeight: 600, fontSize: 13.5 }}>
-            One quick form - the dashboard opens right after.
+          <label htmlFor="signup-email">Email</label>
+          <input
+            id="signup-email"
+            type="email"
+            autoComplete="email"
+            required
+            spellCheck={false}
+            value={email}
+            onChange={(e) => onFieldChange('email', e.target.value)}
+            onBlur={() => onFieldBlur('email')}
+            placeholder="you@example.com"
+            aria-invalid={fieldErrors.email ? true : undefined}
+            aria-describedby={fieldErrors.email ? 'signup-email-error' : undefined}
+          />
+          {fieldErrors.email ? (
+            <p
+              id="signup-email-error"
+              role="alert"
+              style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
+            >
+              {fieldErrors.email}
+            </p>
+          ) : null}
+
+          <PasswordField
+            id="signup-password"
+            label="Password"
+            value={password}
+            onChange={(value) => onFieldChange('password', value)}
+            onBlur={() => onFieldBlur('password')}
+            autoComplete="new-password"
+            placeholder="At least 8 characters, one letter and one number"
+            error={fieldErrors.password}
+          />
+          <p className="faint" style={{ fontSize: 12, margin: '2px 0 0', lineHeight: 1.45 }}>
+            At least 8 characters, including a letter and a number.
           </p>
-          <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }} noValidate>
-            <label htmlFor="signup-display-name">Display name</label>
-            <input
-              id="signup-display-name"
-              type="text"
-              autoComplete="name"
-              required
-              minLength={2}
-              maxLength={40}
-              value={displayName}
-              onChange={(e) => onFieldChange('name', e.target.value)}
-              onBlur={() => onFieldBlur('name')}
-              placeholder="e.g. Nova the Game Master"
-              aria-invalid={fieldErrors.name ? true : undefined}
-              aria-describedby={fieldErrors.name ? 'signup-display-name-error' : undefined}
-            />
-            {fieldErrors.name ? (
-              <p
-                id="signup-display-name-error"
-                role="alert"
-                style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
-              >
-                {fieldErrors.name}
-              </p>
-            ) : null}
 
-            <label htmlFor="signup-email">Email</label>
-            <input
-              id="signup-email"
-              type="email"
-              autoComplete="email"
-              required
-              spellCheck={false}
-              value={email}
-              onChange={(e) => onFieldChange('email', e.target.value)}
-              onBlur={() => onFieldBlur('email')}
-              placeholder="gamemaster@example.com"
-              aria-invalid={fieldErrors.email ? true : undefined}
-              aria-describedby={fieldErrors.email ? 'signup-email-error' : undefined}
-            />
-            {fieldErrors.email ? (
-              <p
-                id="signup-email-error"
-                role="alert"
-                style={{ color: 'var(--danger)', fontSize: 12.5, fontWeight: 600, margin: '2px 0 0' }}
-              >
-                {fieldErrors.email}
-              </p>
-            ) : null}
+          <PasswordField
+            id="signup-confirm-password"
+            label="Confirm password"
+            value={confirmPassword}
+            onChange={(value) => onFieldChange('confirm', value)}
+            onBlur={() => onFieldBlur('confirm')}
+            autoComplete="new-password"
+            placeholder="Repeat your password"
+            error={fieldErrors.confirm}
+          />
 
-            <PasswordField
-              id="signup-password"
-              label="Password"
-              value={password}
-              onChange={(value) => onFieldChange('password', value)}
-              onBlur={() => onFieldBlur('password')}
-              autoComplete="new-password"
-              placeholder="At least 8 characters, one letter and one number"
-              error={fieldErrors.password}
-            />
-            <p className="faint" style={{ fontSize: 12, margin: '2px 0 0', lineHeight: 1.45 }}>
-              At least 8 characters, including a letter and a number.
+          {formError && (
+            <p className="error-box" role="alert" style={{ marginTop: 8 }}>
+              <span className="error-text">{formError}</span>
             </p>
-
-            <PasswordField
-              id="signup-confirm-password"
-              label="Confirm password"
-              value={confirmPassword}
-              onChange={(value) => onFieldChange('confirm', value)}
-              onBlur={() => onFieldBlur('confirm')}
-              autoComplete="new-password"
-              placeholder="Repeat your password"
-              error={fieldErrors.confirm}
-            />
-
-            {formError && (
-              <p className="error-box" role="alert" style={{ marginTop: 8 }}>
-                <span className="error-text">{formError}</span>
-              </p>
-            )}
-            <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
-              {busy ? <Spinner /> : <UserPlus size={16} aria-hidden="true" />}
-              {busy ? 'Creating account...' : 'Create account'}
-            </button>
-          </form>
-          <div className="login-links">
-            <Link to="/login" className="login-forgot">
-              Already a Game Master? Sign in
-            </Link>
-          </div>
-        </section>
-      </div>
+          )}
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
+            {busy ? <Spinner /> : <UserPlus size={16} aria-hidden="true" />}
+            {busy ? 'Creating account...' : 'Create account'}
+          </button>
+        </form>
+        <div className="login-links">
+          <Link to="/login" className="login-forgot">
+            Already have an account? Sign in
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
