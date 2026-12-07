@@ -1,105 +1,133 @@
-/**
- * Kodumi Game Master Dashboard - web design tokens.
+/*
+ * Kodumi for Instructors - shared design tokens.
  *
- * Source of truth: the Student Mobile App (`src/constants/theme.ts`).
- * Every value below is copied 1:1 from the app's light and dark palettes so
- * the dashboard reads as the same product family: neo-brutalism + cute
- * fantasy pixel art. Nothing here is invented separately for the web.
- *
- * - styles.css consumes these values as CSS custom properties.
- * - src/state/ThemeMode.tsx switches palettes at runtime (light/dark/system),
- *   mirroring the app's ThemeProvider.
+ * Values match the mobile app (src/constants/theme.ts) 1:1 and the CSS
+ * variables in src/styles.css. Legacy names (ink, outline, accentBlue,
+ * mint...) are kept for existing pages; prefer the canonical names below.
  */
 
 export interface Palette {
-  /** Screen background. */
-  background: string;
-  /** Card / elevated surface. */
+  // Canonical tokens (mobile theme.ts)
+  bg: string;
   surface: string;
+  surfaceAlt: string;
+  border: string;
+  text: string;
+  textMuted: string;
+  textFaint: string;
   primary: string;
   primaryPressed: string;
-  /** Soft blue accent (chips, progress track, secondary buttons). */
-  secondaryBlue: string;
-  /** Ink color: main text and outlines in light mode. */
-  navy: string;
+  onPrimary: string;
+  primarySoft: string;
+  success: string;
+  successSoft: string;
+  warning: string;
+  warningSoft: string;
+  danger: string;
+  dangerSoft: string;
+  codeBg: string;
+  // Legacy aliases (existing pages)
+  background: string;
+  accentBlue: string;
+  ink: string;
   outline: string;
-  /** Hard offset shadow color. */
-  shadow: string;
+  navy: string;
+  secondaryBlue: string;
   lavender: string;
   mint: string;
   yellow: string;
   coral: string;
   white: string;
-  /** Text/icon color placed ON filled primary / success / danger surfaces. */
+  shadow: string;
   onFill: string;
-  textMuted: string;
-  textFaint: string;
-  success: string;
-  danger: string;
   gold: string;
   disabledBg: string;
   lockedBg: string;
-  /** Code block background. */
-  codeBg: string;
 }
 
 /** Light palette: soft blue neo-brutalism (identical to the Student App). */
 export const LIGHT_COLORS: Palette = {
-  background: '#F4F8FF',
+  // Canonical tokens
+  bg: '#F6F7F9',
   surface: '#FFFFFF',
-  primary: '#4263EB',
-  primaryPressed: '#3451D1',
-  secondaryBlue: '#E7F0FF',
-  navy: '#273451',
-  outline: '#273451',
-  shadow: '#C2D2F2',
-  lavender: '#E5DCFF',
-  mint: '#DDF2D5',
-  yellow: '#FFE9B5',
-  coral: '#FFE0DC',
-  white: '#FFFFFF',
+  surfaceAlt: '#EEF0F4',
+  border: '#E1E4EA',
+  text: '#14181F',
+  textMuted: '#4B5565',
+  textFaint: '#6B7587',
+  primary: '#2D5BFF',
+  primaryPressed: '#2349D6',
+  onPrimary: '#FFFFFF',
+  primarySoft: '#E8EEFF',
+  success: '#1F8A4C',
+  successSoft: '#E3F5EA',
+  warning: '#B7791F',
+  warningSoft: '#FFF3DB',
+  danger: '#C93B3B',
+  dangerSoft: '#FDE8E8',
+  codeBg: '#F0F2F6',
+  // Legacy aliases
+  background: '#F6F7F9',
+  accentBlue: '#E8EEFF',
+  ink: '#14181F',
+  outline: '#E1E4EA',
+  lavender: '#E8EEFF',
+  mint: '#E3F5EA',
+  yellow: '#FFF3DB',
+  coral: '#FDE8E8',
   onFill: '#FFFFFF',
-  textMuted: '#4F5B82',
-  textFaint: '#6E7AA2',
-  success: '#25693A',
-  danger: '#B03F3F',
-  gold: '#E8960F',
-  disabledBg: '#E3E9F7',
-  lockedBg: '#EAEFFA',
-  codeBg: '#E7F0FF',
+  gold: '#B7791F',
+  disabledBg: '#EEF0F4',
+  lockedBg: '#EEF0F4',
+  navy: '#14181F',
+  secondaryBlue: '#E8EEFF',
+  white: '#FFFFFF',
+  shadow: 'rgba(15, 17, 21, 0.08)',
 } as const;
 
 /** Dark palette ("midnight indigo", identical to the Student App). */
 export const DARK_COLORS: Palette = {
-  background: '#0B1020',
-  surface: '#141B30',
-  primary: '#7C98FF',
-  primaryPressed: '#6683F0',
-  secondaryBlue: '#1E2B55',
-  navy: '#EAF0FF',
-  outline: '#5A6AA3',
-  shadow: '#243068',
-  lavender: '#2E2A5E',
-  mint: '#123D33',
-  yellow: '#4A3A0E',
-  coral: '#4D2230',
+  bg: '#0F1115',
+  surface: '#171A20',
+  surfaceAlt: '#1E222A',
+  border: '#2B303B',
+  text: '#E9ECF1',
+  textMuted: '#A0A8B8',
+  textFaint: '#7A8294',
+  primary: '#6C93FF',
+  primaryPressed: '#5A82F2',
+  onPrimary: '#0B0F1A',
+  primarySoft: '#1B2745',
+  success: '#4CC38A',
+  successSoft: '#142A20',
+  warning: '#E3B04B',
+  warningSoft: '#2B2412',
+  danger: '#F07A7A',
+  dangerSoft: '#2E1A1B',
+  codeBg: '#0B0D11',
+  background: '#0F1115',
+  accentBlue: '#1B2745',
+  ink: '#E9ECF1',
+  outline: '#2B303B',
+  lavender: '#1B2745',
+  mint: '#142A20',
+  yellow: '#2B2412',
+  coral: '#2E1A1B',
+  onFill: '#0B0F1A',
+  gold: '#E3B04B',
+  disabledBg: '#1E222A',
+  lockedBg: '#1E222A',
+  navy: '#E9ECF1',
+  secondaryBlue: '#1B2745',
   white: '#FFFFFF',
-  onFill: '#0B1020',
-  textMuted: '#A3B0D6',
-  textFaint: '#7C8AB8',
-  success: '#6EDB98',
-  danger: '#FF8F8F',
-  gold: '#FFC85C',
-  disabledBg: '#1B2442',
-  lockedBg: '#18203A',
-  codeBg: '#080C18',
+  shadow: 'transparent',
 } as const;
 
 /** Web font stack matching the Student App fonts (Nunito + JetBrains Mono). */
 export const FONT_STACK =
-  "'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif" as const;
+  "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif" as const;
 export const MONO_STACK =
-  "'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace" as const;
+  "ui-monospace, 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', monospace" as const;
 
 /** User-facing appearance preference persisted in localStorage. */
 export type ThemeMode = 'light' | 'dark' | 'system';
