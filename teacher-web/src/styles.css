@@ -2335,3 +2335,156 @@ textarea:focus {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Course organization: collapsible language groups (CoursesPage catalog +
+   CreateGamePage CoursePicker), attach zones (GameDetailPage CoursesTab),
+   selected-course summary chips and separated delete zones in course rows.
+   Uses existing tokens only; transitions stay within the 120-180ms range and
+   are disabled by the global prefers-reduced-motion rule above.
+   ========================================================================== */
+
+.course-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.course-group {
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.course-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  min-height: 44px;
+  border: none;
+  background: var(--locked-bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.course-group-head:hover {
+  background: var(--accent-blue);
+}
+
+.course-group-icon {
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.course-group-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.course-group-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: transform 140ms ease;
+}
+
+.course-group-chevron.collapsed {
+  transform: rotate(-90deg);
+}
+
+.course-group-body {
+  padding: 12px;
+  border-top: 2px solid var(--outline);
+}
+
+/* Course management zones (GameDetailPage CoursesTab): attached vs addable */
+.course-zone {
+  border: 2px solid var(--outline);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course-zone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.course-zone-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 0;
+}
+
+.course-zone-note {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-faint);
+  margin: 0;
+}
+
+/* Selected-courses summary in the Create Game picker */
+.selected-summary {
+  margin-top: 12px;
+  border-top: 2px dashed var(--outline);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-summary-title {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Separated danger zone for the Delete action inside course action rows */
+.row-danger-zone {
+  display: inline-flex;
+  margin-left: auto;
+  padding-left: 12px;
+  border-left: 2px dashed var(--outline);
+}
+
+@media (max-width: 640px) {
+  .row-danger-zone {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+    width: 100%;
+  }
+
+  .course-group-body {
+    padding: 10px;
+  }
+}

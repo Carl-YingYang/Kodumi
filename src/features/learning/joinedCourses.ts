@@ -57,16 +57,29 @@ export function groupByGame(courses: JoinedCourse[]): Map<string, { gameName: st
  * Signed-out, unconfigured or offline -> [] (never throws).
  */
 export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
+  return (await loadJoinedCoursesWithStatus()).courses;
+}
+
+/**
+ * Same read as loadJoinedCourses, but also reports whether the remote read
+ * actually failed (offline, RLS denial, malformed payload). Lets screens keep
+ * previously loaded courses visible while showing a subtle retry notice
+ * instead of silently hiding the section.
+ *
+ * `failed` is only true for genuine signed-in read failures; guests, missing
+ * Supabase configuration and "no joined games" report failed: false.
+ */
+export async function loadJoinedCoursesWithStatus(): Promise<{ courses: JoinedCourse[]; failed: boolean }> {
   try {
     const client = getSupabaseClient();
-    if (!client) return [];
+    if (!client) return { courses: [], failed: false };
 
     // Local session read (no broad network dependency); guests get null.
     const {
       data: { session },
     } = await client.auth.getSession();
     const userId = session?.user?.id;
-    if (!userId) return [];
+    if (!userId) return { courses: [], failed: false };
 
     // 1. Games the Player is an active member of.
     const { data: memberRows, error: memberError } = await client
@@ -74,16 +87,16 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
       .select('game_id')
       .eq('player_id', userId)
       .eq('status', 'active');
-    if (memberError || !memberRows) return [];
+    if (memberError || !memberRows) return { courses: [], failed: true };
     const gameIds = Array.from(new Set(memberRows.map((row) => row.game_id)));
-    if (gameIds.length === 0) return [];
+    if (gameIds.length === 0) return { courses: [], failed: false };
 
     // 2. Game names (fetched separately - keeps the joins simple and explicit).
     const { data: gameRows, error: gameError } = await client
       .from('games')
       .select('id, name')
       .in('id', gameIds);
-    if (gameError || !gameRows) return [];
+    if (gameError || !gameRows) return { courses: [], failed: true };
     const gameNames = new Map(gameRows.map((row) => [row.id, row.name]));
 
     // 3. Bundled catalog courses assigned to those games.
@@ -91,7 +104,7 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
       .from('game_courses')
       .select('course_id, game_id')
       .in('game_id', gameIds);
-    if (gameCourseError || !gameCourseRows) return [];
+    if (gameCourseError || !gameCourseRows) return { courses: [], failed: true };
     const catalogIds = Array.from(new Set(gameCourseRows.map((row) => row.course_id)));
 
     const catalogById = new Map<string, CatalogRow>();
@@ -101,7 +114,7 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
         .select('id, title, description, language, difficulty, lesson_count')
         .in('id', catalogIds)
         .eq('is_available', true);
-      if (catalogError) return [];
+      if (catalogError) return { courses: [], failed: true };
       for (const row of (catalogRows ?? []) as CatalogRow[]) {
         catalogById.set(row.id, row);
       }
@@ -112,7 +125,7 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
       .from('game_custom_courses')
       .select('custom_course_id, game_id')
       .in('game_id', gameIds);
-    if (customLinkError || !customLinkRows) return [];
+    if (customLinkError || !customLinkRows) return { courses: [], failed: true };
     const customIds = Array.from(new Set(customLinkRows.map((row) => row.custom_course_id)));
 
     const customById = new Map<string, CustomRow>();
@@ -121,7 +134,7 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
         .from('custom_courses')
         .select('id, title, description, language, difficulty, lesson_count')
         .in('id', customIds);
-      if (customError) return [];
+      if (customError) return { courses: [], failed: true };
       for (const row of (customRows ?? []) as CustomRow[]) {
         customById.set(row.id, row);
       }
@@ -166,9 +179,9 @@ export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
       });
     }
 
-    return result;
+    return { courses: result, failed: false };
   } catch {
     // Offline, RLS denial, malformed payload - the sections just hide.
-    return [];
+    return { courses: [], failed: true };
   }
 }

@@ -16,6 +16,7 @@ import {
   Pencil,
   Plus,
   RotateCcw,
+  Search,
   Sparkles,
   Trash2,
   UserMinus,
@@ -53,6 +54,7 @@ import type { AssignmentPatch, GamePatch } from '../lib/api';
 import type { CustomCourseRow, GameCustomCourseRow } from '../lib/api';
 import { ConfirmDialog, Modal } from '../components/Modal';
 import CustomCourseBuilder from '../components/CustomCourseBuilder';
+import { groupCoursesByLanguage } from '../components/CoursePicker';
 import {
   AvatarTile,
   Chip,
@@ -594,6 +596,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [attachId, setAttachId] = useState('');
+  const [attachQueryInput, setAttachQueryInput] = useState('');
   const [busyAttach, setBusyAttach] = useState(false);
   const [busyDetach, setBusyDetach] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -633,6 +636,30 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
   const attachedIds = new Set(attached.map((row) => row.course_id));
   const candidates = courses.filter((course) => course.is_available && !attachedIds.has(course.id));
+
+  // "Available to add" search: narrows the options in the attach select only.
+  // The attach handler, attachId state and candidates-based disable logic stay untouched.
+  const attachQuery = attachQueryInput.trim().toLowerCase();
+  const filteredCandidates = attachQuery
+    ? candidates.filter((course) =>
+        `${course.title} ${course.language}`.toLowerCase().includes(attachQuery),
+      )
+    : candidates;
+  const attachGroups = groupCoursesByLanguage(filteredCandidates);
+
+  function changeAttachQuery(value: string) {
+    setAttachQueryInput(value);
+    const nextQuery = value.trim().toLowerCase();
+    if (!attachId || !nextQuery) return;
+    // If the pending selection no longer matches the search, clear it so the
+    // Attach button can never attach a course hidden from the picker.
+    const stillListed = candidates.some(
+      (course) =>
+        course.id === attachId &&
+        `${course.title} ${course.language}`.toLowerCase().includes(nextQuery),
+    );
+    if (!stillListed) setAttachId('');
+  }
 
   async function attach() {
     if (!attachId) return;
@@ -732,85 +759,124 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
       {!loading && !error ? (
         <>
-          {/* ---- Kodumi catalog courses ---- */}
-          <h3 style={{ marginTop: 8 }}>Kodumi catalog courses</h3>
-          <div className="meta-row" style={{ marginTop: 8 }}>
-            {attached.length === 0 ? (
-              <span className="faint" style={{ fontSize: 13 }}>
-                No catalog courses attached yet.
-              </span>
-            ) : (
-              attached.map((row) => (
-                <span key={row.course_id} className="meta-row" style={{ gap: 6 }}>
-                  <Chip label={row.course?.title ?? row.course_id} icon={BookOpen} bg="surface" />
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => detach(row.course_id)}
-                    disabled={busyDetach !== null}
-                    aria-label={`Detach course ${row.course?.title ?? row.course_id}`}
-                  >
-                    Detach
-                  </button>
+          {/* ---- Kodumi catalog courses: attached vs available to add ---- */}
+          <div className="course-zone">
+            <div className="course-zone-head">
+              <h3 className="course-zone-title">
+                <BookOpen size={15} aria-hidden="true" />
+                Attached to this Game
+              </h3>
+              <Chip label={`${attached.length} attached`} bg="surface" />
+            </div>
+            <div className="meta-row">
+              {attached.length === 0 ? (
+                <span className="faint" style={{ fontSize: 13 }}>
+                  No catalog courses attached yet.
                 </span>
-              ))
-            )}
+              ) : (
+                attached.map((row) => (
+                  <span key={row.course_id} className="meta-row" style={{ gap: 6 }}>
+                    <Chip label={row.course?.title ?? row.course_id} icon={BookOpen} bg="surface" />
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => detach(row.course_id)}
+                      disabled={busyDetach !== null}
+                      aria-label={`Detach course ${row.course?.title ?? row.course_id}`}
+                    >
+                      Detach
+                    </button>
+                  </span>
+                ))
+              )}
+            </div>
           </div>
 
-          <div className="filters-row" style={{ marginTop: 12 }}>
-            <span>
-              <select
-                value={attachId}
-                onChange={(e) => setAttachId(e.target.value)}
-                aria-label="Course to attach"
-                disabled={candidates.length === 0}
+          <div className="course-zone">
+            <div className="course-zone-head">
+              <h3 className="course-zone-title">
+                <Plus size={15} aria-hidden="true" />
+                Available to add
+              </h3>
+              <Chip label={`${candidates.length} available`} bg="surface" />
+            </div>
+            <div className="filters-row">
+              <span className="search-wrap">
+                <Search size={15} aria-hidden="true" />
+                <input
+                  type="search"
+                  placeholder="Search available courses"
+                  value={attachQueryInput}
+                  onChange={(event) => changeAttachQuery(event.target.value)}
+                  aria-label="Search available courses by title"
+                  disabled={candidates.length === 0}
+                />
+              </span>
+              <span>
+                <select
+                  value={attachId}
+                  onChange={(e) => setAttachId(e.target.value)}
+                  aria-label="Course to attach"
+                  disabled={candidates.length === 0}
+                >
+                  <option value="">Choose a course to attach</option>
+                  {attachGroups.map((group) => (
+                    <optgroup key={group.key} label={group.label}>
+                      {group.items.map((course) => (
+                        <option key={course.id} value={course.id}>
+                          {course.title} ({course.lesson_count} lessons)
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </span>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={attach}
+                disabled={!attachId || busyAttach || candidates.length === 0}
               >
-                <option value="">Choose a course to attach</option>
-                {candidates.map((course) => (
-                  <option key={course.id} value={course.id}>
-                    {course.title} ({course.lesson_count} lessons)
-                  </option>
-                ))}
-              </select>
-            </span>
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={attach}
-              disabled={!attachId || busyAttach || candidates.length === 0}
-            >
-              <Plus size={14} aria-hidden="true" />
-              {busyAttach ? 'Attaching...' : 'Attach course'}
-            </button>
-          </div>
+                <Plus size={14} aria-hidden="true" />
+                {busyAttach ? 'Attaching...' : 'Attach course'}
+              </button>
+            </div>
 
-          {candidates.length === 0 ? (
-            <p className="faint" style={{ fontSize: 12.5, marginTop: 10 }}>
-              Every available catalog course is already part of this Game (planned courses cannot be
-              attached yet).
-            </p>
-          ) : null}
+            {candidates.length === 0 ? (
+              <p className="course-zone-note">
+                Every available catalog course is already part of this Game (planned courses cannot
+                be attached yet).
+              </p>
+            ) : filteredCandidates.length === 0 ? (
+              <p className="course-zone-note">No available courses match your search.</p>
+            ) : null}
+          </div>
 
           {/* ---- Game Master custom courses ---- */}
-          <h3 style={{ marginTop: 20 }}>Your custom courses</h3>
-          <p className="faint" style={{ fontSize: 12.5, marginTop: 4 }}>
-            JSON learning content you created with the course builder. Removing one from this Game
-            keeps the content; deleting is only possible while no Player progress exists.
-          </p>
-
-          <div className="meta-row" style={{ marginTop: 8 }}>
-            <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilderOpen(true)}>
-              <Sparkles size={14} aria-hidden="true" />
-              Create custom course
-            </button>
-          </div>
-
-          {customAttached.length === 0 ? (
-            <p className="faint" style={{ fontSize: 13, marginTop: 10 }}>
-              No custom courses attached to this Game yet.
+          <div className="course-zone">
+            <div className="course-zone-head">
+              <h3 className="course-zone-title">
+                <Sparkles size={15} aria-hidden="true" />
+                Your custom courses
+              </h3>
+              <Chip label={`${customAttached.length} custom`} bg="surface" />
+            </div>
+            <p className="course-zone-note">
+              JSON learning content you created with the course builder. Removing one from this Game
+              keeps the content; deleting is only possible while no Player progress exists.
             </p>
-          ) : (
-            <div className="custom-course-list">
+
+            <div className="meta-row">
+              <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilderOpen(true)}>
+                <Sparkles size={14} aria-hidden="true" />
+                Create custom course
+              </button>
+            </div>
+
+            {customAttached.length === 0 ? (
+              <p className="course-zone-note">No custom courses attached to this Game yet.</p>
+            ) : (
+              <div className="custom-course-list">
               {customAttached.map((row) => {
                 const meta = row.custom_course;
                 return (
@@ -858,22 +924,26 @@ function CoursesTab({ gameId }: { gameId: string }) {
                       >
                         Remove from Game
                       </button>
-                      <button
-                        type="button"
-                        className="btn btn-danger btn-sm"
-                        onClick={() => setConfirmDeleteCustom(row)}
-                        disabled={busyCustom}
-                        aria-label={`Delete ${meta?.title ?? 'custom course'} permanently`}
-                      >
-                        <Trash2 size={14} aria-hidden="true" />
-                        Delete
-                      </button>
+                      {/* Delete sits in its own separated zone (danger styling kept). */}
+                      <span className="row-danger-zone">
+                        <button
+                          type="button"
+                          className="btn btn-danger btn-sm"
+                          onClick={() => setConfirmDeleteCustom(row)}
+                          disabled={busyCustom}
+                          aria-label={`Delete ${meta?.title ?? 'custom course'} permanently`}
+                        >
+                          <Trash2 size={14} aria-hidden="true" />
+                          Delete
+                        </button>
+                      </span>
                     </div>
                   </div>
                 );
               })}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </>
       ) : null}
 

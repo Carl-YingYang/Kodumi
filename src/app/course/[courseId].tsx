@@ -1,14 +1,27 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+  type ScrollViewInstance,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { LessonNode, type LessonNodeStatus } from '@/components/cards/LessonNode';
-import { Chip, LoadingView, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
+import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, SPACING, accentBg, type Palette } from "@/constants/theme";
+import {
+  LearningPathModule,
+  LearningPathObjectives,
+  LearningPathSkeleton,
+  type LearningPathNodeStatus,
+} from '@/components/courses';
+import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   courseCompletionPercent,
@@ -21,19 +34,23 @@ import {
   isModuleCompleted,
   isModuleExamUnlocked,
   isScopeTestedOut,
+  type CourseProgressLike,
 } from '@/features/learning/courseRegistry';
 import { useResolvedCourse } from '@/features/learning/customCourses';
 import { examIdForCourse, examIdForModule } from '@/features/learning/examEngine';
 import { useAppState } from '@/state/AppStateProvider';
 import { Lesson } from '@/types';
 
-const ZIGZAG = [0, 44, 14, 48, 22];
+/** Neutral zero progress used before the Player's first lesson (registry contract). */
+const EMPTY_PROGRESS: CourseProgressLike = { completedLessonIds: [], testedOut: [] };
 
 /**
- * Course overview + learning path.
- * Top: title, language, difficulty, description, outcomes, progress.
- * Below: per-module paths with lesson nodes, module exams and Jump Ahead.
- * End: the comprehensive course examination.
+ * Course overview + Kodumi Learning Path.
+ * Top: course identity, real progress summary and the continue action.
+ * Below: unit banners organized as a visual learning trail - rounded-square
+ * lesson waypoints on a dashed progression rail, unit milestones and the
+ * comprehensive course examination.
+ * All progress, unlocking, exam and navigation logic is unchanged.
  */
 export default function CourseOverviewScreen() {
   const params = useLocalSearchParams<{ courseId: string }>();
@@ -50,6 +67,108 @@ export default function CourseOverviewScreen() {
   // hydrate from the offline cache and refresh from Supabase.
   const resolved = useResolvedCourse(courseId);
 
+  const scrollRef = useRef<ScrollViewInstance | null>(null);
+  const scrolledOnceRef = useRef(false);
+
+  /**
+   * Unit expansion state, keyed by course so returning from a lesson keeps
+   * the Player's position. Defaults: only the unit holding the next lesson
+   * is expanded; completed and locked units start collapsed but stay browsable.
+   */
+  const [expansion, setExpansion] = useState<{
+    courseId: string;
+    map: Record<string, boolean>;
+  } | null>(null);
+
+  const course = resolved.course;
+  const progress = course && state ? state.courses[course.id] : undefined;
+
+  const nextLesson = course ? getNextLesson(course, progress ?? EMPTY_PROGRESS) : undefined;
+  const percent = course ? courseCompletionPercent(course, progress ?? EMPTY_PROGRESS) : 0;
+
+  // Default expansion (pure): current unit open, everything else collapsed.
+  const effectiveExpansion = useMemo(() => {
+    if (!course) return {} as Record<string, boolean>;
+    if (expansion && expansion.courseId === course.id) return expansion.map;
+    const defaults: Record<string, boolean> = {};
+    for (const mod of course.modules) {
+      defaults[mod.id] = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+    }
+    return defaults;
+  }, [course, expansion, nextLesson]);
+
+  const toggleModule = useCallback(
+    (moduleId: string) => {
+      if (!course) return;
+      setExpansion((current) => {
+        const base =
+          current && current.courseId === course.id
+            ? current.map
+            : (() => {
+                const defaults: Record<string, boolean> = {};
+                for (const mod of course.modules) {
+                  defaults[mod.id] = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+                }
+                return defaults;
+              })();
+        return { courseId: course.id, map: { ...base, [moduleId]: !base[moduleId] } };
+      });
+    },
+    [course, nextLesson],
+  );
+
+  // One-time scroll positioning: bring the current unit into view when the
+  // Player has real progress. Runs from onLayout (never during render) and
+  // never re-runs when returning from a lesson.
+  const handleModuleLayout = useCallback(
+    (moduleId: string) => (event: LayoutChangeEvent) => {
+      if (scrolledOnceRef.current) return;
+      if (!nextLesson || moduleId !== nextLesson.moduleId) return;
+      if (percent <= 0 || percent >= 100) return;
+      const y = event.nativeEvent.layout.y;
+      scrolledOnceRef.current = true;
+      setTimeout(() => {
+        scrollRef.current?.scrollTo({ y: Math.max(0, y - 90), animated: true });
+      }, 320);
+    },
+    [nextLesson, percent],
+  );
+
+  const nodeStatus = useCallback(
+    (lesson: Lesson): LearningPathNodeStatus => {
+      if (!course) return 'locked';
+      const active = progress ?? EMPTY_PROGRESS;
+      if (isScopeTestedOut(active, 'lesson', lesson.id)) return 'tested_out';
+      if (isLessonCompleted(course, lesson.id, active)) return 'completed';
+      if (!isLessonUnlocked(course, lesson.id, active)) return 'locked';
+      if (nextLesson && nextLesson.id === lesson.id) return 'current';
+      return 'available';
+    },
+    [course, progress, nextLesson],
+  );
+
+  const openLesson = useCallback(
+    (lessonId: string, status: LearningPathNodeStatus) => {
+      if (!course) return;
+      if (status === 'locked') {
+        show('Complete the previous lesson to unlock this one.', 'lock-closed');
+        return;
+      }
+      router.push({
+        pathname: '/lesson/[courseId]/[lessonId]',
+        params: { courseId: course.id, lessonId },
+      });
+    },
+    [course, router, show],
+  );
+
+  const openExam = useCallback(
+    (examId: string) => {
+      router.push({ pathname: '/exam/[examId]', params: { examId } });
+    },
+    [router],
+  );
+
   if (!state) return null;
   if (!courseId) {
     return (
@@ -62,11 +181,10 @@ export default function CourseOverviewScreen() {
     );
   }
 
-  const course = resolved.course;
   if (resolved.loading) {
     return (
-      <View style={[styles.root, styles.center]}>
-        <LoadingView label="Loading your course..." />
+      <View style={[styles.root, styles.content, { paddingTop: insets.top + SPACING.lg }]}>
+        <LearningPathSkeleton />
       </View>
     );
   }
@@ -80,7 +198,10 @@ export default function CourseOverviewScreen() {
       </View>
     );
   }
-  const progress = state.courses[course.id] ?? {
+
+  // Same empty-progress fallback the previous screen used (never fabricated -
+  // it is the neutral zero state before the first lesson).
+  const activeProgress = progress ?? {
     courseId: course.id,
     xp: 0,
     completedLessonIds: [],
@@ -91,252 +212,205 @@ export default function CourseOverviewScreen() {
     lastActivityAt: null,
   };
 
-  const percent = courseCompletionPercent(course, progress);
-  const nextLesson = getNextLesson(course, progress);
   const order = courseOrder(course);
-  const completedCount = order.filter((l) => isLessonCompleted(course, l.id, progress)).length;
-  const testedCount = order.filter((l) => isScopeTestedOut(progress, 'lesson', l.id)).length;
-  const courseExamUnlocked = isCourseExamUnlocked(course, progress);
+  const completedCount = order.filter((l) => isLessonCompleted(course, l.id, activeProgress)).length;
+  const testedCount = order.filter((l) => isScopeTestedOut(activeProgress, 'lesson', l.id)).length;
+  const courseExamUnlocked = isCourseExamUnlocked(course, activeProgress);
   const courseExamId = examIdForCourse(course.id);
-  const courseExamState = progress.exams[courseExamId];
-
-  const nodeStatus = (lesson: Lesson): LessonNodeStatus => {
-    if (isScopeTestedOut(progress, 'lesson', lesson.id)) return 'tested_out';
-    if (isLessonCompleted(course, lesson.id, progress)) return 'completed';
-    if (!isLessonUnlocked(course, lesson.id, progress)) return 'locked';
-    if (nextLesson && nextLesson.id === lesson.id) return 'current';
-    return 'available';
-  };
-
-  const openLesson = (lessonId: string, status: LessonNodeStatus) => {
-    if (status === 'locked') {
-      show('Complete the previous lesson to unlock this one.', 'lock-closed');
-      return;
-    }
-    router.push({
-      pathname: '/lesson/[courseId]/[lessonId]',
-      params: { courseId: course.id, lessonId },
-    });
-  };
-
-  const openExam = (examId: string) => {
-    router.push({ pathname: '/exam/[examId]', params: { examId } });
-  };
-
+  const courseExamState = activeProgress.exams[courseExamId];
   const accent = accents[course.accent] ?? C.secondaryBlue;
+  const courseStarted = completedCount + testedCount > 0;
+  const courseFinished = !nextLesson;
 
   return (
-    <ScrollView
-      contentContainerStyle={[
-        styles.content,
-        { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 },
-      ]}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Header */}
-      <View style={styles.headerRow}>
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          hitSlop={10}
-          style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
-        >
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
-        </Pressable>
-        <Chip label={course.language} icon="code-slash" bg={accent} />
-        <Chip
-          label={course.difficulty}
-          icon="barbell"
-          bg={C.surface}
-          textStyle={{ textTransform: 'capitalize' }}
-        />
-      </View>
-
-      <Text style={styles.courseTitle}>{course.title}</Text>
-      <Text style={styles.courseDesc}>{course.description}</Text>
-
-      {/* Progress summary */}
-      <NeoCard bg={accent}>
-        <View style={styles.summaryTop}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.summaryTitle}>Course progress</Text>
-            <Text style={styles.summaryMeta}>
-              {completedCount} completed - {testedCount} tested out - {order.length} total lessons
-            </Text>
-          </View>
-          <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
-        </View>
-        <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
-        <View style={styles.summaryChips}>
-          <Chip label={`${progress.xp} course XP`} icon="flash" bg={C.yellow} />
-          {course.courseExam ? (
-            <Chip
-              label={`Final exam: ${course.courseExam.questionCount} questions`}
-              icon="library"
-              bg={C.surface}
-            />
-          ) : null}
-        </View>
-        {nextLesson ? (
-          <NeoButton
-            label={completedCount + testedCount > 0 ? `Continue: ${nextLesson.title}` : 'Start course'}
-            icon="play"
-            size="lg"
-            fullWidth
-            onPress={() => openLesson(nextLesson.id, 'current')}
-            style={{ marginTop: SPACING.lg }}
+    <View style={styles.root}>
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + SPACING.lg, paddingBottom: 60 },
+        ]}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Header */}
+        <View style={styles.headerRow}>
+          <Pressable
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
+            hitSlop={10}
+            style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
+          >
+            <Ionicons name="chevron-back" size={26} color={C.navy} />
+          </Pressable>
+          <Chip label={course.language} icon="code-slash" bg={accent} />
+          <Chip
+            label={course.difficulty}
+            icon="barbell"
+            bg={C.surface}
+            textStyle={{ textTransform: 'capitalize' }}
           />
-        ) : (
-          <NeoButton
-            label="Course finished - review any lesson"
-            icon="checkmark-circle"
-            variant="mint"
-            size="lg"
-            fullWidth
-            onPress={() => openLesson(order[0].id, 'completed')}
-            style={{ marginTop: SPACING.lg }}
-          />
-        )}
-      </NeoCard>
-
-      {/* Learning outcomes */}
-      <NeoCard>
-        <SectionTitle title="What you will learn" />
-        <View style={styles.objectivesList}>
-          {course.objectives.map((objective) => (
-            <View key={objective} style={styles.objectiveRow}>
-              <Ionicons name="sparkles" size={14} color={C.gold} />
-              <Text style={styles.objectiveText}>{objective}</Text>
-            </View>
-          ))}
         </View>
-      </NeoCard>
 
-      {/* Modules + learning paths */}
-      <SectionTitle
-        title="Learning path"
-        subtitle="Finish or test out of a module to open the next one."
-        right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.mint} />}
-      />
+        <Text style={styles.courseTitle}>{course.title}</Text>
+        <Text style={styles.courseDesc}>{course.description}</Text>
 
-      {course.modules.map((mod) => {
-        const lessons = getModuleLessons(course, mod.id);
-        const modDone = lessons.filter((l) => isLessonCompleted(course, l.id, progress)).length;
-        const modTested = isScopeTestedOut(progress, 'module', mod.id);
-        const modComplete = isModuleCompleted(course, mod.id, progress);
-        const moduleExamId = examIdForModule(course.id, mod.id);
-        const moduleExamState = progress.exams[moduleExamId];
-        const examUnlocked = isModuleExamUnlocked(course, mod.id, progress);
-        const modAccent = accents[mod.accent] ?? C.secondaryBlue;
-        return (
-          <View key={mod.id} style={styles.moduleBlock}>
-            <NeoCard bg={modAccent} style={styles.moduleHeader}>
-              <View style={styles.moduleHeaderTop}>
-                <View style={{ flex: 1 }}>
-                  <View style={styles.moduleTitleRow}>
-                    <Text style={styles.moduleTitle}>{mod.title}</Text>
-                    {modTested ? (
-                      <Chip label="Tested out" icon="ribbon" bg={C.surface} />
-                    ) : null}
-                  </View>
-                  <Text style={styles.moduleDesc}>{mod.description}</Text>
-                </View>
-                <Chip label={`${modDone}/${lessons.length}`} icon="checkmark" bg={C.surface} />
-              </View>
-              <ProgressBar value={modDone} max={lessons.length} height={12} style={{ marginTop: SPACING.md }} />
-
-              {/* Module exam + jump ahead row */}
-              <View style={styles.moduleActions}>
-                <NeoButton
-                  label={moduleExamState ? `Exam: best ${Math.round(moduleExamState.best)}%` : 'Module exam'}
-                  icon="library"
-                  variant={modComplete ? 'primary' : 'secondary'}
-                  size="sm"
-                  onPress={() => {
-                    if (!examUnlocked) {
-                      show('Finish every lesson in the module first.', 'lock-closed');
-                      return;
-                    }
-                    openExam(moduleExamId);
-                  }}
-                  style={{ flex: 1 }}
-                />
-                {!modTested ? (
-                  <NeoButton
-                    label={modComplete ? 'Jump ahead' : 'Jump ahead test'}
-                    icon="rocket"
-                    variant="lavender"
-                    size="sm"
-                    onPress={() => openExam(`diagnostic:${course.id}:${mod.id}`)}
-                    style={{ flex: 1 }}
-                  />
-                ) : null}
-              </View>
-            </NeoCard>
-            <View style={styles.path}>
-              {lessons.map((lesson) => {
-                const status = nodeStatus(lesson);
-                const xpTotal = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
-                return (
-                  <LessonNode
-                    key={lesson.id}
-                    lesson={lesson}
-                    status={status}
-                    xpTotal={xpTotal}
-                    indent={ZIGZAG[order.findIndex((l) => l.id === lesson.id) % ZIGZAG.length]}
-                    onPress={() => openLesson(lesson.id, status)}
-                  />
-                );
-              })}
+        {/* Progress summary + continue action */}
+        <NeoCard bg={accent}>
+          <View style={styles.summaryTop}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.summaryTitle}>Course progress</Text>
+              <Text style={styles.summaryMeta}>
+                {completedCount} completed · {testedCount} tested out · {order.length} total lessons
+              </Text>
             </View>
+            <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
           </View>
-        );
-      })}
-
-      {/* Course final exam */}
-      {course.courseExam ? (
-        <NeoCard bg={C.yellow}>
-          <View style={styles.examHeader}>
-            <Ionicons name="library" size={20} color={C.navy} />
-            <Text style={styles.examTitle}>Course examination</Text>
-          </View>
-          <Text style={styles.examBody}>
-            {course.courseExam.questionCount} randomized questions across every topic - {course.courseExam.durationMinutes}{' '}
-            minutes, pass at {course.courseExam.passScore}%. Every attempt is a fresh randomized form.
-          </Text>
-          {courseExamState ? (
-            <View style={styles.examScoreRow}>
-              <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={C.surface} />
+          <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
+          <View style={styles.summaryChips}>
+            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.yellow} />
+            {course.courseExam ? (
               <Chip
-                label={courseExamState.passed ? 'Passed' : 'Needs review'}
-                icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
-                bg={courseExamState.passed ? C.mint : C.coral}
+                label={`Final exam: ${course.courseExam.questionCount} questions`}
+                icon="library"
+                bg={C.surface}
+              />
+            ) : null}
+          </View>
+          {nextLesson ? (
+            <NeoButton
+              label={
+                courseStarted
+                  ? `Continue: ${nextLesson.title}`
+                  : 'Start course'
+              }
+              icon="play"
+              size="lg"
+              fullWidth
+              onPress={() => openLesson(nextLesson.id, 'current')}
+              style={{ marginTop: SPACING.lg }}
+            />
+          ) : (
+            <NeoButton
+              label="Course finished - review any lesson"
+              icon="checkmark-circle"
+              variant="mint"
+              size="lg"
+              fullWidth
+              onPress={() => openLesson(order[0].id, 'completed')}
+              style={{ marginTop: SPACING.lg }}
+            />
+          )}
+        </NeoCard>
+
+        {/* Objectives - collapsible so the trail is reached faster */}
+        <LearningPathObjectives objectives={course.objectives} defaultExpanded={false} />
+
+        {/* Learning trail */}
+        <SectionTitle
+          title="Learning path"
+          subtitle="Finish or test out of a unit to open the next one."
+          right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.mint} />}
+        />
+
+        {course.modules.map((mod, index) => {
+          const lessons = getModuleLessons(course, mod.id);
+          const statuses = lessons.map((lesson) => nodeStatus(lesson));
+          const doneCount = lessons.filter((l) => isLessonCompleted(course, l.id, activeProgress)).length;
+          const modTested = isScopeTestedOut(activeProgress, 'module', mod.id);
+          const modComplete = isModuleCompleted(course, mod.id, activeProgress);
+          const moduleExamId = examIdForModule(course.id, mod.id);
+          const moduleExamState = activeProgress.exams[moduleExamId];
+          const examUnlocked = isModuleExamUnlocked(course, mod.id, activeProgress);
+          const modAccent = accents[mod.accent] ?? C.secondaryBlue;
+          const isCurrentModule = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+          return (
+            <View key={mod.id} onLayout={handleModuleLayout(mod.id)}>
+              <LearningPathModule
+                module={mod}
+                unitNumber={index + 1}
+                lessons={lessons}
+                statuses={statuses}
+                doneCount={doneCount}
+                testedOut={modTested}
+                complete={modComplete}
+                isCurrent={isCurrentModule}
+                expanded={effectiveExpansion[mod.id] === true}
+                onToggleExpanded={() => toggleModule(mod.id)}
+                accentBg={modAccent}
+                examLabel={
+                  moduleExamState ? `Exam: best ${Math.round(moduleExamState.best)}%` : 'Module exam'
+                }
+                examUnlocked={examUnlocked}
+                examComplete={Boolean(moduleExamState?.passed)}
+                onOpenExam={() => {
+                  if (!examUnlocked) {
+                    show('Finish every lesson in the module first.', 'lock-closed');
+                    return;
+                  }
+                  openExam(moduleExamId);
+                }}
+                showJumpAhead={!modTested}
+                onOpenJumpAhead={() => openExam(`diagnostic:${course.id}:${mod.id}`)}
+                onOpenLesson={openLesson}
               />
             </View>
-          ) : null}
-          <NeoButton
-            label={courseExamState ? 'Retake final exam' : 'Take final exam'}
-            icon="school"
-            size="lg"
-            fullWidth
-            onPress={() => {
-              if (!courseExamUnlocked) {
-                show('Complete or test out of every module to unlock the final exam.', 'lock-closed');
-                return;
-              }
-              openExam(courseExamId);
-            }}
-            style={{ marginTop: SPACING.lg }}
-          />
-          {!courseExamUnlocked ? (
-            <Text style={styles.examLockHint}>
-              Finishes when every module is completed or tested out.
+          );
+        })}
+
+        {/* Course final exam */}
+        {course.courseExam ? (
+          <NeoCard bg={C.yellow}>
+            <View style={styles.examHeader}>
+              <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                <Ionicons name="school" size={17} color={C.navy} />
+              </View>
+              <Text style={styles.examTitle}>Course examination</Text>
+            </View>
+            <Text style={styles.examBody}>
+              {course.courseExam.questionCount} randomized questions across every topic ·{' '}
+              {course.courseExam.durationMinutes} minutes, pass at {course.courseExam.passScore}%. Every
+              attempt is a fresh randomized form.
             </Text>
-          ) : null}
-        </NeoCard>
-      ) : null}
-    </ScrollView>
+            {courseExamState ? (
+              <View style={styles.examScoreRow}>
+                <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={C.surface} />
+                <Chip
+                  label={courseExamState.passed ? 'Passed' : 'Needs review'}
+                  icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
+                  bg={courseExamState.passed ? C.mint : C.coral}
+                />
+              </View>
+            ) : null}
+            <NeoButton
+              label={courseExamState ? 'Retake final exam' : 'Take final exam'}
+              icon="school"
+              size="lg"
+              fullWidth
+              onPress={() => {
+                if (!courseExamUnlocked) {
+                  show('Complete or test out of every module to unlock the final exam.', 'lock-closed');
+                  return;
+                }
+                openExam(courseExamId);
+              }}
+              style={{ marginTop: SPACING.lg }}
+            />
+            {!courseExamUnlocked ? (
+              <Text style={styles.examLockHint}>
+                Finishes when every module is completed or tested out.
+              </Text>
+            ) : null}
+          </NeoCard>
+        ) : null}
+
+        {courseFinished ? (
+          <Text style={styles.finishedNote}>
+            Trail complete - every lesson finished or tested out. Review anything, anytime.
+          </Text>
+        ) : null}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -347,6 +421,7 @@ const makeStyles = (C: Palette) =>
       backgroundColor: C.background,
     },
     center: {
+      flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
       padding: SPACING.xl,
@@ -373,7 +448,8 @@ const makeStyles = (C: Palette) =>
     },
     courseTitle: {
       fontFamily: FONT.extrabold,
-      fontSize: 28,
+      fontSize: 27,
+      lineHeight: 34,
       color: C.navy,
     },
     courseDesc: {
@@ -407,63 +483,20 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
       flexWrap: 'wrap',
     },
-    objectivesList: {
-      gap: SPACING.md,
-      marginTop: SPACING.md,
-    },
-    objectiveRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-      minHeight: 24,
-    },
-    objectiveText: {
-      fontFamily: FONT.semibold,
-      fontSize: 13.5,
-      color: C.navy,
-      flex: 1,
-    },
-    moduleBlock: {
-      gap: SPACING.lg,
-    },
-    moduleHeader: {
-      gap: SPACING.sm,
-    },
-    moduleHeaderTop: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-    },
-    moduleTitleRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    moduleTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 18,
-      color: C.navy,
-    },
-    moduleDesc: {
-      fontFamily: FONT.regular,
-      fontSize: 12.5,
-      lineHeight: 17,
-      color: C.navy,
-      opacity: 0.75,
-      marginTop: 2,
-    },
-    moduleActions: {
-      flexDirection: 'row',
-      gap: SPACING.sm,
-      marginTop: SPACING.sm,
-    },
-    path: {
-      paddingTop: SPACING.sm,
-    },
     examHeader: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
+    },
+    examDiamond: {
+      width: 30,
+      height: 30,
+      borderRadius: 9,
+      borderWidth: 2,
+      transform: [{ rotate: '45deg' }],
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginLeft: 4,
     },
     examTitle: {
       fontFamily: FONT.extrabold,
@@ -490,5 +523,13 @@ const makeStyles = (C: Palette) =>
       color: C.textMuted,
       marginTop: SPACING.md,
       textAlign: 'center',
+    },
+    finishedNote: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      lineHeight: 18,
+      color: C.textMuted,
+      textAlign: 'center',
+      paddingHorizontal: SPACING.xl,
     },
   });

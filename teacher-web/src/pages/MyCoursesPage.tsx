@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BookCopy,
   BookOpen,
@@ -217,6 +218,12 @@ export default function MyCoursesPage() {
         kicker="Your learning content"
         title="My custom courses"
         subtitle="Every course you created with the builder - attached to a Game or not."
+        right={
+          <Link className="btn btn-secondary btn-sm" to="/courses">
+            <BookOpen size={14} aria-hidden="true" />
+            Browse catalog courses
+          </Link>
+        }
       />
 
       {actionError ? <ErrorState message={actionError} /> : null}
@@ -300,6 +307,7 @@ export default function MyCoursesPage() {
                           </div>
                         </div>
                         <div className="meta-row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
+                          <Chip label="Custom" icon={FileJson} bg="lavender" />
                           <Chip
                             label={DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}
                             icon={Dumbbell}
@@ -318,7 +326,7 @@ export default function MyCoursesPage() {
                         <div className="meta-row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="btn btn-primary btn-sm"
                             onClick={() => {
                               setActionError(null);
                               setEditId(course.id);
@@ -351,19 +359,22 @@ export default function MyCoursesPage() {
                             <Link2 size={14} aria-hidden="true" />
                             Attach to game
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn-danger btn-sm"
-                            onClick={() => {
-                              setActionError(null);
-                              setDeleteTarget(course);
-                            }}
-                            disabled={busyDelete}
-                            aria-label={`Delete ${course.title || 'custom course'} permanently`}
-                          >
-                            <Trash2 size={14} aria-hidden="true" />
-                            Delete
-                          </button>
+                          {/* Delete sits in its own separated zone (danger styling kept). */}
+                          <span className="row-danger-zone">
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => {
+                                setActionError(null);
+                                setDeleteTarget(course);
+                              }}
+                              disabled={busyDelete}
+                              aria-label={`Delete ${course.title || 'custom course'} permanently`}
+                            >
+                              <Trash2 size={14} aria-hidden="true" />
+                              Delete
+                            </button>
+                          </span>
                         </div>
                       </div>
                     );

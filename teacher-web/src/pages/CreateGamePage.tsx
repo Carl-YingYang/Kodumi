@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Gamepad2, Plus, Sparkles, Wand2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Gamepad2, Plus, Sparkles, Wand2, X } from 'lucide-react';
 
 import { attachCustomCourse, createGame, describeError, listCourses } from '../lib/api';
 import CustomCourseBuilder from '../components/CustomCourseBuilder';
+import { CoursePicker } from '../components/CoursePicker';
 import { Chip, EmptyState, NeoCard, PageHeader, SectionTitle } from '../components/ui';
 import { DIFFICULTY_LABELS } from '../lib/customCourseSchema';
-import type { GameVisibility } from '../types';
+import type { Course, GameVisibility } from '../types';
 
 /**
  * Discovery options for the visibility selector (step 1). Copy mirrors the
@@ -49,9 +50,7 @@ export default function CreateGamePage() {
   const [stepError, setStepError] = useState<string | null>(null);
 
   // ---- step 2: content ----------------------------------------------------
-  const [courses, setCourses] = useState<
-    { id: string; title: string; lesson_count: number; is_available: boolean; difficulty: string }[]
-  >([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourses, setSelectedCourses] = useState<Set<string>>(new Set());
   /** Custom courses created in this wizard session (saved to the backend). */
   const [createdCustom, setCreatedCustom] = useState<{ id: string; title: string }[]>([]);
@@ -78,6 +77,16 @@ export default function CreateGamePage() {
   }, []);
 
   const availableCourses = useMemo(() => courses.filter((course) => course.is_available), [courses]);
+
+  /** Titles for the selected-courses summary chips (real titles, id fallback). */
+  const selectedCourseList = useMemo(
+    () =>
+      Array.from(selectedCourses).map((id) => ({
+        id,
+        title: courses.find((course) => course.id === id)?.title ?? id,
+      })),
+    [selectedCourses, courses],
+  );
 
   const toggleCourse = useCallback((courseId: string) => {
     setSelectedCourses((current) => {
@@ -313,27 +322,37 @@ export default function CreateGamePage() {
                 Game's Courses tab, or build your own below.
               </p>
             ) : (
-              <div className="check-grid">
-                {availableCourses.map((course) => (
-                  <label
-                    key={course.id}
-                    className={`check-tile${selectedCourses.has(course.id) ? ' checked' : ''}`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedCourses.has(course.id)}
-                      onChange={() => toggleCourse(course.id)}
-                    />
-                    <span>
-                      {course.title}
-                      <span className="faint" style={{ display: 'block', fontSize: 11.5 }}>
-                        {course.lesson_count} lessons - {DIFFICULTY_LABELS[course.difficulty] ?? course.difficulty}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
+              <CoursePicker
+                courses={availableCourses}
+                selectedIds={selectedCourses}
+                onToggle={toggleCourse}
+                searchPlaceholder="Search catalog courses"
+                describeCourse={(course) => DIFFICULTY_LABELS[course.difficulty ?? '']}
+                emptyNote="You can attach courses later from the Game's Courses tab, or build your own below."
+              />
             )}
+
+            {selectedCourses.size > 0 ? (
+              <div className="selected-summary">
+                <p className="selected-summary-title">
+                  Selected catalog courses ({selectedCourses.size}) - click a chip to remove it
+                </p>
+                <div className="meta-row">
+                  {selectedCourseList.map((course) => (
+                    <button
+                      key={course.id}
+                      type="button"
+                      className="chip-btn"
+                      onClick={() => toggleCourse(course.id)}
+                      aria-label={`Remove ${course.title} from selection`}
+                    >
+                      {course.title}
+                      <X size={13} aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </NeoCard>
 
           <NeoCard>

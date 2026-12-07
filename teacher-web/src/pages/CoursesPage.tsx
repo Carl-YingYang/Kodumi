@@ -3,17 +3,15 @@ import { Link } from 'react-router-dom';
 import {
   BookCopy,
   BookOpen,
-  Braces,
   Check,
   Clock,
-  Database,
   Dumbbell,
-  FileCode,
   Filter,
+  Layers,
+  List,
   Lock,
   Map as MapIcon,
   Search,
-  Terminal,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 import {
@@ -25,24 +23,13 @@ import {
   PageHeader,
   SectionTitle,
 } from '../components/ui';
+import {
+  CourseGroupHeader,
+  groupCoursesByLanguage,
+  iconForLanguage,
+} from '../components/CoursePicker';
 import { ACCENT_CLASS, courseAccent, type AccentName } from '../theme';
 import type { Course } from '../types';
-
-/** Web icon per programming language (lucide equivalents of the app icons). */
-function iconForLanguage(language: string) {
-  switch (language.toLowerCase()) {
-    case 'python':
-      return FileCode;
-    case 'csharp':
-      return Terminal;
-    case 'javascript':
-      return Braces;
-    case 'sql':
-      return Database;
-    default:
-      return BookOpen;
-  }
-}
 
 function accentLabel(accent: AccentName): string {
   switch (accent) {
@@ -60,6 +47,7 @@ function accentLabel(accent: AccentName): string {
 }
 
 type AvailabilityFilter = 'all' | 'available' | 'planned';
+type CatalogView = 'groups' | 'flat';
 
 /**
  * Course catalog overview using the same card language as the mobile app
@@ -78,6 +66,10 @@ export default function CoursesPage() {
   const [languageFilter, setLanguageFilter] = useState('');
   const [difficultyFilter, setDifficultyFilter] = useState('');
   const [availabilityFilter, setAvailabilityFilter] = useState<AvailabilityFilter>('all');
+
+  // Catalog layout: collapsible language groups (default, expanded) or flat list.
+  const [viewMode, setViewMode] = useState<CatalogView>('groups');
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let cancelled = false;
@@ -130,11 +122,18 @@ export default function CoursesPage() {
     difficultyFilter !== '' ||
     availabilityFilter !== 'all';
 
+  /** Language groups of the filtered catalog (real metadata; "Other" sorts last). */
+  const languageGroups = groupCoursesByLanguage(filtered);
+
   function clearFilters() {
     setQueryInput('');
     setLanguageFilter('');
     setDifficultyFilter('');
     setAvailabilityFilter('all');
+  }
+
+  function toggleGroup(groupKey: string) {
+    setCollapsedGroups((current) => ({ ...current, [groupKey]: !current[groupKey] }));
   }
 
   function renderCourseCard(course: Course, isAvailableCourse: boolean) {
@@ -271,6 +270,26 @@ export default function CoursesPage() {
                   <button type="button" className="btn btn-ghost btn-sm" onClick={clearFilters} disabled={!filtersActive}>
                     Clear filters
                   </button>
+                  <span className="filters-row" role="group" aria-label="Catalog layout">
+                    <button
+                      type="button"
+                      className={`chip-btn${viewMode === 'groups' ? ' active' : ''}`}
+                      aria-pressed={viewMode === 'groups'}
+                      onClick={() => setViewMode('groups')}
+                    >
+                      <Layers size={14} aria-hidden="true" />
+                      By language
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${viewMode === 'flat' ? ' active' : ''}`}
+                      aria-pressed={viewMode === 'flat'}
+                      onClick={() => setViewMode('flat')}
+                    >
+                      <List size={14} aria-hidden="true" />
+                      All courses
+                    </button>
+                  </span>
                 </div>
               </NeoCard>
 
@@ -283,6 +302,39 @@ export default function CoursesPage() {
                     centered
                   />
                 </NeoCard>
+              ) : viewMode === 'groups' ? (
+                <>
+                  <div className="meta-row">
+                    <Chip label={`${available.length} available`} bg="mint" />
+                    {planned.length > 0 ? (
+                      <Chip label={`${planned.length} planned`} bg="surface" />
+                    ) : null}
+                  </div>
+                  <div className="course-group-list">
+                    {languageGroups.map((group) => {
+                      const panelId = `catalog-group-${group.key.replace(/\s+/g, '-')}`;
+                      const isCollapsed = collapsedGroups[group.key] ?? false;
+                      return (
+                        <section key={group.key} className="course-group">
+                          <CourseGroupHeader
+                            label={group.label}
+                            count={group.items.length}
+                            collapsed={isCollapsed}
+                            onToggle={() => toggleGroup(group.key)}
+                            controlsId={panelId}
+                          />
+                          {isCollapsed ? null : (
+                            <div id={panelId} className="course-group-body">
+                              <div className="course-grid">
+                                {group.items.map((course) => renderCourseCard(course, course.is_available))}
+                              </div>
+                            </div>
+                          )}
+                        </section>
+                      );
+                    })}
+                  </div>
+                </>
               ) : (
                 <>
                   <SectionTitle
