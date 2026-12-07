@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, cardShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 // ---------------------------------------------------------------------------
@@ -18,15 +18,15 @@ export interface CourseStatus {
 function statusMeta(C: Palette, status: CourseStatus): { bg: string; icon: keyof typeof Ionicons.glyphMap; color: string } {
   switch (status.tone) {
     case 'available':
-      return { bg: C.mint, icon: 'checkmark-circle', color: C.success };
+      return { bg: C.successSoft, icon: 'checkmark-circle', color: C.success };
     case 'progress':
-      return { bg: C.secondaryBlue, icon: 'play', color: C.primary };
+      return { bg: C.primarySoft, icon: 'play', color: C.primary };
     case 'completed':
-      return { bg: C.mint, icon: 'medal', color: C.success };
+      return { bg: C.successSoft, icon: 'medal', color: C.success };
     case 'planned':
-      return { bg: C.lockedBg, icon: 'time', color: C.textMuted };
+      return { bg: C.surfaceAlt, icon: 'time', color: C.textMuted };
     case 'joined':
-      return { bg: C.lavender, icon: 'game-controller', color: C.primary };
+      return { bg: C.primarySoft, icon: 'game-controller', color: C.primary };
   }
 }
 
@@ -35,9 +35,9 @@ export function CourseStatusBadge({ status }: { status: CourseStatus }) {
   const styles = useMemo(() => makeStyles(C), [C]);
   const meta = statusMeta(C, status);
   return (
-    <View style={[styles.badge, { backgroundColor: meta.bg, borderColor: C.outline }]}>
+    <View style={[styles.badge, { backgroundColor: meta.bg, borderColor: C.border }]}>
       <Ionicons name={meta.icon} size={11} color={meta.color} />
-      <Text style={[styles.badgeText, { color: C.navy }]}>{status.label}</Text>
+      <Text style={[styles.badgeText, { color: C.text }]}>{status.label}</Text>
     </View>
   );
 }
@@ -81,8 +81,8 @@ export function CourseTile({
 
   const body = (
     <>
-      <View style={[styles.tileIcon, { backgroundColor: accentBg ?? C.secondaryBlue, borderColor: C.outline }]}>
-        <Ionicons name={iconName} size={22} color={disabled ? C.textFaint : C.navy} />
+      <View style={[styles.tileIcon, { backgroundColor: accentBg ?? C.primarySoft, borderColor: C.border }]}>
+        <Ionicons name={iconName} size={22} color={disabled ? C.textFaint : C.text} />
       </View>
       <View style={styles.tileBody}>
         {groupLabel ? <Text style={styles.groupLabel}>{groupLabel}</Text> : null}
@@ -100,7 +100,7 @@ export function CourseTile({
         {meta ? <Text style={styles.tileMeta} numberOfLines={1}>{meta}</Text> : null}
         {typeof progressPercent === 'number' ? (
           <View style={styles.progressTrackWrap}>
-            <View style={[styles.progressTrack, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <View style={[styles.progressTrack, { backgroundColor: C.surfaceAlt, borderColor: C.border }]}>
               <View style={[styles.progressFill, { backgroundColor: C.primary, width: `${Math.min(100, Math.max(0, progressPercent))}%` }]} />
             </View>
             <Text style={styles.progressLabel}>{progressPercent}%</Text>
@@ -120,7 +120,7 @@ export function CourseTile({
   if (!onPress) {
     return (
       <View
-        style={[styles.tile, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(2, C.shadow), disabled && styles.tileDisabled]}
+        style={[styles.tile, { backgroundColor: C.surface, borderColor: C.border }, cardShadow(C), disabled && styles.tileDisabled]}
         accessibilityLabel={`${title}${status ? ` - ${status.label}` : ''}`}
       >
         {body}
@@ -135,8 +135,8 @@ export function CourseTile({
       accessibilityLabel={`Open course ${title}${status ? ` - ${status.label}` : ''}`}
       style={({ pressed }) => [
         styles.tile,
-        { backgroundColor: C.surface, borderColor: C.outline },
-        neoShadow(2, C.shadow),
+        { backgroundColor: C.surface, borderColor: C.border },
+        cardShadow(C),
         pressed && styles.tilePressed,
       ]}
     >
@@ -165,8 +165,8 @@ export function CourseMiniRow({ icon, title, percent, onPress }: CourseMiniRowPr
       accessibilityLabel={`Open course ${title}, ${percent} percent complete`}
       style={({ pressed }) => [styles.miniRow, pressed && styles.miniPressed]}
     >
-      <View style={[styles.miniIcon, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-        <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={15} color={C.navy} />
+      <View style={[styles.miniIcon, { backgroundColor: C.surfaceAlt, borderColor: C.border }]}>
+        <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={15} color={C.text} />
       </View>
       <Text style={styles.miniTitle} numberOfLines={1}>
         {title}
@@ -183,7 +183,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       minHeight: 68,
@@ -199,7 +199,7 @@ const makeStyles = (C: Palette) =>
       width: 46,
       height: 46,
       borderRadius: 14,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -222,10 +222,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     tileTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 15,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -280,7 +280,7 @@ const makeStyles = (C: Palette) =>
     progressLabel: {
       fontFamily: FONT.bold,
       fontSize: 11.5,
-      color: C.navy,
+      color: C.text,
     },
     miniRow: {
       flexDirection: 'row',
@@ -296,7 +296,7 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 10,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -304,7 +304,7 @@ const makeStyles = (C: Palette) =>
       flex: 1,
       fontFamily: FONT.bold,
       fontSize: 13.5,
-      color: C.navy,
+      color: C.text,
       minWidth: 0,
     },
     miniPercent: {

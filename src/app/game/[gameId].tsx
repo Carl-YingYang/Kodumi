@@ -216,7 +216,7 @@ export default function GameDetailScreen() {
       ) : null}
 
       {!loading && error ? (
-        <NeoCard bg={C.coral}>
+        <NeoCard bg={C.dangerSoft}>
           <Text style={styles.errorText}>{error}</Text>
           <NeoButton label="Retry" icon="refresh" size="sm" variant="secondary" onPress={() => setReloadTick((t) => t + 1)} style={{ marginTop: SPACING.md }} />
         </NeoCard>
@@ -226,7 +226,7 @@ export default function GameDetailScreen() {
         <>
           {/* Status honesty banners */}
           {overview.status === 'archived' ? (
-            <NeoCard bg={C.coral}>
+            <NeoCard bg={C.dangerSoft}>
               <Text style={styles.bannerText}>
                 This game is archived. Learning history stays on your device, but
                 quests no longer count.
@@ -234,7 +234,7 @@ export default function GameDetailScreen() {
             </NeoCard>
           ) : null}
           {overview.status === 'paused' ? (
-            <NeoCard bg={C.lavender}>
+            <NeoCard bg={C.primarySoft}>
               <Text style={styles.bannerText}>
                 This game is paused. You can keep learning — new players can&apos;t
                 join right now.
@@ -242,12 +242,12 @@ export default function GameDetailScreen() {
             </NeoCard>
           ) : null}
           {overview.status === 'draft' ? (
-            <NeoCard bg={C.lockedBg}>
+            <NeoCard bg={C.surfaceAlt}>
               <Text style={styles.bannerText}>This game is still a draft.</Text>
             </NeoCard>
           ) : null}
 
-          <NeoCard bg={overview.status === 'active' ? C.mint : C.lockedBg}>
+          <NeoCard bg={overview.status === 'active' ? C.successSoft : C.surfaceAlt}>
             <View style={styles.headerRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gameName}>{headerTitle}</Text>
@@ -268,13 +268,13 @@ export default function GameDetailScreen() {
             subtitle="What your Game Master set up for this world."
           />
           {overview.courses.length === 0 && (overview.custom_courses ?? []).length === 0 ? (
-            <NeoCard bg={C.lockedBg}>
+            <NeoCard bg={C.surfaceAlt}>
               <Text style={styles.emptyText}>No courses attached to this Game yet.</Text>
             </NeoCard>
           ) : (
             <>
               {overview.courses.map((course) => (
-                <Card key={course.id} bg={C.secondaryBlue}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -283,9 +283,9 @@ export default function GameDetailScreen() {
                       </Text>
                     </View>
                     {course.is_available ? (
-                      <Chip label="Available" icon="checkmark" bg={C.mint} />
+                      <Chip label="Available" icon="checkmark" bg={C.successSoft} />
                     ) : (
-                      <Chip label="Coming soon" icon="time" bg={C.lockedBg} />
+                      <Chip label="Coming soon" icon="time" bg={C.surfaceAlt} />
                     )}
                   </View>
                   {course.is_available ? (
@@ -306,7 +306,7 @@ export default function GameDetailScreen() {
                 </Card>
               ))}
               {(overview.custom_courses ?? []).map((course) => (
-                <Card key={course.id} bg={C.lavender}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -342,10 +342,10 @@ export default function GameDetailScreen() {
           <SectionTitle
             title="Quests"
             subtitle="Published assignments from your Game Master."
-            right={<Chip label={`${submissions.size}/${assignments.length} done`} bg={submissions.size === assignments.length && assignments.length > 0 ? C.mint : C.yellow} />}
+            right={<Chip label={`${submissions.size}/${assignments.length} done`} bg={submissions.size === assignments.length && assignments.length > 0 ? C.successSoft : C.warningSoft} />}
           />
           {assignments.length === 0 ? (
-            <NeoCard bg={C.lockedBg}>
+            <NeoCard bg={C.surfaceAlt}>
               <View style={styles.emptyIconRow}>
                 <Ionicons name="flag" size={24} color={C.textMuted} />
               </View>
@@ -358,7 +358,7 @@ export default function GameDetailScreen() {
           ) : (
             <>
               {isArchived ? (
-                <NeoCard bg={C.lockedBg}>
+                <NeoCard bg={C.surfaceAlt}>
                   <Text style={styles.questClosedText}>
                     Quests are closed — this Game is archived, so quests no longer count.
                   </Text>
@@ -371,7 +371,7 @@ export default function GameDetailScreen() {
                 Boolean(assignment.due_at) &&
                 new Date(completedAt as string) > new Date(assignment.due_at as string);
               return (
-                <NeoCard key={assignment.id} bg={completedAt ? C.mint : C.surface}>
+                <NeoCard key={assignment.id} bg={completedAt ? C.successSoft : C.surface}>
                   <View style={styles.headerRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.assignmentTitle}>{assignment.title}</Text>
@@ -381,9 +381,9 @@ export default function GameDetailScreen() {
                       </Text>
                     </View>
                     {completedAt ? (
-                      <Chip label={late ? 'Completed late' : 'Completed'} icon="checkmark" bg={late ? C.yellow : C.mint} />
+                      <Chip label={late ? 'Completed late' : 'Completed'} icon="checkmark" bg={late ? C.warningSoft : C.successSoft} />
                     ) : (
-                      <Chip label="To do" icon="flag" bg={C.yellow} />
+                      <Chip label="To do" icon="flag" bg={C.warningSoft} />
                     )}
                   </View>
                   {assignment.instructions ? (
@@ -418,7 +418,7 @@ export default function GameDetailScreen() {
           )}
 
           {/* Leave game */}
-          <NeoCard bg={C.coral}>
+          <NeoCard bg={C.dangerSoft}>
             <SectionTitle
               title="Leave this Game"
               subtitle="Your learning progress is never deleted - only the connection ends."
@@ -465,9 +465,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
     },
     gameName: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 20,
-      color: C.navy,
+      color: C.text,
     },
     gameOwner: {
       fontFamily: FONT.semibold,
@@ -479,7 +479,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.md,
     },
@@ -497,7 +497,7 @@ const makeStyles = (C: Palette) =>
     courseTitle: {
       fontFamily: FONT.bold,
       fontSize: 15,
-      color: C.navy,
+      color: C.text,
     },
     courseMeta: {
       fontFamily: FONT.semibold,
@@ -506,9 +506,9 @@ const makeStyles = (C: Palette) =>
       marginTop: 2,
     },
     assignmentTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
     assignmentMeta: {
       fontFamily: FONT.semibold,
@@ -520,7 +520,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.md,
     },
@@ -529,9 +529,9 @@ const makeStyles = (C: Palette) =>
       paddingVertical: SPACING.sm,
     },
     emptyTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
       marginTop: SPACING.sm,
     },
@@ -558,7 +558,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
     },
     questClosedText: {
       fontFamily: FONT.semibold,

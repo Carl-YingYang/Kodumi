@@ -2,7 +2,7 @@ import { getSupabaseClient } from '@/service/supabaseClient';
 
 /**
  * Courses the signed-in Player can study because a Game Master assigned them
- * to a Game the Player joined:
+ * to a class the learner joined:
  *
  *   game_members (own rows, RLS) -> game ids
  *     -> game_courses  + courses          (bundled catalog courses)
@@ -22,7 +22,7 @@ export interface JoinedCourse {
   lessonCount: number;
   /** 'catalog' = bundled course assigned via game_courses; 'custom' = dashboard course. */
   type: 'catalog' | 'custom';
-  /** Name of the Game the course came from. */
+  /** Name of the class the course came from. */
   gameName: string;
   gameId: string;
 }
@@ -53,7 +53,7 @@ export function groupByGame(courses: JoinedCourse[]): Map<string, { gameName: st
 }
 
 /**
- * Loads every course assigned to the Games the current Player joined.
+ * Loads every course assigned to the classes the current learner joined.
  * Signed-out, unconfigured or offline -> [] (never throws).
  */
 export async function loadJoinedCourses(): Promise<JoinedCourse[]> {
@@ -99,7 +99,7 @@ export async function loadJoinedCoursesWithStatus(): Promise<{ courses: JoinedCo
     if (gameError || !gameRows) return { courses: [], failed: true };
     const gameNames = new Map(gameRows.map((row) => [row.id, row.name]));
 
-    // 3. Bundled catalog courses assigned to those games.
+    // 3. Bundled catalog courses assigned to those classes.
     const { data: gameCourseRows, error: gameCourseError } = await client
       .from('game_courses')
       .select('course_id, game_id')
@@ -120,7 +120,7 @@ export async function loadJoinedCoursesWithStatus(): Promise<{ courses: JoinedCo
       }
     }
 
-    // 4. Custom courses assigned to those games.
+    // 4. Custom courses assigned to those classes.
     const { data: customLinkRows, error: customLinkError } = await client
       .from('game_custom_courses')
       .select('custom_course_id, game_id')
@@ -157,7 +157,7 @@ export async function loadJoinedCoursesWithStatus(): Promise<{ courses: JoinedCo
         difficulty: meta.difficulty,
         lessonCount: meta.lesson_count ?? 0,
         type: 'catalog',
-        gameName: gameNames.get(link.game_id) ?? 'Your game',
+        gameName: gameNames.get(link.game_id) ?? 'Your class',
         gameId: link.game_id,
       });
     }
@@ -174,7 +174,7 @@ export async function loadJoinedCoursesWithStatus(): Promise<{ courses: JoinedCo
         difficulty: meta.difficulty,
         lessonCount: meta.lesson_count ?? 0,
         type: 'custom',
-        gameName: gameNames.get(link.game_id) ?? 'Your game',
+        gameName: gameNames.get(link.game_id) ?? 'Your class',
         gameId: link.game_id,
       });
     }

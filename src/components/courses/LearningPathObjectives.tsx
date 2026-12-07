@@ -29,21 +29,21 @@ export function LearningPathObjectives({ objectives, defaultExpanded = false }: 
         accessibilityState={{ expanded }}
         style={styles.header}
       >
-        <Ionicons name="sparkles" size={16} color={C.gold} />
+        <Ionicons name="sparkles" size={16} color={C.warning} />
         <Text style={styles.title}>What you will learn</Text>
-        <Chip label={String(objectives.length)} bg={C.secondaryBlue} />
+        <Chip label={String(objectives.length)} bg={C.primarySoft} />
         <View style={styles.spacer} />
         <View
-          style={[styles.chevron, { backgroundColor: C.lockedBg, borderColor: C.outline }, expanded && styles.chevronExpanded]}
+          style={[styles.chevron, { backgroundColor: C.surfaceAlt, borderColor: C.border }, expanded && styles.chevronExpanded]}
         >
-          <Ionicons name="chevron-down" size={15} color={C.navy} />
+          <Ionicons name="chevron-down" size={15} color={C.text} />
         </View>
       </Pressable>
       {expanded ? (
         <View style={styles.list}>
           {objectives.map((objective) => (
             <View key={objective} style={styles.row}>
-              <Ionicons name="sparkles" size={13} color={C.gold} />
+              <Ionicons name="sparkles" size={13} color={C.warning} />
               <Text style={styles.objective}>{objective}</Text>
             </View>
           ))}
@@ -65,9 +65,9 @@ const makeStyles = (C: Palette) =>
       minHeight: 36,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 15,
-      color: C.navy,
+      color: C.text,
     },
     spacer: {
       flex: 1,
@@ -76,7 +76,7 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 10,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -95,7 +95,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       flex: 1,
     },
   });

@@ -8,7 +8,6 @@ import {
   Nunito_400Regular,
   Nunito_600SemiBold,
   Nunito_700Bold,
-  Nunito_800ExtraBold,
 } from '@expo-google-fonts/nunito';
 import { JetBrainsMono_400Regular, JetBrainsMono_700Bold } from '@expo-google-fonts/jetbrains-mono';
 
@@ -17,47 +16,41 @@ import { AuthProvider } from '@/state/AuthProvider';
 import { AudioProvider } from '@/features/audio/AudioProvider';
 import { ThemeProvider, useTheme } from '@/state/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoCard } from '@/components/ui/primitives';
-import { startSyncService } from '@/service/syncService';
+import { Button, Card, makeText } from '@/components/ui/core';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
+import { startSyncService } from '@/service/syncService';
 
 SplashScreen.preventAutoHideAsync();
 
 /**
  * Recoverable init error screen. A failed open/migration NEVER deletes the
- * database automatically - the Player chooses between a safe retry and an
+ * database automatically - the learner chooses between a safe retry and an
  * explicit, confirmed reset as a last resort.
  */
 function InitErrorView({ message, onRetry, onReset }: { message: string; onRetry: () => void; onReset: () => void }) {
   const { colors: C } = useTheme();
+  const text = makeText(C);
   const [resetVisible, setResetVisible] = useState(false);
   return (
-    <View style={{ flex: 1, backgroundColor: C.background, justifyContent: 'center', padding: 24 }}>
-      <NeoCard>
-        <Text style={{ fontFamily: 'Nunito_800ExtraBold', fontSize: 20, color: C.navy }}>
-          Something went wrong
+    <View style={{ flex: 1, backgroundColor: C.bg, justifyContent: 'center', padding: 24, gap: 12 }}>
+      <Card>
+        <Text style={text.heading}>Something went wrong</Text>
+        <Text style={text.caption}>
+          Your progress could not be opened right now. It is safe - try again
+          first. Resetting erases progress on this device and is a last resort.
         </Text>
-        <Text style={{ fontFamily: 'Nunito_400Regular', fontSize: 14, color: C.textMuted, marginTop: 8 }}>
-          Your local progress data could not be opened right now. Your progress is safe -
-          try again first. Resetting is only a last resort and erases local progress.
-        </Text>
-        <Text style={{ fontFamily: 'JetBrainsMono_400Regular', fontSize: 11, color: C.textFaint, marginTop: 8 }}>
-          {message}
-        </Text>
-        <NeoButton label="Try again" icon="refresh" onPress={onRetry} style={{ marginTop: 16 }} />
-        <NeoButton
-          label="Reset local data"
+        <Button label="Try again" icon="refresh" onPress={onRetry} />
+        <Button
+          label="Reset progress"
           icon="trash"
-          variant="coral"
+          variant="danger"
           onPress={() => setResetVisible(true)}
-          style={{ marginTop: 12 }}
         />
-      </NeoCard>
+      </Card>
       <ConfirmDialog
         visible={resetVisible}
-        title="Reset local data?"
-        message="This erases all progress on this device (XP, lessons, exams, achievements). Only continue if retrying did not help."
+        title="Reset progress?"
+        message="This erases all progress on this device (XP, lessons, tests, achievements). Only continue if retrying did not help."
         confirmLabel="Erase everything"
         cancelLabel="Keep my progress"
         destructive
@@ -76,7 +69,6 @@ function RootNavigator() {
     Nunito_400Regular,
     Nunito_600SemiBold,
     Nunito_700Bold,
-    Nunito_800ExtraBold,
     JetBrainsMono_400Regular,
     JetBrainsMono_700Bold,
   });
@@ -89,7 +81,7 @@ function RootNavigator() {
     }
   }, [fontsLoaded, ready]);
 
-  // Offline-first sync engine: foreground triggers + post-attempt hook.
+  // Sync engine: foreground triggers + post-attempt hook.
   useEffect(() => {
     if (ready) {
       startSyncService();
@@ -101,11 +93,11 @@ function RootNavigator() {
     colors: {
       ...DefaultTheme.colors,
       primary: C.primary,
-      background: C.background,
+      background: C.bg,
       card: C.surface,
-      text: C.navy,
-      border: C.shadow,
-      notification: C.coral,
+      text: C.text,
+      border: C.border,
+      notification: C.danger,
     },
   };
 
@@ -130,7 +122,7 @@ function RootNavigator() {
       <Stack
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: C.background },
+          contentStyle: { backgroundColor: C.bg },
         }}
       >
         <Stack.Screen name="(tabs)" />
@@ -139,6 +131,7 @@ function RootNavigator() {
         <Stack.Screen name="lesson/[courseId]/[lessonId]" />
         <Stack.Screen name="exam/[examId]" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="classes" />
         <Stack.Screen name="game/[gameId]" />
         <Stack.Screen name="discover/[gameId]" />
         <Stack.Screen name="(auth)/sign-in" />

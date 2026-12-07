@@ -202,7 +202,7 @@ export default function DiscoverGameScreen() {
       <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
       {notAvailable ? (
-        <NeoCard bg={C.lockedBg}>
+        <NeoCard bg={C.surfaceAlt}>
           <View style={styles.emptyIconRow}>
             <Ionicons name="eye-off" size={26} color={C.textMuted} />
           </View>
@@ -221,7 +221,7 @@ export default function DiscoverGameScreen() {
       ) : null}
 
       {!notAvailable && loadError ? (
-        <NeoCard bg={C.coral}>
+        <NeoCard bg={C.dangerSoft}>
           <Text style={styles.errorText}>{loadError}</Text>
           <NeoButton
             label="Retry"
@@ -244,7 +244,7 @@ export default function DiscoverGameScreen() {
       {!notAvailable && !loadError && preview ? (
         <>
           {/* Title header */}
-          <NeoCard bg={C.mint}>
+          <NeoCard bg={C.successSoft}>
             <Text style={styles.pageTitle}>{preview.name}</Text>
             <Text style={styles.ownerText}>
               Game Master: {preview.owner_name ?? 'Unknown'}
@@ -266,9 +266,9 @@ export default function DiscoverGameScreen() {
 
           {/* Already a member / owner states */}
           {preview.joined ? (
-            <NeoCard bg={C.mint}>
+            <NeoCard bg={C.successSoft}>
               <View style={styles.stateRow}>
-                <Ionicons name="checkmark-circle" size={24} color={C.navy} />
+                <Ionicons name="checkmark-circle" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You&apos;re already in this game</Text>
                 <Text style={styles.stateText}>
                   Courses and quests are waiting for you inside.
@@ -285,9 +285,9 @@ export default function DiscoverGameScreen() {
           ) : null}
 
           {preview.is_owner ? (
-            <NeoCard bg={C.lavender}>
+            <NeoCard bg={C.primarySoft}>
               <View style={styles.stateRow}>
-                <Ionicons name="star" size={24} color={C.navy} />
+                <Ionicons name="star" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You own this game</Text>
                 <Text style={styles.stateText}>
                   Manage players, courses and quests from the web dashboard.
@@ -306,7 +306,7 @@ export default function DiscoverGameScreen() {
           {/* Join (hidden for members and owners) */}
           {!preview.joined && !preview.is_owner ? (
             joinError ? (
-              <NeoCard bg={C.coral}>
+              <NeoCard bg={C.dangerSoft}>
                 <Text style={styles.errorText}>{joinError}</Text>
                 <NeoButton
                   label={joining ? 'Joining...' : 'Try again'}
@@ -339,7 +339,7 @@ export default function DiscoverGameScreen() {
             subtitle="What the Game Master prepared for this world."
           />
           {(preview.courses ?? []).length === 0 && (preview.custom_courses ?? []).length === 0 ? (
-            <NeoCard bg={C.lockedBg}>
+            <NeoCard bg={C.surfaceAlt}>
               <View style={styles.emptyIconRow}>
                 <Ionicons name="map" size={24} color={C.textMuted} />
               </View>
@@ -348,7 +348,7 @@ export default function DiscoverGameScreen() {
           ) : (
             <>
               {(preview.courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.secondaryBlue}>
+                <NeoCard key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -361,7 +361,7 @@ export default function DiscoverGameScreen() {
                 </NeoCard>
               ))}
               {(preview.custom_courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.lavender}>
+                <NeoCard key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -409,7 +409,7 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: C.background,
+      backgroundColor: C.bg,
     },
     center: {
       alignItems: 'center',
@@ -420,10 +420,10 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     pageTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 22,
       lineHeight: 28,
-      color: C.navy,
+      color: C.text,
     },
     ownerText: {
       fontFamily: FONT.semibold,
@@ -435,7 +435,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.md,
     },
@@ -450,9 +450,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
     },
     stateTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
     },
     stateText: {
@@ -478,7 +478,7 @@ const makeStyles = (C: Palette) =>
     courseTitle: {
       fontFamily: FONT.bold,
       fontSize: 15,
-      color: C.navy,
+      color: C.text,
     },
     courseMeta: {
       fontFamily: FONT.semibold,
@@ -491,9 +491,9 @@ const makeStyles = (C: Palette) =>
       paddingVertical: SPACING.sm,
     },
     emptyTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
       marginTop: SPACING.sm,
     },

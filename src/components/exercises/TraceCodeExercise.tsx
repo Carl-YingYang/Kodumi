@@ -83,7 +83,7 @@ export function TraceCodeExercise({
             )}
           </NeoCard>
 
-          <NeoCard bg={C.secondaryBlue} style={styles.noteCard}>
+          <NeoCard bg={C.primarySoft} style={styles.noteCard}>
             <Text style={styles.sectionLabel}>Output</Text>
             {step.output ? (
               <Text style={styles.outputText}>{step.output}</Text>
@@ -92,7 +92,7 @@ export function TraceCodeExercise({
             )}
           </NeoCard>
 
-          <NeoCard bg={C.yellow} style={styles.noteCard}>
+          <NeoCard bg={C.warningSoft} style={styles.noteCard}>
             <Text style={styles.noteText}>{step.explanation}</Text>
           </NeoCard>
 
@@ -164,12 +164,12 @@ const makeStyles = (C: Palette) =>
     variableEquals: {
       fontFamily: FONT.mono,
       fontSize: 13.5,
-      color: C.navy,
+      color: C.text,
     },
     variableValue: {
       backgroundColor: C.codeBg,
-      borderWidth: 2,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: 6,
       padding: 6,
       flexShrink: 1,
@@ -178,11 +178,11 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.mono,
       fontSize: 13.5,
       lineHeight: 21,
-      color: C.navy,
+      color: C.text,
     },
     stepLabel: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
   });

@@ -12,7 +12,7 @@ import {
     FONT,
     RADIUS,
     SPACING,
-    accentBg,
+    accentBgOf,
     type Palette,
 } from '@/constants/theme';
 import {
@@ -77,11 +77,11 @@ export function CourseProgressCard({
 }: CourseProgressCardProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   const effective = progress ?? { ...EMPTY_PROGRESS, courseId: course.id };
   const percent = courseCompletionPercent(course, effective);
-  const accent = accents[course.accent] ?? C.secondaryBlue;
+  const accent = accents[course.accent] ?? C.primarySoft;
   const order = courseOrder(course);
   const completed = effective.completedLessonIds.length;
   const tested = testedOutLessonCount(course, effective);
@@ -100,7 +100,7 @@ export function CourseProgressCard({
     <View
       style={[
         styles.card,
-        { backgroundColor: C.surface, borderColor: C.outline },
+        { backgroundColor: C.surface, borderColor: C.border },
       ]}
     >
       {/* Collapsed header - always visible, whole area tappable */}
@@ -118,15 +118,15 @@ export function CourseProgressCard({
           <View
             style={[
               styles.langBadge,
-              { backgroundColor: accent, borderColor: C.outline },
+              { backgroundColor: accent, borderColor: C.border },
             ]}
           >
-            <Text style={[styles.langText, { color: C.navy }]}>
+            <Text style={[styles.langText, { color: C.text }]}>
               {course.language}
             </Text>
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={[styles.title, { color: C.navy }]}>
+            <Text style={[styles.title, { color: C.text }]}>
               {course.title}
             </Text>
             <Text style={[styles.subtitle, { color: C.textMuted }]}>
@@ -257,7 +257,7 @@ export function CourseProgressCard({
               return (
                 <View key={mod.id} style={styles.moduleRow}>
                   <View style={styles.moduleTextRow}>
-                    <Text style={[styles.moduleName, { color: C.navy }]}>
+                    <Text style={[styles.moduleName, { color: C.text }]}>
                       {mod.title}
                     </Text>
                     <Text style={[styles.moduleCount, { color: C.textMuted }]}>
@@ -283,7 +283,7 @@ export function CourseProgressCard({
             <View
               style={[
                 styles.emptyNote,
-                { backgroundColor: C.lockedBg, borderColor: C.outline },
+                { backgroundColor: C.surfaceAlt, borderColor: C.border },
               ]}
             >
               <Ionicons name="sparkles" size={14} color={C.textMuted} />
@@ -317,7 +317,7 @@ function DetailCell({
     <View
       style={[
         styles.detailCell,
-        { backgroundColor: C.secondaryBlue, borderColor: C.outline },
+        { backgroundColor: C.primarySoft, borderColor: C.border },
       ]}
     >
       <View style={styles.detailCellHead}>
@@ -327,7 +327,7 @@ function DetailCell({
           {label}
         </Text>
       </View>
-      <Text style={[styles.detailValue, { color: C.navy }]}>{value}</Text>
+      <Text style={[styles.detailValue, { color: C.text }]}>{value}</Text>
     </View>
   );
 }
@@ -336,14 +336,14 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     card: {
       borderRadius: RADIUS.lg,
-      borderWidth: 2.5,
+      borderWidth: 1,
       overflow: "hidden",
     },
     header: {
       padding: SPACING.lg,
     },
     headerPressed: {
-      backgroundColor: C.secondaryBlue,
+      backgroundColor: C.primarySoft,
     },
     headerTop: {
       flexDirection: "row",
@@ -355,7 +355,7 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: 8,
       paddingVertical: 6,
       borderRadius: RADIUS.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -364,7 +364,7 @@ const makeStyles = (C: Palette) =>
       fontSize: 11,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
     },
     subtitle: {
@@ -374,7 +374,7 @@ const makeStyles = (C: Palette) =>
       marginTop: 2,
     },
     percent: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 17,
     },
     headerFooter: {
@@ -401,7 +401,7 @@ const makeStyles = (C: Palette) =>
     },
     detail: {
       borderTopWidth: 2,
-      borderTopColor: C.secondaryBlue,
+      borderTopColor: C.primarySoft,
       padding: SPACING.lg,
       paddingTop: SPACING.md,
       gap: SPACING.md,
@@ -415,7 +415,7 @@ const makeStyles = (C: Palette) =>
       flexGrow: 1,
       flexBasis: "46%",
       borderRadius: RADIUS.md,
-      borderWidth: 2,
+      borderWidth: 1,
       padding: SPACING.md,
       gap: 6,
     },
@@ -430,7 +430,7 @@ const makeStyles = (C: Palette) =>
       flexShrink: 1,
     },
     detailValue: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 14.5,
     },
     moduleList: {
@@ -463,7 +463,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: "row",
       alignItems: "center",
       gap: SPACING.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
     },

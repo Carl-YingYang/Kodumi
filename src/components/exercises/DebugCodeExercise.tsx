@@ -43,8 +43,8 @@ export function DebugCodeExercise({
   const lines = question.code.split('\n');
 
   const lineBg = (lineNo: number): string => {
-    if (locked && lineNo === question.buggyLine) return C.mint;
-    if (selectedLine === lineNo) return C.coral;
+    if (locked && lineNo === question.buggyLine) return C.successSoft;
+    if (selectedLine === lineNo) return C.dangerSoft;
     return C.surface;
   };
 
@@ -120,8 +120,8 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'flex-start',
     gap: SPACING.md,
     minHeight: 44,
-    borderWidth: 2,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: 8,
     marginBottom: 6,
     paddingVertical: SPACING.sm,
@@ -138,13 +138,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   },
   lineNoActive: {
     fontFamily: FONT.monoBold,
-    color: C.navy,
+    color: C.text,
   },
   lineText: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 20,
-    color: C.navy,
+    color: C.text,
     flex: 1,
     flexWrap: 'wrap',
   },

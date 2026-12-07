@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { LayoutAnimation, Platform, Pressable, StyleSheet, Text, UIManager, View } from 'react-native';
 
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, cardShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CourseCategoryAccordionProps {
@@ -64,13 +64,13 @@ export function CourseCategoryAccordion({
         onPressOut={() => setPressed(false)}
         style={[
           styles.header,
-          { backgroundColor: C.surface, borderColor: C.outline },
-          neoShadow(3, C.shadow),
+          { backgroundColor: C.surface, borderColor: C.border },
+          cardShadow(C),
           pressed && styles.headerPressed,
         ]}
       >
-        <View style={[styles.iconBox, { backgroundColor: accentBg ?? C.secondaryBlue, borderColor: C.outline }]}>
-          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={21} color={C.navy} />
+        <View style={[styles.iconBox, { backgroundColor: accentBg ?? C.primarySoft, borderColor: C.border }]}>
+          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={21} color={C.text} />
         </View>
         <View style={styles.info}>
           <Text style={styles.title} numberOfLines={1}>
@@ -82,7 +82,7 @@ export function CourseCategoryAccordion({
             </Text>
           ) : null}
         </View>
-        <View style={[styles.countPill, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+        <View style={[styles.countPill, { backgroundColor: C.surfaceAlt, borderColor: C.border }]}>
           <Text style={styles.countText}>{count}</Text>
         </View>
         <View style={[styles.chevronWrap, expanded && styles.chevronExpanded]}>
@@ -100,7 +100,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       minHeight: 64,
@@ -113,7 +113,7 @@ const makeStyles = (C: Palette) =>
       width: 42,
       height: 42,
       borderRadius: 13,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -123,9 +123,9 @@ const makeStyles = (C: Palette) =>
       gap: 2,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 15.5,
-      color: C.navy,
+      color: C.text,
     },
     description: {
       fontFamily: FONT.semibold,
@@ -141,9 +141,9 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
     },
     countText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 12,
-      color: C.navy,
+      color: C.text,
     },
     chevronWrap: {
       width: 22,

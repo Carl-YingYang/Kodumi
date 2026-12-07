@@ -64,7 +64,7 @@ export function TextField({
           <TextInput
             placeholderTextColor={C.textFaint}
             secureTextEntry={effectiveSecure}
-            style={[styles.toggleInput, { color: C.text }] as TextStyle}
+            style={[styles.toggleInput, { color: C.text }]}
             {...rest}
           />
           <Pressable

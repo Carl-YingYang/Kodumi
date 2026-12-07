@@ -21,7 +21,7 @@ import {
   LearningPathSkeleton,
   type LearningPathNodeStatus,
 } from '@/components/courses';
-import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, SPACING, accentBgOf, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   courseCompletionPercent,
@@ -61,7 +61,7 @@ export default function CourseOverviewScreen() {
   const { show } = useToast();
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   // Bundled catalog courses resolve synchronously; custom Game Master courses
   // hydrate from the offline cache and refresh from Supabase.
@@ -218,7 +218,7 @@ export default function CourseOverviewScreen() {
   const courseExamUnlocked = isCourseExamUnlocked(course, activeProgress);
   const courseExamId = examIdForCourse(course.id);
   const courseExamState = activeProgress.exams[courseExamId];
-  const accent = accents[course.accent] ?? C.secondaryBlue;
+  const accent = accents[course.accent] ?? C.primarySoft;
   const courseStarted = completedCount + testedCount > 0;
   const courseFinished = !nextLesson;
 
@@ -241,7 +241,7 @@ export default function CourseOverviewScreen() {
             hitSlop={10}
             style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.text} />
           </Pressable>
           <Chip label={course.language} icon="code-slash" bg={accent} />
           <Chip
@@ -268,7 +268,7 @@ export default function CourseOverviewScreen() {
           </View>
           <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
           <View style={styles.summaryChips}>
-            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.yellow} />
+            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.warningSoft} />
             {course.courseExam ? (
               <Chip
                 label={`Final exam: ${course.courseExam.questionCount} questions`}
@@ -310,7 +310,7 @@ export default function CourseOverviewScreen() {
         <SectionTitle
           title="Learning path"
           subtitle="Finish or test out of a unit to open the next one."
-          right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.mint} />}
+          right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.successSoft} />}
         />
 
         {course.modules.map((mod, index) => {
@@ -322,7 +322,7 @@ export default function CourseOverviewScreen() {
           const moduleExamId = examIdForModule(course.id, mod.id);
           const moduleExamState = activeProgress.exams[moduleExamId];
           const examUnlocked = isModuleExamUnlocked(course, mod.id, activeProgress);
-          const modAccent = accents[mod.accent] ?? C.secondaryBlue;
+          const modAccent = accents[mod.accent] ?? C.primarySoft;
           const isCurrentModule = Boolean(nextLesson && nextLesson.moduleId === mod.id);
           return (
             <View key={mod.id} onLayout={handleModuleLayout(mod.id)}>
@@ -360,10 +360,10 @@ export default function CourseOverviewScreen() {
 
         {/* Course final exam */}
         {course.courseExam ? (
-          <NeoCard bg={C.yellow}>
+          <NeoCard bg={C.warningSoft}>
             <View style={styles.examHeader}>
-              <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                <Ionicons name="school" size={17} color={C.navy} />
+              <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.border }]}>
+                <Ionicons name="school" size={17} color={C.text} />
               </View>
               <Text style={styles.examTitle}>Course examination</Text>
             </View>
@@ -378,7 +378,7 @@ export default function CourseOverviewScreen() {
                 <Chip
                   label={courseExamState.passed ? 'Passed' : 'Needs review'}
                   icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
-                  bg={courseExamState.passed ? C.mint : C.coral}
+                  bg={courseExamState.passed ? C.successSoft : C.dangerSoft}
                 />
               </View>
             ) : null}
@@ -418,7 +418,7 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: C.background,
+      backgroundColor: C.bg,
     },
     center: {
       flex: 1,
@@ -427,9 +427,9 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.xl,
     },
     errorTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 20,
-      color: C.navy,
+      color: C.text,
     },
     content: {
       paddingHorizontal: SPACING.lg,
@@ -447,16 +447,16 @@ const makeStyles = (C: Palette) =>
       justifyContent: 'center',
     },
     courseTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 27,
       lineHeight: 34,
-      color: C.navy,
+      color: C.text,
     },
     courseDesc: {
       fontFamily: FONT.regular,
       fontSize: 14.5,
       lineHeight: 21,
-      color: C.navy,
+      color: C.text,
       opacity: 0.8,
       marginTop: -SPACING.md,
     },
@@ -466,14 +466,14 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
     },
     summaryTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
     summaryMeta: {
       fontFamily: FONT.semibold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
       marginTop: 2,
     },
@@ -492,22 +492,22 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 9,
-      borderWidth: 2,
+      borderWidth: 1,
       transform: [{ rotate: '45deg' }],
       alignItems: 'center',
       justifyContent: 'center',
       marginLeft: 4,
     },
     examTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
-      color: C.navy,
+      color: C.text,
     },
     examBody: {
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.sm,
     },

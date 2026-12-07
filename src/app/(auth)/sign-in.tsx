@@ -44,7 +44,7 @@ export default function SignInScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 60 }]}
         keyboardShouldPersistTaps="handled"
@@ -101,7 +101,7 @@ export default function SignInScreen() {
           </View>
         </NeoCard>
 
-        <NeoCard bg={C.secondaryBlue}>
+        <NeoCard bg={C.primarySoft}>
           <Text style={styles.infoTitle}>New to Kodumi?</Text>
           <Text style={styles.infoText}>
             Create a Player account to join Games with a Join Code from your Game Master.
@@ -137,9 +137,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 22,
-      color: C.navy,
+      color: C.text,
       flex: 1,
     },
     subtitle: {
@@ -160,15 +160,15 @@ const makeStyles = (C: Palette) =>
       color: C.danger,
     },
     infoTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
     infoText: {
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: 4,
     },

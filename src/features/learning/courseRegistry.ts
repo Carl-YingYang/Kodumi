@@ -1,6 +1,4 @@
 import catalogData from '../../../data/courses/catalog.json';
-import pythonCourse from '../../../data/courses/python-foundations.json';
-import csharpCourse from '../../../data/courses/csharp-foundations.json';
 
 import {
   CatalogEntry,
@@ -14,20 +12,46 @@ import {
  * Central course registry for the multi-course architecture.
  *
  * Bundled JSON is the single source of truth: adding a future course means
- * adding a new JSON file plus one entry in the AVAILABLE_COURSES map below.
+ * adding a new JSON file plus one loader below. Course JSON is loaded lazily
+ * on first use (the catalog stays eager - it is small), so startup only
+ * parses content the learner actually opens. The loader map keeps call sites
+ * synchronous: `getCourse()` returns the course immediately on first call and
+ * memoizes it afterwards.
+ *
  * No learning-engine logic is course-specific.
  */
 
 export const CATALOG: CatalogEntry[] = catalogData as CatalogEntry[];
 
-const AVAILABLE_COURSES: Record<string, Course> = {
-  'python-foundations': pythonCourse as unknown as Course,
-  'csharp-foundations': csharpCourse as unknown as Course,
+/** Lazy course loaders - JSON parse deferred until first use. */
+const COURSE_LOADERS: Record<string, () => Course> = {
+  'python-foundations': () =>
+    require('../../../data/courses/python-foundations.json') as unknown as Course,
+  'csharp-foundations': () =>
+    require('../../../data/courses/csharp-foundations.json') as unknown as Course,
 };
+
+const COURSE_CACHE: Record<string, Course | null> = {};
+
+function loadCourse(courseId: string): Course | undefined {
+  if (!(courseId in COURSE_CACHE)) {
+    const loader = COURSE_LOADERS[courseId];
+    let loaded: Course | null = null;
+    if (loader) {
+      try {
+        loaded = loader();
+      } catch {
+        loaded = null;
+      }
+    }
+    COURSE_CACHE[courseId] = loaded;
+  }
+  return COURSE_CACHE[courseId] ?? undefined;
+}
 
 export function getCourse(courseId?: string | null): Course | undefined {
   if (!courseId) return undefined;
-  return AVAILABLE_COURSES[courseId];
+  return loadCourse(courseId);
 }
 
 export function requireCourse(courseId: string): Course {
@@ -36,8 +60,11 @@ export function requireCourse(courseId: string): Course {
   return course;
 }
 
+/** Courses that can be resolved right now (catalog-available bundled ones). */
 export function availableCourses(): Course[] {
-  return Object.values(AVAILABLE_COURSES);
+  return CATALOG.filter((c) => c.available)
+    .map((c) => loadCourse(c.id))
+    .filter((c): c is Course => Boolean(c));
 }
 
 export function catalogEntry(courseId: string): CatalogEntry | undefined {
@@ -45,7 +72,7 @@ export function catalogEntry(courseId: string): CatalogEntry | undefined {
 }
 
 // ---------------------------------------------------------------------------
-// Per-course lookup helpers (all course-scoped, no global state)
+// Per-course lookup helpers (all course-scoped, memoized per course id)
 // ---------------------------------------------------------------------------
 
 const lessonsByIdCache = new Map<string, Map<string, Lesson>>();
@@ -70,13 +97,20 @@ function modulesById(course: Course): Map<string, CourseModule> {
   return cache;
 }
 
-/** Every lesson of the course in canonical completion order (module by module). */
+const courseOrderCache = new Map<string, Lesson[]>();
+
+/** Every lesson of the course in canonical completion order (unit by unit). */
 export function courseOrder(course: Course): Lesson[] {
-  const byId = lessonsById(course);
-  return course.modules
-    .flatMap((m) => m.lessons)
-    .map((id) => byId.get(id))
-    .filter((l): l is Lesson => Boolean(l));
+  let order = courseOrderCache.get(course.id);
+  if (!order) {
+    const byId = lessonsById(course);
+    order = course.modules
+      .flatMap((m) => m.lessons)
+      .map((id) => byId.get(id))
+      .filter((l): l is Lesson => Boolean(l));
+    courseOrderCache.set(course.id, order);
+  }
+  return order;
 }
 
 export function getLesson(course: Course, lessonId?: string | null): Lesson | undefined {
@@ -100,12 +134,12 @@ export function lessonIndex(course: Course, lessonId: string): number {
   return courseOrder(course).findIndex((l) => l.id === lessonId);
 }
 
-/** Questions of a whole module, in lesson order. */
+/** Questions of a whole unit, in lesson order. */
 export function moduleQuestions(course: Course, moduleId: string): Question[] {
   return getModuleLessons(course, moduleId).flatMap((l) => l.questions);
 }
 
-/** All questions of the course (course exam bank). */
+/** All questions of the course (final test bank). */
 export function courseQuestions(course: Course): Question[] {
   return course.lessons.flatMap((l) => l.questions);
 }
@@ -115,7 +149,8 @@ export function questionById(course: Course, questionId: string): Question | und
 }
 
 // ---------------------------------------------------------------------------
-// Progress-derived predicates (pure functions of the course progress state)
+// Progress-derived predicates (pure functions of the course progress state,
+// memoized per course+progress pair where callers loop repeatedly)
 // ---------------------------------------------------------------------------
 
 export interface CourseProgressLike {
@@ -135,7 +170,7 @@ export function isScopeTestedOut(
   return progress.testedOut.some((t) => t.scopeType === scopeType && t.scopeId === scopeId);
 }
 
-/** A lesson is unlocked when it is first, its predecessor is done, or its module was tested out. */
+/** A lesson is unlocked when it is first, its predecessor is done, or its unit was tested out. */
 export function isLessonUnlocked(course: Course, lessonId: string, progress: CourseProgressLike): boolean {
   const order = courseOrder(course);
   const idx = order.findIndex((l) => l.id === lessonId);
@@ -155,13 +190,13 @@ export function isModuleCompleted(course: Course, moduleId: string, progress: Co
 }
 
 /**
- * A module's exam unlocks when every lesson is completed or tested out.
+ * A unit's test unlocks when every lesson is completed or tested out.
  */
 export function isModuleExamUnlocked(course: Course, moduleId: string, progress: CourseProgressLike): boolean {
   return isModuleCompleted(course, moduleId, progress);
 }
 
-/** The course exam unlocks when every module is completed or tested out. */
+/** The final test unlocks when every unit is completed or tested out. */
 export function isCourseExamUnlocked(course: Course, progress: CourseProgressLike): boolean {
   return course.modules.every((m) => isModuleCompleted(course, m.id, progress));
 }
@@ -200,9 +235,37 @@ export function courseCompletionPercent(course: Course, progress: CourseProgress
 }
 
 /**
+ * True when the learner has actually done something in a course: completed
+ * content, an attempt, XP, tracked time or recorded activity. The permanent
+ * seed row (fresh install) is NOT started - Home must offer "Choose your
+ * first course" instead of silently pointing at a default course.
+ */
+export function isCourseStarted(progress: {
+  completedLessonIds: string[];
+  testedOut: { scopeType: 'lesson' | 'module'; scopeId: string }[];
+  completedQuestionIds?: string[];
+  exams?: Record<string, unknown>;
+  xp?: number;
+  timeSpentSec?: number;
+  lastActivityAt?: string | null;
+}): boolean {
+  return (
+    progress.completedLessonIds.length > 0 ||
+    progress.testedOut.length > 0 ||
+    (progress.completedQuestionIds?.length ?? 0) > 0 ||
+    Object.keys(progress.exams ?? {}).length > 0 ||
+    (progress.xp ?? 0) > 0 ||
+    (progress.timeSpentSec ?? 0) > 0 ||
+    progress.lastActivityAt != null
+  );
+}
+
+/**
  * Resolves the continue-first target for the Home screen: the most recently
- * active course, then its next incomplete lesson. Falls back to the first
- * available course when nothing has been started yet.
+ * active course, then its next incomplete lesson. Only started or joined
+ * courses are considered. Returns undefined when the learner has not started
+ * anything yet - Home then offers "Choose your first course" instead of
+ * assuming a default course.
  */
 export function resolveContinueTarget(
   courses: Record<string, CourseProgressStateLike>,
@@ -214,12 +277,14 @@ export function resolveContinueTarget(
     const c = getCourse(id ?? undefined);
     if (c && !ordered.includes(c)) ordered.push(c);
   };
+  // Most recently active courses first, then anything else the learner has
+  // started. Never a default catalog course.
   push(lastCourseId);
-  for (const entry of availableCourses()) push(entry.id);
+  for (const courseId of Object.keys(courses)) push(courseId);
 
   for (const course of ordered) {
     const progress = courses[course.id];
-    if (!progress) continue;
+    if (!progress || !isCourseStarted(progress)) continue;
     if (courseCompletionPercent(course, progress) >= 100) continue;
     // Prefer the stored last lesson when it is still incomplete.
     const lastLesson = getLesson(course, lastLessonId);
@@ -234,12 +299,6 @@ export function resolveContinueTarget(
     }
     const next = getNextLesson(course, progress);
     if (next) return { course, lesson: next };
-  }
-  // Nothing started anywhere: default to the first available course.
-  const fallback = availableCourses()[0];
-  if (fallback) {
-    const first = courseOrder(fallback)[0];
-    if (first) return { course: fallback, lesson: first };
   }
   return undefined;
 }

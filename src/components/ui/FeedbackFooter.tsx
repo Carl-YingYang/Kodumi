@@ -223,7 +223,7 @@ export function FeedbackFooter({
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     footer: {
-      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopWidth: 0.5,
       paddingHorizontal: SPACING.lg,
       paddingTop: SPACING.md,
       gap: SPACING.md,

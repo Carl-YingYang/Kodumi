@@ -107,10 +107,10 @@ export function CourseFilterSheet({
         <View
           style={[
             styles.sheet,
-            { backgroundColor: C.background, borderColor: C.outline, paddingBottom: insets.bottom + SPACING.lg },
+            { backgroundColor: C.bg, borderColor: C.border, paddingBottom: insets.bottom + SPACING.lg },
           ]}
         >
-          <View style={[styles.handle, { backgroundColor: C.outline }]} />
+          <View style={[styles.handle, { backgroundColor: C.border }]} />
 
           <View style={styles.headerRow}>
             <Text style={styles.title}>Filters</Text>
@@ -136,10 +136,10 @@ export function CourseFilterSheet({
                   onPress={chip.onRemove}
                   accessibilityRole="button"
                   accessibilityLabel={`Remove filter ${chip.label}`}
-                  style={[styles.activeChip, { backgroundColor: C.yellow, borderColor: C.outline }]}
+                  style={[styles.activeChip, { backgroundColor: C.warningSoft, borderColor: C.border }]}
                 >
                   <Text style={styles.activeChipText}>{chip.label}</Text>
-                  <Ionicons name="close" size={13} color={C.navy} />
+                  <Ionicons name="close" size={13} color={C.text} />
                 </Pressable>
               ))}
             </View>
@@ -264,14 +264,14 @@ function SheetChip({
         styles.chip,
         {
           backgroundColor: active ? C.primary : C.surface,
-          borderColor: C.outline,
+          borderColor: C.border,
         },
         pressed && { opacity: 0.8 },
       ]}
     >
-      <Ionicons name={icon} size={13} color={active ? C.onFill : C.textMuted} />
-      <Text style={[styles.chipText, { color: active ? C.onFill : C.navy }]}>{label}</Text>
-      {active ? <Ionicons name="checkmark" size={13} color={C.onFill} /> : null}
+      <Ionicons name={icon} size={13} color={active ? C.onPrimary : C.textMuted} />
+      <Text style={[styles.chipText, { color: active ? C.onPrimary : C.text }]}>{label}</Text>
+      {active ? <Ionicons name="checkmark" size={13} color={C.onPrimary} /> : null}
     </Pressable>
   );
 }
@@ -308,9 +308,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 19,
-      color: C.navy,
+      color: C.text,
     },
     clearAll: {
       flexDirection: 'row',
@@ -332,7 +332,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 5,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 10,
       paddingVertical: 5,
@@ -340,7 +340,7 @@ const makeStyles = (C: Palette) =>
     activeChipText: {
       fontFamily: FONT.bold,
       fontSize: 12,
-      color: C.navy,
+      color: C.text,
     },
     hint: {
       fontFamily: FONT.semibold,
@@ -369,7 +369,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 6,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 12,
       paddingVertical: 8,

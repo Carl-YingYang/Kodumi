@@ -1,50 +1,23 @@
-import { Ionicons } from "@expo/vector-icons";
-import {
-    Pressable,
-    StyleSheet,
-    Text,
-    type StyleProp,
-    type ViewStyle,
-} from "react-native";
+/**
+ * MIGRATION SHIM - old NeoButton API over the new core Button.
+ * Must be replaced by direct `Button` usage and deleted at the end.
+ */
 
-import {
-    FONT,
-    RADIUS,
-    SPACING,
-    neoShadow,
-    type Palette,
-} from "@/constants/theme";
-import { useThemeColors } from "@/state/ThemeProvider";
-
-type Variant =
-  | "primary"
-  | "secondary"
-  | "mint"
-  | "lavender"
-  | "yellow"
-  | "coral";
-
-const VARIANTS: Record<Variant, (C: Palette) => { bg: string; fg: string }> = {
-  primary: (C) => ({ bg: C.primary, fg: C.onFill }),
-  secondary: (C) => ({ bg: C.secondaryBlue, fg: C.navy }),
-  mint: (C) => ({ bg: C.mint, fg: C.navy }),
-  lavender: (C) => ({ bg: C.lavender, fg: C.navy }),
-  yellow: (C) => ({ bg: C.yellow, fg: C.navy }),
-  coral: (C) => ({ bg: C.coral, fg: C.navy }),
-};
+import { Button } from '@/components/ui/core';
 
 export interface NeoButtonProps {
   label: string;
   onPress: () => void;
-  variant?: Variant;
-  icon?: keyof typeof Ionicons.glyphMap;
+  variant?: "primary" | "secondary" | "mint" | "lavender" | "yellow" | "coral";
+  icon?: string;
   disabled?: boolean;
   fullWidth?: boolean;
   size?: "sm" | "md" | "lg";
-  style?: StyleProp<ViewStyle>;
+  style?: object;
 }
 
-/** Chunky neo-brutalist button with visible pressed and disabled states. */
+type IoniconName = Parameters<typeof Button>[0] extends never ? never : any;
+
 export function NeoButton({
   label,
   onPress,
@@ -55,68 +28,18 @@ export function NeoButton({
   size = "md",
   style,
 }: NeoButtonProps) {
-  const C = useThemeColors();
-  const v = VARIANTS[variant](C);
-  const pad = size === "lg" ? 18 : size === "sm" ? 10 : 14;
-  const font = size === "lg" ? 18 : size === "sm" ? 13 : 15;
-
+  const mapped: "primary" | "secondary" | "danger" =
+    variant === "coral" ? "danger" : variant === "primary" ? "primary" : "secondary";
   return (
-    <Pressable
+    <Button
+      label={label}
       onPress={onPress}
+      variant={mapped}
+      icon={icon as IoniconName}
       disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      style={({ pressed }) => [
-        styles.base,
-        {
-          backgroundColor: disabled ? C.disabledBg : v.bg,
-          borderColor: C.outline,
-          paddingVertical: pad,
-          paddingHorizontal: pad + 8,
-        },
-        fullWidth && { alignSelf: "stretch" },
-        !disabled && neoShadow(4, C.shadow),
-        !disabled && pressed && styles.pressed,
-        style,
-      ]}
-    >
-      {icon ? (
-        <Ionicons
-          name={icon}
-          size={font + 2}
-          color={disabled ? C.textFaint : v.fg}
-        />
-      ) : null}
-      <Text
-        style={[
-          styles.label,
-          { fontSize: font, color: disabled ? C.textFaint : v.fg },
-        ]}
-        numberOfLines={1}
-      >
-        {label}
-      </Text>
-    </Pressable>
+      fullWidth={fullWidth}
+      size={size}
+      style={style as never}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  base: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: SPACING.sm,
-    borderRadius: RADIUS.md,
-    borderWidth: 2.5,
-    minHeight: 44,
-  },
-  pressed: {
-    transform: [{ translateY: 2 }],
-    shadowOffset: { width: 2, height: 2 },
-  },
-  label: {
-    fontFamily: FONT.extrabold,
-    letterSpacing: 0.2,
-  },
-});

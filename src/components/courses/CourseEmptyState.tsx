@@ -52,8 +52,8 @@ export function CourseEmptyState({ variant, actionLabel, onAction }: CourseEmpty
   const content = CONTENT[variant];
 
   return (
-    <View style={[styles.card, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-      <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
+    <View style={[styles.card, { backgroundColor: C.surfaceAlt, borderColor: C.border }]}>
+      <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
         <Ionicons name={content.icon} size={24} color={C.textMuted} />
       </View>
       <Text style={styles.title}>{content.title}</Text>
@@ -75,7 +75,7 @@ export function CourseEmptyState({ variant, actionLabel, onAction }: CourseEmpty
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     card: {
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: 18,
       padding: SPACING.xl,
       alignItems: 'center',
@@ -85,15 +85,15 @@ const makeStyles = (C: Palette) =>
       width: 52,
       height: 52,
       borderRadius: 16,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: SPACING.xs,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16.5,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
     },
     body: {

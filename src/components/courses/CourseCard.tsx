@@ -41,8 +41,8 @@ export function CourseCard({
   const card = (
     <>
       <View style={styles.top}>
-        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={26} color={C.navy} />
+        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
+          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={26} color={C.text} />
         </View>
         <View style={styles.info}>
           <View style={styles.titleRow}>
@@ -65,7 +65,7 @@ export function CourseCard({
       </View>
 
       {progress ? (
-        <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
+        <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.border }]}>
           <View style={styles.progressRow}>
             <Text style={styles.progressText}>Your progress</Text>
             <Text style={styles.progressValue}>{progress.percent}%</Text>
@@ -119,7 +119,7 @@ const makeStyles = (C: Palette) =>
       width: 54,
       height: 54,
       borderRadius: 17,
-      borderWidth: 2.5,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -134,10 +134,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
       lineHeight: 24,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -145,7 +145,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13,
       lineHeight: 18,
-      color: C.navy,
+      color: C.text,
       opacity: 0.8,
       marginTop: 4,
     },
@@ -156,7 +156,7 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
     },
     progressBox: {
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       gap: 8,
@@ -169,10 +169,10 @@ const makeStyles = (C: Palette) =>
     progressText: {
       fontFamily: FONT.bold,
       fontSize: 13,
-      color: C.navy,
+      color: C.text,
     },
     progressValue: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 14,
       color: C.primary,
     },

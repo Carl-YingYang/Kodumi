@@ -242,5 +242,17 @@ export const categoryTint = (
   return C === DARK_COLORS ? HUES_DARK[hue] : HUES[hue];
 };
 
+/**
+ * MIGRATION SHIM - old accentBg(C)[name] lookup. Returns only the muted hue
+ * background for an accent name. Must be replaced by categoryTint/IconTile.
+ */
+export const accentBgOf = (C: Palette): Record<string, string> => {
+  const map: Record<string, string> = {};
+  for (const key of Object.keys(LEGACY_ACCENTS)) {
+    map[key] = categoryTint(C, key).bg;
+  }
+  return map;
+};
+
 /** Standard durations/easing for the 120-200ms motion rule. */
 export const MOTION = { fast: 120, base: 160, slow: 200 } as const;

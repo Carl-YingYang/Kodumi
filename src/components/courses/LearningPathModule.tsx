@@ -88,7 +88,7 @@ export function LearningPathModule({
               <View style={styles.bannerChips}>
                 {testedOut ? <Chip label="Tested out" icon="ribbon" bg={C.surface} /> : null}
                 {complete && !testedOut ? (
-                  <Chip label="Complete" icon="checkmark-circle" bg={C.mint} />
+                  <Chip label="Complete" icon="checkmark-circle" bg={C.successSoft} />
                 ) : null}
               </View>
             </View>
@@ -105,11 +105,11 @@ export function LearningPathModule({
           <View
             style={[
               styles.chevron,
-              { backgroundColor: C.surface, borderColor: C.outline },
+              { backgroundColor: C.surface, borderColor: C.border },
               expanded && styles.chevronExpanded,
             ]}
           >
-            <Ionicons name="chevron-down" size={17} color={C.navy} />
+            <Ionicons name="chevron-down" size={17} color={C.text} />
           </View>
         </Pressable>
 
@@ -192,7 +192,7 @@ const makeStyles = (C: Palette) =>
     kicker: {
       fontFamily: FONT.bold,
       fontSize: 10.5,
-      color: C.navy,
+      color: C.text,
       opacity: 0.7,
       textTransform: 'uppercase',
       letterSpacing: 0.8,
@@ -204,10 +204,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
       lineHeight: 24,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -221,7 +221,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 12.5,
       lineHeight: 17,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
     },
     progressRow: {
@@ -231,15 +231,15 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.xs,
     },
     countText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
     },
     chevron: {
       width: 34,
       height: 34,
       borderRadius: 11,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },

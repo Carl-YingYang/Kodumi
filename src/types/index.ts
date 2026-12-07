@@ -239,7 +239,8 @@ export interface AnswerCheckResult {
 // Course model
 // ---------------------------------------------------------------------------
 
-export type ModuleAccent = 'blue' | 'lavender' | 'mint';
+/** Course/unit accent from content JSON. Legacy names map to muted hues at render time. */
+export type ModuleAccent = 'blue' | 'lavender' | 'mint' | 'teal' | 'green' | 'amber' | 'orange' | 'gray';
 
 export interface BlueprintItem {
   topicId: TopicId;
@@ -319,6 +320,8 @@ export interface CatalogEntry {
   id: string;
   title: string;
   language: string;
+  /** Subject grouping shown in the library, e.g. "Technology", "Business". */
+  category?: string;
   difficulty: CourseDifficulty;
   description: string;
   /** Whether the course can be studied right now. */

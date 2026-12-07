@@ -135,8 +135,8 @@ export function CompleteCodeExercise({
 const makeStyles = (C: Palette) => StyleSheet.create({
   codeArea: {
     backgroundColor: C.codeBg,
-    borderWidth: 2.5,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.md,
     paddingVertical: SPACING.md,
     paddingHorizontal: SPACING.lg,
@@ -150,13 +150,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontFamily: FONT.mono,
     fontSize: 14,
     lineHeight: 22,
-    color: C.navy,
+    color: C.text,
     flexShrink: 1,
   },
   slot: {
-    backgroundColor: C.yellow,
-    borderWidth: 2.5,
-    borderColor: C.outline,
+    backgroundColor: C.warningSoft,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.sm,
     paddingHorizontal: 8,
     paddingVertical: 2,
@@ -168,14 +168,14 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   slotText: {
     fontFamily: FONT.monoBold,
     fontSize: 13,
-    color: C.navy,
+    color: C.text,
   },
   input: {
     fontFamily: FONT.mono,
     fontSize: 14,
-    color: C.navy,
-    borderWidth: 2.5,
-    borderColor: C.outline,
+    color: C.text,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.md,
     backgroundColor: C.surface,
     padding: SPACING.md,
@@ -185,9 +185,9 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.sm,
   },
   hintChip: {
-    backgroundColor: C.secondaryBlue,
-    borderWidth: 2,
-    borderColor: C.outline,
+    backgroundColor: C.primarySoft,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.pill,
     paddingHorizontal: 10,
     paddingVertical: 6,
@@ -200,9 +200,9 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   hintText: {
     fontFamily: FONT.mono,
     fontSize: 13,
-    color: C.navy,
+    color: C.text,
   },
   hintTextPressed: {
-    color: C.onFill,
+    color: C.onPrimary,
   },
 });

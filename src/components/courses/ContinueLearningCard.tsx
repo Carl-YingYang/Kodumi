@@ -41,7 +41,7 @@ export function ContinueLearningCard({
   const styles = useMemo(() => makeStyles(C), [C]);
 
   return (
-    <NeoCard bg={C.secondaryBlue} style={styles.card}>
+    <NeoCard bg={C.primarySoft} style={styles.card}>
       <Pressable
         onPress={onOpenCourse}
         accessibilityRole="button"
@@ -65,11 +65,11 @@ export function ContinueLearningCard({
         {progressKnown ? (
           <View style={styles.chipRow}>
             <Text style={styles.percentText}>{percent}% of the course</Text>
-            {xpInCourse > 0 ? <Chip label={`${xpInCourse} XP`} icon="flash" bg={C.yellow} /> : null}
+            {xpInCourse > 0 ? <Chip label={`${xpInCourse} XP`} icon="flash" bg={C.warningSoft} /> : null}
           </View>
         ) : xpInCourse > 0 ? (
           <View style={styles.chipRow}>
-            <Chip label={`${xpInCourse} XP earned here`} icon="flash" bg={C.yellow} />
+            <Chip label={`${xpInCourse} XP earned here`} icon="flash" bg={C.warningSoft} />
           </View>
         ) : null}
       </Pressable>
@@ -99,7 +99,7 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
     },
     kicker: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 13,
       color: C.primary,
       textTransform: 'uppercase',
@@ -107,17 +107,17 @@ const makeStyles = (C: Palette) =>
       flex: 1,
     },
     courseTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 21,
       lineHeight: 27,
-      color: C.navy,
+      color: C.text,
       marginTop: 4,
     },
     metaText: {
       fontFamily: FONT.semibold,
       fontSize: 13,
       lineHeight: 18,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
       marginTop: 2,
     },
@@ -132,6 +132,6 @@ const makeStyles = (C: Palette) =>
     percentText: {
       fontFamily: FONT.bold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
     },
   });

@@ -42,7 +42,7 @@ export default function ForgotPasswordScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 60 }]}
         keyboardShouldPersistTaps="handled"
@@ -51,7 +51,7 @@ export default function ForgotPasswordScreen() {
         <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
         {sent ? (
-          <NeoCard bg={C.mint}>
+          <NeoCard bg={C.successSoft}>
             <Text style={styles.sentTitle}>Check your inbox</Text>
             <Text style={styles.sentText}>
               If an account exists for {email.trim()}, a password reset link is on its way.
@@ -108,9 +108,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 22,
-      color: C.navy,
+      color: C.text,
     },
     subtitle: {
       fontFamily: FONT.regular,
@@ -127,15 +127,15 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
     },
     sentTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 20,
-      color: C.navy,
+      color: C.text,
     },
     sentText: {
       fontFamily: FONT.regular,
       fontSize: 14,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.sm,
     },

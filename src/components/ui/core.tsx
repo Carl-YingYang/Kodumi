@@ -674,7 +674,7 @@ const styles = StyleSheet.create({
     },
     card: {
         borderRadius: RADIUS.lg,
-        borderWidth: StyleSheet.hairlineWidth,
+        borderWidth: 0.5,
     },
     badge: {
         flexDirection: "row",
@@ -733,7 +733,7 @@ const styles = StyleSheet.create({
         bottom: 0,
         left: 0,
         right: 0,
-        height: StyleSheet.hairlineWidth,
+        height: 0.5,
     },
     segmented: {
         flexDirection: "row",
@@ -798,4 +798,4 @@ const styles = StyleSheet.create({
     },
 });
 
-export { FadeIn, categoryTint };
+export { FadeIn, categoryTint, makeText };

@@ -41,15 +41,15 @@ export function CourseLibraryHeader({ activeCourses, totalXp, streak }: CourseLi
       </Text>
       {showStats ? (
         <View style={styles.statRow}>
-          {totalXp > 0 ? <Chip label={`${totalXp} XP`} icon="flash" bg={C.yellow} /> : null}
+          {totalXp > 0 ? <Chip label={`${totalXp} XP`} icon="flash" bg={C.warningSoft} /> : null}
           {streak > 0 ? (
-            <Chip label={`${streak} day${streak === 1 ? '' : 's'} streak`} icon="flame" bg={C.coral} />
+            <Chip label={`${streak} day${streak === 1 ? '' : 's'} streak`} icon="flame" bg={C.dangerSoft} />
           ) : null}
           {activeCourses > 0 ? (
             <Chip
               label={`${activeCourses} active course${activeCourses === 1 ? '' : 's'}`}
               icon="albums"
-              bg={C.mint}
+              bg={C.successSoft}
             />
           ) : null}
         </View>
