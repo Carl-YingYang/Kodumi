@@ -124,7 +124,7 @@ export function LearningPathModule({
           />
           {showJumpAhead ? (
             <NeoButton
-              label={complete ? 'Jump ahead' : 'Jump ahead test'}
+              label={complete ? 'Skip ahead' : 'Skip ahead test'}
               icon="rocket"
               variant="lavender"
               size="sm"
@@ -153,10 +153,10 @@ export function LearningPathModule({
           })}
           {complete ? (
             <LearningPathMilestone
-              title={testedOut ? 'Unit tested out' : 'Unit complete'}
+              title={testedOut ? 'Unit skipped ahead' : 'Unit complete'}
               subtitle={
                 testedOut
-                  ? 'Every lesson credited via Jump Ahead'
+                  ? 'Every lesson credited via skip ahead'
                   : examComplete
                     ? 'Exam passed - next unit unlocked'
                     : 'Every lesson finished'

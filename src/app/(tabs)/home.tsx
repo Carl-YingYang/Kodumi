@@ -164,6 +164,8 @@ export default function HomeScreen() {
   }, [user]);
 
   useEffect(() => {
+    // One-time load of class assignments (external system: Supabase).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadDue();
   }, [loadDue]);
 

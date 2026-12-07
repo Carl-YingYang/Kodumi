@@ -38,7 +38,9 @@ const CHOICE_TYPES = new Set([
   'correct_syntax',
   'find_error',
 ]);
-const VALID_ACCENTS = new Set(['blue', 'lavender', 'mint', 'yellow', 'coral']);
+// Legacy accents (blue/lavender/mint/yellow/coral) map to muted hues at render time;
+// new content should prefer the muted set directly.
+const VALID_ACCENTS = new Set(['blue', 'lavender', 'mint', 'yellow', 'coral', 'teal', 'green', 'amber', 'orange', 'gray']);
 const VALID_TOPICS = new Set([
   't-syntax', 't-print', 't-comments', 't-variables', 't-types', 't-operators',
   't-comparisons', 't-conditions', 't-booleans', 't-loops', 't-lists',

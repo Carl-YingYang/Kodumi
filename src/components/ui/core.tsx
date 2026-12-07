@@ -10,7 +10,6 @@ import {
     View,
     type StyleProp,
     type TextInputProps,
-    type TextStyle,
     type ViewStyle,
 } from "react-native";
 import Animated, {
@@ -446,7 +445,6 @@ export function SegmentedControl({
     style?: StyleProp<ViewStyle>;
 }) {
     const C = useThemeColors();
-    const text = useMemo(() => makeText(C), [C]);
     return (
         <View
             style={[styles.segmented, { backgroundColor: C.surfaceAlt }, style]}

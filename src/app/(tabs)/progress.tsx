@@ -26,9 +26,9 @@ const KIND_META: Record<
   { icon: keyof typeof Ionicons.glyphMap; label: string }
 > = {
   lesson: { icon: 'book', label: 'Lesson' },
-  module_exam: { icon: 'library', label: 'Module exam' },
-  course_exam: { icon: 'school', label: 'Course exam' },
-  diagnostic: { icon: 'rocket', label: 'Jump ahead' },
+  module_exam: { icon: 'library', label: 'Unit test' },
+  course_exam: { icon: 'school', label: 'Final test' },
+  diagnostic: { icon: 'rocket', label: 'Skip ahead' },
 };
 
 /** Chart geometry: slot height and the pixel height of a 0 XP day stub. */
@@ -119,11 +119,11 @@ export default function ProgressScreen() {
     if (!course) return item.title;
     if (item.kind === 'module_exam') {
       const modId = item.refId.split(':')[2];
-      return `${course.title} - ${getModule(course, modId)?.title ?? modId} exam`;
+      return `${course.title} - ${getModule(course, modId)?.title ?? modId} test`;
     }
-    if (item.kind === 'course_exam') return `${course.title} final exam`;
+    if (item.kind === 'course_exam') return `${course.title} final test`;
     const modId = item.refId.split(':')[2];
-    return `${course.title} - Jump ahead: ${getModule(course, modId)?.title ?? modId}`;
+    return `${course.title} - Skip ahead: ${getModule(course, modId)?.title ?? modId}`;
   };
 
   return (
@@ -235,7 +235,7 @@ export default function ProgressScreen() {
           <View style={[styles.legendDot, { backgroundColor: C.primary, borderColor: C.border }]} />
           <Text style={[styles.legendText, { color: C.textMuted }]}>XP per day</Text>
           <Text style={[styles.legendHint, { color: C.textFaint }]}>
-            dashed line = daily goal, flat = 0 XP
+            line = daily goal
           </Text>
         </View>
       </NeoCard>

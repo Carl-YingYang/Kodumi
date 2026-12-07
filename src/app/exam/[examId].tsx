@@ -289,7 +289,7 @@ export default function ExamScreen() {
       // Never leave the Player on a frozen screen: surface the reason and
       // let them retry or leave. Exam generation can legitimately fail for
       // custom courses whose blueprint no longer matches their questions.
-      const message = err instanceof Error ? err.message : 'Could not start the exam';
+      const message = err instanceof Error ? err.message : "Couldn't start the test";
       setFormError(message);
     } finally {
       setStarting(false);
@@ -355,13 +355,13 @@ export default function ExamScreen() {
 
   if (!state) return null;
   if (!course && courseLoading && parsed) {
-    return <LoadingView label="Loading your exam..." />;
+    return <LoadingView label="Loading..." />;
   }
   if (!course || !parsed) {
     return (
       <View style={[styles.root, styles.center]}>
         <NeoCard>
-          <Text style={styles.errorTitle}>{courseError ?? 'Exam not found'}</Text>
+          <Text style={styles.errorTitle}>{courseError ?? 'Test not found'}</Text>
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>
@@ -374,10 +374,10 @@ export default function ExamScreen() {
 
   const examTitle =
     kind === 'module'
-      ? `${mod?.title ?? 'Module'} examination`
+      ? `Unit test: ${mod?.title ?? ''}`
       : kind === 'course'
-        ? `${course.title} - final exam`
-        : `Jump ahead: ${mod?.title ?? ''}`;
+        ? `Final test: ${course.title}`
+        : `Skip ahead: ${mod?.title ?? ''}`;
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
@@ -395,7 +395,7 @@ export default function ExamScreen() {
               <Ionicons name="chevron-back" size={26} color={C.text} />
             </Pressable>
             <Chip
-              label={kind === 'diagnostic' ? 'Diagnostic' : 'Examination'}
+              label={kind === 'diagnostic' ? 'Skip ahead' : 'Test'}
               icon={kind === 'diagnostic' ? 'rocket' : 'library'}
               bg={kind === 'diagnostic' ? C.successSoft : C.primarySoft}
             />
@@ -405,8 +405,8 @@ export default function ExamScreen() {
           <Text style={styles.examDesc}>
             {kind === 'diagnostic'
               ? eligibility?.reason ??
-                'Answer a short randomized assessment. Pass it to skip ahead without losing review access.'
-              : 'A randomized assessment covering every topic of this content. Answers stay hidden until you submit.'}
+                'Answer a short set of questions. Pass it to skip ahead - you keep review access.'
+              : 'Questions cover every topic of this unit. Answers stay hidden until you submit.'}
           </Text>
 
           {kind === 'diagnostic' ? (
@@ -414,14 +414,14 @@ export default function ExamScreen() {
               <View style={styles.introRow}>
                 <Ionicons name="information-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the module as tested out - you
-                  keep review access and the module exam stays available. No XP is awarded.
+                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing skips the rest of this unit - you
+                  keep review access and the unit test stays available. No XP is awarded.
                 </Text>
               </View>
               <View style={styles.introRow}>
                 <Ionicons name="close-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  Not passing changes nothing: Kodumi simply recommends the lessons to study.
+                  Not passing changes nothing - Kodumi simply recommends lessons to study.
                 </Text>
               </View>
             </NeoCard>
@@ -446,8 +446,7 @@ export default function ExamScreen() {
               <View style={[styles.introRow, { marginTop: SPACING.md }]}>
                 <Ionicons name="information-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  No feedback during the exam: answer, flag questions for review, and submit when
-                  ready. Correct answers and explanations unlock after submission.
+                  Answers stay hidden until you submit. Flag questions to review them before submitting.
                 </Text>
               </View>
             </NeoCard>
@@ -455,7 +454,7 @@ export default function ExamScreen() {
 
           {kind !== 'diagnostic' && blueprint ? (
             <NeoCard>
-              <Text style={styles.coverageTitle}>Coverage blueprint</Text>
+              <Text style={styles.coverageTitle}>What it covers</Text>
               <View style={styles.coverageList}>
                 {blueprint.blueprint.map((item) => (
                   <View key={item.topicId} style={styles.coverageRow}>
@@ -498,18 +497,18 @@ export default function ExamScreen() {
     const companionState = result.passed ? 'celebrate' : 'confused';
     const message = result.passed
       ? kind === 'diagnostic'
-        ? 'Proven! The module is now marked as tested out.'
+        ? 'Proven! This unit is now marked as skipped ahead.'
         : result.score >= 90
           ? 'Outstanding result! Your companion is thrilled!'
           : 'Passed! Your knowledge is growing strong.'
       : kind === 'diagnostic'
         ? 'Not this time - study the recommended lessons and try again.'
-        : 'Needs review - go through the answers, fix mistakes, and retake anytime.';
+        : 'Needs review - go through the answers and try again anytime.';
 
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>{result.passed ? 'Exam passed!' : 'Exam submitted'}</Text>
+          <Text style={styles.resultsTitle}>{result.passed ? 'Test passed!' : 'Test submitted'}</Text>
           <CharacterStage companion={companion} state={companionState} size="hero" burstKey={1} />
           <Text style={styles.companionMessage}>{message}</Text>
 
@@ -540,8 +539,7 @@ export default function ExamScreen() {
                 {result.wrongQuestionIds.length === 1 ? '' : 's'} to review
               </Text>
               <Text style={styles.fixHint}>
-                The official score of this attempt never changes. Review and fix mistakes below, or
-                retake for a fresh randomized form.
+                The official score never changes. Review mistakes below, or retake for a fresh set of questions.
               </Text>
               <View style={styles.resultButtons}>
                 <NeoButton
@@ -554,7 +552,7 @@ export default function ExamScreen() {
                   }}
                   style={{ flex: 1 }}
                 />
-                <NeoButton label="Fix mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
+                <NeoButton label="Review mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
               </View>
             </NeoCard>
           ) : (
@@ -709,7 +707,7 @@ export default function ExamScreen() {
               Question {fixSession.index + 1} of {fixSession.questionIds.length}
             </Text>
             <Chip
-              label="Corrections never change the official score"
+              label="Reviewing mistakes never changes the official score"
               icon="shield-checkmark"
               bg={C.primarySoft}
             />
@@ -777,7 +775,7 @@ export default function ExamScreen() {
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>Corrections reviewed!</Text>
+          <Text style={styles.resultsTitle}>All reviewed!</Text>
           <CharacterStage companion={companion} state="happy" size="hero" burstKey={1} />
           <Text style={styles.companionMessage}>
             You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
@@ -927,7 +925,7 @@ export default function ExamScreen() {
 
       <ConfirmDialog
         visible={submitDialog}
-        title="Submit this exam?"
+        title="Submit this test?"
         message={
           formQuestions.length - answeredCount > 0
             ? `You have ${formQuestions.length - answeredCount} unanswered question${

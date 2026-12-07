@@ -17,14 +17,13 @@ import {
     EmptyState,
     IconTile,
     ProgressBar,
-    Screen,
     SegmentedControl,
     Skeleton,
     makeText,
 } from '@/components/ui/core';
 import { TextField } from '@/components/ui/inputs';
 import { BottomSheet } from '@/components/ui/BottomSheet';
-import { FONT, RADIUS, SPACING, categoryTint, type Palette } from "@/constants/theme";
+import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import {

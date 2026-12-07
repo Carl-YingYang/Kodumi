@@ -46,7 +46,7 @@ export default function CompanionsScreen() {
     >
       <SectionTitle
         title="Companions"
-        subtitle="Your chosen friend appears in lessons, exams and celebrations."
+        subtitle="Your chosen friend appears in lessons and celebrations."
       />
 
       {/* Currently equipped summary */}
@@ -70,7 +70,7 @@ export default function CompanionsScreen() {
         {unlockedIds.length} of {COMPANIONS.length} unlocked
       </Text>
 
-      {/* Roster grid - tap a card to open its details */}
+      {/* Grid - tap a card to open its details */}
       <View style={[styles.grid, { gap: gridGap }]}>
         {COMPANIONS.map((companion) => (
           <CompanionCard
@@ -85,7 +85,7 @@ export default function CompanionsScreen() {
       </View>
 
       <Text style={styles.footnote}>
-        Keep learning to meet them all - each companion unlocks through a different milestone.
+        Keep learning to meet them all.
       </Text>
 
       {/* Details bottom sheet */}

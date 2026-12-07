@@ -1,7 +1,7 @@
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { FONT, RADIUS, SPACING } from "@/constants/theme";
+import { FONT, SPACING } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 
 /**

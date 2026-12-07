@@ -232,6 +232,19 @@ async function addXpInner(db: SQLiteDatabase, xp: number): Promise<void> {
  * (replays of already-mastered questions) - the question is still marked but
  * never farmed for extra XP.
  */
+/** True when a question was already answered (replays never award XP twice). */
+export async function isQuestionCompleted(
+  courseId: string,
+  questionId: string,
+): Promise<boolean> {
+  const db = getDb();
+  const row = await db.getFirstAsync<{ question_id: string }>(
+    "SELECT question_id FROM completed_questions WHERE course_id = ? AND question_id = ? LIMIT 1",
+    [courseId, questionId],
+  );
+  return Boolean(row);
+}
+
 export async function recordQuestionResult(
   courseId: string,
   questionId: string,

@@ -12,7 +12,7 @@ import { signInPlayer } from '@/service/authService';
 import { useAuth } from '@/state/AuthProvider';
 import { useThemeColors } from '@/state/ThemeProvider';
 
-/** Player sign-in. Guest mode stays available; this is only for cloud features. */
+/** Learner sign-in. Guest mode stays available; this is only for classes and backup. */
 export default function SignInScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -55,10 +55,10 @@ export default function SignInScreen() {
         <NeoCard>
           <View style={styles.headingRow}>
             <Ionicons name="game-controller" size={24} color={C.primary} />
-            <Text style={styles.title}>Welcome back, Player</Text>
+            <Text style={styles.title}>Welcome back</Text>
           </View>
           <Text style={styles.subtitle}>
-            Sign in to connect to Games, receive quests and sync your progress.
+            Sign in to join classes and back up your progress.
           </Text>
 
           <View style={styles.form}>
@@ -104,10 +104,10 @@ export default function SignInScreen() {
         <NeoCard bg={C.primarySoft}>
           <Text style={styles.infoTitle}>New to Kodumi?</Text>
           <Text style={styles.infoText}>
-            Create a Player account to join Games with a Join Code from your Game Master.
+            Create an account to join classes with an invite code.
           </Text>
           <NeoButton
-            label="Create Player account"
+            label="Create account"
             icon="person-add"
             variant="mint"
             fullWidth

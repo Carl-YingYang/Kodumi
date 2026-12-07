@@ -10,7 +10,6 @@ import {
     Card,
     Header,
     ListRow,
-    makeText,
 } from '@/components/ui/core';
 import { Slider } from '@/components/ui/Slider';
 import { FONT, SPACING, type Palette, type ThemeMode } from "@/constants/theme";
@@ -32,7 +31,6 @@ function SettingsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors: C, mode, setMode } = useTheme();
-  const text = useMemo(() => makeText(C), [C]);
   const styles = useMemo(() => makeStyles(C), [C]);
   const { user, profile } = useAuth();
   const { state, actions } = useAppState();
@@ -53,6 +51,8 @@ function SettingsScreen() {
   }, []);
 
   useEffect(() => {
+    // One-time load of backup status (external system: local DB + Supabase).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadSync();
   }, [loadSync]);
 

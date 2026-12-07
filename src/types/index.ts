@@ -572,7 +572,9 @@ export interface AudioPrefs {
 }
 
 export const AUDIO_DEFAULTS: AudioPrefs = {
-  bgmEnabled: true,
+  // Background music starts OFF for new installs (calmer default). Stored
+  // preferences always win - this is only used when nothing was saved yet.
+  bgmEnabled: false,
   bgmVolume: 0.15,
   sfxEnabled: true,
   sfxVolume: 0.6,

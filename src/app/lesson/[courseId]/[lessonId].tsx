@@ -38,8 +38,6 @@ import {
 } from '@/features/learning/lessonEngine';
 import { checkAnswer } from '@/features/learning/answerValidation';
 import {
-  getModule,
-  getModuleLessons,
   isLessonCompleted,
 } from '@/features/learning/courseRegistry';
 import { useResolvedCourse } from '@/features/learning/customCourses';
@@ -530,8 +528,6 @@ export default function LessonScreen() {
   }
 
   const companion = state.selectedCompanion;
-  const module = getModule(course, lesson.moduleId);
-  const totalXpOfLesson = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
   const alreadyCompleted = isLessonCompleted(course, lesson.id, state.courses[course.id] ?? {
     completedLessonIds: [],
     testedOut: [],

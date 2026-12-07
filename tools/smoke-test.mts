@@ -122,8 +122,9 @@ const expected = [
 ];
 check('all 12 exercise types present', expected.every((t) => typeSet.has(t)));
 
-// 6. Catalog integrity
-check('catalog has 4 entries', (catalog as unknown[]).length === 4);
+// 6. Catalog integrity (planned placeholder entries were removed from the
+// shipped catalog; the registry mechanism stays ready for new courses)
+check('catalog has 2 entries', (catalog as unknown[]).length === 2);
 check('two courses available (python + csharp)', (catalog as { available: boolean }[]).filter((c) => c.available).length === 2);
 
 console.log('---------------------------------------------');

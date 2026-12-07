@@ -59,10 +59,10 @@ function metaFor(C: Palette, status: LearningPathNodeStatus): NodeMeta {
         icon: 'ribbon',
         iconColor: C.primary,
         label: 'Tested out',
-        subtitleOverride: 'Passed the Jump Ahead diagnostic - tap to review anytime',
+        subtitleOverride: 'Skipped ahead - tap to review anytime',
       };
     case 'mastered':
-      return { bg: C.successSoft, icon: 'star', iconColor: C.warning, label: 'Mastered' };
+      return { bg: C.successSoft, icon: 'star', iconColor: C.success, label: 'Done' };
   }
 }
 

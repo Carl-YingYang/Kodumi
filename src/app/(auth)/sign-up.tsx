@@ -20,10 +20,10 @@ const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 const PASSWORD_MESSAGE = 'Use at least 8 characters with a letter and a number.';
 
 /**
- * Player registration. Only safe display metadata is sent; the server always
- * assigns the Player role (never a client-provided role). Signing up never
+ * Learner registration. Only safe display metadata is sent; the server always
+ * assigns the Learner role (never a client-provided role). Signing up never
  * touches local progress - the offline profile stays intact and syncs once
- * the Player connects.
+ * the Learner connects.
  *
  * Email confirmations are disabled server-side, so a fresh sign-up returns a
  * session immediately and the "Account created" dialog is shown right away.
@@ -91,9 +91,9 @@ export default function SignUpScreen() {
         <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
         <NeoCard>
-          <Text style={styles.title}>Create Player account</Text>
+          <Text style={styles.title}>Create Learner account</Text>
           <Text style={styles.subtitle}>
-            A Player account connects you to Games. Your existing offline progress stays
+            An account connects you to classes and backs up your progress. Everything
             on this device and is never erased.
           </Text>
 
@@ -102,7 +102,7 @@ export default function SignUpScreen() {
             <NeoInput
               value={displayName}
               onChangeText={setDisplayName}
-              placeholder="How Game Masters will see you"
+              placeholder="How classmates and instructors see you"
               maxLength={40}
               autoCapitalize="words"
             />
@@ -183,12 +183,12 @@ export default function SignUpScreen() {
       <ConfirmDialog
         visible={doneVisible}
         title="Account created"
-        message="Welcome to Kodumi. You are signed in right away - you can now join Games with a Join Code from your Game Master."
+        message="Welcome to Kodumi. You are signed in right away - you can now join classes with an invite code."
         confirmLabel="Start connecting"
         cancelLabel="Close"
         onConfirm={() => {
           setDoneVisible(false);
-          router.dismissTo('/(tabs)/gamemaster');
+          router.dismissTo('/classes');
         }}
         onCancel={() => setDoneVisible(false)}
       />

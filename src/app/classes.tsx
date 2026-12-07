@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -230,6 +229,8 @@ export default function ClassesScreen() {
   }, [user]);
 
   useEffect(() => {
+    // One-time load of joined classes (external system: Supabase).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadGames();
   }, [loadGames]);
 
@@ -274,6 +275,7 @@ export default function ClassesScreen() {
   }, [user, debouncedDiscoverSearch]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadDiscover();
   }, [loadDiscover, discoverTick]);
 
@@ -336,6 +338,7 @@ export default function ClassesScreen() {
     // Auto-join from a deep link once the auth state has settled.
     if (!pendingLinkCode || loading) return;
     const linkCode = pendingLinkCode;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- consuming the queued deep-link code requires clearing it here
     setPendingLinkCode(null);
     void joinGame(linkCode);
     // eslint-disable-next-line react-hooks/exhaustive-deps

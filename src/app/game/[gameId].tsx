@@ -71,8 +71,8 @@ const GAME_STATUS_LABELS: Record<string, string> = {
 
 const TARGET_LABELS: Record<string, string> = {
   lesson: 'Lesson',
-  module_exam: 'Module exam',
-  course_exam: 'Course exam',
+  module_exam: 'Unit test',
+  course_exam: 'Final test',
 };
 
 function friendlyDate(iso: string | null): string {
@@ -112,7 +112,7 @@ export default function GameDetailScreen() {
       );
       const result = overviewData as { error: string | null } & GameOverview;
       if (overviewError || result.error) {
-        throw new Error('This Game is not available to your account.');
+        throw new Error('This class is not available to your account.');
       }
       setOverview(result);
 
@@ -151,7 +151,7 @@ export default function GameDetailScreen() {
       }
       setSubmissions(completed);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not load this Game.');
+      setError(err instanceof Error ? err.message : "Couldn't load this class.");
     } finally {
       setLoading(false);
     }
@@ -199,7 +199,7 @@ export default function GameDetailScreen() {
     }
   }
 
-  const headerTitle = overview?.name ?? 'Game';
+  const headerTitle = overview?.name ?? 'Class';
   const isArchived = overview?.status === 'archived';
 
   return (
@@ -211,7 +211,7 @@ export default function GameDetailScreen() {
 
       {loading ? (
         <NeoCard>
-          <Text style={styles.mutedText}>Loading Game...</Text>
+          <Text style={styles.mutedText}>Loading...</Text>
         </NeoCard>
       ) : null}
 
@@ -228,22 +228,20 @@ export default function GameDetailScreen() {
           {overview.status === 'archived' ? (
             <NeoCard bg={C.dangerSoft}>
               <Text style={styles.bannerText}>
-                This game is archived. Learning history stays on your device, but
-                quests no longer count.
+                This class is archived. Your history stays, but assignments no longer count.
               </Text>
             </NeoCard>
           ) : null}
           {overview.status === 'paused' ? (
             <NeoCard bg={C.primarySoft}>
               <Text style={styles.bannerText}>
-                This game is paused. You can keep learning — new players can&apos;t
-                join right now.
+                Joining is closed. You can keep learning - new learners can&apos;t join right now.
               </Text>
             </NeoCard>
           ) : null}
           {overview.status === 'draft' ? (
             <NeoCard bg={C.surfaceAlt}>
-              <Text style={styles.bannerText}>This game is still a draft.</Text>
+              <Text style={styles.bannerText}>This class is still a draft.</Text>
             </NeoCard>
           ) : null}
 
@@ -251,25 +249,25 @@ export default function GameDetailScreen() {
             <View style={styles.headerRow}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gameName}>{headerTitle}</Text>
-                <Text style={styles.gameOwner}>Game Master: {overview.owner_name}</Text>
+                <Text style={styles.gameOwner}>Instructor: {overview.owner_name}</Text>
               </View>
               <Chip label={GAME_STATUS_LABELS[overview.status] ?? overview.status} bg={C.surface} />
             </View>
             {overview.description ? <Text style={styles.gameDesc}>{overview.description}</Text> : null}
             <View style={styles.metaRow}>
               <Chip label={`Joined ${friendlyDate(joinedAt)}`} icon="calendar" bg={C.surface} />
-              <Chip label={`${assignments.length} quest${assignments.length === 1 ? '' : 's'}`} icon="flag" bg={C.surface} />
+              <Chip label={`${assignments.length} assignment${assignments.length === 1 ? '' : 's'}`} icon="flag" bg={C.surface} />
             </View>
           </NeoCard>
 
           {/* Courses */}
           <SectionTitle
-            title="Courses in this Game"
-            subtitle="What your Game Master set up for this world."
+            title="Courses in this class"
+            subtitle="Set up by your instructor."
           />
           {overview.courses.length === 0 && (overview.custom_courses ?? []).length === 0 ? (
             <NeoCard bg={C.surfaceAlt}>
-              <Text style={styles.emptyText}>No courses attached to this Game yet.</Text>
+              <Text style={styles.emptyText}>No courses in this class yet.</Text>
             </NeoCard>
           ) : (
             <>
@@ -311,7 +309,7 @@ export default function GameDetailScreen() {
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
                       <Text style={styles.courseMeta} numberOfLines={2}>
-                        {course.description || 'Custom course from your Game Master'}
+                        {course.description || 'From your class'}
                       </Text>
                       <Text style={styles.courseMeta}>
                         {course.language} - {course.difficulty} - {course.lesson_count} lesson
@@ -340,8 +338,8 @@ export default function GameDetailScreen() {
 
           {/* Assignments / quests */}
           <SectionTitle
-            title="Quests"
-            subtitle="Published assignments from your Game Master."
+            title="Assignments"
+            subtitle="Published by your instructor."
             right={<Chip label={`${submissions.size}/${assignments.length} done`} bg={submissions.size === assignments.length && assignments.length > 0 ? C.successSoft : C.warningSoft} />}
           />
           {assignments.length === 0 ? (
@@ -349,9 +347,9 @@ export default function GameDetailScreen() {
               <View style={styles.emptyIconRow}>
                 <Ionicons name="flag" size={24} color={C.textMuted} />
               </View>
-              <Text style={styles.emptyTitle}>No quests yet</Text>
+              <Text style={styles.emptyTitle}>No assignments yet</Text>
               <Text style={styles.emptyText}>
-                When your Game Master publishes a quest, it appears here with its
+                When your instructor publishes an assignment, it appears here with its
                 due date.
               </Text>
             </NeoCard>
@@ -360,7 +358,7 @@ export default function GameDetailScreen() {
               {isArchived ? (
                 <NeoCard bg={C.surfaceAlt}>
                   <Text style={styles.questClosedText}>
-                    Quests are closed — this Game is archived, so quests no longer count.
+                    Assignments are closed - this class is archived, so they no longer count.
                   </Text>
                 </NeoCard>
               ) : null}
@@ -394,7 +392,7 @@ export default function GameDetailScreen() {
                   </View>
                   {!completedAt ? (
                     <NeoButton
-                      label="Start quest"
+                      label="Start"
                       icon="play"
                       fullWidth
                       disabled={isArchived}
@@ -420,11 +418,11 @@ export default function GameDetailScreen() {
           {/* Leave game */}
           <NeoCard bg={C.dangerSoft}>
             <SectionTitle
-              title="Leave this Game"
-              subtitle="Your learning progress is never deleted - only the connection ends."
+              title="Leave this class"
+              subtitle="Your progress is never deleted - only the connection ends."
             />
             <NeoButton
-              label={leaving ? 'Leaving...' : 'Leave Game'}
+              label={leaving ? 'Leaving...' : 'Leave class'}
               icon="log-out"
               variant="coral"
               fullWidth
@@ -439,8 +437,8 @@ export default function GameDetailScreen() {
       <ConfirmDialog
         visible={leaveVisible}
         title={`Leave "${headerTitle}"?`}
-        message="This Game disappears from your list and its quests stop syncing. Your lessons, exams, XP and achievements stay untouched."
-        confirmLabel="Leave Game"
+        message="This class disappears from your list and its assignments stop syncing. Your lessons, tests, XP and achievements stay untouched."
+        confirmLabel="Leave class"
         cancelLabel="Stay connected"
         destructive
         onConfirm={() => {

@@ -71,16 +71,16 @@ interface JoinPublicResult {
 }
 
 const JOIN_PUBLIC_ERROR_MESSAGES: Record<string, string> = {
-  not_authenticated: 'Sign in with a Player account before joining a Game.',
-  not_found: 'That game no longer exists.',
-  is_owner: 'You own this game.',
-  not_public: 'This game is private — ask the Game Master for a join code.',
+  not_authenticated: 'Sign in first to join a class.',
+  not_found: 'That class no longer exists.',
+  is_owner: 'You own this class.',
+  not_public: 'This class is private. Ask the instructor for an invite code.',
   too_many_attempts: 'Too many join attempts. Wait a few minutes and try again.',
-  game_archived: 'This Game is archived and no longer accepts Players.',
-  game_not_open: 'This Game has not opened yet.',
-  game_paused: 'This Game is paused right now. Ask your Game Master to activate it.',
-  game_full: 'This Game is full - no open player slots left.',
-  already_joined: 'You are already a member of this Game.',
+  game_archived: 'This class is archived and no longer accepts learners.',
+  game_not_open: 'This class has not opened yet.',
+  game_paused: 'Joining is closed right now. Ask your instructor to reopen it.',
+  game_full: 'This class is full.',
+  already_joined: 'You are already in this class.',
   unknown: 'Could not connect right now. Try again later.',
 };
 
@@ -117,13 +117,13 @@ export default function DiscoverGameScreen() {
       return;
     }
     if (!user) {
-      setLoadError('Sign in with a Player account to preview this Game.');
+      setLoadError('Sign in to preview this class.');
       setNotAvailable(false);
       setLoading(false);
       return;
     }
     if (typeof gameId !== 'string' || gameId.length === 0) {
-      setLoadError('This Game link is invalid.');
+      setLoadError('This class link is invalid.');
       setNotAvailable(false);
       setLoading(false);
       return;
@@ -143,14 +143,14 @@ export default function DiscoverGameScreen() {
       if (result.error) {
         setLoadError(
           result.error === 'not_authenticated'
-            ? 'Sign in with a Player account to preview this Game.'
-            : 'Could not load this Game right now.',
+            ? 'Sign in to preview this class.'
+            : "Couldn't load this class right now.",
         );
         return;
       }
       setPreview(result);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Could not load this Game.');
+      setLoadError(err instanceof Error ? 'Couldn\'t load this class right now.' : 'Couldn\'t load this class right now.');
     } finally {
       setLoading(false);
     }
@@ -206,7 +206,7 @@ export default function DiscoverGameScreen() {
           <View style={styles.emptyIconRow}>
             <Ionicons name="eye-off" size={26} color={C.textMuted} />
           </View>
-          <Text style={styles.emptyTitle}>Game not available</Text>
+          <Text style={styles.emptyTitle}>Class not available</Text>
           <Text style={styles.emptyText}>
             This game is not available right now. It may be private, paused or archived.
           </Text>
@@ -247,15 +247,15 @@ export default function DiscoverGameScreen() {
           <NeoCard bg={C.successSoft}>
             <Text style={styles.pageTitle}>{preview.name}</Text>
             <Text style={styles.ownerText}>
-              Game Master: {preview.owner_name ?? 'Unknown'}
+              Instructor: {preview.owner_name ?? 'Unknown'}
             </Text>
             {preview.description ? <Text style={styles.descText}>{preview.description}</Text> : null}
             <View style={styles.metaRow}>
               <Chip
                 label={
                   preview.max_players !== null
-                    ? `${preview.member_count} of ${preview.max_players} players`
-                    : `${preview.member_count} players · Unlimited capacity`
+                    ? `${preview.member_count} of ${preview.max_players} learners`
+                    : `${preview.member_count} learners · No limit`
                 }
                 icon="people"
                 bg={C.surface}
@@ -269,9 +269,9 @@ export default function DiscoverGameScreen() {
             <NeoCard bg={C.successSoft}>
               <View style={styles.stateRow}>
                 <Ionicons name="checkmark-circle" size={24} color={C.text} />
-                <Text style={styles.stateTitle}>You&apos;re already in this game</Text>
+                <Text style={styles.stateTitle}>You&apos;re already in this class</Text>
                 <Text style={styles.stateText}>
-                  Courses and quests are waiting for you inside.
+                  Courses and assignments are waiting for you inside.
                 </Text>
                 <NeoButton
                   label="Open game"
@@ -290,7 +290,7 @@ export default function DiscoverGameScreen() {
                 <Ionicons name="star" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You own this game</Text>
                 <Text style={styles.stateText}>
-                  Manage players, courses and quests from the web dashboard.
+                  Manage courses and assignments from the web dashboard.
                 </Text>
                 <NeoButton
                   label="Open game"
@@ -320,14 +320,14 @@ export default function DiscoverGameScreen() {
             ) : (
               <NeoCard>
                 <NeoButton
-                  label={joining ? 'Joining...' : 'Join this game'}
+                  label={joining ? 'Joining...' : 'Join this class'}
                   icon="add-circle"
                   fullWidth
                   disabled={joining}
                   onPress={() => void joinGame()}
                 />
                 <Text style={styles.joinNote}>
-                  No join code needed - this Game is open to everyone.
+                  No invite code needed - this class is open to everyone.
                 </Text>
               </NeoCard>
             )
@@ -336,7 +336,7 @@ export default function DiscoverGameScreen() {
           {/* Courses */}
           <SectionTitle
             title="Courses in this game"
-            subtitle="What the Game Master prepared for this world."
+            subtitle="Set up by the instructor."
           />
           {(preview.courses ?? []).length === 0 && (preview.custom_courses ?? []).length === 0 ? (
             <NeoCard bg={C.surfaceAlt}>
@@ -378,7 +378,7 @@ export default function DiscoverGameScreen() {
           )}
 
           <Text style={styles.footnote}>
-            Preview only - join the game to open its courses and quests.
+            Preview only - join the class to open its courses and assignments.
           </Text>
         </>
       ) : null}
@@ -388,7 +388,7 @@ export default function DiscoverGameScreen() {
         title="Welcome!"
         message={
           welcomeName
-            ? `Welcome to "${welcomeName}"! Courses and quests in this Game are now yours to explore.`
+            ? `Welcome to "${welcomeName}"! Courses and assignments in this class are now yours to explore.`
             : ''
         }
         confirmLabel="Open Game"

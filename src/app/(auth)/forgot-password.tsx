@@ -94,7 +94,7 @@ export default function ForgotPasswordScreen() {
         )}
 
         <Text style={styles.footnote}>
-          Guests do not need this - everything on this device keeps working offline.
+          Guests do not need this - progress on this device keeps working.
         </Text>
       </ScrollView>
     </KeyboardAvoidingView>
