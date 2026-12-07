@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CourseStatusBadge } from '@/components/courses/CourseTile';
@@ -25,10 +24,10 @@ export function JoinedCourseCard({ course, progress, onPress }: JoinedCourseCard
   const completed = progress ? progress.percent >= 100 : false;
 
   return (
-    <NeoCard bg={isCustom ? C.lavender : C.mint} style={styles.card}>
+    <Card bg={isCustom ? C.primarySoft : C.successSoft} style={styles.card}>
       <View style={styles.top}>
-        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name={isCustom ? 'sparkles' : 'library'} size={24} color={C.navy} />
+        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
+          <Ionicons name={isCustom ? 'sparkles' : 'library'} size={24} color={C.text} />
         </View>
         <View style={styles.info}>
           <View style={styles.titleRow}>
@@ -37,7 +36,7 @@ export function JoinedCourseCard({ course, progress, onPress }: JoinedCourseCard
             </Text>
           </View>
           <View style={styles.badgeRow}>
-            <View style={[styles.gameBadge, { backgroundColor: C.surface, borderColor: C.outline }]}>
+            <View style={[styles.gameBadge, { backgroundColor: C.surface, borderColor: C.border }]}>
               <Ionicons name="game-controller" size={11} color={C.textMuted} />
               <Text style={styles.gameBadgeText} numberOfLines={1}>
                 {course.gameName}
@@ -63,14 +62,14 @@ export function JoinedCourseCard({ course, progress, onPress }: JoinedCourseCard
           ) : null}
         </View>
       </View>
-      <NeoButton
+      <Button
         label={completed ? 'Review course' : progress ? 'Continue course' : 'View course'}
         icon={completed ? 'eye' : progress ? 'play' : 'arrow-forward'}
         fullWidth
         size="lg"
         onPress={onPress}
       />
-    </NeoCard>
+    </Card>
   );
 }
 
@@ -87,7 +86,7 @@ const makeStyles = (C: Palette) =>
       width: 50,
       height: 50,
       borderRadius: 16,
-      borderWidth: 2.5,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -101,10 +100,10 @@ const makeStyles = (C: Palette) =>
       alignItems: 'flex-start',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 17,
       lineHeight: 23,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -134,7 +133,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 12.5,
       lineHeight: 17,
-      color: C.navy,
+      color: C.text,
       opacity: 0.8,
     },
     meta: {
@@ -151,6 +150,6 @@ const makeStyles = (C: Palette) =>
     progressLabel: {
       fontFamily: FONT.bold,
       fontSize: 11.5,
-      color: C.navy,
+      color: C.text,
     },
   });

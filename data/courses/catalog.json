@@ -3,8 +3,9 @@
     "id": "python-foundations",
     "title": "Python Foundations",
     "language": "python",
+    "category": "Technology",
     "difficulty": "beginner",
-    "description": "Start coding in Python: read real code, trace it, build it and fix it across 15 lessons and 3 modules.",
+    "description": "Read, trace and write Python step by step across 15 bite-size lessons.",
     "available": true,
     "accent": "blue",
     "icon": "logo-python"
@@ -13,32 +14,11 @@
     "id": "csharp-foundations",
     "title": "C# Foundations",
     "language": "csharp",
+    "category": "Technology",
     "difficulty": "beginner",
-    "description": "Meet the language behind games and apps. Print, trace, variables, conditions, loops and methods - the Kodumi way across 15 lessons and 3 modules.",
+    "description": "Meet the language behind games and apps, from first steps to methods.",
     "available": true,
-    "accent": "lavender",
+    "accent": "teal",
     "icon": "terminal"
-  },
-  {
-    "id": "javascript-basics",
-    "title": "JavaScript Basics",
-    "language": "javascript",
-    "difficulty": "beginner",
-    "description": "Make web pages come alive. Print, react to clicks and build tiny interactive programs.",
-    "available": false,
-    "accent": "mint",
-    "icon": "logo-javascript",
-    "statusNote": "Coming soon"
-  },
-  {
-    "id": "sql-fundamentals",
-    "title": "SQL Fundamentals",
-    "language": "sql",
-    "difficulty": "beginner",
-    "description": "Ask databases questions with SELECT, filter with WHERE and organize data like a pro.",
-    "available": false,
-    "accent": "coral",
-    "icon": "server",
-    "statusNote": "Planned"
   }
 ]

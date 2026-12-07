@@ -1,75 +1,86 @@
 /*
- * Kodumi Game Master Dashboard - design system.
+ * Kodumi for Instructors - design system.
  *
- * Tokens are copied 1:1 from the Student Mobile App
- * (src/constants/theme.ts): neo-brutalism + cute fantasy pixel art.
- *   - 2.5px ink outlines, hard offset shadows with zero blur
- *   - Nunito (400/600/700/800) + JetBrains Mono (400/700)
- *   - pastel accent surfaces (blue / lavender / mint / yellow / coral)
- *   - pressed state = translate down + reduced shadow
- * The dark palette is the app's "midnight indigo" set.
+ * Tokens are shared 1:1 with the mobile app (src/constants/theme.ts):
+ * clean, calm, subject-neutral. Light mode: paper surfaces, hairline
+ * borders, one blue accent. Dark mode: neutral charcoal, same accent,
+ * no colored tints, no glow. Legacy variable names (--ink, --outline,
+ * --accent-blue, --mint...) are kept as aliases so existing styles and
+ * pages keep working; prefer the canonical names below in new code.
  */
 
 :root {
   color-scheme: light;
 
-  /* Student App LIGHT_COLORS */
-  --background: #f4f8ff;
+  /* Canonical tokens (mobile theme.ts LIGHT_COLORS) */
+  --bg: #f6f7f9;
   --surface: #ffffff;
-  --primary: #4263eb;
-  --primary-pressed: #3451d1;
-  --accent-blue: #e7f0ff;
-  --ink: #273451;
-  --outline: #273451;
-  --shadow-color: #c2d2f2;
-  --lavender: #e5dcff;
-  --mint: #ddf2d5;
-  --yellow: #ffe9b5;
-  --coral: #ffe0dc;
-  --on-fill: #ffffff;
-  --text-muted: #4f5b82;
-  --text-faint: #6e7aa2;
-  --success: #25693a;
-  --danger: #b03f3f;
-  --gold: #e8960f;
-  --disabled-bg: #e3e9f7;
-  --locked-bg: #eaeffa;
-  --code-bg: #e7f0ff;
+  --surface-alt: #eef0f4;
+  --border: #e1e4ea;
+  --text: #14181f;
+  --text-muted: #4b5565;
+  --text-faint: #6b7587;
+  --primary: #2d5bff;
+  --primary-pressed: #2349d6;
+  --on-primary: #ffffff;
+  --primary-soft: #e8eeff;
+  --success: #1f8a4c;
+  --success-soft: #e3f5ea;
+  --warning: #b7791f;
+  --warning-soft: #fff3db;
+  --danger: #c93b3b;
+  --danger-soft: #fde8e8;
+  --code-bg: #f0f2f6;
 
-  --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  /* Legacy aliases (used across existing styles) */
+  --background: var(--bg);
+  --accent-blue: var(--primary-soft);
+  --ink: var(--text);
+  --outline: var(--border);
+  --lavender: var(--primary-soft);
+  --mint: var(--success-soft);
+  --yellow: var(--warning-soft);
+  --coral: var(--danger-soft);
+  --on-fill: var(--on-primary);
+  --gold: var(--warning);
+  --disabled-bg: var(--surface-alt);
+  --locked-bg: var(--surface-alt);
 
-  /* Hard offset shadow, mirroring the app's neoShadow() helper. */
-  --neo-shadow-2: 2px 2px 0 var(--shadow-color);
-  --neo-shadow-3: 3px 3px 0 var(--shadow-color);
-  --neo-shadow-4: 4px 4px 0 var(--shadow-color);
+  /* System font stack - no web font download. */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', 'SF Mono', monospace;
+
+  /* Soft, subtle shadow - light mode only (transparent in dark). */
+  --shadow-color: rgba(15, 17, 21, 0.08);
+  --neo-shadow-2: 0 1px 2px var(--shadow-color);
+  --neo-shadow-3: 0 1px 3px var(--shadow-color);
+  --neo-shadow-4: 0 2px 6px var(--shadow-color);
 }
 
-/* Student App DARK_COLORS ("midnight indigo") */
+/* Dark: neutral charcoal, one blue accent, no colored tints, no shadow. */
 [data-theme='dark'] {
   color-scheme: dark;
 
-  --background: #0b1020;
-  --surface: #141b30;
-  --primary: #7c98ff;
-  --primary-pressed: #6683f0;
-  --accent-blue: #1e2b55;
-  --ink: #eaf0ff;
-  --outline: #5a6aa3;
-  --shadow-color: #243068;
-  --lavender: #2e2a5e;
-  --mint: #123d33;
-  --yellow: #4a3a0e;
-  --coral: #4d2230;
-  --on-fill: #0b1020;
-  --text-muted: #a3b0d6;
-  --text-faint: #7c8ab8;
-  --success: #6edb98;
-  --danger: #ff8f8f;
-  --gold: #ffc85c;
-  --disabled-bg: #1b2442;
-  --locked-bg: #18203a;
-  --code-bg: #080c18;
+  --bg: #0f1115;
+  --surface: #171a20;
+  --surface-alt: #1e222a;
+  --border: #2b303b;
+  --text: #e9ecf1;
+  --text-muted: #a0a8b8;
+  --text-faint: #7a8294;
+  --primary: #6c93ff;
+  --primary-pressed: #5a82f2;
+  --on-primary: #0b0f1a;
+  --primary-soft: #1b2745;
+  --success: #4cc38a;
+  --success-soft: #142a20;
+  --warning: #e3b04b;
+  --warning-soft: #2b2412;
+  --danger: #f07a7a;
+  --danger-soft: #2e1a1b;
+  --code-bg: #0b0d11;
+
+  --shadow-color: transparent;
 }
 
 * {
@@ -87,7 +98,7 @@ body {
   background: var(--background);
   color: var(--ink);
   line-height: 1.5;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 h1,
@@ -104,8 +115,8 @@ a {
 code {
   font-family: var(--font-mono);
   background: var(--code-bg);
-  border: 2px solid var(--outline);
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
   padding: 0.05rem 0.35rem;
   font-size: 0.85em;
 }
@@ -120,8 +131,9 @@ img {
 }
 
 :focus-visible {
-  outline: 3px solid var(--primary);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* Pixel-art companions must stay crisp. */
@@ -150,7 +162,7 @@ img {
   gap: 16px;
   padding: 12px 20px;
   background: var(--surface);
-  border-bottom: 2.5px solid var(--outline);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 30;
@@ -167,13 +179,13 @@ img {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   background: var(--primary);
   color: var(--on-fill);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 19px;
   box-shadow: var(--neo-shadow-3);
   flex-shrink: 0;
@@ -184,7 +196,7 @@ img {
 }
 
 .brand-name {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 19px;
   letter-spacing: 0.3px;
   color: var(--ink);
@@ -212,7 +224,7 @@ img {
   gap: 8px;
   padding: 8px 14px;
   min-height: 44px;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   border-radius: 10px;
   text-decoration: none;
   color: var(--text-muted);
@@ -250,17 +262,28 @@ img {
 }
 
 .icon-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  border: 2.5px solid var(--outline);
-  background: var(--surface);
-  color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
   cursor: pointer;
-  transition: background-color 120ms ease, transform 120ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--surface-alt);
+  color: var(--text);
 }
 
 .icon-btn:hover {
@@ -277,16 +300,6 @@ img {
   max-width: 1120px;
   margin: 0 auto;
   padding: 24px 20px 48px;
-}
-
-.footer {
-  margin-top: auto;
-  padding: 14px 20px;
-  border-top: 2.5px solid var(--outline);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 12.5px;
 }
 
 .stack {
@@ -306,37 +319,42 @@ img {
 /* --------------------------------------------------------------------------- */
 .neo-card {
   background: var(--surface);
-  border: 2.5px solid var(--outline);
-  border-radius: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 20px;
   box-shadow: var(--neo-shadow-4);
 }
 
+[data-theme='dark'] .neo-card {
+  box-shadow: none;
+}
+
+/* Accent surfaces are state tints only (never decoration). */
 .accent-blue {
-  background: var(--accent-blue);
+  background: var(--primary-soft);
 }
 
 .accent-lavender {
-  background: var(--lavender);
+  background: var(--primary-soft);
 }
 
 .accent-mint {
-  background: var(--mint);
+  background: var(--success-soft);
 }
 
 .accent-yellow {
-  background: var(--yellow);
+  background: var(--warning-soft);
 }
 
 .accent-coral {
-  background: var(--coral);
+  background: var(--danger-soft);
 }
 
 /* --------------------------------------------------------------------------- */
 /* Typography */
 /* --------------------------------------------------------------------------- */
 .kicker {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
   color: var(--primary);
   text-transform: uppercase;
@@ -352,7 +370,7 @@ img {
 }
 
 .page-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 26px;
   color: var(--ink);
 }
@@ -377,7 +395,7 @@ img {
 }
 
 .section-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
   color: var(--ink);
 }
@@ -416,7 +434,7 @@ img {
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--accent-blue);
   color: var(--ink);
@@ -438,7 +456,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 2px 9px;
   background: var(--mint);
@@ -459,7 +477,7 @@ img {
   justify-content: center;
   min-width: 46px;
   padding: 5px 9px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 10px;
   font-weight: 700;
   font-size: 11px;
@@ -470,7 +488,7 @@ img {
   font-family: var(--font-mono);
   font-size: 12px;
   background: var(--code-bg);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 2px 8px;
   word-break: break-all;
@@ -486,36 +504,32 @@ img {
   gap: 8px;
   min-height: 44px;
   padding: 10px 20px;
-  border: 2.5px solid var(--outline);
-  border-radius: 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   font-family: var(--font-body);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 15px;
-  letter-spacing: 0.2px;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
   color: var(--ink);
   background: var(--surface);
-  box-shadow: var(--neo-shadow-4);
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: var(--neo-shadow-2);
+  transform: translateY(1px);
 }
 
 .btn:disabled {
   background: var(--disabled-bg);
   color: var(--text-faint);
-  box-shadow: none;
   cursor: not-allowed;
 }
 
 .btn-primary {
   background: var(--primary);
-  color: var(--on-fill);
+  color: var(--on-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -523,24 +537,39 @@ img {
 }
 
 .btn-secondary {
-  background: var(--accent-blue);
-  color: var(--ink);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-alt);
 }
 
 .btn-ghost {
-  background: var(--surface);
-  color: var(--ink);
+  background: transparent;
+  color: var(--primary);
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: var(--accent-blue);
+  background: var(--primary-soft);
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-soft);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: var(--on-primary);
 }
 
 .btn-sm {
   min-height: 36px;
   padding: 6px 14px;
   font-size: 13px;
-  box-shadow: var(--neo-shadow-3);
 }
 
 .btn-block {
@@ -568,7 +597,7 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   background: var(--surface);
   display: inline-flex;
   align-items: center;
@@ -592,7 +621,7 @@ img {
 }
 
 .stat-value {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 26px;
   color: var(--ink);
   line-height: 1.1;
@@ -609,7 +638,7 @@ img {
 /* --------------------------------------------------------------------------- */
 .progress {
   background: var(--accent-blue);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 999px;
   overflow: hidden;
   width: 100%;
@@ -655,7 +684,7 @@ img {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
 }
@@ -674,7 +703,7 @@ img {
 }
 
 .detail-value {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14.5px;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -687,10 +716,10 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   background: var(--accent-blue);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 700;
   border-radius: 14px;
   flex-shrink: 0;
 }
@@ -779,7 +808,7 @@ tbody tr:hover {
   .table-cards tbody tr {
     display: block;
     background: var(--surface);
-    border: 2px solid var(--outline);
+    border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: var(--neo-shadow-3);
     padding: 4px 8px;
@@ -948,7 +977,7 @@ tbody tr:hover {
 }
 
 .activity-value {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   color: var(--primary);
 }
@@ -980,7 +1009,7 @@ input {
   font-size: 15px;
   color: var(--ink);
   background: var(--surface);
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 11px 14px;
   min-height: 44px;
@@ -1001,7 +1030,7 @@ input::placeholder {
   gap: 10px;
   flex-wrap: wrap;
   background: var(--coral);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px 14px;
   color: var(--danger);
@@ -1022,7 +1051,7 @@ input::placeholder {
   align-items: center;
   gap: 12px;
   background: var(--locked-bg);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 14px 16px;
 }
@@ -1038,7 +1067,7 @@ input::placeholder {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
   display: inline-flex;
@@ -1090,6 +1119,32 @@ input::placeholder {
   }
 }
 
+/* Full-page placeholder shown while a lazily loaded route chunk arrives. */
+.page-skeleton {
+  width: 100%;
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.page-skeleton-bar {
+  height: 16px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-skeleton-bar {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
 /* --------------------------------------------------------------------------- */
 /* Login screen */
 /* --------------------------------------------------------------------------- */
@@ -1102,66 +1157,6 @@ input::placeholder {
   background: var(--background);
 }
 
-.login-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  width: 100%;
-  max-width: 900px;
-  align-items: stretch;
-}
-
-.login-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  text-align: center;
-}
-
-.login-title {
-  font-weight: 800;
-  font-size: 24px;
-  color: var(--ink);
-}
-
-.login-copy {
-  font-weight: 600;
-  font-size: 13.5px;
-  color: var(--text-muted);
-  max-width: 320px;
-}
-
-.speech-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: -6px;
-}
-
-.speech-bubble {
-  background: var(--surface);
-  border: 2.5px solid var(--outline);
-  border-radius: 14px;
-  padding: 10px 16px;
-  font-weight: 700;
-  font-size: 13.5px;
-  color: var(--ink);
-  max-width: 92%;
-  box-shadow: var(--neo-shadow-3);
-}
-
-.speech-tail {
-  width: 12px;
-  height: 12px;
-  border-right: 2.5px solid var(--outline);
-  border-bottom: 2.5px solid var(--outline);
-  background: var(--surface);
-  transform: rotate(45deg);
-  margin-top: -8px;
-}
-
 .login-card {
   display: flex;
   flex-direction: column;
@@ -1169,7 +1164,7 @@ input::placeholder {
 }
 
 .login-card h1 {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 22px;
   color: var(--ink);
 }
@@ -1202,7 +1197,7 @@ input::placeholder {
 }
 
 .notice-card h1 {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 24px;
   color: var(--ink);
 }
@@ -1238,7 +1233,7 @@ input::placeholder {
   width: 56px;
   height: 56px;
   border-radius: 18px;
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
   display: flex;
@@ -1256,7 +1251,7 @@ input::placeholder {
 }
 
 .course-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
   color: var(--ink);
 }
@@ -1275,7 +1270,7 @@ input::placeholder {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--locked-bg);
   padding: 10px;
@@ -1301,7 +1296,7 @@ input::placeholder {
   gap: 6px;
   padding: 12px 8px;
   min-height: 44px;
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
@@ -1339,13 +1334,13 @@ input::placeholder {
 .hotspot-rank {
   width: 30px;
   height: 30px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   color: var(--ink);
   flex-shrink: 0;
@@ -1360,7 +1355,7 @@ input::placeholder {
 }
 
 .hotspot-count {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   color: var(--danger);
   white-space: nowrap;
@@ -1392,8 +1387,9 @@ input::placeholder {
     bottom: 0;
     z-index: 40;
     background: var(--surface);
-    border-top: 2.5px solid var(--outline);
+    border-top: 1px solid var(--border);
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    gap: 4px;
   }
 
   .nav-link {
@@ -1402,21 +1398,14 @@ input::placeholder {
     justify-content: center;
     gap: 2px;
     min-height: 52px;
+    min-width: 0;
     padding: 6px 4px;
     font-size: 11px;
   }
 
+  /* Reserve room above the fixed bottom tab bar (there is no footer). */
   .content {
-    padding: 16px 14px 32px;
-  }
-
-  .footer {
-    margin-bottom: 0;
-    padding-bottom: calc(14px + 76px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .login-layout {
-    grid-template-columns: 1fr;
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom, 0px));
   }
 
   .page-title {
@@ -1458,7 +1447,7 @@ textarea {
   font-size: 15px;
   color: var(--ink);
   background: var(--surface);
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 11px 14px;
   min-height: 44px;
@@ -1503,7 +1492,7 @@ textarea:focus {
   gap: 6px;
   min-height: 36px;
   padding: 6px 14px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text-muted);
@@ -1639,12 +1628,12 @@ textarea:focus {
 
 .tab-btn {
   flex-shrink: 0;
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   color: var(--text-muted);
   font-family: var(--font-body);
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13.5px;
   padding: 10px 16px;
   min-height: 44px;
@@ -1678,7 +1667,7 @@ textarea:focus {
   font-weight: 700;
   letter-spacing: 0.14em;
   background: var(--code-bg);
-  border: 2.5px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 18px 24px;
   box-shadow: var(--neo-shadow-4);
@@ -1734,7 +1723,7 @@ textarea:focus {
 
 /* Assignment + generic row cards */
 .row-card {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   padding: 14px;
@@ -1752,7 +1741,7 @@ textarea:focus {
 }
 
 .assignment-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 15.5px;
   color: var(--ink);
   min-width: 0;
@@ -1828,7 +1817,7 @@ textarea:focus {
   flex-wrap: wrap;
   width: 100%;
   background: var(--coral);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
   font-weight: 600;
@@ -1879,7 +1868,7 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   padding: 10px 12px;
@@ -1911,7 +1900,7 @@ textarea:focus {
   gap: 10px;
   flex-wrap: wrap;
   background: var(--mint);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px 14px;
   color: var(--success);
@@ -1928,6 +1917,29 @@ textarea:focus {
 .auth-card {
   width: 100%;
   max-width: 470px;
+}
+
+/* Plain text-styled button used for quiet links (e.g. the upgrade screen). */
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.link-btn:disabled {
+  color: var(--text-faint);
+  text-decoration: none;
+  cursor: default;
 }
 
 .login-links {
@@ -1959,7 +1971,7 @@ textarea:focus {
 }
 
 .game-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 18px;
   color: var(--ink);
   min-width: 0;
@@ -1975,7 +1987,7 @@ textarea:focus {
 }
 
 .danger-zone {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--coral);
   padding: 14px;
@@ -2032,7 +2044,7 @@ textarea:focus {
 }
 
 .builder-actions {
-  border-top: 2px solid var(--outline);
+  border-top: 2px solid var(--border);
   padding-top: 12px;
   margin-top: 12px;
 }
@@ -2044,7 +2056,7 @@ textarea:focus {
 }
 
 .builder-fieldset {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
   background: var(--surface);
@@ -2055,17 +2067,17 @@ textarea:focus {
 }
 
 .builder-fieldset legend {
-  font-weight: 800;
+  font-weight: 700;
   padding: 0 8px;
   background: var(--surface);
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 10px;
   box-shadow: var(--neo-shadow-2);
 }
 
 .builder-fieldset h4 {
   margin: 6px 0 2px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .builder-section-head {
@@ -2080,7 +2092,7 @@ textarea:focus {
 .builder-section-head h3,
 .builder-section-head h4 {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .builder-row-actions {
@@ -2090,7 +2102,7 @@ textarea:focus {
 }
 
 .builder-lesson {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg, var(--surface));
   padding: 8px;
@@ -2111,7 +2123,7 @@ textarea:focus {
   gap: 6px;
   border: none;
   background: none;
-  font-weight: 800;
+  font-weight: 700;
   font-family: inherit;
   cursor: pointer;
   padding: 6px 2px;
@@ -2129,7 +2141,7 @@ textarea:focus {
 }
 
 .builder-question {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px;
   margin-top: 10px;
@@ -2176,7 +2188,7 @@ textarea:focus {
   font-size: 12.5px;
   line-height: 1.5;
   padding: 12px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   resize: vertical;
@@ -2199,11 +2211,11 @@ textarea:focus {
 
 .builder-preview h3 {
   margin: 0;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .builder-preview-module {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
   background: var(--surface);
@@ -2211,7 +2223,7 @@ textarea:focus {
 
 .builder-preview-module h4 {
   margin: 0 0 6px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .builder-preview-module ol {
@@ -2255,11 +2267,11 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   padding: 10px 14px;
-  font-weight: 800;
+  font-weight: 700;
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
@@ -2284,7 +2296,7 @@ textarea:focus {
   justify-content: center;
   width: 22px;
   height: 22px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--bg, var(--surface));
   font-size: 12px;
@@ -2351,7 +2363,7 @@ textarea:focus {
 }
 
 .course-group {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   overflow: hidden;
@@ -2368,7 +2380,7 @@ textarea:focus {
   background: var(--locked-bg);
   color: var(--ink);
   font-family: inherit;
-  font-weight: 800;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
   transition: background-color 120ms ease;
@@ -2381,7 +2393,7 @@ textarea:focus {
 .course-group-icon {
   width: 30px;
   height: 30px;
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
@@ -2392,7 +2404,7 @@ textarea:focus {
 }
 
 .course-group-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14px;
   color: var(--ink);
   min-width: 0;
@@ -2411,12 +2423,12 @@ textarea:focus {
 
 .course-group-body {
   padding: 12px;
-  border-top: 2px solid var(--outline);
+  border-top: 2px solid var(--border);
 }
 
 /* Course management zones (GameDetailPage CoursesTab): attached vs addable */
 .course-zone {
-  border: 2px solid var(--outline);
+  border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   padding: 14px;
@@ -2437,7 +2449,7 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 14.5px;
   color: var(--ink);
   margin: 0;
@@ -2462,7 +2474,7 @@ textarea:focus {
 }
 
 .selected-summary-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 13px;
   color: var(--ink);
   margin: 0;
@@ -2486,5 +2498,420 @@ textarea:focus {
 
   .course-group-body {
     padding: 10px;
+  }
+}
+
+/* =========================================================================== */
+/* Home + Classes additions (Task 4-b): skeletons, checklist, list rows,        */
+/* collapsed "More options", class card grid.                                   */
+/* =========================================================================== */
+
+/* Loading placeholders (reuses the existing skeleton-pulse keyframes) */
+.skeleton-bar {
+  height: 14px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.skeleton-tile {
+  min-height: 104px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar,
+  .skeleton-tile {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Class card grid (Home "Your classes" + Classes page) */
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.class-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.class-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.class-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--primary-soft);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.class-card-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.class-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* "Needs attention" one-line rows (icon + text + action) */
+.list-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.list-row:first-child {
+  border-top: none;
+}
+
+.list-row-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--warning);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.list-row-text {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+/* First-run checklist (Home, 0 classes) */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.checklist-row:first-child {
+  border-top: none;
+}
+
+.checklist-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checklist-row.done .checklist-badge {
+  background: var(--success-soft);
+  border-color: transparent;
+  color: var(--success);
+}
+
+.checklist-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.checklist-step {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.checklist-hint {
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.checklist-action {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* Collapsed "More options" (CreateGamePage) */
+.more-options {
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.more-options summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-muted);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.more-options summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-options summary::before {
+  content: '+';
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.more-options[open] summary::before {
+  content: '\2212';
+}
+
+.more-options[open] summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.more-options-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================================== */
+/* Courses page additions (Task 4-d): segmented course tabs and the shared      */
+/* "Add to class" modal. The builder JSON textarea stays unchanged.             */
+/* =========================================================================== */
+
+/* Segmented tab control (CoursesPage: Library | Your courses) */
+.course-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 3px;
+  gap: 3px;
+}
+
+.course-tabs button {
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  padding: 9px 16px;
+  min-height: 40px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.course-tabs button:hover {
+  background: var(--accent-blue);
+  color: var(--ink);
+}
+
+.course-tabs button.active {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-3);
+}
+
+/* Shared "Add to class" modal body (Library + Your courses tabs) */
+.add-to-class-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .course-tabs {
+    width: 100%;
+  }
+
+  .course-tabs button {
+    flex: 1;
+  }
+}
+
+/* ===========================================================================
+   Class detail page (GameDetailPage) additions: invite code card,
+   segmented status buttons, attention dot, cascading pickers, and the
+   new-assignment sheet sizing.
+   =========================================================================== */
+
+/* Big invite code card (Overview tab) */
+.invite-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px 16px 8px;
+}
+
+.invite-code {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 22px;
+  box-shadow: var(--neo-shadow-4);
+  color: var(--ink);
+  word-break: break-all;
+  max-width: 100%;
+}
+
+/* Segmented status buttons (Open / Close joining / Archive) */
+.seg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg-btn {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.seg-btn:hover:not(:disabled) {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+.seg-btn.current {
+  background: var(--primary);
+  color: var(--on-fill);
+  box-shadow: var(--neo-shadow-3);
+  cursor: default;
+}
+
+.seg-btn:disabled:not(.current) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Attention dot for learners inactive 7+ days (always paired with a title
+   and an aria-label so it never relies on color alone). */
+.attention-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex-shrink: 0;
+}
+
+.last-active-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Cascading Unit -> Target selects (New assignment): one column on phones,
+   two side-by-side selects from tablet widths up. */
+.cascade-selects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 641px) {
+  .cascade-selects {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Due-date preset buttons inside the New assignment sheet */
+.due-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+/* New assignment sheet: a little wider than the default modal on desktop */
+@media (min-width: 641px) {
+  .modal-card:has(.assignment-sheet) {
+    max-width: 720px;
   }
 }

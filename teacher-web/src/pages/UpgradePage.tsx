@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpCircle as UpgradeIcon, LogOut, Sparkles } from 'lucide-react';
+import { ArrowUpCircle as UpgradeIcon, Sparkles } from 'lucide-react';
 import { describeError, upgradeToGameMaster } from '../lib/api';
 import { getSupabase } from '../lib/supabase';
 
 type Props = {
   /**
-   * Called after a successful upgrade (or when the account turns out to be a
-   * Game Master already) so the App-level gate can re-run its role check.
+   * Called after a successful upgrade (or when the account turns out to be an
+   * instructor already) so the App-level gate can re-run its role check.
    */
   onUpgraded: () => void;
 };
@@ -39,18 +39,18 @@ function Spinner({ size = 16 }: { size?: number }) {
 type Identity = { email: string; displayName: string | null };
 
 /**
- * Player -> Game Master upgrade screen. Shown full-screen (without the
+ * Learner -> instructor upgrade screen. Shown full-screen (without the
  * dashboard shell) when a session exists but the profile role is not the
- * trusted Game Master role - i.e. a Player account from the mobile app signed
- * in on the web. Upgrading keeps the SAME account: same login, all learning
- * progress and game memberships preserved, no new account needed.
+ * trusted instructor role - i.e. a learner account from the mobile app
+ * signed in on the web. Upgrading keeps the SAME account: same login, all
+ * learning progress and game memberships preserved, no new account needed.
  */
 export default function UpgradePage({ onUpgraded }: Props) {
   const [identity, setIdentity] = useState<Identity | null>(null);
   const [identityLoaded, setIdentityLoaded] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [alreadyGameMaster, setAlreadyGameMaster] = useState(false);
+  const [alreadyInstructor, setAlreadyInstructor] = useState(false);
   const mounted = useRef(true);
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export default function UpgradePage({ onUpgraded }: Props) {
       if (!mounted.current) return;
       if (result.status === 'already_game_master') {
         // Show the success info, then let the gate take over.
-        setAlreadyGameMaster(true);
+        setAlreadyInstructor(true);
         window.setTimeout(() => {
           if (mounted.current) onUpgraded();
         }, 1500);
@@ -123,14 +123,10 @@ export default function UpgradePage({ onUpgraded }: Props) {
     <main className="login-shell">
       <section className="neo-card login-card auth-card" aria-labelledby="upgrade-heading">
         <img src="/companions/orbit.png" alt="" className="mascot mascot-sm" />
-        <p className="kicker" style={{ marginTop: 10 }}>Kodumi</p>
-        <h1 id="upgrade-heading">Upgrade to Game Master</h1>
+        <p className="kicker" style={{ marginTop: 10 }}>Account</p>
+        <h1 id="upgrade-heading">Kodumi for Instructors</h1>
         <p className="muted" style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>
-          This is a Player account from the Kodumi mobile app. Upgrading turns
-          <strong> this account </strong>
-          into a Game Master: you keep the same login, and all your learning progress and
-          game memberships stay exactly as they are - no new account needed. After
-          upgrading you can create Games, assign Courses and monitor progress right here.
+          This is a learner account from the Kodumi mobile app.
         </p>
 
         {identityLoaded && identity ? (
@@ -140,11 +136,11 @@ export default function UpgradePage({ onUpgraded }: Props) {
           </p>
         ) : null}
 
-        {alreadyGameMaster ? (
+        {alreadyInstructor ? (
           <div className="success-box" role="status" aria-live="polite" style={{ marginTop: 12 }}>
             <Sparkles size={16} aria-hidden="true" />
             <span className="success-text">
-              This account is already a Game Master. Taking you to the dashboard...
+              This account is already set up as an instructor. Taking you to the dashboard...
             </span>
           </div>
         ) : null}
@@ -160,25 +156,20 @@ export default function UpgradePage({ onUpgraded }: Props) {
           className="btn btn-primary btn-block"
           style={{ marginTop: 16 }}
           onClick={onUpgradeClick}
-          disabled={busy || alreadyGameMaster}
+          disabled={busy || alreadyInstructor}
         >
           {busy ? <Spinner /> : <UpgradeIcon size={16} aria-hidden="true" />}
-          {busy ? 'Upgrading...' : 'Upgrade to Game Master'}
+          {busy ? 'Upgrading...' : 'Use this account as an instructor'}
         </button>
         <button
           type="button"
-          className="btn btn-secondary btn-block"
-          style={{ marginTop: 10 }}
+          className="link-btn"
+          style={{ marginTop: 14, alignSelf: 'flex-start' }}
           onClick={onSignOutClick}
           disabled={busy}
         >
-          <LogOut size={16} aria-hidden="true" />
-          Sign out
+          Sign out and use the mobile app to keep learning.
         </button>
-        <p className="login-note">
-          Landed here by mistake? Sign out and use the Kodumi mobile app to keep playing as
-          a Player.
-        </p>
       </section>
     </main>
   );

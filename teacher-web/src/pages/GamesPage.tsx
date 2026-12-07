@@ -1,238 +1,201 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Gamepad2, Plus, Search, Users } from 'lucide-react';
+
 import {
-  BookOpen,
-  EyeOff,
-  Gamepad2,
-  Globe,
-  Plus,
-  RefreshCw,
-  Search,
-  Users,
-} from 'lucide-react';
-import {
+  cached,
   describeError,
   fetchActiveMembersByGame,
-  listGameCoursesBulk,
-  listGames,
-  GAME_STATUS_LABELS,
+  listGameSummaries,
 } from '../lib/api';
-import { Chip, EmptyState, ErrorState, LoadingState, NeoCard, PageHeader } from '../components/ui';
-import { formatDate } from '../theme';
-import type { Game, GameCourseRow, GameStatus } from '../types';
+import { Chip, EmptyState, ErrorState, NeoCard, PageHeader } from '../components/ui';
+import type { GameStatus } from '../types';
+import type { GameSummary } from '../lib/api';
 
-const STATUS_FILTERS: { value: 'all' | GameStatus; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'draft', label: 'Draft' },
-  { value: 'active', label: 'Active' },
-  { value: 'paused', label: 'Paused' },
-  { value: 'archived', label: 'Archived' },
-];
+/**
+ * Class status wording for the Home and Classes pages. 'active' classes are
+ * simply open, so no badge is rendered for them; the other states explain
+ * themselves.
+ */
+export const CLASS_STATUS_LABELS: Record<GameStatus, string> = {
+  active: 'Open',
+  paused: 'Joining closed',
+  draft: 'Draft',
+  archived: 'Archived',
+};
 
-/** Public games are listed in Player discovery while active; private need the join code. */
-function VisibilityChip({ visibility }: { visibility: Game['visibility'] }) {
-  const isPublic = visibility === 'public';
+export type LearnersByClass = {
+  /** Distinct learners with an active class membership (any class). */
+  total: number;
+  /** Active learner count per class id. */
+  byGame: Map<string, number>;
+};
+
+/**
+ * One bulk members query shared by the Home and Classes pages: it produces
+ * both the per-class learner counts and the distinct total (the same number
+ * countDistinctActivePlayers computes).
+ */
+export async function loadLearnersByClass(): Promise<LearnersByClass> {
+  const summaries = await cached('summaries', listGameSummaries);
+  const map = await fetchActiveMembersByGame(summaries.map((game) => game.id));
+  const seen = new Set<string>();
+  for (const list of map.values()) {
+    for (const learnerId of list) seen.add(learnerId);
+  }
+  const byGame = new Map<string, number>();
+  for (const [gameId, list] of map) byGame.set(gameId, list.length);
+  return { total: seen.size, byGame };
+}
+
+/** Compact class card used on Home and on the Classes page. */
+export function ClassCard({ cls, learners }: { cls: GameSummary; learners: number }) {
   return (
-    <Chip
-      label={isPublic ? 'Public' : 'Private'}
-      icon={isPublic ? Globe : EyeOff}
-      bg={isPublic ? 'mint' : 'lavender'}
-    />
+    <article className="neo-card class-card">
+      <div className="class-card-head">
+        <span className="class-card-icon" aria-hidden="true">
+          <Gamepad2 size={18} />
+        </span>
+        <h3 className="class-card-name">{cls.name}</h3>
+        {cls.status !== 'active' ? (
+          <Chip className={`status-${cls.status}`} bg="surface" label={CLASS_STATUS_LABELS[cls.status]} />
+        ) : null}
+      </div>
+      <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+        <span className="class-card-meta">
+          <Users size={13} aria-hidden="true" />
+          {learners} learner{learners === 1 ? '' : 's'}
+        </span>
+        <Link className="btn btn-secondary btn-sm" to={`/games/${cls.id}`}>
+          Open
+        </Link>
+      </div>
+    </article>
   );
 }
 
 /**
- * Games list: every Game this Game Master owns (RLS scoping), with live member
- * counts and attached course chips. Create opens the multi-step wizard page
- * (/games/new) which supports existing catalog courses AND custom JSON
- * courses in any combination.
+ * Classes: every class this instructor owns (RLS scoping), rendered as a
+ * compact card grid. The list loads through the session cache so revisits
+ * are instant; the search box only appears once there are enough classes
+ * for filtering to matter.
  */
 export default function GamesPage() {
-  const navigate = useNavigate();
-  const [games, setGames] = useState<Game[]>([]);
-  const [memberCounts, setMemberCounts] = useState<Map<string, number>>(new Map());
-  const [gameCourses, setGameCourses] = useState<GameCourseRow[]>([]);
+  const [summaries, setSummaries] = useState<GameSummary[]>([]);
+  const [learnersByClass, setLearnersByClass] = useState<Map<string, number>>(new Map());
   const [queryInput, setQueryInput] = useState('');
   const [query, setQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | GameStatus>('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
 
   // Debounce the search box (client-side filter; the owned list is small).
   useEffect(() => {
-    const timer = setTimeout(() => setQuery(queryInput.trim().toLowerCase()), 300);
+    const timer = setTimeout(() => setQuery(queryInput.trim().toLowerCase()), 250);
     return () => clearTimeout(timer);
   }, [queryInput]);
 
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const rows = await listGames();
-      const ids = rows.map((game) => game.id);
-      const [memberMap, courseRows] = await Promise.all([
-        fetchActiveMembersByGame(ids),
-        listGameCoursesBulk(ids),
-      ]);
-      setGames(rows);
-      setMemberCounts(new Map(Array.from(memberMap.entries()).map(([id, list]) => [id, list.length])));
-      setGameCourses(courseRows);
-    } catch (err) {
-      setError(describeError(err));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        setLoading(true);
+        setError(null);
+        const rows = await cached('summaries', listGameSummaries);
+        const learners = await cached('learners-by-class', loadLearnersByClass);
+        if (cancelled) return;
+        setSummaries(rows);
+        setLearnersByClass(learners.byGame);
+      } catch (err) {
+        if (!cancelled) setError(describeError(err));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
     void load();
-  }, [load, reloadTick]);
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadTick]);
 
-  const filtered = games.filter((game) => {
-    if (statusFilter !== 'all' && game.status !== statusFilter) return false;
-    if (query && !game.name.toLowerCase().includes(query)) return false;
-    return true;
-  });
+  const filtered = useMemo(
+    () =>
+      query
+        ? summaries.filter((cls) => cls.name.toLowerCase().includes(query))
+        : summaries,
+    [summaries, query],
+  );
 
   return (
     <div className="stack">
       <PageHeader
-        kicker="Game management"
-        title="Games"
-        subtitle="Your Games, their rosters and the courses each one opens for Players."
+        title="Classes"
         right={
-          <button type="button" className="btn btn-primary" onClick={() => navigate('/games/new')}>
+          <Link to="/games/new" className="btn btn-primary">
             <Plus size={16} aria-hidden="true" />
-            Create game
-          </button>
+            New class
+          </Link>
         }
       />
 
       {loading ? (
-        <NeoCard>
-          <LoadingState label="Loading your games..." rows={4} />
-        </NeoCard>
+        <div className="class-grid" aria-hidden="true">
+          <div className="skeleton-tile" />
+          <div className="skeleton-tile" />
+          <div className="skeleton-tile" />
+        </div>
       ) : null}
 
       {!loading && error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
 
-      {!loading && !error ? (
-        <>
-          <NeoCard>
-            <div className="filters-row">
-              <span className="search-wrap">
-                <Search size={15} aria-hidden="true" />
-                <input
-                  type="search"
-                  placeholder="Search by game name"
-                  value={queryInput}
-                  onChange={(e) => setQueryInput(e.target.value)}
-                  aria-label="Search games by name"
-                />
-              </span>
-              <div className="meta-row" role="group" aria-label="Filter by status">
-                {STATUS_FILTERS.map((filter) => (
-                  <button
-                    key={filter.value}
-                    type="button"
-                    className={`chip-btn${statusFilter === filter.value ? ' active' : ''}`}
-                    onClick={() => setStatusFilter(filter.value)}
-                    aria-pressed={statusFilter === filter.value}
-                  >
-                    {filter.label}
-                  </button>
-                ))}
-              </div>
-              <Chip label={`${filtered.length} game${filtered.length === 1 ? '' : 's'}`} bg="surface" />
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => setReloadTick((t) => t + 1)}
-                disabled={loading}
-              >
-                <RefreshCw size={14} aria-hidden="true" />
-                Refresh
-              </button>
-            </div>
-          </NeoCard>
+      {!loading && !error && summaries.length === 0 ? (
+        <NeoCard>
+          <EmptyState
+            icon={Gamepad2}
+            title="No classes yet."
+            note="Create a class, add courses to it, then share the join code with your learners."
+          />
+          <div className="meta-row" style={{ marginTop: 12 }}>
+            <Link to="/games/new" className="btn btn-primary btn-sm">
+              <Plus size={14} aria-hidden="true" />
+              New class
+            </Link>
+          </div>
+        </NeoCard>
+      ) : null}
 
-          {games.length === 0 ? (
+      {!loading && !error && summaries.length > 0 ? (
+        <>
+          {summaries.length > 8 ? (
             <NeoCard>
-              <EmptyState
-                icon={Gamepad2}
-                mascot="/companions/ember.png"
-                title="No games yet - create your first Game to open your learning world to Players."
-                note="A Game bundles courses, a roster and assignments behind one join code."
-              />
+              <div className="filters-row">
+                <span className="search-wrap">
+                  <Search size={15} aria-hidden="true" />
+                  <input
+                    type="search"
+                    placeholder="Search classes by name"
+                    value={queryInput}
+                    onChange={(e) => setQueryInput(e.target.value)}
+                    aria-label="Search classes by name"
+                  />
+                </span>
+              </div>
             </NeoCard>
-          ) : filtered.length === 0 ? (
+          ) : null}
+
+          {filtered.length === 0 ? (
             <NeoCard>
               <EmptyState
                 icon={Search}
-                title="No games match your filters."
-                note="Try another name or status filter."
+                title="No classes match your search."
+                note="Try a different name."
               />
             </NeoCard>
           ) : (
-            <div className="course-grid">
-              {filtered.map((game) => {
-                const attached = gameCourses.filter((row) => row.game_id === game.id);
-                const memberCount = memberCounts.get(game.id) ?? 0;
-                return (
-                  <article key={game.id} className="neo-card game-card accent-blue">
-                    <div className="game-title-row">
-                      <span className="course-icon" style={{ width: 44, height: 44, borderRadius: 14 }}>
-                        <Gamepad2 size={20} aria-hidden="true" />
-                      </span>
-                      <h2 className="game-title">{game.name}</h2>
-                      <Chip
-                        className={`status-${game.status}`}
-                        bg="surface"
-                        label={GAME_STATUS_LABELS[game.status]}
-                      />
-                      <VisibilityChip visibility={game.visibility} />
-                    </div>
-                    <p className="game-desc">
-                      {game.description ? game.description : 'No description yet.'}
-                    </p>
-                    <div className="meta-row">
-                      <Chip
-                        label={`${memberCount} player${memberCount === 1 ? '' : 's'}`}
-                        icon={Users}
-                        bg="surface"
-                      />
-                      {game.max_players !== null ? (
-                        <Chip label={`Capacity ${game.max_players}`} bg="surface" />
-                      ) : null}
-                    </div>
-                    <div className="meta-row">
-                      {attached.length === 0 ? (
-                        <span className="faint" style={{ fontSize: 12.5 }}>
-                          No courses attached yet.
-                        </span>
-                      ) : (
-                        attached.map((row) => (
-                          <Chip
-                            key={`${row.game_id}-${row.course_id}`}
-                            label={row.course?.title ?? row.course_id}
-                            icon={BookOpen}
-                            bg="surface"
-                          />
-                        ))
-                      )}
-                    </div>
-                    <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-                      <span className="faint" style={{ fontSize: 12 }}>
-                        Created {formatDate(game.created_at)}
-                      </span>
-                      <Link className="btn btn-secondary btn-sm" to={`/games/${game.id}`}>
-                        Open
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="class-grid">
+              {filtered.map((cls) => (
+                <ClassCard key={cls.id} cls={cls} learners={learnersByClass.get(cls.id) ?? 0} />
+              ))}
             </div>
           )}
         </>

@@ -23,19 +23,19 @@ export interface LearningPathMilestoneProps {
 export function LearningPathMilestone({ title, subtitle, icon = 'ribbon', variant = 'complete' }: LearningPathMilestoneProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const bg = variant === 'complete' ? C.yellow : C.lavender;
+  const bg = variant === 'complete' ? C.warningSoft : C.primarySoft;
 
   return (
     <View style={styles.row} accessibilityLabel={`Milestone: ${title}`}>
       <View style={styles.railCell}>
-        <View style={[styles.diamond, { backgroundColor: bg, borderColor: C.outline }]}>
+        <View style={[styles.diamond, { backgroundColor: bg, borderColor: C.border }]}>
           <View style={styles.diamondInner}>
-            <Ionicons name={icon} size={15} color={C.navy} />
+            <Ionicons name={icon} size={15} color={C.text} />
           </View>
         </View>
       </View>
       <View style={styles.info}>
-        <View style={[styles.pill, { backgroundColor: C.surface, borderColor: C.outline }]}>
+        <View style={[styles.pill, { backgroundColor: C.surface, borderColor: C.border }]}>
           <Text style={styles.title}>{title}</Text>
           {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
         </View>
@@ -60,7 +60,7 @@ const makeStyles = (C: Palette) =>
       width: 32,
       height: 32,
       borderRadius: 9,
-      borderWidth: 2.5,
+      borderWidth: 1,
       transform: [{ rotate: '45deg' }],
       alignItems: 'center',
       justifyContent: 'center',
@@ -78,16 +78,16 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: 999,
       paddingHorizontal: 12,
       paddingVertical: 6,
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
     },
     subtitle: {
       fontFamily: FONT.semibold,

@@ -5,8 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, LoadingView, NeoCard, SectionTitle } from '@/components/ui/primitives';
+import { Badge, Button, Card, LoadingView, SectionTitle } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -71,16 +70,16 @@ interface JoinPublicResult {
 }
 
 const JOIN_PUBLIC_ERROR_MESSAGES: Record<string, string> = {
-  not_authenticated: 'Sign in with a Player account before joining a Game.',
-  not_found: 'That game no longer exists.',
-  is_owner: 'You own this game.',
-  not_public: 'This game is private — ask the Game Master for a join code.',
+  not_authenticated: 'Sign in first to join a class.',
+  not_found: 'That class no longer exists.',
+  is_owner: 'You own this class.',
+  not_public: 'This class is private. Ask the instructor for an invite code.',
   too_many_attempts: 'Too many join attempts. Wait a few minutes and try again.',
-  game_archived: 'This Game is archived and no longer accepts Players.',
-  game_not_open: 'This Game has not opened yet.',
-  game_paused: 'This Game is paused right now. Ask your Game Master to activate it.',
-  game_full: 'This Game is full - no open player slots left.',
-  already_joined: 'You are already a member of this Game.',
+  game_archived: 'This class is archived and no longer accepts learners.',
+  game_not_open: 'This class has not opened yet.',
+  game_paused: 'Joining is closed right now. Ask your instructor to reopen it.',
+  game_full: 'This class is full.',
+  already_joined: 'You are already in this class.',
   unknown: 'Could not connect right now. Try again later.',
 };
 
@@ -117,13 +116,13 @@ export default function DiscoverGameScreen() {
       return;
     }
     if (!user) {
-      setLoadError('Sign in with a Player account to preview this Game.');
+      setLoadError('Sign in to preview this class.');
       setNotAvailable(false);
       setLoading(false);
       return;
     }
     if (typeof gameId !== 'string' || gameId.length === 0) {
-      setLoadError('This Game link is invalid.');
+      setLoadError('This class link is invalid.');
       setNotAvailable(false);
       setLoading(false);
       return;
@@ -143,14 +142,14 @@ export default function DiscoverGameScreen() {
       if (result.error) {
         setLoadError(
           result.error === 'not_authenticated'
-            ? 'Sign in with a Player account to preview this Game.'
-            : 'Could not load this Game right now.',
+            ? 'Sign in to preview this class.'
+            : "Couldn't load this class right now.",
         );
         return;
       }
       setPreview(result);
     } catch (err) {
-      setLoadError(err instanceof Error ? err.message : 'Could not load this Game.');
+      setLoadError(err instanceof Error ? 'Couldn\'t load this class right now.' : 'Couldn\'t load this class right now.');
     } finally {
       setLoading(false);
     }
@@ -199,31 +198,31 @@ export default function DiscoverGameScreen() {
       contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 }]}
       showsVerticalScrollIndicator={false}
     >
-      <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+      <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
       {notAvailable ? (
-        <NeoCard bg={C.lockedBg}>
+        <Card bg={C.surfaceAlt}>
           <View style={styles.emptyIconRow}>
             <Ionicons name="eye-off" size={26} color={C.textMuted} />
           </View>
-          <Text style={styles.emptyTitle}>Game not available</Text>
+          <Text style={styles.emptyTitle}>Class not available</Text>
           <Text style={styles.emptyText}>
             This game is not available right now. It may be private, paused or archived.
           </Text>
-          <NeoButton
+          <Button
             label="Back"
             icon="chevron-back"
             variant="secondary"
             onPress={() => router.back()}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!notAvailable && loadError ? (
-        <NeoCard bg={C.coral}>
+        <Card bg={C.dangerSoft}>
           <Text style={styles.errorText}>{loadError}</Text>
-          <NeoButton
+          <Button
             label="Retry"
             icon="refresh"
             size="sm"
@@ -231,49 +230,49 @@ export default function DiscoverGameScreen() {
             onPress={() => setReloadTick((t) => t + 1)}
             style={{ marginTop: SPACING.md }}
           />
-          <NeoButton
+          <Button
             label="Back"
             icon="chevron-back"
             variant="secondary"
             onPress={() => router.back()}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!notAvailable && !loadError && preview ? (
         <>
           {/* Title header */}
-          <NeoCard bg={C.mint}>
+          <Card bg={C.successSoft}>
             <Text style={styles.pageTitle}>{preview.name}</Text>
             <Text style={styles.ownerText}>
-              Game Master: {preview.owner_name ?? 'Unknown'}
+              Instructor: {preview.owner_name ?? 'Unknown'}
             </Text>
             {preview.description ? <Text style={styles.descText}>{preview.description}</Text> : null}
             <View style={styles.metaRow}>
-              <Chip
+              <Badge
                 label={
                   preview.max_players !== null
-                    ? `${preview.member_count} of ${preview.max_players} players`
-                    : `${preview.member_count} players · Unlimited capacity`
+                    ? `${preview.member_count} of ${preview.max_players} learners`
+                    : `${preview.member_count} learners · No limit`
                 }
                 icon="people"
-                bg={C.surface}
+                tone="neutral"
               />
-              <Chip label={`Created ${friendlyDate(preview.created_at)}`} icon="calendar" bg={C.surface} />
+              <Badge label={`Created ${friendlyDate(preview.created_at)}`} icon="calendar" tone="neutral" />
             </View>
-          </NeoCard>
+          </Card>
 
           {/* Already a member / owner states */}
           {preview.joined ? (
-            <NeoCard bg={C.mint}>
+            <Card bg={C.successSoft}>
               <View style={styles.stateRow}>
-                <Ionicons name="checkmark-circle" size={24} color={C.navy} />
-                <Text style={styles.stateTitle}>You&apos;re already in this game</Text>
+                <Ionicons name="checkmark-circle" size={24} color={C.text} />
+                <Text style={styles.stateTitle}>You&apos;re already in this class</Text>
                 <Text style={styles.stateText}>
-                  Courses and quests are waiting for you inside.
+                  Courses and assignments are waiting for you inside.
                 </Text>
-                <NeoButton
+                <Button
                   label="Open game"
                   icon="arrow-forward"
                   fullWidth
@@ -281,18 +280,18 @@ export default function DiscoverGameScreen() {
                   style={{ marginTop: SPACING.md }}
                 />
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {preview.is_owner ? (
-            <NeoCard bg={C.lavender}>
+            <Card bg={C.primarySoft}>
               <View style={styles.stateRow}>
-                <Ionicons name="star" size={24} color={C.navy} />
+                <Ionicons name="star" size={24} color={C.text} />
                 <Text style={styles.stateTitle}>You own this game</Text>
                 <Text style={styles.stateText}>
-                  Manage players, courses and quests from the web dashboard.
+                  Manage courses and assignments from the web dashboard.
                 </Text>
-                <NeoButton
+                <Button
                   label="Open game"
                   icon="arrow-forward"
                   fullWidth
@@ -300,15 +299,15 @@ export default function DiscoverGameScreen() {
                   style={{ marginTop: SPACING.md }}
                 />
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {/* Join (hidden for members and owners) */}
           {!preview.joined && !preview.is_owner ? (
             joinError ? (
-              <NeoCard bg={C.coral}>
+              <Card bg={C.dangerSoft}>
                 <Text style={styles.errorText}>{joinError}</Text>
-                <NeoButton
+                <Button
                   label={joining ? 'Joining...' : 'Try again'}
                   icon="add-circle"
                   fullWidth
@@ -316,39 +315,39 @@ export default function DiscoverGameScreen() {
                   onPress={() => void joinGame()}
                   style={{ marginTop: SPACING.md }}
                 />
-              </NeoCard>
+              </Card>
             ) : (
-              <NeoCard>
-                <NeoButton
-                  label={joining ? 'Joining...' : 'Join this game'}
+              <Card>
+                <Button
+                  label={joining ? 'Joining...' : 'Join this class'}
                   icon="add-circle"
                   fullWidth
                   disabled={joining}
                   onPress={() => void joinGame()}
                 />
                 <Text style={styles.joinNote}>
-                  No join code needed - this Game is open to everyone.
+                  No invite code needed - this class is open to everyone.
                 </Text>
-              </NeoCard>
+              </Card>
             )
           ) : null}
 
           {/* Courses */}
           <SectionTitle
             title="Courses in this game"
-            subtitle="What the Game Master prepared for this world."
+            subtitle="Set up by the instructor."
           />
           {(preview.courses ?? []).length === 0 && (preview.custom_courses ?? []).length === 0 ? (
-            <NeoCard bg={C.lockedBg}>
+            <Card bg={C.surfaceAlt}>
               <View style={styles.emptyIconRow}>
                 <Ionicons name="map" size={24} color={C.textMuted} />
               </View>
               <Text style={styles.emptyText}>No courses attached yet.</Text>
-            </NeoCard>
+            </Card>
           ) : (
             <>
               {(preview.courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.secondaryBlue}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -356,12 +355,12 @@ export default function DiscoverGameScreen() {
                         {course.language} - {course.difficulty}
                       </Text>
                     </View>
-                    <Chip label="Catalog" icon="map" bg={C.surface} />
+                    <Badge label="Catalog" icon="map" tone="neutral" />
                   </View>
-                </NeoCard>
+                </Card>
               ))}
               {(preview.custom_courses ?? []).map((course) => (
-                <NeoCard key={course.id} bg={C.lavender}>
+                <Card key={course.id} bg={C.primarySoft}>
                   <View style={styles.courseRow}>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.courseTitle}>{course.title}</Text>
@@ -370,15 +369,15 @@ export default function DiscoverGameScreen() {
                         {course.language} - {course.difficulty}
                       </Text>
                     </View>
-                    <Chip label="Custom" icon="sparkles" bg={C.surface} />
+                    <Badge label="Custom" icon="sparkles" tone="neutral" />
                   </View>
-                </NeoCard>
+                </Card>
               ))}
             </>
           )}
 
           <Text style={styles.footnote}>
-            Preview only - join the game to open its courses and quests.
+            Preview only - join the class to open its courses and assignments.
           </Text>
         </>
       ) : null}
@@ -388,7 +387,7 @@ export default function DiscoverGameScreen() {
         title="Welcome!"
         message={
           welcomeName
-            ? `Welcome to "${welcomeName}"! Courses and quests in this Game are now yours to explore.`
+            ? `Welcome to "${welcomeName}"! Courses and assignments in this class are now yours to explore.`
             : ''
         }
         confirmLabel="Open Game"
@@ -409,7 +408,7 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: C.background,
+      backgroundColor: C.bg,
     },
     center: {
       alignItems: 'center',
@@ -420,10 +419,10 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     pageTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 22,
       lineHeight: 28,
-      color: C.navy,
+      color: C.text,
     },
     ownerText: {
       fontFamily: FONT.semibold,
@@ -435,7 +434,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.md,
     },
@@ -450,9 +449,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
     },
     stateTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
     },
     stateText: {
@@ -478,7 +477,7 @@ const makeStyles = (C: Palette) =>
     courseTitle: {
       fontFamily: FONT.bold,
       fontSize: 15,
-      color: C.navy,
+      color: C.text,
     },
     courseMeta: {
       fontFamily: FONT.semibold,
@@ -491,9 +490,9 @@ const makeStyles = (C: Palette) =>
       paddingVertical: SPACING.sm,
     },
     emptyTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
       textAlign: 'center',
       marginTop: SPACING.sm,
     },

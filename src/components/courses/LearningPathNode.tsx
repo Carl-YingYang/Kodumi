@@ -39,30 +39,30 @@ function metaFor(C: Palette, status: LearningPathNodeStatus): NodeMeta {
   switch (status) {
     case 'locked':
       return {
-        bg: C.lockedBg,
+        bg: C.surfaceAlt,
         icon: 'lock-closed',
         iconColor: C.textFaint,
         label: 'Locked',
         subtitleOverride: 'Complete the previous lesson to unlock',
       };
     case 'available':
-      return { bg: C.primary, icon: 'play', iconColor: C.onFill, label: 'Start' };
+      return { bg: C.primary, icon: 'play', iconColor: C.onPrimary, label: 'Start' };
     case 'current':
-      return { bg: C.yellow, icon: 'arrow-forward', iconColor: C.navy, label: 'Up next' };
+      return { bg: C.warningSoft, icon: 'arrow-forward', iconColor: C.text, label: 'Up next' };
     case 'in_progress':
-      return { bg: C.lavender, icon: 'hourglass', iconColor: C.navy, label: 'In progress' };
+      return { bg: C.primarySoft, icon: 'hourglass', iconColor: C.text, label: 'In progress' };
     case 'completed':
-      return { bg: C.mint, icon: 'checkmark', iconColor: C.success, label: 'Done' };
+      return { bg: C.successSoft, icon: 'checkmark', iconColor: C.success, label: 'Done' };
     case 'tested_out':
       return {
-        bg: C.lavender,
+        bg: C.primarySoft,
         icon: 'ribbon',
         iconColor: C.primary,
         label: 'Tested out',
-        subtitleOverride: 'Passed the Jump Ahead diagnostic - tap to review anytime',
+        subtitleOverride: 'Skipped ahead - tap to review anytime',
       };
     case 'mastered':
-      return { bg: C.mint, icon: 'star', iconColor: C.gold, label: 'Mastered' };
+      return { bg: C.successSoft, icon: 'star', iconColor: C.success, label: 'Done' };
   }
 }
 
@@ -110,10 +110,10 @@ export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast }: L
     >
       <View style={styles.railCell}>
         {status === 'current' ? <Animated.View style={[styles.pulseRing, ring]} /> : null}
-        <View style={[styles.node, { backgroundColor: meta.bg, borderColor: C.outline }]}>
+        <View style={[styles.node, { backgroundColor: meta.bg, borderColor: C.border }]}>
           <Ionicons name={meta.icon} size={20} color={meta.iconColor} />
         </View>
-        {!isLast ? <View style={[styles.connector, { borderColor: C.outline }]} /> : null}
+        {!isLast ? <View style={[styles.connector, { borderColor: C.border }]} /> : null}
       </View>
       <View style={[styles.info, status === 'locked' && styles.infoLocked]}>
         <View style={styles.titleRow}>
@@ -121,9 +121,9 @@ export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast }: L
             {lesson.title}
           </Text>
           {status === 'current' ? (
-            <View style={[styles.upNextPill, { backgroundColor: C.yellow, borderColor: C.outline }]}>
-              <Ionicons name="arrow-forward" size={10} color={C.navy} />
-              <Text style={[styles.upNextText, { color: C.navy }]}>UP NEXT</Text>
+            <View style={[styles.upNextPill, { backgroundColor: C.warningSoft, borderColor: C.border }]}>
+              <Ionicons name="arrow-forward" size={10} color={C.text} />
+              <Text style={[styles.upNextText, { color: C.text }]}>UP NEXT</Text>
             </View>
           ) : null}
         </View>
@@ -131,8 +131,8 @@ export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast }: L
           {meta.subtitleOverride ?? lesson.subtitle}
         </Text>
         <View style={styles.metaRow}>
-          <Ionicons name="flash" size={11} color={C.gold} />
-          <Text style={[styles.metaText, { color: C.gold }]}>{xpTotal} XP</Text>
+          <Ionicons name="flash" size={11} color={C.warning} />
+          <Text style={[styles.metaText, { color: C.warning }]}>{xpTotal} XP</Text>
           <Text style={styles.metaDot}>·</Text>
           <Text style={styles.statusText}>{meta.label}</Text>
         </View>
@@ -159,7 +159,7 @@ const makeStyles = (C: Palette) =>
       width: PATH_NODE_SIZE,
       height: PATH_NODE_SIZE,
       borderRadius: 15,
-      borderWidth: 2.5,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
       zIndex: 1,
@@ -171,9 +171,9 @@ const makeStyles = (C: Palette) =>
       width: 58,
       height: 58,
       borderRadius: 19,
-      borderWidth: 2,
+      borderWidth: 1,
       borderStyle: 'dashed',
-      borderColor: C.gold,
+      borderColor: C.warning,
       zIndex: 0,
     },
     connector: {
@@ -203,10 +203,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 15.5,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -220,7 +220,7 @@ const makeStyles = (C: Palette) =>
       paddingVertical: 2,
     },
     upNextText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 9.5,
       letterSpacing: 0.5,
     },

@@ -11,9 +11,9 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 import type { DebugCodeQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
@@ -43,8 +43,8 @@ export function DebugCodeExercise({
   const lines = question.code.split('\n');
 
   const lineBg = (lineNo: number): string => {
-    if (locked && lineNo === question.buggyLine) return C.mint;
-    if (selectedLine === lineNo) return C.coral;
+    if (locked && lineNo === question.buggyLine) return C.successSoft;
+    if (selectedLine === lineNo) return C.dangerSoft;
     return C.surface;
   };
 
@@ -97,7 +97,7 @@ export function DebugCodeExercise({
       </View>
 
       {!locked ? (
-        <NeoButton
+        <Button
           label={mode === 'exam' ? examCtaLabel(answered, dirty) : 'Check answer'}
           icon={mode === 'exam' ? 'save' : 'checkmark'}
           size="lg"
@@ -120,8 +120,8 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'flex-start',
     gap: SPACING.md,
     minHeight: 44,
-    borderWidth: 2,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: 8,
     marginBottom: 6,
     paddingVertical: SPACING.sm,
@@ -138,13 +138,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   },
   lineNoActive: {
     fontFamily: FONT.monoBold,
-    color: C.navy,
+    color: C.text,
   },
   lineText: {
     fontFamily: FONT.mono,
     fontSize: 13.5,
     lineHeight: 20,
-    color: C.navy,
+    color: C.text,
     flex: 1,
     flexWrap: 'wrap',
   },

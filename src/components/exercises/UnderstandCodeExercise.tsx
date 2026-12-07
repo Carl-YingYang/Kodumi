@@ -11,8 +11,7 @@ import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { CodeBlock } from "@/components/ui/CodeBlock";
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip, NeoCard } from "@/components/ui/primitives";
+import { Badge, Button, Card } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 import type { UnderstandCodeQuestion } from "@/types";
@@ -79,7 +78,7 @@ export function UnderstandCodeExercise({
               }}
               style={({ pressed }) => [
                 styles.token,
-                { backgroundColor: isExplored ? C.mint : C.secondaryBlue },
+                { backgroundColor: isExplored ? C.successSoft : C.primarySoft },
                 pressed && !locked ? styles.tokenPressed : null,
               ]}
             >
@@ -103,17 +102,17 @@ export function UnderstandCodeExercise({
       </Text>
 
       {activeToken ? (
-        <NeoCard bg={C.lavender} style={styles.noteCard}>
+        <Card bg={C.primarySoft} style={styles.noteCard}>
           <View style={styles.noteHeader}>
             <Text style={styles.noteToken}>{activeToken.text}</Text>
-            <Chip label={activeToken.kind} bg={C.surface} />
+            <Badge label={activeToken.kind} tone="neutral" />
           </View>
           <Text style={styles.noteText}>{activeToken.note}</Text>
-        </NeoCard>
+        </Card>
       ) : null}
 
       {!locked ? (
-        <NeoButton
+        <Button
           label={
             mode === "exam" ? examCtaLabel(answered, false) : "I understand"
           }
@@ -131,14 +130,14 @@ export function UnderstandCodeExercise({
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     token: {
-      borderWidth: 2,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 10,
       paddingVertical: 6,
       minHeight: 44,
       justifyContent: "center",
-      backgroundColor: C.secondaryBlue,
+      backgroundColor: C.primarySoft,
     },
     tokenPressed: {
       backgroundColor: C.primary,
@@ -146,10 +145,10 @@ const makeStyles = (C: Palette) =>
     tokenText: {
       fontFamily: FONT.mono,
       fontSize: 13,
-      color: C.navy,
+      color: C.text,
     },
     tokenTextPressed: {
-      color: C.onFill,
+      color: C.onPrimary,
     },
     noteHeader: {
       flexDirection: "row",
@@ -161,7 +160,7 @@ const makeStyles = (C: Palette) =>
     noteToken: {
       fontFamily: FONT.monoBold,
       fontSize: 14,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
     },
   });

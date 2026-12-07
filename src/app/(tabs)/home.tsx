@@ -1,19 +1,20 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
 import { CharacterStage } from '@/components/characters/CharacterStage';
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
-import { useTheme } from '@/state/ThemeProvider';
-import { ACHIEVEMENTS } from '@/features/gamification/achievements';
+import { Card, IconTile, ProgressBar, SectionHeader, Skeleton, makeText } from '@/components/ui/core';
+import { FONT, SPACING, type Palette } from "@/constants/theme";
+import { useThemeColors } from '@/state/ThemeProvider';
+import { useAuth } from '@/state/AuthProvider';
+import { getSupabaseClient } from '@/service/supabaseClient';
 import {
   courseCompletionPercent,
   getCourse,
   getModule,
+  isCourseStarted,
   resolveContinueTarget,
 } from '@/features/learning/courseRegistry';
 import {
@@ -21,31 +22,57 @@ import {
   type ContinueTarget,
 } from '@/features/learning/continueTarget';
 import { useAppState } from '@/state/AppStateProvider';
-import { friendlyDate } from '@/utils/date';
 
-const TIPS = [
-  'Ready for a new quest?',
-  'Every line of code makes you stronger!',
-  'Small steps, big adventures.',
-  'Bugs are just puzzles in disguise.',
-  'Consistency beats intensity.',
-];
+/**
+ * Home: one clear "what's next" card, the daily goal + streak row, the
+ * learner's started courses (max 3) and - only when they exist - assignments
+ * due soon from their classes. The companion reacts next to the Continue
+ * card. Nothing else competes for attention.
+ */
+
+interface DueAssignment {
+  id: string;
+  title: string;
+  courseId: string;
+  targetId: string;
+  targetType: 'lesson' | 'module_exam' | 'course_exam';
+  dueAt: string | null;
+  gameId: string;
+  gameName: string;
+}
+
+function greeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 5) return 'Late-night learning';
+  if (hour < 12) return 'Good morning';
+  if (hour < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function relativeDue(iso: string | null): string {
+  if (!iso) return 'No due date';
+  const due = new Date(iso);
+  if (Number.isNaN(due.getTime())) return 'No due date';
+  const now = new Date();
+  const days = Math.ceil((due.getTime() - now.getTime()) / 86_400_000);
+  if (days < 0) return 'Overdue';
+  if (days === 0) return 'Due today';
+  if (days === 1) return 'Due tomorrow';
+  if (days <= 7) return `Due in ${days} days`;
+  return `Due ${due.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+}
 
 export default function HomeScreen() {
   const { state } = useAppState();
-  const { colors: C, resolved, setMode } = useTheme();
+  const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const C = useThemeColors();
+  const text = useMemo(() => makeText(C), [C]);
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  const tip = useMemo(() => {
-    const day = Number(new Date().getDate() + new Date().getMonth() * 31);
-    return TIPS[day % TIPS.length];
-  }, []);
-
   // Continue-first target: starts with the bundled computation for an instant
-  // first paint, then the async refinement lets Game Master custom courses
-  // take over (see resolveContinueTargetAsync).
+  // first paint, then the async refinement lets custom courses take over.
   const [target, setTarget] = useState<ContinueTarget | undefined>(() =>
     state ? resolveContinueTarget(state.courses, state.lastCourseId, state.lastLessonId) : undefined,
   );
@@ -61,21 +88,96 @@ export default function HomeScreen() {
     };
   }, [state]);
 
+  // --- Due soon (signed-in learners with classes only) -------------------
+  const [dueAssignments, setDueAssignments] = useState<DueAssignment[] | null>(null);
+
+  const loadDue = useCallback(async () => {
+    const supabase = getSupabaseClient();
+    if (!supabase || !user) {
+      setDueAssignments([]);
+      return;
+    }
+    try {
+      const { data: memberRows } = await supabase
+        .from('game_members')
+        .select('game_id, game:games(id, name)')
+        .eq('player_id', user.id)
+        .eq('status', 'active');
+      const rows = (memberRows ?? []) as unknown as {
+        game_id: string;
+        game: { id: string; name: string } | null;
+      }[];
+      if (rows.length === 0) {
+        setDueAssignments([]);
+        return;
+      }
+      const gameIds = rows.map((r) => r.game_id);
+      const [{ data: assignmentRows }, { data: submissionRows }] = await Promise.all([
+        supabase
+          .from('game_assignments')
+          .select('id, title, course_id, target_id, target_type, due_at, game_id')
+          .in('game_id', gameIds)
+          .eq('status', 'published'),
+        supabase
+          .from('assignment_submissions')
+          .select('assignment_id')
+          .eq('student_id', user.id),
+      ]);
+      const completed = new Set(((submissionRows ?? []) as { assignment_id: string }[]).map((s) => s.assignment_id));
+      const soon: DueAssignment[] = ((assignmentRows ?? []) as {
+        id: string;
+        title: string;
+        course_id: string;
+        target_id: string;
+        target_type: DueAssignment['targetType'];
+        due_at: string | null;
+        game_id: string;
+      }[])
+        .filter((a) => !completed.has(a.id))
+        .sort((a, b) => {
+          if (!a.due_at) return 1;
+          if (!b.due_at) return -1;
+          return new Date(a.due_at).getTime() - new Date(b.due_at).getTime();
+        })
+        .slice(0, 3)
+        .map((a) => ({
+          id: a.id,
+          title: a.title,
+          courseId: a.course_id,
+          targetId: a.target_id,
+          targetType: a.target_type,
+          dueAt: a.due_at,
+          gameId: a.game_id,
+          gameName: rows.find((r) => r.game_id === a.game_id)?.game?.name ?? 'Class',
+        }));
+      setDueAssignments(soon);
+    } catch {
+      setDueAssignments([]);
+    }
+  }, [user]);
+
+  useEffect(() => {
+    // One-time load of class assignments (external system: Supabase).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadDue();
+  }, [loadDue]);
+
   if (!state) return null;
 
   const companion = state.selectedCompanion;
   const goalDone = state.todayXp >= state.dailyGoalXp;
-  const latestAch = state.achievements[state.achievements.length - 1];
-  const latestAchDef = latestAch ? ACHIEVEMENTS.find((a) => a.id === latestAch.id) : undefined;
 
   const targetCourse = target?.course;
   const targetLesson = target?.lesson;
-  const targetModule = targetCourse && targetLesson ? getModule(targetCourse, targetLesson.moduleId) : undefined;
+  const targetUnit = targetCourse && targetLesson ? getModule(targetCourse, targetLesson.moduleId) : undefined;
   const targetPercent = targetCourse && state.courses[targetCourse.id]
     ? courseCompletionPercent(targetCourse, state.courses[targetCourse.id])
     : 0;
 
-  const activeCourses = Object.values(state.courses).filter((c) => c.completedLessonIds.length > 0);
+  // Only courses the learner actually started or joined, max 3 on Home.
+  const activeCourses = Object.values(state.courses)
+    .filter((c) => isCourseStarted(c))
+    .slice(0, 3);
 
   const openLesson = () => {
     if (!targetCourse || !targetLesson) return;
@@ -85,9 +187,6 @@ export default function HomeScreen() {
     });
   };
 
-  /** One-tap toggle: switching from 'system' starts an explicit light/dark choice. */
-  const toggleDark = () => setMode(resolved === 'dark' ? 'light' : 'dark');
-
   return (
     <ScrollView
       contentContainerStyle={[
@@ -96,220 +195,191 @@ export default function HomeScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      {/* Header: brand + actions on one row, stat chips on their own row */}
-      <View style={styles.headerBlock}>
-        <View style={styles.headerTop}>
-          <View style={styles.brand}>
-            <Text style={styles.appName} numberOfLines={1}>
-              Kodumi
-            </Text>
-            <Text style={styles.appTag} numberOfLines={2}>
-              Learn to code with pixel friends
-            </Text>
-          </View>
-          <View style={styles.headerActions}>
-            <Pressable
-              onPress={toggleDark}
-              accessibilityRole="button"
-              accessibilityLabel={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              accessibilityState={{ selected: resolved === 'dark' }}
-              hitSlop={8}
-              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-            >
-              <Ionicons
-                name={resolved === 'dark' ? 'sunny' : 'moon'}
-                size={21}
-                color={C.navy}
-              />
-            </Pressable>
-            <Pressable
-              onPress={() => router.push('/settings')}
-              accessibilityRole="button"
-              accessibilityLabel="Open settings"
-              hitSlop={8}
-              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-            >
-              <Ionicons name="settings" size={22} color={C.navy} />
-            </Pressable>
-          </View>
-        </View>
-        <View style={styles.statRow}>
-          <Chip label={`${state.totalXp} XP`} icon="flash" bg={C.yellow} />
-          <Chip label={`${state.streak} day${state.streak === 1 ? '' : 's'}`} icon="flame" bg={C.coral} />
+      {/* Greeting + actions: one line, never squeezed */}
+      <View style={styles.headerTop}>
+        <Text style={text.title} numberOfLines={1} accessibilityRole="header">
+          {greeting()}
+        </Text>
+        <View style={styles.headerActions}>
+          <Pressable
+            onPress={() => router.push('/settings')}
+            accessibilityRole="button"
+            accessibilityLabel="Open settings"
+            hitSlop={8}
+            style={({ pressed }) => [styles.iconButton, pressed && styles.iconPressed]}
+          >
+            <Ionicons name="settings" size={22} color={C.text} />
+          </Pressable>
         </View>
       </View>
 
-      {/* Mascot hero card */}
-      <NeoCard bg={C.lavender} style={styles.heroCard}>
-        <CharacterStage companion={companion} size="hero" style={{ flex: 1 }} />
-        <View style={styles.bubbleWrap}>
-          <View style={[styles.bubble, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
-            <Text style={[styles.bubbleText, { color: C.navy }]}>{tip}</Text>
-          </View>
-          <View style={[styles.bubbleTail, { backgroundColor: C.surface, borderColor: C.outline }]} />
-        </View>
-      </NeoCard>
-
-      {/* PICK UP WHERE YOU LEFT OFF - the most prominent section */}
-      <NeoCard bg={C.secondaryBlue} style={styles.cardGap}>
-        <View style={styles.continueHeader}>
-          <Ionicons name="play-circle" size={18} color={C.primary} />
-          <Text style={styles.continueTitle}>Pick up where you left off</Text>
-        </View>
-        {targetCourse && targetLesson ? (
-          <>
-            <Text style={styles.continueCourse}>{targetCourse.title}</Text>
-            <Text style={styles.continueMeta}>
-              {targetModule?.title} - Lesson: {targetLesson.title}
-            </Text>
-            <ProgressBar value={targetPercent} max={100} style={{ marginTop: SPACING.md }} />
-            <View style={styles.progressRow}>
-              <Text style={styles.progressLabel}>{targetPercent}% of the course</Text>
-              <Chip
-                label={`${state.courses[targetCourse.id]?.xp ?? 0} XP in course`}
-                icon="flash"
-                bg={C.yellow}
-              />
+      {/* ONE primary continue card */}
+      {targetCourse && targetLesson ? (
+        <Card style={styles.continueCard}>
+          <View style={styles.continueTop}>
+            <CharacterStage companion={companion} size="md" />
+            <View style={styles.continueHeadline}>
+              <Text style={text.caption}>Up next</Text>
+              <Text style={text.heading} numberOfLines={2}>
+                {targetLesson.title}
+              </Text>
+              <Text style={text.caption} numberOfLines={1}>
+                {targetCourse.title}
+                {targetUnit ? ` · ${targetUnit.title}` : ''}
+              </Text>
             </View>
-            <NeoButton
-              label={targetPercent > 0 ? `Continue: ${targetLesson.title}` : `Start: ${targetLesson.title}`}
-              icon="play"
-              size="lg"
-              fullWidth
-              onPress={openLesson}
-              style={{ marginTop: SPACING.lg }}
-            />
-          </>
-        ) : (
-          <>
-            <Text style={styles.continueCourse}>Your adventure awaits</Text>
-            <Text style={styles.continueMeta}>
-              Every course is finished or not started yet. Visit the course library to pick your next
-              quest.
-            </Text>
-            <NeoButton
-              label="Browse courses"
-              icon="map"
-              size="lg"
-              fullWidth
-              onPress={() => router.push('/(tabs)/courses')}
-              style={{ marginTop: SPACING.lg }}
-            />
-          </>
-        )}
-      </NeoCard>
-
-      {/* Daily goal / quest */}
-      <NeoCard style={styles.cardGap}>
-        <View style={styles.goalRow}>
-          <CharacterStage companion="moss" size="md" style={styles.goalSprite} />
-          <View style={{ flex: 1, gap: 8 }}>
-            <View style={styles.sectionMini}>
-              <Text style={styles.todayQuest}>Today&apos;s quest</Text>
-              <Chip
-                label={goalDone ? 'Goal reached' : `${Math.max(0, state.dailyGoalXp - state.todayXp)} XP to go`}
-                icon={goalDone ? 'checkmark-circle' : 'flag'}
-                bg={goalDone ? C.mint : C.secondaryBlue}
-              />
-            </View>
-            <Text style={styles.caption}>
-              Earn {state.dailyGoalXp} XP today to keep your streak growing.
-            </Text>
-            <ProgressBar value={state.todayXp} max={state.dailyGoalXp} color={C.success} />
-            <Text style={styles.goalCount}>
-              {state.todayXp} / {state.dailyGoalXp} XP
-            </Text>
           </View>
-        </View>
-      </NeoCard>
-
-      {/* Active courses */}
-      {activeCourses.length > 0 ? (
-        <NeoCard style={styles.cardGap}>
-          <SectionTitle
-            title="Your courses"
-            subtitle="Progress is tracked per course."
-            right={
-              <Chip label={`${activeCourses.length} active`} icon="albums" bg={C.mint} />
-            }
-          />
-          <View style={styles.moduleList}>
-            {activeCourses.map((progress) => {
-              const course = getCourse(progress.courseId);
-              if (!course) return null;
-              const percent = courseCompletionPercent(course, progress);
-              return (
-                <Pressable
-                  key={progress.courseId}
-                  onPress={() => router.push({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
-                  style={({ pressed }) => [styles.courseRow, pressed && { opacity: 0.8 }]}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Open course ${course.title}`}
-                >
-                  <View style={[styles.moduleDot, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.moduleName} numberOfLines={1}>
-                      {course.title}
-                    </Text>
-                    <ProgressBar value={percent} max={100} height={10} style={{ marginTop: 6 }} />
-                  </View>
-                  <Text style={styles.moduleCount}>{percent}%</Text>
-                  <Ionicons name="chevron-forward" size={16} color={C.textMuted} />
-                </Pressable>
-              );
-            })}
-          </View>
-        </NeoCard>
+          <ProgressBar value={targetPercent} max={100} />
+          <Text style={text.caption}>{targetPercent}% of this course</Text>
+          <Pressable
+            onPress={openLesson}
+            accessibilityRole="button"
+            accessibilityLabel={`Continue ${targetLesson.title}`}
+            style={({ pressed }) => [styles.primaryCta, pressed && styles.pressedCta]}
+          >
+            <Ionicons name="play" size={18} color={C.onPrimary} />
+            <Text style={[styles.ctaText, { color: C.onPrimary }]}>
+              {targetPercent > 0 ? 'Continue' : 'Start'}
+            </Text>
+          </Pressable>
+        </Card>
       ) : (
-        <NeoCard bg={C.mint} style={styles.cardGap}>
+        <Card style={styles.continueCard}>
+          <View style={styles.continueTop}>
+            <CharacterStage companion={companion} size="md" />
+            <View style={styles.continueHeadline}>
+              <Text style={text.heading}>Choose your first course</Text>
+              <Text style={text.caption}>Pick any subject that interests you.</Text>
+            </View>
+          </View>
           <Pressable
             onPress={() => router.push('/(tabs)/courses')}
             accessibilityRole="button"
-            accessibilityLabel="Discover courses"
-            style={({ pressed }) => [styles.discoverRow, pressed && { opacity: 0.8 }]}
+            accessibilityLabel="Choose a course"
+            style={({ pressed }) => [styles.primaryCta, pressed && styles.pressedCta]}
           >
-            <View style={[styles.discoverIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-              <Ionicons name="compass" size={22} color={C.navy} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.discoverTitle}>Discover courses</Text>
-              <Text style={styles.caption}>
-                Start Python Foundations or peek at what comes next.
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={C.navy} />
+            <Ionicons name="compass" size={18} color={C.onPrimary} />
+            <Text style={[styles.ctaText, { color: C.onPrimary }]}>Browse courses</Text>
           </Pressable>
-        </NeoCard>
+        </Card>
       )}
 
-      {/* Latest achievement */}
-      <NeoCard bg={C.yellow} style={styles.cardGap}>
-        <Pressable
-          onPress={() => router.push('/(tabs)/progress')}
-          accessibilityRole="button"
-          accessibilityLabel="View progress and achievements"
-          style={({ pressed }) => [styles.achRow, pressed && { opacity: 0.85 }]}
-        >
-          <View style={[styles.achIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-            <Ionicons
-              name={latestAchDef ? (latestAchDef.icon as keyof typeof Ionicons.glyphMap) : 'medal'}
-              size={22}
-              color={C.navy}
+      {/* Daily goal + streak: single compact row */}
+      <Card>
+        <View style={styles.goalRow}>
+          <View style={styles.goalRing}>
+            <ProgressBar
+              value={state.todayXp}
+              max={state.dailyGoalXp}
+              color={goalDone ? C.success : C.primary}
+              height={6}
+              style={styles.goalBar}
             />
+            <Text style={styles.goalValue}>{Math.round(Math.min(100, (state.todayXp / Math.max(1, state.dailyGoalXp)) * 100))}%</Text>
+            <Text style={text.caption}>Daily goal</Text>
           </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.achTitle}>
-              {latestAchDef ? latestAchDef.title : 'No achievements yet'}
-            </Text>
-            <Text style={styles.achSub}>
-              {latestAch && latestAchDef
-                ? `Unlocked ${friendlyDate(latestAch.unlockedAt.slice(0, 10))}`
-                : 'Finish your first lesson to earn one.'}
-            </Text>
+          <View style={[styles.goalDivider, { backgroundColor: C.border }]} />
+          <View style={styles.streakBox}>
+            <Ionicons name="flame" size={22} color={state.streak > 0 ? C.warning : C.textFaint} />
+            <Text style={styles.streakValue}>{state.streak}</Text>
+            <Text style={text.caption}>Day streak</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={C.navy} />
-        </Pressable>
-      </NeoCard>
+          <View style={[styles.goalDivider, { backgroundColor: C.border }]} />
+          <View style={styles.streakBox}>
+            <Ionicons name="flash" size={22} color={C.primary} />
+            <Text style={styles.streakValue}>{state.totalXp}</Text>
+            <Text style={text.caption}>Total XP</Text>
+          </View>
+        </View>
+      </Card>
+
+      {/* Your courses: started or joined only */}
+      {activeCourses.length > 0 ? (
+        <View style={styles.sectionGap}>
+          <SectionHeader
+            title="Your courses"
+            actionLabel="See all"
+            onAction={() => router.push('/(tabs)/courses')}
+          />
+          {activeCourses.map((progress) => {
+            const course = getCourse(progress.courseId);
+            if (!course) return null;
+            const percent = courseCompletionPercent(course, progress);
+            return (
+              <Pressable
+                key={progress.courseId}
+                onPress={() => router.push({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
+                style={({ pressed }) => [styles.courseRow, pressed && styles.rowPressed]}
+                accessibilityRole="button"
+                accessibilityLabel={`Open course ${course.title}`}
+              >
+                <IconTile
+                  icon={(course.accent === 'teal' ? 'terminal' : 'book') as keyof typeof Ionicons.glyphMap}
+                  accent={course.accent}
+                />
+                <View style={styles.courseRowText}>
+                  <Text style={text.bodyBold} numberOfLines={1}>
+                    {course.title}
+                  </Text>
+                  <ProgressBar value={percent} max={100} height={6} style={styles.courseRowBar} />
+                </View>
+                <Text style={styles.coursePercent}>{percent}%</Text>
+                <Ionicons name="chevron-forward" size={16} color={C.textFaint} />
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : null}
+
+      {/* Due soon: only when classes have open assignments */}
+      {dueAssignments === null && user ? (
+        <View style={styles.sectionGap}>
+          <Skeleton height={18} width={120} />
+          <Card style={styles.skeletonCard}>
+            <Skeleton height={14} width="70%" />
+            <Skeleton height={13} width="40%" />
+          </Card>
+        </View>
+      ) : null}
+
+      {dueAssignments !== null && dueAssignments.length > 0 ? (
+        <View style={styles.sectionGap}>
+          <SectionHeader title="Due soon" />
+          {dueAssignments.map((assignment) => (
+            <Pressable
+              key={assignment.id}
+              onPress={() => {
+                if (assignment.targetType === 'lesson') {
+                  router.push({
+                    pathname: '/lesson/[courseId]/[lessonId]',
+                    params: { courseId: assignment.courseId, lessonId: assignment.targetId },
+                  });
+                } else {
+                  const examId =
+                    assignment.targetType === 'module_exam'
+                      ? `module:${assignment.courseId}:${assignment.targetId}`
+                      : `course:${assignment.courseId}`;
+                  router.push({ pathname: '/exam/[examId]', params: { examId } });
+                }
+              }}
+              style={({ pressed }) => [styles.courseRow, pressed && styles.rowPressed]}
+              accessibilityRole="button"
+              accessibilityLabel={`Open assignment ${assignment.title}`}
+            >
+              <IconTile icon="flag" accent="amber" />
+              <View style={styles.courseRowText}>
+                <Text style={text.bodyBold} numberOfLines={1}>
+                  {assignment.title}
+                </Text>
+                <Text style={text.caption} numberOfLines={1}>
+                  {assignment.gameName} · {relativeDue(assignment.dueAt)}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={16} color={C.textFaint} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
     </ScrollView>
   );
 }
@@ -320,229 +390,118 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: SPACING.lg,
       gap: SPACING.lg,
     },
-    headerBlock: {
-      gap: SPACING.md,
-    },
     headerTop: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: SPACING.md,
-    },
-    brand: {
-      flex: 1,
-      flexShrink: 1,
-      minWidth: 0,
-    },
-    appName: {
-      fontFamily: FONT.extrabold,
-      fontSize: 30,
-      lineHeight: 36,
-      color: C.navy,
-      letterSpacing: 0.3,
-    },
-    appTag: {
-      fontFamily: FONT.semibold,
-      fontSize: 13,
-      lineHeight: 18,
-      color: C.textMuted,
-      marginTop: 2,
+      marginTop: SPACING.sm,
     },
     headerActions: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
     },
-    statRow: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    gearButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
-      borderColor: C.outline,
+    iconButton: {
+      width: 40,
+      height: 40,
+      borderRadius: 12,
       backgroundColor: C.surface,
       alignItems: 'center',
       justifyContent: 'center',
     },
-    gearPressed: {
-      transform: [{ translateY: 1 }],
-      backgroundColor: C.secondaryBlue,
+    iconPressed: {
+      backgroundColor: C.surfaceAlt,
     },
-    heroCard: {
-      paddingVertical: SPACING.lg,
-      backgroundColor: C.lavender,
-    },
-    bubbleWrap: {
-      alignItems: 'center',
-      marginTop: -6,
-    },
-    bubble: {
-      borderWidth: 2.5,
-      borderRadius: RADIUS.md,
-      paddingHorizontal: SPACING.lg,
-      paddingVertical: SPACING.md,
-      maxWidth: '92%',
-    },
-    bubbleTail: {
-      width: 12,
-      height: 12,
-      borderRightWidth: 2.5,
-      borderBottomWidth: 2.5,
-      transform: [{ rotate: '45deg' }],
-      marginTop: -8,
-    },
-    bubbleText: {
-      fontFamily: FONT.bold,
-      fontSize: 14,
-      textAlign: 'center',
-    },
-    cardGap: {
-      gap: SPACING.lg,
-    },
-    continueHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    continueTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 14,
-      color: C.primary,
-      textTransform: 'uppercase',
-      letterSpacing: 0.5,
-    },
-    continueCourse: {
-      fontFamily: FONT.extrabold,
-      fontSize: 22,
-      color: C.navy,
-    },
-    continueMeta: {
-      fontFamily: FONT.semibold,
-      fontSize: 13.5,
-      lineHeight: 19,
-      color: C.navy,
-      opacity: 0.75,
-      marginTop: 2,
-    },
-    progressRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
+    continueCard: {
       gap: SPACING.md,
-      marginTop: SPACING.md,
     },
-    progressLabel: {
-      fontFamily: FONT.bold,
-      fontSize: 13,
-      color: C.navy,
+    continueTop: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+    },
+    continueHeadline: {
+      flex: 1,
+      gap: 2,
+    },
+    primaryCta: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: SPACING.sm,
+      backgroundColor: C.primary,
+      borderRadius: 12,
+      minHeight: 52,
+      marginTop: SPACING.xs,
+    },
+    pressedCta: {
+      backgroundColor: C.primaryPressed,
+    },
+    ctaText: {
+      fontFamily: FONT.semibold,
+      fontSize: 16,
     },
     goalRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: SPACING.sm,
     },
-    goalSprite: {
-      marginLeft: -8,
-    },
-    sectionMini: {
-      flexDirection: 'row',
+    goalRing: {
+      flex: 1,
       alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: SPACING.sm,
+      gap: 4,
     },
-    todayQuest: {
-      fontFamily: FONT.extrabold,
-      fontSize: 16,
-      color: C.navy,
+    goalBar: {
+      alignSelf: 'stretch',
     },
-    caption: {
-      fontFamily: FONT.regular,
-      fontSize: 13,
-      lineHeight: 18,
-      color: C.textMuted,
-    },
-    goalCount: {
+    goalValue: {
       fontFamily: FONT.bold,
-      fontSize: 13,
-      color: C.navy,
-      textAlign: 'right',
+      fontSize: 15,
+      color: C.text,
     },
-    moduleList: {
+    goalDivider: {
+      width: 1,
+      height: 40,
+    },
+    streakBox: {
+      flex: 1,
+      alignItems: 'center',
+      gap: 4,
+    },
+    streakValue: {
+      fontFamily: FONT.bold,
+      fontSize: 15,
+      color: C.text,
+    },
+    sectionGap: {
       gap: SPACING.md,
     },
     courseRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: SPACING.sm,
-      minHeight: 44,
+      gap: SPACING.md,
+      backgroundColor: C.surface,
+      borderRadius: 14,
+      borderWidth: 0.5,
+      borderColor: C.border,
+      padding: SPACING.md,
     },
-    moduleDot: {
-      width: 14,
-      height: 14,
-      borderRadius: 5,
-      borderWidth: 2,
+    rowPressed: {
+      backgroundColor: C.surfaceAlt,
     },
-    moduleName: {
-      fontFamily: FONT.bold,
-      fontSize: 14,
-      color: C.navy,
+    courseRowText: {
       flex: 1,
+      gap: 6,
     },
-    moduleCount: {
-      fontFamily: FONT.bold,
-      fontSize: 12,
-      color: C.textMuted,
-      width: 38,
-      textAlign: 'right',
+    courseRowBar: {
+      alignSelf: 'stretch',
     },
-    discoverRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-      minHeight: 44,
-    },
-    discoverIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    discoverTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
-      color: C.navy,
-    },
-    achRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-      minHeight: 44,
-    },
-    achIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    achTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
-      color: C.navy,
-    },
-    achSub: {
+    coursePercent: {
       fontFamily: FONT.semibold,
-      fontSize: 12,
-      color: C.navy,
-      opacity: 0.7,
-      marginTop: 2,
+      fontSize: 13,
+      color: C.textMuted,
+    },
+    skeletonCard: {
+      gap: SPACING.md,
     },
   });

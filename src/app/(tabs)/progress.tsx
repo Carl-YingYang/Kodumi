@@ -4,9 +4,9 @@ import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
+import { Badge, Card, ProgressBar, SectionTitle } from '@/components/ui/core';
 import { CourseProgressCard } from '@/components/cards/CourseProgressCard';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
+import { FONT, RADIUS, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { ACHIEVEMENTS } from '@/features/gamification/achievements';
 import { availableCourses, getCourse, getModule } from '@/features/learning/courseRegistry';
@@ -26,9 +26,9 @@ const KIND_META: Record<
   { icon: keyof typeof Ionicons.glyphMap; label: string }
 > = {
   lesson: { icon: 'book', label: 'Lesson' },
-  module_exam: { icon: 'library', label: 'Module exam' },
-  course_exam: { icon: 'school', label: 'Course exam' },
-  diagnostic: { icon: 'rocket', label: 'Jump ahead' },
+  module_exam: { icon: 'library', label: 'Unit test' },
+  course_exam: { icon: 'school', label: 'Final test' },
+  diagnostic: { icon: 'rocket', label: 'Skip ahead' },
 };
 
 /** Chart geometry: slot height and the pixel height of a 0 XP day stub. */
@@ -53,7 +53,7 @@ export default function ProgressScreen() {
   const [achGridWidth, setAchGridWidth] = useState(0);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   useEffect(() => {
     let alive = true;
@@ -92,7 +92,7 @@ export default function ProgressScreen() {
   const statTileWidth =
     (windowWidth - 2 * SPACING.lg - (statCols - 1) * statGap) / statCols;
 
-  // The grid lives INSIDE a NeoCard (border + padding), so size the tiles from the
+  // The grid lives INSIDE a Card (border + padding), so size the tiles from the
   // grid's measured width, not the window width. Window-based math overflowed the
   // card and wrapped everything into one half-width column.
   const achGap = SPACING.md;
@@ -119,11 +119,11 @@ export default function ProgressScreen() {
     if (!course) return item.title;
     if (item.kind === 'module_exam') {
       const modId = item.refId.split(':')[2];
-      return `${course.title} - ${getModule(course, modId)?.title ?? modId} exam`;
+      return `${course.title} - ${getModule(course, modId)?.title ?? modId} test`;
     }
-    if (item.kind === 'course_exam') return `${course.title} final exam`;
+    if (item.kind === 'course_exam') return `${course.title} final test`;
     const modId = item.refId.split(':')[2];
-    return `${course.title} - Jump ahead: ${getModule(course, modId)?.title ?? modId}`;
+    return `${course.title} - Skip ahead: ${getModule(course, modId)?.title ?? modId}`;
   };
 
   return (
@@ -138,49 +138,49 @@ export default function ProgressScreen() {
 
       {/* Global stats - 2x2 on phones so labels never squeeze or truncate */}
       <View style={[styles.statGrid, { gap: statGap }]}>
-        <NeoCard bg={C.yellow} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-            <Ionicons name="flash" size={17} color={C.navy} />
+        <Card bg={C.warningSoft} style={[styles.statTile, { width: statTileWidth }]}>
+          <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
+            <Ionicons name="flash" size={17} color={C.text} />
           </View>
-          <Text style={[styles.statValue, { color: C.navy }]}>{state.totalXp}</Text>
+          <Text style={[styles.statValue, { color: C.text }]}>{state.totalXp}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Total XP</Text>
-        </NeoCard>
-        <NeoCard bg={C.coral} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
+        </Card>
+        <Card bg={C.dangerSoft} style={[styles.statTile, { width: statTileWidth }]}>
+          <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="flame" size={17} color={C.danger} />
           </View>
-          <Text style={[styles.statValue, { color: C.navy }]}>{state.streak}</Text>
+          <Text style={[styles.statValue, { color: C.text }]}>{state.streak}</Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Day streak</Text>
-        </NeoCard>
-        <NeoCard bg={C.mint} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
+        </Card>
+        <Card bg={C.successSoft} style={[styles.statTile, { width: statTileWidth }]}>
+          <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
             <Ionicons name="checkmark-circle" size={17} color={C.success} />
           </View>
-          <Text style={[styles.statValue, { color: C.navy }]}>
+          <Text style={[styles.statValue, { color: C.text }]}>
             {registryCourses.reduce(
               (n, c) => n + (state.courses[c.id]?.completedLessonIds.length ?? 0),
               0
             )}
           </Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Lessons done</Text>
-        </NeoCard>
-        <NeoCard bg={C.lavender} shadow={3} style={[styles.statTile, { width: statTileWidth }]}>
-          <View style={[styles.statIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-            <Ionicons name="medal" size={17} color={C.navy} />
+        </Card>
+        <Card bg={C.primarySoft} style={[styles.statTile, { width: statTileWidth }]}>
+          <View style={[styles.statIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
+            <Ionicons name="medal" size={17} color={C.text} />
           </View>
-          <Text style={[styles.statValue, { color: C.navy }]}>
+          <Text style={[styles.statValue, { color: C.text }]}>
             {achUnlocked}/{ACHIEVEMENTS.length}
           </Text>
           <Text style={[styles.statLabel, { color: C.textMuted }]}>Achievements</Text>
-        </NeoCard>
+        </Card>
       </View>
 
       {/* Weekly goal history - honest zero bars, baseline and goal line */}
-      <NeoCard>
+      <Card>
         <SectionTitle
           title="Last 7 days"
           subtitle={`Daily goal: ${state.dailyGoalXp} XP`}
-          right={<Chip label={`${state.todayXp} XP today`} icon="today" bg={C.secondaryBlue} />}
+          right={<Badge label={`${state.todayXp} XP today`} icon="today" tone="primary" />}
         />
         <View style={styles.chartArea}>
           {/* Bars row: the bottom border doubles as the shared baseline. */}
@@ -202,8 +202,8 @@ export default function ProgressScreen() {
                             ? C.textFaint
                             : isToday
                               ? C.primary
-                              : C.secondaryBlue,
-                          borderColor: C.outline,
+                              : C.primarySoft,
+                          borderColor: C.border,
                         },
                       ]}
                     />
@@ -231,14 +231,14 @@ export default function ProgressScreen() {
             })}
           </View>
         </View>
-        <View style={[styles.legendRow, { borderTopColor: C.secondaryBlue }]}>
-          <View style={[styles.legendDot, { backgroundColor: C.primary, borderColor: C.outline }]} />
+        <View style={[styles.legendRow, { borderTopColor: C.primarySoft }]}>
+          <View style={[styles.legendDot, { backgroundColor: C.primary, borderColor: C.border }]} />
           <Text style={[styles.legendText, { color: C.textMuted }]}>XP per day</Text>
           <Text style={[styles.legendHint, { color: C.textFaint }]}>
-            dashed line = daily goal, flat = 0 XP
+            line = daily goal
           </Text>
         </View>
-      </NeoCard>
+      </Card>
 
       {/* Courses - compact accordion, one expanded at a time */}
       <View style={styles.courseList}>
@@ -264,7 +264,7 @@ export default function ProgressScreen() {
           return (
             <View
               key={course.courseId}
-              style={[styles.customCard, { backgroundColor: C.surface, borderColor: C.outline }]}
+              style={[styles.customCard, { backgroundColor: C.surface, borderColor: C.border }]}
             >
               <Pressable
                 onPress={() =>
@@ -275,16 +275,16 @@ export default function ProgressScreen() {
                 style={({ pressed }) => [styles.customRow, pressed && styles.customRowPressed]}
               >
                 <View style={styles.customTop}>
-                  <View style={[styles.customLangBadge, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+                  <View style={[styles.customLangBadge, { backgroundColor: C.primarySoft, borderColor: C.border }]}>
                     <Text style={styles.customLangText}>{course.language}</Text>
                   </View>
                   <View style={styles.customMain}>
-                    <Text style={[styles.customTitle, { color: C.navy }]} numberOfLines={1}>
+                    <Text style={[styles.customTitle, { color: C.text }]} numberOfLines={1}>
                       {course.title}
                     </Text>
                     <View style={styles.customChips}>
-                      <Chip label="Custom course" icon="sparkles" bg={C.lavender} />
-                      <Chip label={`From ${course.gameName}`} icon="game-controller" bg={C.secondaryBlue} />
+                      <Badge label="Custom course" icon="sparkles" tone="primary" />
+                      <Badge label={`From ${course.gameName}`} icon="game-controller" tone="primary" />
                     </View>
                   </View>
                   <Text style={[styles.customPercent, { color: C.primary }]}>{percent}%</Text>
@@ -300,7 +300,7 @@ export default function ProgressScreen() {
       </View>
 
       {/* Recent activity */}
-      <NeoCard>
+      <Card>
         <SectionTitle title="Recent activity" subtitle="Your latest sessions and exams." />
         {activity.length === 0 ? (
           <Text style={[styles.emptyText, { color: C.textMuted }]}>
@@ -313,13 +313,13 @@ export default function ProgressScreen() {
               return (
                 <View
                   key={`${item.refId}-${index}`}
-                  style={[styles.activityRow, { borderColor: C.outline, backgroundColor: C.surface }]}
+                  style={[styles.activityRow, { borderColor: C.border, backgroundColor: C.surface }]}
                 >
-                  <View style={[styles.activityIcon, { borderColor: C.outline, backgroundColor: accents[KIND_BG[item.kind]] ?? C.secondaryBlue }]}>
-                    <Ionicons name={meta.icon} size={15} color={C.navy} />
+                  <View style={[styles.activityIcon, { borderColor: C.border, backgroundColor: accents[KIND_BG[item.kind]] ?? C.primarySoft }]}>
+                    <Ionicons name={meta.icon} size={15} color={C.text} />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.activityTitle, { color: C.navy }]} numberOfLines={2}>
+                    <Text style={[styles.activityTitle, { color: C.text }]} numberOfLines={2}>
                       {item.kind === 'lesson' ? lessonTitle(item.refId) : examTitle(item)}
                     </Text>
                     <Text style={[styles.activityMeta, { color: C.textMuted }]}>
@@ -327,17 +327,17 @@ export default function ProgressScreen() {
                     </Text>
                   </View>
                   {item.score !== null ? (
-                    <Text style={[styles.activityScore, { color: C.navy }]}>{item.score}%</Text>
+                    <Text style={[styles.activityScore, { color: C.text }]}>{item.score}%</Text>
                   ) : null}
                 </View>
               );
             })}
           </View>
         )}
-      </NeoCard>
+      </Card>
 
       {/* Achievements - compact 2-column grid (3 columns on wide screens) */}
-      <NeoCard>
+      <Card>
         <SectionTitle
           title="Achievements"
           subtitle={`${achUnlocked} of ${ACHIEVEMENTS.length} unlocked`}
@@ -355,18 +355,18 @@ export default function ProgressScreen() {
                     // Before the first measurement, fall back to two columns.
                     width: achTileWidth ?? '47%',
                     backgroundColor: unlockedAt
-                      ? accents[ach.accent] ?? C.secondaryBlue
-                      : C.lockedBg,
-                    borderColor: C.outline,
+                      ? accents[ach.accent] ?? C.primarySoft
+                      : C.surfaceAlt,
+                    borderColor: C.border,
                   },
                 ]}
               >
                 <View style={styles.achHead}>
-                  <View style={[styles.achIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
+                  <View style={[styles.achIcon, { borderColor: C.border, backgroundColor: C.surface }]}>
                     <Ionicons
                       name={ach.icon as keyof typeof Ionicons.glyphMap}
                       size={18}
-                      color={unlockedAt ? C.navy : C.textFaint}
+                      color={unlockedAt ? C.text : C.textFaint}
                     />
                   </View>
                   {/* State is icon + text, never color alone. */}
@@ -376,10 +376,10 @@ export default function ProgressScreen() {
                     color={unlockedAt ? C.success : C.textFaint}
                   />
                 </View>
-                <Text style={[styles.achTitle, { color: unlockedAt ? C.navy : C.textMuted }]}>
+                <Text style={[styles.achTitle, { color: unlockedAt ? C.text : C.textMuted }]}>
                   {ach.title}
                 </Text>
-                <Text style={[styles.achDesc, { color: unlockedAt ? C.navy : C.textFaint }]}>
+                <Text style={[styles.achDesc, { color: unlockedAt ? C.text : C.textFaint }]}>
                   {ach.description}
                 </Text>
                 <Text
@@ -396,7 +396,7 @@ export default function ProgressScreen() {
             );
           })}
         </View>
-      </NeoCard>
+      </Card>
     </ScrollView>
   );
 }
@@ -428,12 +428,12 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 9,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
     statValue: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 21,
     },
     statLabel: {
@@ -448,7 +448,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'flex-end',
       borderBottomWidth: 2,
-      borderBottomColor: C.outline,
+      borderBottomColor: C.border,
     },
     goalLine: {
       position: 'absolute',
@@ -505,7 +505,7 @@ const makeStyles = (C: Palette) =>
       width: 10,
       height: 10,
       borderRadius: 4,
-      borderWidth: 2,
+      borderWidth: 1,
     },
     legendText: {
       fontFamily: FONT.semibold,
@@ -522,14 +522,14 @@ const makeStyles = (C: Palette) =>
     },
     customCard: {
       borderRadius: RADIUS.lg,
-      borderWidth: 2.5,
+      borderWidth: 1,
       overflow: 'hidden',
     },
     customRow: {
       padding: SPACING.lg,
     },
     customRowPressed: {
-      backgroundColor: C.secondaryBlue,
+      backgroundColor: C.primarySoft,
     },
     customTop: {
       flexDirection: 'row',
@@ -541,20 +541,20 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: 8,
       paddingVertical: 6,
       borderRadius: RADIUS.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
     customLangText: {
       fontFamily: FONT.bold,
       fontSize: 11,
-      color: C.navy,
+      color: C.text,
     },
     customMain: {
       flex: 1,
     },
     customTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
     },
     customChips: {
@@ -565,7 +565,7 @@ const makeStyles = (C: Palette) =>
       marginTop: 4,
     },
     customPercent: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 17,
     },
     customLessons: {
@@ -581,7 +581,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       minHeight: 56,
@@ -590,12 +590,12 @@ const makeStyles = (C: Palette) =>
       width: 34,
       height: 34,
       borderRadius: 10,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
     activityTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 13.5,
     },
     activityMeta: {
@@ -604,7 +604,7 @@ const makeStyles = (C: Palette) =>
       marginTop: 2,
     },
     activityScore: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 14,
     },
     emptyText: {
@@ -619,7 +619,7 @@ const makeStyles = (C: Palette) =>
     },
     achCard: {
       borderRadius: RADIUS.md,
-      borderWidth: 2,
+      borderWidth: 1,
       padding: SPACING.md,
       gap: 6,
     },
@@ -639,12 +639,12 @@ const makeStyles = (C: Palette) =>
       width: 36,
       height: 36,
       borderRadius: 11,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
     achTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 14,
       lineHeight: 18,
     },

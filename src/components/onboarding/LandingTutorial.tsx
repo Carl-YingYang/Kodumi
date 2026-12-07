@@ -15,9 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { Chip } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
+import { Badge, Button } from '@/components/ui/core';
+import { FONT, RADIUS, SPACING, categoryTint, type AccentHue, type Palette } from "@/constants/theme";
 import { useAudio } from '@/features/audio/AudioProvider';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompanionId } from '@/types';
@@ -35,8 +34,8 @@ export interface LandingTutorialProps {
 
 interface Slide {
   key: string;
-  /** Key into accentBg(C). */
-  accent: 'blue' | 'lavender' | 'mint' | 'yellow' | 'coral';
+  /** Accent hue for the icon stage. */
+  accent: AccentHue;
   title: string;
   body: string;
   icon?: keyof typeof Ionicons.glyphMap;
@@ -44,51 +43,37 @@ interface Slide {
   bullets?: string[];
 }
 
+/** Three pages, subject-neutral, skippable. Ends at "Choose your first course". */
 const SLIDES: Slide[] = [
   {
     key: 'welcome',
     accent: 'blue',
     title: 'Welcome to Kodumi!',
-    body: 'Learn real Python and C# in tiny, bite-size lessons - right on this device, 100% offline.',
+    body: 'Short, friendly lessons in any subject you like - all right on this device.',
     sprite: 'nimbus',
   },
   {
     key: 'learn',
-    accent: 'mint',
+    accent: 'green',
     title: 'Learn by doing',
-    body: 'Every lesson is a short set of hands-on challenges:',
-    icon: 'code-slash',
+    body: 'Every lesson is a short set of questions with instant feedback:',
+    icon: 'book',
     bullets: [
-      'Read and pick the correct code',
-      'Trace, debug and complete snippets',
-      'Write real code in the editor',
+      'Pick, arrange or type your answers',
+      'See right away what to review and why',
+      'Retake tests anytime to beat your best score',
     ],
-  },
-  {
-    key: 'exams',
-    accent: 'lavender',
-    title: 'Earn XP, pass exams',
-    body: 'First-attempt answers earn XP. Module and final exams prove what you learned.',
-    icon: 'school',
-    bullets: [
-      'Know a topic already? Pass a diagnostic to jump ahead',
-      'Retake exams anytime to beat your best score',
-    ],
-  },
-  {
-    key: 'companions',
-    accent: 'coral',
-    title: 'Bring a companion',
-    body: 'A pixel friend joins your lessons, exams and celebrations. Unlock four more as you keep learning.',
-    sprite: 'mochi',
   },
   {
     key: 'streak',
-    accent: 'yellow',
-    title: 'Keep your streak alive',
-    body: 'Set a daily goal, earn XP every day and watch everything grow in the Progress tab.',
+    accent: 'amber',
+    title: 'Keep it going',
+    body: 'Set a daily goal and earn XP every day:',
     icon: 'flame',
-    bullets: ['Streaks reward you for learning daily', 'Achievements mark your milestones'],
+    bullets: [
+      'Streaks reward you for learning daily',
+      'A pixel friend joins you and celebrates progress',
+    ],
   },
 ];
 
@@ -103,7 +88,6 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
   const { playSfx } = useAudio();
   const [page, setPage] = useState(0);
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
   const last = SLIDES.length - 1;
 
   const finish = useCallback(() => {
@@ -147,18 +131,18 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
       style={[
         styles.root,
         {
-          backgroundColor: C.background,
+          backgroundColor: C.bg,
           paddingTop: insets.top + SPACING.md,
           paddingBottom: insets.bottom + SPACING.lg,
         },
       ]}
     >
-      {/* Header: context chip + skip/close, never blocks the learner */}
+      {/* Header: context + skip/close, never blocks the learner */}
       <View style={styles.header}>
-        <Chip
-          label={mode === 'first' ? 'Getting started' : 'Tutorial replay'}
+        <Badge
+          label={mode === 'first' ? 'Getting started' : 'Tutorial'}
+          tone="primary"
           icon="sparkles"
-          bg={C.secondaryBlue}
         />
         <Pressable
           onPress={finish}
@@ -187,19 +171,19 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
           <View
             style={[
               styles.stage,
-              { backgroundColor: accents[slide.accent] ?? C.secondaryBlue, borderColor: C.outline },
+              { backgroundColor: categoryTint(C, slide.accent).bg, borderColor: C.border },
             ]}
           >
             {slide.sprite ? (
               <AnimatedSprite companion={slide.sprite} size="lg" float />
             ) : (
-              <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                <Ionicons name={slide.icon ?? 'book'} size={38} color={C.navy} />
+              <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.border }]}>
+                <Ionicons name={slide.icon ?? 'book'} size={38} color={C.text} />
               </View>
             )}
           </View>
 
-          <Text style={[styles.title, { color: C.navy }]}>{slide.title}</Text>
+          <Text style={[styles.title, { color: C.text }]}>{slide.title}</Text>
           <Text style={[styles.body, { color: C.textMuted }]}>{slide.body}</Text>
 
           {slide.bullets ? (
@@ -207,7 +191,7 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
               {slide.bullets.map((line) => (
                 <View key={line} style={styles.bulletRow}>
                   <Ionicons name="checkmark-circle" size={15} color={C.success} />
-                  <Text style={[styles.bulletText, { color: C.navy }]}>{line}</Text>
+                  <Text style={[styles.bulletText, { color: C.text }]}>{line}</Text>
                 </View>
               ))}
             </View>
@@ -228,7 +212,7 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
               index === page && styles.dotActive,
               {
                 backgroundColor: index === page ? C.primary : C.textFaint,
-                borderColor: C.outline,
+                borderColor: C.border,
               },
             ]}
           />
@@ -238,7 +222,7 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
       {/* Controls: Back (when possible) + Next / Start learning */}
       <View style={styles.controls}>
         {page > 0 ? (
-          <NeoButton
+          <Button
             label="Back"
             icon="chevron-back"
             variant="secondary"
@@ -249,9 +233,9 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
         ) : (
           <View style={{ flex: 1 }} />
         )}
-        <NeoButton
-          label={isLast ? (mode === 'first' ? 'Start learning' : 'Done') : 'Next'}
-          icon={isLast ? 'rocket' : 'chevron-forward'}
+        <Button
+          label={isLast ? (mode === 'first' ? 'Choose your first course' : 'Done') : 'Next'}
+          icon={isLast ? 'compass' : 'chevron-forward'}
           size="md"
           onPress={goNext}
           style={{ flex: 2 }}
@@ -282,7 +266,7 @@ const makeStyles = (C: Palette) =>
       justifyContent: 'center',
     },
     skipPressed: {
-      backgroundColor: C.secondaryBlue,
+      backgroundColor: C.primarySoft,
     },
     skipText: {
       fontFamily: FONT.bold,
@@ -301,7 +285,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: RADIUS.xl,
-      borderWidth: 2.5,
+      borderWidth: 1,
       paddingVertical: SPACING.xl,
       paddingHorizontal: SPACING.xl,
     },
@@ -309,12 +293,12 @@ const makeStyles = (C: Palette) =>
       width: 92,
       height: 92,
       borderRadius: 26,
-      borderWidth: 2.5,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 25,
       textAlign: 'center',
     },
@@ -335,8 +319,8 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       gap: SPACING.sm,
       backgroundColor: C.surface,
-      borderWidth: 2,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.md,
       paddingVertical: SPACING.sm,
       paddingHorizontal: SPACING.md,
@@ -358,7 +342,7 @@ const makeStyles = (C: Palette) =>
       width: 9,
       height: 9,
       borderRadius: 5,
-      borderWidth: 2,
+      borderWidth: 1,
     },
     dotActive: {
       width: 24,

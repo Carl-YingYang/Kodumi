@@ -1,7 +1,7 @@
 import { Text, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { FONT, RADIUS, SPACING, neoShadow } from "@/constants/theme";
+import { FONT, SPACING } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 
 /**
@@ -18,19 +18,18 @@ interface TabBarProps {
 const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyphMap }> = {
   home: { label: 'Home', icon: 'home' },
   courses: { label: 'Courses', icon: 'map' },
-  gamemaster: { label: 'Games', icon: 'game-controller' },
   progress: { label: 'Progress', icon: 'stats-chart' },
   companions: { label: 'Companions', icon: 'heart' },
 };
 
-/** Chunky neo-brutalist bottom navigation for the five main tabs. */
+/** Clean bottom navigation for the four main tabs. */
 export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
   const C = useThemeColors();
   return (
     <View
       style={[
         styles.wrap,
-        { backgroundColor: C.surface, borderTopColor: C.outline, paddingBottom: Math.max(insets.bottom, 10) },
+        { backgroundColor: C.surface, borderTopColor: C.border, paddingBottom: Math.max(insets.bottom, 10) },
       ]}
     >
       {state.routes.map((route, index) => {
@@ -46,19 +45,18 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
             accessibilityState={{ selected: focused }}
             style={({ pressed }) => [
               styles.item,
-              focused && [
-                styles.itemActive,
-                { backgroundColor: C.primary, borderColor: C.outline, ...neoShadow(3, C.shadow) },
-              ],
-              pressed && { transform: [{ translateY: 1 }] },
+              pressed && { opacity: 0.7 },
             ]}
           >
             <Ionicons
               name={meta.icon}
               size={21}
-              color={focused ? C.onFill : C.textMuted}
+              color={focused ? C.primary : C.textFaint}
             />
-            <Text style={[styles.label, { color: focused ? C.onFill : C.textMuted }]} numberOfLines={1}>
+            <Text
+              style={[styles.label, { color: focused ? C.primary : C.textFaint }]}
+              numberOfLines={1}
+            >
               {meta.label}
             </Text>
           </Pressable>
@@ -71,10 +69,9 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
 const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
-    gap: SPACING.sm,
     paddingHorizontal: SPACING.md,
     paddingTop: SPACING.sm,
-    borderTopWidth: 2.5,
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   item: {
     flex: 1,
@@ -82,14 +79,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 2,
     paddingVertical: 8,
-    borderRadius: RADIUS.md,
-    borderWidth: 2,
-    borderColor: 'transparent',
     minHeight: 52,
   },
-  itemActive: {},
   label: {
-    fontFamily: FONT.bold,
+    fontFamily: FONT.semibold,
     fontSize: 11,
   },
 });

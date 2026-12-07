@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Globe,
-  KeyRound,
   LifeBuoy,
   LogOut,
   Mail,
@@ -12,12 +10,11 @@ import {
   Sun,
 } from 'lucide-react';
 import type { Session } from '@supabase/supabase-js';
-import { getSupabase, SUPABASE_PROJECT_HOST } from '../lib/supabase';
+import { getSupabase } from '../lib/supabase';
 import { useThemeMode } from '../state/ThemeMode';
 import {
   AvatarTile,
   Chip,
-  DetailCell,
   ErrorState,
   LoadingState,
   NeoCard,
@@ -38,11 +35,12 @@ const MODE_OPTIONS = [
 ] as const;
 
 /**
- * Game Master Account / Settings: real account facts from Supabase Auth and
- * the profiles table, a recovery email action, a working appearance switcher
- * (the web equivalent of the app's light/dark/system setting) and a sign-out
- * action. No decorative settings - every control on this page actually does
- * something.
+ * Account page: the signed-in instructor's identity from Supabase Auth and
+ * the profiles table, the app-wide appearance switcher (light / dark /
+ * system - this is the only theme control since the shell toggle was
+ * removed), a password reset email action and sign-out. No decorative
+ * settings and no technical connection details - every control here does
+ * something an instructor needs.
  */
 export default function AccountPage({ session }: Props) {
   const navigate = useNavigate();
@@ -52,7 +50,7 @@ export default function AccountPage({ session }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [signedOut, setSignedOut] = useState(false);
 
-  // Password recovery email (redirects to /reset).
+  // Password reset email (opens the reset screen from the emailed link).
   const [recoveryBusy, setRecoveryBusy] = useState(false);
   const [recoverySent, setRecoverySent] = useState(false);
   const [recoveryError, setRecoveryError] = useState<string | null>(null);
@@ -107,14 +105,14 @@ export default function AccountPage({ session }: Props) {
   }
   const email = session.user.email ?? 'unknown';
   const displayName = profile?.display_name ?? email.split('@')[0];
-  const isGameMaster = profile?.role === 'teacher';
+  const isInstructor = profile?.role === 'teacher';
 
   return (
     <div className="stack">
       <PageHeader
-        kicker="Game Master Account"
+        kicker="Your account"
         title="Account"
-        subtitle="Your identity, appearance and connection to the Kodumi backend."
+        subtitle="Your profile, appearance and sign-out."
       />
 
       {loading ? (
@@ -135,13 +133,13 @@ export default function AccountPage({ session }: Props) {
                 <div className="meta-row" style={{ marginTop: 8 }}>
                   <Chip label={email} icon={Mail} bg="surface" />
                   <Chip
-                    label={isGameMaster ? 'Game Master' : 'Verified account'}
+                    label={isInstructor ? 'Instructor' : 'Account'}
                     icon={ShieldCheck}
-                    bg={isGameMaster ? 'mint' : 'coral'}
+                    bg={isInstructor ? 'mint' : 'coral'}
                   />
                 </div>
                 <p className="page-subtitle" style={{ marginTop: 8 }}>
-                  Member since {profile ? formatDateTime(profile.created_at) : '-'}
+                  Member since {profile ? formatDateTime(profile.created_at) : '--'}
                 </p>
               </div>
             </div>
@@ -150,9 +148,9 @@ export default function AccountPage({ session }: Props) {
           <NeoCard>
             <SectionTitle
               title="Appearance"
-              subtitle="Mirrors the mobile app light and dark palettes."
+              subtitle="Light, dark, or follow your system setting."
             />
-            <div className="mode-options" role="group" aria-label="Appearance mode">
+            <div className="mode-options" role="group" aria-label="Appearance">
               {MODE_OPTIONS.map(({ mode: option, label, icon: Icon }) => (
                 <button
                   key={option}
@@ -169,61 +167,7 @@ export default function AccountPage({ session }: Props) {
           </NeoCard>
 
           <NeoCard>
-            <SectionTitle title="Session details" subtitle="Facts from your current Supabase session." />
-            <div className="detail-grid" style={{ marginTop: 14 }}>
-              <DetailCell
-                label="Last sign-in"
-                value={session.user.last_sign_in_at ? formatDateTime(session.user.last_sign_in_at) : '-'}
-                icon={KeyRound}
-              />
-              <DetailCell
-                label="Account created"
-                value={session.user.created_at ? formatDateTime(session.user.created_at) : '-'}
-                icon={ShieldCheck}
-              />
-              <DetailCell label="Auth provider" value="Email + password" icon={Mail} />
-            </div>
-          </NeoCard>
-
-          <NeoCard>
-            <SectionTitle
-              title="Backend connection"
-              subtitle="The shared Supabase project also powers the mobile app."
-            />
-            <div className="kv-list" style={{ marginTop: 10 }}>
-              <div className="kv-row">
-                <span className="kv-key">
-                  <Globe size={14} aria-hidden="true" />
-                  Project host
-                </span>
-                <span className="kv-val">{SUPABASE_PROJECT_HOST || 'not configured'}</span>
-              </div>
-              <div className="kv-row">
-                <span className="kv-key">
-                  <KeyRound size={14} aria-hidden="true" />
-                  Credential in use
-                </span>
-                <span className="kv-val">Publishable anon key (safe for browsers)</span>
-              </div>
-              <div className="kv-row">
-                <span className="kv-key">
-                  <ShieldCheck size={14} aria-hidden="true" />
-                  Data access
-                </span>
-                <span className="kv-val">Row Level Security decides what this account reads</span>
-              </div>
-            </div>
-            <p className="faint" style={{ fontSize: 12.5, marginTop: 10 }}>
-              Service role secrets never live in this browser app; they stay inside Edge
-              Function secrets on the backend.
-            </p>
-          </NeoCard>
-
-          <NeoCard>
-            <SectionTitle
-              title="Password"
-              subtitle="We email a recovery link that opens the reset page."
-            />
+            <SectionTitle title="Password" subtitle="We email you a link to set a new password." />
             {recoverySent ? (
               <div className="success-box" role="status" aria-live="polite" style={{ marginTop: 12 }}>
                 <LifeBuoy size={16} aria-hidden="true" />
@@ -241,16 +185,12 @@ export default function AccountPage({ session }: Props) {
               disabled={recoveryBusy}
             >
               <LifeBuoy size={16} aria-hidden="true" />
-              {recoveryBusy ? 'Sending...' : 'Send password recovery email'}
+              {recoveryBusy ? 'Sending...' : 'Send password reset email'}
             </button>
-            <p className="faint" style={{ fontSize: 12, marginTop: 8 }}>
-              The link opens {typeof window !== 'undefined' ? window.location.origin : ''}/reset,
-              where you can set a new password.
-            </p>
           </NeoCard>
 
           <NeoCard>
-            <SectionTitle title="Session" subtitle="Leave the control center." />
+            <SectionTitle title="Session" subtitle="Sign out of Kodumi on this device." />
             <button
               type="button"
               className="btn btn-secondary"

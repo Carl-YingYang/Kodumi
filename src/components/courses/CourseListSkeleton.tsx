@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 
-import { RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { RADIUS, SPACING, cardShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CourseListSkeletonProps {
@@ -42,9 +42,9 @@ function Bone({
           width: width ?? '100%',
           height,
           borderRadius: radius,
-          backgroundColor: C.lockedBg,
-          borderWidth: 2,
-          borderColor: C.outline,
+          backgroundColor: C.surfaceAlt,
+          borderWidth: 1,
+          borderColor: C.border,
           opacity: pulse,
         },
         style,
@@ -66,7 +66,7 @@ export function CourseListSkeleton({ groups = 2 }: CourseListSkeletonProps) {
     <View accessibilityLabel="Loading courses" style={styles.wrap}>
       {Array.from({ length: groups }).map((_, groupIndex) => (
         <View key={groupIndex} style={styles.group}>
-          <View style={[styles.groupHeader, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(3, C.shadow)]}>
+          <View style={[styles.groupHeader, { backgroundColor: C.surface, borderColor: C.border }, cardShadow(C)]}>
             <Bone width={42} height={42} radius={13} C={C} />
             <View style={styles.groupHeaderText}>
               <Bone width={'55%' as `${number}%`} height={16} radius={8} C={C} />
@@ -76,7 +76,7 @@ export function CourseListSkeleton({ groups = 2 }: CourseListSkeletonProps) {
             <Bone width={22} height={22} radius={11} C={C} />
           </View>
           {Array.from({ length: 2 }).map((__, rowIndex) => (
-            <View key={rowIndex} style={[styles.row, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(2, C.shadow)]}>
+            <View key={rowIndex} style={[styles.row, { backgroundColor: C.surface, borderColor: C.border }, cardShadow(C)]}>
               <Bone width={46} height={46} radius={14} C={C} />
               <View style={styles.rowText}>
                 <Bone width={'70%' as `${number}%`} height={15} radius={7} C={C} />
@@ -99,7 +99,7 @@ export function LearningPathSkeleton() {
     <View accessibilityLabel="Loading your course" style={styles.wrap}>
       <Bone width={'60%' as `${number}%`} height={26} radius={9} C={C} />
       <Bone width={'90%' as `${number}%`} height={13} radius={7} C={C} />
-      <View style={[styles.pathBanner, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(4, C.shadow)]}>
+      <View style={[styles.pathBanner, { backgroundColor: C.surface, borderColor: C.border }, cardShadow(C)]}>
         <Bone width={'45%' as `${number}%`} height={18} radius={8} C={C} />
         <Bone width={'100%' as `${number}%`} height={12} radius={6} C={C} />
         <Bone width={'100%' as `${number}%`} height={14} radius={7} C={C} />
@@ -129,7 +129,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
     },
@@ -142,7 +142,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       minHeight: 68,
@@ -154,7 +154,7 @@ const makeStyles = (C: Palette) =>
     },
     pathBanner: {
       gap: SPACING.md,
-      borderWidth: 2.5,
+      borderWidth: 1,
       borderRadius: RADIUS.lg,
       padding: SPACING.lg,
     },

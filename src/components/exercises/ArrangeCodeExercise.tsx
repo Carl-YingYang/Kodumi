@@ -11,13 +11,12 @@
 import { useMemo, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip } from "@/components/ui/primitives";
+import { Badge, Button } from '@/components/ui/core';
 import {
   FONT,
   RADIUS,
   SPACING,
-  neoShadow,
+  cardShadow,
   type Palette,
 } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
@@ -77,7 +76,7 @@ export function ArrangeCodeExercise({
         <Text style={styles.sectionLabel}>
           Tap blocks to build your program
         </Text>
-        <Chip label={`${remaining} left in pool`} />
+        <Badge label={`${remaining} left in pool`} />
       </View>
 
       <View>
@@ -133,7 +132,7 @@ export function ArrangeCodeExercise({
 
       {!locked ? (
         <View style={styles.controlsRow}>
-          <NeoButton
+          <Button
             label="Reset"
             icon="refresh"
             variant="secondary"
@@ -141,7 +140,7 @@ export function ArrangeCodeExercise({
             onPress={() => setPlaced([])}
             style={styles.controlButton}
           />
-          <NeoButton
+          <Button
             label={
               mode === "exam" ? examCtaLabel(answered, dirty) : "Check order"
             }
@@ -179,13 +178,13 @@ const makeStyles = (C: Palette) =>
     },
     poolBlock: {
       backgroundColor: C.surface,
-      borderWidth: 2.5,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       marginBottom: 10,
       minHeight: 44,
-      ...neoShadow(2, C.shadow),
+      ...cardShadow(C),
     },
     blockPressed: {
       transform: [{ translateY: 1 }],
@@ -195,9 +194,9 @@ const makeStyles = (C: Palette) =>
       flexDirection: "row",
       alignItems: "flex-start",
       gap: SPACING.sm,
-      backgroundColor: C.secondaryBlue,
-      borderWidth: 2.5,
-      borderColor: C.outline,
+      backgroundColor: C.primarySoft,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       marginBottom: 10,
@@ -207,13 +206,13 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.monoBold,
       fontSize: 13.5,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
     },
     blockText: {
       fontFamily: FONT.mono,
       fontSize: 13.5,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
       flex: 1,
     },
     revealArea: {
@@ -223,9 +222,9 @@ const makeStyles = (C: Palette) =>
       flexDirection: "row",
       alignItems: "flex-start",
       gap: SPACING.sm,
-      backgroundColor: C.mint,
-      borderWidth: 2,
-      borderColor: C.outline,
+      backgroundColor: C.successSoft,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
     },

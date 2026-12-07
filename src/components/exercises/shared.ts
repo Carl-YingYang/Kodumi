@@ -81,21 +81,21 @@ export const makeExerciseStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 14,
       lineHeight: 21,
-      color: C.navy,
+      color: C.text,
     },
     /** Inline monospace text (values, code fragments). */
     mono: {
       fontFamily: FONT.mono,
       fontSize: 13.5,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
     },
     /** Bold monospace text (variable names, code fragments in emphasis). */
     monoBold: {
       fontFamily: FONT.monoBold,
       fontSize: 13.5,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
     },
     /** Wrapping row of tappable chips (tokens, hints). */
     chipRow: {

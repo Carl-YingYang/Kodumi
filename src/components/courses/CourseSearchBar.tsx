@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, cardShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CourseSearchBarProps {
@@ -20,7 +20,7 @@ export function CourseSearchBar({ value, onChangeText, activeFilterCount, onOpen
 
   return (
     <View style={styles.row}>
-      <View style={[styles.field, { backgroundColor: C.surface, borderColor: C.outline }]}>
+      <View style={[styles.field, { backgroundColor: C.surface, borderColor: C.border }]}>
         <Ionicons name="search" size={17} color={C.textMuted} />
         <TextInput
           style={styles.input}
@@ -54,14 +54,14 @@ export function CourseSearchBar({ value, onChangeText, activeFilterCount, onOpen
         }
         style={({ pressed }) => [
           styles.filterButton,
-          { backgroundColor: activeFilterCount > 0 ? C.yellow : C.surface, borderColor: C.outline },
-          neoShadow(3, C.shadow),
+          { backgroundColor: activeFilterCount > 0 ? C.warningSoft : C.surface, borderColor: C.border },
+          cardShadow(C),
           pressed && styles.pressed,
         ]}
       >
-        <Ionicons name="options" size={19} color={C.navy} />
+        <Ionicons name="options" size={19} color={C.text} />
         {activeFilterCount > 0 ? (
-          <View style={[styles.badge, { backgroundColor: C.primary, borderColor: C.outline }]}>
+          <View style={[styles.badge, { backgroundColor: C.primary, borderColor: C.border }]}>
             <Text style={styles.badgeText}>{activeFilterCount}</Text>
           </View>
         ) : null}
@@ -82,7 +82,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       paddingHorizontal: SPACING.md,
       minHeight: 48,
@@ -91,7 +91,7 @@ const makeStyles = (C: Palette) =>
       flex: 1,
       fontFamily: FONT.semibold,
       fontSize: 14.5,
-      color: C.navy,
+      color: C.text,
       paddingVertical: 0,
       minWidth: 0,
     },
@@ -105,7 +105,7 @@ const makeStyles = (C: Palette) =>
       width: 48,
       height: 48,
       borderRadius: RADIUS.md,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -119,15 +119,15 @@ const makeStyles = (C: Palette) =>
       minWidth: 18,
       height: 18,
       borderRadius: RADIUS.pill,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 4,
     },
     badgeText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 10,
-      color: C.onFill,
+      color: C.onPrimary,
       lineHeight: 12,
     },
   });

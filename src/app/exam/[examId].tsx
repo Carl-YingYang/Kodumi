@@ -9,9 +9,8 @@ import { CharacterStage } from '@/components/characters/CharacterStage';
 import { ExerciseRenderer } from '@/components/exercises';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
+import { Badge, Button, Card, LoadingView, ProgressBar } from '@/components/ui/core';
+import { FONT, RADIUS, SPACING, cardShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { checkAnswer } from '@/features/learning/answerValidation';
@@ -289,7 +288,7 @@ export default function ExamScreen() {
       // Never leave the Player on a frozen screen: surface the reason and
       // let them retry or leave. Exam generation can legitimately fail for
       // custom courses whose blueprint no longer matches their questions.
-      const message = err instanceof Error ? err.message : 'Could not start the exam';
+      const message = err instanceof Error ? err.message : "Couldn't start the test";
       setFormError(message);
     } finally {
       setStarting(false);
@@ -355,15 +354,15 @@ export default function ExamScreen() {
 
   if (!state) return null;
   if (!course && courseLoading && parsed) {
-    return <LoadingView label="Loading your exam..." />;
+    return <LoadingView label="Loading..." />;
   }
   if (!course || !parsed) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
-          <Text style={styles.errorTitle}>{courseError ?? 'Exam not found'}</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+        <Card>
+          <Text style={styles.errorTitle}>{courseError ?? 'Test not found'}</Text>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -374,10 +373,10 @@ export default function ExamScreen() {
 
   const examTitle =
     kind === 'module'
-      ? `${mod?.title ?? 'Module'} examination`
+      ? `Unit test: ${mod?.title ?? ''}`
       : kind === 'course'
-        ? `${course.title} - final exam`
-        : `Jump ahead: ${mod?.title ?? ''}`;
+        ? `Final test: ${course.title}`
+        : `Skip ahead: ${mod?.title ?? ''}`;
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
@@ -392,12 +391,12 @@ export default function ExamScreen() {
               accessibilityLabel="Go back"
               hitSlop={12}
             >
-              <Ionicons name="chevron-back" size={26} color={C.navy} />
+              <Ionicons name="chevron-back" size={26} color={C.text} />
             </Pressable>
-            <Chip
-              label={kind === 'diagnostic' ? 'Diagnostic' : 'Examination'}
+            <Badge
+              label={kind === 'diagnostic' ? 'Skip ahead' : 'Test'}
               icon={kind === 'diagnostic' ? 'rocket' : 'library'}
-              bg={kind === 'diagnostic' ? C.mint : C.lavender}
+              tone="success"
             />
           </View>
 
@@ -405,28 +404,28 @@ export default function ExamScreen() {
           <Text style={styles.examDesc}>
             {kind === 'diagnostic'
               ? eligibility?.reason ??
-                'Answer a short randomized assessment. Pass it to skip ahead without losing review access.'
-              : 'A randomized assessment covering every topic of this content. Answers stay hidden until you submit.'}
+                'Answer a short set of questions. Pass it to skip ahead - you keep review access.'
+              : 'Questions cover every topic of this unit. Answers stay hidden until you submit.'}
           </Text>
 
           {kind === 'diagnostic' ? (
-            <NeoCard bg={C.mint}>
+            <Card bg={C.successSoft}>
               <View style={styles.introRow}>
-                <Ionicons name="information-circle" size={18} color={C.navy} />
+                <Ionicons name="information-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the module as tested out - you
-                  keep review access and the module exam stays available. No XP is awarded.
+                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing skips the rest of this unit - you
+                  keep review access and the unit test stays available. No XP is awarded.
                 </Text>
               </View>
               <View style={styles.introRow}>
-                <Ionicons name="close-circle" size={18} color={C.navy} />
+                <Ionicons name="close-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  Not passing changes nothing: Kodumi simply recommends the lessons to study.
+                  Not passing changes nothing - Kodumi simply recommends lessons to study.
                 </Text>
               </View>
-            </NeoCard>
+            </Card>
           ) : (
-            <NeoCard bg={C.secondaryBlue}>
+            <Card bg={C.primarySoft}>
               <View style={styles.introGrid}>
                 <View style={styles.introStat}>
                   <Text style={styles.introStatValue}>{blueprint?.questionCount ?? '?'}</Text>
@@ -444,39 +443,38 @@ export default function ExamScreen() {
                 </View>
               </View>
               <View style={[styles.introRow, { marginTop: SPACING.md }]}>
-                <Ionicons name="information-circle" size={18} color={C.navy} />
+                <Ionicons name="information-circle" size={18} color={C.text} />
                 <Text style={styles.introRowText}>
-                  No feedback during the exam: answer, flag questions for review, and submit when
-                  ready. Correct answers and explanations unlock after submission.
+                  Answers stay hidden until you submit. Flag questions to review them before submitting.
                 </Text>
               </View>
-            </NeoCard>
+            </Card>
           )}
 
           {kind !== 'diagnostic' && blueprint ? (
-            <NeoCard>
-              <Text style={styles.coverageTitle}>Coverage blueprint</Text>
+            <Card>
+              <Text style={styles.coverageTitle}>What it covers</Text>
               <View style={styles.coverageList}>
                 {blueprint.blueprint.map((item) => (
                   <View key={item.topicId} style={styles.coverageRow}>
                     <Text style={styles.coverageTopic}>{TOPIC_LABELS[item.topicId] ?? item.topicId}</Text>
-                    <Chip label={`${item.count}`} icon="help-circle" bg={C.surface} />
+                    <Badge label={`${item.count}`} icon="help-circle" tone="neutral" />
                   </View>
                 ))}
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
           {formError ? (
-            <NeoCard bg={C.coral}>
+            <Card bg={C.dangerSoft}>
               <View style={styles.introRow}>
-                <Ionicons name="warning" size={18} color={C.navy} />
+                <Ionicons name="warning" size={18} color={C.text} />
                 <Text style={styles.introRowText}>{formError}</Text>
               </View>
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoButton
+          <Button
             label={starting ? 'Preparing...' : 'Start assessment'}
             icon="play"
             size="lg"
@@ -498,23 +496,23 @@ export default function ExamScreen() {
     const companionState = result.passed ? 'celebrate' : 'confused';
     const message = result.passed
       ? kind === 'diagnostic'
-        ? 'Proven! The module is now marked as tested out.'
+        ? 'Proven! This unit is now marked as skipped ahead.'
         : result.score >= 90
           ? 'Outstanding result! Your companion is thrilled!'
           : 'Passed! Your knowledge is growing strong.'
       : kind === 'diagnostic'
         ? 'Not this time - study the recommended lessons and try again.'
-        : 'Needs review - go through the answers, fix mistakes, and retake anytime.';
+        : 'Needs review - go through the answers and try again anytime.';
 
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>{result.passed ? 'Exam passed!' : 'Exam submitted'}</Text>
+          <Text style={styles.resultsTitle}>{result.passed ? 'Test passed!' : 'Test submitted'}</Text>
           <CharacterStage companion={companion} state={companionState} size="hero" burstKey={1} />
           <Text style={styles.companionMessage}>{message}</Text>
 
           <View style={styles.scoreRow}>
-            <View style={[styles.scoreBox, { backgroundColor: result.passed ? C.mint : C.coral }]}>
+            <View style={[styles.scoreBox, { backgroundColor: result.passed ? C.successSoft : C.dangerSoft }]}>
               <Text style={styles.scoreValue}>{result.score}%</Text>
               <Text style={styles.scoreLabel}>score</Text>
             </View>
@@ -534,17 +532,16 @@ export default function ExamScreen() {
           </Text>
 
           {result.wrongQuestionIds.length > 0 ? (
-            <NeoCard bg={C.coral} style={styles.resultCard}>
+            <Card bg={C.dangerSoft} style={styles.resultCard}>
               <Text style={styles.fixTitle}>
                 {result.wrongQuestionIds.length} question
                 {result.wrongQuestionIds.length === 1 ? '' : 's'} to review
               </Text>
               <Text style={styles.fixHint}>
-                The official score of this attempt never changes. Review and fix mistakes below, or
-                retake for a fresh randomized form.
+                The official score never changes. Review mistakes below, or retake for a fresh set of questions.
               </Text>
               <View style={styles.resultButtons}>
-                <NeoButton
+                <Button
                   label="Review answers"
                   icon="eye"
                   variant="secondary"
@@ -554,24 +551,24 @@ export default function ExamScreen() {
                   }}
                   style={{ flex: 1 }}
                 />
-                <NeoButton label="Fix mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
+                <Button label="Review mistakes" icon="build" onPress={startExamFix} style={{ flex: 1 }} />
               </View>
-            </NeoCard>
+            </Card>
           ) : (
-            <NeoCard bg={C.mint} style={styles.resultCard}>
+            <Card bg={C.successSoft} style={styles.resultCard}>
               <Text style={styles.fixTitle}>Every answer correct!</Text>
-              <NeoButton
+              <Button
                 label="Review answers"
                 icon="eye"
                 variant="secondary"
                 onPress={() => setPhase('review')}
                 style={{ marginTop: SPACING.md }}
               />
-            </NeoCard>
+            </Card>
           )}
 
           {kind === 'diagnostic' && moduleId && !result.passed ? (
-            <NeoCard>
+            <Card>
               <Text style={styles.fixTitle}>Recommended lessons</Text>
               {recommendedLessons(
                 course.id,
@@ -584,7 +581,7 @@ export default function ExamScreen() {
                   <Text style={styles.recommendText} numberOfLines={2}>
                     {rec.title}
                   </Text>
-                  <NeoButton
+                  <Button
                     label="Study"
                     size="sm"
                     variant="secondary"
@@ -597,10 +594,10 @@ export default function ExamScreen() {
                   />
                 </View>
               ))}
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoButton
+          <Button
             label="Back to course path"
             icon="map"
             size="lg"
@@ -623,7 +620,7 @@ export default function ExamScreen() {
             accessibilityLabel="Back to results"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.text} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Answer review</Text>
@@ -637,7 +634,7 @@ export default function ExamScreen() {
             const isCorrect = result.correctByQid[qid] ?? false;
             const correctText = correctAnswerPreview(q);
             return (
-              <NeoCard key={qid} style={styles.reviewCard}>
+              <Card key={qid} style={styles.reviewCard}>
                 <View style={styles.reviewHead}>
                   <Ionicons
                     name={isCorrect ? 'checkmark-circle' : 'close-circle'}
@@ -645,9 +642,9 @@ export default function ExamScreen() {
                     color={isCorrect ? C.success : C.danger}
                   />
                   <Text style={styles.reviewCount}>Question {idx + 1}</Text>
-                  <Chip
+                  <Badge
                     label={isCorrect ? 'Correct' : 'Incorrect'}
-                    bg={isCorrect ? C.mint : C.coral}
+                    tone="success"
                   />
                 </View>
                 <Text style={styles.reviewPrompt}>{q.prompt}</Text>
@@ -657,10 +654,10 @@ export default function ExamScreen() {
                   </View>
                 )}
                 <Text style={styles.explanation}>{q.explanation}</Text>
-              </NeoCard>
+              </Card>
             );
           })}
-          <NeoButton label="Back to results" icon="arrow-back" fullWidth onPress={() => setPhase('results')} />
+          <Button label="Back to results" icon="arrow-back" fullWidth onPress={() => setPhase('results')} />
         </ScrollView>
       </View>
     );
@@ -685,7 +682,7 @@ export default function ExamScreen() {
             accessibilityLabel="Back to results"
             hitSlop={12}
           >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.text} />
           </Pressable>
           <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
             <Text style={styles.quizTitle}>Fix exam mistakes</Text>
@@ -696,7 +693,7 @@ export default function ExamScreen() {
               color={C.primary}
             />
           </View>
-          <Chip label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" bg={C.mint} />
+          <Badge label={`${correctedSoFar}/${fixSession.questionIds.length}`} icon="build" tone="success" />
         </View>
         <ScrollView
           ref={scrollRef}
@@ -708,10 +705,10 @@ export default function ExamScreen() {
             <Text style={styles.questionCount}>
               Question {fixSession.index + 1} of {fixSession.questionIds.length}
             </Text>
-            <Chip
-              label="Corrections never change the official score"
+            <Badge
+              label="Reviewing mistakes never changes the official score"
               icon="shield-checkmark"
-              bg={C.lavender}
+              tone="primary"
             />
           </View>
           <ExerciseRenderer
@@ -777,13 +774,13 @@ export default function ExamScreen() {
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>Corrections reviewed!</Text>
+          <Text style={styles.resultsTitle}>All reviewed!</Text>
           <CharacterStage companion={companion} state="happy" size="hero" burstKey={1} />
           <Text style={styles.companionMessage}>
             You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
             stays exactly as it was - retake the exam anytime for a fresh score.
           </Text>
-          <NeoButton
+          <Button
             label="Back to course path"
             icon="map"
             size="lg"
@@ -817,13 +814,13 @@ export default function ExamScreen() {
           <ProgressBar value={answeredCount} max={formQuestions.length} height={10} color={C.primary} />
         </View>
         {durationSec > 0 ? (
-          <Chip
+          <Badge
             label={formatRemaining(remainingSec)}
             icon="time"
-            bg={remainingSec < 60 ? C.coral : C.yellow}
+            tone="warning"
           />
         ) : (
-          <Chip label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" bg={C.lavender} />
+          <Badge label={`+${Math.max(1, Math.floor(elapsedSec / 60))}m`} icon="time" tone="primary" />
         )}
       </View>
 
@@ -872,8 +869,8 @@ export default function ExamScreen() {
             accessibilityLabel={flagged ? 'Remove review flag' : 'Flag for review'}
             style={[styles.flagButton, flagged && styles.flagButtonActive]}
           >
-            <Ionicons name="flag" size={16} color={flagged ? C.onFill : C.navy} />
-            <Text style={[styles.flagText, flagged && { color: C.onFill }]}>
+            <Ionicons name="flag" size={16} color={flagged ? C.onPrimary : C.text} />
+            <Text style={[styles.flagText, flagged && { color: C.onPrimary }]}>
               {flagged ? 'Flagged' : 'Flag'}
             </Text>
           </Pressable>
@@ -892,7 +889,7 @@ export default function ExamScreen() {
         <View style={{ height: 40 }} />
 
         <View style={styles.navRow}>
-          <NeoButton
+          <Button
             label="Previous"
             icon="chevron-back"
             variant="secondary"
@@ -901,7 +898,7 @@ export default function ExamScreen() {
             style={{ flex: 1 }}
           />
           {session.index + 1 < formQuestions.length ? (
-            <NeoButton
+            <Button
               label="Next"
               icon="chevron-forward"
               variant="secondary"
@@ -916,7 +913,7 @@ export default function ExamScreen() {
 
       {/* Submit bar (normal flex child below the ScrollView) */}
       <View style={[styles.submitBar, { paddingBottom: insets.bottom + SPACING.md }]}>
-        <NeoButton
+        <Button
           label={`Submit exam (${answeredCount}/${formQuestions.length} answered)`}
           icon="checkmark-done"
           size="lg"
@@ -927,7 +924,7 @@ export default function ExamScreen() {
 
       <ConfirmDialog
         visible={submitDialog}
-        title="Submit this exam?"
+        title="Submit this test?"
         message={
           formQuestions.length - answeredCount > 0
             ? `You have ${formQuestions.length - answeredCount} unanswered question${
@@ -989,7 +986,7 @@ function correctAnswerPreview(q: Question): string {
 const makeStyles = (C: Palette) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: C.background,
+    backgroundColor: C.bg,
   },
   center: {
     flex: 1,
@@ -1008,16 +1005,16 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.sm,
   },
   examTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 28,
-    color: C.navy,
+    color: C.text,
     marginTop: SPACING.md,
   },
   examDesc: {
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: C.navy,
+    color: C.text,
     opacity: 0.8,
     marginTop: -SPACING.md + 2,
   },
@@ -1031,7 +1028,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 13,
     lineHeight: 18,
-    color: C.navy,
+    color: C.text,
     flex: 1,
     opacity: 0.85,
   },
@@ -1042,16 +1039,16 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   introStat: {
     flex: 1,
     backgroundColor: C.surface,
-    borderWidth: 2,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
     alignItems: 'center',
   },
   introStatValue: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 16,
-    color: C.navy,
+    color: C.text,
   },
   introStatLabel: {
     fontFamily: FONT.semibold,
@@ -1060,9 +1057,9 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     marginTop: 2,
   },
   coverageTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 15,
-    color: C.navy,
+    color: C.text,
   },
   coverageList: {
     gap: SPACING.md,
@@ -1077,7 +1074,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   coverageTopic: {
     fontFamily: FONT.semibold,
     fontSize: 13.5,
-    color: C.navy,
+    color: C.text,
     flex: 1,
   },
   examNote: {
@@ -1096,9 +1093,9 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.md,
   },
   quizTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 16,
-    color: C.navy,
+    color: C.text,
     marginBottom: 6,
   },
   reviewNote: {
@@ -1117,19 +1114,19 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 5,
-    borderWidth: 2,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     backgroundColor: C.surface,
   },
   dotAnswered: {
     backgroundColor: C.success,
   },
   dotCurrent: {
-    backgroundColor: C.yellow,
-    borderWidth: 2.5,
+    backgroundColor: C.warningSoft,
+    borderWidth: 1,
   },
   dotFlagged: {
-    backgroundColor: C.lavender,
+    backgroundColor: C.primarySoft,
   },
   quizContent: {
     gap: SPACING.lg,
@@ -1141,16 +1138,16 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.md,
   },
   questionCount: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 15,
-    color: C.navy,
+    color: C.text,
   },
   flagButton: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    borderWidth: 2,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: 6,
@@ -1163,7 +1160,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   flagText: {
     fontFamily: FONT.bold,
     fontSize: 12,
-    color: C.navy,
+    color: C.text,
   },
   navRow: {
     flexDirection: 'row',
@@ -1172,7 +1169,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   submitBar: {
     backgroundColor: C.surface,
     borderTopWidth: 2.5,
-    borderTopColor: C.outline,
+    borderTopColor: C.border,
     paddingHorizontal: SPACING.lg,
     paddingTop: SPACING.md,
   },
@@ -1180,20 +1177,20 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontFamily: FONT.regular,
     fontSize: 14.5,
     lineHeight: 21,
-    color: C.navy,
+    color: C.text,
     opacity: 0.85,
   },
   resultsTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 32,
-    color: C.navy,
+    color: C.text,
     textAlign: 'center',
   },
   companionMessage: {
     fontFamily: FONT.bold,
     fontSize: 15,
     lineHeight: 21,
-    color: C.navy,
+    color: C.text,
     textAlign: 'center',
     paddingHorizontal: SPACING.lg,
   },
@@ -1205,17 +1202,17 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   scoreBox: {
     minWidth: 92,
     backgroundColor: C.surface,
-    borderWidth: 2.5,
-    borderColor: C.outline,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.lg,
     padding: SPACING.md,
     alignItems: 'center',
-    ...neoShadow(3, C.shadow),
+    ...cardShadow(C),
   },
   scoreValue: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 20,
-    color: C.navy,
+    color: C.text,
   },
   scoreLabel: {
     fontFamily: FONT.semibold,
@@ -1238,15 +1235,15 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     marginTop: SPACING.sm,
   },
   fixTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 15,
-    color: C.navy,
+    color: C.text,
   },
   fixHint: {
     fontFamily: FONT.regular,
     fontSize: 12.5,
     lineHeight: 17,
-    color: C.navy,
+    color: C.text,
     opacity: 0.75,
   },
   recommendRow: {
@@ -1258,7 +1255,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   recommendText: {
     fontFamily: FONT.bold,
     fontSize: 13.5,
-    color: C.navy,
+    color: C.text,
     flex: 1,
   },
   reviewCard: {
@@ -1270,21 +1267,21 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.sm,
   },
   reviewCount: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 14,
-    color: C.navy,
+    color: C.text,
     flex: 1,
   },
   reviewPrompt: {
     fontFamily: FONT.bold,
     fontSize: 15,
     lineHeight: 22,
-    color: C.navy,
+    color: C.text,
   },
   correctBox: {
-    backgroundColor: C.mint,
-    borderWidth: 2,
-    borderColor: C.outline,
+    backgroundColor: C.successSoft,
+    borderWidth: 1,
+    borderColor: C.border,
     borderRadius: RADIUS.sm,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
@@ -1292,11 +1289,11 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   correctBoxText: {
     fontFamily: FONT.monoBold,
     fontSize: 12.5,
-    color: C.navy,
+    color: C.text,
   },
   errorTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 20,
-    color: C.navy,
+    color: C.text,
   },
 });

@@ -4,9 +4,8 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { NeoFieldLabel, NeoInput } from '@/components/ui/NeoInput';
-import { NeoCard } from '@/components/ui/primitives';
+import { Button, Card } from '@/components/ui/core';
+import { TextField } from '@/components/ui/inputs';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { signUpPlayer } from '@/service/authService';
 import { useAuth } from '@/state/AuthProvider';
@@ -20,10 +19,10 @@ const PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 const PASSWORD_MESSAGE = 'Use at least 8 characters with a letter and a number.';
 
 /**
- * Player registration. Only safe display metadata is sent; the server always
- * assigns the Player role (never a client-provided role). Signing up never
+ * Learner registration. Only safe display metadata is sent; the server always
+ * assigns the Learner role (never a client-provided role). Signing up never
  * touches local progress - the offline profile stays intact and syncs once
- * the Player connects.
+ * the Learner connects.
  *
  * Email confirmations are disabled server-side, so a fresh sign-up returns a
  * session immediately and the "Account created" dialog is shown right away.
@@ -82,63 +81,60 @@ export default function SignUpScreen() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: C.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
         contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 60 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <NeoButton label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
+        <Button label="Back" icon="chevron-back" variant="secondary" size="sm" onPress={() => router.back()} />
 
-        <NeoCard>
-          <Text style={styles.title}>Create Player account</Text>
+        <Card>
+          <Text style={styles.title}>Create Learner account</Text>
           <Text style={styles.subtitle}>
-            A Player account connects you to Games. Your existing offline progress stays
+            An account connects you to classes and backs up your progress. Everything
             on this device and is never erased.
           </Text>
 
           <View style={styles.form}>
-            <NeoFieldLabel text="Display name" />
-            <NeoInput
+            <TextField
+              label="Display name"
               value={displayName}
               onChangeText={setDisplayName}
-              placeholder="How Game Masters will see you"
+              placeholder="How classmates and instructors see you"
               maxLength={40}
               autoCapitalize="words"
             />
-            <NeoFieldLabel text="Email" />
-            <NeoInput
+            <TextField
+              label="Email"
               value={email}
               onChangeText={setEmail}
               autoCapitalize="none"
               autoComplete="email"
               keyboardType="email-address"
-              placeholder="player@example.com"
-              invalid={Boolean(error)}
+              placeholder="you@example.com"
             />
-            <NeoFieldLabel text="Password" />
-            <NeoInput
+            <TextField
+              label="Password"
               value={password}
               onChangeText={setPassword}
               secureTextEntry
               secureToggle
               autoComplete="new-password"
               placeholder="At least 8 characters"
-              invalid={Boolean(error)}
             />
             <Text style={styles.passwordHint}>{PASSWORD_MESSAGE}</Text>
-            <NeoFieldLabel text="Confirm password" />
-            <NeoInput
+            <TextField
+              label="Confirm password"
               value={confirm}
               onChangeText={setConfirm}
               secureTextEntry
               secureToggle
               autoComplete="new-password"
               placeholder="Repeat your password"
-              invalid={Boolean(error)}
             />
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
-            <NeoButton
+            <Button
               label={busy ? 'Creating account...' : 'Create account'}
               icon="person-add"
               fullWidth
@@ -147,18 +143,18 @@ export default function SignUpScreen() {
               style={{ marginTop: SPACING.sm }}
             />
           </View>
-        </NeoCard>
+        </Card>
 
-        <NeoCard bg={C.secondaryBlue}>
+        <Card bg={C.primarySoft}>
           <Text style={styles.infoTitle}>Already have an account?</Text>
-          <NeoButton
+          <Button
             label="Sign in instead"
             variant="secondary"
             fullWidth
             onPress={() => router.replace('/(auth)/sign-in')}
             style={{ marginTop: SPACING.md }}
           />
-        </NeoCard>
+        </Card>
 
         <Text style={styles.footnote}>
           Kodumi only stores your display name, email and learning progress. No
@@ -183,12 +179,12 @@ export default function SignUpScreen() {
       <ConfirmDialog
         visible={doneVisible}
         title="Account created"
-        message="Welcome to Kodumi. You are signed in right away - you can now join Games with a Join Code from your Game Master."
+        message="Welcome to Kodumi. You are signed in right away - you can now join classes with an invite code."
         confirmLabel="Start connecting"
         cancelLabel="Close"
         onConfirm={() => {
           setDoneVisible(false);
-          router.dismissTo('/(tabs)/gamemaster');
+          router.dismissTo('/classes');
         }}
         onCancel={() => setDoneVisible(false)}
       />
@@ -203,9 +199,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 22,
-      color: C.navy,
+      color: C.text,
     },
     subtitle: {
       fontFamily: FONT.regular,
@@ -232,9 +228,9 @@ const makeStyles = (C: Palette) =>
       color: C.danger,
     },
     infoTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
     footnote: {
       fontFamily: FONT.semibold,

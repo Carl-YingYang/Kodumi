@@ -12,8 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar, SectionTitle } from '@/components/ui/core';
 import { useToast } from '@/components/ui/Toast';
 import {
   LearningPathModule,
@@ -21,7 +20,7 @@ import {
   LearningPathSkeleton,
   type LearningPathNodeStatus,
 } from '@/components/courses';
-import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, SPACING, accentBgOf, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   courseCompletionPercent,
@@ -61,7 +60,7 @@ export default function CourseOverviewScreen() {
   const { show } = useToast();
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   // Bundled catalog courses resolve synchronously; custom Game Master courses
   // hydrate from the offline cache and refresh from Supabase.
@@ -173,10 +172,10 @@ export default function CourseOverviewScreen() {
   if (!courseId) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>Course not found</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -191,10 +190,10 @@ export default function CourseOverviewScreen() {
   if (!course) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>{resolved.error ?? 'Course not found'}</Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
@@ -218,7 +217,7 @@ export default function CourseOverviewScreen() {
   const courseExamUnlocked = isCourseExamUnlocked(course, activeProgress);
   const courseExamId = examIdForCourse(course.id);
   const courseExamState = activeProgress.exams[courseExamId];
-  const accent = accents[course.accent] ?? C.secondaryBlue;
+  const accent = accents[course.accent] ?? C.primarySoft;
   const courseStarted = completedCount + testedCount > 0;
   const courseFinished = !nextLesson;
 
@@ -241,14 +240,13 @@ export default function CourseOverviewScreen() {
             hitSlop={10}
             style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
           >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
+            <Ionicons name="chevron-back" size={26} color={C.text} />
           </Pressable>
-          <Chip label={course.language} icon="code-slash" bg={accent} />
-          <Chip
+          <Badge label={course.language} icon="code-slash" tone="neutral" />
+          <Badge
             label={course.difficulty}
             icon="barbell"
-            bg={C.surface}
-            textStyle={{ textTransform: 'capitalize' }}
+            tone="neutral"
           />
         </View>
 
@@ -256,29 +254,29 @@ export default function CourseOverviewScreen() {
         <Text style={styles.courseDesc}>{course.description}</Text>
 
         {/* Progress summary + continue action */}
-        <NeoCard bg={accent}>
+        <Card bg={accent}>
           <View style={styles.summaryTop}>
             <View style={{ flex: 1 }}>
               <Text style={styles.summaryTitle}>Course progress</Text>
               <Text style={styles.summaryMeta}>
-                {completedCount} completed · {testedCount} tested out · {order.length} total lessons
+                {completedCount} completed · {testedCount} skipped ahead · {order.length} lessons
               </Text>
             </View>
-            <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
+            <Badge label={`${percent}%`} icon="stats-chart" tone="neutral" />
           </View>
           <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
           <View style={styles.summaryChips}>
-            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.yellow} />
+            <Badge label={`${activeProgress.xp} course XP`} icon="flash" tone="warning" />
             {course.courseExam ? (
-              <Chip
-                label={`Final exam: ${course.courseExam.questionCount} questions`}
+              <Badge
+                label={`Final test: ${course.courseExam.questionCount} questions`}
                 icon="library"
-                bg={C.surface}
+                tone="neutral"
               />
             ) : null}
           </View>
           {nextLesson ? (
-            <NeoButton
+            <Button
               label={
                 courseStarted
                   ? `Continue: ${nextLesson.title}`
@@ -291,17 +289,17 @@ export default function CourseOverviewScreen() {
               style={{ marginTop: SPACING.lg }}
             />
           ) : (
-            <NeoButton
+            <Button
               label="Course finished - review any lesson"
               icon="checkmark-circle"
-              variant="mint"
+              variant="secondary"
               size="lg"
               fullWidth
               onPress={() => openLesson(order[0].id, 'completed')}
               style={{ marginTop: SPACING.lg }}
             />
           )}
-        </NeoCard>
+        </Card>
 
         {/* Objectives - collapsible so the trail is reached faster */}
         <LearningPathObjectives objectives={course.objectives} defaultExpanded={false} />
@@ -309,8 +307,8 @@ export default function CourseOverviewScreen() {
         {/* Learning trail */}
         <SectionTitle
           title="Learning path"
-          subtitle="Finish or test out of a unit to open the next one."
-          right={<Chip label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" bg={C.mint} />}
+          subtitle="Finish a unit to open the next one."
+          right={<Badge label={`${completedCount + testedCount}/${order.length}`} icon="checkmark-circle" tone="success" />}
         />
 
         {course.modules.map((mod, index) => {
@@ -322,7 +320,7 @@ export default function CourseOverviewScreen() {
           const moduleExamId = examIdForModule(course.id, mod.id);
           const moduleExamState = activeProgress.exams[moduleExamId];
           const examUnlocked = isModuleExamUnlocked(course, mod.id, activeProgress);
-          const modAccent = accents[mod.accent] ?? C.secondaryBlue;
+          const modAccent = accents[mod.accent] ?? C.primarySoft;
           const isCurrentModule = Boolean(nextLesson && nextLesson.moduleId === mod.id);
           return (
             <View key={mod.id} onLayout={handleModuleLayout(mod.id)}>
@@ -339,13 +337,13 @@ export default function CourseOverviewScreen() {
                 onToggleExpanded={() => toggleModule(mod.id)}
                 accentBg={modAccent}
                 examLabel={
-                  moduleExamState ? `Exam: best ${Math.round(moduleExamState.best)}%` : 'Module exam'
+                  moduleExamState ? `Test: best ${Math.round(moduleExamState.best)}%` : 'Unit test'
                 }
                 examUnlocked={examUnlocked}
                 examComplete={Boolean(moduleExamState?.passed)}
                 onOpenExam={() => {
                   if (!examUnlocked) {
-                    show('Finish every lesson in the module first.', 'lock-closed');
+                    show('Finish every lesson in this unit first.', 'lock-closed');
                     return;
                   }
                   openExam(moduleExamId);
@@ -358,38 +356,38 @@ export default function CourseOverviewScreen() {
           );
         })}
 
-        {/* Course final exam */}
+        {/* Course final test */}
         {course.courseExam ? (
-          <NeoCard bg={C.yellow}>
+          <Card bg={C.warningSoft}>
             <View style={styles.examHeader}>
-              <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                <Ionicons name="school" size={17} color={C.navy} />
+              <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.border }]}>
+                <Ionicons name="school" size={17} color={C.text} />
               </View>
-              <Text style={styles.examTitle}>Course examination</Text>
+              <Text style={styles.examTitle}>Final test</Text>
             </View>
             <Text style={styles.examBody}>
-              {course.courseExam.questionCount} randomized questions across every topic ·{' '}
+              {course.courseExam.questionCount} questions across every topic ·{' '}
               {course.courseExam.durationMinutes} minutes, pass at {course.courseExam.passScore}%. Every
-              attempt is a fresh randomized form.
+              attempt uses a fresh set of questions.
             </Text>
             {courseExamState ? (
               <View style={styles.examScoreRow}>
-                <Chip label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" bg={C.surface} />
-                <Chip
+                <Badge label={`Best: ${Math.round(courseExamState.best)}%`} icon="ribbon" tone="neutral" />
+                <Badge
                   label={courseExamState.passed ? 'Passed' : 'Needs review'}
                   icon={courseExamState.passed ? 'checkmark-circle' : 'close-circle'}
-                  bg={courseExamState.passed ? C.mint : C.coral}
+                  tone="success"
                 />
               </View>
             ) : null}
-            <NeoButton
-              label={courseExamState ? 'Retake final exam' : 'Take final exam'}
+            <Button
+              label={courseExamState ? 'Retake final test' : 'Take final test'}
               icon="school"
               size="lg"
               fullWidth
               onPress={() => {
                 if (!courseExamUnlocked) {
-                  show('Complete or test out of every module to unlock the final exam.', 'lock-closed');
+                  show('Finish every unit to unlock the final test.', 'lock-closed');
                   return;
                 }
                 openExam(courseExamId);
@@ -398,15 +396,15 @@ export default function CourseOverviewScreen() {
             />
             {!courseExamUnlocked ? (
               <Text style={styles.examLockHint}>
-                Finishes when every module is completed or tested out.
+                Unlocks when every unit is finished.
               </Text>
             ) : null}
-          </NeoCard>
+          </Card>
         ) : null}
 
         {courseFinished ? (
           <Text style={styles.finishedNote}>
-            Trail complete - every lesson finished or tested out. Review anything, anytime.
+            Course complete - review anything, anytime.
           </Text>
         ) : null}
       </ScrollView>
@@ -418,7 +416,7 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     root: {
       flex: 1,
-      backgroundColor: C.background,
+      backgroundColor: C.bg,
     },
     center: {
       flex: 1,
@@ -427,9 +425,9 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.xl,
     },
     errorTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 20,
-      color: C.navy,
+      color: C.text,
     },
     content: {
       paddingHorizontal: SPACING.lg,
@@ -447,16 +445,16 @@ const makeStyles = (C: Palette) =>
       justifyContent: 'center',
     },
     courseTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 27,
       lineHeight: 34,
-      color: C.navy,
+      color: C.text,
     },
     courseDesc: {
       fontFamily: FONT.regular,
       fontSize: 14.5,
       lineHeight: 21,
-      color: C.navy,
+      color: C.text,
       opacity: 0.8,
       marginTop: -SPACING.md,
     },
@@ -466,14 +464,14 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
     },
     summaryTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
-      color: C.navy,
+      color: C.text,
     },
     summaryMeta: {
       fontFamily: FONT.semibold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
       marginTop: 2,
     },
@@ -492,22 +490,22 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 9,
-      borderWidth: 2,
+      borderWidth: 1,
       transform: [{ rotate: '45deg' }],
       alignItems: 'center',
       justifyContent: 'center',
       marginLeft: 4,
     },
     examTitle: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
-      color: C.navy,
+      color: C.text,
     },
     examBody: {
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-      color: C.navy,
+      color: C.text,
       opacity: 0.85,
       marginTop: SPACING.sm,
     },

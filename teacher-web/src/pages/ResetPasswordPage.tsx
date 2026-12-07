@@ -79,7 +79,7 @@ export default function ResetPasswordPage({ session: initialSession }: Props) {
   }
 
   function goToSignIn() {
-    // The recovery session ends here; the Game Master signs in fresh.
+    // The recovery session ends here; the instructor signs in fresh.
     void getSupabase().auth.signOut();
     navigate('/login');
   }
@@ -88,7 +88,7 @@ export default function ResetPasswordPage({ session: initialSession }: Props) {
     return (
       <main className="login-shell">
         <section className="neo-card login-card auth-card" aria-labelledby="reset-heading">
-          <p className="kicker">Game Master Access</p>
+          <p className="kicker">Password reset</p>
           <h1 id="reset-heading">Password reset link not active</h1>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5, lineHeight: 1.5 }}>
             There is no active recovery session on this page. Reset links are single-use and
@@ -124,56 +124,44 @@ export default function ResetPasswordPage({ session: initialSession }: Props) {
 
   return (
     <main className="login-shell">
-      <div className="login-layout">
-        <section className="neo-card login-hero accent-lavender" aria-hidden="true">
-          <img src="/companions/moss.png" alt="" className="mascot" />
-          <div className="speech-wrap">
-            <div className="speech-bubble">New keys, new adventures!</div>
-            <div className="speech-tail" />
-          </div>
-          <div>
-            <p className="login-title">Set a new password</p>
-            <p className="login-copy">
-              Pick a strong password with at least 8 characters, one letter and one number.
+      <section className="neo-card login-card auth-card" aria-labelledby="reset-form-heading">
+        <img src="/companions/moss.png" alt="" className="mascot mascot-sm" />
+        <p className="kicker" style={{ marginTop: 10 }}>Password reset</p>
+        <h1 id="reset-form-heading">Set a new password</h1>
+        <p className="muted" style={{ marginTop: 4, fontWeight: 600, fontSize: 13.5 }}>
+          Pick a strong password with at least 8 characters, one letter and one number.
+        </p>
+        <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }}>
+          <label htmlFor="reset-password">New password</label>
+          <input
+            id="reset-password"
+            type="password"
+            autoComplete="new-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="At least 8 characters, one letter and one number"
+          />
+          <label htmlFor="reset-confirm-password">Confirm new password</label>
+          <input
+            id="reset-confirm-password"
+            type="password"
+            autoComplete="new-password"
+            required
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="Repeat your new password"
+          />
+          {error && (
+            <p className="error-box" role="alert" style={{ marginTop: 8 }}>
+              <span className="error-text">{error}</span>
             </p>
-          </div>
-        </section>
-
-        <section className="neo-card login-card" aria-labelledby="reset-form-heading">
-          <p className="kicker">Game Master Access</p>
-          <h1 id="reset-form-heading">Set a new password</h1>
-          <form onSubmit={onSubmit} className="form" style={{ marginTop: 12 }}>
-            <label htmlFor="reset-password">New password</label>
-            <input
-              id="reset-password"
-              type="password"
-              autoComplete="new-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="At least 8 characters, one letter and one number"
-            />
-            <label htmlFor="reset-confirm-password">Confirm new password</label>
-            <input
-              id="reset-confirm-password"
-              type="password"
-              autoComplete="new-password"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Repeat your new password"
-            />
-            {error && (
-              <p className="error-box" role="alert" style={{ marginTop: 8 }}>
-                <span className="error-text">{error}</span>
-              </p>
-            )}
-            <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
-              {busy ? 'Updating...' : 'Update password'}
-            </button>
-          </form>
-        </section>
-      </div>
+          )}
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy} style={{ marginTop: 12 }}>
+            {busy ? 'Updating...' : 'Update password'}
+          </button>
+        </form>
+      </section>
     </main>
   );
 }

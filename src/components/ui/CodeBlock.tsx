@@ -16,9 +16,8 @@ export interface CodeBlockProps {
 }
 
 /**
- * Readable monospace code area on a themed code background. Optional line
- * numbers and an execution highlight support the tracing and understanding
- * exercise types. Long lines scroll horizontally with a clear affordance
+ * Readable monospace content on the shared code background. Rendered only
+ * when lesson content actually contains code. Long lines scroll horizontally
  * instead of wrapping mid-token.
  */
 export function CodeBlock({ code, tag, lineNumbers = false, highlightLine, style }: CodeBlockProps) {
@@ -60,19 +59,15 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     wrap: {
       backgroundColor: C.codeBg,
-      borderWidth: 2.5,
-      borderColor: C.outline,
       borderRadius: RADIUS.md,
       paddingVertical: SPACING.md,
       paddingHorizontal: SPACING.lg,
     },
     tagRow: {
       position: 'absolute',
-      top: -11,
+      top: -9,
       left: 12,
-      backgroundColor: C.yellow,
-      borderWidth: 2,
-      borderColor: C.outline,
+      backgroundColor: C.surfaceAlt,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 8,
       paddingVertical: 1,
@@ -81,7 +76,7 @@ const makeStyles = (C: Palette) =>
     tag: {
       fontFamily: FONT.monoBold,
       fontSize: 10,
-      color: C.navy,
+      color: C.textMuted,
       textTransform: 'uppercase',
     },
     lineRow: {
@@ -90,7 +85,7 @@ const makeStyles = (C: Palette) =>
       borderRadius: 6,
     },
     lineHighlighted: {
-      backgroundColor: C.yellow,
+      backgroundColor: C.warningSoft,
     },
     lineNo: {
       fontFamily: FONT.mono,
@@ -102,14 +97,14 @@ const makeStyles = (C: Palette) =>
       marginRight: 10,
     },
     lineNoHighlight: {
-      color: C.navy,
+      color: C.text,
       fontFamily: FONT.monoBold,
     },
     code: {
       fontFamily: FONT.mono,
       fontSize: 14,
       lineHeight: 22,
-      color: C.navy,
+      color: C.text,
       minWidth: '100%',
       flexShrink: 1,
     },

@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
@@ -68,7 +67,7 @@ export function LearningPathModule({
 
   return (
     <View style={styles.block}>
-      <NeoCard bg={accentBg} style={styles.banner}>
+      <Card bg={accentBg} style={styles.banner}>
         <Pressable
           onPress={onToggleExpanded}
           accessibilityRole="button"
@@ -86,9 +85,9 @@ export function LearningPathModule({
                 {module.title}
               </Text>
               <View style={styles.bannerChips}>
-                {testedOut ? <Chip label="Tested out" icon="ribbon" bg={C.surface} /> : null}
+                {testedOut ? <Badge label="Tested out" icon="ribbon" tone="neutral" /> : null}
                 {complete && !testedOut ? (
-                  <Chip label="Complete" icon="checkmark-circle" bg={C.mint} />
+                  <Badge label="Complete" icon="checkmark-circle" tone="success" />
                 ) : null}
               </View>
             </View>
@@ -105,35 +104,35 @@ export function LearningPathModule({
           <View
             style={[
               styles.chevron,
-              { backgroundColor: C.surface, borderColor: C.outline },
+              { backgroundColor: C.surface, borderColor: C.border },
               expanded && styles.chevronExpanded,
             ]}
           >
-            <Ionicons name="chevron-down" size={17} color={C.navy} />
+            <Ionicons name="chevron-down" size={17} color={C.text} />
           </View>
         </Pressable>
 
         <View style={styles.actions}>
-          <NeoButton
+          <Button
             label={examLabel}
             icon="library"
-            variant={examComplete ? 'mint' : examUnlocked ? 'primary' : 'secondary'}
+            variant={examComplete ? 'secondary' : examUnlocked ? 'primary' : 'secondary'}
             size="sm"
             onPress={onOpenExam}
             style={{ flex: 1 }}
           />
           {showJumpAhead ? (
-            <NeoButton
-              label={complete ? 'Jump ahead' : 'Jump ahead test'}
+            <Button
+              label={complete ? 'Skip ahead' : 'Skip ahead test'}
               icon="rocket"
-              variant="lavender"
+              variant="secondary"
               size="sm"
               onPress={onOpenJumpAhead}
               style={{ flex: 1 }}
             />
           ) : null}
         </View>
-      </NeoCard>
+      </Card>
 
       {expanded ? (
         <View style={styles.path}>
@@ -153,10 +152,10 @@ export function LearningPathModule({
           })}
           {complete ? (
             <LearningPathMilestone
-              title={testedOut ? 'Unit tested out' : 'Unit complete'}
+              title={testedOut ? 'Unit skipped ahead' : 'Unit complete'}
               subtitle={
                 testedOut
-                  ? 'Every lesson credited via Jump Ahead'
+                  ? 'Every lesson credited via skip ahead'
                   : examComplete
                     ? 'Exam passed - next unit unlocked'
                     : 'Every lesson finished'
@@ -192,7 +191,7 @@ const makeStyles = (C: Palette) =>
     kicker: {
       fontFamily: FONT.bold,
       fontSize: 10.5,
-      color: C.navy,
+      color: C.text,
       opacity: 0.7,
       textTransform: 'uppercase',
       letterSpacing: 0.8,
@@ -204,10 +203,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
       lineHeight: 24,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -221,7 +220,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 12.5,
       lineHeight: 17,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
     },
     progressRow: {
@@ -231,15 +230,15 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.xs,
     },
     countText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 12.5,
-      color: C.navy,
+      color: C.text,
     },
     chevron: {
       width: 34,
       height: 34,
       borderRadius: 11,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },

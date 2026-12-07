@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
-import { RADIUS } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 
-export interface NeoSliderProps {
+export interface SliderProps {
   value: number;
   onChange: (value: number) => void;
   /** Accessible label for screen readers. */
@@ -12,21 +11,21 @@ export interface NeoSliderProps {
   disabled?: boolean;
 }
 
-const TRACK_HEIGHT = 18;
-const KNOB = 26;
+const TRACK_HEIGHT = 8;
+const KNOB = 22;
+const WRAP_HEIGHT = 36;
 
 /**
- * Lightweight neo-brutalist volume slider (no external dependency).
- * Tap anywhere on the track to set the value - the Pressable event provides
- * the x position and the track width lives in state, so no gesture responder
- * refs are involved.
+ * Lightweight volume slider (no external dependency). Tap anywhere on the
+ * track to set the value - the Pressable event provides the x position and
+ * the track width lives in state, so no gesture responder refs are involved.
  */
-export function NeoSlider({
+export function Slider({
   value,
   onChange,
   label,
   disabled = false,
-}: NeoSliderProps) {
+}: SliderProps) {
   const C = useThemeColors();
   const clamped = Math.max(0, Math.min(1, value));
   const [trackWidth, setTrackWidth] = useState(0);
@@ -46,17 +45,14 @@ export function NeoSlider({
       hitSlop={6}
     >
       <View
-        style={[
-          styles.track,
-          { borderColor: C.outline, backgroundColor: C.secondaryBlue },
-        ]}
+        style={[styles.track, { backgroundColor: C.surfaceAlt }]}
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
       >
         <View
           style={[
             styles.fill,
             {
-              backgroundColor: C.primary,
+              backgroundColor: disabled ? C.textFaint : C.primary,
               width: `${Math.round(clamped * 100)}%`,
             },
           ]}
@@ -66,8 +62,7 @@ export function NeoSlider({
         style={[
           styles.knob,
           {
-            borderColor: C.outline,
-            backgroundColor: C.yellow,
+            backgroundColor: disabled ? C.textFaint : C.primary,
             left: `${Math.round(clamped * 100)}%`,
           },
         ]}
@@ -78,14 +73,13 @@ export function NeoSlider({
 
 const styles = StyleSheet.create({
   wrap: {
-    height: 32,
+    height: WRAP_HEIGHT,
     justifyContent: "center",
     position: "relative",
   },
   track: {
     height: TRACK_HEIGHT,
-    borderRadius: RADIUS.pill,
-    borderWidth: 2.5,
+    borderRadius: TRACK_HEIGHT / 2,
     overflow: "hidden",
   },
   fill: {
@@ -93,11 +87,10 @@ const styles = StyleSheet.create({
   },
   knob: {
     position: "absolute",
-    top: (32 - KNOB) / 2,
+    top: (WRAP_HEIGHT - KNOB) / 2,
     marginLeft: -KNOB / 2,
     width: KNOB,
     height: KNOB,
     borderRadius: KNOB / 2,
-    borderWidth: 2.5,
   },
 });

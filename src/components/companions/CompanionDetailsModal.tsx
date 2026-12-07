@@ -19,10 +19,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
-import { Chip } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button } from '@/components/ui/core';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
+import { FONT, RADIUS, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { CompanionInfo } from '@/types';
@@ -66,7 +65,7 @@ export function CompanionDetailsModal({
   const { show } = useToast();
   const { actions } = useAppState();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   // Snapshot captured at open time so the content stays identical while the
   // exit animation plays (the screen clears `companion` to null on close).
@@ -130,7 +129,7 @@ export function CompanionDetailsModal({
 
   if (!snapshot) return null;
   const active = snapshot.companion;
-  const accent = accents[active.accent] ?? C.secondaryBlue;
+  const accent = accents[active.accent] ?? C.primarySoft;
 
   return (
     <Modal
@@ -155,8 +154,8 @@ export function CompanionDetailsModal({
             styles.sheet,
             sheetStyle,
             {
-              backgroundColor: C.background,
-              borderColor: C.outline,
+              backgroundColor: C.bg,
+              borderColor: C.border,
               paddingBottom: insets.bottom + SPACING.md,
               maxHeight: windowHeight * 0.86,
             },
@@ -172,11 +171,11 @@ export function CompanionDetailsModal({
               hitSlop={12}
               style={({ pressed }) => [
                 styles.closeButton,
-                { borderColor: C.outline, backgroundColor: C.surface },
+                { borderColor: C.border, backgroundColor: C.surface },
                 pressed && styles.closePressed,
               ]}
             >
-              <Ionicons name="close" size={20} color={C.navy} />
+              <Ionicons name="close" size={20} color={C.text} />
             </Pressable>
           </View>
 
@@ -185,34 +184,34 @@ export function CompanionDetailsModal({
             showsVerticalScrollIndicator={false}
             bounces={false}
           >
-            <View style={[styles.spriteStage, { backgroundColor: accent, borderColor: C.outline }]}>
+            <View style={[styles.spriteStage, { backgroundColor: accent, borderColor: C.border }]}>
               <AnimatedSprite companion={active.id} size="hero" float={snapshot.unlocked} />
             </View>
 
             <View style={styles.titleRow}>
-              <Text style={[styles.name, { color: C.navy }]}>{active.name}</Text>
+              <Text style={[styles.name, { color: C.text }]}>{active.name}</Text>
               {snapshot.selected ? (
-                <Chip label="Equipped" icon="star" bg={C.primary} />
+                <Badge label="Equipped" icon="star" tone="neutral" />
               ) : snapshot.unlocked ? (
-                <Chip label="Unlocked" icon="checkmark" bg={C.mint} />
+                <Badge label="Unlocked" icon="checkmark" tone="success" />
               ) : (
-                <Chip label="Locked" icon="lock-closed" bg={C.lockedBg} />
+                <Badge label="Locked" icon="lock-closed" tone="neutral" />
               )}
             </View>
 
             <Text style={[styles.role, { color: C.primary }]}>{active.role}</Text>
-            <Text style={[styles.personality, { color: C.navy }]}>{active.personality}</Text>
+            <Text style={[styles.personality, { color: C.text }]}>{active.personality}</Text>
 
             {snapshot.unlocked ? (
               snapshot.selected ? (
-                <View style={[styles.stateBox, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-                  <Ionicons name="star" size={16} color={C.navy} />
-                  <Text style={[styles.stateText, { color: C.navy }]}>
+                <View style={[styles.stateBox, { backgroundColor: C.primarySoft, borderColor: C.border }]}>
+                  <Ionicons name="star" size={16} color={C.text} />
+                  <Text style={[styles.stateText, { color: C.text }]}>
                     Currently equipped - {active.name} joins your lessons.
                   </Text>
                 </View>
               ) : (
-                <NeoButton
+                <Button
                   label={`Choose ${active.name}`}
                   icon="happy"
                   size="lg"
@@ -222,7 +221,7 @@ export function CompanionDetailsModal({
               )
             ) : (
               <View style={styles.lockedActions}>
-                <NeoButton
+                <Button
                   label="Locked"
                   icon="lock-closed"
                   size="lg"
@@ -259,7 +258,7 @@ const makeStyles = (C: Palette) =>
     sheet: {
       borderTopLeftRadius: RADIUS.xl,
       borderTopRightRadius: RADIUS.xl,
-      borderWidth: 2.5,
+      borderWidth: 1,
       borderBottomWidth: 0,
     },
     handleRow: {
@@ -282,7 +281,7 @@ const makeStyles = (C: Palette) =>
       width: 36,
       height: 36,
       borderRadius: 12,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -297,7 +296,7 @@ const makeStyles = (C: Palette) =>
     spriteStage: {
       alignSelf: 'center',
       borderRadius: RADIUS.lg,
-      borderWidth: 2.5,
+      borderWidth: 1,
       paddingVertical: SPACING.md,
       paddingHorizontal: SPACING.xl,
       alignItems: 'center',
@@ -310,7 +309,7 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     name: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 24,
     },
     role: {
@@ -326,7 +325,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       marginTop: SPACING.xs,

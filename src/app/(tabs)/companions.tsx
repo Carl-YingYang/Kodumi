@@ -5,8 +5,8 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { CompanionCard } from '@/components/cards/CompanionCard';
 import { CompanionDetailsModal } from "@/components/companions/CompanionDetailsModal";
-import { NeoCard, SectionTitle } from "@/components/ui/primitives";
-import { FONT, SPACING, accentBg, type Palette } from "@/constants/theme";
+import { Card, SectionTitle } from '@/components/ui/core';
+import { FONT, SPACING, accentBgOf, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { COMPANIONS, isCompanionUnlocked, unlockedCompanionIds } from '@/features/companions/companions';
 import { useAppState } from '@/state/AppStateProvider';
@@ -22,7 +22,7 @@ export default function CompanionsScreen() {
   const [activeCompanion, setActiveCompanion] = useState<CompanionInfo | null>(null);
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const accents = useMemo(() => accentBg(C), [C]);
+  const accents = useMemo(() => accentBgOf(C), [C]);
 
   if (!state) return null;
 
@@ -46,31 +46,31 @@ export default function CompanionsScreen() {
     >
       <SectionTitle
         title="Companions"
-        subtitle="Your chosen friend appears in lessons, exams and celebrations."
+        subtitle="Your chosen friend appears in lessons and celebrations."
       />
 
       {/* Currently equipped summary */}
       {equipped ? (
-        <NeoCard bg={accents[equipped.accent] ?? C.secondaryBlue} style={styles.equippedCard}>
+        <Card bg={accents[equipped.accent] ?? C.primarySoft} style={styles.equippedCard}>
           <View style={styles.equippedRow}>
             <AnimatedSprite companion={equipped.id} size="md" float />
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={[styles.equippedKicker, { color: C.primary }]}>Currently equipped</Text>
-              <Text style={[styles.equippedName, { color: C.navy }]}>{equipped.name}</Text>
-              <Text style={[styles.equippedRole, { color: C.navy }]}>{equipped.role}</Text>
+              <Text style={[styles.equippedName, { color: C.text }]}>{equipped.name}</Text>
+              <Text style={[styles.equippedRole, { color: C.text }]}>{equipped.role}</Text>
             </View>
-            <View style={[styles.equippedStar, { backgroundColor: C.primary, borderColor: C.outline }]}>
-              <Ionicons name="star" size={14} color={C.onFill} />
+            <View style={[styles.equippedStar, { backgroundColor: C.primary, borderColor: C.border }]}>
+              <Ionicons name="star" size={14} color={C.onPrimary} />
             </View>
           </View>
-        </NeoCard>
+        </Card>
       ) : null}
 
       <Text style={[styles.unlockSummary, { color: C.textMuted }]}>
         {unlockedIds.length} of {COMPANIONS.length} unlocked
       </Text>
 
-      {/* Roster grid - tap a card to open its details */}
+      {/* Grid - tap a card to open its details */}
       <View style={[styles.grid, { gap: gridGap }]}>
         {COMPANIONS.map((companion) => (
           <CompanionCard
@@ -85,7 +85,7 @@ export default function CompanionsScreen() {
       </View>
 
       <Text style={styles.footnote}>
-        Keep learning to meet them all - each companion unlocks through a different milestone.
+        Keep learning to meet them all.
       </Text>
 
       {/* Details bottom sheet */}
@@ -122,7 +122,7 @@ const makeStyles = (C: Palette) =>
       letterSpacing: 0.6,
     },
     equippedName: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 20,
     },
     equippedRole: {
@@ -135,7 +135,7 @@ const makeStyles = (C: Palette) =>
       width: 30,
       height: 30,
       borderRadius: 10,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },

@@ -83,10 +83,12 @@ const OBJECTIVE_MAX_LENGTH = 200;
 /** The validator caps blueprint lists at 30 items (schema LIMITS.blueprintItems). */
 const MAX_BLUEPRINT_ROWS = 30;
 
-/** Exact guided-tab hint for the question types that only exist in the JSON editor. */
-const JSON_ONLY_HINT = `${JSON_ONLY_TYPES.slice(0, -1).join(', ')} and ${
-  JSON_ONLY_TYPES[JSON_ONLY_TYPES.length - 1]
-} questions can be added from the JSON tab.`;
+/** Exact guided-tab hint for the question types that only exist in the Advanced editor. */
+const JSON_ONLY_HINT = `${JSON_ONLY_TYPES.map((type) => QUESTION_TYPE_LABELS[type] ?? type)
+  .slice(0, -1)
+  .join(', ')} and ${
+  QUESTION_TYPE_LABELS[JSON_ONLY_TYPES[JSON_ONLY_TYPES.length - 1]] ?? ''
+} questions are edited in the Advanced editor.`;
 
 /** Fresh exam blueprint whose topic slots already cover the question count. */
 function blankBlueprint(): CustomCourseBlueprint {
@@ -214,7 +216,7 @@ function BlueprintEditor({
                 max={50}
                 value={String(value.questionCount ?? 5)}
                 onChange={(e) => patchNumber('questionCount', e.target.value)}
-                aria-label="Exam question count"
+                aria-label="Final test question count"
               />
             </div>
             <div className="form-field">
@@ -225,7 +227,7 @@ function BlueprintEditor({
                 max={180}
                 value={String(value.durationMinutes ?? 10)}
                 onChange={(e) => patchNumber('durationMinutes', e.target.value)}
-                aria-label="Exam duration in minutes"
+                aria-label="Final test duration in minutes"
               />
             </div>
             <div className="form-field">
@@ -236,7 +238,7 @@ function BlueprintEditor({
                 max={100}
                 value={String(value.passScore ?? 70)}
                 onChange={(e) => patchNumber('passScore', e.target.value)}
-                aria-label="Exam pass score percent"
+                aria-label="Final test pass score percent"
               />
             </div>
             <div className="form-field">
@@ -247,7 +249,7 @@ function BlueprintEditor({
                 max={1000}
                 value={String(value.passBonusXp ?? 0)}
                 onChange={(e) => patchNumber('passBonusXp', e.target.value)}
-                aria-label="Exam pass bonus XP"
+                aria-label="Final test pass bonus XP"
               />
             </div>
           </div>
@@ -297,7 +299,7 @@ function BlueprintEditor({
           </button>
           {covered < (value.questionCount ?? 0) ? (
             <p className="helper" role="status" style={{ color: 'var(--danger)' }}>
-              Blueprint covers {covered} of {value.questionCount ?? 0} questions — add more topic slots.
+              Topic slots cover {covered} of {value.questionCount ?? 0} questions — add more topic slots.
             </p>
           ) : null}
         </>
@@ -438,15 +440,15 @@ export default function CustomCourseBuilder({
     } catch (err) {
       const coded = err as Error & SaveCustomCourseError;
       if (coded.errors && coded.errors.length > 0) {
-        setSaveError(`The server found problems in the content: ${coded.errors.join(' ')}`);
+        setSaveError(`Kodumi found problems in the content: ${coded.errors.join(' ')}`);
       } else if (coded.code === 'not_authenticated') {
         setSaveError('Your session expired. Sign in again and retry.');
       } else if (coded.code === 'forbidden_role') {
-        setSaveError('Only Game Masters can save custom courses.');
+        setSaveError('Only instructor accounts can save courses.');
       } else if (coded.code === 'course_has_player_progress') {
-        setSaveError('This course still has Player progress, so it cannot be deleted.');
+        setSaveError('This course still has learner progress, so it cannot be deleted.');
       } else if (coded.message === 'server_error' || coded.code === 'server_error') {
-        setSaveError('Something went wrong on the backend while saving. Please try again.');
+        setSaveError('Something went wrong while saving. Please try again.');
       } else {
         setSaveError(describeError(err));
       }
@@ -472,7 +474,7 @@ export default function CustomCourseBuilder({
         const coded = err as Error & SaveCustomCourseError;
         if (coded.code === 'course_has_player_progress') {
           setSaveError(
-            'Players already have progress in this course, so deleting it is blocked. Remove it from the Game instead - that keeps the learning content.',
+            'Learners already have progress in this course, so deleting it is blocked. Remove it from the class instead - that keeps the learning content.',
           );
         } else {
           setSaveError(describeError(err));
@@ -694,7 +696,7 @@ export default function CustomCourseBuilder({
         <div className="modal-head">
           <h2 id="builder-title" className="section-title">
             <Wand2 size={18} aria-hidden="true" style={{ verticalAlign: -3, marginRight: 6 }} />
-            {isEdit ? 'Edit custom course' : 'Create custom course'}
+            {isEdit ? 'Edit your course' : 'Create your course'}
           </h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close builder">
             <X size={18} aria-hidden="true" />
@@ -711,7 +713,7 @@ export default function CustomCourseBuilder({
               className={`chip-btn${tab === mode ? ' active' : ''}`}
               onClick={() => switchTab(mode)}
             >
-              {mode === 'guided' ? 'Guided editor' : mode === 'json' ? 'JSON editor' : 'Preview'}
+              {mode === 'guided' ? 'Guided editor' : mode === 'json' ? 'Advanced' : 'Preview'}
             </button>
           ))}
         </div>
@@ -772,7 +774,7 @@ export default function CustomCourseBuilder({
                       id="cc-description"
                       value={doc.course.description}
                       onChange={(e) => setCourseField('description', e.target.value)}
-                      placeholder="What will Players learn?"
+                      placeholder="What will learners learn?"
                     />
                   </div>
                   <div className="form-field">
@@ -822,10 +824,10 @@ export default function CustomCourseBuilder({
               </fieldset>
 
               <fieldset className="builder-fieldset">
-                <legend>Final exam</legend>
+                <legend>Final test</legend>
                 <BlueprintEditor
-                  heading="Enable final exam"
-                  note="Optional exam Players take after finishing the whole course."
+                  heading="Enable final test"
+                  note="Optional test learners take after finishing the whole course."
                   value={doc.courseExam}
                   onChange={(next) =>
                     update((draft) => {
@@ -837,29 +839,29 @@ export default function CustomCourseBuilder({
               </fieldset>
 
               <div className="builder-section-head">
-                <h3>Modules</h3>
+                <h3>Units</h3>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={addModule}>
                   <Plus size={14} aria-hidden="true" />
-                  Add module
+                  Add unit
                 </button>
               </div>
               {doc.modules.length === 0 ? (
-                <p className="faint">No modules yet. Add the first module to start building.</p>
+                <p className="faint">No units yet. Add the first unit to start building.</p>
               ) : null}
               {doc.modules.map((mod, modIndex) => (
                 <fieldset key={mod.id} className="builder-fieldset">
                   <legend>
-                    Module {modIndex + 1}
+                    Unit {modIndex + 1}
                     <span className="faint"> ({mod.id})</span>
                   </legend>
                   <div className="builder-row-actions">
-                    <button type="button" className="icon-btn" aria-label="Move module up" onClick={() => moveModule(modIndex, -1)} disabled={modIndex === 0}>
+                    <button type="button" className="icon-btn" aria-label="Move unit up" onClick={() => moveModule(modIndex, -1)} disabled={modIndex === 0}>
                       <ChevronUp size={15} aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       className="icon-btn"
-                      aria-label="Move module down"
+                      aria-label="Move unit down"
                       onClick={() => moveModule(modIndex, 1)}
                       disabled={modIndex === doc.modules.length - 1}
                     >
@@ -868,7 +870,7 @@ export default function CustomCourseBuilder({
                     <button
                       type="button"
                       className="icon-btn"
-                      aria-label={`Remove module ${modIndex + 1}`}
+                      aria-label={`Remove unit ${modIndex + 1}`}
                       onClick={() =>
                         update((draft) => {
                           const removed = draft.modules[modIndex];
@@ -883,7 +885,7 @@ export default function CustomCourseBuilder({
                   </div>
                   <div className="form-grid">
                     <div className="form-field form-span-2">
-                      <label htmlFor={`mod-title-${mod.id}`}>Module title</label>
+                      <label htmlFor={`mod-title-${mod.id}`}>Unit title</label>
                       <input
                         id={`mod-title-${mod.id}`}
                         type="text"
@@ -897,7 +899,7 @@ export default function CustomCourseBuilder({
                       />
                     </div>
                     <div className="form-field form-span-2">
-                      <label htmlFor={`mod-desc-${mod.id}`}>Module description</label>
+                      <label htmlFor={`mod-desc-${mod.id}`}>Unit description</label>
                       <input
                         id={`mod-desc-${mod.id}`}
                         type="text"
@@ -907,11 +909,11 @@ export default function CustomCourseBuilder({
                             draft.modules[modIndex].description = e.target.value;
                           })
                         }
-                        placeholder="What this module covers"
+                        placeholder="What this unit covers"
                       />
                     </div>
                     <ObjectivesEditor
-                      heading="Module objectives"
+                      heading="Unit objectives"
                       values={mod.objectives ?? []}
                       max={8}
                       onChange={(next) =>
@@ -921,8 +923,8 @@ export default function CustomCourseBuilder({
                       }
                     />
                     <BlueprintEditor
-                      heading="Enable module exam"
-                      note="Optional exam Players take after finishing this module."
+                      heading="Enable unit test"
+                      note="Optional test learners take after finishing this unit."
                       value={mod.exam}
                       onChange={(next) =>
                         update((draft) => {
@@ -943,7 +945,7 @@ export default function CustomCourseBuilder({
                     </button>
                   </div>
                   {mod.lessons.length === 0 ? (
-                    <p className="faint">This module has no lessons yet.</p>
+                    <p className="faint">This unit has no lessons yet.</p>
                   ) : (
                     mod.lessons.map((lessonId, lessonIndex) => {
                       const lesson = doc.lessons.find((l) => l.id === lessonId);
@@ -1044,7 +1046,7 @@ export default function CustomCourseBuilder({
                                         if (target) target.intro.body = e.target.value;
                                       })
                                     }
-                                    placeholder="The explanation Players read before the activities. Plain text only."
+                                    placeholder="The explanation learners read before the activities. Plain text only."
                                   />
                                 </div>
                                 <div className="form-field form-span-2">
@@ -1092,7 +1094,7 @@ export default function CustomCourseBuilder({
                               </div>
 
                               <div className="builder-section-head">
-                                <h4>Questions &amp; activities</h4>
+                                <h4>Questions</h4>
                                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => addQuestion(lessonId)}>
                                   <Plus size={14} aria-hidden="true" />
                                   Add question
@@ -1102,7 +1104,7 @@ export default function CustomCourseBuilder({
                               {unsupportedCount > 0 ? (
                                 <p className="helper" role="status">
                                   This lesson has {unsupportedCount} question{unsupportedCount === 1 ? '' : 's'} of a
-                                  type edited in the JSON tab.
+                                  type edited in the Advanced editor.
                                 </p>
                               ) : null}
                               {lesson.questions.length === 0 ? (
@@ -1157,7 +1159,7 @@ export default function CustomCourseBuilder({
                                           {QUESTION_TYPES.map((option) => (
                                             <option key={option} value={option}>
                                               {QUESTION_TYPE_LABELS[option]}
-                                              {GUIDED_TYPES.includes(option as (typeof GUIDED_TYPES)[number]) ? '' : ' (JSON mode only)'}
+                                              {GUIDED_TYPES.includes(option as (typeof GUIDED_TYPES)[number]) ? '' : ' (Advanced editor only)'}
                                             </option>
                                           ))}
                                         </select>
@@ -1235,7 +1237,7 @@ export default function CustomCourseBuilder({
                                               if (target) target.prompt = e.target.value;
                                             })
                                           }
-                                          placeholder="What are you asking the Player?"
+                                          placeholder="What are you asking the learner?"
                                         />
                                       </div>
                                       {guided ? (
@@ -1425,8 +1427,7 @@ export default function CustomCourseBuilder({
                                       {!guided ? (
                                         <div className="form-field form-span-2">
                                           <span className="helper">
-                                            This question type is edited in JSON mode - switch to the JSON
-                                            editor tab and fill in the {type} fields there.
+                                            This question type is edited in the Advanced editor.
                                           </span>
                                         </div>
                                       ) : null}
@@ -1462,6 +1463,9 @@ export default function CustomCourseBuilder({
 
           {tab === 'json' ? (
             <div className="builder-json">
+              <p className="muted" style={{ fontSize: 13, marginTop: 2 }}>
+                Direct editing for course content. Most instructors use the Guided editor.
+              </p>
               <div className="builder-toolbar">
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setJsonText(JSON.stringify(cloneDoc(CUSTOM_COURSE_TEMPLATE as unknown as EditableDoc), null, 2)); setInfoMessage(null); }}>
                   <FileJson size={14} aria-hidden="true" />
@@ -1513,7 +1517,7 @@ export default function CustomCourseBuilder({
               </div>
               <textarea
                 className="builder-json-textarea"
-                aria-label="Custom course JSON"
+                aria-label="Your course content (JSON)"
                 spellCheck={false}
                 value={jsonText}
                 onChange={(e) => setJsonText(e.target.value)}
@@ -1545,7 +1549,7 @@ export default function CustomCourseBuilder({
                     <span className="chip chip-surface">
                       {outline.questionCount} question{outline.questionCount === 1 ? '' : 's'}
                     </span>
-                    {outline.hasCourseExam ? <span className="chip chip-surface">Final exam</span> : null}
+                    {outline.hasCourseExam ? <span className="chip chip-surface">Final test</span> : null}
                   </div>
                   {outline.modules.map((mod) => (
                     <div key={mod.id} className="builder-preview-module">
@@ -1591,8 +1595,8 @@ export default function CustomCourseBuilder({
 
         {confirmDelete ? (
           <ConfirmDialog
-            title="Delete this custom course?"
-            message="This permanently removes the course content. It is blocked while Players still have progress in it. Detaching from a Game never deletes the content."
+            title="Delete this course permanently?"
+            message="This permanently removes the course content. It is blocked while learners still have progress in it. Removing it from a class never deletes the content."
             confirmLabel="Delete course"
             danger
             busy={busy}

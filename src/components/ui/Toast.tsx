@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { useCallback, createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import Animated, {
   Easing,
@@ -16,18 +9,17 @@ import Animated, {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FONT, RADIUS, SPACING, neoShadow } from "@/constants/theme";
+import { FONT, RADIUS, SPACING, cardShadow } from "@/constants/theme";
 import { useTheme } from '@/state/ThemeProvider';
 
 interface ToastData {
   key: number;
   message: string;
   icon?: keyof typeof Ionicons.glyphMap;
-  bg?: string;
 }
 
 interface ToastContextValue {
-  show: (message: string, icon?: keyof typeof Ionicons.glyphMap, bg?: string) => void;
+  show: (message: string, icon?: keyof typeof Ionicons.glyphMap) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -38,14 +30,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const { colors: C, isDark } = useTheme();
 
-  const show = useCallback((message: string, icon?: keyof typeof Ionicons.glyphMap, bg?: string) => {
-    setToast({ key: Date.now(), message, icon, bg });
+  const show = useCallback((message: string, icon?: keyof typeof Ionicons.glyphMap) => {
+    setToast({ key: Date.now(), message, icon });
   }, []);
 
   useEffect(() => {
     if (!toast) return;
     progress.value = 0;
-    progress.value = withTiming(1, { duration: 240, easing: Easing.out(Easing.quad) });
+    progress.value = withTiming(1, { duration: 180, easing: Easing.out(Easing.quad) });
     const timer = setTimeout(() => setToast(null), 2300);
     return () => clearTimeout(timer);
   }, [toast, progress]);
@@ -60,9 +52,6 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     };
   });
 
-  // Default background must keep the white text readable in BOTH palettes.
-  const defaultBg = isDark ? C.surface : C.navy;
-
   return (
     <ToastContext.Provider value={value}>
       {children}
@@ -75,15 +64,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             styles.toast,
             {
               top: insets.top + 10,
-              backgroundColor: toast.bg ?? defaultBg,
-              borderColor: C.navy,
+              backgroundColor: isDark ? C.surface : C.text,
             },
+            cardShadow(C, 2),
             animated,
-            neoShadow(4, C.shadow),
           ]}
         >
-          {toast.icon ? <Ionicons name={toast.icon} size={16} color={C.white} /> : null}
-          <Text style={[styles.text, { color: C.white }]} numberOfLines={3}>
+          {toast.icon ? <Ionicons name={toast.icon} size={16} color={C.onPrimary} /> : null}
+          <Text style={[styles.text, { color: C.onPrimary }]} numberOfLines={3}>
             {toast.message}
           </Text>
         </Animated.View>
@@ -108,11 +96,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
     paddingVertical: SPACING.md,
     borderRadius: RADIUS.md,
-    borderWidth: 2.5,
     maxWidth: '88%',
   },
   text: {
-    fontFamily: FONT.bold,
+    fontFamily: FONT.semibold,
     fontSize: 13,
     flexShrink: 1,
   },

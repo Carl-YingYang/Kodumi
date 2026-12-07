@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, cardShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export type LibraryTab = 'learning' | 'explore';
@@ -25,7 +25,7 @@ export function CourseLibraryTabs({ value, onChange, learningCount }: CourseLibr
   const styles = useMemo(() => makeStyles(C), [C]);
 
   return (
-    <View style={[styles.track, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+    <View style={[styles.track, { backgroundColor: C.surfaceAlt, borderColor: C.border }]}>
       {SEGMENTS.map((segment) => {
         const active = value === segment.key;
         return (
@@ -39,18 +39,18 @@ export function CourseLibraryTabs({ value, onChange, learningCount }: CourseLibr
               styles.segment,
               active && [
                 styles.segmentActive,
-                { backgroundColor: C.surface, borderColor: C.outline },
-                neoShadow(2, C.shadow),
+                { backgroundColor: C.surface, borderColor: C.border },
+                cardShadow(C),
               ],
               pressed && !active && styles.segmentPressed,
             ]}
           >
             <Ionicons name={segment.icon} size={15} color={active ? C.primary : C.textMuted} />
-            <Text style={[styles.label, { color: active ? C.navy : C.textMuted }]} numberOfLines={1}>
+            <Text style={[styles.label, { color: active ? C.text : C.textMuted }]} numberOfLines={1}>
               {segment.label}
             </Text>
             {segment.key === 'learning' && typeof learningCount === 'number' && learningCount > 0 ? (
-              <View style={[styles.count, { backgroundColor: active ? C.mint : C.lockedBg, borderColor: C.outline }]}>
+              <View style={[styles.count, { backgroundColor: active ? C.successSoft : C.surfaceAlt, borderColor: C.border }]}>
                 <Text style={styles.countText}>{learningCount}</Text>
               </View>
             ) : null}
@@ -65,7 +65,7 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     track: {
       flexDirection: 'row',
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: 4,
       gap: 4,
@@ -88,7 +88,7 @@ const makeStyles = (C: Palette) =>
       opacity: 0.7,
     },
     label: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 13.5,
       flexShrink: 1,
     },
@@ -103,6 +103,6 @@ const makeStyles = (C: Palette) =>
     countText: {
       fontFamily: FONT.bold,
       fontSize: 10.5,
-      color: C.navy,
+      color: C.text,
     },
   });

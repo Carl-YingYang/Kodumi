@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
-import { NeoCard } from "@/components/ui/primitives";
+import { Card } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from "@/state/ThemeProvider";
 import { CompanionInfo } from "@/types";
@@ -33,7 +33,7 @@ export function CompanionCard({
 }: CompanionCardProps) {
   const C = useThemeColors();
   const styles = makeStyles(C);
-  const accentBg = ACCENT_LOOKUP[companion.accent](C);
+  const categoryTint = ACCENT_LOOKUP[companion.accent](C);
 
   return (
     <Pressable
@@ -46,11 +46,11 @@ export function CompanionCard({
         pressed && styles.pressed,
       ]}
     >
-      <NeoCard style={styles.card}>
+      <Card style={styles.card}>
         <View
           style={[
             styles.spriteWrap,
-            { backgroundColor: accentBg, borderColor: C.outline },
+            { backgroundColor: categoryTint, borderColor: C.border },
           ]}
         >
           <AnimatedSprite companion={companion.id} size="md" float={unlocked} />
@@ -58,15 +58,15 @@ export function CompanionCard({
             <View
               style={[
                 styles.equippedStar,
-                { backgroundColor: C.primary, borderColor: C.outline },
+                { backgroundColor: C.primary, borderColor: C.border },
               ]}
             >
-              <Ionicons name="star" size={11} color={C.onFill} />
+              <Ionicons name="star" size={11} color={C.onPrimary} />
             </View>
           ) : null}
         </View>
         <View style={styles.body}>
-          <Text style={[styles.name, { color: C.navy }]} numberOfLines={1}>
+          <Text style={[styles.name, { color: C.text }]} numberOfLines={1}>
             {companion.name}
           </Text>
           {/* State: icon + text label, never color alone. */}
@@ -74,11 +74,11 @@ export function CompanionCard({
             <View
               style={[
                 styles.badge,
-                { backgroundColor: C.primary, borderColor: C.outline },
+                { backgroundColor: C.primary, borderColor: C.border },
               ]}
             >
-              <Ionicons name="star" size={11} color={C.onFill} />
-              <Text style={[styles.badgeText, { color: C.onFill }]}>
+              <Ionicons name="star" size={11} color={C.onPrimary} />
+              <Text style={[styles.badgeText, { color: C.onPrimary }]}>
                 Equipped
               </Text>
             </View>
@@ -86,11 +86,11 @@ export function CompanionCard({
             <View
               style={[
                 styles.badge,
-                { backgroundColor: C.mint, borderColor: C.outline },
+                { backgroundColor: C.successSoft, borderColor: C.border },
               ]}
             >
               <Ionicons name="checkmark" size={11} color={C.success} />
-              <Text style={[styles.badgeText, { color: C.navy }]}>
+              <Text style={[styles.badgeText, { color: C.text }]}>
                 Unlocked
               </Text>
             </View>
@@ -98,7 +98,7 @@ export function CompanionCard({
             <View
               style={[
                 styles.badge,
-                { backgroundColor: C.lockedBg, borderColor: C.outline },
+                { backgroundColor: C.surfaceAlt, borderColor: C.border },
               ]}
             >
               <Ionicons name="lock-closed" size={11} color={C.textMuted} />
@@ -117,17 +117,17 @@ export function CompanionCard({
             <Ionicons name="chevron-forward" size={13} color={C.primary} />
           </View>
         </View>
-      </NeoCard>
+      </Card>
     </Pressable>
   );
 }
 
 const ACCENT_LOOKUP: Record<string, (C: Palette) => string> = {
-  blue: (C) => C.secondaryBlue,
-  lavender: (C) => C.lavender,
-  mint: (C) => C.mint,
-  yellow: (C) => C.yellow,
-  coral: (C) => C.coral,
+  blue: (C) => C.primarySoft,
+  lavender: (C) => C.primarySoft,
+  mint: (C) => C.successSoft,
+  yellow: (C) => C.warningSoft,
+  coral: (C) => C.dangerSoft,
 };
 
 const makeStyles = (C: Palette) =>
@@ -136,7 +136,7 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
       padding: SPACING.md,
     },
-    /** Mirrors NeoButton's pressed feel: sink 2px, smaller hard shadow. */
+    /** Mirrors Button's pressed feel: sink 2px, smaller hard shadow. */
     pressed: {
       transform: [{ translateY: 2 }],
       opacity: 0.97,
@@ -145,7 +145,7 @@ const makeStyles = (C: Palette) =>
       alignItems: "center",
       justifyContent: "center",
       borderRadius: RADIUS.md,
-      borderWidth: 2,
+      borderWidth: 1,
       paddingVertical: SPACING.sm,
       position: "relative",
     },
@@ -156,7 +156,7 @@ const makeStyles = (C: Palette) =>
       width: 22,
       height: 22,
       borderRadius: 8,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: "center",
       justifyContent: "center",
     },
@@ -165,14 +165,14 @@ const makeStyles = (C: Palette) =>
       alignItems: "flex-start",
     },
     name: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 16,
     },
     badge: {
       flexDirection: "row",
       alignItems: "center",
       gap: 4,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 8,
       paddingVertical: 2,

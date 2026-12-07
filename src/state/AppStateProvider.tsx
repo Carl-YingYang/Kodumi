@@ -14,6 +14,7 @@ import {
   finishExamAttempt,
   finishLessonAttempt,
   grantBonusOnce,
+  isQuestionCompleted,
   loadState,
   markLessonCompleted,
   recordCorrectionOutcome,
@@ -158,9 +159,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const answerQuestion = useCallback(
     async (courseId: string, question: Question, correct: boolean): Promise<number> => {
       if (!correct) return 0;
-      // Re-check against fresh persisted data so replays never award XP twice.
-      const fresh = await loadState();
-      const already = fresh.courses[courseId]?.completedQuestionIds.includes(question.id) ?? false;
+      // Targeted check against persisted data so replays never award XP twice
+      // (same rule as before - just one indexed SELECT instead of a full
+      // state reload on every answer).
+      const already = await isQuestionCompleted(courseId, question.id);
       const award = already ? 0 : question.xp;
       await recordQuestionResult(courseId, question.id, question.lessonId, award);
       await refresh();
@@ -220,7 +222,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       const newAchievements = checkAchievements(afterXp, { perfectLesson });
       await unlockAchievements(newAchievements.map((a) => a.id));
 
-      const final = await loadState();
+      // Achievements are unlocked above; reload once for the UI state.
+      const final = newAchievements.length > 0 ? await loadState() : afterXp;
       const beforeUnlocked = COMPANIONS.filter((c) => isCompanionUnlocked(c.id, before)).map((c) => c.id);
       const newCompanions = COMPANIONS.filter(
         (c) => isCompanionUnlocked(c.id, final) && !beforeUnlocked.includes(c.id)

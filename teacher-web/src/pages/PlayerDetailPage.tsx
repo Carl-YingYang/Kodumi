@@ -1,25 +1,25 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft,
   ClipboardList,
   Clock,
   Flame,
-  Gamepad2,
   GraduationCap,
   Map as MapIcon,
+  School,
   Target,
   Zap,
 } from 'lucide-react';
 import { getSupabase } from '../lib/supabase';
 import {
   GAME_STATUS_LABELS,
-  TARGET_LABELS,
   gmPlayerRollups,
   listPlayerGames,
   listSubmissionsForPlayer,
   type PlayerRollup,
 } from '../lib/api';
+import { courseOutlineFor } from '../lib/courseOutlines';
 import {
   AvatarTile,
   Chip,
@@ -32,15 +32,26 @@ import {
   SectionTitle,
   StatTile,
 } from '../components/ui';
-import {
-  EXAM_KIND_LABELS,
-  formatDate,
-  formatDateTime,
-  formatDuration,
-  formatPercent,
-} from '../theme';
+import { formatDate, formatDateTime, formatDuration, formatPercent } from '../theme';
 import type { ExamAttempt, LessonAttempt, Profile } from '../types';
 import type { PlayerGameMembership, SubmissionWithAssignment } from '../types';
+
+/**
+ * Visible labels for assignment targets and test kinds. The database values
+ * (module_exam / course_exam / module / course) stay internal; the catalog
+ * itself calls these "unit test" and "final test".
+ */
+const ASSIGNMENT_TARGET_LABELS: Record<string, string> = {
+  lesson: 'Lesson',
+  module_exam: 'Unit test',
+  course_exam: 'Final test',
+};
+
+const TEST_KIND_LABELS: Record<string, string> = {
+  module: 'Unit test',
+  course: 'Final test',
+  jump_ahead: 'Skip ahead',
+};
 
 /** True only when a due date exists and the submission finished after it. */
 function isLate(submission: SubmissionWithAssignment): boolean {
@@ -50,16 +61,18 @@ function isLate(submission: SubmissionWithAssignment): boolean {
 }
 
 /**
- * Per-Player learning profile: real counts, real accuracy, real mistakes, the
- * Games this Player belongs to and their assignment submissions. Lifetime
- * totals (lesson runs, exam runs, XP, distinct lessons completed, average
- * accuracy, last activity) come from the gm_player_rollups RPC over every
- * synced attempt; the run lists below show only the most recent 50. Nothing
- * is invented, and no character levels or ranks are shown because the
- * database does not store them.
+ * Per-learner profile: real counts, real accuracy, the classes this learner
+ * belongs to and their assignment submissions. Lifetime totals (lesson runs,
+ * exam attempts, XP, distinct lessons completed, average accuracy, last
+ * activity) come from the gm_player_rollups aggregate over every synced
+ * attempt; the run lists below show only the most recent 50. Lesson and test
+ * names are resolved from the generated course outlines so internal ids are
+ * never shown; anything that cannot be resolved reads "--" or "Lesson" plus
+ * the run date instead. Nothing is invented.
  */
 export default function PlayerDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [player, setPlayer] = useState<Profile | null>(null);
   const [lessons, setLessons] = useState<LessonAttempt[]>([]);
   const [exams, setExams] = useState<ExamAttempt[]>([]);
@@ -151,7 +164,7 @@ export default function PlayerDetailPage() {
     return (
       <div className="stack">
         <NeoCard>
-          <LoadingState label="Loading player profile..." rows={4} />
+          <LoadingState label="Loading learner profile..." rows={4} />
         </NeoCard>
       </div>
     );
@@ -168,22 +181,34 @@ export default function PlayerDetailPage() {
   if (!player) {
     return (
       <div className="stack">
-        <EmptyState title="Player not found." note="The profile may have been removed from the learning world." />
+        <EmptyState title="Learner not found." note="This profile may have been removed." />
       </div>
     );
   }
 
-  const titleFor = (courseId: string) => courseTitles.get(courseId) ?? courseId;
+  /** Catalog course title, or "--" when the course is not in the catalog. */
+  const titleFor = (courseId: string) => courseTitles.get(courseId) ?? '--';
 
-  // Lifetime totals from the gm_player_rollups RPC (server-side aggregates
-  // over every synced attempt). Falls back to the exact count queries for
-  // run/exam totals when the rollup is unavailable; accuracy/XP/lessons then
-  // render "--" honestly instead of slicing the recent-50 list.
+  /** Lesson title from the generated outline, or '' when it cannot be resolved. */
+  const lessonTitleFor = (courseId: string, lessonId: string): string => {
+    const outline = courseOutlineFor(courseId);
+    if (!outline) return '';
+    for (const unit of outline.units) {
+      const lesson = unit.lessons.find((entry) => entry.id === lessonId);
+      if (lesson) return lesson.title;
+    }
+    return '';
+  };
+
+  // Lifetime totals from the gm_player_rollups aggregate. Falls back to the
+  // exact count queries for run/exam totals when the rollup is unavailable;
+  // accuracy/XP/lessons then render "--" honestly instead of slicing the
+  // recent-50 list.
   const lessonRunsTotal = rollup?.lesson_runs ?? lessonTotal;
   const examRunsTotal = rollup?.exam_runs ?? examTotal;
 
   // Submitted runs within the recent-50 slice feed the per-course breakdown
-  // and the "Run details" card below (the rollup has no per-course data).
+  // and the summary cells below (the rollup has no per-course data).
   const submittedRuns = lessons.filter((lesson) => lesson.submitted);
 
   // Course activity: group the fetched lesson runs by course.
@@ -198,25 +223,18 @@ export default function PlayerDetailPage() {
     .map(([courseId, v]) => ({ courseId, runs: v.runs, averageAccuracy: v.sum / v.runs }))
     .sort((a, b) => b.averageAccuracy - a.averageAccuracy);
 
-  // Mistake hotspots: aggregated from the mistakes array of recent runs.
-  const mistakeCounts = new Map<string, number>();
-  for (const lesson of lessons) {
-    for (const mistakeId of lesson.mistakes ?? []) {
-      mistakeCounts.set(mistakeId, (mistakeCounts.get(mistakeId) ?? 0) + 1);
-    }
-  }
-  const hotspots = Array.from(mistakeCounts.entries())
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 10);
-  const hotspotMax = hotspots.length > 0 ? hotspots[0][1] : 0;
+  const mistakesCorrected = submittedRuns.reduce(
+    (sum, lesson) => sum + Number(lesson.corrected ?? 0),
+    0,
+  );
 
   return (
     <div className="stack">
       <p>
-        <Link to="/players" className="btn btn-ghost btn-sm">
+        <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate(-1)}>
           <ChevronLeft size={14} aria-hidden="true" />
-          Back to roster
-        </Link>
+          Back
+        </button>
       </p>
 
       <NeoCard bg="lavender">
@@ -224,7 +242,7 @@ export default function PlayerDetailPage() {
           <AvatarTile name={player.display_name} size="lg" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <h1 className="page-title">{player.display_name}</h1>
-            <p className="page-subtitle">Joined the learning world on {formatDate(player.created_at)}</p>
+            <p className="page-subtitle">Joined {formatDate(player.created_at)}</p>
             <div className="meta-row" style={{ marginTop: 8 }}>
               <Chip label={`${lessonRunsTotal} lesson run${lessonRunsTotal === 1 ? '' : 's'}`} bg="surface" />
               <Chip label={`${examRunsTotal} exam attempt${examRunsTotal === 1 ? '' : 's'}`} bg="surface" />
@@ -265,26 +283,22 @@ export default function PlayerDetailPage() {
           iconColor="gold"
         />
       </div>
-      <p className="footnote">
-        Totals come from a server-side rollup over every synced attempt. The lists below show
-        only the most recent runs; cards stay at "--" when nothing has been synced yet.
-      </p>
 
       <NeoCard>
-        <SectionTitle title="Games" subtitle="This Player's active memberships in your Games." />
+        <SectionTitle title="Classes" subtitle="Classes this learner has joined." />
         <div style={{ marginTop: 10 }}>
           {memberships.length === 0 ? (
             <EmptyState
-              icon={Gamepad2}
-              title="This Player has not joined any of your Games yet."
-              note="They can join with a join code from a Game's Join Code tab."
+              icon={School}
+              title="This learner has not joined any of your classes yet."
+              note="They can join with the class code shown on a class page."
             />
           ) : (
             <div className="table-wrap">
               <table className="table-cards">
                 <thead>
                   <tr>
-                    <th scope="col">Game</th>
+                    <th scope="col">Class</th>
                     <th scope="col">Status</th>
                     <th scope="col">Joined</th>
                   </tr>
@@ -292,9 +306,9 @@ export default function PlayerDetailPage() {
                 <tbody>
                   {memberships.map((membership) => (
                     <tr key={membership.id}>
-                      <td data-label="Game">
+                      <td data-label="Class">
                         <Link className="cell-name-text" to={`/games/${membership.game_id}`}>
-                          {membership.game?.name ?? membership.game_id}
+                          {membership.game?.name ?? '--'}
                         </Link>
                       </td>
                       <td data-label="Status">
@@ -324,7 +338,7 @@ export default function PlayerDetailPage() {
             <EmptyState
               icon={ClipboardList}
               title="No assignment submissions yet."
-              note="Submissions appear here once the Player completes published assignments in the mobile app."
+              note="Submissions appear here once the learner completes published assignments in the Kodumi app."
             />
           ) : (
             <div className="table-wrap">
@@ -342,16 +356,16 @@ export default function PlayerDetailPage() {
                     <tr key={submission.id}>
                       <td data-label="Assignment">
                         <span className="cell-name-text">
-                          {submission.assignment?.title ?? submission.assignment_id}
+                          {submission.assignment?.title ?? '--'}
                         </span>
                       </td>
                       <td data-label="Course">
                         {submission.assignment
                           ? titleFor(submission.assignment.course_id)
-                          : '-'}
+                          : '--'}
                         {submission.assignment ? (
                           <span className="faint" style={{ marginLeft: 8, fontSize: 12 }}>
-                            {TARGET_LABELS[submission.assignment.target_type]}
+                            {ASSIGNMENT_TARGET_LABELS[submission.assignment.target_type] ?? 'Lesson'}
                           </span>
                         ) : null}
                       </td>
@@ -382,15 +396,15 @@ export default function PlayerDetailPage() {
 
       <NeoCard>
         <SectionTitle
-          title="Course activity"
-          subtitle="Where this Player spends learning time."
+          title="Per-course progress"
+          subtitle="Average accuracy per course, from submitted runs."
           right={<Chip label="Recent runs" bg="surface" />}
         />
         <div style={{ marginTop: 14 }}>
           {courseActivity.length === 0 ? (
             <EmptyState
               title="No finished lesson runs yet."
-              note="Once the Player completes lessons with cloud sync on, per-course accuracy appears here."
+              note="Once the learner completes lessons with cloud sync on, per-course accuracy appears here."
             />
           ) : (
             <div className="stack" style={{ gap: 14 }}>
@@ -414,38 +428,7 @@ export default function PlayerDetailPage() {
       </NeoCard>
 
       <NeoCard>
-        <SectionTitle
-          title="Mistake hotspots"
-          subtitle="Questions this Player missed most across recent runs."
-          right={<Chip label="Recent runs" bg="surface" />}
-        />
-        <div style={{ marginTop: 14 }}>
-          {hotspots.length === 0 ? (
-            <EmptyState
-              title="No recorded mistakes."
-              note="Either nothing was missed yet, or the recent runs had no wrong answers."
-            />
-          ) : (
-            <div className="stack" style={{ gap: 2 }}>
-              {hotspots.map(([questionId, count], index) => (
-                <div key={questionId} className="hotspot-row">
-                  <span className="hotspot-rank" aria-hidden="true">{index + 1}</span>
-                  <div className="hotspot-main">
-                    <span className="code-chip">{questionId}</span>
-                    <ProgressBar value={(count / hotspotMax) * 100} color="gold" height="xs" />
-                  </div>
-                  <span className="hotspot-count">
-                    missed {count}x
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </NeoCard>
-
-      <NeoCard>
-        <SectionTitle title="Recent lesson runs" subtitle="The latest synced runs, newest first." />
+        <SectionTitle title="Recent activity" subtitle="The latest synced lesson runs, newest first." />
         <div className="table-wrap" style={{ marginTop: 12 }}>
           {lessons.length === 0 ? (
             <EmptyState title="No lesson runs synced yet." />
@@ -462,22 +445,25 @@ export default function PlayerDetailPage() {
                 </tr>
               </thead>
               <tbody>
-                {lessons.slice(0, 15).map((lesson) => (
-                  <tr key={lesson.id}>
-                    <td data-label="Course">{titleFor(lesson.course_id)}</td>
-                    <td data-label="Lesson">
-                      <span className="code-chip">{lesson.lesson_id}</span>
-                    </td>
-                    <td data-label="Accuracy">
-                      {lesson.submitted
-                        ? `${formatPercent(Number(lesson.accuracy))} (${lesson.first_correct}/${lesson.total})`
-                        : 'In progress'}
-                    </td>
-                    <td data-label="XP">{lesson.submitted ? lesson.xp_earned : '-'}</td>
-                    <td data-label="Duration">{formatDuration(lesson.duration_sec)}</td>
-                    <td data-label="When">{formatDate(lesson.created_at)}</td>
-                  </tr>
-                ))}
+                {lessons.slice(0, 15).map((lesson) => {
+                  const lessonTitle = lessonTitleFor(lesson.course_id, lesson.lesson_id);
+                  return (
+                    <tr key={lesson.id}>
+                      <td data-label="Course">{titleFor(lesson.course_id)}</td>
+                      <td data-label="Lesson">
+                        {lessonTitle || `Lesson - ${formatDate(lesson.created_at)}`}
+                      </td>
+                      <td data-label="Accuracy">
+                        {lesson.submitted
+                          ? `${formatPercent(Number(lesson.accuracy))} (${lesson.first_correct}/${lesson.total})`
+                          : 'In progress'}
+                      </td>
+                      <td data-label="XP">{lesson.submitted ? lesson.xp_earned : '-'}</td>
+                      <td data-label="Duration">{formatDuration(lesson.duration_sec)}</td>
+                      <td data-label="When">{formatDate(lesson.created_at)}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )}
@@ -490,10 +476,13 @@ export default function PlayerDetailPage() {
       </NeoCard>
 
       <NeoCard>
-        <SectionTitle title="Exam performance" subtitle="Submitted module, course and jump-ahead exams." />
+        <SectionTitle
+          title="Test results"
+          subtitle="Submitted unit tests, final tests and jump-ahead checks."
+        />
         <div className="table-wrap" style={{ marginTop: 12 }}>
           {exams.length === 0 ? (
-            <EmptyState title="No exam attempts synced yet." />
+            <EmptyState title="No test attempts synced yet." />
           ) : (
             <table className="table-cards">
               <thead>
@@ -510,7 +499,7 @@ export default function PlayerDetailPage() {
                   <tr key={exam.id}>
                     <td data-label="Course">{titleFor(exam.course_id)}</td>
                     <td data-label="Kind">
-                      <Chip label={EXAM_KIND_LABELS[exam.kind] ?? exam.kind} bg="surface" />
+                      <Chip label={TEST_KIND_LABELS[exam.kind] ?? 'Test'} bg="surface" />
                     </td>
                     <td data-label="Score">
                       {exam.submitted ? formatPercent(Number(exam.score)) : 'In progress'}
@@ -534,20 +523,20 @@ export default function PlayerDetailPage() {
       </NeoCard>
 
       <NeoCard>
-        <SectionTitle title="Run details" subtitle="Timing of the most recent submitted run." />
+        <SectionTitle title="Summary" subtitle="Quick facts from recent activity." />
         <div className="detail-grid" style={{ marginTop: 14 }}>
           <DetailCell
-            label="Last submitted run"
+            label="Last submitted"
             value={submittedRuns.length > 0 ? formatDateTime(submittedRuns[0].created_at) : 'No runs yet'}
             icon={Clock}
           />
           <DetailCell
             label="Mistakes corrected"
-            value={String(submittedRuns.reduce((sum, lesson) => sum + Number(lesson.corrected ?? 0), 0))}
+            value={String(mistakesCorrected)}
             icon={Flame}
           />
           <DetailCell
-            label="Course count"
+            label="Classes"
             value={String(courseActivity.length)}
             icon={MapIcon}
           />

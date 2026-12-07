@@ -18,9 +18,8 @@ import { ExerciseRenderer } from '@/components/exercises';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { Badge, Button, Card, IconButton, ProgressBar, LoadingView } from '@/components/ui/core';
+import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import {
@@ -38,8 +37,6 @@ import {
 } from '@/features/learning/lessonEngine';
 import { checkAnswer } from '@/features/learning/answerValidation';
 import {
-  getModule,
-  getModuleLessons,
   isLessonCompleted,
 } from '@/features/learning/courseRegistry';
 import { useResolvedCourse } from '@/features/learning/customCourses';
@@ -62,23 +59,23 @@ type Phase = 'intro' | 'learn' | 'results' | 'fixIntro' | 'fix';
 const CELEBRATION_MESSAGES = {
   perfect: [
     'Perfect! Every single one right!',
-    'Flawless quest! Your companion is amazed!',
+    'Flawless! Your companion is amazed!',
     'A perfect run - you truly mastered this!',
   ],
   great: [
-    'You did it! Another skill unlocked!',
-    'Great quest! Your companion is proud!',
+    'You did it! Great progress!',
+    'Great work! Your companion is proud!',
     'Wonderful progress - keep the streak alive!',
   ],
   good: [
     'Nice work! You are getting better!',
-    'Good quest! Those concepts are sticking!',
+    'Good job! It is all sticking!',
     'Solid effort - onward to the next lesson!',
   ],
   needsWork: [
     'A few tricky ones, but mistakes are how we learn!',
     'Those tricky parts are getting easier every time!',
-    'Good quest! Fix your mistakes below to level up.',
+    'Review your mistakes below to level up.',
   ],
 };
 
@@ -118,8 +115,8 @@ interface LessonLoopPayload {
 }
 
 const FIX_INTRO_COPY = {
-  first: "Let's fix your mistakes!",
-  repeat: "So close — let's try those tricky ones again.",
+  first: "Let's review your mistakes!",
+  repeat: "So close - let's try those tricky ones again.",
 };
 
 /**
@@ -176,6 +173,11 @@ export default function LessonScreen() {
   const [leaveDialog, setLeaveDialog] = useState(false);
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [resuming, setResuming] = useState(false);
+  const [introExpanded, setIntroExpanded] = useState(false);
+  const [xpDetailsExpanded, setXpDetailsExpanded] = useState(false);
+  const [reviewExpanded, setReviewExpanded] = useState(false);
+  const [achievementsDismissed, setAchievementsDismissed] = useState(false);
+  const [companionDismissed, setCompanionDismissed] = useState(false);
 
   // The learn/fix ScrollView. When the feedback footer appears, the screen
   // scrolls so the answered exercise area stays visible above the footer.
@@ -186,11 +188,11 @@ export default function LessonScreen() {
     }
   }, [result, fixResult]);
 
-  // Leaving mid-loop asks for confirmation (header back + hardware back).
+  // Leaving mid-lesson asks for confirmation (header close + hardware back).
   // While the dialog itself is open the listener is released so the modal's
   // own back handling (cancel) works.
   useEffect(() => {
-    if ((phase !== 'fix' && phase !== 'fixIntro') || leaveDialog) return;
+    if ((phase !== 'learn' && phase !== 'fix' && phase !== 'fixIntro') || leaveDialog) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setLeaveDialog(true);
       return true;
@@ -488,6 +490,23 @@ export default function LessonScreen() {
     setBurst((b) => b + 1);
   }, [fixSession, course, lesson, finished, fixRound, attemptId, actions, playSfx]);
 
+  /**
+   * "Skip for now": leaves the mistake review without recording corrections.
+   * Lesson completion and XP were already recorded when the learn phase
+   * finished, so skipping changes nothing about progress - it only ends the
+   * loop early and shows the results.
+   */
+  const skipFixLoop = useCallback(async () => {
+    if (!course || !lesson || !finished) return;
+    await clearActiveSession(fixSessionKey(course.id, lesson.id));
+    await clearActiveSession(lessonLoopKey(course.id, lesson.id));
+    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
+    setFixSession(null);
+    playSfx('tap');
+    setPhase('results');
+    setBurst((b) => b + 1);
+  }, [course, lesson, finished, playSfx]);
+
   // ------------------------------------------------------------------ guards
   if (!state) return null;
   if (!course && courseLoading) {
@@ -496,20 +515,18 @@ export default function LessonScreen() {
   if (!course || !lesson) {
     return (
       <View style={[styles.root, styles.center]}>
-        <NeoCard>
+        <Card>
           <Text style={styles.errorTitle}>Lesson not found</Text>
           <Text style={styles.errorBody}>
-            {courseError ?? 'This quest does not exist. Head back to the path.'}
+            {courseError ?? 'This lesson does not exist. Head back to the path.'}
           </Text>
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
-        </NeoCard>
+          <Button label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </Card>
       </View>
     );
   }
 
   const companion = state.selectedCompanion;
-  const module = getModule(course, lesson.moduleId);
-  const totalXpOfLesson = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
   const alreadyCompleted = isLessonCompleted(course, lesson.id, state.courses[course.id] ?? {
     completedLessonIds: [],
     testedOut: [],
@@ -517,23 +534,53 @@ export default function LessonScreen() {
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
+    const readMinutes = Math.max(
+      1,
+      Math.ceil((lesson.questions.length * 30 + (lesson.intro.body?.length ?? 0) / 40) / 60),
+    );
+    const introText = lesson.intro.body ?? '';
+    const introLong = introText.length > 280;
     return (
       <View style={styles.root}>
-        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md }]}>
+        <ScrollView
+          contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md, paddingBottom: 120 }]}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={styles.headerRow}>
-            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" hitSlop={12}>
-              <Ionicons name="chevron-back" size={26} color={C.navy} />
-            </Pressable>
-            <Chip label={module?.title ?? ''} icon="map" bg={C.secondaryBlue} />
-            <Chip label={course.title} icon="school" bg={C.surface} />
+            <IconButton icon="chevron-back" label="Back" onPress={() => router.back()} />
           </View>
           <Text style={styles.lessonTitle}>{lesson.title}</Text>
           <Text style={styles.lessonSubtitle}>{lesson.subtitle}</Text>
 
-          <NeoCard style={{ gap: SPACING.lg }}>
-            <Text style={styles.introBody}>{lesson.intro.body}</Text>
+          <Card>
+            <Text
+              style={styles.introBody}
+              numberOfLines={introExpanded ? undefined : 6}
+              accessibilityLabel={introExpanded ? introText : `Intro hidden. ${introText}`}
+            >
+              {introText}
+            </Text>
+            {introLong ? (
+              <Pressable
+                onPress={() => setIntroExpanded((v) => !v)}
+                accessibilityRole="button"
+                accessibilityLabel={introExpanded ? 'Show less' : 'Read more'}
+                accessibilityState={{ expanded: introExpanded }}
+                hitSlop={8}
+                style={styles.readMoreToggle}
+              >
+                <Ionicons
+                  name={introExpanded ? 'chevron-up' : 'chevron-down'}
+                  size={14}
+                  color={C.primary}
+                />
+                <Text style={[styles.readMoreText, { color: C.primary }]}>
+                  {introExpanded ? 'Show less' : 'Read more'}
+                </Text>
+              </Pressable>
+            ) : null}
             {lesson.intro.code ? (
-              <View>
+              <View style={{ marginTop: SPACING.md }}>
                 <CodeBlock code={lesson.intro.code} lineNumbers />
                 {lesson.intro.output ? (
                   <View style={{ marginTop: SPACING.md }}>
@@ -542,60 +589,35 @@ export default function LessonScreen() {
                 ) : null}
               </View>
             ) : null}
-            {lesson.intro.code && !lesson.intro.output ? (
-              <Chip label="This snippet has a bug on purpose" icon="bug" bg={C.coral} />
-            ) : null}
-          </NeoCard>
+          </Card>
 
           {lesson.objectives && lesson.objectives.length > 0 ? (
-            <NeoCard>
+            <Card>
               <Text style={styles.objectivesTitle}>In this lesson</Text>
               {lesson.objectives.map((o) => (
                 <View key={o} style={styles.objectiveRow}>
-                  <Ionicons name="sparkles" size={13} color={C.gold} />
+                  <Ionicons name="checkmark-circle" size={14} color={C.success} />
                   <Text style={styles.objectiveText}>{o}</Text>
                 </View>
               ))}
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoCard bg={C.secondaryBlue}>
-            <View style={styles.questMetaRow}>
-              <CharacterStage companion={companion} size="md" style={styles.questSprite} />
-              <View style={{ flex: 1, gap: 8 }}>
-                <Text style={styles.questMetaTitle}>Your quest</Text>
-                <View style={styles.questMetaList}>
-                  <View style={styles.questMetaItem}>
-                    <Ionicons name="help-circle" size={14} color={C.primary} />
-                    <Text style={styles.questMetaText}>{lesson.questions.length} exercises</Text>
-                  </View>
-                  <View style={styles.questMetaItem}>
-                    <Ionicons name="flash" size={14} color={C.gold} />
-                    <Text style={styles.questMetaText}>up to {totalXpOfLesson + 20} XP</Text>
-                  </View>
-                </View>
-                <Text style={styles.questMetaHint}>
-                  Answer correctly on your first try for full XP. Mistakes can be fixed at the end
-                  without changing your first-attempt accuracy.
-                </Text>
-              </View>
-            </View>
-          </NeoCard>
-
-          <NeoButton
-            label={resuming ? 'Preparing...' : alreadyCompleted ? 'Practice again' : "Let's learn"}
-            icon="book"
+          <Text style={styles.lessonMeta}>
+            {lesson.questions.length} question{lesson.questions.length === 1 ? '' : 's'} · about {readMinutes} min
+          </Text>
+        </ScrollView>
+        {/* Start button pinned at the bottom, always visible */}
+        <View style={[styles.introFooter, { backgroundColor: C.surface, borderTopColor: C.border, paddingBottom: insets.bottom + SPACING.md }]}>
+          <Button
+            label={resuming ? 'Preparing...' : alreadyCompleted ? 'Practice again' : 'Start'}
             size="lg"
             fullWidth
             disabled={resuming}
+            loading={resuming}
             onPress={beginLearn}
           />
-          {alreadyCompleted ? (
-            <Text style={styles.replayHint}>
-              You already completed this lesson. Replays never award XP twice.
-            </Text>
-          ) : null}
-        </ScrollView>
+        </View>
       </View>
     );
   }
@@ -604,13 +626,6 @@ export default function LessonScreen() {
   if (phase === 'results' && finished) {
     const accuracy =
       finished.submitted === 0 ? 0 : Math.round((finished.firstCorrect / finished.submitted) * 100);
-    const mod = module;
-    const modLessons = mod ? getModuleLessons(course, mod.id).length : 1;
-    const modDone = mod
-      ? getModuleLessons(course, mod.id).filter((l) =>
-          (state.courses[course.id]?.completedLessonIds ?? []).includes(l.id)
-        ).length
-      : 0;
     const messageList =
       accuracy === 100
         ? CELEBRATION_MESSAGES.perfect
@@ -621,133 +636,177 @@ export default function LessonScreen() {
             : CELEBRATION_MESSAGES.needsWork;
     const companionState = accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'confused';
     const minutes = Math.max(1, Math.round(finished.durationSec / 60));
+    const streakAlive = state.streak > 0;
 
     return (
       <View style={styles.root}>
-        <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
-          <Text style={styles.resultsTitle}>Lesson complete!</Text>
+        <ScrollView
+          contentContainerStyle={[styles.content, styles.quizContent]}
+          showsVerticalScrollIndicator={false}
+        >
           <CharacterStage companion={companion} state={companionState} size="hero" burstKey={burst} />
+          <Text style={styles.resultsTitle}>Lesson complete!</Text>
           <Text style={styles.companionMessage}>{pickMessage(messageList)}</Text>
 
-          <View style={styles.resultChips}>
-            <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={C.yellow} textStyle={{ fontSize: 14 }} />
-            <Chip
-              label={`${finished.firstCorrect}/${finished.submitted} correct`}
-              icon="checkmark-circle"
-              bg={C.mint}
-              textStyle={{ fontSize: 14 }}
-            />
-            <Chip label={`${accuracy}% accuracy`} icon="stats-chart" bg={C.secondaryBlue} textStyle={{ fontSize: 14 }} />
-            <Chip label={`${minutes} min`} icon="time" bg={C.lavender} textStyle={{ fontSize: 14 }} />
+          {/* +N XP - the one number that matters */}
+          <Text style={styles.resultsXp}>+{finished.totalAwarded} XP</Text>
+          {streakAlive ? (
+            <View style={styles.streakInline}>
+              <Ionicons name="flame" size={14} color={C.warning} />
+              <Text style={styles.streakInlineText}>
+                {state.streak} day{state.streak === 1 ? '' : 's'} streak
+              </Text>
+            </View>
+          ) : null}
+
+          {/* Two inline stats */}
+          <View style={styles.statsRow}>
+            <View style={styles.statBox}>
+              <Text style={styles.statValue}>{accuracy}%</Text>
+              <Text style={styles.statLabel}>Accuracy</Text>
+            </View>
+            <View style={[styles.statBox, { borderColor: C.border }]}>
+              <Text style={styles.statValue}>{minutes} min</Text>
+              <Text style={styles.statLabel}>Time</Text>
+            </View>
           </View>
 
-          <NeoCard style={styles.resultCard}>
-            <View style={styles.resultRow}>
-              <Ionicons name="flash" size={16} color={C.gold} />
-              <Text style={styles.resultRowText}>First-attempt XP: +{finished.questionXp}</Text>
-            </View>
-            <View style={styles.resultRow}>
-              <Ionicons name="ribbon" size={16} color={C.success} />
-              <Text style={styles.resultRowText}>
-                Lesson bonus: +{finished.lessonBonus} {finished.lessonBonus === 0 ? '(already earned)' : ''}
-              </Text>
-            </View>
-            <View style={styles.resultRow}>
-              <Ionicons name="cube" size={16} color={C.primary} />
-              <Text style={styles.resultRowText}>
-                Module bonus: +{finished.moduleBonus} {finished.moduleBonus > 0 ? '(module cleared!)' : ''}
-              </Text>
-            </View>
-          </NeoCard>
-
-          {mod ? (
-            <NeoCard bg={C.secondaryBlue} style={styles.resultCard}>
-              <Text style={styles.moduleProgressTitle}>{mod.title}</Text>
-              <ProgressBar value={modDone} max={modLessons} style={{ marginTop: 8 }} />
-              <Text style={styles.moduleProgressCount}>
-                {modDone}/{modLessons} lessons completed
-              </Text>
-            </NeoCard>
-          ) : null}
-
-          <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
-            <Text style={styles.reviewHeading}>Your answers</Text>
-            <ScrollView
-              style={styles.reviewScroll}
-              nestedScrollEnabled
-              showsVerticalScrollIndicator={false}
-            >
-              {questions.map((q, index) => {
-                const outcome = session?.outcomes[q.id];
-                if (!outcome) return null;
-                const payload = outcome.correct
-                  ? outcome.payload
-                  : (fixSession?.payloads?.[q.id] ?? outcome.payload);
-                const summary = learnerAnswerSummary(q, payload);
-                return (
-                  <View key={q.id} style={styles.reviewRow}>
-                    <Text style={styles.reviewIndex}>{index + 1}</Text>
-                    <View style={styles.reviewBody}>
-                      <Text style={styles.reviewPrompt} numberOfLines={2}>
-                        {q.prompt}
-                      </Text>
-                      {summary ? (
-                        <Text style={styles.reviewAnswer} numberOfLines={2}>
-                          {summary}
-                        </Text>
-                      ) : null}
-                    </View>
-                    <Chip
-                      label={outcome.correct ? 'First try' : 'Fixed'}
-                      icon={outcome.correct ? 'checkmark-circle' : 'build'}
-                      bg={outcome.correct ? C.mint : C.lavender}
-                    />
-                  </View>
-                );
-              })}
-            </ScrollView>
-          </NeoCard>
-
-          {finished.newAchievements.length > 0 ? (
-            <NeoCard bg={C.yellow} style={styles.resultCard}>
-              <Text style={styles.newBadgeTitle}>New achievements</Text>
-              {finished.newAchievements.map((a) => (
-                <View key={a.id} style={styles.newBadgeRow}>
-                  <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
-                  <Text style={styles.newBadgeText}>
-                    {a.title} - {a.requirement}
+          {/* Collapsed: XP details */}
+          {finished.totalAwarded > 0 ? (
+            <Card style={styles.collapseCard}>
+              <Pressable
+                onPress={() => setXpDetailsExpanded((v) => !v)}
+                accessibilityRole="button"
+                accessibilityLabel={xpDetailsExpanded ? 'Hide XP details' : 'Show XP details'}
+                accessibilityState={{ expanded: xpDetailsExpanded }}
+                style={styles.collapseHeader}
+              >
+                <Text style={styles.collapseTitle}>XP details</Text>
+                <Ionicons
+                  name={xpDetailsExpanded ? 'chevron-up' : 'chevron-down'}
+                  size={16}
+                  color={C.textMuted}
+                />
+              </Pressable>
+              {xpDetailsExpanded ? (
+                <View style={styles.collapseBody}>
+                  <Text style={styles.xpDetailRow}>Questions: +{finished.questionXp}</Text>
+                  <Text style={styles.xpDetailRow}>
+                    Lesson bonus: +{finished.lessonBonus}
+                    {finished.lessonBonus === 0 ? ' (already earned)' : ''}
+                  </Text>
+                  <Text style={styles.xpDetailRow}>
+                    Unit bonus: +{finished.moduleBonus}
+                    {finished.moduleBonus > 0 ? ' (unit cleared!)' : ''}
                   </Text>
                 </View>
-              ))}
-              <Text style={styles.newBadgeHint}>Mochi the cat is very impressed.</Text>
-            </NeoCard>
+              ) : null}
+            </Card>
           ) : null}
 
-          {finished.newCompanions.length > 0 ? (
-            <NeoCard bg={C.lavender} style={styles.resultCard}>
-              <Text style={styles.newBadgeTitle}>New companion unlocked</Text>
+          {/* Collapsed: review answers */}
+          <Card style={styles.collapseCard}>
+            <Pressable
+              onPress={() => setReviewExpanded((v) => !v)}
+              accessibilityRole="button"
+              accessibilityLabel={reviewExpanded ? 'Hide answers' : 'Review answers'}
+              accessibilityState={{ expanded: reviewExpanded }}
+              style={styles.collapseHeader}
+            >
+              <Text style={styles.collapseTitle}>Review answers</Text>
+              <Ionicons
+                name={reviewExpanded ? 'chevron-up' : 'chevron-down'}
+                size={16}
+                color={C.textMuted}
+              />
+            </Pressable>
+            {reviewExpanded ? (
+              <ScrollView
+                style={styles.reviewScroll}
+                nestedScrollEnabled
+                showsVerticalScrollIndicator={false}
+              >
+                {questions.map((q, index) => {
+                  const outcome = session?.outcomes[q.id];
+                  if (!outcome) return null;
+                  const payload = outcome.correct
+                    ? outcome.payload
+                    : (fixSession?.payloads?.[q.id] ?? outcome.payload);
+                  const summary = learnerAnswerSummary(q, payload);
+                  return (
+                    <View key={q.id} style={styles.reviewRow}>
+                      <Text style={styles.reviewIndex}>{index + 1}</Text>
+                      <View style={styles.reviewBody}>
+                        <Text style={styles.reviewPrompt} numberOfLines={2}>
+                          {q.prompt}
+                        </Text>
+                        {summary ? (
+                          <Text style={styles.reviewAnswer} numberOfLines={2}>
+                            {summary}
+                          </Text>
+                        ) : null}
+                      </View>
+                      <Badge
+                        label={outcome.correct ? 'First try' : 'Fixed'}
+                        tone={outcome.correct ? 'success' : 'primary'}
+                        icon={outcome.correct ? 'checkmark-circle' : 'build'}
+                      />
+                    </View>
+                  );
+                })}
+              </ScrollView>
+            ) : null}
+          </Card>
+
+          {/* Earned rewards appear only when earned, dismissible */}
+          {finished.newAchievements.length > 0 && !achievementsDismissed ? (
+            <Card bg={C.successSoft} style={styles.rewardCard}>
+              <View style={styles.rewardHeader}>
+                <Text style={styles.rewardTitle}>New achievement</Text>
+                <Pressable
+                  onPress={() => setAchievementsDismissed(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Dismiss"
+                  hitSlop={12}
+                >
+                  <Ionicons name="close" size={18} color={C.textMuted} />
+                </Pressable>
+              </View>
+              {finished.newAchievements.map((a) => (
+                <View key={a.id} style={styles.rewardRow}>
+                  <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={18} color={C.success} />
+                  <Text style={styles.rewardText}>{a.title}</Text>
+                </View>
+              ))}
+            </Card>
+          ) : null}
+
+          {finished.newCompanions.length > 0 && !companionDismissed ? (
+            <Card bg={C.primarySoft} style={styles.rewardCard}>
+              <View style={styles.rewardHeader}>
+                <Text style={styles.rewardTitle}>New companion</Text>
+                <Pressable
+                  onPress={() => setCompanionDismissed(true)}
+                  accessibilityRole="button"
+                  accessibilityLabel="Dismiss"
+                  hitSlop={12}
+                >
+                  <Ionicons name="close" size={18} color={C.textMuted} />
+                </Pressable>
+              </View>
               {finished.newCompanions.map((id) => (
-                <Text key={id} style={styles.newBadgeText}>
-                  {id.charAt(0).toUpperCase() + id.slice(1)} joined your journey!
+                <Text key={id} style={styles.rewardText}>
+                  {id.charAt(0).toUpperCase() + id.slice(1)} joined you!
                 </Text>
               ))}
-              <Text style={styles.newBadgeHint}>Say hello on the Companions tab.</Text>
-            </NeoCard>
+            </Card>
           ) : null}
 
-          <NeoButton
-            label="Back to course path"
-            icon="map"
+          <Button
+            label="Continue"
             size="lg"
             fullWidth
             onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
-          />
-          <NeoButton
-            label="Dashboard"
-            variant="secondary"
-            icon="home"
-            fullWidth
-            onPress={() => router.replace('/(tabs)/home')}
           />
         </ScrollView>
       </View>
@@ -760,28 +819,24 @@ export default function LessonScreen() {
     return (
       <View style={styles.root}>
         <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
-          <Pressable
+          <IconButton
+            icon="close"
+            label="Leave lesson"
             onPress={() => setLeaveDialog(true)}
-            accessibilityRole="button"
-            accessibilityLabel="Leave lesson"
-            hitSlop={12}
-          >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
-          </Pressable>
-          <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
-            <Text style={styles.quizTitle}>Fix mistakes</Text>
+          />
+          <View style={styles.quizProgressWrap}>
+            <Text style={styles.quizTitle}>Review mistakes</Text>
           </View>
-          <Chip
-            label={`${fixSession.questionIds.length} to fix`}
-            icon="build"
-            bg={C.coral}
+          <Badge
+            label={`${fixSession.questionIds.length} to review`}
+            tone="danger"
           />
         </View>
         <ScrollView
           contentContainerStyle={[styles.content, styles.quizContent]}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
+          <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Review mistakes'}</Text>
           <CharacterStage companion={companion} state="confused" size="hero" />
           <Text style={styles.companionMessage}>
             {repeat ? FIX_INTRO_COPY.repeat : FIX_INTRO_COPY.first}
@@ -791,14 +846,23 @@ export default function LessonScreen() {
               You fixed {lastFixPass.correct} of {lastFixPass.total} in the last round. Keep going!
             </Text>
           ) : null}
-          <NeoButton
+          <Button
             label="Continue"
-            icon="arrow-forward"
             size="lg"
             fullWidth
             onPress={beginFixPass}
             style={{ marginTop: SPACING.md }}
           />
+          {repeat ? (
+            <Button
+              label="Skip for now"
+              variant="ghost"
+              fullWidth
+              onPress={() => {
+                void skipFixLoop();
+              }}
+            />
+          ) : null}
         </ScrollView>
         <ConfirmDialog
           visible={leaveDialog}
@@ -827,22 +891,18 @@ export default function LessonScreen() {
     return (
       <View style={styles.root}>
         <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
-          <Pressable
+          <IconButton
+            icon="close"
+            label={`Review mistakes, ${correctedSoFar} of ${fixSession.questionIds.length} fixed`}
             onPress={() => setLeaveDialog(true)}
-            accessibilityRole="button"
-            accessibilityLabel="Leave lesson"
-            hitSlop={12}
-          >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
-          </Pressable>
-          <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
-            <Text style={styles.quizTitle}>Fix mistakes</Text>
-            <ProgressBar value={fixSession.index} max={fixSession.questionIds.length} height={10} color={C.primary} />
+          />
+          <View style={styles.quizProgressWrap}>
+            <Text style={styles.quizTitle}>Review mistakes</Text>
+            <ProgressBar value={fixSession.index} max={fixSession.questionIds.length} height={8} color={C.primary} />
           </View>
-          <Chip
+          <Badge
             label={`${correctedSoFar}/${fixSession.questionIds.length}`}
-            icon="build"
-            bg={C.mint}
+            tone={correctedSoFar > 0 ? 'success' : 'neutral'}
           />
         </View>
 
@@ -852,12 +912,6 @@ export default function LessonScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <View style={styles.questionMetaRow}>
-            <Text style={styles.questionCount}>
-              Mistake {fixSession.index + 1} of {fixSession.questionIds.length}
-            </Text>
-            <Chip label="Second chance - no XP" icon="refresh" bg={C.lavender} />
-          </View>
 
           <ExerciseRenderer
             key={fixQuestion.id}
@@ -915,28 +969,22 @@ export default function LessonScreen() {
 
   return (
     <View style={styles.root}>
-      {/* Quiz header */}
+      {/* Quiz header: close + progress bar only. Position is announced to
+          screen readers via accessibilityLabel, not on-screen text. */}
       <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityRole="button"
-          accessibilityLabel="Leave lesson"
-          hitSlop={12}
-        >
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
-        </Pressable>
-        <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
-          <Text style={styles.quizTitle} numberOfLines={1}>
-            {lesson.title}
-          </Text>
+        <IconButton
+          icon="close"
+          label={`Leave lesson, question ${session.index + 1} of ${questions.length}`}
+          onPress={() => setLeaveDialog(true)}
+        />
+        <View style={styles.quizProgressWrap}>
           <ProgressBar
             value={session.index + (result ? 1 : 0)}
             max={questions.length}
-            height={10}
-            color={C.success}
+            height={8}
+            color={C.primary}
           />
         </View>
-        <Chip label={`+${session.xpEarned} XP`} icon="flash" bg={C.yellow} />
       </View>
 
       <ScrollView
@@ -945,18 +993,6 @@ export default function LessonScreen() {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={styles.questionMetaRow}>
-          <Text style={styles.questionCount}>
-            Question {session.index + 1} of {questions.length}
-          </Text>
-          <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
-            {isMastered(currentQuestion.id) ? (
-              <Chip label="Mastered - 0 XP" icon="star" bg={C.lavender} />
-            ) : (
-              <Chip label={`${currentQuestion.xp} XP`} icon="flash" bg={C.secondaryBlue} />
-            )}
-          </View>
-        </View>
 
         <ExerciseRenderer
           key={currentQuestion.id}
@@ -974,10 +1010,8 @@ export default function LessonScreen() {
           companion={companion}
           correct={result.correct}
           xpLabel={
-            result.correct
-              ? lastAward && lastAward > 0
-                ? `+${lastAward} XP`
-                : 'Already mastered - +0 XP'
+            result.correct && lastAward && lastAward > 0
+              ? `+${lastAward} XP`
               : null
           }
           correctAnswerText={result.correct ? null : result.correctAnswerText}
@@ -988,6 +1022,19 @@ export default function LessonScreen() {
           style={{ paddingBottom: insets.bottom + SPACING.md }}
         />
       ) : null}
+
+      <ConfirmDialog
+        visible={leaveDialog}
+        title="Quit lesson?"
+        message="Your progress is saved. You can pick up where you left off anytime."
+        confirmLabel="Quit"
+        cancelLabel="Keep going"
+        onConfirm={() => {
+          setLeaveDialog(false);
+          router.back();
+        }}
+        onCancel={() => setLeaveDialog(false)}
+      />
     </View>
   );
 }
@@ -995,201 +1042,213 @@ export default function LessonScreen() {
 const makeStyles = (C: Palette) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: C.background,
+    backgroundColor: C.bg,
   },
   center: {
     alignItems: 'center',
     justifyContent: 'center',
     padding: SPACING.xl,
   },
+  errorTitle: {
+    fontFamily: FONT.bold,
+    fontSize: 18,
+    lineHeight: 24,
+    color: C.text,
+    marginBottom: 8,
+  },
+  errorBody: {
+    fontFamily: FONT.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: C.textMuted,
+  },
   content: {
     paddingHorizontal: SPACING.lg,
-    paddingBottom: 60,
     gap: SPACING.lg,
+  },
+  quizContent: {
+    paddingBottom: 60,
   },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.sm,
-    flexWrap: 'wrap',
+    gap: SPACING.md,
+    marginTop: SPACING.sm,
   },
   lessonTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 30,
-    color: C.navy,
-    marginTop: SPACING.md,
+    fontFamily: FONT.bold,
+    fontSize: 24,
+    lineHeight: 30,
+    color: C.text,
   },
   lessonSubtitle: {
-    fontFamily: FONT.semibold,
+    fontFamily: FONT.regular,
     fontSize: 14,
-    color: C.primary,
-    marginTop: -SPACING.md + 4,
+    lineHeight: 20,
+    color: C.textMuted,
   },
   introBody: {
     fontFamily: FONT.regular,
     fontSize: 15,
-    lineHeight: 23,
-    color: C.navy,
+    lineHeight: 22,
+    color: C.text,
+  },
+  readMoreToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    alignSelf: 'flex-start',
+    marginTop: SPACING.sm,
+    minHeight: 32,
+  },
+  readMoreText: {
+    fontFamily: FONT.semibold,
+    fontSize: 13,
   },
   objectivesTitle: {
-    fontFamily: FONT.extrabold,
+    fontFamily: FONT.bold,
     fontSize: 15,
-    color: C.navy,
+    lineHeight: 20,
+    color: C.text,
     marginBottom: SPACING.sm,
   },
   objectiveRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.sm,
-    marginBottom: SPACING.sm,
+    marginTop: 6,
   },
   objectiveText: {
-    fontFamily: FONT.semibold,
-    fontSize: 13.5,
-    color: C.navy,
     flex: 1,
-  },
-  questMetaRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.sm,
-  },
-  questSprite: {
-    marginLeft: -10,
-  },
-  questMetaTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: C.navy,
-  },
-  questMetaList: {
-    flexDirection: 'row',
-    gap: SPACING.lg,
-  },
-  questMetaItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  questMetaText: {
-    fontFamily: FONT.bold,
-    fontSize: 13,
-    color: C.navy,
-  },
-  questMetaHint: {
     fontFamily: FONT.regular,
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 13.5,
+    lineHeight: 19,
     color: C.textMuted,
   },
-  replayHint: {
+  lessonMeta: {
     fontFamily: FONT.semibold,
-    fontSize: 12.5,
-    color: C.textMuted,
+    fontSize: 13,
+    lineHeight: 18,
+    color: C.textFaint,
     textAlign: 'center',
+  },
+  introFooter: {
+    borderTopWidth: 0.5,
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
   },
   quizHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: SPACING.lg,
     paddingBottom: SPACING.md,
-    gap: SPACING.xs,
+    gap: SPACING.sm,
+  },
+  quizProgressWrap: {
+    flex: 1,
+    paddingHorizontal: SPACING.sm,
+    gap: 6,
   },
   quizTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 16,
-    color: C.navy,
-    marginBottom: 6,
+    fontFamily: FONT.bold,
+    fontSize: 15,
+    lineHeight: 20,
+    color: C.text,
   },
-  quizContent: {
-    gap: SPACING.lg,
+  resultsTitle: {
+    fontFamily: FONT.bold,
+    fontSize: 24,
+    lineHeight: 30,
+    color: C.text,
+    textAlign: 'center',
   },
-  questionMetaRow: {
+  resultsXp: {
+    fontFamily: FONT.bold,
+    fontSize: 40,
+    color: C.success,
+    textAlign: 'center',
+  },
+  streakInline: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  streakInlineText: {
+    fontFamily: FONT.semibold,
+    fontSize: 14,
+    color: C.textMuted,
+  },
+  companionMessage: {
+    fontFamily: FONT.regular,
+    fontSize: 15,
+    lineHeight: 22,
+    color: C.textMuted,
+    textAlign: 'center',
+  },
+  statsRow: {
+    flexDirection: 'row',
+    gap: SPACING.md,
+  },
+  statBox: {
+    flex: 1,
+    backgroundColor: C.surface,
+    borderRadius: 14,
+    borderWidth: 0.5,
+    borderColor: C.border,
+    padding: SPACING.lg,
+    alignItems: 'center',
+    gap: 2,
+  },
+  statValue: {
+    fontFamily: FONT.bold,
+    fontSize: 20,
+    color: C.text,
+  },
+  statLabel: {
+    fontFamily: FONT.regular,
+    fontSize: 13,
+    color: C.textMuted,
+  },
+  collapseCard: {
+    padding: SPACING.md,
+  },
+  collapseHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: SPACING.md,
+    minHeight: 40,
   },
-  questionCount: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: C.navy,
-  },
-  resultsTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 32,
-    color: C.navy,
-    textAlign: 'center',
-  },
-  companionMessage: {
-    fontFamily: FONT.bold,
-    fontSize: 15,
-    lineHeight: 21,
-    color: C.navy,
-    textAlign: 'center',
-    paddingHorizontal: SPACING.lg,
-  },
-  resultChips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: SPACING.sm,
-    justifyContent: 'center',
-  },
-  resultCard: {
-    alignSelf: 'stretch',
-    gap: SPACING.sm,
-  },
-  resultRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  resultRowText: {
+  collapseTitle: {
     fontFamily: FONT.semibold,
-    fontSize: 14,
-    color: C.navy,
-  },
-  moduleProgressTitle: {
-    fontFamily: FONT.extrabold,
     fontSize: 15,
-    color: C.navy,
+    color: C.text,
   },
-  moduleProgressCount: {
-    fontFamily: FONT.bold,
-    fontSize: 12,
+  collapseBody: {
+    gap: 6,
+    marginTop: SPACING.sm,
+  },
+  xpDetailRow: {
+    fontFamily: FONT.regular,
+    fontSize: 13.5,
+    lineHeight: 19,
     color: C.textMuted,
-    marginTop: 6,
-    textAlign: 'right',
-  },
-  reviewPanel: {
-    maxHeight: 300,
-    gap: SPACING.sm,
-  },
-  reviewHeading: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: C.navy,
   },
   reviewScroll: {
-    flexGrow: 0,
-    flexShrink: 1,
+    maxHeight: 300,
+    marginTop: SPACING.sm,
   },
   reviewRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: SPACING.md,
-    borderWidth: 2,
-    borderColor: C.outline,
-    borderRadius: RADIUS.md,
-    padding: SPACING.md,
-    backgroundColor: C.surface,
+    paddingVertical: SPACING.sm,
   },
   reviewIndex: {
-    fontFamily: FONT.monoBold,
-    fontSize: 13.5,
-    color: C.navy,
-    minWidth: 20,
-    textAlign: 'right',
+    fontFamily: FONT.bold,
+    fontSize: 13,
+    color: C.textFaint,
+    width: 20,
   },
   reviewBody: {
     flex: 1,
@@ -1198,53 +1257,45 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   reviewPrompt: {
     fontFamily: FONT.semibold,
     fontSize: 13.5,
-    lineHeight: 18,
-    color: C.navy,
+    lineHeight: 19,
+    color: C.text,
   },
   reviewAnswer: {
-    fontFamily: FONT.mono,
-    fontSize: 12.5,
-    lineHeight: 17,
+    fontFamily: FONT.regular,
+    fontSize: 13,
+    lineHeight: 18,
     color: C.textMuted,
   },
-  fixLoopHint: {
-    fontFamily: FONT.semibold,
-    fontSize: 13.5,
-    lineHeight: 19,
-    color: C.navy,
-    opacity: 0.8,
-    textAlign: 'center',
-    paddingHorizontal: SPACING.lg,
+  rewardCard: {
+    gap: SPACING.sm,
   },
-  newBadgeTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: C.navy,
-  },
-  newBadgeRow: {
+  rewardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'space-between',
   },
-  newBadgeText: {
+  rewardTitle: {
     fontFamily: FONT.bold,
-    fontSize: 13.5,
-    color: C.navy,
+    fontSize: 15,
+    color: C.text,
   },
-  newBadgeHint: {
-    fontFamily: FONT.regular,
-    fontSize: 12,
-    color: C.textMuted,
+  rewardRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
   },
-  errorTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 20,
-    color: C.navy,
+  rewardText: {
+    fontFamily: FONT.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: C.text,
+    flex: 1,
   },
-  errorBody: {
+  fixLoopHint: {
     fontFamily: FONT.regular,
     fontSize: 14,
+    lineHeight: 20,
     color: C.textMuted,
-    marginTop: 6,
+    textAlign: 'center',
   },
 });

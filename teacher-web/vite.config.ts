@@ -11,5 +11,16 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Stable vendor chunks so repeated deploys stay cached.
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          router: ['react-router-dom'],
+          supabase: ['@supabase/supabase-js'],
+          lucide: ['lucide-react'],
+        },
+      },
+    },
   },
 });

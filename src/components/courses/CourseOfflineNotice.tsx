@@ -2,9 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { Button } from '@/components/ui/core';
 
 export interface CourseOfflineNoticeProps {
   /** Re-runs the Game course fetch. */
@@ -20,15 +20,15 @@ export function CourseOfflineNotice({ onRetry }: CourseOfflineNoticeProps) {
   const styles = useMemo(() => makeStyles(C), [C]);
 
   return (
-    <View style={[styles.banner, { backgroundColor: C.coral, borderColor: C.outline }]}>
-      <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
+    <View style={[styles.banner, { backgroundColor: C.dangerSoft, borderColor: C.border }]}>
+      <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
         <Ionicons name="cloud-offline" size={17} color={C.danger} />
       </View>
       <View style={styles.textWrap}>
         <Text style={styles.title}>Game courses couldn&apos;t refresh</Text>
         <Text style={styles.body}>Showing saved content - retry when you&apos;re back online.</Text>
       </View>
-      <NeoButton label="Retry" icon="refresh" variant="secondary" size="sm" onPress={onRetry} />
+      <Button label="Retry" icon="refresh" variant="secondary" size="sm" onPress={onRetry} />
     </View>
   );
 }
@@ -39,7 +39,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
     },
@@ -47,7 +47,7 @@ const makeStyles = (C: Palette) =>
       width: 38,
       height: 38,
       borderRadius: 12,
-      borderWidth: 2,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -59,13 +59,13 @@ const makeStyles = (C: Palette) =>
     title: {
       fontFamily: FONT.bold,
       fontSize: 13,
-      color: C.navy,
+      color: C.text,
     },
     body: {
       fontFamily: FONT.semibold,
       fontSize: 11.5,
       lineHeight: 15,
-      color: C.navy,
+      color: C.text,
       opacity: 0.75,
     },
   });

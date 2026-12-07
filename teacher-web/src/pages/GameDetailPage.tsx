@@ -1,18 +1,15 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, lazy, Suspense } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Archive,
   BookOpen,
   ChevronLeft,
+  CirclePlay,
   ClipboardList,
   Copy,
   Download,
-  EyeOff,
   FileJson,
-  Globe,
   KeyRound,
-  Pause,
-  CirclePlay,
   Pencil,
   Plus,
   RotateCcw,
@@ -24,20 +21,21 @@ import {
 } from 'lucide-react';
 import {
   ASSIGNMENT_STATUS_LABELS,
-  TARGET_LABELS,
   attachCourse,
   copyText,
   countActiveMembers,
   countCompletedByAssignment,
   createAssignment,
+  createDraftAssignment,
   datetimeLocalToIso,
   describeError,
   detachCourse,
   detachCustomCourse,
   deleteCustomCourse,
-  getJoinCode,
   getCustomCourse,
   getGame,
+  getJoinCode,
+  gmPlayerRollups,
   isoToDatetimeLocal,
   listActiveMembers,
   listAssignments,
@@ -51,9 +49,9 @@ import {
   updateGame,
 } from '../lib/api';
 import type { AssignmentPatch, GamePatch } from '../lib/api';
-import type { CustomCourseRow, GameCustomCourseRow } from '../lib/api';
+import type { CustomCourseRow, GameCustomCourseRow, PlayerRollup } from '../lib/api';
 import { ConfirmDialog, Modal } from '../components/Modal';
-import CustomCourseBuilder from '../components/CustomCourseBuilder';
+const CustomCourseBuilder = lazy(() => import('../components/CustomCourseBuilder'));
 import { groupCoursesByLanguage } from '../components/CoursePicker';
 import {
   AvatarTile,
@@ -67,8 +65,8 @@ import {
   StatTile,
 } from '../components/ui';
 import { formatDate, formatDateTime } from '../theme';
+import { courseOutlineFor } from '../lib/courseOutlines';
 import type {
-  AssignmentStatus,
   AssignmentWithGame,
   Course,
   Game,
@@ -79,71 +77,201 @@ import type {
   TargetType,
 } from '../types';
 
-const TAB_KEYS = ['overview', 'roster', 'courses', 'assignments', 'joincode', 'settings'] as const;
+const TAB_KEYS = ['overview', 'learners', 'assignments', 'courses', 'settings'] as const;
 type TabKey = (typeof TAB_KEYS)[number];
 
 const TAB_LABELS: Record<TabKey, string> = {
   overview: 'Overview',
-  roster: 'Roster',
-  courses: 'Courses',
+  learners: 'Learners',
   assignments: 'Assignments',
-  joincode: 'Join Code',
+  courses: 'Courses',
   settings: 'Settings',
 };
 
-function StatusChip({ status }: { status: GameStatus | AssignmentStatus }) {
-  const labels: Record<string, string> = { ...ASSIGNMENT_STATUS_LABELS };
-  const gameLabels: Record<GameStatus, string> = {
-    draft: 'Draft',
-    active: 'Active',
-    paused: 'Paused',
-    archived: 'Archived',
-  };
-  return (
-    <Chip
-      className={`status-${status}`}
-      bg="surface"
-      label={gameLabels[status as GameStatus] ?? labels[status] ?? status}
-    />
-  );
-}
+/** Old deep links keep working: ?tab=roster -> learners, ?tab=joincode -> overview. */
+const LEGACY_TABS: Record<string, TabKey> = {
+  roster: 'learners',
+  joincode: 'overview',
+};
 
-/** Public games are listed in Player discovery while active; private need the join code. */
-function VisibilityChip({ visibility }: { visibility: GameVisibility }) {
-  const isPublic = visibility === 'public';
-  return (
-    <Chip
-      label={isPublic ? 'Public' : 'Private'}
-      icon={isPublic ? Globe : EyeOff}
-      bg={isPublic ? 'mint' : 'lavender'}
-    />
-  );
-}
+/** One-line header status (values mirror updateGame statuses exactly). */
+const GAME_STATUS_LINE: Record<GameStatus, string> = {
+  draft: 'Draft',
+  active: 'Opened',
+  paused: 'Joining closed',
+  archived: 'Archived',
+};
+
+/** Visible wording per stored assignment target type. */
+const TARGET_KIND_LABELS: Record<TargetType, string> = {
+  lesson: 'Lesson',
+  module_exam: 'Unit test',
+  course_exam: 'Final test',
+};
 
 const VISIBILITY_OPTIONS: { value: GameVisibility; label: string; note: string }[] = [
   {
     value: 'public',
-    label: 'Public',
-    note: "Listed in Player discovery — any Player can find and join it while it's active.",
+    label: 'Anyone can find this class',
+    note: 'Listed in discovery while the class is open.',
   },
   {
     value: 'private',
-    label: 'Private',
-    note: 'Hidden from discovery — Players join with your join code.',
+    label: 'Only with code',
+    note: 'Hidden from discovery - learners join with your invite code.',
   },
 ];
 
+/** Learners whose last activity is older than this get the attention dot. */
+const INACTIVE_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** '2 days ago' style relative timestamps for the Learners tab. */
+function relativeTime(iso: string): string {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return '--';
+  const seconds = Math.round((Date.now() - then) / 1000);
+  if (seconds < 60) return 'just now';
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return days === 1 ? 'yesterday' : `${days} days ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return months === 1 ? '1 month ago' : `${months} months ago`;
+  const years = Math.floor(days / 365);
+  return years === 1 ? '1 year ago' : `${years} years ago`;
+}
+
+/** True when the last activity happened more than 7 days ago. */
+function isStale(iso: string | null | undefined): boolean {
+  if (!iso) return false;
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return false;
+  return Date.now() - then > INACTIVE_AFTER_MS;
+}
+
+/** 'module:{courseId}:{moduleId}' -> moduleId (null when not an exam id). */
+function examModuleId(targetId: string): string | null {
+  if (!targetId.startsWith('module:')) return null;
+  const parts = targetId.split(':');
+  return parts.length >= 3 ? parts.slice(2).join(':') : null;
+}
+
+/** 'course:{courseId}' -> courseId (null when not a course-exam id). */
+function examCourseId(targetId: string): string | null {
+  if (!targetId.startsWith('course:')) return null;
+  return targetId.slice('course:'.length) || null;
+}
+
+/** datetime-local value for `daysAhead` days from now, end of day. */
+function presetDueValue(daysAhead: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysAhead);
+  date.setHours(23, 59, 0, 0);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/** Parsed custom-course content used for target titles and the picker. */
+interface CustomDoc {
+  modules: { id: string; title: string; lessons: string[] }[];
+  lessons: { id: string; title: string; moduleId: string }[];
+  hasCourseExam: boolean;
+}
+
+function parseCustomDoc(content: unknown): CustomDoc {
+  const doc = (content ?? {}) as {
+    modules?: { id: string; title: string; lessons?: string[] }[];
+    lessons?: { id: string; title: string; moduleId: string }[];
+    courseExam?: unknown;
+  };
+  return {
+    modules: (doc.modules ?? []).map((mod) => ({
+      id: mod.id,
+      title: mod.title,
+      lessons: mod.lessons ?? [],
+    })),
+    lessons: (doc.lessons ?? []).map((lesson) => ({
+      id: lesson.id,
+      title: lesson.title,
+      moduleId: lesson.moduleId,
+    })),
+    hasCourseExam: Boolean(doc.courseExam),
+  };
+}
+
+/** Encoded picker value ('lesson:py-l03') back into stored target fields. */
+function parseTargetChoice(value: string): { type: TargetType; id: string } | null {
+  const index = value.indexOf(':');
+  if (index <= 0) return null;
+  const kind = value.slice(0, index);
+  const id = value.slice(index + 1);
+  if (!id) return null;
+  if (kind === 'lesson' || kind === 'module_exam' || kind === 'course_exam') {
+    return { type: kind, id };
+  }
+  return null;
+}
+
 /**
- * Game detail: one Game with six tabs (Overview, Roster, Courses,
- * Assignments, Join Code, Settings). The tab is mirrored in the ?tab= query
- * param so the global Assignments page can deep-link here. Every action is a
- * real query or RPC; nothing is decorative.
+ * Resolves a stored assignment target into a human title using the generated
+ * course outline (catalog) or the custom course content. Falls back to the
+ * stored id (as plain text, never a code chip) only when nothing resolves it.
+ */
+function targetTitleFor(
+  courseId: string,
+  targetType: TargetType,
+  targetId: string,
+  customDocs: Map<string, CustomDoc>,
+): string {
+  const outline = courseOutlineFor(courseId);
+  if (outline) {
+    if (targetType === 'lesson') {
+      for (const unit of outline.units) {
+        const lesson = unit.lessons.find((item) => item.id === targetId);
+        if (lesson) return lesson.title;
+      }
+      return targetId;
+    }
+    if (targetType === 'module_exam') {
+      const unit =
+        outline.units.find((item) => item.unitTest?.id === targetId) ??
+        outline.units.find((item) => examModuleId(targetId) === item.id);
+      return unit ? `${unit.title} test` : targetId;
+    }
+    if (outline.finalTest && outline.finalTest.id === targetId) return outline.finalTest.title;
+    if (examCourseId(targetId) === outline.id) return `${outline.title} final test`;
+    return targetId;
+  }
+  const doc = customDocs.get(courseId);
+  if (doc) {
+    if (targetType === 'lesson') {
+      return doc.lessons.find((item) => item.id === targetId)?.title ?? targetId;
+    }
+    if (targetType === 'module_exam') {
+      const unit = doc.modules.find((item) => item.id === examModuleId(targetId));
+      return unit ? `${unit.title} test` : targetId;
+    }
+    return 'Final test';
+  }
+  return targetId;
+}
+
+/**
+ * Class detail: one class with five tabs (Overview, Learners, Assignments,
+ * Courses, Settings). The tab is mirrored in the ?tab= query param so other
+ * pages can deep-link here. Every action is a real query or RPC; nothing is
+ * decorative.
  */
 export default function GameDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab');
-  const tab: TabKey = TAB_KEYS.includes(rawTab as TabKey) ? (rawTab as TabKey) : 'overview';
+  const legacyTab = rawTab ? LEGACY_TABS[rawTab] : undefined;
+  const tab: TabKey = TAB_KEYS.includes(rawTab as TabKey)
+    ? (rawTab as TabKey)
+    : (legacyTab ?? 'overview');
 
   const [game, setGame] = useState<Game | null>(null);
   const [loading, setLoading] = useState(true);
@@ -171,6 +299,15 @@ export default function GameDetailPage() {
     };
   }, [id, reloadTick]);
 
+  // Rewrite legacy ?tab= values in place (roster -> learners, joincode -> overview).
+  useEffect(() => {
+    if (!legacyTab) return;
+    const params = new URLSearchParams(searchParams);
+    if (legacyTab === 'overview') params.delete('tab');
+    else params.set('tab', legacyTab);
+    setSearchParams(params, { replace: true });
+  }, [legacyTab, searchParams, setSearchParams]);
+
   const setTab = useCallback(
     (next: TabKey) => {
       const params = new URLSearchParams(searchParams);
@@ -184,7 +321,7 @@ export default function GameDetailPage() {
   if (!id) {
     return (
       <div className="stack">
-        <EmptyState title="Game not found." note="The link is missing the Game id." />
+        <EmptyState title="Class not found." note="The link is missing the class id." />
       </div>
     );
   }
@@ -194,37 +331,29 @@ export default function GameDetailPage() {
       <p>
         <Link to="/games" className="btn btn-ghost btn-sm">
           <ChevronLeft size={14} aria-hidden="true" />
-          Back to games
+          Back to classes
         </Link>
       </p>
 
       {loading ? (
         <NeoCard>
-          <LoadingState label="Loading game..." rows={4} />
+          <LoadingState label="Loading class..." rows={4} />
         </NeoCard>
       ) : null}
 
       {!loading && error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
 
       {!loading && !error && !game ? (
-        <EmptyState title="Game not found." note="It may belong to another Game Master or no longer exist." />
+        <EmptyState title="Class not found." note="It may belong to another instructor or no longer exist." />
       ) : null}
 
       {!loading && !error && game ? (
         <>
           <NeoCard bg="lavender">
-            <div className="game-title-row" style={{ justifyContent: 'space-between' }}>
-              <div style={{ minWidth: 0 }}>
-                <h1 className="page-title">{game.name}</h1>
-                <p className="page-subtitle" style={{ marginTop: 4 }}>
-                  Created {formatDate(game.created_at)} - last updated {formatDateTime(game.updated_at)}
-                </p>
-              </div>
-              <div className="meta-row" style={{ justifyContent: 'flex-end' }}>
-                <StatusChip status={game.status} />
-                <VisibilityChip visibility={game.visibility} />
-              </div>
-            </div>
+            <h1 className="page-title">{game.name}</h1>
+            <p className="page-subtitle" style={{ marginTop: 4 }}>
+              {GAME_STATUS_LINE[game.status]} - last updated {formatDateTime(game.updated_at)}
+            </p>
             {game.description ? (
               <p className="game-desc" style={{ marginTop: 10 }}>
                 {game.description}
@@ -232,7 +361,7 @@ export default function GameDetailPage() {
             ) : null}
           </NeoCard>
 
-          <div className="tabs" role="tablist" aria-label="Game sections">
+          <div className="tabs" role="tablist" aria-label="Class sections">
             {TAB_KEYS.map((key) => (
               <button
                 key={key}
@@ -251,10 +380,9 @@ export default function GameDetailPage() {
             {tab === 'overview' ? (
               <OverviewTab game={game} onChanged={() => setReloadTick((t) => t + 1)} />
             ) : null}
-            {tab === 'roster' ? <RosterTab gameId={game.id} /> : null}
-            {tab === 'courses' ? <CoursesTab gameId={game.id} /> : null}
+            {tab === 'learners' ? <LearnersTab gameId={game.id} /> : null}
             {tab === 'assignments' ? <AssignmentsTab gameId={game.id} /> : null}
-            {tab === 'joincode' ? <JoinCodeTab game={game} /> : null}
+            {tab === 'courses' ? <CoursesTab gameId={game.id} /> : null}
             {tab === 'settings' ? (
               <SettingsTab game={game} onChanged={() => setReloadTick((t) => t + 1)} />
             ) : null}
@@ -266,34 +394,31 @@ export default function GameDetailPage() {
 }
 
 // ---------------------------------------------------------------------------
-// Overview tab
+// Overview tab (invite code + class status + real numbers)
 // ---------------------------------------------------------------------------
 
 function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void }) {
-  const [quickStats, setQuickStats] = useState<{ players: number; courses: number; published: number } | null>(null);
-  const [quickError, setQuickError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<'pause' | 'archive' | 'activate' | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [confirm, setConfirm] = useState<'pause' | 'archive' | null>(null);
+  const [stats, setStats] = useState<{ learners: number; courses: number; published: number } | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     async function load() {
       try {
-        setQuickError(null);
-        const [players, courseRows, assignments] = await Promise.all([
+        setStatsError(null);
+        const [learners, courseRows, assignments] = await Promise.all([
           countActiveMembers(game.id),
           listGameCourses(game.id),
           listAssignments(game.id),
         ]);
         if (cancelled) return;
-        setQuickStats({
-          players,
+        setStats({
+          learners,
           courses: courseRows.length,
           published: assignments.filter((assignment) => assignment.status === 'published').length,
         });
       } catch (err) {
-        if (!cancelled) setQuickError(describeError(err));
+        if (!cancelled) setStatsError(describeError(err));
       }
     }
     void load();
@@ -302,8 +427,218 @@ function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void })
     };
   }, [game.id, game.updated_at]);
 
+  return (
+    <div className="stack">
+      <InviteCodeCard gameId={game.id} />
+
+      <StatusControl game={game} onChanged={onChanged} />
+
+      <NeoCard>
+        <SectionTitle title="This class" subtitle="Live numbers for this class." />
+        {stats === null && !statsError ? (
+          <div style={{ marginTop: 12 }}>
+            <LoadingState label="Counting learners and assignments..." rows={2} />
+          </div>
+        ) : null}
+        {statsError ? <ErrorState message={statsError} /> : null}
+        {stats ? (
+          <div className="stat-grid" style={{ marginTop: 14 }}>
+            <StatTile label="Learners" value={String(stats.learners)} icon={Users} bg="blue" />
+            <StatTile label="Courses" value={String(stats.courses)} icon={BookOpen} bg="lavender" />
+            <StatTile label="Published assignments" value={String(stats.published)} icon={ClipboardList} bg="yellow" />
+          </div>
+        ) : null}
+        <div className="detail-grid" style={{ marginTop: 14 }}>
+          <DetailCell label="Created" value={formatDateTime(game.created_at)} />
+          <DetailCell label="Last updated" value={formatDateTime(game.updated_at)} />
+          <DetailCell
+            label="Max learners"
+            value={game.max_players === null ? 'No limit' : String(game.max_players)}
+          />
+          <DetailCell
+            label="Who can find this class"
+            value={game.visibility === 'public' ? 'Anyone can find this class' : 'Only with code'}
+          />
+        </div>
+      </NeoCard>
+    </div>
+  );
+}
+
+function InviteCodeCard({ gameId }: { gameId: string }) {
+  const [code, setCode] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [confirm, setConfirm] = useState<'new' | 'off' | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        setLoading(true);
+        setError(null);
+        const value = await getJoinCode(gameId);
+        if (!cancelled) setCode(value);
+      } catch (err) {
+        if (!cancelled) setError(describeError(err));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [gameId, reloadTick]);
+
+  async function copyCode() {
+    if (!code) return;
+    const ok = await copyText(code);
+    setCopied(ok);
+    if (ok) window.setTimeout(() => setCopied(false), 2000);
+  }
+
+  async function makeNewCode() {
+    setBusy(true);
+    setError(null);
+    try {
+      const next = await regenerateJoinCode(gameId);
+      setCode(next);
+      setCopied(false);
+    } catch (err) {
+      setError(describeError(err));
+    } finally {
+      setBusy(false);
+      setConfirm(null);
+    }
+  }
+
+  async function turnOffCode() {
+    setBusy(true);
+    setError(null);
+    try {
+      await revokeJoinCode(gameId);
+      setCode(null);
+      setCopied(false);
+    } catch (err) {
+      setError(describeError(err));
+    } finally {
+      setBusy(false);
+      setConfirm(null);
+    }
+  }
+
+  return (
+    <NeoCard>
+      <SectionTitle
+        title="Invite code"
+        subtitle="Learners enter this code in the app to join your class."
+      />
+      {error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
+      {loading ? <LoadingState label="Fetching the invite code..." rows={2} /> : null}
+      {!loading && !error ? (
+        <div className="invite-card">
+          {code ? (
+            <>
+              <span className="invite-code">{code.toUpperCase()}</span>
+              <div className="assignment-actions">
+                <button type="button" className="btn btn-primary" onClick={copyCode} disabled={busy}>
+                  <Copy size={16} aria-hidden="true" />
+                  {copied ? 'Copied' : 'Copy code'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => setConfirm('new')}
+                  disabled={busy}
+                >
+                  <RotateCcw size={16} aria-hidden="true" />
+                  New code
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => setConfirm('off')}
+                  disabled={busy}
+                >
+                  Turn off code
+                </button>
+              </div>
+              <span className="invite-meta">New learners join with this code.</span>
+            </>
+          ) : (
+            <>
+              <EmptyState
+                icon={KeyRound}
+                centered
+                title="No code right now"
+                note="Nobody can join by code until you make one. Learners already in the class are not affected."
+              />
+              <button type="button" className="btn btn-primary" onClick={makeNewCode} disabled={busy}>
+                <KeyRound size={16} aria-hidden="true" />
+                {busy ? 'Generating...' : 'New code'}
+              </button>
+            </>
+          )}
+        </div>
+      ) : null}
+
+      {confirm === 'new' ? (
+        <ConfirmDialog
+          title="Replace the current code?"
+          message="Anyone with the old code can no longer join."
+          confirmLabel="New code"
+          onConfirm={makeNewCode}
+          onCancel={() => setConfirm(null)}
+          busy={busy}
+        />
+      ) : null}
+      {confirm === 'off' ? (
+        <ConfirmDialog
+          title="Turn off joining by code?"
+          message="Learners without a link cannot join until you turn it back on."
+          confirmLabel="Turn off code"
+          danger
+          onConfirm={turnOffCode}
+          onCancel={() => setConfirm(null)}
+          busy={busy}
+        />
+      ) : null}
+    </NeoCard>
+  );
+}
+
+const ALLOWED_STATUS_CHANGES: Record<GameStatus, GameStatus[]> = {
+  draft: ['active', 'archived'],
+  active: ['paused', 'archived'],
+  paused: ['active', 'archived'],
+  archived: ['active'],
+};
+
+const STATUS_CONSEQUENCE: Record<GameStatus, string> = {
+  draft: 'Opening the class lets learners join and start their assignments.',
+  active: 'Closing joining keeps current learners and blocks new ones. You can reopen anytime.',
+  paused: 'Closing joining keeps current learners and blocks new ones. You can reopen anytime.',
+  archived:
+    'Archiving closes the class: assignments stop counting and new learners cannot join. You can restore it later.',
+};
+
+function StatusControl({ game, onChanged }: { game: Game; onChanged: () => void }) {
+  const [busy, setBusy] = useState<GameStatus | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [confirm, setConfirm] = useState<'paused' | 'archived' | null>(null);
+
+  const segments: { key: GameStatus; label: string; busyLabel: string }[] = [
+    { key: 'active', label: 'Open', busyLabel: 'Opening...' },
+    { key: 'paused', label: 'Close joining', busyLabel: 'Closing...' },
+    { key: 'archived', label: 'Archive', busyLabel: 'Archiving...' },
+  ];
+
   async function setStatus(next: GameStatus) {
-    setBusy(next === 'active' ? 'activate' : next === 'paused' ? 'pause' : 'archive');
+    setBusy(next);
     setActionError(null);
     try {
       await updateGame(game.id, { status: next });
@@ -317,139 +652,88 @@ function OverviewTab({ game, onChanged }: { game: Game; onChanged: () => void })
   }
 
   return (
-    <div className="stack">
+    <NeoCard>
+      <SectionTitle
+        title="Class status"
+        subtitle="Changes apply immediately for everyone in this class."
+      />
       {actionError ? <ErrorState message={actionError} /> : null}
-
-      {game.status === 'archived' ? (
-        <div className="locked-bar" role="status">
-          <Archive size={14} aria-hidden="true" />
-          This Game is archived. Restore it below to bring it back for Players.
-        </div>
-      ) : null}
-
-      <NeoCard>
-        <SectionTitle title="Quick stats" subtitle="Live counts for this Game." />
-        {quickStats === null && !quickError ? (
-          <div style={{ marginTop: 12 }}>
-            <LoadingState label="Counting players and assignments..." rows={2} />
-          </div>
-        ) : null}
-        {quickError ? <ErrorState message={quickError} /> : null}
-        {quickStats ? (
-          <div className="stat-grid" style={{ marginTop: 14 }}>
-            <StatTile label="Players" value={String(quickStats.players)} icon={Users} bg="blue" />
-            <StatTile label="Courses" value={String(quickStats.courses)} icon={BookOpen} bg="lavender" />
-            <StatTile label="Published assignments" value={String(quickStats.published)} icon={ClipboardList} bg="yellow" />
-          </div>
-        ) : null}
-        <div className="detail-grid" style={{ marginTop: 14 }}>
-          <DetailCell label="Created" value={formatDateTime(game.created_at)} />
-          <DetailCell label="Last updated" value={formatDateTime(game.updated_at)} />
-          <DetailCell
-            label="Player capacity"
-            value={game.max_players === null ? 'No limit' : String(game.max_players)}
-          />
-          <DetailCell
-            label="Visibility"
-            value={
-              game.visibility === 'public'
-                ? 'Public - listed in discovery while active'
-                : 'Private - join code only'
-            }
-          />
-        </div>
-      </NeoCard>
-
-      <NeoCard>
-        <SectionTitle title="Status actions" subtitle="Status changes apply immediately for this Game." />
-        <div className="assignment-actions" style={{ marginTop: 14 }}>
-          {game.status !== 'archived' && game.status !== 'active' ? (
+      <div className="seg-buttons" role="group" aria-label="Class status">
+        {segments.map((segment) => {
+          const isCurrent = game.status === segment.key;
+          const allowed = ALLOWED_STATUS_CHANGES[game.status].includes(segment.key);
+          return (
             <button
+              key={segment.key}
               type="button"
-              className="btn btn-primary"
-              onClick={() => setStatus('active')}
-              disabled={busy !== null}
+              className={`seg-btn${isCurrent ? ' current' : ''}`}
+              aria-pressed={isCurrent}
+              title={!allowed && !isCurrent ? 'Not available from the current status.' : undefined}
+              onClick={() => {
+                if (segment.key === 'paused' || segment.key === 'archived') setConfirm(segment.key);
+                else void setStatus('active');
+              }}
+              disabled={busy !== null || isCurrent || !allowed}
             >
-              <CirclePlay size={16} aria-hidden="true" />
-              {busy === 'activate' ? 'Activating...' : 'Activate'}
+              {busy === segment.key ? segment.busyLabel : segment.label}
             </button>
-          ) : null}
-          {game.status === 'active' ? (
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setConfirm('pause')}
-              disabled={busy !== null}
-            >
-              <Pause size={16} aria-hidden="true" />
-              Pause
-            </button>
-          ) : null}
-          {game.status !== 'archived' ? (
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={() => setConfirm('archive')}
-              disabled={busy !== null}
-            >
-              <Archive size={16} aria-hidden="true" />
-              Archive
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => setStatus('active')}
-              disabled={busy !== null}
-            >
-              <RotateCcw size={16} aria-hidden="true" />
-              {busy === 'activate' ? 'Restoring...' : 'Restore game'}
-            </button>
-          )}
-        </div>
-        <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>
-          Current status: {game.status}. Pausing keeps Players learning but blocks new joins;
-          archiving closes the Game. Both ask for confirmation.
-        </p>
-      </NeoCard>
+          );
+        })}
+      </div>
+      <p className="faint" style={{ fontSize: 12.5, marginTop: 10 }}>
+        {STATUS_CONSEQUENCE[game.status]}
+      </p>
 
-      {confirm === 'pause' ? (
+      {confirm === 'paused' ? (
         <ConfirmDialog
-          title="Pause this game?"
-          message="Players keep full access and can keep learning. New players can't join until you activate the Game again."
-          confirmLabel="Pause game"
+          title="Close joining?"
+          message="Current learners keep learning. New learners cannot join until you reopen joining."
+          confirmLabel="Close joining"
           onConfirm={() => setStatus('paused')}
           onCancel={() => setConfirm(null)}
-          busy={busy === 'pause'}
+          busy={busy === 'paused'}
         />
       ) : null}
-      {confirm === 'archive' ? (
+      {confirm === 'archived' ? (
         <ConfirmDialog
-          title="Archive this game?"
-          message="Archived closes the Game: quests stop completing and new joins are blocked. Your Players keep their history. You can restore it from this tab."
-          confirmLabel="Archive game"
+          title="Archive this class?"
+          message="Archiving closes the class: assignments stop counting and new learners cannot join. Learners keep their history. You can restore it later."
+          confirmLabel="Archive class"
           danger
           onConfirm={() => setStatus('archived')}
           onCancel={() => setConfirm(null)}
-          busy={busy === 'archive'}
+          busy={busy === 'archived'}
         />
       ) : null}
-    </div>
+    </NeoCard>
   );
 }
 
 // ---------------------------------------------------------------------------
-// Roster tab
+// Learners tab
 // ---------------------------------------------------------------------------
 
-function RosterTab({ gameId }: { gameId: string }) {
+type LearnerSort = 'name' | 'progress' | 'last' | 'xp';
+
+const LEARNER_SORT_OPTIONS: { value: LearnerSort; label: string }[] = [
+  { value: 'name', label: 'Name' },
+  { value: 'progress', label: 'Progress' },
+  { value: 'last', label: 'Last active' },
+  { value: 'xp', label: 'XP' },
+];
+
+function LearnersTab({ gameId }: { gameId: string }) {
   const [members, setMembers] = useState<GameMemberWithPlayer[]>([]);
+  const [rollups, setRollups] = useState<Map<string, PlayerRollup>>(new Map());
+  const [rollupsError, setRollupsError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [queryInput, setQueryInput] = useState('');
-  const [removingId, setRemovingId] = useState<string | null>(null);
-  const [removeError, setRemoveError] = useState<string | null>(null);
+  const [searchInput, setSearchInput] = useState('');
+  const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState<LearnerSort>('name');
+  const [removing, setRemoving] = useState<GameMemberWithPlayer | null>(null);
   const [busyRemove, setBusyRemove] = useState(false);
+  const [removeError, setRemoveError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
 
   useEffect(() => {
@@ -458,8 +742,21 @@ function RosterTab({ gameId }: { gameId: string }) {
       try {
         setLoading(true);
         setError(null);
+        setRollupsError(null);
         const rows = await listActiveMembers(gameId);
-        if (!cancelled) setMembers(rows);
+        if (cancelled) return;
+        setMembers(rows);
+        try {
+          const rollupRows = await gmPlayerRollups(rows.map((row) => row.player_id));
+          if (!cancelled) {
+            setRollups(new Map(rollupRows.map((rollup) => [rollup.player_id, rollup])));
+          }
+        } catch (rollupErr) {
+          if (!cancelled) {
+            setRollups(new Map());
+            setRollupsError(describeError(rollupErr));
+          }
+        }
       } catch (err) {
         if (!cancelled) setError(describeError(err));
       } finally {
@@ -472,13 +769,19 @@ function RosterTab({ gameId }: { gameId: string }) {
     };
   }, [gameId, reloadTick]);
 
+  // Debounced client-side search (250ms).
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSearch(searchInput.trim().toLowerCase()), 250);
+    return () => window.clearTimeout(timer);
+  }, [searchInput]);
+
   async function confirmRemove() {
-    if (!removingId) return;
+    if (!removing) return;
     setBusyRemove(true);
     setRemoveError(null);
     try {
-      await removeMember(removingId);
-      setRemovingId(null);
+      await removeMember(removing.id);
+      setRemoving(null);
       setReloadTick((t) => t + 1);
     } catch (err) {
       setRemoveError(describeError(err));
@@ -487,101 +790,780 @@ function RosterTab({ gameId }: { gameId: string }) {
     }
   }
 
-  const query = queryInput.trim().toLowerCase();
-  const filtered = members.filter((member) =>
-    query ? (member.player?.display_name ?? '').toLowerCase().includes(query) : true,
-  );
+  const nameOf = (member: GameMemberWithPlayer) => member.player?.display_name ?? 'Learner';
+
+  const visible = useMemo(() => {
+    const filtered = search
+      ? members.filter((member) => nameOf(member).toLowerCase().includes(search))
+      : members;
+    const byName = (a: GameMemberWithPlayer, b: GameMemberWithPlayer) =>
+      nameOf(a).localeCompare(nameOf(b), undefined, { sensitivity: 'base' });
+    const lastTime = (member: GameMemberWithPlayer) => {
+      const iso = rollups.get(member.player_id)?.last_activity;
+      const time = iso ? new Date(iso).getTime() : 0;
+      return Number.isNaN(time) ? 0 : time;
+    };
+    return [...filtered].sort((a, b) => {
+      switch (sortBy) {
+        case 'progress':
+          return (
+            (rollups.get(b.player_id)?.lessons_completed ?? -1) -
+              (rollups.get(a.player_id)?.lessons_completed ?? -1) || byName(a, b)
+          );
+        case 'last':
+          return lastTime(b) - lastTime(a) || byName(a, b);
+        case 'xp':
+          return (
+            (rollups.get(b.player_id)?.xp_from_runs ?? -1) -
+              (rollups.get(a.player_id)?.xp_from_runs ?? -1) || byName(a, b)
+          );
+        default:
+          return byName(a, b);
+      }
+    });
+  }, [members, rollups, search, sortBy]);
 
   return (
     <NeoCard>
-      <SectionTitle
-        title="Roster"
-        subtitle="Players with an active membership in this Game."
-        right={<Chip label={`${members.length} player${members.length === 1 ? '' : 's'}`} icon={Users} bg="surface" />}
-      />
-      <div className="toolbar" style={{ marginTop: 12, marginBottom: 8 }}>
-        <input
-          type="search"
-          placeholder="Search by player name"
-          value={queryInput}
-          onChange={(e) => setQueryInput(e.target.value)}
-          aria-label="Search roster by player name"
-          style={{ maxWidth: 320 }}
-        />
-      </div>
+      <SectionTitle title="Learners" subtitle="Everyone currently in this class." />
+
+      {!loading && !error && members.length > 0 ? (
+        <div className="toolbar" style={{ marginTop: 12, marginBottom: 8 }}>
+          {members.length > 8 ? (
+            <span className="search-wrap">
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search learners by name"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                aria-label="Search learners by name"
+              />
+            </span>
+          ) : null}
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <label htmlFor="learner-sort" className="faint" style={{ fontSize: 12.5 }}>
+              Sort
+            </label>
+            <select
+              id="learner-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as LearnerSort)}
+              aria-label="Sort learners"
+            >
+              {LEARNER_SORT_OPTIONS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+          </span>
+        </div>
+      ) : null}
 
       {removeError ? <ErrorState message={removeError} /> : null}
-      {loading ? <LoadingState label="Loading roster..." rows={3} /> : null}
+      {loading ? <LoadingState label="Loading learners..." rows={4} /> : null}
       {!loading && error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
+      {!loading && !error && rollupsError ? (
+        <p className="faint" style={{ fontSize: 12.5 }}>
+          Progress details could not be loaded ({rollupsError}), so some columns show dashes.
+        </p>
+      ) : null}
 
       {!loading && !error && members.length === 0 ? (
         <EmptyState
           icon={Users}
-          title="No Players have joined this Game yet."
-          note="Share the join code from the Join Code tab so Players can hop in from the mobile app."
+          title="No learners yet"
+          note="Share the invite code from the Overview tab."
         />
       ) : null}
 
-      {!loading && !error && members.length > 0 && filtered.length === 0 ? (
-        <EmptyState title={`No roster names match "${queryInput.trim()}".`} note="Search is case-insensitive." />
+      {!loading && !error && members.length > 0 && visible.length === 0 ? (
+        <EmptyState title={`No learners match "${searchInput.trim()}".`} />
       ) : null}
 
-      {!loading && !error
-        ? filtered.map((member) => (
-            <div key={member.id} className="roster-row">
-              <AvatarTile name={member.player?.display_name} />
-              <span className="roster-main">
-                <Link to={`/players/${member.player_id}`} className="roster-name">
-                  {member.player?.display_name ?? member.player_id}
-                </Link>
-                <span className="roster-meta">Joined {formatDate(member.joined_at)}</span>
-              </span>
-              {removingId === member.id ? (
-                <div className="roster-confirm">
-                  <span style={{ flex: 1, minWidth: 160 }}>
-                    Remove {member.player?.display_name ?? 'this Player'} from this Game? Their
-                    global learning progress is never deleted.
-                  </span>
-                  <button
-                    type="button"
-                    className="btn btn-danger btn-sm"
-                    onClick={confirmRemove}
-                    disabled={busyRemove}
-                  >
-                    <UserMinus size={14} aria-hidden="true" />
-                    {busyRemove ? 'Removing...' : 'Remove'}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => setRemovingId(null)}
-                    disabled={busyRemove}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    setRemoveError(null);
-                    setRemovingId(member.id);
-                  }}
-                >
-                  <UserMinus size={14} aria-hidden="true" />
-                  Remove
-                </button>
-              )}
-            </div>
-          )) : null}
+      {!loading && !error && visible.length > 0 ? (
+        <div className="table-wrap">
+          <table className="table-cards">
+            <thead>
+              <tr>
+                <th>Learner</th>
+                <th>Progress</th>
+                <th>Last active</th>
+                <th>XP</th>
+                <th aria-label="Actions" />
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((member) => {
+                const name = nameOf(member);
+                const rollup = rollups.get(member.player_id);
+                const stale = isStale(rollup?.last_activity);
+                return (
+                  <tr key={member.id}>
+                    <td data-label="Learner">
+                      <span className="cell-name">
+                        <AvatarTile name={member.player?.display_name} />
+                        <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                          <Link to={`/players/${member.player_id}`} className="roster-name">
+                            {name}
+                          </Link>
+                          <span className="roster-meta">Joined {formatDate(member.joined_at)}</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td data-label="Progress">
+                      {rollup
+                        ? `${rollup.lessons_completed} lesson${rollup.lessons_completed === 1 ? '' : 's'}`
+                        : '--'}
+                    </td>
+                    <td data-label="Last active">
+                      {rollup?.last_activity ? (
+                        <span className="last-active-cell">
+                          {relativeTime(rollup.last_activity)}
+                          {stale ? (
+                            <span
+                              className="attention-dot"
+                              role="img"
+                              aria-label="Inactive for 7+ days"
+                              title="Inactive for 7+ days"
+                            />
+                          ) : null}
+                        </span>
+                      ) : (
+                        '--'
+                      )}
+                    </td>
+                    <td data-label="XP">{rollup ? String(rollup.xp_from_runs) : '--'}</td>
+                    <td data-label="Actions" className="cell-actions no-label">
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => {
+                          setRemoveError(null);
+                          setRemoving(member);
+                        }}
+                      >
+                        <UserMinus size={14} aria-hidden="true" />
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+
       {!loading && !error && members.length > 0 ? (
         <p className="faint" style={{ fontSize: 12, marginTop: 8 }}>
-          Removing keeps the membership history: the row is marked removed instead of deleted,
-          so the Player's global progress is never lost.
+          Removing a learner keeps their history: the record is marked removed instead of deleted,
+          so their learning progress is never lost.
         </p>
       ) : null}
+
+      {removing ? (
+        <ConfirmDialog
+          title="Remove from class"
+          message={`Remove ${nameOf(removing)} from this class? Their learning progress stays.`}
+          confirmLabel="Remove"
+          danger
+          busy={busyRemove}
+          onConfirm={confirmRemove}
+          onCancel={() => setRemoving(null)}
+        />
+      ) : null}
     </NeoCard>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Assignments tab
+// ---------------------------------------------------------------------------
+
+function AssignmentsTab({ gameId }: { gameId: string }) {
+  const [assignments, setAssignments] = useState<AssignmentWithGame[]>([]);
+  const [attached, setAttached] = useState<GameCourseRow[]>([]);
+  const [customAttached, setCustomAttached] = useState<GameCustomCourseRow[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [customDocs, setCustomDocs] = useState<Map<string, CustomDoc>>(new Map());
+  const [completedCounts, setCompletedCounts] = useState<Map<string, number>>(new Map());
+  const [learnerCount, setLearnerCount] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [showCreate, setShowCreate] = useState(false);
+  const [editingDueId, setEditingDueId] = useState<string | null>(null);
+  const [dueDraft, setDueDraft] = useState('');
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      try {
+        setLoading(true);
+        setError(null);
+        const [rows, courseRows, allCourses, customRows, learners] = await Promise.all([
+          listAssignments(gameId),
+          listGameCourses(gameId),
+          listCourses(),
+          listGameCustomCourses(gameId),
+          countActiveMembers(gameId),
+        ]);
+        const counts = await countCompletedByAssignment(rows.map((row) => row.id));
+        if (cancelled) return;
+        setAssignments(rows);
+        setAttached(courseRows);
+        setCourses(allCourses);
+        setCustomAttached(customRows);
+        setCompletedCounts(counts);
+        setLearnerCount(learners);
+        setCustomDocs(new Map());
+
+        // Custom course content, only for courses actually referenced by the
+        // listed assignments, so list rows can show target titles.
+        const referenced = new Set(rows.map((row) => row.course_id));
+        const customIds = customRows
+          .map((row) => row.custom_course_id)
+          .filter((customId) => referenced.has(customId));
+        if (customIds.length > 0) {
+          const loaded = await Promise.all(
+            customIds.map(async (customId) => {
+              try {
+                return [customId, parseCustomDoc((await getCustomCourse(customId)).content)] as const;
+              } catch {
+                return null;
+              }
+            }),
+          );
+          if (!cancelled) {
+            setCustomDocs(
+              new Map(
+                loaded.filter((item): item is readonly [string, CustomDoc] => item !== null),
+              ),
+            );
+          }
+        }
+      } catch (err) {
+        if (!cancelled) setError(describeError(err));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [gameId, reloadTick]);
+
+  const courseTitleFor = (courseId: string) =>
+    attached.find((row) => row.course_id === courseId)?.course?.title ??
+    customAttached.find((row) => row.custom_course_id === courseId)?.custom_course?.title ??
+    courses.find((course) => course.id === courseId)?.title ??
+    courseId;
+
+  async function patchAssignment(assignmentId: string, patch: AssignmentPatch) {
+    setBusyId(assignmentId);
+    setActionError(null);
+    try {
+      await updateAssignment(assignmentId, patch);
+      setReloadTick((t) => t + 1);
+    } catch (err) {
+      setActionError(describeError(err));
+    } finally {
+      setBusyId(null);
+      setEditingDueId(null);
+    }
+  }
+
+  return (
+    <NeoCard>
+      <SectionTitle
+        title="Assignments"
+        subtitle="Drafts, published work and archived history for this class."
+        right={
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowCreate(true)}>
+            <Plus size={14} aria-hidden="true" />
+            Create assignment
+          </button>
+        }
+      />
+
+      {actionError ? <ErrorState message={actionError} /> : null}
+      {loading ? <LoadingState label="Loading assignments..." rows={3} /> : null}
+      {!loading && error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
+
+      {!loading && !error && assignments.length === 0 ? (
+        <EmptyState
+          icon={ClipboardList}
+          title="No assignments yet."
+          note="Create an assignment, then publish it so learners see it in the app."
+        />
+      ) : null}
+
+      {!loading && !error ? (
+        <div className="stack" style={{ gap: 12, marginTop: 12 }}>
+          {assignments.map((assignment) => {
+            const completed = completedCounts.get(assignment.id) ?? 0;
+            const targetTitle = targetTitleFor(
+              assignment.course_id,
+              assignment.target_type,
+              assignment.target_id,
+              customDocs,
+            );
+            return (
+              <div key={assignment.id} className="row-card">
+                <div className="assignment-head">
+                  <span className="assignment-title">{assignment.title}</span>
+                  <div className="assignment-actions">
+                    <Chip
+                      className={`status-${assignment.status}`}
+                      bg="surface"
+                      label={ASSIGNMENT_STATUS_LABELS[assignment.status]}
+                    />
+                    {assignment.status === 'draft' ? (
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => patchAssignment(assignment.id, { status: 'published' })}
+                        disabled={busyId === assignment.id}
+                      >
+                        <CirclePlay size={14} aria-hidden="true" />
+                        Publish
+                      </button>
+                    ) : null}
+                    {assignment.status === 'published' ? (
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => patchAssignment(assignment.id, { status: 'archived' })}
+                        disabled={busyId === assignment.id}
+                      >
+                        <Archive size={14} aria-hidden="true" />
+                        Archive
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="assignment-meta">
+                  <Chip label={courseTitleFor(assignment.course_id)} icon={BookOpen} bg="surface" />
+                  <Chip label={TARGET_KIND_LABELS[assignment.target_type]} bg="surface" />
+                  <span className="faint" style={{ fontSize: 12.5 }}>
+                    {targetTitle}
+                  </span>
+                  <Chip
+                    label={`${completed} of ${learnerCount ?? 0} learners completed`}
+                    bg="surface"
+                  />
+                </div>
+                <div className="assignment-meta">
+                  <span className="faint" style={{ fontSize: 12.5 }}>
+                    Due: {assignment.due_at ? formatDateTime(assignment.due_at) : 'not set'}
+                  </span>
+                </div>
+                {assignment.instructions ? (
+                  <p className="assignment-note">{assignment.instructions}</p>
+                ) : null}
+                <div className="assignment-actions">
+                  {editingDueId === assignment.id ? (
+                    <span className="due-edit">
+                      <label htmlFor={`due-edit-${assignment.id}`} className="faint" style={{ fontSize: 12.5 }}>
+                        New due date
+                      </label>
+                      <input
+                        id={`due-edit-${assignment.id}`}
+                        type="datetime-local"
+                        value={dueDraft}
+                        onChange={(e) => setDueDraft(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() =>
+                          patchAssignment(assignment.id, { due_at: datetimeLocalToIso(dueDraft) })
+                        }
+                        disabled={busyId === assignment.id}
+                      >
+                        Save
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setEditingDueId(null)}
+                        disabled={busyId === assignment.id}
+                      >
+                        Cancel
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      onClick={() => {
+                        setDueDraft(isoToDatetimeLocal(assignment.due_at));
+                        setEditingDueId(assignment.id);
+                      }}
+                      disabled={busyId === assignment.id}
+                    >
+                      Edit due date
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {showCreate ? (
+        <CreateAssignmentModal
+          gameId={gameId}
+          attached={attached}
+          customAttached={customAttached}
+          onClose={() => setShowCreate(false)}
+          onCreated={() => setReloadTick((t) => t + 1)}
+        />
+      ) : null}
+    </NeoCard>
+  );
+}
+
+function CreateAssignmentModal({
+  gameId,
+  attached,
+  customAttached,
+  onClose,
+  onCreated,
+}: {
+  gameId: string;
+  attached: GameCourseRow[];
+  customAttached: GameCustomCourseRow[];
+  onClose: () => void;
+  onCreated: () => void;
+}) {
+  const [title, setTitle] = useState('');
+  const [courseId, setCourseId] = useState('');
+  const [unitId, setUnitId] = useState('');
+  const [targetChoice, setTargetChoice] = useState('');
+  const [instructions, setInstructions] = useState('');
+  const [startAt, setStartAt] = useState('');
+  const [dueAt, setDueAt] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const dueInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Custom course content for the target picker (fetched when a custom
+  // course is selected; ids must match what the student app stores so the
+  // completion trigger can match attempts).
+  const [customDoc, setCustomDoc] = useState<CustomDoc | null>(null);
+  const [customLoading, setCustomLoading] = useState(false);
+
+  const selectedCustom = customAttached.find((row) => row.custom_course_id === courseId);
+  const outline = courseId ? courseOutlineFor(courseId) : undefined;
+
+  useEffect(() => {
+    if (!selectedCustom) {
+      setCustomDoc(null);
+      return;
+    }
+    let cancelled = false;
+    setCustomLoading(true);
+    getCustomCourse(selectedCustom.custom_course_id)
+      .then((row) => {
+        if (cancelled) return;
+        setCustomDoc(parseCustomDoc(row.content));
+        setUnitId('');
+        setTargetChoice('');
+      })
+      .catch((err) => {
+        if (!cancelled) setError(describeError(err));
+      })
+      .finally(() => {
+        if (!cancelled) setCustomLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCustom]);
+
+  const outlineUnit = outline?.units.find((unit) => unit.id === unitId);
+  const customModule = customDoc?.modules.find((mod) => mod.id === unitId);
+  const hasCourses = attached.length > 0 || customAttached.length > 0;
+
+  function changeCourse(next: string) {
+    setCourseId(next);
+    setUnitId('');
+    setTargetChoice('');
+    setError(null);
+  }
+
+  async function submit(publish: boolean) {
+    setError(null);
+    const parsed = parseTargetChoice(targetChoice);
+    if (!title.trim()) {
+      setError('Give the assignment a title.');
+      return;
+    }
+    if (!courseId) {
+      setError('Pick one of the class courses.');
+      return;
+    }
+    if (!parsed) {
+      setError('Pick the lesson or test learners should complete.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const input = {
+        game_id: gameId,
+        course_id: courseId,
+        target_type: parsed.type,
+        target_id: parsed.id,
+        title: title.trim(),
+        instructions: instructions.trim(),
+        start_at: datetimeLocalToIso(startAt),
+        due_at: datetimeLocalToIso(dueAt),
+      };
+      if (publish) {
+        // Draft insert + explicit publish update (same two-step as before).
+        const newId = await createDraftAssignment(input);
+        await updateAssignment(newId, { status: 'published' });
+      } else {
+        await createAssignment(input);
+      }
+      onCreated();
+      onClose();
+    } catch (err) {
+      setError(describeError(err));
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Modal labelledBy="create-assignment-title" title="New assignment" onClose={onClose}>
+      <div className="assignment-sheet">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit(true);
+          }}
+          className="form-grid"
+          style={{ marginTop: 4 }}
+        >
+          <div className="form-field form-span-2">
+            <label htmlFor="assignment-title">Title</label>
+            <input
+              id="assignment-title"
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. Loops practice"
+            />
+          </div>
+          <div className="form-field form-span-2">
+            <label htmlFor="assignment-course">Course</label>
+            <select
+              id="assignment-course"
+              value={courseId}
+              onChange={(e) => changeCourse(e.target.value)}
+              disabled={!hasCourses}
+            >
+              <option value="">Choose a course</option>
+              {attached.length > 0 ? (
+                <optgroup label="Kodumi courses">
+                  {attached.map((row) => (
+                    <option key={row.course_id} value={row.course_id}>
+                      {row.course?.title ?? row.course_id}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
+              {customAttached.length > 0 ? (
+                <optgroup label="Your courses">
+                  {customAttached.map((row) => (
+                    <option key={row.custom_course_id} value={row.custom_course_id}>
+                      {row.custom_course?.title ?? row.custom_course_id}
+                    </option>
+                  ))}
+                </optgroup>
+              ) : null}
+            </select>
+            {!hasCourses ? <span className="helper">Add a course first (Courses tab).</span> : null}
+          </div>
+
+          {courseId ? (
+            <div className="cascade-selects form-span-2">
+              <div className="form-field">
+                <label htmlFor="assignment-unit">Unit</label>
+                {customLoading ? (
+                  <span className="helper">Loading the course outline...</span>
+                ) : (
+                  <select
+                    id="assignment-unit"
+                    value={unitId}
+                    onChange={(e) => {
+                      setUnitId(e.target.value);
+                      setTargetChoice('');
+                    }}
+                  >
+                    <option value="">Choose a unit</option>
+                    {outline
+                      ? outline.units.map((unit) => (
+                          <option key={unit.id} value={unit.id}>
+                            {unit.title}
+                          </option>
+                        ))
+                      : (customDoc?.modules ?? []).map((mod) => (
+                          <option key={mod.id} value={mod.id}>
+                            {mod.title || mod.id}
+                          </option>
+                        ))}
+                  </select>
+                )}
+              </div>
+              <div className="form-field">
+                <label htmlFor="assignment-target">Target</label>
+                {!outline && !customDoc && !customLoading ? (
+                  <span className="helper">
+                    The outline for this course is not available. Choose a different course.
+                  </span>
+                ) : (
+                  <select
+                    id="assignment-target"
+                    value={targetChoice}
+                    onChange={(e) => setTargetChoice(e.target.value)}
+                    disabled={!unitId}
+                  >
+                    <option value="">
+                      {unitId ? 'Choose the lesson or test' : 'Choose a unit first'}
+                    </option>
+                    {outlineUnit ? (
+                      <>
+                        {outlineUnit.lessons.map((lesson) => (
+                          <option key={lesson.id} value={`lesson:${lesson.id}`}>
+                            {lesson.title}
+                          </option>
+                        ))}
+                        {outlineUnit.unitTest ? (
+                          <option value={`module_exam:${outlineUnit.unitTest.id}`}>
+                            {outlineUnit.unitTest.title}
+                          </option>
+                        ) : null}
+                      </>
+                    ) : null}
+                    {customModule && customDoc ? (
+                      <>
+                        {customDoc.lessons
+                          .filter((lesson) => lesson.moduleId === customModule.id)
+                          .map((lesson) => (
+                            <option key={lesson.id} value={`lesson:${lesson.id}`}>
+                              {lesson.title || lesson.id}
+                            </option>
+                          ))}
+                        <option value={`module_exam:module:${courseId}:${customModule.id}`}>
+                          {customModule.title || customModule.id} test
+                        </option>
+                      </>
+                    ) : null}
+                    {outline?.finalTest || customDoc?.hasCourseExam ? (
+                      <optgroup label="Whole course">
+                        {outline?.finalTest ? (
+                          <option value={`course_exam:${outline.finalTest.id}`}>
+                            {outline.finalTest.title}
+                          </option>
+                        ) : (
+                          <option value={`course_exam:course:${courseId}`}>Final test</option>
+                        )}
+                      </optgroup>
+                    ) : null}
+                  </select>
+                )}
+              </div>
+            </div>
+          ) : null}
+
+          <div className="form-field form-span-2">
+            <label htmlFor="assignment-instructions">Instructions (optional)</label>
+            <textarea
+              id="assignment-instructions"
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
+              placeholder="What should learners do?"
+            />
+          </div>
+          <div className="form-field form-span-2">
+            <label htmlFor="assignment-due">Due date (optional)</label>
+            <div className="due-presets">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setDueAt(presetDueValue(1))}
+              >
+                Tomorrow
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setDueAt(presetDueValue(7))}
+              >
+                In 1 week
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => dueInputRef.current?.focus()}
+              >
+                Pick a date
+              </button>
+            </div>
+            <input
+              id="assignment-due"
+              ref={dueInputRef}
+              type="datetime-local"
+              value={dueAt}
+              onChange={(e) => setDueAt(e.target.value)}
+            />
+          </div>
+          <div className="form-field form-span-2">
+            <label htmlFor="assignment-start">Start (optional)</label>
+            <input
+              id="assignment-start"
+              type="datetime-local"
+              value={startAt}
+              onChange={(e) => setStartAt(e.target.value)}
+            />
+          </div>
+          {error ? (
+            <div className="form-field form-span-2">
+              <p className="error-box" role="alert">
+                <span className="error-text">{error}</span>
+              </p>
+            </div>
+          ) : null}
+          <div className="form-field form-span-2">
+            <div className="modal-actions" style={{ marginTop: 0 }}>
+              <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => void submit(false)}
+                disabled={busy}
+              >
+                {busy ? 'Saving...' : 'Save as draft'}
+              </button>
+              <button type="submit" className="btn btn-primary" disabled={busy}>
+                {busy ? 'Publishing...' : 'Publish'}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </Modal>
   );
 }
 
@@ -637,8 +1619,8 @@ function CoursesTab({ gameId }: { gameId: string }) {
   const attachedIds = new Set(attached.map((row) => row.course_id));
   const candidates = courses.filter((course) => course.is_available && !attachedIds.has(course.id));
 
-  // "Available to add" search: narrows the options in the attach select only.
-  // The attach handler, attachId state and candidates-based disable logic stay untouched.
+  // "Add a course" search: narrows the options in the select only.
+  // The add handler, attachId state and candidates-based disable logic stay untouched.
   const attachQuery = attachQueryInput.trim().toLowerCase();
   const filteredCandidates = attachQuery
     ? candidates.filter((course) =>
@@ -652,7 +1634,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
     const nextQuery = value.trim().toLowerCase();
     if (!attachId || !nextQuery) return;
     // If the pending selection no longer matches the search, clear it so the
-    // Attach button can never attach a course hidden from the picker.
+    // add button can never add a course hidden from the picker.
     const stillListed = candidates.some(
       (course) =>
         course.id === attachId &&
@@ -715,7 +1697,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
       const coded = err as Error & { code?: string };
       if (coded.code === 'course_has_player_progress') {
         setActionError(
-          'Players already have progress in this course, so deleting it is blocked. Remove it from this Game instead - that keeps the learning content.',
+          'Learners already have progress in this course, so deleting it is blocked. Remove it from this class instead - that keeps the learning content.',
         );
       } else {
         setActionError(describeError(err));
@@ -725,7 +1707,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
     }
   }
 
-  /** Export one attached custom course's JSON as a downloadable file. */
+  /** Export one custom course's content as a downloadable file. */
   async function exportCustom(custom: GameCustomCourseRow) {
     setActionError(null);
     try {
@@ -747,11 +1729,7 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
   return (
     <NeoCard>
-      <SectionTitle
-        title="Courses"
-        subtitle="Courses attached to this Game. Players see exactly these worlds."
-        right={<Chip label={`${attached.length + customAttached.length} attached`} icon={BookOpen} bg="surface" />}
-      />
+      <SectionTitle title="Courses" subtitle="Courses learners see in this class." />
 
       {actionError ? <ErrorState message={actionError} /> : null}
       {loading ? <LoadingState label="Loading courses..." rows={3} /> : null}
@@ -759,19 +1737,18 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
       {!loading && !error ? (
         <>
-          {/* ---- Kodumi catalog courses: attached vs available to add ---- */}
+          {/* ---- Kodumi catalog courses: in the class vs available to add ---- */}
           <div className="course-zone">
             <div className="course-zone-head">
               <h3 className="course-zone-title">
                 <BookOpen size={15} aria-hidden="true" />
-                Attached to this Game
+                In this class
               </h3>
-              <Chip label={`${attached.length} attached`} bg="surface" />
             </div>
             <div className="meta-row">
               {attached.length === 0 ? (
                 <span className="faint" style={{ fontSize: 13 }}>
-                  No catalog courses attached yet.
+                  No catalog courses in this class yet.
                 </span>
               ) : (
                 attached.map((row) => (
@@ -782,9 +1759,9 @@ function CoursesTab({ gameId }: { gameId: string }) {
                       className="btn btn-ghost btn-sm"
                       onClick={() => detach(row.course_id)}
                       disabled={busyDetach !== null}
-                      aria-label={`Detach course ${row.course?.title ?? row.course_id}`}
+                      aria-label={`Remove course ${row.course?.title ?? row.course_id}`}
                     >
-                      Detach
+                      Remove
                     </button>
                   </span>
                 ))
@@ -796,9 +1773,8 @@ function CoursesTab({ gameId }: { gameId: string }) {
             <div className="course-zone-head">
               <h3 className="course-zone-title">
                 <Plus size={15} aria-hidden="true" />
-                Available to add
+                Add a course
               </h3>
-              <Chip label={`${candidates.length} available`} bg="surface" />
             </div>
             <div className="filters-row">
               <span className="search-wrap">
@@ -816,10 +1792,10 @@ function CoursesTab({ gameId }: { gameId: string }) {
                 <select
                   value={attachId}
                   onChange={(e) => setAttachId(e.target.value)}
-                  aria-label="Course to attach"
+                  aria-label="Course to add"
                   disabled={candidates.length === 0}
                 >
-                  <option value="">Choose a course to attach</option>
+                  <option value="">Choose a course to add</option>
                   {attachGroups.map((group) => (
                     <optgroup key={group.key} label={group.label}>
                       {group.items.map((course) => (
@@ -838,109 +1814,108 @@ function CoursesTab({ gameId }: { gameId: string }) {
                 disabled={!attachId || busyAttach || candidates.length === 0}
               >
                 <Plus size={14} aria-hidden="true" />
-                {busyAttach ? 'Attaching...' : 'Attach course'}
+                {busyAttach ? 'Adding...' : 'Add course'}
               </button>
             </div>
 
             {candidates.length === 0 ? (
               <p className="course-zone-note">
-                Every available catalog course is already part of this Game (planned courses cannot
-                be attached yet).
+                Every available catalog course is already part of this class (planned courses cannot
+                be added yet).
               </p>
             ) : filteredCandidates.length === 0 ? (
               <p className="course-zone-note">No available courses match your search.</p>
             ) : null}
           </div>
 
-          {/* ---- Game Master custom courses ---- */}
+          {/* ---- Instructor-created courses ---- */}
           <div className="course-zone">
             <div className="course-zone-head">
               <h3 className="course-zone-title">
                 <Sparkles size={15} aria-hidden="true" />
-                Your custom courses
+                Your courses
               </h3>
-              <Chip label={`${customAttached.length} custom`} bg="surface" />
             </div>
             <p className="course-zone-note">
-              JSON learning content you created with the course builder. Removing one from this Game
-              keeps the content; deleting is only possible while no Player progress exists.
+              Learning content you created with the course builder. Removing one from this class
+              keeps the content; deleting is only possible while no learner progress exists.
             </p>
 
             <div className="meta-row">
               <button type="button" className="btn btn-primary btn-sm" onClick={() => setBuilderOpen(true)}>
                 <Sparkles size={14} aria-hidden="true" />
-                Create custom course
+                Create course
               </button>
             </div>
 
             {customAttached.length === 0 ? (
-              <p className="course-zone-note">No custom courses attached to this Game yet.</p>
+              <p className="course-zone-note">No courses here yet. Create one to add your own lessons and tests.</p>
             ) : (
               <div className="custom-course-list">
-              {customAttached.map((row) => {
-                const meta = row.custom_course;
-                return (
-                  <div key={row.custom_course_id} className="neo-card custom-course-item">
-                    <div className="custom-course-head">
-                      <span className="course-icon" style={{ width: 38, height: 38, borderRadius: 12 }}>
-                        <FileJson size={17} aria-hidden="true" />
-                      </span>
-                      <div style={{ minWidth: 0, flex: 1 }}>
-                        <strong style={{ display: 'block', overflowWrap: 'anywhere' }}>
-                          {meta?.title ?? 'Custom course'}
-                        </strong>
-                        <span className="faint" style={{ fontSize: 12 }}>
-                          {meta?.lesson_count ?? 0} lesson{meta?.lesson_count === 1 ? '' : 's'}
-                          {meta ? ` - updated ${formatDate(meta.updated_at)}` : ''}
+                {customAttached.map((row) => {
+                  const meta = row.custom_course;
+                  return (
+                    <div key={row.custom_course_id} className="neo-card custom-course-item">
+                      <div className="custom-course-head">
+                        <span className="course-icon" style={{ width: 38, height: 38, borderRadius: 12 }}>
+                          <FileJson size={17} aria-hidden="true" />
                         </span>
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <strong style={{ display: 'block', overflowWrap: 'anywhere' }}>
+                            {meta?.title ?? 'Your course'}
+                          </strong>
+                          <span className="faint" style={{ fontSize: 12 }}>
+                            {meta?.lesson_count ?? 0} lesson{meta?.lesson_count === 1 ? '' : 's'}
+                            {meta ? ` - updated ${formatDate(meta.updated_at)}` : ''}
+                          </span>
+                        </div>
+                        <Chip label="Your course" bg="surface" />
                       </div>
-                      <Chip label="Custom" bg="surface" />
-                    </div>
-                    <div className="meta-row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setEditCustomId(row.custom_course_id)}
-                        aria-label={`Edit ${meta?.title ?? 'custom course'}`}
-                      >
-                        <Pencil size={14} aria-hidden="true" />
-                        Edit JSON
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => exportCustom(row)}
-                        aria-label={`Export ${meta?.title ?? 'custom course'} as JSON`}
-                      >
-                        <Download size={14} aria-hidden="true" />
-                        Export
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => setConfirmDetachCustom(row)}
-                        disabled={busyCustom}
-                        aria-label={`Remove ${meta?.title ?? 'custom course'} from this Game`}
-                      >
-                        Remove from Game
-                      </button>
-                      {/* Delete sits in its own separated zone (danger styling kept). */}
-                      <span className="row-danger-zone">
+                      <div className="meta-row" style={{ marginTop: 8, flexWrap: 'wrap' }}>
                         <button
                           type="button"
-                          className="btn btn-danger btn-sm"
-                          onClick={() => setConfirmDeleteCustom(row)}
-                          disabled={busyCustom}
-                          aria-label={`Delete ${meta?.title ?? 'custom course'} permanently`}
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setEditCustomId(row.custom_course_id)}
+                          aria-label={`Edit ${meta?.title ?? 'your course'}`}
                         >
-                          <Trash2 size={14} aria-hidden="true" />
-                          Delete
+                          <Pencil size={14} aria-hidden="true" />
+                          Edit course
                         </button>
-                      </span>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => exportCustom(row)}
+                          aria-label={`Export ${meta?.title ?? 'your course'}`}
+                        >
+                          <Download size={14} aria-hidden="true" />
+                          Export
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => setConfirmDetachCustom(row)}
+                          disabled={busyCustom}
+                          aria-label={`Remove ${meta?.title ?? 'your course'} from this class`}
+                        >
+                          Remove from class
+                        </button>
+                        {/* Delete sits in its own separated zone (danger styling kept). */}
+                        <span className="row-danger-zone">
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            onClick={() => setConfirmDeleteCustom(row)}
+                            disabled={busyCustom}
+                            aria-label={`Delete ${meta?.title ?? 'your course'} permanently`}
+                          >
+                            <Trash2 size={14} aria-hidden="true" />
+                            Delete
+                          </button>
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -948,17 +1923,20 @@ function CoursesTab({ gameId }: { gameId: string }) {
       ) : null}
 
       {builderOpen ? (
-        <CustomCourseBuilder
-          gameId={gameId}
-          onClose={() => setBuilderOpen(false)}
-          onSaved={() => {
-            setBuilderOpen(false);
-            setReloadTick((t) => t + 1);
-          }}
-        />
+        <Suspense fallback={null}>
+          <CustomCourseBuilder
+            gameId={gameId}
+            onClose={() => setBuilderOpen(false)}
+            onSaved={() => {
+              setBuilderOpen(false);
+              setReloadTick((t) => t + 1);
+            }}
+          />
+        </Suspense>
       ) : null}
 
       {editCustomId ? (
+        <Suspense fallback={null}>
         <CustomCourseBuilder
           courseId={editCustomId}
           gameId={gameId}
@@ -968,13 +1946,14 @@ function CoursesTab({ gameId }: { gameId: string }) {
             setReloadTick((t) => t + 1);
           }}
         />
+        </Suspense>
       ) : null}
 
       {confirmDetachCustom ? (
         <ConfirmDialog
-          title="Remove this custom course from the Game?"
-          message="Players will no longer see it in this Game. The course content itself is kept - you can attach it again or edit it later."
-          confirmLabel="Remove from Game"
+          title="Remove this course from the class?"
+          message="Learners will no longer see it in this class. The course content itself is kept - you can add it again or edit it later."
+          confirmLabel="Remove from class"
           busy={busyCustom}
           onConfirm={() => confirmDetachCustom && detachCustom(confirmDetachCustom)}
           onCancel={() => setConfirmDetachCustom(null)}
@@ -983,677 +1962,13 @@ function CoursesTab({ gameId }: { gameId: string }) {
 
       {confirmDeleteCustom ? (
         <ConfirmDialog
-          title="Delete this custom course permanently?"
-          message="The JSON content will be permanently removed. This is refused while Players still have progress in the course - remove it from the Game instead."
+          title="Delete this course permanently?"
+          message="This permanently deletes the course content. It is refused while learners still have progress in the course - remove it from the class instead."
           confirmLabel="Delete permanently"
           danger
           busy={busyCustom}
           onConfirm={() => confirmDeleteCustom && deleteCustom(confirmDeleteCustom)}
           onCancel={() => setConfirmDeleteCustom(null)}
-        />
-      ) : null}
-    </NeoCard>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Assignments tab
-// ---------------------------------------------------------------------------
-
-const TARGET_OPTIONS: TargetType[] = ['lesson', 'module_exam', 'course_exam'];
-
-function CreateAssignmentForm({
-  gameId,
-  attached,
-  customAttached,
-  onClose,
-  onCreated,
-}: {
-  gameId: string;
-  attached: GameCourseRow[];
-  customAttached: GameCustomCourseRow[];
-  onClose: () => void;
-  onCreated: () => void;
-}) {
-  const [title, setTitle] = useState('');
-  const [courseId, setCourseId] = useState('');
-  const [targetType, setTargetType] = useState<TargetType>('lesson');
-  const [targetId, setTargetId] = useState('');
-  const [instructions, setInstructions] = useState('');
-  const [startAt, setStartAt] = useState('');
-  const [dueAt, setDueAt] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  // Custom course content for the target picker (fetched when a custom
-  // course is selected; ids must match what the Player app stores so the
-  // completion trigger can match attempts).
-  const [customDoc, setCustomDoc] = useState<{
-    modules: { id: string; title: string; lessons: string[] }[];
-    lessons: { id: string; title: string; moduleId: string }[];
-    hasCourseExam: boolean;
-  } | null>(null);
-  const [customLoading, setCustomLoading] = useState(false);
-
-  const selectedCustom = customAttached.find((row) => row.custom_course_id === courseId);
-  const isCustomCourse = Boolean(selectedCustom);
-
-  useEffect(() => {
-    if (!selectedCustom) {
-      setCustomDoc(null);
-      return;
-    }
-    let cancelled = false;
-    setCustomLoading(true);
-    getCustomCourse(selectedCustom.custom_course_id)
-      .then((row) => {
-        if (cancelled) return;
-        const content = row.content as {
-          modules?: { id: string; title: string; lessons?: string[] }[];
-          lessons?: { id: string; title: string; moduleId: string }[];
-          courseExam?: unknown;
-        };
-        setCustomDoc({
-          modules: (content.modules ?? []).map((mod) => ({
-            id: mod.id,
-            title: mod.title,
-            lessons: mod.lessons ?? [],
-          })),
-          lessons: (content.lessons ?? []).map((lesson) => ({
-            id: lesson.id,
-            title: lesson.title,
-            moduleId: lesson.moduleId,
-          })),
-          hasCourseExam: Boolean(content.courseExam),
-        });
-        setTargetId('');
-      })
-      .catch((err) => {
-        if (!cancelled) setError(describeError(err));
-      })
-      .finally(() => {
-        if (!cancelled) setCustomLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [selectedCustom]);
-
-  const customLessonsForModule = (moduleId: string) =>
-    (customDoc?.lessons ?? []).filter((lesson) => lesson.moduleId === moduleId);
-
-  async function onSubmit(event: FormEvent) {
-    event.preventDefault();
-    setError(null);
-    if (!title.trim()) {
-      setError('Give the assignment a title.');
-      return;
-    }
-    if (!courseId) {
-      setError('Pick one of the Game\u2019s courses.');
-      return;
-    }
-    if (!targetId.trim()) {
-      setError(isCustomCourse ? 'Pick the lesson or exam Players should complete.' : 'Enter the exact lesson or exam id.');
-      return;
-    }
-    setBusy(true);
-    try {
-      await createAssignment({
-        game_id: gameId,
-        course_id: courseId,
-        target_type: targetType,
-        target_id: targetId.trim(),
-        title: title.trim(),
-        instructions: instructions.trim(),
-        start_at: datetimeLocalToIso(startAt),
-        due_at: datetimeLocalToIso(dueAt),
-      });
-      onCreated();
-      onClose();
-    } catch (err) {
-      setError(describeError(err));
-      setBusy(false);
-    }
-  }
-
-  return (
-    <Modal labelledBy="create-assignment-title" title="Create assignment" onClose={onClose}>
-      <form onSubmit={onSubmit} className="form-grid" style={{ marginTop: 4 }}>
-        <div className="form-field form-span-2">
-          <label htmlFor="assignment-title">Title</label>
-          <input
-            id="assignment-title"
-            type="text"
-            required
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Loops practice run"
-          />
-        </div>
-        <div className="form-field form-span-2">
-          <label htmlFor="assignment-course">Course</label>
-          <select
-            id="assignment-course"
-            value={courseId}
-            onChange={(e) => {
-              setCourseId(e.target.value);
-              setTargetId('');
-            }}
-            disabled={attached.length === 0 && customAttached.length === 0}
-          >
-            <option value="">Choose a course</option>
-            {attached.length > 0 ? (
-              <optgroup label="Kodumi catalog">
-                {attached.map((row) => (
-                  <option key={row.course_id} value={row.course_id}>
-                    {row.course?.title ?? row.course_id}
-                  </option>
-                ))}
-              </optgroup>
-            ) : null}
-            {customAttached.length > 0 ? (
-              <optgroup label="Your custom courses">
-                {customAttached.map((row) => (
-                  <option key={row.custom_course_id} value={row.custom_course_id}>
-                    {row.custom_course?.title ?? row.custom_course_id}
-                  </option>
-                ))}
-              </optgroup>
-            ) : null}
-          </select>
-          {attached.length === 0 && customAttached.length === 0 ? (
-            <span className="helper">Attach a course first (Courses tab).</span>
-          ) : null}
-        </div>
-        <div className="form-field">
-          <label htmlFor="assignment-target-type">Target type</label>
-          <select
-            id="assignment-target-type"
-            value={targetType}
-            onChange={(e) => {
-              setTargetType(e.target.value as TargetType);
-              setTargetId('');
-            }}
-          >
-            {TARGET_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {TARGET_LABELS[option]}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="form-field form-span-2">
-          <label htmlFor="assignment-target-id">Target</label>
-          {isCustomCourse ? (
-            customLoading ? (
-              <span className="helper">Loading the course outline...</span>
-            ) : (
-              <select
-                id="assignment-target-id"
-                value={targetId}
-                onChange={(e) => setTargetId(e.target.value)}
-              >
-                <option value="">
-                  {targetType === 'lesson'
-                    ? 'Choose a lesson'
-                    : targetType === 'module_exam'
-                      ? 'Choose a module exam'
-                      : 'The course exam'}
-                </option>
-                {targetType === 'lesson'
-                  ? customDoc?.modules.map((mod) => (
-                      <optgroup key={mod.id} label={mod.title || mod.id}>
-                        {customLessonsForModule(mod.id).map((lesson) => (
-                          <option key={lesson.id} value={lesson.id}>
-                            {lesson.title || lesson.id}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))
-                  : null}
-                {targetType === 'module_exam'
-                  ? customDoc?.modules.map((mod) => (
-                      <option key={mod.id} value={`module:${courseId}:${mod.id}`}>
-                        {mod.title || mod.id} exam
-                      </option>
-                    ))
-                  : null}
-                {targetType === 'course_exam' && customDoc?.hasCourseExam ? (
-                  <option value={`course:${courseId}`}>Course exam</option>
-                ) : null}
-              </select>
-            )
-          ) : (
-            <input
-              id="assignment-target-id"
-              type="text"
-              required
-              value={targetId}
-              onChange={(e) => setTargetId(e.target.value)}
-              placeholder="py-l03"
-            />
-          )}
-          <span className="helper">
-            {isCustomCourse
-              ? 'Targets are picked from the course content so the Player app records completion automatically.'
-              : 'Exact lesson id e.g. py-l03 or exam id (module:{course}:{moduleId} or course:{course}).'}
-          </span>
-        </div>
-        <div className="form-field form-span-2">
-          <label htmlFor="assignment-instructions">Instructions</label>
-          <textarea
-            id="assignment-instructions"
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-            placeholder="What should Players do?"
-          />
-        </div>
-        <div className="form-field">
-          <label htmlFor="assignment-start">Start (optional)</label>
-          <input
-            id="assignment-start"
-            type="datetime-local"
-            value={startAt}
-            onChange={(e) => setStartAt(e.target.value)}
-          />
-        </div>
-        <div className="form-field">
-          <label htmlFor="assignment-due">Due (optional)</label>
-          <input
-            id="assignment-due"
-            type="datetime-local"
-            value={dueAt}
-            onChange={(e) => setDueAt(e.target.value)}
-          />
-        </div>
-        {error ? (
-          <div className="form-field form-span-2">
-            <p className="error-box" role="alert">
-              <span className="error-text">{error}</span>
-            </p>
-          </div>
-        ) : null}
-        <div className="form-field form-span-2">
-          <div className="modal-actions" style={{ marginTop: 0 }}>
-            <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>
-              Cancel
-            </button>
-            <button type="submit" className="btn btn-primary" disabled={busy}>
-              {busy ? 'Creating...' : 'Create draft'}
-            </button>
-          </div>
-        </div>
-      </form>
-    </Modal>
-  );
-}
-
-function AssignmentsTab({ gameId }: { gameId: string }) {
-  const [assignments, setAssignments] = useState<AssignmentWithGame[]>([]);
-  const [attached, setAttached] = useState<GameCourseRow[]>([]);
-  const [customAttached, setCustomAttached] = useState<GameCustomCourseRow[]>([]);
-  const [courses, setCourses] = useState<Course[]>([]);
-  const [completedCounts, setCompletedCounts] = useState<Map<string, number>>(new Map());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
-  const [showCreate, setShowCreate] = useState(false);
-  const [editingDueId, setEditingDueId] = useState<string | null>(null);
-  const [dueDraft, setDueDraft] = useState('');
-  const [reloadTick, setReloadTick] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      try {
-        setLoading(true);
-        setError(null);
-        const [rows, courseRows, allCourses, customRows] = await Promise.all([
-          listAssignments(gameId),
-          listGameCourses(gameId),
-          listCourses(),
-          listGameCustomCourses(gameId),
-        ]);
-        const counts = await countCompletedByAssignment(rows.map((row) => row.id));
-        if (cancelled) return;
-        setAssignments(rows);
-        setAttached(courseRows);
-        setCourses(allCourses);
-        setCustomAttached(customRows);
-        setCompletedCounts(counts);
-      } catch (err) {
-        if (!cancelled) setError(describeError(err));
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    void load();
-    return () => {
-      cancelled = true;
-    };
-  }, [gameId, reloadTick]);
-
-  const courseTitleFor = (courseId: string) =>
-    courses.find((course) => course.id === courseId)?.title ??
-    customAttached.find((row) => row.custom_course_id === courseId)?.custom_course?.title ??
-    courseId;
-
-  async function patchAssignment(assignmentId: string, patch: AssignmentPatch) {
-    setBusyId(assignmentId);
-    setActionError(null);
-    try {
-      await updateAssignment(assignmentId, patch);
-      setReloadTick((t) => t + 1);
-    } catch (err) {
-      setActionError(describeError(err));
-    } finally {
-      setBusyId(null);
-      setEditingDueId(null);
-    }
-  }
-
-  return (
-    <NeoCard>
-      <SectionTitle
-        title="Assignments"
-        subtitle="Drafts, published goals and archived history for this Game."
-        right={
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowCreate(true)}>
-            <Plus size={14} aria-hidden="true" />
-            Create assignment
-          </button>
-        }
-      />
-
-      {actionError ? <ErrorState message={actionError} /> : null}
-      {loading ? <LoadingState label="Loading assignments..." rows={3} /> : null}
-      {!loading && error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
-
-      {!loading && !error && assignments.length === 0 ? (
-        <EmptyState
-          icon={ClipboardList}
-          title="No assignments yet."
-          note="Create a draft assignment, then publish it so Players see the goal in the mobile app."
-        />
-      ) : null}
-
-      {!loading && !error ? (
-        <div className="stack" style={{ gap: 12, marginTop: 12 }}>
-          {assignments.map((assignment) => {
-            const completed = completedCounts.get(assignment.id) ?? 0;
-            return (
-              <div key={assignment.id} className="row-card">
-                <div className="assignment-head">
-                  <span className="assignment-title">{assignment.title}</span>
-                  <div className="assignment-actions">
-                    <Chip
-                      className={`status-${assignment.status}`}
-                      bg="surface"
-                      label={ASSIGNMENT_STATUS_LABELS[assignment.status]}
-                    />
-                    {assignment.status === 'draft' ? (
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => patchAssignment(assignment.id, { status: 'published' })}
-                        disabled={busyId === assignment.id}
-                      >
-                        <CirclePlay size={14} aria-hidden="true" />
-                        Publish
-                      </button>
-                    ) : null}
-                    {assignment.status === 'published' ? (
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => patchAssignment(assignment.id, { status: 'archived' })}
-                        disabled={busyId === assignment.id}
-                      >
-                        <Archive size={14} aria-hidden="true" />
-                        Archive
-                      </button>
-                    ) : null}
-                  </div>
-                </div>
-                <div className="assignment-meta">
-                  <Chip label={courseTitleFor(assignment.course_id)} icon={BookOpen} bg="surface" />
-                  <Chip label={TARGET_LABELS[assignment.target_type]} bg="surface" />
-                  <span className="code-chip">{assignment.target_id}</span>
-                  <Chip label={`${completed} completed`} bg="surface" />
-                </div>
-                <div className="assignment-meta">
-                  <span className="faint" style={{ fontSize: 12.5 }}>
-                    Start: {assignment.start_at ? formatDateTime(assignment.start_at) : 'not set'} | Due:{' '}
-                    {assignment.due_at ? formatDateTime(assignment.due_at) : 'not set'}
-                  </span>
-                </div>
-                {assignment.instructions ? (
-                  <p className="assignment-note">{assignment.instructions}</p>
-                ) : null}
-                <div className="assignment-actions">
-                  {editingDueId === assignment.id ? (
-                    <>
-                      <span className="due-edit">
-                        <label htmlFor={`due-edit-${assignment.id}`} className="faint" style={{ fontSize: 12.5 }}>
-                          New due date
-                        </label>
-                        <input
-                          id={`due-edit-${assignment.id}`}
-                          type="datetime-local"
-                          value={dueDraft}
-                          onChange={(e) => setDueDraft(e.target.value)}
-                        />
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() =>
-                            patchAssignment(assignment.id, { due_at: datetimeLocalToIso(dueDraft) })
-                          }
-                          disabled={busyId === assignment.id}
-                        >
-                          Save
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          onClick={() => setEditingDueId(null)}
-                          disabled={busyId === assignment.id}
-                        >
-                          Cancel
-                        </button>
-                      </span>
-                    </>
-                  ) : (
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-sm"
-                      onClick={() => {
-                        setDueDraft(isoToDatetimeLocal(assignment.due_at));
-                        setEditingDueId(assignment.id);
-                      }}
-                      disabled={busyId === assignment.id}
-                    >
-                      Edit due date
-                    </button>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-
-      {showCreate ? (
-        <CreateAssignmentForm
-          gameId={gameId}
-          attached={attached}
-          customAttached={customAttached}
-          onClose={() => setShowCreate(false)}
-          onCreated={() => setReloadTick((t) => t + 1)}
-        />
-      ) : null}
-    </NeoCard>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Join Code tab
-// ---------------------------------------------------------------------------
-
-function JoinCodeTab({ game }: { game: Game }) {
-  const [code, setCode] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [confirm, setConfirm] = useState<'regen' | 'revoke' | null>(null);
-  const [reloadTick, setReloadTick] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      try {
-        setLoading(true);
-        setError(null);
-        const value = await getJoinCode(game.id);
-        if (!cancelled) setCode(value);
-      } catch (err) {
-        if (!cancelled) setError(describeError(err));
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    }
-    void load();
-    return () => {
-      cancelled = true;
-    };
-  }, [game.id, reloadTick]);
-
-  async function copyCode() {
-    if (!code) return;
-    const ok = await copyText(code);
-    setCopied(ok);
-    if (ok) window.setTimeout(() => setCopied(false), 2000);
-  }
-
-  async function regenerate() {
-    setBusy(true);
-    setError(null);
-    try {
-      const next = await regenerateJoinCode(game.id);
-      setCode(next);
-      setCopied(false);
-    } catch (err) {
-      setError(describeError(err));
-    } finally {
-      setBusy(false);
-      setConfirm(null);
-    }
-  }
-
-  async function revoke() {
-    setBusy(true);
-    setError(null);
-    try {
-      await revokeJoinCode(game.id);
-      setCode(null);
-      setCopied(false);
-    } catch (err) {
-      setError(describeError(err));
-    } finally {
-      setBusy(false);
-      setConfirm(null);
-    }
-  }
-
-  return (
-    <NeoCard>
-      <SectionTitle
-        title="Join code"
-        subtitle="Players enter this code in the mobile app to join the Game."
-        right={<Chip label={`Status: ${game.status}`} bg="surface" />}
-      />
-
-      {error ? <ErrorState message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
-
-      {loading ? (
-        <LoadingState label="Fetching the join code..." rows={2} />
-      ) : (
-        <div className="join-code-panel" style={{ marginTop: 16 }}>
-          {code ? (
-            <>
-              <span className="join-code-value">{code.toUpperCase()}</span>
-              <div className="assignment-actions">
-                <button type="button" className="btn btn-primary" onClick={copyCode} disabled={busy}>
-                  <Copy size={16} aria-hidden="true" />
-                  {copied ? 'Copied' : 'Copy code'}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setConfirm('regen')}
-                  disabled={busy}
-                >
-                  <RotateCcw size={16} aria-hidden="true" />
-                  Regenerate
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => setConfirm('revoke')}
-                  disabled={busy}
-                >
-                  Revoke
-                </button>
-              </div>
-            </>
-          ) : (
-            <>
-              <EmptyState
-                icon={KeyRound}
-                centered
-                title="No active join code."
-                note="Nobody can join until you generate one. Existing members are not affected."
-              />
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={regenerate}
-                disabled={busy}
-              >
-                <KeyRound size={16} aria-hidden="true" />
-                {busy ? 'Generating...' : 'Generate code'}
-              </button>
-            </>
-          )}
-          <span className="join-code-meta">
-            Codes are case-insensitive on the server and shown uppercase here. Game settings
-            last updated {formatDateTime(game.updated_at)}.
-          </span>
-        </div>
-      )}
-
-      {confirm === 'regen' ? (
-        <ConfirmDialog
-          title="Regenerate the join code?"
-          message="The old code stops working immediately. Players who already joined stay in the Game."
-          confirmLabel="Regenerate"
-          onConfirm={regenerate}
-          onCancel={() => setConfirm(null)}
-          busy={busy}
-        />
-      ) : null}
-      {confirm === 'revoke' ? (
-        <ConfirmDialog
-          title="Revoke the join code?"
-          message="Nobody can join with the current code until you generate a new one. Existing members stay."
-          confirmLabel="Revoke code"
-          danger
-          onConfirm={revoke}
-          onCancel={() => setConfirm(null)}
-          busy={busy}
         />
       ) : null}
     </NeoCard>
@@ -1667,11 +1982,8 @@ function JoinCodeTab({ game }: { game: Game }) {
 function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void }) {
   const [name, setName] = useState(game.name);
   const [description, setDescription] = useState(game.description ?? '');
-  const [capacity, setCapacity] = useState(game.max_players === null ? '' : String(game.max_players));
+  const [maxLearners, setMaxLearners] = useState(game.max_players === null ? '' : String(game.max_players));
   const [visibility, setVisibility] = useState<GameVisibility>(game.visibility);
-  const [visibilityBusy, setVisibilityBusy] = useState(false);
-  const [visibilityError, setVisibilityError] = useState<string | null>(null);
-  const [visibilitySaved, setVisibilitySaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -1683,15 +1995,15 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
     setSaved(false);
     const trimmedName = name.trim();
     if (!trimmedName) {
-      setError('The Game needs a name.');
+      setError('The class needs a name.');
       return;
     }
-    const trimmedCapacity = capacity.trim();
+    const trimmedCapacity = maxLearners.trim();
     let maxPlayers: number | null = null;
     if (trimmedCapacity) {
       const parsed = Number.parseInt(trimmedCapacity, 10);
       if (Number.isNaN(parsed) || parsed <= 0 || String(parsed) !== trimmedCapacity) {
-        setError('Player capacity must be a positive whole number.');
+        setError('Max learners must be a positive whole number.');
         return;
       }
       maxPlayers = parsed;
@@ -1700,6 +2012,7 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
       name: trimmedName,
       description: description.trim(),
       max_players: maxPlayers,
+      visibility,
     };
     setBusy(true);
     try {
@@ -1713,26 +2026,11 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
     }
   }
 
-  async function saveVisibility() {
-    setVisibilityBusy(true);
-    setVisibilityError(null);
-    setVisibilitySaved(false);
-    try {
-      await updateGame(game.id, { visibility });
-      setVisibilitySaved(true);
-      onChanged();
-    } catch (err) {
-      setVisibilityError(describeError(err));
-    } finally {
-      setVisibilityBusy(false);
-    }
-  }
-
-  async function archive() {
+  async function setStatus(next: GameStatus) {
     setBusy(true);
     setError(null);
     try {
-      await updateGame(game.id, { status: 'archived' });
+      await updateGame(game.id, { status: next });
       setConfirmArchive(false);
       onChanged();
     } catch (err) {
@@ -1745,7 +2043,7 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
   return (
     <div className="stack">
       <NeoCard>
-        <SectionTitle title="Settings" subtitle="Name, description and Player capacity." />
+        <SectionTitle title="Settings" subtitle="Name, description and limits for this class." />
         <form onSubmit={saveSettings} className="form-grid" style={{ marginTop: 12 }}>
           <div className="form-field form-span-2">
             <label htmlFor="settings-name">Name</label>
@@ -1763,21 +2061,54 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
               id="settings-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="What is this Game about?"
+              placeholder="What is this class about?"
             />
           </div>
-          <div className="form-field">
-            <label htmlFor="settings-capacity">Player capacity</label>
+          <div className="form-field form-span-2">
+            <label htmlFor="settings-capacity">Max learners</label>
             <input
               id="settings-capacity"
               type="number"
               min={1}
               step={1}
-              value={capacity}
-              onChange={(e) => setCapacity(e.target.value)}
+              value={maxLearners}
+              onChange={(e) => setMaxLearners(e.target.value)}
               placeholder="Leave empty for no limit"
             />
             <span className="helper">Positive whole number, or empty for no limit.</span>
+          </div>
+          <div className="form-field form-span-2">
+            <span className="faint" style={{ fontSize: 12.5, fontWeight: 700 }}>
+              Who can find this class
+            </span>
+            <div
+              className="check-grid"
+              role="radiogroup"
+              aria-label="Who can find this class"
+              style={{ marginTop: 8 }}
+            >
+              {VISIBILITY_OPTIONS.map((option) => (
+                <label
+                  key={option.value}
+                  className={`check-tile${visibility === option.value ? ' checked' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="settings-visibility"
+                    value={option.value}
+                    checked={visibility === option.value}
+                    onChange={() => setVisibility(option.value)}
+                    disabled={busy}
+                  />
+                  <span>
+                    {option.label}
+                    <span className="faint" style={{ display: 'block', fontSize: 11.5, fontWeight: 600 }}>
+                      {option.note}
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
           </div>
           <div className="form-field form-span-2">
             {saved ? (
@@ -1800,101 +2131,52 @@ function SettingsTab({ game, onChanged }: { game: Game; onChanged: () => void })
       </NeoCard>
 
       <NeoCard>
-        <SectionTitle
-          title="Visibility"
-          subtitle="Who can discover this Game in the Player app."
-        />
-        <div
-          className="check-grid"
-          role="radiogroup"
-          aria-label="Game visibility"
-          style={{ marginTop: 12 }}
-        >
-          {VISIBILITY_OPTIONS.map((option) => (
-            <label
-              key={option.value}
-              className={`check-tile${visibility === option.value ? ' checked' : ''}`}
-            >
-              <input
-                type="radio"
-                name="settings-visibility"
-                value={option.value}
-                checked={visibility === option.value}
-                onChange={() => setVisibility(option.value)}
-                disabled={visibilityBusy}
-              />
-              <span>
-                {option.label}
-                <span className="faint" style={{ display: 'block', fontSize: 11.5, fontWeight: 600 }}>
-                  {option.note}
-                </span>
-              </span>
-            </label>
-          ))}
-        </div>
-        <p className="faint" style={{ fontSize: 12, marginTop: 10 }}>
-          Public games appear in Player discovery only while the Game is active. Private games are
-          never listed - Players always join with your join code.
-        </p>
-        {visibilitySaved ? (
-          <div className="success-box" role="status" aria-live="polite" style={{ marginTop: 10 }}>
-            <span className="success-text">Visibility saved.</span>
-          </div>
-        ) : null}
-        {visibilityError ? (
-          <p className="error-box" role="alert" style={{ marginTop: 10 }}>
-            <span className="error-text">{visibilityError}</span>
-          </p>
-        ) : null}
-        <div className="modal-actions" style={{ marginTop: 8, justifyContent: 'flex-start' }}>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={saveVisibility}
-            disabled={visibilityBusy || visibility === game.visibility}
-          >
-            {visibilityBusy ? 'Saving...' : 'Save visibility'}
-          </button>
-        </div>
-      </NeoCard>
-
-      <NeoCard>
         <SectionTitle title="Danger zone" subtitle="One-way doors live here." />
         {game.status === 'archived' ? (
-          <p className="faint" style={{ fontSize: 13 }}>
-            This Game is already archived. Restore it from the Overview tab.
-          </p>
-        ) : (
           <>
-            <div className="danger-zone" style={{ marginTop: 12 }}>
-              <span className="assignment-title">Archive this game</span>
-              <p className="assignment-note">
-                Archiving closes the Game: quests stop completing and new joins are blocked. Every
-                member, course and assignment is preserved and you can restore it from the Overview
-                tab at any time.
-              </p>
+            <p className="faint" style={{ fontSize: 13 }}>
+              This class is archived. Restore it to open it again.
+            </p>
+            <div className="modal-actions" style={{ marginTop: 10, justifyContent: 'flex-start' }}>
               <button
                 type="button"
-                className="btn btn-danger"
-                onClick={() => setConfirmArchive(true)}
+                className="btn btn-primary"
+                onClick={() => setStatus('active')}
                 disabled={busy}
-                style={{ alignSelf: 'flex-start' }}
               >
-                <Archive size={16} aria-hidden="true" />
-                Archive game
+                <RotateCcw size={16} aria-hidden="true" />
+                {busy ? 'Restoring...' : 'Restore class'}
               </button>
             </div>
           </>
+        ) : (
+          <div className="danger-zone" style={{ marginTop: 12 }}>
+            <span className="assignment-title">Archive this class</span>
+            <p className="assignment-note">
+              Archiving closes the class: assignments stop counting and new learners cannot join.
+              You can restore it later.
+            </p>
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => setConfirmArchive(true)}
+              disabled={busy}
+              style={{ alignSelf: 'flex-start' }}
+            >
+              <Archive size={16} aria-hidden="true" />
+              Archive class
+            </button>
+          </div>
         )}
       </NeoCard>
 
       {confirmArchive ? (
         <ConfirmDialog
-          title="Archive this game?"
-          message="Archived closes the Game: quests stop completing and new joins are blocked. Your Players keep their history. Restore any time from Overview."
-          confirmLabel="Archive game"
+          title="Archive this class?"
+          message="Archiving closes the class: assignments stop counting and new learners cannot join. Learners keep their history. You can restore it later."
+          confirmLabel="Archive class"
           danger
-          onConfirm={archive}
+          onConfirm={() => setStatus('archived')}
           onCancel={() => setConfirmArchive(false)}
           busy={busy}
         />

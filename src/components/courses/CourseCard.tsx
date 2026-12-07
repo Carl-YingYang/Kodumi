@@ -2,8 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
+import { Badge, Button, Card, ProgressBar } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CourseStatusBadge } from '@/components/courses/CourseTile';
@@ -41,8 +40,8 @@ export function CourseCard({
   const card = (
     <>
       <View style={styles.top}>
-        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={26} color={C.navy} />
+        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.border }]}>
+          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={26} color={C.text} />
         </View>
         <View style={styles.info}>
           <View style={styles.titleRow}>
@@ -58,14 +57,14 @@ export function CourseCard({
           ) : null}
           <View style={styles.metaRow}>
             {metaChips.map((chip) => (
-              <Chip key={chip.label} label={chip.label} icon={chip.icon} bg={C.surface} />
+              <Badge key={chip.label} label={chip.label} icon={chip.icon} tone="neutral" />
             ))}
           </View>
         </View>
       </View>
 
       {progress ? (
-        <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
+        <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.border }]}>
           <View style={styles.progressRow}>
             <Text style={styles.progressText}>Your progress</Text>
             <Text style={styles.progressValue}>{progress.percent}%</Text>
@@ -77,15 +76,15 @@ export function CourseCard({
         </View>
       ) : null}
 
-      <NeoButton label={cta.label} icon={cta.icon} fullWidth size="lg" onPress={cta.onPress} />
+      <Button label={cta.label} icon={cta.icon} fullWidth size="lg" onPress={cta.onPress} />
     </>
   );
 
   if (!onPressCard) {
     return (
-      <NeoCard bg={accentBg} style={styles.card}>
+      <Card bg={accentBg} style={styles.card}>
         {card}
-      </NeoCard>
+      </Card>
     );
   }
 
@@ -96,9 +95,9 @@ export function CourseCard({
       accessibilityLabel={`Open course ${title}`}
       style={({ pressed }) => [pressed && styles.cardPressed]}
     >
-      <NeoCard bg={accentBg} style={styles.card}>
+      <Card bg={accentBg} style={styles.card}>
         {card}
-      </NeoCard>
+      </Card>
     </Pressable>
   );
 }
@@ -119,7 +118,7 @@ const makeStyles = (C: Palette) =>
       width: 54,
       height: 54,
       borderRadius: 17,
-      borderWidth: 2.5,
+      borderWidth: 1,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -134,10 +133,10 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
     },
     title: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 18,
       lineHeight: 24,
-      color: C.navy,
+      color: C.text,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -145,7 +144,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13,
       lineHeight: 18,
-      color: C.navy,
+      color: C.text,
       opacity: 0.8,
       marginTop: 4,
     },
@@ -156,7 +155,7 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.md,
     },
     progressBox: {
-      borderWidth: 2,
+      borderWidth: 1,
       borderRadius: RADIUS.md,
       padding: SPACING.md,
       gap: 8,
@@ -169,10 +168,10 @@ const makeStyles = (C: Palette) =>
     progressText: {
       fontFamily: FONT.bold,
       fontSize: 13,
-      color: C.navy,
+      color: C.text,
     },
     progressValue: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 14,
       color: C.primary,
     },

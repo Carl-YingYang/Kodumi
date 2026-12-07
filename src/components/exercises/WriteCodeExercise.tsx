@@ -17,8 +17,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 
-import { NeoButton } from "@/components/ui/NeoButton";
-import { Chip, NeoCard } from "@/components/ui/primitives";
+import { Badge, Button, Card } from '@/components/ui/core';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
 import type {
@@ -118,17 +117,16 @@ export function CodeWritingBody({
   return (
     <View style={styles.container}>
       {headerChipLabel ? (
-        <Chip
+        <Badge
           label={headerChipLabel}
           icon={headerChipIcon}
-          bg={C.yellow}
-          textStyle={styles.challengeChipText}
+          tone="warning"
         />
       ) : null}
 
       <Text style={styles.prompt}>{question.prompt}</Text>
 
-      <NeoCard bg={C.secondaryBlue} style={styles.noteCard}>
+      <Card bg={C.primarySoft} style={styles.noteCard}>
         <Text style={styles.sectionLabel}>{requirementsLabel}</Text>
         <View style={styles.checkList}>
           {question.checks.map((check) => {
@@ -161,7 +159,7 @@ export function CodeWritingBody({
                 <View
                   style={[
                     styles.checkState,
-                    { backgroundColor: passed ? C.mint : C.coral },
+                    { backgroundColor: passed ? C.successSoft : C.dangerSoft },
                   ]}
                 >
                   <Text
@@ -177,7 +175,7 @@ export function CodeWritingBody({
             );
           })}
         </View>
-      </NeoCard>
+      </Card>
 
       <TextInput
         style={styles.editor}
@@ -195,7 +193,7 @@ export function CodeWritingBody({
       />
 
       {!locked ? (
-        <NeoButton
+        <Button
           label={
             mode === "exam" ? examCtaLabel(answered, dirty) : "Check my code"
           }
@@ -208,10 +206,10 @@ export function CodeWritingBody({
       ) : null}
 
       {result !== null && result.correct ? (
-        <NeoCard bg={C.mint} style={styles.noteCard}>
+        <Card bg={C.successSoft} style={styles.noteCard}>
           <Text style={styles.sectionLabel}>Sample solution</Text>
           <Text style={styles.solutionCode}>{question.sampleSolution}</Text>
-        </NeoCard>
+        </Card>
       ) : null}
     </View>
   );
@@ -237,7 +235,7 @@ export function WriteCodeExercise(props: ExerciseProps<WriteCodeQuestion>) {
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     challengeChipText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 12,
       letterSpacing: 0.6,
     },
@@ -253,18 +251,18 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 14,
       lineHeight: 20,
-      color: C.navy,
+      color: C.text,
       flex: 1,
     },
     checkState: {
-      borderWidth: 2,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.pill,
       paddingHorizontal: 10,
       paddingVertical: 2,
     },
     checkStateText: {
-      fontFamily: FONT.extrabold,
+      fontFamily: FONT.bold,
       fontSize: 11,
       letterSpacing: 0.3,
     },
@@ -273,18 +271,18 @@ const makeStyles = (C: Palette) =>
       fontSize: 14,
       lineHeight: 21,
       minHeight: 160,
-      borderWidth: 2.5,
-      borderColor: C.outline,
+      borderWidth: 1,
+      borderColor: C.border,
       borderRadius: RADIUS.md,
       backgroundColor: C.surface,
       padding: SPACING.md,
-      color: C.navy,
+      color: C.text,
       textAlignVertical: "top",
     },
     solutionCode: {
       fontFamily: FONT.mono,
       fontSize: 13.5,
       lineHeight: 21,
-      color: C.navy,
+      color: C.text,
     },
   });
