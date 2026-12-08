@@ -171,8 +171,7 @@ const UPGRADE_RPC_ERRORS: Record<string, string> = {
 /**
  * Promotes the signed-in Player to the Game Master role via the
  * upgrade_to_game_master() RPC (SECURITY DEFINER, server-side role switch).
- * Same login afterwards; all local progress, XP and games are kept. Games are
- * created from the web dashboard, never from the app.
+ * Same login afterwards; all local progress, XP and games are kept.
  */
 export async function upgradeToGameMaster(): Promise<GameMasterUpgrade> {
   const client = getSupabaseClient();

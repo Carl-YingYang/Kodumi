@@ -8,10 +8,19 @@ import { useThemeColors } from '@/state/ThemeProvider';
 export interface CourseSearchBarProps {
   value: string;
   onChangeText: (text: string) => void;
+  /** Placeholder text (defaults to the course catalog wording). */
+  placeholder?: string;
+  /** Screen-reader label (defaults to the course catalog wording). */
+  accessibilityLabel?: string;
 }
 
 /** Search field with an inline clear button. Filters live in the chips row. */
-export function CourseSearchBar({ value, onChangeText }: CourseSearchBarProps) {
+export function CourseSearchBar({
+  value,
+  onChangeText,
+  placeholder = 'Search title or description',
+  accessibilityLabel = 'Search courses',
+}: CourseSearchBarProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
@@ -22,12 +31,12 @@ export function CourseSearchBar({ value, onChangeText }: CourseSearchBarProps) {
         style={styles.input}
         value={value}
         onChangeText={onChangeText}
-        placeholder="Search title or description"
+        placeholder={placeholder}
         placeholderTextColor={C.textFaint}
         autoCapitalize="none"
         autoCorrect={false}
         returnKeyType="search"
-        accessibilityLabel="Search courses"
+        accessibilityLabel={accessibilityLabel}
       />
       {value.length > 0 ? (
         <Pressable
