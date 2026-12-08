@@ -4,9 +4,9 @@ import { Animated, StyleSheet, View } from 'react-native';
 import { RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
-export interface CourseListSkeletonProps {
-  /** How many skeleton group blocks to render (default 2). */
-  groups?: number;
+export interface CategoryTilesSkeletonProps {
+  /** How many skeleton tiles to render (default 3). */
+  tiles?: number;
 }
 
 /** One pulsing placeholder block shaped like the real interface. */
@@ -54,37 +54,26 @@ function Bone({
 }
 
 /**
- * Skeleton placeholders shaped like the actual library (header line, group
- * header with squircle + count, compact course rows). Shown only while the
- * first remote content load is in flight and nothing can be rendered yet.
+ * Skeleton category tiles shown while course/progress data resolves - same
+ * shape as the real CategoryTile (icon tile, two text lines, chevron).
  */
-export function CourseListSkeleton({ groups = 2 }: CourseListSkeletonProps) {
+export function CategoryTilesSkeleton({ tiles = 3 }: CategoryTilesSkeletonProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
   return (
     <View accessibilityLabel="Loading courses" style={styles.wrap}>
-      {Array.from({ length: groups }).map((_, groupIndex) => (
-        <View key={groupIndex} style={styles.group}>
-          <View style={[styles.groupHeader, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(3, C.shadow)]}>
-            <Bone width={42} height={42} radius={13} C={C} />
-            <View style={styles.groupHeaderText}>
-              <Bone width={'55%' as `${number}%`} height={16} radius={8} C={C} />
-              <Bone width={'35%' as `${number}%`} height={11} radius={6} C={C} />
-            </View>
-            <Bone width={30} height={22} radius={11} C={C} />
-            <Bone width={22} height={22} radius={11} C={C} />
+      {Array.from({ length: tiles }).map((_, index) => (
+        <View
+          key={index}
+          style={[styles.tile, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(3, C.shadow)]}
+        >
+          <Bone width={56} height={56} radius={18} C={C} />
+          <View style={styles.body}>
+            <Bone width={'62%' as `${number}%`} height={17} radius={8} C={C} />
+            <Bone width={'38%' as `${number}%`} height={12} radius={6} C={C} />
           </View>
-          {Array.from({ length: 2 }).map((__, rowIndex) => (
-            <View key={rowIndex} style={[styles.row, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(2, C.shadow)]}>
-              <Bone width={46} height={46} radius={14} C={C} />
-              <View style={styles.rowText}>
-                <Bone width={'70%' as `${number}%`} height={15} radius={7} C={C} />
-                <Bone width={'85%' as `${number}%`} height={11} radius={6} C={C} />
-              </View>
-              <Bone width={14} height={14} radius={7} C={C} />
-            </View>
-          ))}
+          <Bone width={20} height={20} radius={10} C={C} />
         </View>
       ))}
     </View>
@@ -122,34 +111,18 @@ const makeStyles = (C: Palette) =>
     wrap: {
       gap: SPACING.lg,
     },
-    group: {
-      gap: SPACING.sm,
-    },
-    groupHeader: {
+    tile: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
       borderWidth: 2,
-      borderRadius: RADIUS.md,
+      borderRadius: RADIUS.xl,
       padding: SPACING.md,
+      minHeight: 96,
     },
-    groupHeaderText: {
+    body: {
       flex: 1,
-      gap: 6,
-      minWidth: 0,
-    },
-    row: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-      borderWidth: 2,
-      borderRadius: RADIUS.md,
-      padding: SPACING.md,
-      minHeight: 68,
-    },
-    rowText: {
-      flex: 1,
-      gap: 6,
+      gap: 8,
       minWidth: 0,
     },
     pathBanner: {

@@ -3,7 +3,7 @@
     "id": "python-foundations",
     "title": "Python Foundations",
     "language": "python",
-    "category": "Programming",
+    "category": "Programming Languages",
     "difficulty": "beginner",
     "description": "Start coding in Python: read real code, trace it, build it and fix it across 15 lessons and 3 modules.",
     "available": true,
@@ -14,7 +14,7 @@
     "id": "csharp-foundations",
     "title": "C# Foundations",
     "language": "csharp",
-    "category": "Programming",
+    "category": "Programming Languages",
     "difficulty": "beginner",
     "description": "Meet the language behind games and apps. Print, trace, variables, conditions, loops and methods - the Kodumi way across 15 lessons and 3 modules.",
     "available": true,
@@ -25,7 +25,7 @@
     "id": "javascript-basics",
     "title": "JavaScript Basics",
     "language": "javascript",
-    "category": "Programming",
+    "category": "Programming Languages",
     "difficulty": "beginner",
     "description": "Make web pages come alive. Print, react to clicks and build tiny interactive programs.",
     "available": false,
@@ -44,5 +44,72 @@
     "accent": "coral",
     "icon": "server",
     "statusNote": "Planned"
+  },
+  {
+    "id": "ai-foundations",
+    "title": "AI Foundations",
+    "language": "ai",
+    "category": "AI",
+    "difficulty": "beginner",
+    "description": "Meet AI from the inside out: what it is, how models learn from data, and how to use AI answers wisely across 15 lessons and 3 modules.",
+    "available": true,
+    "accent": "blue",
+    "icon": "sparkles"
+  },
+  {
+    "id": "prompt-engineering",
+    "title": "Prompt Engineering",
+    "language": "ai",
+    "category": "AI",
+    "difficulty": "beginner",
+    "description": "Learn to talk to AI: write clear prompts, give context and examples, iterate on results and build your own prompt checklist.",
+    "available": true,
+    "accent": "mint",
+    "icon": "chatbubble-ellipses-outline"
+  },
+  {
+    "id": "machine-learning-basics",
+    "title": "Machine Learning Basics",
+    "language": "ai",
+    "category": "AI",
+    "difficulty": "intermediate",
+    "description": "Go one level deeper: supervised vs unsupervised learning, classic model families and honest ways to evaluate them.",
+    "available": false,
+    "accent": "lavender",
+    "icon": "hardware-chip-outline",
+    "statusNote": "Coming soon",
+    "plannedUnits": [
+      {
+        "title": "Supervised Learning",
+        "description": "Teach models with labeled examples: classification, regression and the classic workflow from data to prediction.",
+        "lessons": [
+          "Classification basics",
+          "Regression basics",
+          "Train and test splits",
+          "Decision trees in plain words",
+          "Overfitting and underfitting"
+        ]
+      },
+      {
+        "title": "Unsupervised Learning",
+        "description": "Find structure without labels: clustering, grouping similar things and knowing when unsupervised learning is the right tool.",
+        "lessons": [
+          "Clustering basics",
+          "Grouping with k-means",
+          "Simplifying data",
+          "When to go unsupervised"
+        ]
+      },
+      {
+        "title": "Evaluating Models",
+        "description": "Judge models honestly: accuracy and its limits, precision vs recall, confusion matrices and picking the right metric.",
+        "lessons": [
+          "Accuracy and its limits",
+          "Precision vs recall",
+          "Reading a confusion matrix",
+          "Choosing the right metric"
+        ]
+      }
+    ]
   }
 ]

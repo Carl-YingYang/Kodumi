@@ -6,56 +6,59 @@ import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/them
 import { useThemeColors } from '@/state/ThemeProvider';
 import { CourseStatusBadge, type CourseStatus } from '@/components/courses/CourseStatusBadge';
 
-export interface CourseCardProps {
-  /** Ionicons name, same icon the Home course switcher uses. */
+export interface CourseListRowProps {
+  /** Ionicons name from the catalog entry. */
   icon: string;
   title: string;
   description: string;
-  /** Pastel accent behind the icon tile (accentBg lookup for the entry). */
-  accentBg: string;
+  /** Pastel tint behind the icon tile (resolved via accentBg). */
+  tint: string;
   difficultyLabel: string;
-  /** "5/15 lessons"; omit for planned courses without lesson data. */
-  lessonsLabel?: string;
+  /** "5/15 lessons"; coming-soon rows show "Coming soon" instead. */
+  lessonsLabel: string;
   status: CourseStatus;
-  /** Highlights the learner's active course. */
+  /** The learner's active course gets a highlighted outline. */
   active?: boolean;
-  /** Planned courses stay listed but are not pickable. */
-  disabled?: boolean;
   onPress?: () => void;
 }
 
 /**
- * Browse-only catalog card: identity + real lesson count + status badge.
- * Tapping activates the course and returns to Home - there is no detail
- * screen behind it.
+ * Uniform catalog row inside the category modal: same layout and height for
+ * every course, playable or coming soon. Tapping opens the read-only
+ * preview - nothing here enrolls or activates anything.
  */
-export function CourseCard({
+export function CourseListRow({
   icon,
   title,
   description,
-  accentBg,
+  tint,
   difficultyLabel,
   lessonsLabel,
   status,
   active = false,
-  disabled = false,
   onPress,
-}: CourseCardProps) {
+}: CourseListRowProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const iconColor = status.tone === 'planned' ? C.textFaint : C.navy;
 
-  const accessibilityLabel = `${title}. ${status.label}. ${
-    lessonsLabel ?? 'Lesson count to be announced'
-  }. ${difficultyLabel}.`;
+  const accessibilityLabel = `${title}. ${status.label}. ${lessonsLabel}. ${difficultyLabel}.`;
 
-  const body = (
-    <>
-      <View style={[styles.iconTile, { backgroundColor: accentBg, borderColor: C.outline }]}>
-        <Ionicons
-          name={icon as keyof typeof Ionicons.glyphMap}
-          size={26}
-          color={disabled ? C.textFaint : C.navy}
-        />
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint="Opens a read-only preview of this course"
+      style={({ pressed }) => [
+        styles.row,
+        { backgroundColor: C.surface, borderColor: active ? C.primary : C.outline },
+        neoShadow(active ? 3 : 2, active ? C.primary : C.shadow),
+        pressed && styles.pressed,
+      ]}
+    >
+      <View style={[styles.iconTile, { backgroundColor: tint, borderColor: C.outline }]}>
+        <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={24} color={iconColor} />
       </View>
       <View style={styles.body}>
         <View style={styles.titleRow}>
@@ -72,48 +75,21 @@ export function CourseCard({
             <Ionicons name="barbell-outline" size={11} color={C.textMuted} />
             <Text style={[styles.pillText, { color: C.navy }]}>{difficultyLabel}</Text>
           </View>
-          {lessonsLabel ? (
-            <View style={styles.lessonsRow}>
-              <Ionicons name="book-outline" size={13} color={C.textMuted} />
-              <Text style={[styles.lessonsText, { color: C.textMuted }]}>{lessonsLabel}</Text>
-            </View>
-          ) : null}
+          <View style={styles.lessonsRow}>
+            <Ionicons name="book-outline" size={13} color={C.textMuted} />
+            <Text style={[styles.lessonsText, { color: C.textMuted }]} numberOfLines={1}>
+              {lessonsLabel}
+            </Text>
+          </View>
         </View>
       </View>
-    </>
-  );
-
-  const cardStyle = [
-    styles.card,
-    { backgroundColor: C.surface, borderColor: active ? C.primary : C.outline },
-    neoShadow(active ? 3 : 2, active ? C.primary : C.shadow),
-    disabled && styles.cardDisabled,
-  ];
-
-  if (disabled || !onPress) {
-    return (
-      <View style={cardStyle} accessibilityLabel={accessibilityLabel}>
-        {body}
-      </View>
-    );
-  }
-
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      accessibilityHint="Sets this as your active course and opens Home"
-      style={({ pressed }) => [...cardStyle, pressed && styles.cardPressed]}
-    >
-      {body}
     </Pressable>
   );
 }
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
-    card: {
+    row: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
@@ -122,17 +98,14 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.md,
       minHeight: 96,
     },
-    cardPressed: {
+    pressed: {
       transform: [{ translateY: 1 }],
-      opacity: 0.92,
-    },
-    cardDisabled: {
-      opacity: 0.85,
+      opacity: 0.93,
     },
     iconTile: {
-      width: 54,
-      height: 54,
-      borderRadius: 17,
+      width: 52,
+      height: 52,
+      borderRadius: 16,
       borderWidth: 2.5,
       alignItems: 'center',
       justifyContent: 'center',
@@ -150,8 +123,8 @@ const makeStyles = (C: Palette) =>
     },
     title: {
       fontFamily: FONT.extrabold,
-      fontSize: 15.5,
-      lineHeight: 21,
+      fontSize: 15,
+      lineHeight: 20,
       flexShrink: 1,
       minWidth: 0,
     },
@@ -184,9 +157,12 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 4,
+      flexShrink: 1,
+      minWidth: 0,
     },
     lessonsText: {
       fontFamily: FONT.semibold,
       fontSize: 11.5,
+      flexShrink: 1,
     },
   });

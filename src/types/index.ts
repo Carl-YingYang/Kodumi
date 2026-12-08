@@ -75,7 +75,11 @@ export type TopicId =
   | 't-lists'
   | 't-functions'
   | 't-debugging'
-  | 't-problem-solving';
+  | 't-problem-solving'
+  | 't-ai-concepts'
+  | 't-ai-learning'
+  | 't-ai-responsibility'
+  | 't-prompting';
 
 export const TOPIC_LABELS: Record<TopicId, string> = {
   't-syntax': 'Program structure',
@@ -92,6 +96,10 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
   't-functions': 'Functions',
   't-debugging': 'Debugging',
   't-problem-solving': 'Problem solving',
+  't-ai-concepts': 'AI concepts',
+  't-ai-learning': 'How models learn',
+  't-ai-responsibility': 'Using AI responsibly',
+  't-prompting': 'Prompting skills',
 };
 
 export type Difficulty = 1 | 2 | 3;
@@ -315,6 +323,14 @@ export interface Course {
 // Course catalog
 // ---------------------------------------------------------------------------
 
+/** Read-only unit plan shown in the preview of a coming-soon course. */
+export interface PlannedUnitMeta {
+  title: string;
+  description: string;
+  /** Planned lesson titles (descriptions arrive with the playable content). */
+  lessons: string[];
+}
+
 export interface CatalogEntry {
   id: string;
   title: string;
@@ -330,6 +346,8 @@ export interface CatalogEntry {
   category?: string;
   /** Short label for the planned release, e.g. "In development". */
   statusNote?: string;
+  /** Planned unit outline for coming-soon previews (metadata only). */
+  plannedUnits?: PlannedUnitMeta[];
 }
 
 // ---------------------------------------------------------------------------

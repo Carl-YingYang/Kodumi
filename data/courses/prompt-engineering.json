@@ -1,0 +1,3150 @@
+{
+  "id": "prompt-engineering",
+  "title": "Prompt Engineering",
+  "language": "ai",
+  "description": "Learn to talk to AI with purpose: build clear prompts with context, roles, formats and examples, then iterate, constrain and repair your way to better results.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Write clear, specific prompts with context and roles",
+    "Request formats and show examples to steer output",
+    "Ask for step-by-step reasoning on tricky tasks",
+    "Iterate, refine and fix weak prompts",
+    "Build a personal prompt checklist"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Prompt Basics",
+      "description": "Start here. Learn what a prompt is made of, why specificity wins, and how context, roles, formats and examples change everything.",
+      "accent": "blue",
+      "lessons": [
+        "l01-anatomy-of-a-prompt",
+        "l02-be-specific",
+        "l03-context-and-role",
+        "l04-ask-for-a-format",
+        "l05-show-examples"
+      ],
+      "objectives": [
+        "Name the parts of a strong prompt",
+        "Turn vague prompts into specific ones",
+        "Use context, roles, formats and examples"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-prompting",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Getting Better Results",
+      "description": "Level up: ask for step-by-step thinking, iterate on results, set constraints and tone, repair broken prompts, and build your own checklist.",
+      "accent": "lavender",
+      "lessons": [
+        "l06-step-by-step-thinking",
+        "l07-iterate-and-refine",
+        "l08-constraints-and-tone",
+        "l09-fix-a-broken-prompt",
+        "l10-capstone-prompt-checklist"
+      ],
+      "objectives": [
+        "Ask for step-by-step reasoning",
+        "Iterate and refine weak results",
+        "Apply constraints and tone deliberately"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-prompting",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "l01-anatomy-of-a-prompt",
+      "moduleId": "m1",
+      "title": "Anatomy of a prompt",
+      "subtitle": "Every strong prompt has four parts.",
+      "intro": {
+        "body": "A prompt is the instruction you give an AI tool. Weak prompts leave everything to chance; strong prompts usually carry four parts: a task (what to do), context (background the model needs), a format (what the answer should look like) and a tone (how it should sound). You will not need all four every time, but checking for them turns hoping into engineering. Read any prompt like a checklist and you can see exactly what it is missing.",
+        "code": "prompt = \"Write a two-sentence bedtime story\"\nprompt += \" about a brave snail\"\nprompt += \" in a calm, cozy tone.\"\nprint(prompt)",
+        "output": "Write a two-sentence bedtime story about a brave snail in a calm, cozy tone."
+      },
+      "questions": [
+        {
+          "id": "l01-anatomy-of-a-prompt-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a prompt?",
+          "explanation": "A prompt is your instruction: the request plus any details that steer the model. The answer that comes back is the response, not the prompt.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a0",
+              "text": "The model's answer"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a1",
+              "text": "A kind of error message"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a2",
+              "text": "The app's login screen"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a3",
+              "text": "The instruction you give an AI tool"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q1-a1"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which are the four useful parts of a strong prompt?",
+          "explanation": "Strong prompts say what to do (task), what background matters (context), what the answer should look like (format) and how it should sound (tone).",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q2-a0",
+              "text": "Input, output, upload, download"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q2-a1",
+              "text": "Header, footer, margin, font"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q2-a2",
+              "text": "Task, context, format, tone"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q2-a3",
+              "text": "Speed, size, color, price"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q2-a2"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What happens when a prompt leaves out its context?",
+          "explanation": "Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q3-a0",
+              "text": "Nothing changes"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q3-a1",
+              "text": "The model must guess, so answers drift"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q3-a2",
+              "text": "The model refuses to work"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q3-a3",
+              "text": "The answer gets shorter"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q3-a3"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "print shows the stored text exactly. The prompt works, but note what is missing: length, audience and tone - all left to the model's guess.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-a0",
+              "text": "Write a story about a snail"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-a1",
+              "text": "prompt"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-a2",
+              "text": "A story about a snail"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-a3",
+              "text": "story"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q4-a0",
+          "code": "prompt = \"Write a story about a snail\"\nprint(prompt)"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to add a TONE part.",
+          "explanation": "Tone words describe how the answer should feel: calm, cozy, playful. The other options are nouns already used for the task itself.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q5-a0",
+              "text": "snail"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q5-a1",
+              "text": "story"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q5-a2",
+              "text": "write"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q5-a3",
+              "text": "cozy"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q5-a1",
+          "code": "prompt = \"Write a bedtime story about a snail\"\nprompt += \" in a calm, ___ tone.\""
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which prompt has a FORMAT part?",
+          "explanation": "Format says what the answer looks like: a list, a table, one paragraph, exactly three lines. Option A pins the shape; the others describe topic or tone only.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q6-a0",
+              "text": "Be friendly about plants"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q6-a1",
+              "text": "Help me with my garden"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q6-a2",
+              "text": "List three tips, each one line long"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q6-a3",
+              "text": "Give me tips about plants"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q6-a2"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order the prompt parts from first to last in a sentence.",
+          "explanation": "A natural prompt leads with the task, adds context, and closes with format and tone. Any order can work, but this one reads clearly.",
+          "xp": 12,
+          "blocks": [
+            "state the task",
+            "add the context",
+            "request the format and tone"
+          ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "The first string carries the task, the added line carries the context, and += glues them into one prompt. Two parts of the anatomy, one line of code.",
+          "xp": 12,
+          "code": "prompt = \"Write a two-line story about a snail\"\nprompt += \" for a 5-year-old.\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Holds the instruction you will send."
+            },
+            {
+              "text": "\"Write a two-line story\"",
+              "kind": "value",
+              "note": "The TASK: what the model should do."
+            },
+            {
+              "text": "\" for a 5-year-old.\"",
+              "kind": "value",
+              "note": "The CONTEXT: who the answer is for."
+            },
+            {
+              "text": "+=",
+              "kind": "operator",
+              "note": "Appends the second text to the first."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the finished prompt."
+            }
+          ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-xt1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "trace_code",
+          "difficulty": 2,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "Building prompts piece by piece shows the anatomy clearly: each addition adds one part. The final string is what the model will read.",
+          "xp": 12,
+          "code": "prompt = \"task\"\nprompt = prompt + \" + context\"\nprint(prompt)",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "prompt": "\"task\""
+              },
+              "explanation": "Line 1 starts the prompt with just the task."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "prompt": "\"task + context\""
+              },
+              "explanation": "Line 2 appends the context, growing the prompt."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "prompt": "\"task + context\""
+              },
+              "explanation": "Line 3 prints the full prompt: task plus context.",
+              "output": "task + context"
+            }
+          ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why check a prompt against the four parts?",
+          "explanation": "Anything you leave out, the model decides for you. The checklist turns silent guesses into conscious choices.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q7-a0",
+              "text": "It shortens every answer"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q7-a1",
+              "text": "Missing parts become the model's guesses"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q7-a2",
+              "text": "It makes the model faster"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q7-a3",
+              "text": "It hides your intent"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Name the four parts of a strong prompt",
+        "Build a prompt piece by piece"
+      ]
+    },
+    {
+      "id": "l02-be-specific",
+      "moduleId": "m1",
+      "title": "Be specific (vague vs clear)",
+      "subtitle": "Specific words, specific answers.",
+      "intro": {
+        "body": "Vague prompts force the model to choose every detail for you, so you get generic results. Specific prompts pin down the details that matter: what exactly, how much, for whom, in what style. Compare 'write about dogs' with 'write three funny sentences about a tiny dog learning to fetch, for a 6-year-old'. The second prompt cannot wander far because you have already made the key decisions. When an answer disappoints, look for the vague words first.",
+        "code": "vague = \"Write about dogs\"\nclear = \"Write three funny sentences\"\nclear += \" about a tiny dog learning\"\nclear += \" to fetch, for a 6-year-old\"\nprint(clear)",
+        "output": "Write three funny sentences about a tiny dog learning to fetch, for a 6-year-old"
+      },
+      "questions": [
+        {
+          "id": "l02-be-specific-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do vague prompts give generic answers?",
+          "explanation": "Details you skip become guesses. Guesses aim at the average case, which is exactly what generic output feels like.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q1-a0",
+              "text": "The model is being lazy"
+            },
+            {
+              "id": "l02-be-specific-q1-a1",
+              "text": "Vague words crash the model"
+            },
+            {
+              "id": "l02-be-specific-q1-a2",
+              "text": "The model prefers short answers"
+            },
+            {
+              "id": "l02-be-specific-q1-a3",
+              "text": "The model must guess all the details"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q1-a1"
+        },
+        {
+          "id": "l02-be-specific-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which prompt is the most specific?",
+          "explanation": "It pins the task (decline an invite), the amount (two sentences), the tone (polite) and the audience (a coworker). Nothing important is left to chance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q2-a0",
+              "text": "Decline something politely"
+            },
+            {
+              "id": "l02-be-specific-q2-a1",
+              "text": "Be nice in an email"
+            },
+            {
+              "id": "l02-be-specific-q2-a2",
+              "text": "Write two polite sentences declining a party invite, for a coworker"
+            },
+            {
+              "id": "l02-be-specific-q2-a3",
+              "text": "Write about parties"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q2-a2"
+        },
+        {
+          "id": "l02-be-specific-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "An answer disappoints you. Where do you look first?",
+          "explanation": "Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q3-a0",
+              "text": "For a longer password"
+            },
+            {
+              "id": "l02-be-specific-q3-a1",
+              "text": "For vague words in your prompt"
+            },
+            {
+              "id": "l02-be-specific-q3-a2",
+              "text": "For a new AI tool"
+            },
+            {
+              "id": "l02-be-specific-q3-a3",
+              "text": "For more emojis to add"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q3-a3"
+        },
+        {
+          "id": "l02-be-specific-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The clear prompt is longer than the vague one, so the comparison vague > clear is False. Good prompts are usually longer because detail takes words.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q4-a0",
+              "text": "False"
+            },
+            {
+              "id": "l02-be-specific-q4-a1",
+              "text": "True"
+            },
+            {
+              "id": "l02-be-specific-q4-a2",
+              "text": "dogs"
+            },
+            {
+              "id": "l02-be-specific-q4-a3",
+              "text": "len"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q4-a0",
+          "code": "vague = \"Write about dogs\"\nclear = \"Write three funny sentences about a dog\"\nprint(len(vague) > len(clear))"
+        },
+        {
+          "id": "l02-be-specific-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to pin down the exact amount.",
+          "explanation": "Exact numbers remove guesswork: three is three. Words like some, a few or many leave the count to the model's mood.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l02-be-specific-q5-a0",
+              "text": "some"
+            },
+            {
+              "id": "l02-be-specific-q5-a1",
+              "text": "a few"
+            },
+            {
+              "id": "l02-be-specific-q5-a2",
+              "text": "many"
+            },
+            {
+              "id": "l02-be-specific-q5-a3",
+              "text": "three"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q5-a1",
+          "code": "clear = \"Write ___ sentences about a tiny dog\""
+        },
+        {
+          "id": "l02-be-specific-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which addition makes the prompt MORE specific?",
+          "explanation": "Specific means narrow and concrete: a tiny dog, learning to fetch. Each narrowing removes a guess the model would otherwise make.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l02-be-specific-q6-a0",
+              "text": "about stuff"
+            },
+            {
+              "id": "l02-be-specific-q6-a1",
+              "text": "about anything really"
+            },
+            {
+              "id": "l02-be-specific-q6-a2",
+              "text": "about a tiny dog learning to fetch"
+            },
+            {
+              "id": "l02-be-specific-q6-a3",
+              "text": "about animals"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q6-a2"
+        },
+        {
+          "id": "l02-be-specific-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order the details you should pin down in a task prompt.",
+          "explanation": "Task first, size second, audience and style third. Together they leave almost nothing for the model to guess.",
+          "xp": 12,
+          "blocks": [
+            "say the exact task",
+            "say how much output",
+            "say for whom and in what style"
+          ]
+        },
+        {
+          "id": "l02-be-specific-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Exact counts and one concrete topic replace guesses with decisions. Rereading the full prompt before sending is the specific-prompt habit.",
+          "xp": 12,
+          "code": "clear = \"Write three funny sentences about a dog\"\nprint(clear)",
+          "tokens": [
+            {
+              "text": "clear",
+              "kind": "variable",
+              "note": "The improved prompt, stored ready to send."
+            },
+            {
+              "text": "\"Write three funny sentences\"",
+              "kind": "value",
+              "note": "The task with an exact amount: three."
+            },
+            {
+              "text": "\" about a dog\"",
+              "kind": "value",
+              "note": "The topic, narrowed to one animal."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the prompt so you can reread it before sending."
+            }
+          ]
+        },
+        {
+          "id": "l02-be-specific-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which vague word should you replace FIRST?",
+          "explanation": "Stuff could mean anything - the widest guess. Exact numbers, days and colors are already specific; stuff is not.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q7-a0",
+              "text": "blue"
+            },
+            {
+              "id": "l02-be-specific-q7-a1",
+              "text": "stuff"
+            },
+            {
+              "id": "l02-be-specific-q7-a2",
+              "text": "three"
+            },
+            {
+              "id": "l02-be-specific-q7-a3",
+              "text": "Monday"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Turn vague prompts into specific ones",
+        "Find the vague words in any prompt"
+      ]
+    },
+    {
+      "id": "l03-context-and-role",
+      "moduleId": "m1",
+      "title": "Give context and a role",
+      "subtitle": "Tell the model who it is and why.",
+      "intro": {
+        "body": "Context answers what is going on; a role answers who the model should be. Tell the model 'you are a friendly math tutor for a 10-year-old' and its word choice, examples and patience all shift. Context does the same for the situation: for a beginner, for a blog, for a test tomorrow. Roles and context are cheap - one sentence each - yet they change answers more than almost any other edit. When output feels off-target, ask: did I say who it is and why it matters?",
+        "code": "prompt = \"You are a friendly math tutor.\"\nprompt += \" Explain fractions for a\"\nprompt += \" 10-year-old using pizza.\"\nprint(prompt)",
+        "output": "You are a friendly math tutor. Explain fractions for a 10-year-old using pizza."
+      },
+      "questions": [
+        {
+          "id": "l03-context-and-role-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does giving a role do?",
+          "explanation": "A role like 'you are a friendly tutor' steers vocabulary, examples and tone. It is a steering sentence, not a login.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q1-a0",
+              "text": "Logs the model into an account"
+            },
+            {
+              "id": "l03-context-and-role-q1-a1",
+              "text": "Changes the model's language settings"
+            },
+            {
+              "id": "l03-context-and-role-q1-a2",
+              "text": "Makes the model answer faster"
+            },
+            {
+              "id": "l03-context-and-role-q1-a3",
+              "text": "Sets who the model should act like"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q1-a1"
+        },
+        {
+          "id": "l03-context-and-role-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence adds CONTEXT?",
+          "explanation": "Context describes the situation around the request. You-are sentences are roles; this-is-for sentences are context.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q2-a0",
+              "text": "You are a pirate captain"
+            },
+            {
+              "id": "l03-context-and-role-q2-a1",
+              "text": "Act like a detective"
+            },
+            {
+              "id": "l03-context-and-role-q2-a2",
+              "text": "This explanation is for a test tomorrow"
+            },
+            {
+              "id": "l03-context-and-role-q2-a3",
+              "text": "You are a math professor"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q2-a2"
+        },
+        {
+          "id": "l03-context-and-role-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do roles change answers so much?",
+          "explanation": "A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q3-a0",
+              "text": "They make the model type faster"
+            },
+            {
+              "id": "l03-context-and-role-q3-a1",
+              "text": "They set the perspective the model writes from"
+            },
+            {
+              "id": "l03-context-and-role-q3-a2",
+              "text": "They unlock hidden settings"
+            },
+            {
+              "id": "l03-context-and-role-q3-a3",
+              "text": "They remove all limits"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q3-a3"
+        },
+        {
+          "id": "l03-context-and-role-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "print shows the exact stored text, period included. The role sentence is short but it already tilts the whole answer toward friendly teaching.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q4-a0",
+              "text": "You are a friendly math tutor."
+            },
+            {
+              "id": "l03-context-and-role-q4-a1",
+              "text": "You are a math tutor."
+            },
+            {
+              "id": "l03-context-and-role-q4-a2",
+              "text": "prompt"
+            },
+            {
+              "id": "l03-context-and-role-q4-a3",
+              "text": "friendly"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q4-a0",
+          "code": "prompt = \"You are a friendly math tutor.\"\nprint(prompt)"
+        },
+        {
+          "id": "l03-context-and-role-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to give the model a role.",
+          "explanation": "Role sentences start with 'you are'. Explain would make it a task, not an identity.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q5-a0",
+              "text": "Explain"
+            },
+            {
+              "id": "l03-context-and-role-q5-a1",
+              "text": "Fractions"
+            },
+            {
+              "id": "l03-context-and-role-q5-a2",
+              "text": "Simply"
+            },
+            {
+              "id": "l03-context-and-role-q5-a3",
+              "text": "You are"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q5-a1",
+          "code": "prompt = \"___ a friendly math tutor.\"\nprompt += \" Explain fractions simply.\""
+        },
+        {
+          "id": "l03-context-and-role-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which prompt pairs a role with context correctly?",
+          "explanation": "One clean role sentence plus one clean context sentence. The fragments and the pile of you-ares fail to say either clearly.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q6-a0",
+              "text": "Be coach for beginner now please"
+            },
+            {
+              "id": "l03-context-and-role-q6-a1",
+              "text": "You are coach. You are beginner. You are context."
+            },
+            {
+              "id": "l03-context-and-role-q6-a2",
+              "text": "You are a coach. The runner is a beginner."
+            },
+            {
+              "id": "l03-context-and-role-q6-a3",
+              "text": "Coach runner beginner."
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q6-a2"
+        },
+        {
+          "id": "l03-context-and-role-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order this prompt from part one to part three.",
+          "explanation": "Role first, context second, task last. The model reads all three, but this order mirrors how people give instructions.",
+          "xp": 12,
+          "blocks": [
+            "You are a friendly tutor",
+            "The student is 10 years old",
+            "Explain fractions using pizza"
+          ]
+        },
+        {
+          "id": "l03-context-and-role-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "One string holds the role, the other holds the context, and += combines them. Two sentences, two different jobs.",
+          "xp": 12,
+          "code": "prompt = \"You are a friendly math tutor.\"\nprompt += \" The student is 10.\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "\"You are a friendly math tutor.\"",
+              "kind": "value",
+              "note": "The ROLE sentence."
+            },
+            {
+              "text": "\" The student is 10.\"",
+              "kind": "value",
+              "note": "The CONTEXT sentence."
+            },
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Both sentences joined, ready to send."
+            },
+            {
+              "text": "+=",
+              "kind": "operator",
+              "note": "Attaches the context to the role."
+            }
+          ]
+        },
+        {
+          "id": "l03-context-and-role-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The output uses words too advanced for the reader. What was missing?",
+          "explanation": "Reading level is context. Without it, the model aims at nobody in particular - and adults or children both land in the middle.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q7-a0",
+              "text": "Punctuation"
+            },
+            {
+              "id": "l03-context-and-role-q7-a1",
+              "text": "Context about who the reader is"
+            },
+            {
+              "id": "l03-context-and-role-q7-a2",
+              "text": "The task"
+            },
+            {
+              "id": "l03-context-and-role-q7-a3",
+              "text": "A format"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Add roles and context to prompts",
+        "Tell role sentences and context sentences apart"
+      ]
+    },
+    {
+      "id": "l04-ask-for-a-format",
+      "moduleId": "m1",
+      "title": "Ask for a format",
+      "subtitle": "Shape the answer before it arrives.",
+      "intro": {
+        "body": "Left alone, a model picks its own layout: maybe a wall of text when you needed a table. Asking for a format fixes that. Useful formats include numbered lists, bullet lists, tables, one paragraph, key-value pairs, or a fixed template like 'Name: ... Price: ...'. Formats also make answers easier to check: a three-item list either has three items or it does not. When you will paste the answer somewhere else, choosing the format up front saves the most time.",
+        "code": "prompt = \"Give 3 smoothie ideas.\"\nprompt += \" Answer as: Name - Fruit - One benefit.\"\nprint(prompt)",
+        "output": "Give 3 smoothie ideas. Answer as: Name - Fruit - One benefit."
+      },
+      "questions": [
+        {
+          "id": "l04-ask-for-a-format-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why ask for a specific format?",
+          "explanation": "A requested format pins the shape of the answer: list, table, paragraph or template. Predictable shapes save you reformatting time.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q1-a0",
+              "text": "It makes the model smarter"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a1",
+              "text": "It hides the task"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a2",
+              "text": "It deletes the context"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a3",
+              "text": "It makes answers predictable and easy to use"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q1-a1"
+        },
+        {
+          "id": "l04-ask-for-a-format-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which prompt requests a format?",
+          "explanation": "Tables, lists, templates and lengths are formats. Nice, about fruit and whenever describe tone, topic and timing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q2-a0",
+              "text": "Answer about fruit"
+            },
+            {
+              "id": "l04-ask-for-a-format-q2-a1",
+              "text": "Answer whenever you like"
+            },
+            {
+              "id": "l04-ask-for-a-format-q2-a2",
+              "text": "Answer as a table with 3 rows"
+            },
+            {
+              "id": "l04-ask-for-a-format-q2-a3",
+              "text": "Answer nicely"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q2-a2"
+        },
+        {
+          "id": "l04-ask-for-a-format-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How do formats help you CHECK an answer?",
+          "explanation": "If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q3-a0",
+              "text": "They do not help at all"
+            },
+            {
+              "id": "l04-ask-for-a-format-q3-a1",
+              "text": "A promised shape is easy to verify"
+            },
+            {
+              "id": "l04-ask-for-a-format-q3-a2",
+              "text": "Formats hide mistakes"
+            },
+            {
+              "id": "l04-ask-for-a-format-q3-a3",
+              "text": "Checks only work on paragraphs"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q3-a3"
+        },
+        {
+          "id": "l04-ask-for-a-format-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The += joined both sentences, so print shows the complete prompt: task plus requested template. The model now knows the shape before it starts.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q4-a0",
+              "text": "The full two-sentence prompt"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-a1",
+              "text": "Give 3 smoothie ideas. only"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-a2",
+              "text": "Answer as: Name - Fruit - One benefit. only"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-a3",
+              "text": "prompt"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q4-a0",
+          "code": "prompt = \"Give 3 smoothie ideas.\"\nprompt += \" Answer as: Name - Fruit - One benefit.\"\nprint(prompt)"
+        },
+        {
+          "id": "l04-ask-for-a-format-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to request a tabular format.",
+          "explanation": "A table with rows is the tabular format. Story, paragraph and song are shapes too, but not the one that organizes data into rows.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q5-a0",
+              "text": "story"
+            },
+            {
+              "id": "l04-ask-for-a-format-q5-a1",
+              "text": "paragraph"
+            },
+            {
+              "id": "l04-ask-for-a-format-q5-a2",
+              "text": "song"
+            },
+            {
+              "id": "l04-ask-for-a-format-q5-a3",
+              "text": "table"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q5-a1",
+          "code": "prompt = \"Give 3 smoothie ideas.\"\nprompt += \" Answer as a ___ with 3 rows.\""
+        },
+        {
+          "id": "l04-ask-for-a-format-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which template line is easiest to check for completeness?",
+          "explanation": "Fixed labels create fixed slots. Empty or missing slots jump out, so the template doubles as a checklist.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q6-a0",
+              "text": "Surprise me"
+            },
+            {
+              "id": "l04-ask-for-a-format-q6-a1",
+              "text": "Write freely about inventory"
+            },
+            {
+              "id": "l04-ask-for-a-format-q6-a2",
+              "text": "Name: ... Price: ... Stock: ..."
+            },
+            {
+              "id": "l04-ask-for-a-format-q6-a3",
+              "text": "Tell me stuff about products"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q6-a2"
+        },
+        {
+          "id": "l04-ask-for-a-format-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order a format-first prompt.",
+          "explanation": "Task, then format, then a quick count of the promised slots. Three steps turn a wish into a verifiable request.",
+          "xp": 12,
+          "blocks": [
+            "state the task",
+            "state the exact format",
+            "send and count the slots"
+          ]
+        },
+        {
+          "id": "l04-ask-for-a-format-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "The first sentence is the task, the second is the format. Numbered lists are the simplest format request - and the easiest to verify.",
+          "xp": 12,
+          "code": "prompt = \"Give 3 tips. Number them 1 to 3.\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "\"Give 3 tips.\"",
+              "kind": "value",
+              "note": "The TASK with an exact count."
+            },
+            {
+              "text": "\" Number them 1 to 3.\"",
+              "kind": "value",
+              "note": "The FORMAT: a numbered list."
+            },
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Holds the finished prompt."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Displays it for a final read-through."
+            }
+          ]
+        },
+        {
+          "id": "l04-ask-for-a-format-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You need the answer pasted into a spreadsheet. Which format fits best?",
+          "explanation": "Spreadsheets need row-shaped data. Asking for clear rows up front beats untangling a story later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q7-a0",
+              "text": "Whatever the model prefers"
+            },
+            {
+              "id": "l04-ask-for-a-format-q7-a1",
+              "text": "Rows of values separated clearly"
+            },
+            {
+              "id": "l04-ask-for-a-format-q7-a2",
+              "text": "One long flowing story"
+            },
+            {
+              "id": "l04-ask-for-a-format-q7-a3",
+              "text": "A poem about the data"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Request output formats on purpose",
+        "Use formats to verify answers quickly"
+      ]
+    },
+    {
+      "id": "l05-show-examples",
+      "moduleId": "m1",
+      "title": "Show examples",
+      "subtitle": "One good sample beats a page of rules.",
+      "intro": {
+        "body": "The fastest way to show a model what you want is to show it an example - sometimes called few-shot prompting. Give one or two pairs of input and the output you would love, and the model copies the pattern: the style, the length, even the format. Examples beat descriptions because they remove ambiguity entirely. Two or three examples are usually enough; pick ones that show the tricky cases, like how to handle an empty field, and the model will follow.",
+        "code": "prompt = \"Rewrite reviews to be polite.\"\nprompt += \" Example: too slow -> could be quicker\"\nprompt += \" Example: boring -> not very exciting\"\nprint(prompt)",
+        "output": "Rewrite reviews to be polite. Example: too slow -> could be quicker Example: boring -> not very exciting"
+      },
+      "questions": [
+        {
+          "id": "l05-show-examples-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is showing examples to a model called?",
+          "explanation": "Handing a few worked examples inside the prompt is few-shot prompting. It steers the model without any retraining.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q1-a0",
+              "text": "Full retraining"
+            },
+            {
+              "id": "l05-show-examples-q1-a1",
+              "text": "Fine-tuning the weights"
+            },
+            {
+              "id": "l05-show-examples-q1-a2",
+              "text": "Uploading a dataset"
+            },
+            {
+              "id": "l05-show-examples-q1-a3",
+              "text": "Few-shot prompting"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q1-a1"
+        },
+        {
+          "id": "l05-show-examples-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do examples often beat descriptions?",
+          "explanation": "Words like polite mean slightly different things to everyone. A worked example pins down exactly what you mean, no interpretation needed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q2-a0",
+              "text": "Descriptions are forbidden"
+            },
+            {
+              "id": "l05-show-examples-q2-a1",
+              "text": "Examples train the model permanently"
+            },
+            {
+              "id": "l05-show-examples-q2-a2",
+              "text": "They remove ambiguity completely"
+            },
+            {
+              "id": "l05-show-examples-q2-a3",
+              "text": "They are always shorter"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q2-a2"
+        },
+        {
+          "id": "l05-show-examples-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How many examples are usually enough?",
+          "explanation": "A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q3-a0",
+              "text": "None - examples are useless"
+            },
+            {
+              "id": "l05-show-examples-q3-a1",
+              "text": "Two or three good ones"
+            },
+            {
+              "id": "l05-show-examples-q3-a2",
+              "text": "Every example you can find"
+            },
+            {
+              "id": "l05-show-examples-q3-a3",
+              "text": "Exactly one hundred"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q3-a3"
+        },
+        {
+          "id": "l05-show-examples-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "+= joins the task and the example into one prompt. The model now sees exactly what polite means through the rewrite you showed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q4-a0",
+              "text": "Both sentences joined"
+            },
+            {
+              "id": "l05-show-examples-q4-a1",
+              "text": "Rewrite reviews to be polite. only"
+            },
+            {
+              "id": "l05-show-examples-q4-a2",
+              "text": "The example only"
+            },
+            {
+              "id": "l05-show-examples-q4-a3",
+              "text": "too slow"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q4-a0",
+          "code": "prompt = \"Rewrite reviews to be polite.\"\nprompt += \" Example: too slow -> could be quicker\"\nprint(prompt)"
+        },
+        {
+          "id": "l05-show-examples-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to match the polite style of the first example.",
+          "explanation": "The second example should stay polite and mild, like the first. Shouting or harsh words would teach the opposite pattern.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l05-show-examples-q5-a0",
+              "text": "boring"
+            },
+            {
+              "id": "l05-show-examples-q5-a1",
+              "text": "BORING!!!"
+            },
+            {
+              "id": "l05-show-examples-q5-a2",
+              "text": "delete it"
+            },
+            {
+              "id": "l05-show-examples-q5-a3",
+              "text": "not very exciting"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q5-a1",
+          "code": "prompt = \"Example: too slow -> could be quicker\"\nprompt += \" Example: boring -> ___\""
+        },
+        {
+          "id": "l05-show-examples-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which example pair best teaches a STRICT format?",
+          "explanation": "The first pair shows input turning into the exact template with labels. That is what teaches a strict format - the shape is visible in the example itself.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l05-show-examples-q6-a0",
+              "text": "7 -> seven years old maybe"
+            },
+            {
+              "id": "l05-show-examples-q6-a1",
+              "text": "Mika 7 -> Mika and also 7"
+            },
+            {
+              "id": "l05-show-examples-q6-a2",
+              "text": "Mika, 7 -> Name: Mika Age: 7"
+            },
+            {
+              "id": "l05-show-examples-q6-a3",
+              "text": "Mika -> a nice person"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q6-a2"
+        },
+        {
+          "id": "l05-show-examples-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order the few-shot prompt recipe.",
+          "explanation": "Task, then a clean example, then one that covers the tricky case. The model copies patterns it can see, so end with your strongest sample.",
+          "xp": 12,
+          "blocks": [
+            "state the task",
+            "show one input-output example",
+            "show a second example with a tricky case"
+          ]
+        },
+        {
+          "id": "l05-show-examples-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Input on the left, wanted output on the right, arrow between. That tiny line teaches style better than a paragraph describing it.",
+          "xp": 12,
+          "code": "prompt = \"Example: too slow -> could be quicker\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Holds the example you are showing the model."
+            },
+            {
+              "text": "too slow",
+              "kind": "value",
+              "note": "The INPUT side of your example pair."
+            },
+            {
+              "text": "could be quicker",
+              "kind": "value",
+              "note": "The OUTPUT you want copied."
+            },
+            {
+              "text": "->",
+              "kind": "syntax",
+              "note": "The arrow marking what turns into what."
+            }
+          ]
+        },
+        {
+          "id": "l05-show-examples-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your examples show polite rewrites but the model answers rudely. What should you check?",
+          "explanation": "The model copies what it sees. If output misses the mark, reread your examples first - they are the strongest signal in the prompt.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q7-a0",
+              "text": "Your keyboard layout"
+            },
+            {
+              "id": "l05-show-examples-q7-a1",
+              "text": "Whether the examples really show the style you want"
+            },
+            {
+              "id": "l05-show-examples-q7-a2",
+              "text": "The model's battery level"
+            },
+            {
+              "id": "l05-show-examples-q7-a3",
+              "text": "The screen width"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Add example pairs to prompts",
+        "Pick examples that cover tricky cases"
+      ]
+    },
+    {
+      "id": "l06-step-by-step-thinking",
+      "moduleId": "m2",
+      "title": "Ask for step-by-step thinking",
+      "subtitle": "Reasoning you can check.",
+      "intro": {
+        "body": "For problems with several steps - math, planning, sorting facts - ask the model to think step by step. Written reasoning changes the answer in two ways: the model works through the parts in order instead of jumping to a guess, and you get checkpoints to verify. If step two is wrong, you can point at it and ask for a fix right there. Step-by-step answers are longer, so use them when correctness matters more than speed. For simple one-line questions, skip it.",
+        "code": "prompt = \"A pen costs 2 coins.\"\nprompt += \" 3 pens and 1 book at 5 coins?\"\nprompt += \" Think step by step.\"\nprint(prompt)",
+        "output": "A pen costs 2 coins. 3 pens and 1 book at 5 coins? Think step by step."
+      },
+      "questions": [
+        {
+          "id": "l06-step-by-step-thinking-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does 'think step by step' change?",
+          "explanation": "The request turns a direct guess into visible steps: read, compute, conclude. Each step becomes something you can verify.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q1-a0",
+              "text": "The model answers twice as fast"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a1",
+              "text": "The model skips the question"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a2",
+              "text": "The model becomes a calculator"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a3",
+              "text": "The model writes out its reasoning in order"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q1-a1"
+        },
+        {
+          "id": "l06-step-by-step-thinking-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "When is step-by-step reasoning worth it?",
+          "explanation": "Multi-step problems benefit most: the written path exposes mistakes. Simple questions do not need it - the answer is one step anyway.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q2-a0",
+              "text": "Only for greetings"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q2-a1",
+              "text": "Only for pictures"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q2-a2",
+              "text": "When correctness matters more than speed"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q2-a3",
+              "text": "Never, it wastes words"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q2-a2"
+        },
+        {
+          "id": "l06-step-by-step-thinking-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Step 2 of a step-by-step answer is wrong. What do you do?",
+          "explanation": "Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q3-a0",
+              "text": "Start a completely different task"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q3-a1",
+              "text": "Point at step 2 and ask for a fix there"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q3-a2",
+              "text": "Accept the whole answer"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q3-a3",
+              "text": "Delete the conversation"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q3-a3"
+        },
+        {
+          "id": "l06-step-by-step-thinking-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "+= builds the prompt piece by piece: the setup, the question, the reasoning request. The model sees all three before answering.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q4-a0",
+              "text": "All three sentences joined"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-a1",
+              "text": "Only the first sentence"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-a2",
+              "text": "Only the last sentence"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-a3",
+              "text": "prompt"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q4-a0",
+          "code": "prompt = \"A pen costs 2 coins.\"\nprompt += \" 3 pens and 1 book at 5 coins?\"\nprompt += \" Think step by step.\"\nprint(prompt)"
+        },
+        {
+          "id": "l06-step-by-step-thinking-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to complete the standard phrase.",
+          "explanation": "The phrase is 'think step by step'. It is the most reliable way to ask for visible reasoning.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q5-a0",
+              "text": "foot"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q5-a1",
+              "text": "mile"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q5-a2",
+              "text": "day"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q5-a3",
+              "text": "step"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q5-a1",
+          "code": "prompt = \"Solve the puzzle.\"\nprompt += \" Think ___ by step.\""
+        },
+        {
+          "id": "l06-step-by-step-thinking-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which prompt asks for checkable reasoning?",
+          "explanation": "Listing steps before the final answer gives you the full path to audit. The other options all hide the reasoning.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q6-a0",
+              "text": "Be brief"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q6-a1",
+              "text": "Skip the details and guess"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q6-a2",
+              "text": "List each step before your final answer"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q6-a3",
+              "text": "Answer instantly"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q6-a2"
+        },
+        {
+          "id": "l06-step-by-step-thinking-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order a step-by-step request.",
+          "explanation": "Clear problem, visible steps, then verify as you read. Checking while reading is what makes the reasoning valuable.",
+          "xp": 12,
+          "blocks": [
+            "state the problem clearly",
+            "ask for steps before the answer",
+            "check each step you read"
+          ]
+        },
+        {
+          "id": "l06-step-by-step-thinking-xt1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "trace_code",
+          "difficulty": 2,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "The program shows its work exactly like a good model should: pens first, book second, answer last. You could verify each line as it ran.",
+          "xp": 12,
+          "code": "total = 0\ntotal = total + 6\ntotal = total + 5\nprint(total)",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "total": "0"
+              },
+              "explanation": "Line 1 starts the total at 0."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "total": "6"
+              },
+              "explanation": "Line 2 adds the pens: 3 pens at 2 coins cost 6."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "total": "11"
+              },
+              "explanation": "Line 3 adds the book: 6 + 5 is 11."
+            },
+            {
+              "line": 4,
+              "variables": {
+                "total": "11"
+              },
+              "explanation": "Line 4 prints 11 - the final answer after visible steps.",
+              "output": "11"
+            }
+          ]
+        },
+        {
+          "id": "l06-step-by-step-thinking-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The model jumps straight to 11 with no steps. What went wrong?",
+          "explanation": "Without the step-by-step request, the model defaults to a direct answer. Ask for the path when you want to check the work.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q7-a0",
+              "text": "Coins were not real"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q7-a1",
+              "text": "The prompt never asked for steps"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q7-a2",
+              "text": "The answer is certainly wrong"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q7-a3",
+              "text": "The model forgot arithmetic"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Ask for checkable reasoning",
+        "Verify step-by-step answers"
+      ]
+    },
+    {
+      "id": "l07-iterate-and-refine",
+      "moduleId": "m2",
+      "title": "Iterate and refine",
+      "subtitle": "First drafts are starting points.",
+      "intro": {
+        "body": "Professionals rarely accept the first answer. They iterate: read the result, name what is off, and refine the prompt. The trick is to be specific about the gap - make it shorter, keep the table format, change the tone - instead of starting a totally new request each time. Each round should move one lever: length, detail, style, format. Two or three focused rounds usually beat one giant prompt, and they teach you which wording actually steers the model.",
+        "code": "prompt = \"Summarize this article.\"\n# Round 2: refine, do not restart\nprompt += \" Make it 2 sentences.\"\nprompt += \" Keep the key numbers.\"\nprint(prompt)",
+        "output": "Summarize this article. Make it 2 sentences. Keep the key numbers."
+      },
+      "questions": [
+        {
+          "id": "l07-iterate-and-refine-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does iterating on a prompt mean?",
+          "explanation": "Iteration is the loop: read the result, name the gap, refine. Each round nudges the answer closer to what you need.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q1-a0",
+              "text": "Typing it once perfectly"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a1",
+              "text": "Restarting the app each time"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a2",
+              "text": "Deleting your first attempt forever"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a3",
+              "text": "Refining it round by round based on results"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q1-a1"
+        },
+        {
+          "id": "l07-iterate-and-refine-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which refinement is most focused?",
+          "explanation": "A focused refinement names exactly one or two changes. Vague pushes like 'do better' give the model nothing to aim at.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q2-a0",
+              "text": "Try again"
+            },
+            {
+              "id": "l07-iterate-and-refine-q2-a1",
+              "text": "Write something completely different"
+            },
+            {
+              "id": "l07-iterate-and-refine-q2-a2",
+              "text": "Make it 2 sentences and keep the numbers"
+            },
+            {
+              "id": "l07-iterate-and-refine-q2-a3",
+              "text": "Do better"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q2-a2"
+        },
+        {
+          "id": "l07-iterate-and-refine-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why change one lever at a time?",
+          "explanation": "One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q3-a0",
+              "text": "Levers are a hardware thing"
+            },
+            {
+              "id": "l07-iterate-and-refine-q3-a1",
+              "text": "You learn which wording causes which change"
+            },
+            {
+              "id": "l07-iterate-and-refine-q3-a2",
+              "text": "It is faster to type"
+            },
+            {
+              "id": "l07-iterate-and-refine-q3-a3",
+              "text": "Models refuse big changes"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q3-a3"
+        },
+        {
+          "id": "l07-iterate-and-refine-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The refined prompt is the original task plus the focused fix. Sending the whole string keeps the task and the new constraint together.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q4-a0",
+              "text": "Summarize this article. Make it 2 sentences."
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-a1",
+              "text": "Summarize this article."
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-a2",
+              "text": "Make it 2 sentences."
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-a3",
+              "text": "prompt"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q4-a0",
+          "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences.\"\nprint(prompt)"
+        },
+        {
+          "id": "l07-iterate-and-refine-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank so the numbers survive the summary.",
+          "explanation": "Keep preserves the numbers; the other words would remove or question them. Naming exactly what to preserve is the refinement habit.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q5-a0",
+              "text": "delete"
+            },
+            {
+              "id": "l07-iterate-and-refine-q5-a1",
+              "text": "hide"
+            },
+            {
+              "id": "l07-iterate-and-refine-q5-a2",
+              "text": "doubt"
+            },
+            {
+              "id": "l07-iterate-and-refine-q5-a3",
+              "text": "keep"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q5-a1",
+          "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences\"\nprompt += \" and ___ the key numbers.\""
+        },
+        {
+          "id": "l07-iterate-and-refine-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which line ADDS a refinement to an existing prompt?",
+          "explanation": "+= appends text to the existing prompt. Double equals compares, the reversed form is invalid, and -= does not exist for strings.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q6-a0",
+              "text": "\" Make it shorter.\" = prompt"
+            },
+            {
+              "id": "l07-iterate-and-refine-q6-a1",
+              "text": "prompt -= \" Make it shorter.\""
+            },
+            {
+              "id": "l07-iterate-and-refine-q6-a2",
+              "text": "prompt += \" Make it shorter.\""
+            },
+            {
+              "id": "l07-iterate-and-refine-q6-a3",
+              "text": "prompt == \" Make it shorter.\""
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q6-a2"
+        },
+        {
+          "id": "l07-iterate-and-refine-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order one iteration round.",
+          "explanation": "Read, name, refine. Small honest rounds beat one giant wish - and each round teaches you what works.",
+          "xp": 12,
+          "blocks": [
+            "read the current result",
+            "name the one thing that is off",
+            "send a prompt refined for that gap"
+          ]
+        },
+        {
+          "id": "l07-iterate-and-refine-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "The refinement is appended, not substituted - the task stays and the fix joins it. That is why += is the iterate operator.",
+          "xp": 12,
+          "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences.\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "The prompt so far, growing each round."
+            },
+            {
+              "text": "\"Summarize this article.\"",
+              "kind": "value",
+              "note": "Round 1: the original task."
+            },
+            {
+              "text": "\" Make it 2 sentences.\"",
+              "kind": "value",
+              "note": "Round 2: a focused refinement."
+            },
+            {
+              "text": "+=",
+              "kind": "operator",
+              "note": "Appends the refinement instead of replacing the task."
+            }
+          ]
+        },
+        {
+          "id": "l07-iterate-and-refine-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Round 3 still misses the tone. What is the best next prompt?",
+          "explanation": "One lever, named: tone. Keeping the facts and format stable while changing only the style shows the model exactly what to adjust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q7-a0",
+              "text": "Ask for 10 more pages"
+            },
+            {
+              "id": "l07-iterate-and-refine-q7-a1",
+              "text": "Rewrite it in a playful tone, same facts"
+            },
+            {
+              "id": "l07-iterate-and-refine-q7-a2",
+              "text": "Rewrite everything from scratch"
+            },
+            {
+              "id": "l07-iterate-and-refine-q7-a3",
+              "text": "Ignore tone and ship it"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Refine prompts round by round",
+        "Change one lever at a time"
+      ]
+    },
+    {
+      "id": "l08-constraints-and-tone",
+      "moduleId": "m2",
+      "title": "Constraints and tone",
+      "subtitle": "Guardrails make answers reliable.",
+      "intro": {
+        "body": "Constraints are the rules an answer must obey: no more than 50 words, no technical jargon, keep the numbers exact. Tone is how it should sound: playful, formal, encouraging. Together they act like guardrails - the model still writes freely, but inside a fence you set. State constraints positively when you can ('use plain words' beats 'do not use jargon'), keep the tone consistent with the audience, and remember that constraints also make checking easy: either the answer fits the fence or it does not.",
+        "code": "prompt = \"Explain clouds to a 5-year-old.\"\nprompt += \" Max 40 words.\"\nprompt += \" Tone: playful, no scary words.\"\nprint(prompt)",
+        "output": "Explain clouds to a 5-year-old. Max 40 words. Tone: playful, no scary words."
+      },
+      "questions": [
+        {
+          "id": "l08-constraints-and-tone-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a constraint in a prompt?",
+          "explanation": "Constraints fence the answer: length limits, banned jargon, required facts. They narrow freedom on purpose.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q1-a0",
+              "text": "A kind of error"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a1",
+              "text": "The model's mood"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a2",
+              "text": "The speed of the answer"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a3",
+              "text": "A rule the answer must obey"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q1-a1"
+        },
+        {
+          "id": "l08-constraints-and-tone-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is a TONE instruction?",
+          "explanation": "Tone is the emotional flavor: friendly, formal, playful. Word counts are constraints and tables are formats.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q2-a0",
+              "text": "Answer as a table"
+            },
+            {
+              "id": "l08-constraints-and-tone-q2-a1",
+              "text": "Skip the introduction"
+            },
+            {
+              "id": "l08-constraints-and-tone-q2-a2",
+              "text": "Sound encouraging and friendly"
+            },
+            {
+              "id": "l08-constraints-and-tone-q2-a3",
+              "text": "Use exactly 40 words"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q2-a2"
+        },
+        {
+          "id": "l08-constraints-and-tone-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do constraints make checking easier?",
+          "explanation": "Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q3-a0",
+              "text": "They hide the format"
+            },
+            {
+              "id": "l08-constraints-and-tone-q3-a1",
+              "text": "A broken rule is easy to spot"
+            },
+            {
+              "id": "l08-constraints-and-tone-q3-a2",
+              "text": "They remove the answer"
+            },
+            {
+              "id": "l08-constraints-and-tone-q3-a3",
+              "text": "They make answers longer"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q3-a3"
+        },
+        {
+          "id": "l08-constraints-and-tone-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The task and its constraint arrive together. The model now knows both what to do and the fence to stay inside.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q4-a0",
+              "text": "Both sentences joined"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-a1",
+              "text": "Explain clouds to a 5-year-old. only"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-a2",
+              "text": "Max 40 words. only"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-a3",
+              "text": "40"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q4-a0",
+          "code": "prompt = \"Explain clouds to a 5-year-old.\"\nprompt += \" Max 40 words.\"\nprint(prompt)"
+        },
+        {
+          "id": "l08-constraints-and-tone-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to set a length constraint.",
+          "explanation": "Constraints need exact numbers. Some or many would leave the length to another guess.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q5-a0",
+              "text": "some"
+            },
+            {
+              "id": "l08-constraints-and-tone-q5-a1",
+              "text": "many"
+            },
+            {
+              "id": "l08-constraints-and-tone-q5-a2",
+              "text": "xyz"
+            },
+            {
+              "id": "l08-constraints-and-tone-q5-a3",
+              "text": "40"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q5-a1",
+          "code": "prompt = \"Explain clouds.\"\nprompt += \" Max ___ words.\""
+        },
+        {
+          "id": "l08-constraints-and-tone-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which constraint is phrased most positively?",
+          "explanation": "Say what you DO want: plain everyday words. Positive rules are easier to follow than a list of don'ts.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q6-a0",
+              "text": "Never be boring"
+            },
+            {
+              "id": "l08-constraints-and-tone-q6-a1",
+              "text": "Avoid all mistakes"
+            },
+            {
+              "id": "l08-constraints-and-tone-q6-a2",
+              "text": "Use plain, everyday words"
+            },
+            {
+              "id": "l08-constraints-and-tone-q6-a3",
+              "text": "Do not use jargon ever"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q6-a2"
+        },
+        {
+          "id": "l08-constraints-and-tone-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order the guardrail prompt.",
+          "explanation": "Task, fence, flavor. Constraints limit the shape, tone sets the voice - in that order they read naturally.",
+          "xp": 12,
+          "blocks": [
+            "state the task",
+            "set the constraints",
+            "set the tone"
+          ]
+        },
+        {
+          "id": "l08-constraints-and-tone-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "One sentence is a measurable rule, the other is a voice choice. Both are guardrails, and both are checkable afterwards.",
+          "xp": 12,
+          "code": "prompt = \"Max 40 words. Tone: playful.\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "\"Max 40 words.\"",
+              "kind": "value",
+              "note": "A CONSTRAINT: a countable limit."
+            },
+            {
+              "text": "\" Tone: playful.\"",
+              "kind": "value",
+              "note": "A TONE choice for the voice."
+            },
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Holds both guardrails, ready to send."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "A final read-through before sending."
+            }
+          ]
+        },
+        {
+          "id": "l08-constraints-and-tone-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A playful tone for a hospital notice feels wrong. What was mis-set?",
+          "explanation": "Tone must fit the audience and situation. Serious contexts need steadier voices - a tone mismatch is a prompt problem, not a model failure.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q7-a0",
+              "text": "The temperature"
+            },
+            {
+              "id": "l08-constraints-and-tone-q7-a1",
+              "text": "The tone did not match the audience"
+            },
+            {
+              "id": "l08-constraints-and-tone-q7-a2",
+              "text": "The word count"
+            },
+            {
+              "id": "l08-constraints-and-tone-q7-a3",
+              "text": "The format"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Set constraints and tone on purpose",
+        "Check answers against the guardrails"
+      ]
+    },
+    {
+      "id": "l09-fix-a-broken-prompt",
+      "moduleId": "m2",
+      "title": "Fix a broken prompt",
+      "subtitle": "Diagnose the gap, then repair.",
+      "intro": {
+        "body": "Broken prompts fail in predictable ways. Too vague: the answer is generic - fix by adding specifics. No context: the answer misses the audience - fix by adding who and why. No format: the answer is a shapeless wall - fix by requesting a shape. Conflicting rules: 'make it short AND cover everything' - fix by dropping the impossible half. Read the bad answer like a symptom, match it to the disease, and apply the one-line cure. Diagnosis first, edit second.",
+        "code": "# Broken: \"Write about space\"\n# Symptom: generic wall of text\nfixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, one line each.\"\nprint(fixed)",
+        "output": "Write 3 fun facts about Mars for kids, one line each."
+      },
+      "questions": [
+        {
+          "id": "l09-fix-a-broken-prompt-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A prompt gives a generic wall of text. What is the likely gap?",
+          "explanation": "Generic walls come from vague tasks with no requested shape. Add specifics and a format - the two cures for the wall.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q1-a0",
+              "text": "Too many numbers"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q1-a1",
+              "text": "Too polite"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q1-a2",
+              "text": "Too short a password"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q1-a3",
+              "text": "No specifics and no format"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q1-a1"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The prompt says make it short but cover everything. What is broken?",
+          "explanation": "Short AND everything is impossible together. Drop the impossible half or prioritize: pick the top 3 points in 2 sentences.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q2-a0",
+              "text": "Too much context"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q2-a1",
+              "text": "A bad font"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q2-a2",
+              "text": "Conflicting rules"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q2-a3",
+              "text": "Missing tone"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q2-a2"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The answer is accurate but written for experts, and your reader is 8. What is missing?",
+          "explanation": "Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q3-a0",
+              "text": "A longer password"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q3-a1",
+              "text": "Context about the audience"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q3-a2",
+              "text": "A stricter format"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q3-a3",
+              "text": "More constraints"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q3-a3"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The two pieces join into one prompt: task with a count, context, and a format. Compare it to the broken version to see every gap that got filled.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q4-a0",
+              "text": "Write 3 fun facts about Mars for kids, one line each."
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-a1",
+              "text": "Write 3 fun facts about Mars"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-a2",
+              "text": "for kids, one line each."
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-a3",
+              "text": "fixed"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q4-a0",
+          "code": "fixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, one line each.\"\nprint(fixed)"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to add the format part.",
+          "explanation": "One line each is a real format: countable and checkable. The other words set speed, volume or nothing at all.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q5-a0",
+              "text": "fast."
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q5-a1",
+              "text": "loud."
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q5-a2",
+              "text": "more."
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q5-a3",
+              "text": "one line each."
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q5-a1",
+          "code": "fixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, ___\""
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which fix targets a MISSING FORMAT?",
+          "explanation": "A format fix names the shape: numbered list of 3. Better, accurate and real facts target quality, not shape.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q6-a0",
+              "text": "Be more accurate"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q6-a1",
+              "text": "Use real facts"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q6-a2",
+              "text": "Answer as a numbered list of 3"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q6-a3",
+              "text": "Explain it better"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q6-a2"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order the repair workflow.",
+          "explanation": "Symptom, diagnosis, one-line cure. Editing without diagnosing is guessing - and guessing is what broke the prompt.",
+          "xp": 12,
+          "blocks": [
+            "read the bad answer",
+            "match the symptom to a missing part",
+            "add that one part to the prompt"
+          ]
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-xu1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Mars narrows space, 3 pins the count, for kids adds the audience. Each change fills exactly one diagnosed gap.",
+          "xp": 12,
+          "code": "broken = \"Write about space\"\nfixed = \"Write 3 fun facts about Mars for kids\"\nprint(fixed)",
+          "tokens": [
+            {
+              "text": "broken",
+              "kind": "variable",
+              "note": "The vague original, kept for comparison."
+            },
+            {
+              "text": "\"Write about space\"",
+              "kind": "value",
+              "note": "The symptom source: no count, no topic, no audience."
+            },
+            {
+              "text": "fixed",
+              "kind": "variable",
+              "note": "The repaired prompt."
+            },
+            {
+              "text": "\"Write 3 fun facts about Mars for kids\"",
+              "kind": "value",
+              "note": "Narrowed topic, exact count, named audience."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the repair so you can check each gap."
+            }
+          ]
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which change belongs to diagnosing, not editing?",
+          "explanation": "Diagnosis reads before it writes. Adding rules, deleting or random rewording are edits - possibly useful, but not diagnosis.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q7-a0",
+              "text": "Randomly rewording everything"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q7-a1",
+              "text": "Asking what the answer is missing"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q7-a2",
+              "text": "Adding ten new rules"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q7-a3",
+              "text": "Deleting the task"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Diagnose common prompt failures",
+        "Repair a prompt with one targeted edit"
+      ]
+    },
+    {
+      "id": "l10-capstone-prompt-checklist",
+      "moduleId": "m2",
+      "title": "Capstone: build a prompt checklist",
+      "subtitle": "Your personal quality gate.",
+      "intro": {
+        "body": "Everything you learned collapses into one habit: before sending any important prompt, run your checklist. Does it state the task exactly? Does it carry context - who, what for? Is the format requested? Is the tone chosen, are constraints set? For tricky tasks, did I ask for step-by-step thinking and show an example? Five checks, thirty seconds, dramatically better answers. Write your own version, keep it next to your notes, and upgrade it every time an answer surprises you.",
+        "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.append(\"example\")\nprint(len(checklist))",
+        "output": "5"
+      },
+      "questions": [
+        {
+          "id": "l10-capstone-prompt-checklist-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the point of a prompt checklist?",
+          "explanation": "The checklist is thirty seconds of review: five checks that catch the classic gaps before they become bad answers.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q1-a0",
+              "text": "A way to make prompts longer"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q1-a1",
+              "text": "A replacement for the model"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q1-a2",
+              "text": "A list of favorite apps"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q1-a3",
+              "text": "A quick quality gate before sending"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q1-a1"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which check is MISSING from this list: task, format, tone, example?",
+          "explanation": "Task, context, format and tone are the four anatomy parts; examples help on tricky tasks. Context is the missing one here.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q2-a0",
+              "text": "Speed"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q2-a1",
+              "text": "Password"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q2-a2",
+              "text": "Context"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q2-a3",
+              "text": "Color"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q2-a2"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "When should you upgrade your checklist?",
+          "explanation": "Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q3-a0",
+              "text": "After every single word typed"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q3-a1",
+              "text": "Whenever an answer surprises you"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q3-a2",
+              "text": "Never"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q3-a3",
+              "text": "Only on birthdays"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q3-a3"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The list starts with 4 items and append adds a 5th, so len prints 5. Task, context, format, tone and example - the full checklist.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q4-a0",
+              "text": "5"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-a1",
+              "text": "4"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-a2",
+              "text": "6"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-a3",
+              "text": "example"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q4-a0",
+          "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.append(\"example\")\nprint(len(checklist))"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "missing_code",
+          "difficulty": 2,
+          "prompt": "Fill the blank to add the final check to the list.",
+          "explanation": "append adds an item to a list. print would display the list, and len would count it - neither adds anything.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q5-a0",
+              "text": "print"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q5-a1",
+              "text": "len"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q5-a2",
+              "text": "checklist"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q5-a3",
+              "text": "append"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q5-a1",
+          "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.___(\"example\")"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "correct_syntax",
+          "difficulty": 2,
+          "prompt": "Which line correctly counts your checklist items?",
+          "explanation": "len is a function called on the list: len(checklist). The bracket or method forms are not valid.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q6-a0",
+              "text": "print(len[checklist])"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q6-a1",
+              "text": "len = print(checklist)"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q6-a2",
+              "text": "print(len(checklist))"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q6-a3",
+              "text": "print(checklist.len())"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q6-a2"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-xa1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "arrange_code",
+          "difficulty": 2,
+          "prompt": "Order your pre-send routine.",
+          "explanation": "Core checks first, then the bonus for hard tasks. In that order the checklist takes half a minute and catches nearly everything.",
+          "xp": 12,
+          "blocks": [
+            "check the task is exact",
+            "check context, format and tone",
+            "add an example for tricky tasks"
+          ]
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-xt1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "trace_code",
+          "difficulty": 2,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "Counting completed checks turns the checklist into a habit you can see. str() joins the number into the message.",
+          "xp": 12,
+          "code": "checks = 0\nchecks = checks + 4\nprint(\"checks done: \" + str(checks))",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "checks": "0"
+              },
+              "explanation": "Line 1 starts with zero checks done."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "checks": "4"
+              },
+              "explanation": "Line 2 marks the four core checks complete."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "checks": "4"
+              },
+              "explanation": "Line 3 prints the count: all four core checks are done.",
+              "output": "checks done: 4"
+            }
+          ]
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-xm1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write one prompt line that asks for a 2-sentence weather summary for kids, including a format request. Use the word format.",
+          "explanation": "The capstone prompt states the task, the audience and a named format. One sentence, every check on the list - that is prompt engineering.",
+          "xp": 20,
+          "starter": "# your prompt below\n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "The prompt is stored in a variable",
+              "pattern": "prompt\\s*=\\s*[\"']",
+              "regex": true
+            },
+            {
+              "id": "c2",
+              "label": "It includes the word format",
+              "pattern": "[Ff]ormat",
+              "regex": true
+            }
+          ],
+          "sampleSolution": "prompt = \"Summarize today's weather in 2 sentences for kids. Use this format: Sky - Temperature - One tip.\""
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Build a personal prompt checklist.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a checklist better than just trying harder?",
+          "explanation": "Effort varies by mood; a checklist runs the same every time. Repeatable steps are how good results stop being lucky.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q7-a0",
+              "text": "It deletes the context"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q7-a1",
+              "text": "It turns quality into repeatable steps"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q7-a2",
+              "text": "It makes answers longer"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q7-a3",
+              "text": "It replaces the tone"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q7-a3"
+        }
+      ],
+      "objectives": [
+        "Run a personal pre-send checklist",
+        "Keep improving the checklist over time"
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 12,
+    "durationMinutes": 20,
+    "passScore": 70,
+    "passBonusXp": 50,
+    "blueprint": [
+      {
+        "topicId": "t-prompting",
+        "count": 12
+      }
+    ]
+  }
+}

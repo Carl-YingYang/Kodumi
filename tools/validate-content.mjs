@@ -43,6 +43,7 @@ const VALID_TOPICS = new Set([
   't-syntax', 't-print', 't-comments', 't-variables', 't-types', 't-operators',
   't-comparisons', 't-conditions', 't-booleans', 't-loops', 't-lists',
   't-functions', 't-debugging', 't-problem-solving',
+  't-ai-concepts', 't-ai-learning', 't-ai-responsibility', 't-prompting',
 ]);
 const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
 

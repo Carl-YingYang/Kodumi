@@ -1,11 +1,12 @@
+export { CategoryTile } from './CategoryTile';
+export { CategoryModal } from './CategoryModal';
+export { CourseListRow } from './CourseListRow';
+export { CoursePreview } from './CoursePreview';
+export { PreviewUnitAccordion } from './PreviewUnitAccordion';
+export { LoadCourseButton, type LoadButtonState } from './LoadCourseButton';
 export { CourseSearchBar } from './CourseSearchBar';
-export { CourseFilterChips } from './CourseFilterChips';
-export { CourseSortMenu } from './CourseSortMenu';
-export { CategorySection } from './CategorySection';
-export { CourseCard } from './CourseCard';
 export { CourseStatusBadge, type CourseStatus, type CourseStatusTone } from './CourseStatusBadge';
-export { CourseListSkeleton, LearningPathSkeleton } from './CourseListSkeleton';
-export { CourseEmptyState, type CourseEmptyVariant } from './CourseEmptyState';
+export { CategoryTilesSkeleton, LearningPathSkeleton } from './CourseListSkeleton';
 export { LearningPathNode, type LearningPathNodeStatus } from './LearningPathNode';
 export { LearningPathMilestone } from './LearningPathMilestone';
 export { LearningPathModule } from './LearningPathModule';

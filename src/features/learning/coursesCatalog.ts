@@ -2,13 +2,10 @@ import { courseCompletionPercent, getCourse } from "@/features/learning/courseRe
 import type { CatalogEntry, CourseProgressState } from "@/types";
 
 /**
- * Pure catalog view-model for the Courses browse screen: derive each course's
- * status from real progress, filter by status/search, sort, and group by the
- * catalog's `category` metadata. No React, no storage - fully testable.
+ * Pure view-model for the Courses category hub: derive each course's status
+ * from real progress, filter by search, and group courses into category
+ * tiles. No React, no storage - fully testable.
  */
-
-export type CatalogStatusFilter = "all" | "in-progress" | "not-started" | "completed";
-export type CatalogSortMode = "recent" | "az" | "progress";
 
 export type CatalogStatusTone =
   | "current"
@@ -25,31 +22,70 @@ export interface CatalogCardStatus {
 /** One catalog course resolved for display (missing data degrades to null). */
 export interface CatalogCardView {
   entry: CatalogEntry;
-  /** Position in the catalog data - keeps sort ties stable. */
+  /** Position in the catalog data - keeps grouping ties stable. */
   order: number;
   /** null when the course has no playable data or no progress yet. */
   doneLessons: number | null;
   totalLessons: number | null;
   percent: number | null;
-  lastActivityAt: string | null;
   status: CatalogCardStatus;
 }
 
-export interface CatalogCategoryGroup {
+/** Display metadata for one known category (icon + pastel tint). */
+export interface CategoryMeta {
   id: string;
   label: string;
+  /** Ionicons name for the category tile. */
+  icon: string;
+  /** Key into the accentBg lookup for the pastel tint. */
+  accent: string;
+}
+
+/** One grouped category ready for a tile + modal (empty groups are hidden). */
+export interface CategoryGroup {
+  meta: CategoryMeta;
   courses: CatalogCardView[];
+  /** Short name of the user's active course when it lives in this category. */
+  currentCourseName: string | null;
+  /** How many courses are started but not finished/active. */
+  inProgressCount: number;
 }
 
-const STATUS_FILTERS: CatalogStatusFilter[] = ["all", "in-progress", "not-started", "completed"];
-const SORT_MODES: CatalogSortMode[] = ["recent", "az", "progress"];
+/** Stable category display order; unknown categories follow, "Other" last. */
+export const CATEGORY_META: CategoryMeta[] = [
+  { id: "cat-programming-languages", label: "Programming Languages", icon: "code-slash", accent: "blue" },
+  { id: "cat-databases", label: "Databases", icon: "server", accent: "coral" },
+  { id: "cat-ai", label: "AI", icon: "sparkles", accent: "lavender" },
+];
 
-export function isCatalogStatusFilter(value: unknown): value is CatalogStatusFilter {
-  return typeof value === "string" && (STATUS_FILTERS as string[]).includes(value);
+const FALLBACK_META: CategoryMeta = {
+  id: "cat-other",
+  label: "Other",
+  icon: "folder",
+  accent: "yellow",
+};
+
+export function categoryKey(label: string): string {
+  return `cat-${label.toLowerCase().replace(/\s+/g, "-")}`;
 }
 
-export function isCatalogSortMode(value: unknown): value is CatalogSortMode {
-  return typeof value === "string" && (SORT_MODES as string[]).includes(value);
+/** Meta for a raw category label: known categories reuse display data. */
+export function metaForCategory(label: string): CategoryMeta {
+  const key = categoryKey(label);
+  return CATEGORY_META.find((m) => m.id === key) ?? { ...FALLBACK_META, id: key, label };
+}
+
+/** Compact course name for the "Current: X" pill (derived from data). */
+export function shortCourseName(entry: CatalogEntry): string {
+  const byLanguage: Record<string, string> = {
+    python: "Python",
+    csharp: "C#",
+    javascript: "JS",
+    sql: "SQL",
+  };
+  if (byLanguage[entry.language]) return byLanguage[entry.language];
+  const first = entry.title.split(" ")[0] ?? entry.title;
+  return first.slice(0, 12);
 }
 
 /** Derives the card status strictly from real data (planned -> statusNote). */
@@ -111,76 +147,48 @@ export function buildCatalogViews(
       doneLessons,
       totalLessons,
       percent,
-      lastActivityAt: progress?.lastActivityAt ?? null,
       status: deriveStatus(entry, percent, activeCourseId),
     });
   }
   return views;
 }
 
-/**
- * Applies the status filter and the search query (course title + description,
- * case-insensitive). Planned courses are catalog metadata only - they match
- * "All" and search, but never a progress filter.
- */
-export function filterCatalogViews(
-  views: CatalogCardView[],
-  filter: CatalogStatusFilter,
-  searchQuery: string,
-): CatalogCardView[] {
+/** Case-insensitive search over course title + description. */
+export function searchCatalogViews(views: CatalogCardView[], searchQuery: string): CatalogCardView[] {
   const query = searchQuery.trim().toLowerCase();
-  return views.filter((view) => {
-    if (filter === "in-progress" && view.status.tone !== "in-progress") return false;
-    if (filter === "not-started" && view.status.tone !== "not-started") return false;
-    if (filter === "completed" && view.status.tone !== "completed") return false;
-    if (!query) return true;
-    return (
+  if (!query) return views;
+  return views.filter(
+    (view) =>
       view.entry.title.toLowerCase().includes(query) ||
-      view.entry.description.toLowerCase().includes(query)
-    );
-  });
-}
-
-/** Sorts one group's courses. Never mutates the input. */
-export function sortCatalogViews(
-  views: CatalogCardView[],
-  sort: CatalogSortMode,
-): CatalogCardView[] {
-  const sorted = views.slice();
-  if (sort === "az") {
-    sorted.sort(
-      (a, b) => a.entry.title.localeCompare(b.entry.title) || a.order - b.order,
-    );
-    return sorted;
-  }
-  if (sort === "progress") {
-    sorted.sort((a, b) => (b.percent ?? -1) - (a.percent ?? -1) || a.order - b.order);
-    return sorted;
-  }
-  // "Recent": last opened first; never-opened courses keep catalog order last.
-  const at = (view: CatalogCardView) =>
-    typeof view.lastActivityAt === "string" ? view.lastActivityAt : "";
-  sorted.sort((a, b) => at(b).localeCompare(at(a)) || a.order - b.order);
-  return sorted;
+      view.entry.description.toLowerCase().includes(query),
+  );
 }
 
 /**
- * Groups views by the catalog's `category` field (missing/blank -> "Other",
- * forced last). Category order follows the catalog data, and empty categories
- * can never appear because grouping runs after filtering.
+ * Groups views into non-empty category models in stable display order
+ * (known categories first, then unknown ones, "Other" always last).
  */
-export function groupCatalogByCategory(views: CatalogCardView[]): CatalogCategoryGroup[] {
-  const groups = new Map<string, CatalogCategoryGroup>();
-  for (const view of views) {
-    const label = view.entry.category?.trim() || "Other";
-    const id = `cat-${label.toLowerCase().replace(/\s+/g, "-")}`;
-    const group = groups.get(id) ?? { id, label, courses: [] };
-    group.courses.push(view);
-    groups.set(id, group);
-  }
-  return Array.from(groups.values()).sort((a, b) => {
-    if (a.id === "cat-other") return 1;
-    if (b.id === "cat-other") return -1;
-    return 0;
+export function groupCatalogByCategory(views: CatalogCardView[]): CategoryGroup[] {
+  const buckets = new Map<string, { meta: CategoryMeta; courses: CatalogCardView[]; order: number }>();
+  views.forEach((view, index) => {
+    const raw = view.entry.category?.trim() || FALLBACK_META.label;
+    const meta = metaForCategory(raw);
+    // Unknown categories keep their first-appearance order after the known ones.
+    const order = CATEGORY_META.findIndex((m) => m.id === meta.id);
+    const bucket = buckets.get(meta.id) ?? { meta, courses: [], order: order === -1 ? 1000 + index : order };
+    bucket.courses.push(view);
+    buckets.set(meta.id, bucket);
   });
+
+  return Array.from(buckets.values())
+    .sort((a, b) => a.order - b.order)
+    .map(({ meta, courses }) => {
+      const active = courses.find((c) => c.status.tone === "current");
+      return {
+        meta,
+        courses,
+        currentCourseName: active ? shortCourseName(active.entry) : null,
+        inProgressCount: courses.filter((c) => c.status.tone === "in-progress").length,
+      };
+    });
 }

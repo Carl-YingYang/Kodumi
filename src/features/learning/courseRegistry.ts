@@ -1,6 +1,8 @@
 import catalogData from '../../../data/courses/catalog.json';
 import pythonCourse from '../../../data/courses/python-foundations.json';
 import csharpCourse from '../../../data/courses/csharp-foundations.json';
+import aiFoundations from '../../../data/courses/ai-foundations.json';
+import promptEngineering from '../../../data/courses/prompt-engineering.json';
 
 import {
   CatalogEntry,
@@ -23,6 +25,8 @@ export const CATALOG: CatalogEntry[] = catalogData as CatalogEntry[];
 const AVAILABLE_COURSES: Record<string, Course> = {
   'python-foundations': pythonCourse as unknown as Course,
   'csharp-foundations': csharpCourse as unknown as Course,
+  'ai-foundations': aiFoundations as unknown as Course,
+  'prompt-engineering': promptEngineering as unknown as Course,
 };
 
 export function getCourse(courseId?: string | null): Course | undefined {

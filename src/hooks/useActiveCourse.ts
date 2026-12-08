@@ -12,6 +12,33 @@ import { availableCourses, getCourse } from '@/features/learning/courseRegistry'
 import { useAppState } from '@/state/AppStateProvider';
 import { useAuth } from '@/state/AuthProvider';
 
+// ---------------------------------------------------------------------------
+// Cross-screen coordination (in-memory only, keyed by account scope).
+//
+// Every tab mounts its own instance of this hook, and tab screens stay
+// mounted after their first visit - so when the Courses tab enrolls and
+// activates a course, the already-mounted Home tab must see the change
+// immediately. The shared maps below mirror the persisted values for the
+// current scope and notify subscribed instances; the persistence format and
+// storage keys are unchanged.
+// ---------------------------------------------------------------------------
+
+const sharedActive = new Map<string, string | null>();
+const sharedEnrolled = new Map<string, string[]>();
+const listeners = new Set<(scope: string) => void>();
+
+function publishShared(scope: string): void {
+  for (const listener of listeners) listener(scope);
+}
+
+function arraysEqual(a: string[], b: string[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+
 /**
  * Owns the Home tab's active course for the signed-in account (or guest).
  *
@@ -71,6 +98,10 @@ export function useActiveCourse() {
         enrolled = [];
       }
       if (!alive) return;
+      // Seed the shared coordination maps so other tab instances (and this
+      // one) agree on the current values without touching storage again.
+      sharedActive.set(scope, next);
+      sharedEnrolled.set(scope, enrolled);
       setEnrolledIds(enrolled);
       setActiveCourseId(next);
       setResolving(false);
@@ -86,11 +117,28 @@ export function useActiveCourse() {
     };
   }, [scope, state, deriveDefault]);
 
+  // Subscribe: an enrollment/activation on another tab updates this instance.
+  useEffect(() => {
+    const listener = (changedScope: string) => {
+      if (changedScope !== scope) return;
+      const sharedCourse = sharedActive.get(scope) ?? null;
+      const sharedEnrolledList = sharedEnrolled.get(scope) ?? [];
+      setActiveCourseId((current) => (current === sharedCourse ? current : sharedCourse));
+      setEnrolledIds((current) => (arraysEqual(current, sharedEnrolledList) ? current : sharedEnrolledList));
+    };
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
+  }, [scope]);
+
   /** Switches the active course and persists immediately (no reload). */
   const switchCourse = useCallback(
     (courseId: string) => {
       if (!courseId) return;
+      sharedActive.set(scope, courseId);
       setActiveCourseId(courseId);
+      publishShared(scope);
       saveActiveCourseId(scope, courseId).catch(() => {
         /* in-memory switch still applies */
       });
@@ -102,7 +150,11 @@ export function useActiveCourse() {
   const enrollCourse = useCallback(
     (courseId: string) => {
       if (!courseId) return;
-      setEnrolledIds((current) => (current.includes(courseId) ? current : [...current, courseId]));
+      const current = sharedEnrolled.get(scope) ?? [];
+      const next = current.includes(courseId) ? current : [...current, courseId];
+      sharedEnrolled.set(scope, next);
+      setEnrolledIds(next);
+      publishShared(scope);
       addEnrolledCourse(scope, courseId).catch(() => {
         /* best-effort persistence */
       });
