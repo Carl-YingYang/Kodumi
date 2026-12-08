@@ -171,7 +171,6 @@ export function BottomSheet({
 
         <Animated.View
           nativeID={nativeId}
-          accessibilityRole="dialog"
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel}
           style={[
