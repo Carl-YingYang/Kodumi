@@ -1,0 +1,327 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+
+import { useAuth } from '@/state/AuthProvider';
+
+import { getMarketCompanion } from './mock/companions';
+import { PITY_RESET_RARITIES, getChest, rollChest } from './mock/chests';
+import { duplicateRefund, quickSellPayout, validateListingPrice } from './economy/trade';
+import type { ChestId } from './economy/constants';
+import {
+  GUEST_SCOPE,
+  defaultMarketData,
+  deleteMarketData,
+  loadMarketData,
+  saveMarketData,
+  scopeForUser,
+} from './persistence';
+import type { ChestOpenResult, MarketData } from './types';
+
+export type OpenChestResult = ChestOpenResult & { chestPrice: number };
+
+interface MarketActions {
+  /** Atomic spend. Returns false (without mutating) when funds are short. */
+  spend(amount: number): boolean;
+  /** Adds Inkbits (earnings, refunds). */
+  earn(amount: number): void;
+  /** Spends the chest price, rolls a companion and commits the result atomically. */
+  openChest(chestId: ChestId): OpenChestResult | null;
+  /** Buys a mock listing. Fails when short on funds, already owned or sold out. */
+  buyListing(listingId: string, companionId: string, price: number): boolean;
+  /** Instant, no-tax sale to the shop. */
+  quickSell(companionId: string): number;
+  /** Lists an owned companion at a price inside the rarity band. */
+  listCompanion(companionId: string, price: number): boolean;
+  /** Cancels an own listing; the companion returns to the inventory. */
+  cancelListing(listingId: string): boolean;
+  /** Equips/unequips a market companion (null = none). */
+  equip(companionId: string | null): void;
+  /** Marks a paid course as unlocked (local, prototype). */
+  unlockCourse(courseId: string): void;
+  /** Dev-only: wipes this scope's market state back to demo defaults. */
+  resetDemo(): void;
+}
+
+interface MarketContextValue {
+  ready: boolean;
+  data: MarketData;
+  /** Account scope backing this state ('guest' or user:<id>). */
+  scope: string;
+  isGuest: boolean;
+  actions: MarketActions;
+}
+
+const MarketContext = createContext<MarketContextValue | null>(null);
+
+export function MarketProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
+  const scope = scopeForUser(user?.id);
+  const [data, setData] = useState<MarketData>(defaultMarketData());
+  /** Scope whose data is currently loaded (null until the first load lands). */
+  const [loadedScope, setLoadedScope] = useState<string | null>(null);
+  /** Ready only when the loaded data belongs to the CURRENT scope. */
+  const ready = loadedScope === scope;
+
+  // Synchronous mirror of the latest committed data for atomic mutations.
+  const dataRef = useRef<MarketData>(defaultMarketData());
+  const scopeRef = useRef<string>(scope);
+  // Re-entrancy guard so rapid taps can never double-spend in one tick.
+  const mutatingRef = useRef(false);
+
+  // (Re)load this scope's state whenever the account scope changes. All state
+  // updates happen inside the async callbacks, never synchronously.
+  useEffect(() => {
+    let cancelled = false;
+    scopeRef.current = scope;
+    loadMarketData(scope)
+      .then((loaded) => {
+        if (cancelled) return;
+        dataRef.current = loaded;
+        setData(loaded);
+        setLoadedScope(scope);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        const fallback = defaultMarketData();
+        dataRef.current = fallback;
+        setData(fallback);
+        setLoadedScope(scope);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [scope]);
+
+  const commit = useCallback((next: MarketData) => {
+    dataRef.current = next;
+    setData(next);
+    void saveMarketData(scopeRef.current, next);
+  }, []);
+
+  const spend = useCallback<MarketActions['spend']>(
+    (amount) => {
+      if (mutatingRef.current) return false;
+      const safe = Math.round(amount);
+      if (!Number.isFinite(safe) || safe <= 0) return false;
+      const current = dataRef.current;
+      if (current.balance < safe) return false;
+      mutatingRef.current = true;
+      try {
+        commit({ ...current, balance: current.balance - safe });
+        return true;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const earn = useCallback<MarketActions['earn']>(
+    (amount) => {
+      const safe = Math.round(amount);
+      if (!Number.isFinite(safe) || safe <= 0) return;
+      const current = dataRef.current;
+      commit({ ...current, balance: current.balance + safe });
+    },
+    [commit],
+  );
+
+  const openChest = useCallback<MarketActions['openChest']>(
+    (chestId) => {
+      if (mutatingRef.current) return null;
+      const chest = getChest(chestId);
+      if (!chest) return null;
+      const current = dataRef.current;
+      if (current.balance < chest.price) return null;
+      mutatingRef.current = true;
+      try {
+        const roll = rollChest(chest, current.pity);
+        const duplicate = current.owned.includes(roll.companion.id);
+        const refund = duplicate ? duplicateRefund(roll.companion.id) : 0;
+        const next: MarketData = {
+          ...current,
+          balance: current.balance - chest.price + refund,
+          owned: duplicate ? current.owned : [...current.owned, roll.companion.id],
+          pity: PITY_RESET_RARITIES.includes(roll.companion.rarity) ? 0 : current.pity + 1,
+        };
+        commit(next);
+        return {
+          companionId: roll.companion.id,
+          rarity: roll.companion.rarity,
+          duplicate,
+          refund,
+          forcedByPity: roll.forcedByPity,
+          chestPrice: chest.price,
+        };
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const buyListing = useCallback<MarketActions['buyListing']>(
+    (listingId, companionId, price) => {
+      if (mutatingRef.current) return false;
+      const safe = Math.round(price);
+      if (!Number.isFinite(safe) || safe <= 0) return false;
+      const current = dataRef.current;
+      if (current.balance < safe) return false;
+      if (current.owned.includes(companionId)) return false;
+      if (current.purchasedListingIds.includes(listingId)) return false;
+      mutatingRef.current = true;
+      try {
+        commit({
+          ...current,
+          balance: current.balance - safe,
+          owned: [...current.owned, companionId],
+          purchasedListingIds: [...current.purchasedListingIds, listingId],
+        });
+        return true;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const quickSell = useCallback<MarketActions['quickSell']>(
+    (companionId) => {
+      if (mutatingRef.current) return 0;
+      const current = dataRef.current;
+      if (!current.owned.includes(companionId)) return 0;
+      const payout = quickSellPayout(companionId);
+      mutatingRef.current = true;
+      try {
+        commit({
+          ...current,
+          balance: current.balance + payout,
+          owned: current.owned.filter((id) => id !== companionId),
+          equipped: current.equipped === companionId ? null : current.equipped,
+        });
+        return payout;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const listCompanion = useCallback<MarketActions['listCompanion']>(
+    (companionId, price) => {
+      if (mutatingRef.current) return false;
+      const current = dataRef.current;
+      if (!current.owned.includes(companionId)) return false;
+      if (current.equipped === companionId) return false;
+      const companion = getMarketCompanion(companionId);
+      if (!companion) return false;
+      const validation = validateListingPrice(companion.rarity, price);
+      if (!validation.ok) return false;
+      mutatingRef.current = true;
+      try {
+        commit({
+          ...current,
+          owned: current.owned.filter((id) => id !== companionId),
+          listings: [
+            ...current.listings,
+            {
+              id: `own-${companionId}-${Date.now()}`,
+              companionId,
+              price: validation.clamped,
+              status: 'active',
+              listedAt: new Date().toISOString(),
+            },
+          ],
+        });
+        return true;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const cancelListing = useCallback<MarketActions['cancelListing']>(
+    (listingId) => {
+      if (mutatingRef.current) return false;
+      const current = dataRef.current;
+      const listing = current.listings.find((l) => l.id === listingId);
+      if (!listing) return false;
+      mutatingRef.current = true;
+      try {
+        commit({
+          ...current,
+          listings: current.listings.filter((l) => l.id !== listingId),
+          owned: current.owned.includes(listing.companionId)
+            ? current.owned
+            : [...current.owned, listing.companionId],
+        });
+        return true;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const equip = useCallback<MarketActions['equip']>(
+    (companionId) => {
+      const current = dataRef.current;
+      if (companionId && !current.owned.includes(companionId)) return;
+      commit({ ...current, equipped: companionId });
+    },
+    [commit],
+  );
+
+  const unlockCourse = useCallback<MarketActions['unlockCourse']>(
+    (courseId) => {
+      const current = dataRef.current;
+      if (current.unlockedCourses.includes(courseId)) return;
+      commit({ ...current, unlockedCourses: [...current.unlockedCourses, courseId] });
+    },
+    [commit],
+  );
+
+  const resetDemo = useCallback(() => {
+    void deleteMarketData(scopeRef.current);
+    const fresh = defaultMarketData();
+    dataRef.current = fresh;
+    setData(fresh);
+  }, []);
+
+  const actions = useMemo<MarketActions>(
+    () => ({
+      spend,
+      earn,
+      openChest,
+      buyListing,
+      quickSell,
+      listCompanion,
+      cancelListing,
+      equip,
+      unlockCourse,
+      resetDemo,
+    }),
+    [spend, earn, openChest, buyListing, quickSell, listCompanion, cancelListing, equip, unlockCourse, resetDemo],
+  );
+
+  const value = useMemo<MarketContextValue>(
+    () => ({ ready, data, scope, isGuest: scope === GUEST_SCOPE, actions }),
+    [ready, data, scope, actions],
+  );
+
+  return <MarketContext.Provider value={value}>{children}</MarketContext.Provider>;
+}
+
+export function useMarketStore(): MarketContextValue {
+  const ctx = useContext(MarketContext);
+  if (!ctx) throw new Error('useMarketStore must be used inside MarketProvider');
+  return ctx;
+}

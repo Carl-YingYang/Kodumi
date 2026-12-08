@@ -245,3 +245,18 @@ export const V4_STATEMENTS = [
       fetched_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )`,
 ];
+
+// ---------------------------------------------------------------------------
+// Version 5: Market prototype state. A separate key/value store for the
+// Inkbits wallet, companion inventory, listings and unlocked courses, keyed
+// by account scope (signed-in user id or 'guest') so accounts never leak
+// into each other. Existing learning-progress tables are untouched; nothing
+// from this table participates in cloud sync.
+// ---------------------------------------------------------------------------
+export const V5_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS market_state (
+      scope TEXT PRIMARY KEY,
+      state TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`,
+];

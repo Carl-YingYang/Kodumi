@@ -19,7 +19,7 @@ const TAB_META: Record<string, { label: string; icon: keyof typeof Ionicons.glyp
   home: { label: 'Home', icon: 'home' },
   courses: { label: 'Courses', icon: 'map' },
   gamemaster: { label: 'Games', icon: 'game-controller' },
-  progress: { label: 'Progress', icon: 'stats-chart' },
+  market: { label: 'Market', icon: 'storefront' },
   companions: { label: 'Companions', icon: 'heart' },
 };
 
@@ -71,8 +71,8 @@ export function NeoTabBar({ state, navigateToTab, insets }: TabBarProps) {
 const styles = StyleSheet.create({
   wrap: {
     flexDirection: 'row',
-    gap: SPACING.sm,
-    paddingHorizontal: SPACING.md,
+    gap: 6,
+    paddingHorizontal: 10,
     paddingTop: SPACING.sm,
     borderTopWidth: 2.5,
   },
@@ -90,6 +90,6 @@ const styles = StyleSheet.create({
   itemActive: {},
   label: {
     fontFamily: FONT.bold,
-    fontSize: 11,
+    fontSize: 10,
   },
 });

@@ -249,13 +249,12 @@ export default function GameMasterScreen() {
                 Play with friends or join a room.
               </Text>
             </View>
-            {user && profile ? (
-              <ProfileButton
-                displayName={profile.display_name}
-                companionId={appState?.selectedCompanion ?? null}
-                onPress={() => setProfileOpen(true)}
-              />
-            ) : null}
+            {/* Profile works for guests too (name falls back to "Guest"). */}
+            <ProfileButton
+              displayName={profile?.display_name ?? 'Guest'}
+              companionId={appState?.selectedCompanion ?? null}
+              onPress={() => setProfileOpen(true)}
+            />
           </View>
         </View>
 

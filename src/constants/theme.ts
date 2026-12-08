@@ -42,6 +42,24 @@ export interface Palette {
   lockedBg: string;
   /** Code block background. */
   codeBg: string;
+  // --- Inkbits currency tokens (the one allowed token addition) ----------
+  /** Main ink-drop gem fill (squid ink violet). */
+  inkbit: string;
+  /** Soft background for wallet pills / cards. */
+  inkbitSoft: string;
+  /** Gem outline (pixel-art edge). */
+  inkbitOutline: string;
+  // --- Rarity tokens (companions). Never color-only: pips + frame + text --
+  rarityCommon: string;
+  rarityCommonSoft: string;
+  rarityUncommon: string;
+  rarityUncommonSoft: string;
+  rarityRare: string;
+  rarityRareSoft: string;
+  rarityEpic: string;
+  rarityEpicSoft: string;
+  rarityLegendary: string;
+  rarityLegendarySoft: string;
 }
 
 export const LIGHT_COLORS: Palette = {
@@ -67,6 +85,19 @@ export const LIGHT_COLORS: Palette = {
   disabledBg: '#E3E9F7',
   lockedBg: '#EAEFFA',
   codeBg: '#E7F0FF',
+  inkbit: '#6D4AC2',
+  inkbitSoft: '#EFE9FF',
+  inkbitOutline: '#273451',
+  rarityCommon: '#6B7897',
+  rarityCommonSoft: '#ECEFF5',
+  rarityUncommon: '#2F8A4C',
+  rarityUncommonSoft: '#E4F3E8',
+  rarityRare: '#2286B8',
+  rarityRareSoft: '#E1F1F9',
+  rarityEpic: '#8A5CF6',
+  rarityEpicSoft: '#EFE9FF',
+  rarityLegendary: '#C77708',
+  rarityLegendarySoft: '#FFF3DD',
 } as const;
 
 /**
@@ -100,6 +131,19 @@ export const DARK_COLORS: Palette = {
   disabledBg: '#1B2442',
   lockedBg: '#18203A',
   codeBg: '#080C18',
+  inkbit: '#B79CFF',
+  inkbitSoft: '#241F45',
+  inkbitOutline: '#5A6AA3',
+  rarityCommon: '#93A0BF',
+  rarityCommonSoft: '#1B2338',
+  rarityUncommon: '#5FC98A',
+  rarityUncommonSoft: '#15382A',
+  rarityRare: '#69C4E8',
+  rarityRareSoft: '#132F45',
+  rarityEpic: '#B79CFF',
+  rarityEpicSoft: '#241F45',
+  rarityLegendary: '#FFC85C',
+  rarityLegendarySoft: '#3A2C0C',
 } as const;
 
 /** User-facing appearance preference persisted in the settings table. */

@@ -1,4 +1,4 @@
-import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS, V4_STATEMENTS } from './schema';
+import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS, V4_STATEMENTS, V5_STATEMENTS } from './schema';
 
 export interface Migration {
   version: number;
@@ -22,6 +22,9 @@ export interface Migration {
  * v4: Game Master custom courses - course-scoped primary keys on completed
  *     lessons/questions (rebuild, every row preserved) and the offline
  *     custom_courses_cache table.
+ * v5: Market prototype - separate market_state table (wallet, inventory,
+ *     listings, unlocked courses) keyed by account scope. Existing rows are
+ *     untouched and nothing here is synced to the cloud.
  */
 export const MIGRATIONS: Migration[] = [
   {
@@ -48,6 +51,10 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 4,
     statements: V4_STATEMENTS,
+  },
+  {
+    version: 5,
+    statements: V5_STATEMENTS,
   },
 ];
 
