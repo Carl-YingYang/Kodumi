@@ -1,5 +1,5 @@
 /** Shared market prototype types. */
-import type { Rarity } from './mock/companions';
+import type { Rarity } from '@/features/companions/catalog';
 
 export interface MarketListingEntry {
   id: string;
@@ -9,13 +9,24 @@ export interface MarketListingEntry {
   listedAt: string;
 }
 
+/** Companion tab sort options (persisted per user/guest). */
+export type CompanionSort =
+  | 'rarity-desc'
+  | 'rarity-asc'
+  | 'name'
+  | 'recent'
+  | 'collected-first'
+  | 'locked-first';
+
+export type CompanionFilter = Rarity | 'all';
+
 export interface MarketData {
-  v: 1;
+  v: 2;
   /** Inkbits balance. Never negative. */
   balance: number;
-  /** Owned mock companion ids. */
+  /** Owned companion ids (from the shared catalog). */
   owned: string[];
-  /** Equipped MARKET companion (perk display; separate from the lesson companion). */
+  /** Equipped companion (its ONE perk applies). */
   equipped: string | null;
   /** The user's own listings (prototype: no buyers, stays active). */
   listings: MarketListingEntry[];
@@ -23,8 +34,17 @@ export interface MarketData {
   purchasedListingIds: string[];
   /** Course ids unlocked with Inkbits (local only, prototype). */
   unlockedCourses: string[];
-  /** Chest opens since the last Rare-or-better drop (pity counter). */
+  /** Chest opens since the last Rare-or-better drop (global pity). */
   pity: number;
+  /** Legendary Chest opens since the last Mythic drop (hard Mythic pity). */
+  legendaryPity: number;
+  /** Milestone companion ids already claimed (guards double claims). */
+  claimed: string[];
+  /** companionId -> ISO date of first collection ("Recently obtained"). */
+  collectedAt: Record<string, string>;
+  /** Companion tab view preferences. */
+  companionSort: CompanionSort;
+  companionFilter: CompanionFilter;
 }
 
 export interface ChestOpenResult {

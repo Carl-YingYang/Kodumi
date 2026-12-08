@@ -60,6 +60,12 @@ export interface Palette {
   rarityEpicSoft: string;
   rarityLegendary: string;
   rarityLegendarySoft: string;
+  rarityMythic: string;
+  rarityMythicSoft: string;
+  /** Locked-companion silhouette fill (near-black in light, light ink in dark). */
+  silhouette: string;
+  /** Dark-mode rim outline so silhouettes stay visible on dark cards. */
+  silhouetteRim: string;
 }
 
 export const LIGHT_COLORS: Palette = {
@@ -98,6 +104,10 @@ export const LIGHT_COLORS: Palette = {
   rarityEpicSoft: '#EFE9FF',
   rarityLegendary: '#C77708',
   rarityLegendarySoft: '#FFF3DD',
+  rarityMythic: '#5436B8',
+  rarityMythicSoft: '#E4DEFF',
+  silhouette: '#1A2138',
+  silhouetteRim: '#1A2138',
 } as const;
 
 /**
@@ -144,6 +154,12 @@ export const DARK_COLORS: Palette = {
   rarityEpicSoft: '#241F45',
   rarityLegendary: '#FFC85C',
   rarityLegendarySoft: '#3A2C0C',
+  rarityMythic: '#C3B2FF',
+  rarityMythicSoft: '#2B2454',
+  /** Locked silhouette: solid black mass on dark cards, kept visible by the rim. */
+  silhouette: '#0A0F1E',
+  /** Subtle lighter rim so the black silhouette reads on dark cards. */
+  silhouetteRim: '#5A6AA3',
 } as const;
 
 /** User-facing appearance preference persisted in the settings table. */

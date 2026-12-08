@@ -36,6 +36,9 @@ const VARIANTS: Record<Variant, (C: Palette) => { bg: string; fg: string }> = {
 export interface NeoButtonProps {
   label: string;
   onPress: () => void;
+  /** Optional press-and-hold hooks (used by hold-to-pet interactions). */
+  onPressIn?: () => void;
+  onPressOut?: () => void;
   variant?: Variant;
   icon?: keyof typeof Ionicons.glyphMap;
   disabled?: boolean;
@@ -50,6 +53,8 @@ export interface NeoButtonProps {
 export function NeoButton({
   label,
   onPress,
+  onPressIn,
+  onPressOut,
   variant = "primary",
   icon,
   disabled = false,
@@ -66,6 +71,8 @@ export function NeoButton({
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}

@@ -1,5 +1,5 @@
 import type { Palette } from '@/constants/theme';
-import type { Rarity } from '@/features/market/mock/companions';
+import type { Rarity } from '@/features/companions/catalog';
 
 /** Typed access to the rarity theme tokens (no dynamic key indexing). */
 export function rarityColor(C: Palette, rarity: Rarity): string {
@@ -14,6 +14,8 @@ export function rarityColor(C: Palette, rarity: Rarity): string {
       return C.rarityEpic;
     case 'legendary':
       return C.rarityLegendary;
+    case 'mythic':
+      return C.rarityMythic;
   }
 }
 
@@ -30,5 +32,7 @@ export function raritySoftColor(C: Palette, rarity: Rarity): string {
       return C.rarityEpicSoft;
     case 'legendary':
       return C.rarityLegendarySoft;
+    case 'mythic':
+      return C.rarityMythicSoft;
   }
 }

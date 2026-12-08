@@ -1,0 +1,421 @@
+/**
+ * Companion detail view on the shared BottomSheet shell. Back arrow / Esc /
+ * Android-back / backdrop all close one level (back to the list). Interactive
+ * stage for owned companions (silhouette when locked), expression previews,
+ * capabilities, the fair-play line, "How to get" with REAL milestone progress
+ * and claim, chest drop rates, and Equip/Unequip + a sell shortcut that
+ * navigates to the Market (no duplicated sell UI).
+ */
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+import { BottomSheet } from '@/components/ui/BottomSheet';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
+
+import { CompanionStage, type CompanionStageHandle } from './CompanionStage';
+import { CapabilityList } from './CapabilityList';
+import { HowToGet } from './HowToGet';
+import { RarityBadge } from '@/components/market/RarityBadge';
+import { useMarketStore } from '@/features/market/marketStore';
+import { useAppState } from '@/state/AppStateProvider';
+import {
+  EXPRESSIONS,
+  type Expression,
+} from '@/features/companions/expressions';
+import {
+  getCatalogCompanion,
+  RARITY_LABELS,
+  RARITY_ORDER,
+  type CompanionEntry,
+} from '@/features/companions/catalog';
+
+const EXPRESSION_ICONS: Record<Expression, keyof typeof Ionicons.glyphMap> = {
+  neutral: 'ellipse-outline',
+  happy: 'happy',
+  excited: 'flame',
+  love: 'heart',
+  sleepy: 'moon',
+  surprised: 'alert-circle',
+  sad: 'sad',
+  thinking: 'help-circle',
+  proud: 'ribbon',
+  wink: 'eye',
+  blink: 'eye-off',
+  dizzy: 'sparkles',
+};
+
+export function CompanionDetailModal({
+  companionId,
+  visible,
+  onClose,
+  onGoToChests,
+}: {
+  /** Currently open companion (null = closed). */
+  companionId: string | null;
+  visible: boolean;
+  onClose: () => void;
+  /** "Go to Chests" / "Sell in Market": navigate to the Market tab. */
+  onGoToChests: () => void;
+}) {
+  const { data, actions } = useMarketStore();
+  const { state: appState } = useAppState();
+  const C = useThemeColors();
+  const styles = useMemo(() => makeStyles(C), [C]);
+  const stageRef = useRef<CompanionStageHandle>(null);
+  const [claiming, setClaiming] = useState(false);
+  const [claimNote, setClaimNote] = useState<string | null>(null);
+
+  const companion: CompanionEntry | undefined = companionId ? getCatalogCompanion(companionId) : undefined;
+  const owned = Boolean(companionId && data.owned.includes(companionId));
+  const isEquipped = companionId !== null && data.equipped === companionId;
+  const claimed = Boolean(companionId && data.claimed.includes(companionId));
+
+  const handleClaim = useCallback(() => {
+    if (!companionId || claiming) return;
+    setClaiming(true);
+    const ok = actions.claimMilestone(companionId);
+    setClaiming(false);
+    if (ok) {
+      setClaimNote(`${companion?.name ?? 'Friend'} joined your collection!`);
+      stageRef.current?.setExpression('excited');
+      stageRef.current?.cheer();
+      setTimeout(() => setClaimNote(null), 3200);
+    }
+  }, [actions, claiming, companion, companionId]);
+
+  const stepBack = useCallback(() => onClose(), [onClose]);
+
+  if (!companion) {
+    return (
+      <BottomSheet
+        visible={visible}
+        onClose={onClose}
+        onStepBack={stepBack}
+        accessibilityLabel="Companion details"
+        nativeId="companion-detail-modal"
+      >
+        <View style={styles.headerRow}>
+          <HeaderBack onPress={stepBack} C={C} />
+        </View>
+        <Text style={[styles.emptyText, { color: C.textMuted }]}>This companion is not in the catalog.</Text>
+      </BottomSheet>
+    );
+  }
+
+  const rank = RARITY_ORDER.indexOf(companion.rarity) + 1;
+  const canSell = owned && !companion.bound;
+
+  return (
+    <BottomSheet
+      visible={visible}
+      onClose={onClose}
+      onStepBack={stepBack}
+      accessibilityLabel={`Companion details, ${companion.name}`}
+      nativeId={`companion-detail-${companion.id}`}
+    >
+      {/* Header: back arrow returns to the list */}
+      <View style={styles.headerRow}>
+        <HeaderBack onPress={stepBack} C={C} />
+        <View style={styles.headerBody}>
+          <Text style={[styles.headerTitle, { color: C.navy }]} numberOfLines={1}>
+            {companion.name}
+          </Text>
+          <Text style={[styles.headerSubtitle, { color: C.textMuted }]} numberOfLines={1}>
+            {companion.species}
+          </Text>
+        </View>
+        <Pressable
+          onPress={stepBack}
+          accessibilityRole="button"
+          accessibilityLabel="Close companion details"
+          hitSlop={10}
+          style={({ pressed }) => [styles.close, pressed && styles.pressed, { borderColor: C.outline, backgroundColor: C.surface }]}
+        >
+          <Ionicons name="close" size={18} color={C.navy} />
+        </Pressable>
+      </View>
+
+      <ScrollView style={styles.fill} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {/* Stage (interactive when owned, silhouette when locked) */}
+        <View style={[styles.stageCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
+          <CompanionStage
+            ref={stageRef}
+            companionId={companion.id}
+            size={160}
+            expression={owned ? 'happy' : 'neutral'}
+            silhouette={!owned}
+          />
+          {owned ? (
+            <View style={styles.stageActions}>
+              <NeoButton label="Poke" size="sm" variant="secondary" onPress={() => stageRef.current?.poke()} />
+              <NeoButton
+                label="Pet (hold)"
+                size="sm"
+                variant="secondary"
+                onPress={() => {}}
+                onPressIn={() => stageRef.current?.petStart()}
+                onPressOut={() => stageRef.current?.petEnd()}
+              />
+              <NeoButton label="Cheer" size="sm" variant="secondary" onPress={() => stageRef.current?.cheer()} />
+            </View>
+          ) : null}
+          {owned ? (
+            <View style={styles.expressionRow}>
+              {EXPRESSIONS.map((expr) => (
+                <Pressable
+                  key={expr}
+                  onPress={() => stageRef.current?.setExpression(expr)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Preview expression: ${expr}`}
+                  style={({ pressed }) => [
+                    styles.expressionButton,
+                    pressed && styles.pressed,
+                    { backgroundColor: C.lockedBg, borderColor: C.outline },
+                  ]}
+                >
+                  <Ionicons name={EXPRESSION_ICONS[expr]} size={15} color={C.navy} />
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+        </View>
+
+        {/* Identity */}
+        <View style={styles.identity}>
+          <View style={styles.identityRow}>
+            <RarityBadge rarity={companion.rarity} tone="solid" />
+            <Text style={[styles.accessibleRank, { color: C.textFaint }]}>
+              {RARITY_LABELS[companion.rarity]}, {rank} of {RARITY_ORDER.length}
+            </Text>
+          </View>
+          <Text style={[styles.blurb, { color: C.textMuted }]}>{companion.blurb}</Text>
+          <Text style={[styles.accessoryLine, { color: C.textFaint }]}>Charm: {companion.accessory}</Text>
+        </View>
+
+        {/* Status note */}
+        {isEquipped ? (
+          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
+            <Ionicons name="checkmark-circle" size={15} color={C.navy} />
+            <Text style={[styles.statusNoteText, { color: C.navy }]}>
+              Equipped - its perk is the only one that applies.
+            </Text>
+          </View>
+        ) : owned ? null : claimed ? (
+          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <Ionicons name="time" size={15} color={C.textMuted} />
+            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>Milestone claimed - meet the requirement again via chests!</Text>
+          </View>
+        ) : (
+          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <Ionicons name="lock-closed" size={15} color={C.textMuted} />
+            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>
+              Locked - the silhouette hides the art, but rarity, capabilities and how to get it stay visible.
+            </Text>
+          </View>
+        )}
+
+        {claimNote ? (
+          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
+            <Ionicons name="sparkles" size={15} color={C.navy} />
+            <Text style={[styles.statusNoteText, { color: C.navy }]} accessibilityLiveRegion="polite">
+              {claimNote}
+            </Text>
+          </View>
+        ) : null}
+
+        <CapabilityList companion={companion} equippedId={data.equipped} />
+
+        <HowToGet
+          companion={companion}
+          appState={appState}
+          claimed={claimed}
+          claiming={claiming}
+          onClaim={handleClaim}
+          onGoToChests={onGoToChests}
+        />
+
+        {/* Actions */}
+        <View style={styles.actions}>
+          {owned ? (
+            <NeoButton
+              label={isEquipped ? 'Unequip' : 'Equip'}
+              icon={isEquipped ? 'star-outline' : 'star'}
+              variant={isEquipped ? 'secondary' : 'primary'}
+              fullWidth
+              onPress={() => actions.equip(isEquipped ? null : companion.id)}
+            />
+          ) : null}
+          {canSell ? (
+            <NeoButton
+              label="Sell in Market"
+              icon="pricetag"
+              variant="secondary"
+              fullWidth
+              onPress={onGoToChests}
+            />
+          ) : null}
+        </View>
+      </ScrollView>
+    </BottomSheet>
+  );
+}
+
+function HeaderBack({ onPress, C }: { onPress: () => void; C: Palette }) {
+  const backStyles = useMemo(
+    () =>
+      StyleSheet.create({
+        back: {
+          width: 44,
+          height: 44,
+          borderRadius: RADIUS.pill,
+          borderWidth: 2,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        pressed: {
+          transform: [{ translateY: 1 }],
+          opacity: 0.93,
+        },
+      }),
+    [],
+  );
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel="Back to the companion list"
+      style={({ pressed }) => [backStyles.back, pressed && backStyles.pressed, { borderColor: C.outline, backgroundColor: C.surface }]}
+    >
+      <Ionicons name="arrow-back" size={18} color={C.navy} />
+    </Pressable>
+  );
+}
+
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    fill: {
+      flex: 1,
+      minHeight: 0,
+    },
+    content: {
+      gap: SPACING.lg,
+      paddingBottom: SPACING.xl,
+    },
+    pressed: {
+      transform: [{ translateY: 1 }],
+      opacity: 0.93,
+    },
+    headerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+      paddingBottom: SPACING.md,
+    },
+    headerBody: {
+      flex: 1,
+      gap: 1,
+      minWidth: 0,
+    },
+    headerTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 17,
+      lineHeight: 22,
+    },
+    headerSubtitle: {
+      fontFamily: FONT.semibold,
+      fontSize: 12,
+    },
+    back: {
+      width: 44,
+      height: 44,
+      borderRadius: RADIUS.pill,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    close: {
+      width: 44,
+      height: 44,
+      borderRadius: RADIUS.pill,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    stageCard: {
+      alignItems: 'center',
+      borderWidth: 2,
+      borderRadius: RADIUS.xl,
+      padding: SPACING.lg,
+      gap: SPACING.md,
+    },
+    stageActions: {
+      flexDirection: 'row',
+      gap: 8,
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+    },
+    expressionRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      gap: 6,
+    },
+    expressionButton: {
+      width: 44,
+      height: 36,
+      borderRadius: RADIUS.sm,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    identity: {
+      alignItems: 'center',
+      gap: 6,
+    },
+    identityRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+    },
+    accessibleRank: {
+      fontFamily: FONT.bold,
+      fontSize: 11,
+    },
+    blurb: {
+      fontFamily: FONT.semibold,
+      fontSize: 13,
+      lineHeight: 18,
+      textAlign: 'center',
+    },
+    accessoryLine: {
+      fontFamily: FONT.semibold,
+      fontSize: 11.5,
+    },
+    statusNote: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+    },
+    statusNoteText: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      lineHeight: 17,
+      flex: 1,
+    },
+    actions: {
+      gap: SPACING.sm,
+    },
+    emptyText: {
+      fontFamily: FONT.semibold,
+      fontSize: 13,
+      paddingVertical: SPACING.lg,
+    },
+  });

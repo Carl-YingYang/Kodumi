@@ -13,12 +13,11 @@ import { RarityBadge, RarityText } from './RarityBadge';
 import { SheetHeader } from './MarketInfoSheets';
 import { useMarketStore } from '@/features/market/marketStore';
 import {
-  getMarketCompanion,
-  companionPerkLine,
+  getCatalogCompanion,
   RARITY_LABELS,
-  RARITY_SKILLS,
-  type MarketCompanion,
-} from '@/features/market/mock/companions';
+  type CompanionEntry,
+} from '@/features/companions/catalog';
+import { perkLine } from '@/features/companions/power';
 import { formatInkbits } from '@/features/market/economy/currency';
 
 /**
@@ -46,12 +45,12 @@ export function CollectionModal({
   const owned = useMemo(
     () =>
       data.owned
-        .map((id) => getMarketCompanion(id))
-        .filter((c): c is MarketCompanion => Boolean(c)),
+        .map((id) => getCatalogCompanion(id))
+        .filter((c): c is CompanionEntry => Boolean(c)),
     [data.owned],
   );
 
-  const detail = detailId ? getMarketCompanion(detailId) ?? null : null;
+  const detail = detailId ? getCatalogCompanion(detailId) ?? null : null;
   const gridCols = windowWidth >= 500 ? 3 : 2;
   const gridGap = SPACING.md;
   const gridWidth = (windowWidth - 2 * SPACING.lg - (gridCols - 1) * gridGap) / gridCols;
@@ -93,15 +92,23 @@ export function CollectionModal({
               </Pressable>
               <View style={{ flex: 1 }} />
             </View>
-            <CompanionArt artId={detail.artId} rarity={detail.rarity} size={120} equipped={data.equipped === detail.id} />
+            <CompanionArt companionId={detail.id} rarity={detail.rarity} size={120} equipped={data.equipped === detail.id} />
             <Text style={[styles.detailName, { color: C.navy }]}>{detail.name}</Text>
             <RarityBadge rarity={detail.rarity} tone="solid" />
             <Text style={[styles.detailBlurb, { color: C.textMuted }]}>{detail.blurb}</Text>
             <View style={[styles.perkBox, { borderColor: C.outline, backgroundColor: C.lockedBg }]}>
               <Text style={[styles.perkTitle, { color: C.navy }]}>Active perk</Text>
-              <Text style={[styles.perkText, { color: C.navy }]}>{companionPerkLine(detail.id)}</Text>
+              <Text style={[styles.perkText, { color: C.navy }]}>{perkLine(detail.id)}</Text>
               <Text style={[styles.perkTitle, { color: C.navy, marginTop: 6 }]}>Skill</Text>
-              <Text style={[styles.perkText, { color: C.navy }]}>{RARITY_SKILLS[detail.rarity]}</Text>
+              {detail.skills.length > 0 ? (
+                detail.skills.map((skill) => (
+                  <Text key={skill.name} style={[styles.perkText, { color: C.navy }]}>
+                    {skill.name} ({skill.cooldown})
+                  </Text>
+                ))
+              ) : (
+                <Text style={[styles.perkText, { color: C.navy }]}>No skill</Text>
+              )}
             </View>
             {data.equipped === detail.id ? (
               <Text style={[styles.activeNote, { color: C.success }]}>
@@ -140,7 +147,7 @@ export function CollectionModal({
                     { backgroundColor: C.surface, borderColor: C.outline, width: gridWidth },
                   ]}
                 >
-                  <CompanionArt artId={companion.artId} rarity={companion.rarity} size={72} equipped={data.equipped === companion.id} />
+                  <CompanionArt companionId={companion.id} rarity={companion.rarity} size={72} equipped={data.equipped === companion.id} />
                   <Text style={[styles.gridName, { color: C.navy }]} numberOfLines={1}>
                     {companion.name}
                   </Text>
@@ -160,11 +167,11 @@ export function CollectionModal({
             <View style={styles.listingsBlock}>
               <Text style={[styles.listingsTitle, { color: C.navy }]}>Listed on the market</Text>
               {data.listings.map((listing) => {
-                const companion = getMarketCompanion(listing.companionId);
+                const companion = getCatalogCompanion(listing.companionId);
                 if (!companion) return null;
                 return (
                   <View key={listing.id} style={[styles.listingRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                    <CompanionArt artId={companion.artId} rarity={companion.rarity} size={44} />
+                    <CompanionArt companionId={companion.id} rarity={companion.rarity} size={44} />
                     <View style={styles.listingBody}>
                       <View style={styles.listingTitleRow}>
                         <Text style={[styles.listingName, { color: C.navy }]} numberOfLines={1}>

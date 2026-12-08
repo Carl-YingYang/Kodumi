@@ -6,7 +6,7 @@ import { FONT, RADIUS, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { rarityColor, raritySoftColor } from './rarityTokens';
-import { RARITY_LABELS, RARITY_PIPS, RARITY_ORDER, type Rarity } from '@/features/market/mock/companions';
+import { RARITY_LABELS, RARITY_PIPS, RARITY_ORDER, type Rarity } from '@/features/companions/catalog';
 
 type Tone = 'solid' | 'outline';
 

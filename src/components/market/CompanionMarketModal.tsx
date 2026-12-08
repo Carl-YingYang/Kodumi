@@ -20,14 +20,14 @@ import {
 import { useMarketStore } from '@/features/market/marketStore';
 import { MARKET_LISTINGS, type MarketListing } from '@/features/market/mock/listings';
 import {
-  getMarketCompanion,
-  companionPerkLine,
+  getCatalogCompanion,
   RARITY_LABELS,
   RARITY_ORDER,
-  type MarketCompanion,
+  type CompanionEntry,
   type Rarity,
-} from '@/features/market/mock/companions';
-import { PRICE_BANDS } from '@/features/market/economy/constants';
+} from '@/features/companions/catalog';
+import { perkLine, effectiveMarketTaxRate } from '@/features/companions/power';
+import { MARKET_TAX_RATE, PRICE_BANDS } from '@/features/market/economy/constants';
 import { formatInkbits, inkbitsA11yLabel } from '@/features/market/economy/currency';
 import { listingBreakdown, quickSellPayout, validateListingPrice } from '@/features/market/economy/trade';
 
@@ -71,14 +71,14 @@ export function CompanionMarketModal({
   const nestedOpenRef = useRef(false);
 
   const buyListing = detailId ? MARKET_LISTINGS.find((l) => l.id === detailId) ?? null : null;
-  const buyCompanion = buyListing ? getMarketCompanion(buyListing.companionId) ?? null : null;
-  const sellCompanion = sellId ? getMarketCompanion(sellId) ?? null : null;
+  const buyCompanion = buyListing ? getCatalogCompanion(buyListing.companionId) ?? null : null;
+  const sellCompanion = sellId ? getCatalogCompanion(sellId) ?? null : null;
 
   const ownedSellable = useMemo(
     () =>
       data.owned
-        .map((id) => getMarketCompanion(id))
-        .filter((c): c is MarketCompanion => Boolean(c))
+        .map((id) => getCatalogCompanion(id))
+        .filter((c): c is CompanionEntry => Boolean(c))
         .sort(
           (a, b) =>
             RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) ||
@@ -90,14 +90,14 @@ export function CompanionMarketModal({
   const listings = useMemo(() => {
     const term = search.trim().toLowerCase();
     let rows = MARKET_LISTINGS.filter((l) => !data.purchasedListingIds.includes(l.id));
-    if (rarityFilter !== 'all') rows = rows.filter((l) => getMarketCompanion(l.companionId)?.rarity === rarityFilter);
+    if (rarityFilter !== 'all') rows = rows.filter((l) => getCatalogCompanion(l.companionId)?.rarity === rarityFilter);
     if (term) {
       rows = rows.filter((l) => {
-        const companion = getMarketCompanion(l.companionId);
+        const companion = getCatalogCompanion(l.companionId);
         return Boolean(companion && companion.name.toLowerCase().includes(term));
       });
     }
-    const rarityOf = (l: MarketListing) => RARITY_ORDER.indexOf(getMarketCompanion(l.companionId)?.rarity ?? 'common');
+    const rarityOf = (l: MarketListing) => RARITY_ORDER.indexOf(getCatalogCompanion(l.companionId)?.rarity ?? 'common');
     return [...rows].sort((a, b) => {
       if (sort === 'price-asc') return a.price - b.price;
       if (sort === 'price-desc') return b.price - a.price;
@@ -259,12 +259,12 @@ export function CompanionMarketModal({
           </View>
           <ScrollView contentContainerStyle={styles.detailBody} showsVerticalScrollIndicator={false}>
             <View style={[styles.detailCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
-              <CompanionArt artId={buyCompanion.artId} rarity={buyCompanion.rarity} size={104} />
+              <CompanionArt companionId={buyCompanion.id} rarity={buyCompanion.rarity} size={104} />
               <Text style={[styles.detailName, { color: C.navy }]}>{buyCompanion.name}</Text>
               <RarityBadge rarity={buyCompanion.rarity} tone="solid" />
               <Text style={[styles.detailBlurb, { color: C.textMuted }]}>{buyCompanion.blurb}</Text>
               <View style={styles.detailMeta}>
-                <Text style={[styles.metaLine, { color: C.navy }]}>Perk: {companionPerkLine(buyCompanion.id)}</Text>
+                <Text style={[styles.metaLine, { color: C.navy }]}>Perk: {perkLine(buyCompanion.id)}</Text>
                 <Text style={[styles.metaLine, { color: C.textMuted }]}>Seller: {buyListing.sellerLabel}</Text>
               </View>
               <View style={styles.priceRow}>
@@ -366,7 +366,7 @@ function BuyConfirmSheet({
 }) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const companion = listing ? getMarketCompanion(listing.companionId) : null;
+  const companion = listing ? getCatalogCompanion(listing.companionId) : null;
   if (!listing || !companion) return null;
   const after = balance - listing.price;
   return (
@@ -379,7 +379,7 @@ function BuyConfirmSheet({
       <SheetHeader icon="cart" title="Confirm purchase" onClose={onClose} />
       <View style={styles.confirmBody}>
         <View style={[styles.confirmRow, { borderColor: C.outline, backgroundColor: C.surface }]}>
-          <CompanionArt artId={companion.artId} rarity={companion.rarity} size={56} />
+          <CompanionArt companionId={companion.id} rarity={companion.rarity} size={56} />
           <View style={styles.confirmRowBody}>
             <Text style={[styles.confirmName, { color: C.navy }]}>{companion.name}</Text>
             <RarityText rarity={companion.rarity} />
@@ -521,7 +521,7 @@ function BuyPanel({
       ) : (
         <ScrollView style={styles.listFill} contentContainerStyle={styles.listContent} showsVerticalScrollIndicator={false}>
           {listings.map((listing) => {
-            const companion = getMarketCompanion(listing.companionId);
+            const companion = getCatalogCompanion(listing.companionId);
             if (!companion) return null;
             const isOwned = owned.includes(companion.id);
             return (
@@ -552,7 +552,7 @@ function ListingCard({
   owned,
   onPress,
 }: PanelStyles & {
-  companion: MarketCompanion;
+  companion: CompanionEntry;
   price: number;
   sellerLabel: string;
   owned: boolean;
@@ -569,7 +569,7 @@ function ListingCard({
         { backgroundColor: C.surface, borderColor: C.outline },
       ]}
     >
-      <CompanionArt artId={companion.artId} rarity={companion.rarity} size={56} />
+      <CompanionArt companionId={companion.id} rarity={companion.rarity} size={56} />
       <View style={styles.listingBody}>
         <View style={styles.listingTitleRow}>
           <Text style={[styles.listingName, { color: C.navy }]} numberOfLines={1}>
@@ -578,7 +578,7 @@ function ListingCard({
           <RarityText rarity={companion.rarity} />
         </View>
         <Text style={[styles.listingPerk, { color: C.textMuted }]} numberOfLines={1}>
-          {companionPerkLine(companion.id)}
+          {perkLine(companion.id)}
         </Text>
         <View style={styles.listingMetaRow}>
           <Text style={[styles.sellerText, { color: C.textMuted }]}>{sellerLabel}</Text>
@@ -613,10 +613,10 @@ function SellPanel({
   onCancelListing,
   onGoToChests,
 }: PanelStyles & {
-  owned: MarketCompanion[];
+  owned: CompanionEntry[];
   equippedId: string | null;
   listings: { id: string; companionId: string; price: number; status: 'active' }[];
-  selected: MarketCompanion | null;
+  selected: CompanionEntry | null;
   onSelect: (companionId: string) => void;
   onClearSelection: () => void;
   onQuickSell: (companionId: string) => number;
@@ -624,14 +624,15 @@ function SellPanel({
   onCancelListing: (listingId: string) => boolean;
   onGoToChests: () => void;
 }) {
-  const [quickSellConfirm, setQuickSellConfirm] = useState<MarketCompanion | null>(null);
+  const [quickSellConfirm, setQuickSellConfirm] = useState<CompanionEntry | null>(null);
   const [listPrice, setListPrice] = useState('');
   const [listError, setListError] = useState<string | null>(null);
 
   const band = selected ? PRICE_BANDS[selected.rarity] : null;
   const priceValue = parseInt(listPrice, 10);
   const validation = selected && band ? validateListingPrice(selected.rarity, Number.isFinite(priceValue) ? priceValue : 0) : null;
-  const breakdown = validation && validation.ok ? listingBreakdown(validation.clamped) : null;
+  const effectiveTax = effectiveMarketTaxRate(MARKET_TAX_RATE, equippedId);
+  const breakdown = validation && validation.ok ? listingBreakdown(validation.clamped, effectiveTax) : null;
 
   if (selected && band) {
     const payout = quickSellPayout(selected.id);
@@ -639,7 +640,7 @@ function SellPanel({
     return (
       <ScrollView style={styles.listFill} contentContainerStyle={styles.listContent} showsVerticalScrollIndicator={false}>
         <View style={[styles.sellHead, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <CompanionArt artId={selected.artId} rarity={selected.rarity} size={64} />
+          <CompanionArt companionId={selected.id} rarity={selected.rarity} size={64} />
           <View style={styles.sellHeadBody}>
             <Text style={[styles.sellName, { color: C.navy }]}>{selected.name}</Text>
             <RarityBadge rarity={selected.rarity} />
@@ -659,6 +660,13 @@ function SellPanel({
             <Ionicons name="heart" size={15} color={C.danger} />
             <Text style={[styles.reasonText, { color: C.navy }]}>
               This companion is equipped - unequip it in My Collection before selling.
+            </Text>
+          </View>
+        ) : selected.bound ? (
+          <View style={[styles.reasonBox, { backgroundColor: C.rarityMythicSoft, borderColor: C.rarityMythic }]}>
+            <Ionicons name="lock-closed" size={15} color={C.navy} />
+            <Text style={[styles.reasonText, { color: C.navy }]}>
+              Account-bound: {selected.name} can&apos;t be sold or traded.
             </Text>
           </View>
         ) : (
@@ -748,7 +756,7 @@ function SellPanel({
                     <Text style={[styles.breakdownValue, { color: C.navy }]}>{formatInkbits(breakdown.price)}</Text>
                   </View>
                   <View style={styles.breakdownRow}>
-                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Tax (10%)</Text>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Tax ({Math.round(effectiveTax * 100)}%)</Text>
                     <Text style={[styles.breakdownValue, { color: C.danger }]}>{formatInkbits(breakdown.tax)}</Text>
                   </View>
                   <View style={styles.breakdownRow}>
@@ -806,11 +814,11 @@ function SellPanel({
         <View style={styles.listingsBlock}>
           <Text style={[styles.listingsTitle, { color: C.navy }]}>Your listings</Text>
           {listings.map((listing) => {
-            const companion = getMarketCompanion(listing.companionId);
+            const companion = getCatalogCompanion(listing.companionId);
             if (!companion) return null;
             return (
               <View key={listing.id} style={[styles.listingRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                <CompanionArt artId={companion.artId} rarity={companion.rarity} size={48} />
+                <CompanionArt companionId={companion.id} rarity={companion.rarity} size={48} />
                 <View style={styles.listingBody}>
                   <View style={styles.listingTitleRow}>
                     <Text style={[styles.listingName, { color: C.navy }]} numberOfLines={1}>
@@ -851,14 +859,14 @@ function SellPanel({
                 key={companion.id}
                 onPress={() => onSelect(companion.id)}
                 accessibilityRole="button"
-                accessibilityLabel={`Sell ${companion.name}, ${RARITY_LABELS[companion.rarity]}${isEquipped ? ', equipped' : ''}`}
+                accessibilityLabel={`Sell ${companion.name}, ${RARITY_LABELS[companion.rarity]}${isEquipped ? ', equipped' : ''}${companion.bound ? ', account-bound' : ''}`}
                 style={({ pressed }) => [
                   styles.listingRow,
                   pressed && styles.pressed,
                   { backgroundColor: C.surface, borderColor: C.outline },
                 ]}
               >
-                <CompanionArt artId={companion.artId} rarity={companion.rarity} size={56} />
+                <CompanionArt companionId={companion.id} rarity={companion.rarity} size={56} />
                 <View style={styles.listingBody}>
                   <View style={styles.listingTitleRow}>
                     <Text style={[styles.listingName, { color: C.navy }]} numberOfLines={1}>
@@ -868,6 +876,10 @@ function SellPanel({
                   </View>
                   {isEquipped ? (
                     <Text style={[styles.equippedHint, { color: C.danger }]}>Equipped - unequip first</Text>
+                  ) : companion.bound ? (
+                    <Text style={[styles.equippedHint, { color: C.rarityMythic }]} numberOfLines={1}>
+                      Account-bound - can&apos;t be sold
+                    </Text>
                   ) : (
                     <Text style={[styles.listingPerk, { color: C.textMuted }]} numberOfLines={1}>
                       Quick sell: {formatInkbits(quickSellPayout(companion.id))} Ink

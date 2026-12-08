@@ -1,70 +1,67 @@
 import { useMemo } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import { FONT, RADIUS, neoShadow, type Palette } from '@/constants/theme';
+import { RADIUS, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { rarityColor, raritySoftColor } from './rarityTokens';
-import { SPRITES, type CompanionId as SpriteId } from '@/assets/sprites';
+import { PixelCompanion } from '@/components/companions/PixelCompanion';
 
-import type { Rarity } from '@/features/market/mock/companions';
+import type { Rarity } from '@/features/companions/catalog';
 
 export interface CompanionArtProps {
-  /** Existing Kodumi sprite set to reuse (null = silhouette placeholder). */
-  artId: SpriteId | null;
+  /** Catalog companion id (art is looked up in the sprite grids). */
+  companionId: string;
   rarity: Rarity;
-  /** Frame box size in px (art fills ~72% of it). */
+  /** Frame box size in px (art fills ~78% of it). */
   size?: number;
   /** Shows a small "Equipped" star chip in the corner. */
   equipped?: boolean;
+  /** Locked state: the black silhouette (no face, no flair). */
+  silhouette?: boolean;
 }
 
 /**
- * A market companion's portrait: the existing pixel sprite inside a
- * rarity-styled frame. Rarity is expressed with THREE channels so it is never
- * color-only: frame style (dashed/solid/thick/glow), an accessory overlay for
- * Epic/Legendary, and the RarityBadge's pips/text used alongside this art.
- * Companions without art get a clean silhouette + "Art coming soon" label.
+ * A companion's portrait: the authored pixel sprite inside a rarity-styled
+ * frame. Rarity is expressed with THREE channels so it is never color-only:
+ * frame style (dashed/solid/double-thick/glow), a rank accessory overlay for
+ * Epic+ ranks, and the RarityBadge's pips/text used alongside this art.
+ * Locked companions render the black silhouette.
  */
-export function CompanionArt({ artId, rarity, size = 64, equipped = false }: CompanionArtProps) {
+export function CompanionArt({ companionId, rarity, size = 64, equipped = false, silhouette = false }: CompanionArtProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C, rarity), [C, rarity]);
 
   const color = rarityColor(C, rarity);
-  const artPx = Math.round(size * 0.72);
-  const sprite = artId ? SPRITES[artId].idle[0] : null;
+  const artPx = Math.round(size * 0.78);
   const isLegendary = rarity === 'legendary';
   const isEpic = rarity === 'epic';
+  const isMythic = rarity === 'mythic';
 
   return (
     <View
       style={[
         styles.frame,
         { width: size, height: size },
-        isLegendary && { shadowColor: color, ...neoShadow(3, color) },
+        (isLegendary || isMythic) && { shadowColor: color, ...neoShadow(3, color) },
       ]}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      {sprite ? (
-        <Image
-          source={sprite}
-          style={{ width: artPx, height: artPx }}
-          accessibilityIgnoresInvertColors
-        />
-      ) : (
-        <View style={styles.silhouetteBox}>
-          <Image
-            source={SPRITES.nimbus.idle[0]}
-            style={[{ width: artPx, height: artPx }, styles.silhouette]}
-            accessibilityIgnoresInvertColors
-          />
-          <Text style={[styles.silhouetteLabel, { color: C.textFaint }]}>Art coming soon</Text>
-        </View>
-      )}
+      <PixelCompanion
+        companionId={companionId}
+        size={artPx}
+        silhouette={silhouette}
+        expression={silhouette ? 'neutral' : 'happy'}
+        flair={!silhouette && (isEpic || isLegendary || isMythic)}
+      />
 
       {/* Accessory overlay: rarity beyond color */}
-      {isLegendary ? (
+      {silhouette ? null : isMythic ? (
+        <View style={[styles.accessory, { backgroundColor: C.rarityMythicSoft, borderColor: C.rarityMythic }]}>
+          <Ionicons name="planet" size={10} color={C.navy} />
+        </View>
+      ) : isLegendary ? (
         <View style={[styles.accessory, { backgroundColor: C.gold, borderColor: C.outline }]}>
           <Ionicons name="ribbon" size={10} color={C.navy} />
         </View>
@@ -93,24 +90,10 @@ const makeStyles = (C: Palette, rarity: Rarity) => {
       borderWidth: 2.5,
       // Rarity frame styles (one channel of the non-color-only rule):
       // dashed = Common, solid = Uncommon, double-thick = Rare/Epic,
-      // thick + rarity glow shadow = Legendary.
+      // thick + rarity glow shadow = Legendary/Mythic.
       borderStyle: rarity === 'common' ? 'dashed' : 'solid',
       borderColor: rarity === 'common' ? C.textFaint : color,
       backgroundColor: raritySoftColor(C, rarity),
-    },
-    silhouetteBox: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 2,
-    },
-    silhouette: {
-      tintColor: C.textFaint,
-      opacity: 0.55,
-    },
-    silhouetteLabel: {
-      fontFamily: FONT.bold,
-      fontSize: 7,
-      textAlign: 'center',
     },
     accessory: {
       position: 'absolute',

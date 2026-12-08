@@ -6,6 +6,7 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withDelay,
   withRepeat,
   withSequence,
   withTiming,
@@ -22,13 +23,14 @@ import { raritySoftColor, rarityColor } from './rarityTokens';
 import { RarityBadge } from './RarityBadge';
 import { SheetHeader } from './MarketInfoSheets';
 import { useMarketStore, type OpenChestResult } from '@/features/market/marketStore';
-import { CHESTS, PITY_HINT, type ChestDef } from '@/features/market/mock/chests';
+import { CHESTS, MYTHIC_PITY_HINT, PITY_HINT, type ChestDef } from '@/features/market/mock/chests';
+import { MYTHIC_PITY_OPENS } from '@/features/market/economy/constants';
 import {
-  getMarketCompanion,
-  companionPerkLine,
+  companionsOfRarity,
+  getCatalogCompanion,
   RARITY_LABELS,
-  RARITY_SKILLS,
-} from '@/features/market/mock/companions';
+} from '@/features/companions/catalog';
+import { perkLine } from '@/features/companions/power';
 import { formatInkbits, inkbitsA11yLabel } from '@/features/market/economy/currency';
 
 /** Pixel chest art, drawn with themed Views (no new image assets). */
@@ -42,12 +44,12 @@ const CHEST_MAP: string[] = [
   '.ooooooo.',
 ];
 
-type ChestKind = 'wooden' | 'silver' | 'golden';
+type ChestKind = 'wooden' | 'silver' | 'golden' | 'legendary';
 
 function PixelChest({ kind, size = 40 }: { kind: ChestKind; size?: number }) {
   const C = useThemeColors();
   const body =
-    kind === 'wooden' ? C.yellow : kind === 'silver' ? C.textMuted : C.gold;
+    kind === 'wooden' ? C.yellow : kind === 'silver' ? C.textMuted : kind === 'golden' ? C.gold : C.rarityMythic;
   const cell = Math.max(2, Math.round(size / 9));
   const drawW = cell * 9;
   const drawH = cell * CHEST_MAP.length;
@@ -57,7 +59,7 @@ function PixelChest({ kind, size = 40 }: { kind: ChestKind; size?: number }) {
         <View key={y} style={{ flexDirection: 'row', height: cell }}>
           {row.split('').map((px, x) => {
             if (px === '.') return <View key={x} style={{ width: cell }} />;
-            const bg = px === 'o' ? C.outline : px === 'L' ? C.outline : body;
+            const bg = px === 'o' ? C.outline : px === 'L' ? (kind === 'legendary' ? C.gold : C.outline) : body;
             return <View key={x} style={{ width: cell, height: cell, backgroundColor: bg }} />;
           })}
         </View>
@@ -67,9 +69,10 @@ function PixelChest({ kind, size = 40 }: { kind: ChestKind; size?: number }) {
 }
 
 /**
- * Chests modal: three chest types with transparent drop rates, balance
- * checks, an open sequence (shake -> glow -> reveal) with skip, duplicate
- * refunds and the pity guarantee.
+ * Chests modal: four chest types with transparent drop rates (including the
+ * Legendary Chest's Mythic odds and its hard pity counter), balance checks,
+ * an open sequence (shake -> glow -> reveal) with skip, duplicate refunds and
+ * per-companion share math.
  */
 export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { data, actions } = useMarketStore();
@@ -137,12 +140,29 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
 
               {expanded ? (
                 <View style={[styles.ratesTable, { borderColor: C.outline }]}>
-                  {chest.rates.map((rate) => (
-                    <View key={rate.rarity} style={styles.ratesRow}>
-                      <Text style={[styles.ratesRarity, { color: C.navy }]}>{RARITY_LABELS[rate.rarity]}</Text>
-                      <Text style={[styles.ratesPercent, { color: C.textMuted }]}>{rate.percent}%</Text>
-                    </View>
-                  ))}
+                  {chest.rates.map((rate) => {
+                    const count = companionsOfRarity(rate.rarity).length;
+                    return (
+                      <View key={rate.rarity} style={styles.ratesRow}>
+                        <Text style={[styles.ratesRarity, { color: C.navy }]}>{RARITY_LABELS[rate.rarity]}</Text>
+                        <Text style={[styles.ratesPercent, { color: C.textMuted }]}>
+                          {rate.percent}% · {count} friend{count === 1 ? '' : 's'} · {(rate.percent / count).toFixed(1)}% each
+                        </Text>
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : null}
+
+              {expanded && chest.mythicPity ? (
+                <View style={[styles.mythicPityLine, { backgroundColor: C.rarityMythicSoft, borderColor: C.rarityMythic }]}>
+                  <Ionicons name="planet" size={14} color={C.navy} />
+                  <Text style={[styles.pityText, { color: C.navy, flex: 1 }]}>{MYTHIC_PITY_HINT}</Text>
+                  <View style={[styles.pityChip, { backgroundColor: C.surface, borderColor: C.rarityMythic }]}>
+                    <Text style={[styles.pityCount, { color: C.navy }]}>
+                      {Math.max(0, MYTHIC_PITY_OPENS - data.legendaryPity)} left
+                    </Text>
+                  </View>
                 </View>
               ) : null}
 
@@ -177,7 +197,9 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
   const [phase, setPhase] = useState<'shake' | 'reveal'>(reduceMotion ? 'reveal' : 'shake');
   const shake = useSharedValue(0);
   const glow = useSharedValue(0);
+  const aura = useSharedValue(0);
 
+  const isSpecial = result.rarity === 'legendary' || result.rarity === 'mythic';
   const glowColor = raritySoftColor(C, result.rarity);
   const glowBorder = rarityColor(C, result.rarity);
 
@@ -190,9 +212,16 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
       withTiming(0, { duration: 90, reduceMotion: ReduceMotion.System }),
     );
     glow.value = withTiming(1, { duration: GLOW_MS, reduceMotion: ReduceMotion.System });
+    if (isSpecial) {
+      // Legendary/Mythic aura burst: a slow pulsing ring while the chest glows.
+      aura.value = withDelay(
+        SHAKE_MS,
+        withRepeat(withSequence(withTiming(1, { duration: 420, reduceMotion: ReduceMotion.System }), withTiming(0.55, { duration: 420, reduceMotion: ReduceMotion.System })), -1, true),
+      );
+    }
     const timer = setTimeout(() => setPhase('reveal'), SHAKE_MS + GLOW_MS);
     return () => clearTimeout(timer);
-  }, [reduceMotion, shake, glow]);
+  }, [reduceMotion, shake, glow, aura, isSpecial]);
 
   const chestStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: shake.value * 7 }, { rotate: `${shake.value * 3}deg` }],
@@ -201,8 +230,12 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
   const glowStyle = useAnimatedStyle(() => ({
     opacity: glow.value * 0.75,
   }));
+  const auraStyle = useAnimatedStyle(() => ({
+    opacity: aura.value * 0.8,
+    transform: [{ scale: 0.85 + aura.value * 0.25 }],
+  }));
 
-  const companion = getMarketCompanion(result.companionId);
+  const companion = getCatalogCompanion(result.companionId);
 
   if (!companion) {
     return (
@@ -220,8 +253,14 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
       {phase === 'shake' ? (
         <View style={styles.shakeWrap}>
           <Animated.View style={[styles.glowRing, { backgroundColor: glowColor }, glowStyle]} pointerEvents="none" />
+          {isSpecial ? (
+            <Animated.View
+              style={[styles.glowRing, { borderWidth: 3, borderColor: glowBorder, backgroundColor: 'transparent' }, auraStyle]}
+              pointerEvents="none"
+            />
+          ) : null}
           <Animated.View style={chestStyle}>
-            <PixelChest kind="golden" size={84} />
+            <PixelChest kind={result.rarity === 'mythic' ? 'legendary' : (result.rarity === 'legendary' ? 'legendary' : 'golden')} size={84} />
           </Animated.View>
           <Pressable
             onPress={() => setPhase('reveal')}
@@ -234,20 +273,35 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.revealWrap} showsVerticalScrollIndicator={false}>
-          <View style={[styles.revealCard, { backgroundColor: C.surface, borderColor: glowBorder }, styles.revealCardWide]}>
+          <View
+            style={[
+              styles.revealCard,
+              { backgroundColor: C.surface, borderColor: glowBorder },
+              styles.revealCardWide,
+              isSpecial && { borderWidth: 4, shadowColor: glowBorder, shadowOpacity: 0.6, shadowRadius: 14 },
+            ]}
+          >
             <Text style={[styles.revealKicker, { color: C.textMuted }]}>
-              {result.duplicate ? 'Duplicate!' : 'New companion!'}
+              {result.duplicate ? 'Duplicate!' : result.rarity === 'mythic' ? 'A MYTHIC appears!' : 'New companion!'}
               {result.forcedByPity ? '  (pity guaranteed)' : ''}
             </Text>
-            <CompanionArt artId={companion.artId} rarity={companion.rarity} size={112} />
+            <CompanionArt companionId={companion.id} rarity={companion.rarity} size={112} />
             <Text style={[styles.revealName, { color: C.navy }]}>{companion.name}</Text>
             <RarityBadge rarity={companion.rarity} tone="solid" />
             <Text style={[styles.revealBlurb, { color: C.textMuted }]}>{companion.blurb}</Text>
             <View style={[styles.perkBox, { borderColor: C.outline, backgroundColor: C.lockedBg }]}>
               <Text style={[styles.perkTitle, { color: C.navy }]}>Perk</Text>
-              <Text style={[styles.perkText, { color: C.navy }]}>{companionPerkLine(companion.id)}</Text>
-              <Text style={[styles.perkTitle, { color: C.navy, marginTop: 6 }]}>Skill</Text>
-              <Text style={[styles.perkText, { color: C.navy }]}>{RARITY_SKILLS[companion.rarity]}</Text>
+              <Text style={[styles.perkText, { color: C.navy }]}>{perkLine(companion.id)}</Text>
+              <Text style={[styles.perkTitle, { color: C.navy, marginTop: 6 }]}>Skills</Text>
+              {companion.skills.length > 0 ? (
+                companion.skills.map((skill) => (
+                  <Text key={skill.name} style={[styles.perkText, { color: C.navy }]}>
+                    {skill.name} - {skill.description} ({skill.cooldown})
+                  </Text>
+                ))
+              ) : (
+                <Text style={[styles.perkText, { color: C.navy }]}>No skill yet</Text>
+              )}
             </View>
             {result.duplicate ? (
               <View style={[styles.refundBox, { backgroundColor: C.mint, borderColor: C.outline }]}>
@@ -256,6 +310,11 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
                   Already in your collection - converted to +{formatInkbits(result.refund)} Inkbits
                 </Text>
               </View>
+            ) : null}
+            {companion.bound ? (
+              <Text style={[styles.boundNote, { color: C.rarityMythic }]}>
+                Account-bound: can&apos;t be sold or traded.
+              </Text>
             ) : null}
             <NeoButton label="Nice!" fullWidth onPress={onDone} />
           </View>
@@ -301,6 +360,14 @@ const makeStyles = (C: Palette) =>
     pityCount: {
       fontFamily: FONT.bold,
       fontSize: 11,
+    },
+    mythicPityLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
     },
     chestRow: {
       borderWidth: 2,
@@ -371,14 +438,17 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
+      gap: SPACING.sm,
     },
     ratesRarity: {
       fontFamily: FONT.bold,
       fontSize: 12.5,
     },
     ratesPercent: {
-      fontFamily: FONT.extrabold,
-      fontSize: 12.5,
+      fontFamily: FONT.semibold,
+      fontSize: 11.5,
+      textAlign: 'right',
+      flexShrink: 1,
     },
     overlay: {
       position: 'absolute',
@@ -467,6 +537,10 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 12.5,
       lineHeight: 17,
+    },
+    boundNote: {
+      fontFamily: FONT.bold,
+      fontSize: 12,
     },
     refundBox: {
       flexDirection: 'row',

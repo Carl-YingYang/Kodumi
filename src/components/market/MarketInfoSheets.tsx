@@ -20,7 +20,8 @@ import {
   PRICE_BANDS,
   QUICK_SELL_RATE,
 } from '@/features/market/economy/constants';
-import { RARITY_ORDER, RARITY_PERKS, RARITY_SKILLS, type Rarity } from '@/features/market/mock/companions';
+import { RARITY_ORDER, type Rarity } from '@/features/companions/catalog';
+import { RANK_SKILL_SUMMARY, rankPerkSummary } from '@/features/companions/power';
 
 export interface SheetChromeProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -89,19 +90,19 @@ export function HowToEarnSheet({ visible, onClose }: { visible: boolean; onClose
           </Text>
         </View>
         <View style={styles.rows}>
-          <InfoRow label="Lesson completed" value={`Base: 1 ${CURRENCY.short} per ~10 XP (min 5)`} />
+          <InfoRow label="Lesson completed" value={`Base: 1 ${CURRENCY.short} per ~8 XP (min 6)`} />
           <InfoRow label="First-try perfect lesson" value={`+${LESSON_PERFECT_BONUS}`} />
           <InfoRow label="Daily streak bonus" value={`+${STREAK_BONUS_PER_DAY} per day, max +${STREAK_BONUS_CAP}`} />
           <InfoRow label="Unit completed" value={`+${UNIT_COMPLETED_BONUS} + Wooden Chest`} />
           <InfoRow label="Course completed" value={`+${COURSE_COMPLETED_BONUS} + Silver Chest`} />
-          <InfoRow label="Equipped companion perk" value="+3% to +15% (one at a time)" />
+          <InfoRow label="Equipped companion perk" value="+2% to +25% (one at a time)" />
         </View>
         <View style={styles.spendHeader}>
           <CurrencyIcon size={16} />
           <Text style={[styles.spendTitle, { color: C.navy }]}>Where Inkbits go</Text>
         </View>
         <View style={styles.rows}>
-          <InfoRow label="Chests" value={`Wooden ${CHEST_PRICES.wooden} / Silver ${CHEST_PRICES.silver} / Golden ${CHEST_PRICES.golden}`} />
+          <InfoRow label="Chests" value={`Wooden ${CHEST_PRICES.wooden} / Silver ${CHEST_PRICES.silver} / Golden ${CHEST_PRICES.golden} / Legendary ${CHEST_PRICES.legendary}`} />
           <InfoRow label="Course unlocks" value="Advanced courses" />
           <InfoRow label="Companion Market" value="Buy companions" />
           <InfoRow label="Cosmetics" value="Coming later" />
@@ -125,8 +126,9 @@ export function RarityGuideSheet({ visible, onClose }: { visible: boolean; onClo
         <View style={[styles.note, { backgroundColor: C.inkbitSoft, borderColor: C.outline }]}>
           <Ionicons name="information-circle" size={16} color={C.navy} />
           <Text style={[styles.noteText, { color: C.navy }]}>
-            Only the ONE equipped companion&apos;s perk applies - perks never stack. Skills are
-            descriptions in this prototype (not functional yet).
+            Only the ONE equipped companion&apos;s perk applies - perks never stack, and they do
+            NOT apply in Games (fair play). Skills are descriptions in this prototype (not
+            functional yet).
           </Text>
         </View>
       </ScrollView>
@@ -137,24 +139,29 @@ export function RarityGuideSheet({ visible, onClose }: { visible: boolean; onClo
 function RarityGuideRow({ rarity }: { rarity: Rarity }) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
-  const perk = RARITY_PERKS[rarity];
-  const perkParts: string[] = [];
-  if (perk.inkbitsPercent > 0) perkParts.push(`+${perk.inkbitsPercent}% Inkbits`);
-  if (perk.xpPercent > 0) perkParts.push(`+${perk.xpPercent}% XP`);
+  const perk = rankPerkSummary(rarity);
   const band = PRICE_BANDS[rarity];
+  const bound = rarity === 'mythic';
   return (
-    <View style={[styles.guideRow, { borderColor: C.outline, backgroundColor: C.surface }]}>
+    <View style={[styles.guideRow, { borderColor: C.outline, backgroundColor: C.surface }, bound && { borderColor: C.rarityMythic }]}>
       <View style={styles.guideHead}>
         <RarityBadge rarity={rarity} />
-        <View style={styles.bandChip}>
-          <CurrencyIcon size={16} />
-          <Text style={[styles.bandText, { color: C.textMuted }]}>
-            {band.min}-{band.max}
-          </Text>
-        </View>
+        {bound ? (
+          <View style={[styles.bandChip, { backgroundColor: C.rarityMythicSoft, borderColor: C.rarityMythic, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 }]}>
+            <Ionicons name="lock-closed" size={11} color={C.navy} />
+            <Text style={[styles.bandText, { color: C.navy }]}>Account-bound</Text>
+          </View>
+        ) : (
+          <View style={styles.bandChip}>
+            <CurrencyIcon size={16} />
+            <Text style={[styles.bandText, { color: C.textMuted }]}>
+              {band.min}-{band.max}
+            </Text>
+          </View>
+        )}
       </View>
       <Text style={[styles.guidePerk, { color: C.navy }]}>
-        {perkParts.length > 0 ? perkParts.join(' and ') : 'No perk'} - {RARITY_SKILLS[rarity]}
+        {perk} - {RANK_SKILL_SUMMARY[rarity]}
       </Text>
     </View>
   );

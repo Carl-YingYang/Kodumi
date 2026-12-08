@@ -10,7 +10,7 @@ import React, {
 
 import { useAuth } from '@/state/AuthProvider';
 
-import { getMarketCompanion } from './mock/companions';
+import { getCatalogCompanion } from '@/features/companions/catalog';
 import { PITY_RESET_RARITIES, getChest, rollChest } from './mock/chests';
 import { duplicateRefund, quickSellPayout, validateListingPrice } from './economy/trade';
 import type { ChestId } from './economy/constants';
@@ -22,7 +22,12 @@ import {
   saveMarketData,
   scopeForUser,
 } from './persistence';
-import type { ChestOpenResult, MarketData } from './types';
+import type {
+  ChestOpenResult,
+  CompanionFilter,
+  CompanionSort,
+  MarketData,
+} from './types';
 
 export type OpenChestResult = ChestOpenResult & { chestPrice: number };
 
@@ -35,16 +40,22 @@ interface MarketActions {
   openChest(chestId: ChestId): OpenChestResult | null;
   /** Buys a mock listing. Fails when short on funds, already owned or sold out. */
   buyListing(listingId: string, companionId: string, price: number): boolean;
-  /** Instant, no-tax sale to the shop. */
+  /** Instant, no-tax sale to the shop. Bound (Mythic) companions cannot be sold. */
   quickSell(companionId: string): number;
-  /** Lists an owned companion at a price inside the rarity band. */
+  /** Lists an owned companion at a price inside the rarity band. Bound companions cannot be listed. */
   listCompanion(companionId: string, price: number): boolean;
   /** Cancels an own listing; the companion returns to the inventory. */
   cancelListing(listingId: string): boolean;
-  /** Equips/unequips a market companion (null = none). */
+  /** Equips/unequips a companion (null = none). ONE perk applies at a time. */
   equip(companionId: string | null): void;
+  /** Claims a reached milestone companion (atomic; idempotent when already owned). */
+  claimMilestone(companionId: string): boolean;
+  /** Persists the Companion tab sort/filter preference. */
+  setCompanionPrefs(sort: CompanionSort, filter: CompanionFilter): void;
   /** Marks a paid course as unlocked (local, prototype). */
   unlockCourse(courseId: string): void;
+  /** Dev-only (Sprite Lab): grants companions into the local inventory. */
+  devGrant(companionIds: string[]): void;
   /** Dev-only: wipes this scope's market state back to demo defaults. */
   resetDemo(): void;
 }
@@ -142,14 +153,28 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       if (current.balance < chest.price) return null;
       mutatingRef.current = true;
       try {
-        const roll = rollChest(chest, current.pity);
+        const roll = rollChest(chest, current.pity, current.legendaryPity, current.owned);
         const duplicate = current.owned.includes(roll.companion.id);
         const refund = duplicate ? duplicateRefund(roll.companion.id) : 0;
         const next: MarketData = {
           ...current,
           balance: current.balance - chest.price + refund,
           owned: duplicate ? current.owned : [...current.owned, roll.companion.id],
-          pity: PITY_RESET_RARITIES.includes(roll.companion.rarity) ? 0 : current.pity + 1,
+          collectedAt: duplicate
+            ? current.collectedAt
+            : { ...current.collectedAt, [roll.companion.id]: new Date().toISOString() },
+          // Global pity: resets on any Rare-or-better drop.
+          pity: chest.rarePity
+            ? PITY_RESET_RARITIES.includes(roll.companion.rarity)
+              ? 0
+              : current.pity + 1
+            : 0,
+          // Legendary Chest Mythic pity: resets on the Mythic, counts otherwise.
+          legendaryPity: chest.mythicPity
+            ? roll.companion.rarity === 'mythic'
+              ? 0
+              : current.legendaryPity + 1
+            : current.legendaryPity,
         };
         commit(next);
         return {
@@ -176,12 +201,14 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       if (current.balance < safe) return false;
       if (current.owned.includes(companionId)) return false;
       if (current.purchasedListingIds.includes(listingId)) return false;
+      if (!getCatalogCompanion(companionId)) return false;
       mutatingRef.current = true;
       try {
         commit({
           ...current,
           balance: current.balance - safe,
           owned: [...current.owned, companionId],
+          collectedAt: { ...current.collectedAt, [companionId]: new Date().toISOString() },
           purchasedListingIds: [...current.purchasedListingIds, listingId],
         });
         return true;
@@ -197,6 +224,8 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       if (mutatingRef.current) return 0;
       const current = dataRef.current;
       if (!current.owned.includes(companionId)) return 0;
+      // The Mythic is account-bound: it can never be sold.
+      if (getCatalogCompanion(companionId)?.bound) return 0;
       const payout = quickSellPayout(companionId);
       mutatingRef.current = true;
       try {
@@ -220,8 +249,9 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       const current = dataRef.current;
       if (!current.owned.includes(companionId)) return false;
       if (current.equipped === companionId) return false;
-      const companion = getMarketCompanion(companionId);
-      if (!companion) return false;
+      const companion = getCatalogCompanion(companionId);
+      // The Mythic is account-bound: it can never be listed.
+      if (!companion || companion.bound) return false;
       const validation = validateListingPrice(companion.rarity, price);
       if (!validation.ok) return false;
       mutatingRef.current = true;
@@ -280,11 +310,63 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
     [commit],
   );
 
+  const claimMilestone = useCallback<MarketActions['claimMilestone']>(
+    (companionId) => {
+      if (mutatingRef.current) return false;
+      const companion = getCatalogCompanion(companionId);
+      if (!companion || !companion.obtain.some((o) => o.type === 'milestone')) return false;
+      const current = dataRef.current;
+      if (current.claimed.includes(companionId)) return false;
+      mutatingRef.current = true;
+      try {
+        const alreadyOwned = current.owned.includes(companionId);
+        commit({
+          ...current,
+          claimed: [...current.claimed, companionId],
+          owned: alreadyOwned ? current.owned : [...current.owned, companionId],
+          collectedAt: alreadyOwned
+            ? current.collectedAt
+            : { ...current.collectedAt, [companionId]: new Date().toISOString() },
+        });
+        return true;
+      } finally {
+        mutatingRef.current = false;
+      }
+    },
+    [commit],
+  );
+
+  const setCompanionPrefs = useCallback<MarketActions['setCompanionPrefs']>(
+    (sort, filter) => {
+      const current = dataRef.current;
+      if (current.companionSort === sort && current.companionFilter === filter) return;
+      commit({ ...current, companionSort: sort, companionFilter: filter });
+    },
+    [commit],
+  );
+
   const unlockCourse = useCallback<MarketActions['unlockCourse']>(
     (courseId) => {
       const current = dataRef.current;
       if (current.unlockedCourses.includes(courseId)) return;
       commit({ ...current, unlockedCourses: [...current.unlockedCourses, courseId] });
+    },
+    [commit],
+  );
+
+  const devGrant = useCallback<MarketActions['devGrant']>(
+    (companionIds) => {
+      const current = dataRef.current;
+      const additions = companionIds.filter((id) => !current.owned.includes(id));
+      if (additions.length === 0) return;
+      const collectedAt = { ...current.collectedAt };
+      for (const id of additions) collectedAt[id] = new Date().toISOString();
+      commit({
+        ...current,
+        owned: [...current.owned, ...additions],
+        claimed: [...new Set([...current.claimed, ...additions.filter((id) => getCatalogCompanion(id)?.obtain.some((o) => o.type === 'milestone'))])],
+        collectedAt,
+      });
     },
     [commit],
   );
@@ -306,10 +388,13 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       listCompanion,
       cancelListing,
       equip,
+      claimMilestone,
+      setCompanionPrefs,
       unlockCourse,
+      devGrant,
       resetDemo,
     }),
-    [spend, earn, openChest, buyListing, quickSell, listCompanion, cancelListing, equip, unlockCourse, resetDemo],
+    [spend, earn, openChest, buyListing, quickSell, listCompanion, cancelListing, equip, claimMilestone, setCompanionPrefs, unlockCourse, devGrant, resetDemo],
   );
 
   const value = useMemo<MarketContextValue>(

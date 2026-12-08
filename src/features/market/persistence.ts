@@ -7,7 +7,8 @@
 import { getDb } from '@/database/database';
 
 import { DEMO_STARTING_BALANCE } from './economy/constants';
-import type { MarketData } from './types';
+import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
+import type { CompanionFilter, CompanionSort, MarketData } from './types';
 
 export const GUEST_SCOPE = 'guest';
 
@@ -15,18 +16,31 @@ export function scopeForUser(userId: string | null | undefined): string {
   return userId ? `user:${userId}` : GUEST_SCOPE;
 }
 
-/** Default demo state: fixed starting balance + one starter companion so
- *  Quick Sell / Collection are immediately try-able. */
+const SORTS: CompanionSort[] = [
+  'rarity-desc',
+  'rarity-asc',
+  'name',
+  'recent',
+  'collected-first',
+  'locked-first',
+];
+
+/** Default demo state: fixed starting balance + Kodumi owned and equipped. */
 export function defaultMarketData(): MarketData {
   return {
-    v: 1,
+    v: 2,
     balance: DEMO_STARTING_BALANCE,
-    owned: ['speck'],
-    equipped: null,
+    owned: [STARTER_COMPANION_ID],
+    equipped: STARTER_COMPANION_ID,
     listings: [],
     purchasedListingIds: [],
     unlockedCourses: [],
     pity: 0,
+    legendaryPity: 0,
+    claimed: [],
+    collectedAt: { [STARTER_COMPANION_ID]: new Date().toISOString() },
+    companionSort: 'rarity-desc',
+    companionFilter: 'all',
   };
 }
 
@@ -64,27 +78,37 @@ export async function saveMarketData(scope: string, data: MarketData): Promise<v
 
 export async function deleteMarketData(scope: string): Promise<void> {
   try {
-    const db = getDb();
-    await db.runAsync('DELETE FROM market_state WHERE scope = ?', [scope]);
+    await getDb().runAsync('DELETE FROM market_state WHERE scope = ?', [scope]);
   } catch {
     // Ignore - reset is best effort.
   }
+}
+
+/** Only companions that exist in the current catalog are kept. */
+function knownId(id: unknown): id is string {
+  return typeof id === 'string' && Boolean(getCatalogCompanion(id));
 }
 
 /** Fills in missing/invalid fields from a parsed payload with safe defaults. */
 function sanitize(parsed: Partial<MarketData>): MarketData {
   const base = defaultMarketData();
   const balance = Number.isFinite(parsed.balance) ? Math.max(0, Math.round(parsed.balance as number)) : base.balance;
-  const owned = Array.isArray(parsed.owned)
-    ? [...new Set(parsed.owned.filter((id): id is string => typeof id === 'string'))]
+  const rawOwned = Array.isArray(parsed.owned)
+    ? [...new Set(parsed.owned.filter(knownId))]
     : base.owned;
-  const equipped = typeof parsed.equipped === 'string' ? parsed.equipped : null;
+  // Migration/corruption guard: the starter companion is always owned.
+  const owned = rawOwned.includes(STARTER_COMPANION_ID)
+    ? rawOwned
+    : [STARTER_COMPANION_ID, ...rawOwned];
+  const equipped = typeof parsed.equipped === 'string' && owned.includes(parsed.equipped)
+    ? parsed.equipped
+    : STARTER_COMPANION_ID;
   const listings = Array.isArray(parsed.listings)
     ? parsed.listings.filter(
         (l) =>
           l &&
+          knownId(l.companionId) &&
           typeof l.id === 'string' &&
-          typeof l.companionId === 'string' &&
           Number.isFinite(l.price) &&
           (l as MarketData['listings'][number]).status === 'active',
       )
@@ -96,14 +120,31 @@ function sanitize(parsed: Partial<MarketData>): MarketData {
     ? parsed.unlockedCourses.filter((id): id is string => typeof id === 'string')
     : [];
   const pity = Number.isFinite(parsed.pity) ? Math.max(0, Math.round(parsed.pity as number)) : 0;
+  const legendaryPity = Number.isFinite(parsed.legendaryPity)
+    ? Math.max(0, Math.round(parsed.legendaryPity as number))
+    : 0;
+  const claimed = Array.isArray(parsed.claimed) ? [...new Set(parsed.claimed.filter(knownId))] : [];
+  const collectedAt =
+    parsed.collectedAt && typeof parsed.collectedAt === 'object'
+      ? Object.fromEntries(Object.entries(parsed.collectedAt).filter(([id, at]) => knownId(id) && typeof at === 'string'))
+      : base.collectedAt;
+  const companionSort = SORTS.includes(parsed.companionSort as CompanionSort)
+    ? (parsed.companionSort as CompanionSort)
+    : base.companionSort;
+  const companionFilter = (typeof parsed.companionFilter === 'string' ? parsed.companionFilter : 'all') as CompanionFilter;
   return {
-    v: 1,
+    v: 2,
     balance,
     owned,
-    equipped: equipped && owned.includes(equipped) ? equipped : null,
+    equipped,
     listings: listings as MarketData['listings'],
     purchasedListingIds,
     unlockedCourses,
     pity,
+    legendaryPity,
+    claimed,
+    collectedAt,
+    companionSort,
+    companionFilter,
   };
 }

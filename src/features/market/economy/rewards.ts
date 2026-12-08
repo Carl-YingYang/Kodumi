@@ -8,14 +8,12 @@ import {
   LESSON_BASE_MIN,
   LESSON_BASE_REWARD,
   LESSON_PERFECT_BONUS,
-  MAX_PERK_BONUS_PERCENT,
-  PERK_INKBITS_PERCENT,
   STREAK_BONUS_CAP,
   STREAK_BONUS_PER_DAY,
   UNIT_COMPLETED_BONUS,
   XP_PER_INKBIT,
 } from './constants';
-import type { Rarity } from '../mock/companions';
+import { PERK_CAPS, getActivePerk } from '@/features/companions/power';
 
 export type BonusChest = 'wooden' | 'silver';
 
@@ -26,8 +24,8 @@ export interface LessonRewardInput {
   streakDays: number;
   /** True when every question was answered correctly on the first try. */
   firstTryPerfect: boolean;
-  /** Rarity of the equipped (market) companion, if any. Only one applies. */
-  equippedRarity: Rarity | null;
+  /** The equipped companion's id (null = none). Only ONE perk applies. */
+  equippedCompanionId: string | null;
   /** True when this completion finished a whole unit/module. */
   unitJustCompleted?: boolean;
   /** True when this completion finished the whole course. */
@@ -35,7 +33,7 @@ export interface LessonRewardInput {
 }
 
 export interface LessonRewardBreakdown {
-  /** Scaled base reward (1 Ink per ~10 XP, min 5; flat 10 without XP data). */
+  /** Scaled base reward (1 Ink per ~8 XP, min 6; flat 12 without XP data). */
   base: number;
   perfectBonus: number;
   streakBonus: number;
@@ -43,6 +41,8 @@ export interface LessonRewardBreakdown {
   courseBonus: number;
   /** Perk bonus (equipped companion, capped) applied to the base reward. */
   perkBonus: number;
+  /** The perk percent actually applied (after caps). */
+  perkPercent: number;
   /** Chest granted alongside unit/course completion bonuses. */
   chest: BonusChest | null;
   total: number;
@@ -63,8 +63,8 @@ export function calculateLessonReward(input: LessonRewardInput): LessonRewardBre
   const unitBonus = input.unitJustCompleted ? UNIT_COMPLETED_BONUS : 0;
   const courseBonus = input.courseJustCompleted ? COURSE_COMPLETED_BONUS : 0;
 
-  const rawPerkPercent = input.equippedRarity ? PERK_INKBITS_PERCENT[input.equippedRarity] : 0;
-  const perkPercent = Math.min(rawPerkPercent, MAX_PERK_BONUS_PERCENT);
+  const perk = getActivePerk(input.equippedCompanionId);
+  const perkPercent = Math.min(perk.inkbitsPct, PERK_CAPS.inkbitsPct);
   const perkBonus = Math.round((base * perkPercent) / 100);
 
   const chest: BonusChest | null = input.courseJustCompleted
@@ -80,6 +80,7 @@ export function calculateLessonReward(input: LessonRewardInput): LessonRewardBre
     unitBonus,
     courseBonus,
     perkBonus,
+    perkPercent,
     chest,
     total: base + perfectBonus + streakBonus + unitBonus + courseBonus + perkBonus,
   };
