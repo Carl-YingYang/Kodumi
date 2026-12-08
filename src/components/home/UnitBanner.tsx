@@ -14,8 +14,9 @@ export interface UnitBannerProps {
 }
 
 /**
- * Sticky banner under the stats bar: "UNIT n" kicker, the unit title in bold
- * and a guidebook button that opens the full course overview. Its accent
+ * Compact sticky unit banner shown under the stats bar ONLY while the active
+ * unit's inline card is scrolled out of view, so the two never appear at the
+ * same time. Kicker, bold unit title and a guidebook button; accent
  * background mirrors the unit the learner is currently scrolling through.
  */
 export function UnitBanner({ unitNumber, title, accentBg, onGuidebook }: UnitBannerProps) {
@@ -37,7 +38,7 @@ export function UnitBanner({ unitNumber, title, accentBg, onGuidebook }: UnitBan
         accessibilityHint="Opens the full course overview"
         style={({ pressed }) => [styles.guideButton, { backgroundColor: C.surface, borderColor: C.outline }, pressed && { opacity: 0.8 }]}
       >
-        <Ionicons name="book" size={19} color={C.navy} />
+        <Ionicons name="book" size={18} color={C.navy} />
       </Pressable>
     </View>
   );
@@ -46,13 +47,13 @@ export function UnitBanner({ unitNumber, title, accentBg, onGuidebook }: UnitBan
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     banner: {
-      minHeight: 56,
+      minHeight: 46,
       borderWidth: 2,
       borderTopWidth: 0,
-      borderBottomLeftRadius: 18,
-      borderBottomRightRadius: 18,
+      borderBottomLeftRadius: 16,
+      borderBottomRightRadius: 16,
       paddingHorizontal: SPACING.lg,
-      paddingVertical: SPACING.sm,
+      paddingVertical: 6,
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.md,
@@ -70,8 +71,8 @@ const makeStyles = (C: Palette) =>
     },
     title: {
       fontFamily: FONT.extrabold,
-      fontSize: 15.5,
-      lineHeight: 20,
+      fontSize: 14.5,
+      lineHeight: 18,
     },
     guideButton: {
       width: 44,

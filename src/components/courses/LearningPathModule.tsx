@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useMemo, type ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 
 import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
@@ -37,6 +37,20 @@ export interface LearningPathModuleProps {
   showJumpAhead: boolean;
   onOpenJumpAhead: () => void;
   onOpenLesson: (lessonId: string, status: LearningPathNodeStatus) => void;
+  /** Show the exam / jump-ahead action row (Home shows it only on the active unit). */
+  showActions?: boolean;
+  /** Allow action labels to wrap to a second line instead of truncating. */
+  actionLabelLines?: number;
+  /** Also suffix completed units with "· Completed" in the kicker. */
+  showCompletedKicker?: boolean;
+  /** Reserved side column width beside the lesson path (companion dock). */
+  sideGutterWidth?: number;
+  /** Content of the side column, aligned to the current lesson row. */
+  sideSlot?: ReactNode;
+  /** Fires the path column's y inside the unit block (scroll anchoring). */
+  onPathLayout?: (y: number) => void;
+  /** Fires the current lesson row's y inside the path column (docking). */
+  onCurrentRowLayout?: (y: number) => void;
 }
 
 /**
@@ -62,9 +76,22 @@ export function LearningPathModule({
   showJumpAhead,
   onOpenJumpAhead,
   onOpenLesson,
+  showActions = true,
+  actionLabelLines = 1,
+  showCompletedKicker = true,
+  sideGutterWidth,
+  sideSlot,
+  onPathLayout,
+  onCurrentRowLayout,
 }: LearningPathModuleProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+
+  /** Index of the up-next lesson (whose row docks the companion). */
+  const currentRowIndex = useMemo(
+    () => statuses.findIndex((status) => status === 'current'),
+    [statuses],
+  );
 
   return (
     <View style={styles.block}>
@@ -79,7 +106,7 @@ export function LearningPathModule({
           <View style={styles.bannerInfo}>
             <Text style={styles.kicker}>
               Unit {unitNumber}
-              {isCurrent ? ' · You are here' : complete ? ' · Completed' : ''}
+              {isCurrent ? ' · You are here' : complete && showCompletedKicker ? ' · Completed' : ''}
             </Text>
             <View style={styles.titleRow}>
               <Text style={styles.title} numberOfLines={2}>
@@ -113,57 +140,74 @@ export function LearningPathModule({
           </View>
         </Pressable>
 
-        <View style={styles.actions}>
-          <NeoButton
-            label={examLabel}
-            icon="library"
-            variant={examComplete ? 'mint' : examUnlocked ? 'primary' : 'secondary'}
-            size="sm"
-            onPress={onOpenExam}
-            style={{ flex: 1 }}
-          />
-          {showJumpAhead ? (
+        {showActions ? (
+          <View style={styles.actions}>
             <NeoButton
-              label={complete ? 'Jump ahead' : 'Jump ahead test'}
-              icon="rocket"
-              variant="lavender"
+              label={examLabel}
+              icon="library"
+              variant={examComplete ? 'mint' : examUnlocked ? 'primary' : 'secondary'}
               size="sm"
-              onPress={onOpenJumpAhead}
+              labelLines={actionLabelLines}
+              onPress={onOpenExam}
               style={{ flex: 1 }}
             />
-          ) : null}
-        </View>
+            {showJumpAhead ? (
+              <NeoButton
+                label={complete ? 'Jump ahead' : 'Jump ahead test'}
+                icon="rocket"
+                variant="lavender"
+                size="sm"
+                labelLines={actionLabelLines}
+                onPress={onOpenJumpAhead}
+                style={{ flex: 1 }}
+              />
+            ) : null}
+          </View>
+        ) : null}
       </NeoCard>
 
       {expanded ? (
-        <View style={styles.path}>
-          {lessons.map((lesson, index) => {
-            const status = statuses[index] ?? 'locked';
-            const xpTotal = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
-            return (
-              <LearningPathNode
-                key={lesson.id}
-                lesson={lesson}
-                status={status}
-                xpTotal={xpTotal}
-                isLast={index === lessons.length - 1}
-                onPress={onOpenLesson}
+        <View
+          style={styles.pathRow}
+          onLayout={onPathLayout ? (event: LayoutChangeEvent) => onPathLayout(event.nativeEvent.layout.y) : undefined}
+        >
+          <View style={styles.path}>
+            {lessons.map((lesson, index) => {
+              const status = statuses[index] ?? 'locked';
+              const xpTotal = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
+              return (
+                <LearningPathNode
+                  key={lesson.id}
+                  lesson={lesson}
+                  status={status}
+                  xpTotal={xpTotal}
+                  isLast={index === lessons.length - 1}
+                  onPress={onOpenLesson}
+                  onRowLayout={
+                    index === currentRowIndex && onCurrentRowLayout
+                      ? (event: LayoutChangeEvent) => onCurrentRowLayout(event.nativeEvent.layout.y)
+                      : undefined
+                  }
+                />
+              );
+            })}
+            {complete ? (
+              <LearningPathMilestone
+                title={testedOut ? 'Unit tested out' : 'Unit complete'}
+                subtitle={
+                  testedOut
+                    ? 'Every lesson credited via Jump Ahead'
+                    : examComplete
+                      ? 'Exam passed - next unit unlocked'
+                      : 'Every lesson finished'
+                }
+                icon={testedOut ? 'rocket' : 'medal'}
+                variant={testedOut ? 'ahead' : 'complete'}
               />
-            );
-          })}
-          {complete ? (
-            <LearningPathMilestone
-              title={testedOut ? 'Unit tested out' : 'Unit complete'}
-              subtitle={
-                testedOut
-                  ? 'Every lesson credited via Jump Ahead'
-                  : examComplete
-                    ? 'Exam passed - next unit unlocked'
-                    : 'Every lesson finished'
-              }
-              icon={testedOut ? 'rocket' : 'medal'}
-              variant={testedOut ? 'ahead' : 'complete'}
-            />
+            ) : null}
+          </View>
+          {sideGutterWidth ? (
+            <View style={[styles.sideGutter, { width: sideGutterWidth }]}>{sideSlot}</View>
           ) : null}
         </View>
       ) : null}
@@ -250,8 +294,17 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       gap: SPACING.sm,
     },
+    pathRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+    },
     path: {
+      flex: 1,
+      minWidth: 0,
       paddingLeft: SPACING.sm,
       paddingTop: SPACING.xs,
+    },
+    sideGutter: {
+      alignItems: 'flex-end',
     },
   });

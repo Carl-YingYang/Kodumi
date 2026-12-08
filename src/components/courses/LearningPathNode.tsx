@@ -1,6 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type LayoutChangeEvent,
+} from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -52,7 +58,7 @@ function metaFor(C: Palette, status: LearningPathNodeStatus): NodeMeta {
     case 'in_progress':
       return { bg: C.lavender, icon: 'hourglass', iconColor: C.navy, label: 'In progress' };
     case 'completed':
-      return { bg: C.mint, icon: 'checkmark', iconColor: C.success, label: 'Done' };
+      return { bg: C.mint, icon: 'checkmark', iconColor: C.success, label: 'Completed' };
     case 'tested_out':
       return {
         bg: C.lavender,
@@ -73,12 +79,14 @@ export interface LearningPathNodeProps {
   onPress: (lessonId: string, status: LearningPathNodeStatus) => void;
   /** True for the final node of a module (no connector below). */
   isLast?: boolean;
+  /** Fires this row's y inside the path column (used to dock the companion). */
+  onRowLayout?: (event: LayoutChangeEvent) => void;
 }
 
 export const PATH_NODE_SIZE = 46;
 
 /** One rounded-square waypoint on the vertical progression rail. */
-export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast }: LearningPathNodeProps) {
+export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast, onRowLayout }: LearningPathNodeProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const meta = metaFor(C, status);
@@ -103,6 +111,7 @@ export function LearningPathNode({ lesson, status, xpTotal, onPress, isLast }: L
   return (
     <Pressable
       onPress={() => onPress(lesson.id, status)}
+      onLayout={onRowLayout}
       accessibilityRole="button"
       accessibilityLabel={`Lesson: ${lesson.title} (${meta.label})`}
       disabled={status === 'locked'}

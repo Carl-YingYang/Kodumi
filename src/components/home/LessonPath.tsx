@@ -2,8 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 
-import { CharacterStage } from '@/components/characters/CharacterStage';
-import { LessonNode, HOME_NODE_SIZE, type HomeNodeStatus } from '@/components/home/LessonNode';
+import { CompanionSidekick } from '@/components/home/CompanionSidekick';
+import {
+  LearningPathModule,
+  type LearningPathNodeStatus,
+} from '@/components/courses';
 import { Chip, NeoCard } from '@/components/ui/primitives';
 import { FONT, SPACING, accentBg as accentMap, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -34,52 +37,66 @@ type PathProgress = CourseProgressLike & {
 
 const EMPTY_PROGRESS: PathProgress = { completedLessonIds: [], testedOut: [] };
 
-/** Horizontal zig-zag fractions of the path width (Duolingo-style winding). */
-const OFFSET_CYCLE = [0.5, 0.18, 0.5, 0.82];
-const ROW_HEIGHT = 104;
-
 export interface LessonPathProps {
   course: Course;
   /** Live progress row for this course (undefined = nothing started yet). */
   progress: CourseProgressState | undefined;
   companion: CompanionId;
-  /** Small dismissible motivational tip shown above the trail. */
+  /** Small dismissible motivational tip shown in the companion's bubble. */
   tip: string;
-  onOpenLesson: (lessonId: string, status: HomeNodeStatus) => void;
+  /** Reserved right-gutter width that docks the companion beside the rows. */
+  gutterWidth: number;
+  /** Below 380px: smaller sprite + tip bubble above instead of beside. */
+  narrow: boolean;
+  /** True while the current row is off-screen (companion fades out). */
+  companionHidden: boolean;
+  /** Per-unit expand/collapse map (owned by the screen, remembered per course). */
+  expansion: Record<string, boolean>;
+  onToggleUnit: (moduleId: string) => void;
+  onOpenLesson: (lessonId: string, status: LearningPathNodeStatus) => void;
   onOpenExam: (examId: string, unlocked: boolean, kind: 'module' | 'course') => void;
-  /** Fires when a unit section settles at a content-space y (banner tracking). */
-  registerUnitY: (moduleId: string, y: number) => void;
-  /** Fires once the current node row settles (content-space y for auto-scroll). */
-  onCurrentNodeLayout: (y: number | null) => void;
+  /** Fires when a unit block settles (y + height in content space). */
+  registerUnitLayout: (moduleId: string, y: number, h: number) => void;
+  /** Fires the current row's y inside the active unit's path column. */
+  onCurrentRowLayout: (unitId: string, y: number) => void;
+  /** Fires the path column's y inside its unit block (scroll anchoring). */
+  onPathLayout: (unitId: string, y: number) => void;
 }
 
 /**
- * The winding Home lesson path: circular nodes grouped by unit, diagonal
- * dashed connectors, unit-test waypoints, the mascot peeking beside the
- * current node and the final test card closing the trail.
+ * The Home lesson path, linear edition: collapsible unit cards over a
+ * strictly vertical rail of lesson rows (straight dotted connectors), the
+ * final test card closing the trail. The pixel companion is docked once, in
+ * a reserved right gutter beside the current lesson row.
  */
 export function LessonPath({
   course,
   progress,
   companion,
   tip,
+  gutterWidth,
+  narrow,
+  companionHidden,
+  expansion,
+  onToggleUnit,
   onOpenLesson,
   onOpenExam,
-  registerUnitY,
-  onCurrentNodeLayout,
+  registerUnitLayout,
+  onCurrentRowLayout,
+  onPathLayout,
 }: LessonPathProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentMap(C), [C]);
 
-  const [width, setWidth] = useState(0);
-  const [tipVisible, setTipVisible] = useState(true);
-
   const active = (progress ?? EMPTY_PROGRESS) as PathProgress;
   const nextLesson = useMemo(() => getNextLesson(course, active), [course, active]);
 
+  /** Y of the current lesson row inside its unit's path column (companion dock). */
+  const [rowAnchor, setRowAnchor] = useState<{ unitId: string; y: number } | null>(null);
+
   const nodeStatus = useCallback(
-    (lesson: Lesson): HomeNodeStatus => {
+    (lesson: Lesson): LearningPathNodeStatus => {
       if (isScopeTestedOut(active, 'lesson', lesson.id)) return 'tested_out';
       if (isLessonCompleted(course, lesson.id, active)) return 'completed';
       if (!isLessonUnlocked(course, lesson.id, active)) return 'locked';
@@ -89,62 +106,27 @@ export function LessonPath({
     [course, active, nextLesson],
   );
 
-  /** Running node counter so the zig-zag keeps winding across units. */
-
-  const handleContainerLayout = useCallback((event: LayoutChangeEvent) => {
-    setWidth(event.nativeEvent.layout.width);
-  }, []);
-
   const handleUnitLayout = useCallback(
     (moduleId: string) => (event: LayoutChangeEvent) => {
-      registerUnitY(moduleId, event.nativeEvent.layout.y);
+      const { y, height } = event.nativeEvent.layout;
+      registerUnitLayout(moduleId, y, height);
     },
-    [registerUnitY],
+    [registerUnitLayout],
+  );
+
+  const handlePathLayout = useCallback(
+    (unitId: string) => (y: number) => {
+      onPathLayout(unitId, y);
+    },
+    [onPathLayout],
   );
 
   const handleCurrentRowLayout = useCallback(
-    (event: LayoutChangeEvent) => {
-      onCurrentNodeLayout(event.nativeEvent.layout.y);
+    (unitId: string) => (y: number) => {
+      setRowAnchor({ unitId, y });
+      onCurrentRowLayout(unitId, y);
     },
-    [onCurrentNodeLayout],
-  );
-
-  const sections = useMemo(() => {
-    let zig = 0;
-    return course.modules.map((mod, unitIndex) => {
-      const lessons = getModuleLessons(course, mod.id);
-      const rows: SectionRow[] = lessons.map((lesson) => {
-        const idx = zig++;
-        return {
-          kind: 'lesson' as const,
-          lesson,
-          status: nodeStatus(lesson),
-          fraction: OFFSET_CYCLE[idx % OFFSET_CYCLE.length],
-        };
-      });
-      const examId = mod.exam ? examIdForModule(course.id, mod.id) : null;
-      const examPassed = examId ? Boolean(active.exams?.[examId]?.passed) : false;
-      const examUnlocked = isModuleExamUnlocked(course, mod.id, active);
-      if (examId) {
-        const idx = zig++;
-        rows.push({
-          kind: 'exam',
-          lesson: undefined,
-          examId,
-          examPassed,
-          status: examPassed ? 'completed' : examUnlocked ? 'available' : 'locked',
-          fraction: OFFSET_CYCLE[idx % OFFSET_CYCLE.length],
-        });
-      }
-      const modComplete = isModuleCompleted(course, mod.id, active);
-      return { mod, unitIndex, rows, modComplete, examUnlocked };
-    });
-  }, [course, active, nodeStatus]);
-
-  // Node x-centers for the diagonal dashed connectors.
-  const centerXFor = useCallback(
-    (fraction: number) => fraction * Math.max(0, width - HOME_NODE_SIZE) + HOME_NODE_SIZE / 2,
-    [width],
+    [onCurrentRowLayout],
   );
 
   const courseExam = course.courseExam;
@@ -154,28 +136,7 @@ export function LessonPath({
   const courseFinished = !nextLesson;
 
   return (
-    <View style={styles.root} onLayout={handleContainerLayout}>
-      {/* Dismissible mascot tip (small, replaces the old hero card bubble) */}
-      {tipVisible ? (
-        <View style={styles.tipRow}>
-          <View style={styles.tipSprite}>
-            <CharacterStage companion={companion} size="md" />
-          </View>
-          <View style={[styles.tipBubble, { backgroundColor: C.surface, borderColor: C.outline }]}>
-            <Text style={[styles.tipText, { color: C.navy }]}>{tip}</Text>
-            <Pressable
-              onPress={() => setTipVisible(false)}
-              accessibilityRole="button"
-              accessibilityLabel="Dismiss tip"
-              hitSlop={10}
-              style={styles.tipClose}
-            >
-              <Ionicons name="close" size={15} color={C.textMuted} />
-            </Pressable>
-          </View>
-        </View>
-      ) : null}
-
+    <View style={styles.root}>
       {course.modules.length === 0 || course.lessons.length === 0 ? (
         <NeoCard bg={C.surface} style={styles.emptyCard}>
           <Text style={[styles.emptyTitle, { color: C.navy }]}>No lessons here yet</Text>
@@ -185,112 +146,74 @@ export function LessonPath({
         </NeoCard>
       ) : null}
 
-      {width > 0
-        ? sections.map(({ mod, unitIndex, rows, modComplete, examUnlocked }) => {
-            const modAccent = accents[mod.accent] ?? C.secondaryBlue;
-            const doneCount = rows.filter((r) => r.kind === 'lesson' && r.status === 'completed').length;
-            return (
-              <View key={mod.id} onLayout={handleUnitLayout(mod.id)}>
-                {/* In-trail unit divider (mirrored by the sticky banner) */}
-                <View style={[styles.unitDivider, { backgroundColor: modAccent, borderColor: C.outline }]}>
-                  <Text style={[styles.unitKicker, { color: C.navy }]} numberOfLines={1}>
-                    Unit {unitIndex + 1}
-                  </Text>
-                  <Text style={[styles.unitTitle, { color: C.navy }]} numberOfLines={1}>
-                    {mod.title}
-                  </Text>
-                  <View style={styles.unitRight}>
-                    {modComplete ? <Chip label="Done" icon="checkmark-circle" bg={C.surface} /> : null}
-                    <Chip label={`${doneCount}/${rows.filter((r) => r.kind === 'lesson').length}`} icon="layers" bg={C.surface} />
-                  </View>
-                </View>
+      {course.modules.map((mod, unitIndex) => {
+        const lessons = getModuleLessons(course, mod.id);
+        const statuses = lessons.map((lesson) => nodeStatus(lesson));
+        const doneCount = lessons.filter((l) => isLessonCompleted(course, l.id, active)).length;
+        const modTested = isScopeTestedOut(active, 'module', mod.id);
+        const modComplete = isModuleCompleted(course, mod.id, active);
+        const moduleExamId = mod.exam ? examIdForModule(course.id, mod.id) : null;
+        const moduleExamState = moduleExamId ? active.exams?.[moduleExamId] : undefined;
+        const examUnlocked = moduleExamId
+          ? isModuleExamUnlocked(course, mod.id, active)
+          : false;
+        const modAccent = accents[mod.accent] ?? C.secondaryBlue;
+        const isCurrentModule = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+        const expanded = expansion[mod.id] === true;
+        const companionTop =
+          isCurrentModule && expanded && rowAnchor && rowAnchor.unitId === mod.id
+            ? Math.max(0, rowAnchor.y - 10)
+            : null;
 
-                {rows.map((row, i) => {
-                  const prev = i > 0 ? rows[i - 1] : null;
-                  const nodeLeft = row.fraction * Math.max(0, width - HOME_NODE_SIZE);
-                  const isCurrentRow = row.kind === 'lesson' && row.status === 'current';
-                  const myCenter = centerXFor(row.fraction);
-                  // Diagonal dashed connector from the previous node center.
-                  let connector: { left: number; width: number; angle: number } | null = null;
-                  if (prev) {
-                    const prevCenter = centerXFor(prev.fraction);
-                    const dx = myCenter - prevCenter;
-                    const dy = ROW_HEIGHT;
-                    const length = Math.hypot(dx, dy);
-                    connector =
-                      length > 0
-                        ? {
-                            left: (prevCenter + myCenter) / 2 - length / 2,
-                            width: length,
-                            angle: (Math.atan2(dy, dx) * 180) / Math.PI,
-                          }
-                        : null;
-                  }
-                  return (
-                    <View key={row.kind === 'lesson' ? row.lesson.id : row.examId ?? 'exam'} style={styles.rowSlot}>
-                      {connector ? (
-                        <View
-                          pointerEvents="none"
-                          style={[
-                            styles.connector,
-                            {
-                              left: connector.left,
-                              top: ROW_HEIGHT / 2,
-                              width: connector.width,
-                              borderTopColor: C.outline,
-                              transform: [{ rotate: `${connector.angle}deg` }],
-                            },
-                          ]}
-                        />
-                      ) : null}
-                      <View
-                        style={[styles.nodeHolder, { left: nodeLeft }]}
-                        onLayout={isCurrentRow ? handleCurrentRowLayout : undefined}
-                      >
-                        {row.kind === 'lesson' ? (
-                          <LessonNode
-                            accentBg={modAccent}
-                            status={row.status}
-                            kind="lesson"
-                            label={row.lesson.title}
-                            onPress={() => onOpenLesson(row.lesson.id, row.status)}
-                          />
-                        ) : (
-                          <LessonNode
-                            accentBg={modAccent}
-                            status={row.status}
-                            kind="exam"
-                            passed={row.examPassed}
-                            label={`${mod.title} test`}
-                            onPress={() => onOpenExam(row.examId ?? '', examUnlocked, 'module')}
-                          />
-                        )}
-                        <Text
-                          style={[styles.nodeCaption, { color: C.navy }]}
-                          numberOfLines={2}
-                        >
-                          {row.kind === 'lesson' ? row.lesson.title : 'Unit test'}
-                        </Text>
-                      </View>
-                      {/* Companion peeks beside the current node */}
-                      {isCurrentRow ? (
-                        <View
-                          pointerEvents="none"
-                          style={[
-                            styles.mascot,
-                            row.fraction <= 0.5 ? { right: SPACING.lg } : { left: SPACING.lg },
-                          ]}
-                        >
-                          <CharacterStage companion={companion} size="md" />
-                        </View>
-                      ) : null}
-                    </View>
-                  );
-                })}
-              </View>
-            );
-          })
-        : null}
+        return (
+          <View key={mod.id} onLayout={handleUnitLayout(mod.id)}>
+            <LearningPathModule
+              module={mod}
+              unitNumber={unitIndex + 1}
+              lessons={lessons}
+              statuses={statuses}
+              doneCount={doneCount}
+              testedOut={modTested}
+              complete={modComplete}
+              isCurrent={isCurrentModule}
+              expanded={expanded}
+              onToggleExpanded={() => onToggleUnit(mod.id)}
+              accentBg={modAccent}
+              examLabel={
+                moduleExamState
+                  ? `Exam: best ${Math.round(moduleExamState.best)}%`
+                  : 'Module exam'
+              }
+              examUnlocked={examUnlocked}
+              examComplete={Boolean(moduleExamState?.passed)}
+              onOpenExam={() => onOpenExam(moduleExamId ?? '', examUnlocked, 'module')}
+              showJumpAhead={!modTested}
+              onOpenJumpAhead={() =>
+                onOpenExam(`diagnostic:${course.id}:${mod.id}`, true, 'module')
+              }
+              onOpenLesson={onOpenLesson}
+              showActions={isCurrentModule}
+              actionLabelLines={2}
+              showCompletedKicker={false}
+              sideGutterWidth={gutterWidth}
+              sideSlot={
+                companionTop != null ? (
+                  <CompanionSidekick
+                    companion={companion}
+                    tip={tip}
+                    top={companionTop}
+                    gutterWidth={gutterWidth}
+                    narrow={narrow}
+                    hidden={companionHidden}
+                  />
+                ) : null
+              }
+              onPathLayout={handlePathLayout(mod.id)}
+              onCurrentRowLayout={handleCurrentRowLayout(mod.id)}
+            />
+          </View>
+        );
+      })}
 
       {/* Final test card closes the trail */}
       {courseExam && courseExamId ? (
@@ -339,63 +262,11 @@ export function LessonPath({
   );
 }
 
-type SectionRow =
-  | {
-      kind: 'lesson';
-      lesson: Lesson;
-      status: HomeNodeStatus;
-      fraction: number;
-    }
-  | {
-      kind: 'exam';
-      lesson: undefined;
-      examId: string | null;
-      examPassed: boolean;
-      status: HomeNodeStatus;
-      fraction: number;
-    };
-
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     root: {
       gap: SPACING.lg,
       paddingBottom: 40,
-    },
-    tipRow: {
-      flexDirection: 'row',
-      alignItems: 'flex-end',
-      marginTop: SPACING.xs,
-    },
-    tipSprite: {
-      marginBottom: -14,
-      zIndex: 1,
-    },
-    tipBubble: {
-      flex: 1,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-      borderWidth: 2,
-      borderRadius: 14,
-      borderTopLeftRadius: 4,
-      marginLeft: -22,
-      paddingHorizontal: SPACING.md,
-      paddingVertical: SPACING.sm,
-      minWidth: 0,
-    },
-    tipText: {
-      fontFamily: FONT.bold,
-      fontSize: 13,
-      lineHeight: 17,
-      flex: 1,
-    },
-    tipClose: {
-      width: 28,
-      height: 28,
-      borderRadius: 9,
-      alignItems: 'center',
-      justifyContent: 'center',
-      opacity: 0.7,
     },
     emptyCard: {
       gap: SPACING.xs,
@@ -408,68 +279,6 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.regular,
       fontSize: 13.5,
       lineHeight: 19,
-    },
-    unitDivider: {
-      minHeight: 52,
-      borderWidth: 2,
-      borderRadius: 16,
-      paddingHorizontal: SPACING.md,
-      paddingVertical: SPACING.sm,
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-      marginBottom: SPACING.lg,
-    },
-    unitKicker: {
-      fontFamily: FONT.bold,
-      fontSize: 10.5,
-      letterSpacing: 1,
-      textTransform: 'uppercase',
-      opacity: 0.75,
-    },
-    unitTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
-      flex: 1,
-      minWidth: 0,
-    },
-    unitRight: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.xs,
-    },
-    rowSlot: {
-      height: ROW_HEIGHT,
-      justifyContent: 'flex-start',
-      alignItems: 'flex-start',
-    },
-    connector: {
-      position: 'absolute',
-      height: 0,
-      borderTopWidth: 2.5,
-      borderStyle: 'dashed',
-      opacity: 0.5,
-    },
-    nodeHolder: {
-      position: 'absolute',
-      top: 14,
-      alignItems: 'center',
-      width: HOME_NODE_SIZE,
-    },
-    nodeCaption: {
-      fontFamily: FONT.semibold,
-      fontSize: 11,
-      lineHeight: 14,
-      textAlign: 'center',
-      marginTop: 6,
-      width: 132,
-      marginLeft: (HOME_NODE_SIZE - 132) / 2,
-      opacity: 0.85,
-    },
-    mascot: {
-      position: 'absolute',
-      top: 2,
-      zIndex: 0,
     },
     finalCard: {
       gap: SPACING.sm,

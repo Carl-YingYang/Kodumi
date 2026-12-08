@@ -6,17 +6,21 @@ import {
   StyleSheet,
   Text,
   View,
+  useWindowDimensions,
   type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
-import { CourseSwitcher, type ActiveCourseSummary, type SwitcherCourseMeta } from '@/components/home/CourseSwitcher';
+import {
+  CourseSwitcher,
+  type ActiveCourseSummary,
+  type SwitcherCourseMeta,
+} from '@/components/home/CourseSwitcher';
 import { LessonPath } from '@/components/home/LessonPath';
-import type { HomeNodeStatus } from '@/components/home/LessonNode';
 import { StatsBar } from '@/components/home/StatsBar';
 import { UnitBanner } from '@/components/home/UnitBanner';
-import { LearningPathSkeleton } from '@/components/courses';
+import { LearningPathSkeleton, type LearningPathNodeStatus } from '@/components/courses';
 import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
@@ -27,8 +31,8 @@ import {
   availableCourses,
   catalogEntry,
   courseCompletionPercent,
-  getCourse,
   courseOrder,
+  getCourse,
   getNextLesson,
   isScopeTestedOut,
 } from '@/features/learning/courseRegistry';
@@ -54,18 +58,43 @@ const SHORT_NAMES: Record<string, string> = {
 /** Max content width so the path stays centered on wide windows. */
 const CONTENT_MAX_WIDTH = 560;
 
+/** Reserved right gutter that docks the companion beside the current row. */
+const GUTTER_WIDE = 148;
+const GUTTER_NARROW = 64;
+const NARROW_BREAKPOINT = 380;
+
+/** Companion hide bounds: a little above the top, safely above the bottom nav. */
+const COMPANION_TOP_MARGIN = -30;
+const COMPANION_CHROME = 230;
+
+/** Per-unit layout box inside the scroll content (sticky banner + anchors). */
+interface UnitLayout {
+  y: number;
+  h: number;
+}
+
+/** Y of a measured piece inside one unit (path column / current row). */
+interface UnitAnchor {
+  unitId: string;
+  y: number;
+}
+
 export default function HomeScreen() {
   const { state } = useAppState();
   const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { show } = useToast();
+  const { width: windowW, height: windowH } = useWindowDimensions();
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
 
   const { activeCourseId, resolving, enrolledIds, switchCourse, enrollCourse } = useActiveCourse();
   const resolved = useResolvedCourse(activeCourseId ?? undefined);
+
+  const narrow = windowW < NARROW_BREAKPOINT;
+  const gutterWidth = narrow ? GUTTER_NARROW : GUTTER_WIDE;
 
   const tip = useMemo(() => {
     const day = Number(new Date().getDate() + new Date().getMonth() * 31);
@@ -176,15 +205,64 @@ export default function HomeScreen() {
   }, [course, resolved.loading, progress, accents, C.secondaryBlue]);
 
   // ---------------------------------------------------------------------------
-  // Unit banner tracking + auto-scroll to the current node
+  // Unit expand/collapse (remembered per course for the session; the unit
+  // holding the next lesson starts expanded).
+  // ---------------------------------------------------------------------------
+  const [expansion, setExpansion] = useState<{
+    courseId: string;
+    map: Record<string, boolean>;
+  } | null>(null);
+
+  const nextLesson = course
+    ? getNextLesson(course, progress ?? { completedLessonIds: [], testedOut: [] })
+    : undefined;
+
+  const effectiveExpansion = useMemo(() => {
+    if (!course) return {} as Record<string, boolean>;
+    if (expansion && expansion.courseId === course.id) return expansion.map;
+    const defaults: Record<string, boolean> = {};
+    for (const mod of course.modules) {
+      defaults[mod.id] = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+    }
+    return defaults;
+  }, [course, expansion, nextLesson]);
+
+  const toggleUnit = useCallback(
+    (moduleId: string) => {
+      if (!course) return;
+      setExpansion((current) => {
+        const base =
+          current && current.courseId === course.id
+            ? current.map
+            : (() => {
+                const defaults: Record<string, boolean> = {};
+                for (const mod of course.modules) {
+                  defaults[mod.id] = Boolean(nextLesson && nextLesson.moduleId === mod.id);
+                }
+                return defaults;
+              })();
+        return { courseId: course.id, map: { ...base, [moduleId]: !base[moduleId] } };
+      });
+    },
+    [course, nextLesson],
+  );
+
+  // ---------------------------------------------------------------------------
+  // Scroll + layout tracking: sticky banner, auto-scroll, jump button,
+  // companion visibility.
   // ---------------------------------------------------------------------------
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const scrollYRef = useRef(0);
-  const unitYsRef = useRef(new Map<string, number>());
   const jumpVisibleRef = useRef(false);
+  const bannerVisibleRef = useRef(false);
+  const companionVisibleRef = useRef(false);
   const autoScrolledRef = useRef('');
-  const [currentNodeY, setCurrentNodeY] = useState<number | null>(null);
+  const [unitLayouts, setUnitLayouts] = useState<Record<string, UnitLayout>>({});
+  const [pathRowAnchor, setPathRowAnchor] = useState<UnitAnchor | null>(null);
+  const [rowAnchor, setRowAnchor] = useState<UnitAnchor | null>(null);
   const [bannerModuleId, setBannerModuleId] = useState<string | null>(null);
+  const [bannerVisible, setBannerVisible] = useState(false);
+  const [companionVisible, setCompanionVisible] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [showJump, setShowJump] = useState(false);
 
@@ -198,35 +276,62 @@ export default function HomeScreen() {
   }, [course, bannerModuleId, progress]);
   const bannerIndex = course && bannerModule ? course.modules.findIndex((m) => m.id === bannerModule.id) : 0;
 
+  /** The unit that holds the up-next lesson (companion + scroll anchor owner). */
+  const activeModuleId = nextLesson?.moduleId ?? null;
+  const activeUnitExpanded = activeModuleId ? effectiveExpansion[activeModuleId] === true : false;
+
   /**
    * Reset per-course tracking when the active course changes. Ref writes and
    * one-shot state resets are safe here (no external system involved);
    * the compiler rule is disabled per the codebase's established pattern.
    */
   useEffect(() => {
-    unitYsRef.current.clear();
     jumpVisibleRef.current = false;
+    bannerVisibleRef.current = false;
+    companionVisibleRef.current = false;
     autoScrolledRef.current = '';
     scrollYRef.current = 0;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCurrentNodeY(null);
+    setUnitLayouts({});
+    setPathRowAnchor(null);
+    setRowAnchor(null);
     setBannerModuleId(null);
+    setBannerVisible(false);
+    setCompanionVisible(false);
     setShowJump(false);
   }, [activeCourseId]);
 
-  const registerUnitY = useCallback((moduleId: string, y: number) => {
-    unitYsRef.current.set(moduleId, y);
+  const registerUnitLayout = useCallback((moduleId: string, y: number, h: number) => {
+    setUnitLayouts((current) => ({ ...current, [moduleId]: { y, h } }));
   }, []);
 
-  const handleCurrentNodeLayout = useCallback((y: number | null) => {
-    setCurrentNodeY(y);
+  const handlePathLayout = useCallback((unitId: string, y: number) => {
+    setPathRowAnchor({ unitId, y });
+  }, []);
+
+  const handleRowAnchor = useCallback((unitId: string, y: number) => {
+    setRowAnchor({ unitId, y });
   }, []);
 
   const scrollToNode = useCallback((y: number, animated: boolean) => {
     scrollRef.current?.scrollTo({ y: Math.max(0, y - SPACING.sm), animated });
   }, []);
 
-  // One-time auto-scroll per course: bring the current node into view.
+  /**
+   * Content-space Y of the current lesson row: content padding + unit block +
+   * path column + row. Anchors from different units (or a collapsed active
+   * unit) never combine.
+   */
+  const currentNodeY = useMemo(() => {
+    if (!activeModuleId || !activeUnitExpanded) return null;
+    if (!rowAnchor || !pathRowAnchor || rowAnchor.unitId !== pathRowAnchor.unitId) return null;
+    if (rowAnchor.unitId !== activeModuleId) return null;
+    const unit = unitLayouts[rowAnchor.unitId];
+    if (!unit) return null;
+    return SPACING.lg + unit.y + pathRowAnchor.y + rowAnchor.y;
+  }, [activeModuleId, activeUnitExpanded, rowAnchor, pathRowAnchor, unitLayouts]);
+
+  // One-time auto-scroll per course: bring the current row into view.
   useEffect(() => {
     if (!course || currentNodeY == null) return;
     const started = progress && (progress.completedLessonIds.length > 0 || progress.testedOut.length > 0);
@@ -237,31 +342,64 @@ export default function HomeScreen() {
     return () => clearTimeout(timer);
   }, [course, currentNodeY, progress, scrollToNode]);
 
+  // Companion tracks the current row: visible only while the row is on screen.
+  useEffect(() => {
+    let onScreen = false;
+    if (currentNodeY != null) {
+      const screenY = currentNodeY - scrollYRef.current;
+      onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
+    }
+    if (onScreen !== companionVisibleRef.current) {
+      companionVisibleRef.current = onScreen;
+      setCompanionVisible(onScreen);
+    }
+  }, [currentNodeY, windowH]);
+
   const handleScroll = useCallback(
     (event: { nativeEvent: { contentOffset: { y: number } } }) => {
       const y = event.nativeEvent.contentOffset.y;
       scrollYRef.current = y;
-      // Banner follows the unit currently under the sticky bars.
       if (course) {
+        // The unit currently under the sticky bars drives banner content.
         let current: string | null = course.modules[0]?.id ?? null;
         for (const mod of course.modules) {
-          const modY = unitYsRef.current.get(mod.id);
-          if (modY != null && modY <= y + 12) current = mod.id;
+          const layout = unitLayouts[mod.id];
+          if (layout && layout.y <= y + 12) current = mod.id;
         }
         if (current && current !== bannerModuleId) setBannerModuleId(current);
+        // Compact sticky banner only while that unit's inline card is fully
+        // scrolled out of view - the two never show at the same time.
+        let nextBannerVisible = false;
+        if (current) {
+          const layout = unitLayouts[current];
+          nextBannerVisible = Boolean(layout && layout.y + layout.h <= y + 4);
+        }
+        if (nextBannerVisible !== bannerVisibleRef.current) {
+          bannerVisibleRef.current = nextBannerVisible;
+          setBannerVisible(nextBannerVisible);
+        }
       }
-      // Floating "jump to current lesson" appears when the node is far away.
+      // Floating "jump to current lesson" appears when the row is far away.
       const far = currentNodeY != null && Math.abs(currentNodeY - y) > 780;
       if (far !== jumpVisibleRef.current) {
         jumpVisibleRef.current = far;
         setShowJump(far);
       }
+      // Companion hides while the current row is off-screen.
+      if (currentNodeY != null) {
+        const screenY = currentNodeY - y;
+        const onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
+        if (onScreen !== companionVisibleRef.current) {
+          companionVisibleRef.current = onScreen;
+          setCompanionVisible(onScreen);
+        }
+      }
     },
-    [course, bannerModuleId, currentNodeY],
+    [course, bannerModuleId, currentNodeY, windowH, unitLayouts],
   );
 
   const openLesson = useCallback(
-    (lessonId: string, status: HomeNodeStatus) => {
+    (lessonId: string, status: LearningPathNodeStatus) => {
       if (!course) return;
       if (status === 'locked') {
         show('Complete the previous lesson to unlock this one.', 'lock-closed');
@@ -325,7 +463,8 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.root}>
-      {/* Sticky top: stats bar + unit banner */}
+      {/* Sticky top: stats bar (+ compact unit banner only when the inline
+          unit card is scrolled out of view) */}
       <View style={[styles.header, { paddingTop: insets.top }]}>
         <View style={styles.centerColumn}>
           <StatsBar
@@ -335,7 +474,7 @@ export default function HomeScreen() {
             onOpenSwitcher={() => setSwitcherOpen(true)}
             onOpenSettings={() => router.push('/settings')}
           />
-          {bannerModule ? (
+          {bannerModule && bannerVisible ? (
             <UnitBanner
               unitNumber={bannerIndex + 1}
               title={bannerModule.title}
@@ -357,14 +496,21 @@ export default function HomeScreen() {
           {course ? (
             <>
               <LessonPath
+                key={course.id}
                 course={course}
                 progress={progress}
                 companion={state?.selectedCompanion ?? 'nimbus'}
                 tip={tip}
+                gutterWidth={gutterWidth}
+                narrow={narrow}
+                companionHidden={!companionVisible}
+                expansion={effectiveExpansion}
+                onToggleUnit={toggleUnit}
                 onOpenLesson={openLesson}
                 onOpenExam={openExam}
-                registerUnitY={registerUnitY}
-                onCurrentNodeLayout={handleCurrentNodeLayout}
+                registerUnitLayout={registerUnitLayout}
+                onCurrentRowLayout={handleRowAnchor}
+                onPathLayout={handlePathLayout}
               />
               {/* Compact daily goal row (kept from the previous Home) */}
               <NeoCard bg={C.surface} style={styles.goalCard}>

@@ -41,6 +41,8 @@ export interface NeoButtonProps {
   disabled?: boolean;
   fullWidth?: boolean;
   size?: "sm" | "md" | "lg";
+  /** Max label lines (2 lets long labels wrap instead of truncating). */
+  labelLines?: number;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -53,6 +55,7 @@ export function NeoButton({
   disabled = false,
   fullWidth = false,
   size = "md",
+  labelLines = 1,
   style,
 }: NeoButtonProps) {
   const C = useThemeColors();
@@ -93,7 +96,7 @@ export function NeoButton({
           styles.label,
           { fontSize: font, color: disabled ? C.textFaint : v.fg },
         ]}
-        numberOfLines={1}
+        numberOfLines={labelLines}
       >
         {label}
       </Text>
