@@ -326,6 +326,8 @@ export interface CatalogEntry {
   accent: ModuleAccent;
   /** Ionicons name for the catalog card. */
   icon: string;
+  /** Browse category used to group the Courses catalog (e.g. "Programming"). */
+  category?: string;
   /** Short label for the planned release, e.g. "In development". */
   statusNote?: string;
 }

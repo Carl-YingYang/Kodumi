@@ -2,103 +2,111 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
-import { CourseStatusBadge } from '@/components/courses/CourseTile';
+import { CourseStatusBadge, type CourseStatus } from '@/components/courses/CourseStatusBadge';
 
 export interface CourseCardProps {
+  /** Ionicons name, same icon the Home course switcher uses. */
   icon: string;
   title: string;
-  description?: string;
-  /** Pastel accent for the card background (existing accentBg lookup). */
+  description: string;
+  /** Pastel accent behind the icon tile (accentBg lookup for the entry). */
   accentBg: string;
-  status: { label: string; tone: 'available' | 'progress' | 'completed' | 'joined' | 'planned' };
-  metaChips: { label: string; icon: keyof typeof Ionicons.glyphMap }[];
-  /** Real progress; omit when the Player never started the course. */
-  progress?: { percent: number; doneLessons: number; totalLessons: number };
-  cta: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void };
-  /** Opens the course learning path when tapping anywhere on the card. */
-  onPressCard?: () => void;
+  difficultyLabel: string;
+  /** "5/15 lessons"; omit for planned courses without lesson data. */
+  lessonsLabel?: string;
+  status: CourseStatus;
+  /** Highlights the learner's active course. */
+  active?: boolean;
+  /** Planned courses stay listed but are not pickable. */
+  disabled?: boolean;
+  onPress?: () => void;
 }
 
-/** Rich course card used in My Learning - identity, real progress, one CTA. */
+/**
+ * Browse-only catalog card: identity + real lesson count + status badge.
+ * Tapping activates the course and returns to Home - there is no detail
+ * screen behind it.
+ */
 export function CourseCard({
   icon,
   title,
   description,
   accentBg,
+  difficultyLabel,
+  lessonsLabel,
   status,
-  metaChips,
-  progress,
-  cta,
-  onPressCard,
+  active = false,
+  disabled = false,
+  onPress,
 }: CourseCardProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  const card = (
+  const accessibilityLabel = `${title}. ${status.label}. ${
+    lessonsLabel ?? 'Lesson count to be announced'
+  }. ${difficultyLabel}.`;
+
+  const body = (
     <>
-      <View style={styles.top}>
-        <View style={[styles.iconBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={26} color={C.navy} />
+      <View style={[styles.iconTile, { backgroundColor: accentBg, borderColor: C.outline }]}>
+        <Ionicons
+          name={icon as keyof typeof Ionicons.glyphMap}
+          size={26}
+          color={disabled ? C.textFaint : C.navy}
+        />
+      </View>
+      <View style={styles.body}>
+        <View style={styles.titleRow}>
+          <Text style={[styles.title, { color: C.navy }]} numberOfLines={2}>
+            {title}
+          </Text>
+          <CourseStatusBadge status={status} />
         </View>
-        <View style={styles.info}>
-          <View style={styles.titleRow}>
-            <Text style={styles.title} numberOfLines={2}>
-              {title}
-            </Text>
-            <CourseStatusBadge status={{ tone: status.tone, label: status.label }} />
+        <Text style={[styles.desc, { color: C.textMuted }]} numberOfLines={2}>
+          {description}
+        </Text>
+        <View style={styles.metaRow}>
+          <View style={[styles.pill, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <Ionicons name="barbell-outline" size={11} color={C.textMuted} />
+            <Text style={[styles.pillText, { color: C.navy }]}>{difficultyLabel}</Text>
           </View>
-          {description ? (
-            <Text style={styles.desc} numberOfLines={2}>
-              {description}
-            </Text>
+          {lessonsLabel ? (
+            <View style={styles.lessonsRow}>
+              <Ionicons name="book-outline" size={13} color={C.textMuted} />
+              <Text style={[styles.lessonsText, { color: C.textMuted }]}>{lessonsLabel}</Text>
+            </View>
           ) : null}
-          <View style={styles.metaRow}>
-            {metaChips.map((chip) => (
-              <Chip key={chip.label} label={chip.label} icon={chip.icon} bg={C.surface} />
-            ))}
-          </View>
         </View>
       </View>
-
-      {progress ? (
-        <View style={[styles.progressBox, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <View style={styles.progressRow}>
-            <Text style={styles.progressText}>Your progress</Text>
-            <Text style={styles.progressValue}>{progress.percent}%</Text>
-          </View>
-          <ProgressBar value={progress.percent} max={100} height={12} />
-          <Text style={styles.progressSub}>
-            {progress.doneLessons} of {progress.totalLessons} lessons
-          </Text>
-        </View>
-      ) : null}
-
-      <NeoButton label={cta.label} icon={cta.icon} fullWidth size="lg" onPress={cta.onPress} />
     </>
   );
 
-  if (!onPressCard) {
+  const cardStyle = [
+    styles.card,
+    { backgroundColor: C.surface, borderColor: active ? C.primary : C.outline },
+    neoShadow(active ? 3 : 2, active ? C.primary : C.shadow),
+    disabled && styles.cardDisabled,
+  ];
+
+  if (disabled || !onPress) {
     return (
-      <NeoCard bg={accentBg} style={styles.card}>
-        {card}
-      </NeoCard>
+      <View style={cardStyle} accessibilityLabel={accessibilityLabel}>
+        {body}
+      </View>
     );
   }
 
   return (
     <Pressable
-      onPress={onPressCard}
+      onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`Open course ${title}`}
-      style={({ pressed }) => [pressed && styles.cardPressed]}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityHint="Sets this as your active course and opens Home"
+      style={({ pressed }) => [...cardStyle, pressed && styles.cardPressed]}
     >
-      <NeoCard bg={accentBg} style={styles.card}>
-        {card}
-      </NeoCard>
+      {body}
     </Pressable>
   );
 }
@@ -106,16 +114,22 @@ export function CourseCard({
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
     card: {
-      gap: SPACING.lg,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.md,
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+      minHeight: 96,
     },
     cardPressed: {
-      opacity: 0.9,
+      transform: [{ translateY: 1 }],
+      opacity: 0.92,
     },
-    top: {
-      flexDirection: 'row',
-      gap: SPACING.md,
+    cardDisabled: {
+      opacity: 0.85,
     },
-    iconBox: {
+    iconTile: {
       width: 54,
       height: 54,
       borderRadius: 17,
@@ -123,63 +137,56 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    info: {
+    body: {
       flex: 1,
+      gap: 4,
       minWidth: 0,
     },
     titleRow: {
       flexDirection: 'row',
-      alignItems: 'flex-start',
+      alignItems: 'center',
       gap: SPACING.sm,
       flexWrap: 'wrap',
     },
     title: {
       fontFamily: FONT.extrabold,
-      fontSize: 18,
-      lineHeight: 24,
-      color: C.navy,
+      fontSize: 15.5,
+      lineHeight: 21,
       flexShrink: 1,
       minWidth: 0,
     },
     desc: {
       fontFamily: FONT.regular,
-      fontSize: 13,
-      lineHeight: 18,
-      color: C.navy,
-      opacity: 0.8,
-      marginTop: 4,
+      fontSize: 12.5,
+      lineHeight: 17,
     },
     metaRow: {
       flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm + 2,
       flexWrap: 'wrap',
-      gap: SPACING.sm,
-      marginTop: SPACING.md,
+      marginTop: 2,
     },
-    progressBox: {
-      borderWidth: 2,
-      borderRadius: RADIUS.md,
-      padding: SPACING.md,
-      gap: 8,
-    },
-    progressRow: {
+    pill: {
       flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'space-between',
+      gap: 4,
+      borderWidth: 1.5,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 7,
+      paddingVertical: 2,
     },
-    progressText: {
+    pillText: {
       fontFamily: FONT.bold,
-      fontSize: 13,
-      color: C.navy,
+      fontSize: 10.5,
     },
-    progressValue: {
-      fontFamily: FONT.extrabold,
-      fontSize: 14,
-      color: C.primary,
+    lessonsRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
     },
-    progressSub: {
+    lessonsText: {
       fontFamily: FONT.semibold,
-      fontSize: 12,
-      color: C.textMuted,
-      textAlign: 'right',
+      fontSize: 11.5,
     },
   });
