@@ -1,548 +1,527 @@
-import { useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-
-import { CharacterStage } from '@/components/characters/CharacterStage';
-import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
-import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
-import { useTheme } from '@/state/ThemeProvider';
-import { ACHIEVEMENTS } from '@/features/gamification/achievements';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+
+import { CourseSwitcher, type ActiveCourseSummary, type SwitcherCourseMeta } from '@/components/home/CourseSwitcher';
+import { LessonPath } from '@/components/home/LessonPath';
+import type { HomeNodeStatus } from '@/components/home/LessonNode';
+import { StatsBar } from '@/components/home/StatsBar';
+import { UnitBanner } from '@/components/home/UnitBanner';
+import { LearningPathSkeleton } from '@/components/courses';
+import { NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { useToast } from '@/components/ui/Toast';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
+import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
+import { isCustomCourseId, useResolvedCourse } from '@/features/learning/customCourses';
+import {
+  availableCourses,
+  catalogEntry,
   courseCompletionPercent,
   getCourse,
-  getModule,
-  resolveContinueTarget,
+  courseOrder,
+  getNextLesson,
+  isScopeTestedOut,
 } from '@/features/learning/courseRegistry';
-import {
-  resolveContinueTargetAsync,
-  type ContinueTarget,
-} from '@/features/learning/continueTarget';
+import { useActiveCourse } from '@/hooks/useActiveCourse';
 import { useAppState } from '@/state/AppStateProvider';
-import { friendlyDate } from '@/utils/date';
+import { useAuth } from '@/state/AuthProvider';
 
 const TIPS = [
-  'Ready for a new quest?',
-  'Every line of code makes you stronger!',
-  'Small steps, big adventures.',
-  'Bugs are just puzzles in disguise.',
   'Consistency beats intensity.',
+  'Small steps, big adventures.',
+  'Every lesson makes you stronger.',
+  'Mistakes are just practice in disguise.',
+  'A few minutes a day keeps the streak alive.',
 ];
+
+const SHORT_NAMES: Record<string, string> = {
+  python: 'Python',
+  csharp: 'C#',
+  javascript: 'JS',
+  sql: 'SQL',
+};
+
+/** Max content width so the path stays centered on wide windows. */
+const CONTENT_MAX_WIDTH = 560;
 
 export default function HomeScreen() {
   const { state } = useAppState();
-  const { colors: C, resolved, setMode } = useTheme();
+  const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { show } = useToast();
+  const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const accents = useMemo(() => accentBg(C), [C]);
+
+  const { activeCourseId, resolving, enrolledIds, switchCourse, enrollCourse } = useActiveCourse();
+  const resolved = useResolvedCourse(activeCourseId ?? undefined);
 
   const tip = useMemo(() => {
     const day = Number(new Date().getDate() + new Date().getMonth() * 31);
     return TIPS[day % TIPS.length];
   }, []);
 
-  // Continue-first target: starts with the bundled computation for an instant
-  // first paint, then the async refinement lets Game Master custom courses
-  // take over (see resolveContinueTargetAsync).
-  const [target, setTarget] = useState<ContinueTarget | undefined>(() =>
-    state ? resolveContinueTarget(state.courses, state.lastCourseId, state.lastLessonId) : undefined,
-  );
-
+  // Courses joined through Games (signed-in learners; guests get []).
+  const [joined, setJoined] = useState<JoinedCourse[]>([]);
   useEffect(() => {
-    if (!state) return;
     let alive = true;
-    resolveContinueTargetAsync(state.courses, state.lastCourseId, state.lastLessonId).then((next) => {
-      if (alive) setTarget(next);
-    });
+    loadJoinedCourses()
+      .then((list) => {
+        if (alive) setJoined(list);
+      })
+      .catch(() => {
+        if (alive) setJoined([]);
+      });
     return () => {
       alive = false;
     };
-  }, [state]);
+  }, [user?.id]);
 
-  if (!state) return null;
+  const course = resolved.course;
+  const progress = course && state ? state.courses[course.id] : undefined;
 
-  const companion = state.selectedCompanion;
-  const goalDone = state.todayXp >= state.dailyGoalXp;
-  const latestAch = state.achievements[state.achievements.length - 1];
-  const latestAchDef = latestAch ? ACHIEVEMENTS.find((a) => a.id === latestAch.id) : undefined;
+  // ---------------------------------------------------------------------------
+  // Switcher data (derived, never hardcoded)
+  // ---------------------------------------------------------------------------
+  const startedIds = useMemo(() => Object.keys(state?.courses ?? {}), [state]);
 
-  const targetCourse = target?.course;
-  const targetLesson = target?.lesson;
-  const targetModule = targetCourse && targetLesson ? getModule(targetCourse, targetLesson.moduleId) : undefined;
-  const targetPercent = targetCourse && state.courses[targetCourse.id]
-    ? courseCompletionPercent(targetCourse, state.courses[targetCourse.id])
-    : 0;
+  const metaFor = useCallback(
+    (courseId: string): SwitcherCourseMeta | null => {
+      const bundled = getCourse(courseId);
+      if (bundled) {
+        const entry = catalogEntry(courseId);
+        const percent = state?.courses[courseId]
+          ? courseCompletionPercent(bundled, state.courses[courseId])
+          : 0;
+        return {
+          id: bundled.id,
+          title: bundled.title,
+          icon: (entry?.icon as SwitcherCourseMeta['icon']) ?? 'school',
+          tint: accents[bundled.accent] ?? C.secondaryBlue,
+          percent,
+          shortName: SHORT_NAMES[bundled.language] ?? bundled.title.split(' ')[0]?.slice(0, 12),
+        };
+      }
+      if (!isCustomCourseId(courseId)) return null;
+      const joinedMeta = joined.find((j) => j.courseId === courseId);
+      const isStarted = Boolean(state?.courses[courseId]);
+      if (!joinedMeta && !isStarted && activeCourseId !== courseId) return null;
+      return {
+        id: courseId,
+        title: joinedMeta?.title ?? 'My course',
+        icon: 'code-slash',
+        tint: C.secondaryBlue,
+        percent: undefined,
+        shortName: 'Course',
+      };
+    },
+    [state, joined, accents, C.secondaryBlue, activeCourseId],
+  );
 
-  const activeCourses = Object.values(state.courses).filter((c) => c.completedLessonIds.length > 0);
+  const myCourses = useMemo(() => {
+    const ids: string[] = [];
+    const push = (id?: string | null) => {
+      if (!id) return;
+      if (!ids.includes(id) && (getCourse(id) || isCustomCourseId(id))) ids.push(id);
+    };
+    push(activeCourseId);
+    for (const id of enrolledIds) push(id);
+    for (const id of startedIds) push(id);
+    for (const j of joined) push(j.courseId);
+    return ids.map((id) => metaFor(id)).filter((m): m is SwitcherCourseMeta => m !== null);
+  }, [activeCourseId, enrolledIds, startedIds, joined, metaFor]);
 
-  const openLesson = () => {
-    if (!targetCourse || !targetLesson) return;
-    router.push({
-      pathname: '/lesson/[courseId]/[lessonId]',
-      params: { courseId: targetCourse.id, lessonId: targetLesson.id },
-    });
-  };
+  const availableList = useMemo(
+    () =>
+      availableCourses()
+        .filter((c) => c.available !== false && !myCourses.some((m) => m.id === c.id))
+        .map<SwitcherCourseMeta>((c) => ({
+          id: c.id,
+          title: c.title,
+          icon: (catalogEntry(c.id)?.icon as SwitcherCourseMeta['icon']) ?? 'school',
+          tint: accents[c.accent] ?? C.secondaryBlue,
+        })),
+    [myCourses, accents, C.secondaryBlue],
+  );
 
-  /** One-tap toggle: switching from 'system' starts an explicit light/dark choice. */
-  const toggleDark = () => setMode(resolved === 'dark' ? 'light' : 'dark');
+  const summary = useMemo<ActiveCourseSummary | null>(() => {
+    if (!course || resolved.loading) return null;
+    const order = courseOrder(course);
+    const done = progress
+      ? order.filter(
+          (l) =>
+            progress.completedLessonIds.includes(l.id) || isScopeTestedOut(progress, 'lesson', l.id),
+        ).length
+      : 0;
+    const entry = catalogEntry(course.id);
+    return {
+      title: course.title,
+      icon: (entry?.icon as ActiveCourseSummary['icon']) ?? 'code-slash',
+      tint: accents[course.accent] ?? C.secondaryBlue,
+      lessonsDone: done,
+      lessonsTotal: order.length,
+      xp: progress?.xp ?? 0,
+    };
+  }, [course, resolved.loading, progress, accents, C.secondaryBlue]);
 
-  return (
-    <ScrollView
-      contentContainerStyle={[
-        styles.content,
-        { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 },
-      ]}
-      showsVerticalScrollIndicator={false}
-    >
-      {/* Header: brand + actions on one row, stat chips on their own row */}
-      <View style={styles.headerBlock}>
-        <View style={styles.headerTop}>
-          <View style={styles.brand}>
-            <Text style={styles.appName} numberOfLines={1}>
-              Kodumi
-            </Text>
-            <Text style={styles.appTag} numberOfLines={2}>
-              Learn to code with pixel friends
-            </Text>
-          </View>
-          <View style={styles.headerActions}>
-            <Pressable
-              onPress={toggleDark}
-              accessibilityRole="button"
-              accessibilityLabel={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              accessibilityState={{ selected: resolved === 'dark' }}
-              hitSlop={8}
-              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-            >
-              <Ionicons
-                name={resolved === 'dark' ? 'sunny' : 'moon'}
-                size={21}
-                color={C.navy}
-              />
-            </Pressable>
-            <Pressable
-              onPress={() => router.push('/settings')}
-              accessibilityRole="button"
-              accessibilityLabel="Open settings"
-              hitSlop={8}
-              style={({ pressed }) => [styles.gearButton, pressed && styles.gearPressed]}
-            >
-              <Ionicons name="settings" size={22} color={C.navy} />
-            </Pressable>
+  // ---------------------------------------------------------------------------
+  // Unit banner tracking + auto-scroll to the current node
+  // ---------------------------------------------------------------------------
+  const scrollRef = useRef<ScrollViewInstance | null>(null);
+  const scrollYRef = useRef(0);
+  const unitYsRef = useRef(new Map<string, number>());
+  const jumpVisibleRef = useRef(false);
+  const autoScrolledRef = useRef('');
+  const [currentNodeY, setCurrentNodeY] = useState<number | null>(null);
+  const [bannerModuleId, setBannerModuleId] = useState<string | null>(null);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [showJump, setShowJump] = useState(false);
+
+  const bannerModule = useMemo(() => {
+    if (!course || course.modules.length === 0) return null;
+    const found = bannerModuleId ? course.modules.find((m) => m.id === bannerModuleId) : undefined;
+    if (found) return found;
+    // Default: the unit holding the next lesson, else the first unit.
+    const next = getNextLesson(course, progress ?? { completedLessonIds: [], testedOut: [] });
+    return course.modules.find((m) => m.id === next?.moduleId) ?? course.modules[0];
+  }, [course, bannerModuleId, progress]);
+  const bannerIndex = course && bannerModule ? course.modules.findIndex((m) => m.id === bannerModule.id) : 0;
+
+  /**
+   * Reset per-course tracking when the active course changes. Ref writes and
+   * one-shot state resets are safe here (no external system involved);
+   * the compiler rule is disabled per the codebase's established pattern.
+   */
+  useEffect(() => {
+    unitYsRef.current.clear();
+    jumpVisibleRef.current = false;
+    autoScrolledRef.current = '';
+    scrollYRef.current = 0;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCurrentNodeY(null);
+    setBannerModuleId(null);
+    setShowJump(false);
+  }, [activeCourseId]);
+
+  const registerUnitY = useCallback((moduleId: string, y: number) => {
+    unitYsRef.current.set(moduleId, y);
+  }, []);
+
+  const handleCurrentNodeLayout = useCallback((y: number | null) => {
+    setCurrentNodeY(y);
+  }, []);
+
+  const scrollToNode = useCallback((y: number, animated: boolean) => {
+    scrollRef.current?.scrollTo({ y: Math.max(0, y - SPACING.sm), animated });
+  }, []);
+
+  // One-time auto-scroll per course: bring the current node into view.
+  useEffect(() => {
+    if (!course || currentNodeY == null) return;
+    const started = progress && (progress.completedLessonIds.length > 0 || progress.testedOut.length > 0);
+    if (!started) return;
+    if (autoScrolledRef.current === course.id) return;
+    autoScrolledRef.current = course.id;
+    const timer = setTimeout(() => scrollToNode(currentNodeY, false), 380);
+    return () => clearTimeout(timer);
+  }, [course, currentNodeY, progress, scrollToNode]);
+
+  const handleScroll = useCallback(
+    (event: { nativeEvent: { contentOffset: { y: number } } }) => {
+      const y = event.nativeEvent.contentOffset.y;
+      scrollYRef.current = y;
+      // Banner follows the unit currently under the sticky bars.
+      if (course) {
+        let current: string | null = course.modules[0]?.id ?? null;
+        for (const mod of course.modules) {
+          const modY = unitYsRef.current.get(mod.id);
+          if (modY != null && modY <= y + 12) current = mod.id;
+        }
+        if (current && current !== bannerModuleId) setBannerModuleId(current);
+      }
+      // Floating "jump to current lesson" appears when the node is far away.
+      const far = currentNodeY != null && Math.abs(currentNodeY - y) > 780;
+      if (far !== jumpVisibleRef.current) {
+        jumpVisibleRef.current = far;
+        setShowJump(far);
+      }
+    },
+    [course, bannerModuleId, currentNodeY],
+  );
+
+  const openLesson = useCallback(
+    (lessonId: string, status: HomeNodeStatus) => {
+      if (!course) return;
+      if (status === 'locked') {
+        show('Complete the previous lesson to unlock this one.', 'lock-closed');
+        return;
+      }
+      router.push({
+        pathname: '/lesson/[courseId]/[lessonId]',
+        params: { courseId: course.id, lessonId },
+      });
+    },
+    [course, router, show],
+  );
+
+  const openExam = useCallback(
+    (examId: string, unlocked: boolean, kind: 'module' | 'course') => {
+      if (!unlocked) {
+        show(
+          kind === 'course'
+            ? 'Finish every unit first to unlock the final test.'
+            : 'Finish every lesson in this unit first.',
+          'lock-closed',
+        );
+        return;
+      }
+      router.push({ pathname: '/exam/[examId]', params: { examId } });
+    },
+    [router, show],
+  );
+
+  const openGuidebook = useCallback(() => {
+    if (!course) return;
+    router.push({ pathname: '/course/[courseId]', params: { courseId: course.id } });
+  }, [course, router]);
+
+  // ---------------------------------------------------------------------------
+  // Loading / empty / error states
+  // ---------------------------------------------------------------------------
+  const loading = !state || resolving || (Boolean(activeCourseId) && resolved.loading);
+  if (loading) {
+    return (
+      <View style={styles.root}>
+        <View style={[styles.header, { paddingTop: insets.top }]}>
+          <View style={styles.centerColumn}>
+            <StatsBar
+              course={null}
+              totalXp={state?.totalXp ?? 0}
+              streak={state?.streak ?? 0}
+              onOpenSwitcher={() => undefined}
+              onOpenSettings={() => router.push('/settings')}
+            />
           </View>
         </View>
-        <View style={styles.statRow}>
-          <Chip label={`${state.totalXp} XP`} icon="flash" bg={C.yellow} />
-          <Chip label={`${state.streak} day${state.streak === 1 ? '' : 's'}`} icon="flame" bg={C.coral} />
+        <View style={styles.centerColumnBody}>
+          <LearningPathSkeleton />
+        </View>
+      </View>
+    );
+  }
+
+  const statsCourse = activeCourseId ? metaFor(activeCourseId) : null;
+
+  return (
+    <View style={styles.root}>
+      {/* Sticky top: stats bar + unit banner */}
+      <View style={[styles.header, { paddingTop: insets.top }]}>
+        <View style={styles.centerColumn}>
+          <StatsBar
+            course={statsCourse}
+            totalXp={state?.totalXp ?? 0}
+            streak={state?.streak ?? 0}
+            onOpenSwitcher={() => setSwitcherOpen(true)}
+            onOpenSettings={() => router.push('/settings')}
+          />
+          {bannerModule ? (
+            <UnitBanner
+              unitNumber={bannerIndex + 1}
+              title={bannerModule.title}
+              accentBg={accents[bannerModule.accent] ?? C.secondaryBlue}
+              onGuidebook={openGuidebook}
+            />
+          ) : null}
         </View>
       </View>
 
-      {/* Mascot hero card */}
-      <NeoCard bg={C.lavender} style={styles.heroCard}>
-        <CharacterStage companion={companion} size="hero" style={{ flex: 1 }} />
-        <View style={styles.bubbleWrap}>
-          <View style={[styles.bubble, neoShadow(3, C.shadow), { backgroundColor: C.surface, borderColor: C.outline }]}>
-            <Text style={[styles.bubbleText, { color: C.navy }]}>{tip}</Text>
-          </View>
-          <View style={[styles.bubbleTail, { backgroundColor: C.surface, borderColor: C.outline }]} />
-        </View>
-      </NeoCard>
-
-      {/* PICK UP WHERE YOU LEFT OFF - the most prominent section */}
-      <NeoCard bg={C.secondaryBlue} style={styles.cardGap}>
-        <View style={styles.continueHeader}>
-          <Ionicons name="play-circle" size={18} color={C.primary} />
-          <Text style={styles.continueTitle}>Pick up where you left off</Text>
-        </View>
-        {targetCourse && targetLesson ? (
-          <>
-            <Text style={styles.continueCourse}>{targetCourse.title}</Text>
-            <Text style={styles.continueMeta}>
-              {targetModule?.title} - Lesson: {targetLesson.title}
-            </Text>
-            <ProgressBar value={targetPercent} max={100} style={{ marginTop: SPACING.md }} />
-            <View style={styles.progressRow}>
-              <Text style={styles.progressLabel}>{targetPercent}% of the course</Text>
-              <Chip
-                label={`${state.courses[targetCourse.id]?.xp ?? 0} XP in course`}
-                icon="flash"
-                bg={C.yellow}
+      <ScrollView
+        ref={scrollRef}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <View style={styles.centerColumn}>
+          {course ? (
+            <>
+              <LessonPath
+                course={course}
+                progress={progress}
+                companion={state?.selectedCompanion ?? 'nimbus'}
+                tip={tip}
+                onOpenLesson={openLesson}
+                onOpenExam={openExam}
+                registerUnitY={registerUnitY}
+                onCurrentNodeLayout={handleCurrentNodeLayout}
               />
-            </View>
-            <NeoButton
-              label={targetPercent > 0 ? `Continue: ${targetLesson.title}` : `Start: ${targetLesson.title}`}
-              icon="play"
-              size="lg"
-              fullWidth
-              onPress={openLesson}
-              style={{ marginTop: SPACING.lg }}
-            />
-          </>
-        ) : (
-          <>
-            <Text style={styles.continueCourse}>Your adventure awaits</Text>
-            <Text style={styles.continueMeta}>
-              Every course is finished or not started yet. Visit the course library to pick your next
-              quest.
-            </Text>
-            <NeoButton
-              label="Browse courses"
-              icon="map"
-              size="lg"
-              fullWidth
-              onPress={() => router.push('/(tabs)/courses')}
-              style={{ marginTop: SPACING.lg }}
-            />
-          </>
-        )}
-      </NeoCard>
-
-      {/* Daily goal / quest */}
-      <NeoCard style={styles.cardGap}>
-        <View style={styles.goalRow}>
-          <CharacterStage companion="moss" size="md" style={styles.goalSprite} />
-          <View style={{ flex: 1, gap: 8 }}>
-            <View style={styles.sectionMini}>
-              <Text style={styles.todayQuest}>Today&apos;s quest</Text>
-              <Chip
-                label={goalDone ? 'Goal reached' : `${Math.max(0, state.dailyGoalXp - state.todayXp)} XP to go`}
-                icon={goalDone ? 'checkmark-circle' : 'flag'}
-                bg={goalDone ? C.mint : C.secondaryBlue}
-              />
-            </View>
-            <Text style={styles.caption}>
-              Earn {state.dailyGoalXp} XP today to keep your streak growing.
-            </Text>
-            <ProgressBar value={state.todayXp} max={state.dailyGoalXp} color={C.success} />
-            <Text style={styles.goalCount}>
-              {state.todayXp} / {state.dailyGoalXp} XP
-            </Text>
-          </View>
-        </View>
-      </NeoCard>
-
-      {/* Active courses */}
-      {activeCourses.length > 0 ? (
-        <NeoCard style={styles.cardGap}>
-          <SectionTitle
-            title="Your courses"
-            subtitle="Progress is tracked per course."
-            right={
-              <Chip label={`${activeCourses.length} active`} icon="albums" bg={C.mint} />
-            }
-          />
-          <View style={styles.moduleList}>
-            {activeCourses.map((progress) => {
-              const course = getCourse(progress.courseId);
-              if (!course) return null;
-              const percent = courseCompletionPercent(course, progress);
-              return (
-                <Pressable
-                  key={progress.courseId}
-                  onPress={() => router.push({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
-                  style={({ pressed }) => [styles.courseRow, pressed && { opacity: 0.8 }]}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Open course ${course.title}`}
-                >
-                  <View style={[styles.moduleDot, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.moduleName} numberOfLines={1}>
-                      {course.title}
-                    </Text>
-                    <ProgressBar value={percent} max={100} height={10} style={{ marginTop: 6 }} />
+              {/* Compact daily goal row (kept from the previous Home) */}
+              <NeoCard bg={C.surface} style={styles.goalCard}>
+                <View style={styles.goalRow}>
+                  <Ionicons name="flag" size={17} color={C.success} />
+                  <Text style={[styles.goalTitle, { color: C.navy }]}>Daily goal</Text>
+                  <View style={styles.goalTrack}>
+                    <ProgressBar
+                      value={state?.todayXp ?? 0}
+                      max={Math.max(1, state?.dailyGoalXp ?? 30)}
+                      color={C.success}
+                      height={10}
+                    />
                   </View>
-                  <Text style={styles.moduleCount}>{percent}%</Text>
-                  <Ionicons name="chevron-forward" size={16} color={C.textMuted} />
-                </Pressable>
-              );
-            })}
-          </View>
-        </NeoCard>
-      ) : (
-        <NeoCard bg={C.mint} style={styles.cardGap}>
-          <Pressable
-            onPress={() => router.push('/(tabs)/courses')}
-            accessibilityRole="button"
-            accessibilityLabel="Discover courses"
-            style={({ pressed }) => [styles.discoverRow, pressed && { opacity: 0.8 }]}
-          >
-            <View style={[styles.discoverIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-              <Ionicons name="compass" size={22} color={C.navy} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.discoverTitle}>Discover courses</Text>
-              <Text style={styles.caption}>
-                Start Python Foundations or peek at what comes next.
+                  <Text style={[styles.goalCount, { color: C.navy }]}>
+                    {state?.todayXp ?? 0} / {state?.dailyGoalXp ?? 30} XP
+                  </Text>
+                </View>
+              </NeoCard>
+            </>
+          ) : (
+            <NeoCard bg={C.mint} style={styles.emptyCard}>
+              <Text style={[styles.emptyTitle, { color: C.navy }]}>
+                {resolved.error ? 'This course is unavailable' : 'Pick your first course'}
               </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={18} color={C.navy} />
-          </Pressable>
-        </NeoCard>
-      )}
+              <Text style={[styles.emptyBody, { color: C.navy }]} numberOfLines={3}>
+                {resolved.error ?? 'Choose a course from the library to start your path.'}
+              </Text>
+              <Pressable
+                onPress={() => setSwitcherOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Open the course switcher"
+                style={({ pressed }) => [styles.emptyButton, { backgroundColor: C.surface, borderColor: C.outline }, pressed && { opacity: 0.85 }]}
+              >
+                <Ionicons name="options" size={16} color={C.navy} />
+                <Text style={[styles.emptyButtonText, { color: C.navy }]}>Choose a course</Text>
+              </Pressable>
+            </NeoCard>
+          )}
+        </View>
+      </ScrollView>
 
-      {/* Latest achievement */}
-      <NeoCard bg={C.yellow} style={styles.cardGap}>
+      {/* Floating jump-to-current button */}
+      {showJump && currentNodeY != null ? (
         <Pressable
-          onPress={() => router.push('/(tabs)/progress')}
+          onPress={() => scrollToNode(currentNodeY, true)}
           accessibilityRole="button"
-          accessibilityLabel="View progress and achievements"
-          style={({ pressed }) => [styles.achRow, pressed && { opacity: 0.85 }]}
+          accessibilityLabel="Jump to your current lesson"
+          style={({ pressed }) => [styles.jumpButton, { backgroundColor: C.primary, borderColor: C.outline }, pressed && { opacity: 0.9 }]}
         >
-          <View style={[styles.achIcon, { borderColor: C.outline, backgroundColor: C.surface }]}>
-            <Ionicons
-              name={latestAchDef ? (latestAchDef.icon as keyof typeof Ionicons.glyphMap) : 'medal'}
-              size={22}
-              color={C.navy}
-            />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.achTitle}>
-              {latestAchDef ? latestAchDef.title : 'No achievements yet'}
-            </Text>
-            <Text style={styles.achSub}>
-              {latestAch && latestAchDef
-                ? `Unlocked ${friendlyDate(latestAch.unlockedAt.slice(0, 10))}`
-                : 'Finish your first lesson to earn one.'}
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color={C.navy} />
+          <Ionicons name="locate" size={22} color={C.onFill} />
         </Pressable>
-      </NeoCard>
-    </ScrollView>
+      ) : null}
+
+      <CourseSwitcher
+        visible={switcherOpen}
+        onClose={() => setSwitcherOpen(false)}
+        myCourses={myCourses}
+        availableCourses={availableList}
+        activeCourseId={activeCourseId}
+        summary={summary}
+        onSelectCourse={switchCourse}
+        onEnrollCourse={enrollCourse}
+        onAddCourse={() => setSwitcherOpen(false)}
+      />
+    </View>
   );
 }
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
-    content: {
-      paddingHorizontal: SPACING.lg,
-      gap: SPACING.lg,
-    },
-    headerBlock: {
-      gap: SPACING.md,
-    },
-    headerTop: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: SPACING.md,
-    },
-    brand: {
+    root: {
       flex: 1,
-      flexShrink: 1,
-      minWidth: 0,
+      backgroundColor: C.background,
     },
-    appName: {
-      fontFamily: FONT.extrabold,
-      fontSize: 30,
-      lineHeight: 36,
-      color: C.navy,
-      letterSpacing: 0.3,
+    header: {
+      backgroundColor: C.background,
     },
-    appTag: {
-      fontFamily: FONT.semibold,
-      fontSize: 13,
-      lineHeight: 18,
-      color: C.textMuted,
-      marginTop: 2,
+    centerColumn: {
+      width: '100%',
+      maxWidth: CONTENT_MAX_WIDTH,
+      alignSelf: 'center',
     },
-    headerActions: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    statRow: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    gearButton: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
-      borderColor: C.outline,
-      backgroundColor: C.surface,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    gearPressed: {
-      transform: [{ translateY: 1 }],
-      backgroundColor: C.secondaryBlue,
-    },
-    heroCard: {
-      paddingVertical: SPACING.lg,
-      backgroundColor: C.lavender,
-    },
-    bubbleWrap: {
-      alignItems: 'center',
-      marginTop: -6,
-    },
-    bubble: {
-      borderWidth: 2.5,
-      borderRadius: RADIUS.md,
+    centerColumnBody: {
+      flex: 1,
+      width: '100%',
+      maxWidth: CONTENT_MAX_WIDTH,
+      alignSelf: 'center',
       paddingHorizontal: SPACING.lg,
-      paddingVertical: SPACING.md,
-      maxWidth: '92%',
+      paddingTop: SPACING.lg,
     },
-    bubbleTail: {
-      width: 12,
-      height: 12,
-      borderRightWidth: 2.5,
-      borderBottomWidth: 2.5,
-      transform: [{ rotate: '45deg' }],
-      marginTop: -8,
+    scrollContent: {
+      width: '100%',
+      maxWidth: CONTENT_MAX_WIDTH,
+      alignSelf: 'center',
+      paddingHorizontal: SPACING.lg,
+      paddingTop: SPACING.lg,
+      paddingBottom: 160,
     },
-    bubbleText: {
-      fontFamily: FONT.bold,
-      fontSize: 14,
-      textAlign: 'center',
-    },
-    cardGap: {
-      gap: SPACING.lg,
-    },
-    continueHeader: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.sm,
-    },
-    continueTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 14,
-      color: C.primary,
-      textTransform: 'uppercase',
-      letterSpacing: 0.5,
-    },
-    continueCourse: {
-      fontFamily: FONT.extrabold,
-      fontSize: 22,
-      color: C.navy,
-    },
-    continueMeta: {
-      fontFamily: FONT.semibold,
-      fontSize: 13.5,
-      lineHeight: 19,
-      color: C.navy,
-      opacity: 0.75,
-      marginTop: 2,
-    },
-    progressRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: SPACING.md,
+    goalCard: {
       marginTop: SPACING.md,
-    },
-    progressLabel: {
-      fontFamily: FONT.bold,
-      fontSize: 13,
-      color: C.navy,
     },
     goalRow: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
     },
-    goalSprite: {
-      marginLeft: -8,
-    },
-    sectionMini: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      gap: SPACING.sm,
-    },
-    todayQuest: {
+    goalTitle: {
       fontFamily: FONT.extrabold,
-      fontSize: 16,
-      color: C.navy,
+      fontSize: 13.5,
     },
-    caption: {
-      fontFamily: FONT.regular,
-      fontSize: 13,
-      lineHeight: 18,
-      color: C.textMuted,
+    goalTrack: {
+      flex: 1,
+      minWidth: 0,
     },
     goalCount: {
       fontFamily: FONT.bold,
-      fontSize: 13,
-      color: C.navy,
-      textAlign: 'right',
+      fontSize: 12,
     },
-    moduleList: {
-      gap: SPACING.md,
-    },
-    courseRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
+    emptyCard: {
       gap: SPACING.sm,
-      minHeight: 44,
+      paddingVertical: SPACING.xl,
     },
-    moduleDot: {
-      width: 14,
-      height: 14,
-      borderRadius: 5,
-      borderWidth: 2,
+    emptyTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 18,
     },
-    moduleName: {
-      fontFamily: FONT.bold,
+    emptyBody: {
+      fontFamily: FONT.regular,
       fontSize: 14,
-      color: C.navy,
-      flex: 1,
+      lineHeight: 20,
     },
-    moduleCount: {
-      fontFamily: FONT.bold,
-      fontSize: 12,
-      color: C.textMuted,
-      width: 38,
-      textAlign: 'right',
-    },
-    discoverRow: {
+    emptyButton: {
+      minHeight: 46,
+      marginTop: SPACING.sm,
+      borderRadius: RADIUS.md,
+      borderWidth: 2,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: SPACING.md,
-      minHeight: 44,
+      justifyContent: 'center',
+      gap: SPACING.xs,
+      alignSelf: 'flex-start',
+      paddingHorizontal: SPACING.lg,
     },
-    discoverIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
+    emptyButtonText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 14,
+    },
+    jumpButton: {
+      position: 'absolute',
+      bottom: 120,
+      right: SPACING.lg,
+      width: 52,
+      height: 52,
+      borderRadius: 999,
+      borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    discoverTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
-      color: C.navy,
-    },
-    achRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-      minHeight: 44,
-    },
-    achIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: 14,
-      borderWidth: 2.5,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    achTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
-      color: C.navy,
-    },
-    achSub: {
-      fontFamily: FONT.semibold,
-      fontSize: 12,
-      color: C.navy,
-      opacity: 0.7,
-      marginTop: 2,
     },
   });
