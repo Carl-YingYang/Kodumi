@@ -19,15 +19,15 @@ source folders: 6 mapped, warnings: 0
 
 ## Totals: 348 frames, decoded memory ≈ 5.70 MB for all 6 companions
 
-  wrote commit-phoenix: 8 rotations + 53 frames, disk 136 KB, sheet tools/output/contact-sheets/commit-phoenix.png
-  wrote compile-dragon: 8 rotations + 53 frames, disk 130 KB, sheet tools/output/contact-sheets/compile-dragon.png
-  wrote kernel-kitsune: 8 rotations + 44 frames, disk 127 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
-  wrote kodumi: 8 rotations + 44 frames, disk 87 KB, sheet tools/output/contact-sheets/kodumi.png
-  wrote nebulumi: 8 rotations + 53 frames, disk 129 KB, sheet tools/output/contact-sheets/nebulumi.png
-  wrote root-stag: 8 rotations + 53 frames, disk 119 KB, sheet tools/output/contact-sheets/root-stag.png
+  wrote commit-phoenix: 8 rotations + 53 frames, disk 140 KB, sheet tools/output/contact-sheets/commit-phoenix.png
+  wrote compile-dragon: 8 rotations + 53 frames, disk 134 KB, sheet tools/output/contact-sheets/compile-dragon.png
+  wrote kernel-kitsune: 8 rotations + 44 frames, disk 131 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
+  wrote kodumi: 8 rotations + 44 frames, disk 90 KB, sheet tools/output/contact-sheets/kodumi.png
+  wrote nebulumi: 8 rotations + 53 frames, disk 132 KB, sheet tools/output/contact-sheets/nebulumi.png
+  wrote root-stag: 8 rotations + 53 frames, disk 123 KB, sheet tools/output/contact-sheets/root-stag.png
 
 ## Output: assets/characters-v2
-disk total (normalized): 728 KB
+disk total (normalized): 750 KB
 manifest: src/features/companions/characterManifest.ts
 
 ## Remaining warnings

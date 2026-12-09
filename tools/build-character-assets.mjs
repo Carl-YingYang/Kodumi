@@ -296,6 +296,29 @@ function placeOnCanvas(img, bb, canvasW, canvasH, anchorX, anchorY, scaleFactor 
   return { img: { w: canvasW, h: canvasH, rgba: out }, dx, dy };
 }
 
+/** White outline-only mask (edge of the alpha shape) — tinted at runtime with
+ *  the theme silhouetteRim token via tintColor (alpha-mask tint on both platforms). */
+function buildSilhouetteOutline(img) {
+  const { w, h, rgba } = img;
+  const out = new Uint8Array(w * h * 4);
+  const alphaAt = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : rgba[(y * w + x) * 4 + 3]);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (
+        rgba[i + 3] > 8 &&
+        (alphaAt(x - 1, y) <= 8 || alphaAt(x + 1, y) <= 8 || alphaAt(x, y - 1) <= 8 || alphaAt(x, y + 1) <= 8)
+      ) {
+        out[i] = 255;
+        out[i + 1] = 255;
+        out[i + 2] = 255;
+        out[i + 3] = 255;
+      }
+    }
+  }
+  return { w, h, rgba: out };
+}
+
 function roundUpTo(n, multiple) {
   return Math.ceil(n / multiple) * multiple;
 }
@@ -567,6 +590,11 @@ function manifestTS(normalized) {
   lines.push('  anchor: { x: number; y: number };');
   lines.push('  rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
   lines.push('  states: Partial<Record<CharacterAnimState, ImageSourcePropType[]>>;');
+  lines.push('  /** White outline masks for locked/silhouette rendering (tint at runtime). */');
+  lines.push('  silhouette: {');
+  lines.push('    rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
+  lines.push('    idle: ImageSourcePropType | null;');
+  lines.push('  };');
   lines.push('  /** States requested by the app that have no art on disk. */');
   lines.push('  missingStates: CharacterAnimState[];');
   lines.push('  missingRotations: CharacterDirection[];');
@@ -588,6 +616,21 @@ function manifestTS(normalized) {
         : 'null';
       lines.push(`      '${d}': ${req},`);
     }
+    lines.push('    },');
+    lines.push('    silhouette: {');
+    lines.push('      rotations: {');
+    for (const d of DIRECTIONS) {
+      const has = Boolean(char.out.rotations[d]);
+      const req = has
+        ? `require('../../../assets/characters-v2/${char.id}/silhouette/rotations/${d}.png')`
+        : 'null';
+      lines.push(`        '${d}': ${req},`);
+    }
+    lines.push('      },');
+    const idleFrames = char.out.states.idle;
+    lines.push(
+      `      idle: ${idleFrames ? `require('../../../assets/characters-v2/${char.id}/silhouette/states/idle/idle_00.png')` : 'null'},`,
+    );
     lines.push('    },');
     lines.push('    states: {');
     for (const s of STATES.filter((st) => char.out.states[st])) {
@@ -756,6 +799,16 @@ function main() {
       rotations: Object.fromEntries(Object.entries(out.rotations).map(([d, f]) => [d, f])),
       states: Object.fromEntries(Object.entries(out.states).map(([s, fs2]) => [s, fs2])),
     };
+    // Silhouette outline variants (locked companions): rotations + idle frame 0.
+    for (const d of DIRECTIONS) {
+      const f = out.rotations[d];
+      if (!f) continue;
+      writeImg(path.join('silhouette', 'rotations', `${d}.png`), buildSilhouetteOutline(f.img));
+    }
+    const idleFramesOut = out.states.idle;
+    if (idleFramesOut && idleFramesOut.length) {
+      writeImg(path.join('silhouette', 'states', 'idle', 'idle_00.png'), buildSilhouetteOutline(idleFramesOut[0].img));
+    }
     const sheetPath = buildContactSheet(char, canvas, SHEET_DIR);
     totalDiskBytes += charDisk;
     normalized.push({ char, canvas, out, sheetPath, diskBytes: charDisk });

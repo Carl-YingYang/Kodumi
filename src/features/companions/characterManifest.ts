@@ -44,6 +44,11 @@ export interface CharacterArt {
   anchor: { x: number; y: number };
   rotations: Record<CharacterDirection, ImageSourcePropType | null>;
   states: Partial<Record<CharacterAnimState, ImageSourcePropType[]>>;
+  /** White outline masks for locked/silhouette rendering (tint at runtime). */
+  silhouette: {
+    rotations: Record<CharacterDirection, ImageSourcePropType | null>;
+    idle: ImageSourcePropType | null;
+  };
   /** States requested by the app that have no art on disk. */
   missingStates: CharacterAnimState[];
   missingRotations: CharacterDirection[];
@@ -64,6 +69,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'north-west': require('../../../assets/characters-v2/undefined/rotations/north-west.png'),
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
+    },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
     },
     states: {
       idle: [
@@ -148,6 +166,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'north-west': require('../../../assets/characters-v2/undefined/rotations/north-west.png'),
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
+    },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
     },
     states: {
       idle: [
@@ -233,6 +264,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
     },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
+    },
     states: {
       idle: [
         require('../../../assets/characters-v2/undefined/states/idle/idle_00.png'),
@@ -306,6 +350,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
     },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
+    },
     states: {
       idle: [
         require('../../../assets/characters-v2/undefined/states/idle/idle_00.png'),
@@ -378,6 +435,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'north-west': require('../../../assets/characters-v2/undefined/rotations/north-west.png'),
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
+    },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
     },
     states: {
       idle: [
@@ -462,6 +532,19 @@ export const CHARACTER_ART: Record<string, CharacterArt> = {
       'north-west': require('../../../assets/characters-v2/undefined/rotations/north-west.png'),
       'west': require('../../../assets/characters-v2/undefined/rotations/west.png'),
       'south-west': require('../../../assets/characters-v2/undefined/rotations/south-west.png'),
+    },
+    silhouette: {
+      rotations: {
+        'south': require('../../../assets/characters-v2/undefined/silhouette/rotations/south.png'),
+        'south-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-east.png'),
+        'east': require('../../../assets/characters-v2/undefined/silhouette/rotations/east.png'),
+        'north-east': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-east.png'),
+        'north': require('../../../assets/characters-v2/undefined/silhouette/rotations/north.png'),
+        'north-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/north-west.png'),
+        'west': require('../../../assets/characters-v2/undefined/silhouette/rotations/west.png'),
+        'south-west': require('../../../assets/characters-v2/undefined/silhouette/rotations/south-west.png'),
+      },
+      idle: require('../../../assets/characters-v2/undefined/silhouette/states/idle/idle_00.png'),
     },
     states: {
       idle: [
