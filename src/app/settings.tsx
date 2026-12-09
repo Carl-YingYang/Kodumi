@@ -518,6 +518,14 @@ export default function SettingsScreen() {
             onPress={() => router.push("/sprite-bench")}
             style={{ marginTop: SPACING.sm }}
           />
+          <NeoButton
+            label="Care debug (room engine)"
+            icon="heart-circle"
+            variant="secondary"
+            fullWidth
+            onPress={() => router.push("/care-debug")}
+            style={{ marginTop: SPACING.sm }}
+          />
         </NeoCard>
       ) : null}
 

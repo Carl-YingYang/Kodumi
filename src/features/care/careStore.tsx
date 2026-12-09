@@ -69,6 +69,7 @@ export interface CareActions {
   // --- Dev-only care debug tools (__DEV__) -------------------------------
   debugSetNeeds?(needs: { hunger: number; happiness: number; energy: number }): void;
   debugAddGrowthPoints?(amount: number): void;
+  debugAddCareDays?(days: number): void;
   debugFastForward?(ms: number): void;
   debugFillRoutine?(): void;
   debugSetStreak?(current: number, best: number): void;
@@ -305,6 +306,25 @@ export function CareProvider({ children }: { children: React.ReactNode }) {
     [commit, withGuard],
   );
 
+  const debugAddCareDays = useCallback<NonNullable<CareActions['debugAddCareDays']>>(
+    (days) => {
+      if (!__DEV__) return;
+      withGuard(() => {
+        const now = Date.now();
+        const equipped = marketRef.current.data.equipped;
+        if (!equipped) return;
+        const { data: ensured, care } = ensureCompanionEntry(dataRef.current, equipped, now);
+        const next = {
+          ...care,
+          careDays: Math.max(0, care.careDays + Math.round(days)),
+          lastCareDate: care.lastCareDate ?? new Date(now).toISOString().slice(0, 10),
+        };
+        commit({ ...ensured, companions: { ...ensured.companions, [equipped]: next } });
+      });
+    },
+    [commit, withGuard],
+  );
+
   const debugFastForward = useCallback<NonNullable<CareActions['debugFastForward']>>(
     (ms) => {
       if (!__DEV__) return;
@@ -374,13 +394,14 @@ export function CareProvider({ children }: { children: React.ReactNode }) {
       evolve,
       debugSetNeeds: __DEV__ ? debugSetNeeds : undefined,
       debugAddGrowthPoints: __DEV__ ? debugAddGrowthPoints : undefined,
+      debugAddCareDays: __DEV__ ? debugAddCareDays : undefined,
       debugFastForward: __DEV__ ? debugFastForward : undefined,
       debugFillRoutine: __DEV__ ? debugFillRoutine : undefined,
       debugSetStreak: __DEV__ ? debugSetStreak : undefined,
       debugResetCare: __DEV__ ? debugResetCare : undefined,
       runTests: __DEV__ ? runTests : undefined,
     }),
-    [tick, feed, play, toggleSleepAction, pet, claim, evolve, debugSetNeeds, debugAddGrowthPoints, debugFastForward, debugFillRoutine, debugSetStreak, debugResetCare, runTests],
+    [tick, feed, play, toggleSleepAction, pet, claim, evolve, debugSetNeeds, debugAddGrowthPoints, debugAddCareDays, debugFastForward, debugFillRoutine, debugSetStreak, debugResetCare, runTests],
   );
 
   const value = useMemo<CareContextValue>(() => ({ ready, data, scope, actions }), [ready, data, scope, actions]);

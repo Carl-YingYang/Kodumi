@@ -15,6 +15,7 @@ import { JetBrainsMono_400Regular, JetBrainsMono_700Bold } from '@expo-google-fo
 import { AppStateProvider, useAppState } from '@/state/AppStateProvider';
 import { AuthProvider } from '@/state/AuthProvider';
 import { MarketProvider } from '@/features/market/marketStore';
+import { CareProvider } from '@/features/care/careStore';
 import { AudioProvider } from '@/features/audio/AudioProvider';
 import { ThemeProvider, useTheme } from '@/state/ThemeProvider';
 import { ToastProvider } from '@/components/ui/Toast';
@@ -157,9 +158,11 @@ export default function RootLayout() {
         <AppStateProvider>
           <AuthProvider>
             <MarketProvider>
-              <ToastProvider>
-                <RootNavigator />
-              </ToastProvider>
+              <CareProvider>
+                <ToastProvider>
+                  <RootNavigator />
+                </ToastProvider>
+              </CareProvider>
             </MarketProvider>
           </AuthProvider>
         </AppStateProvider>
