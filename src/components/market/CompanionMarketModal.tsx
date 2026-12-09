@@ -27,12 +27,27 @@ import {
   type Rarity,
 } from '@/features/companions/catalog';
 import { perkLine, effectiveMarketTaxRate } from '@/features/companions/power';
-import { MARKET_TAX_RATE, PRICE_BANDS } from '@/features/market/economy/constants';
+import { MARKET_TAX_RATE } from '@/features/market/economy/constants';
 import { formatInkbits, inkbitsA11yLabel } from '@/features/market/economy/currency';
+import { marketStats, suggestedListingPrice, listingFloor, listingCeiling } from '@/features/market/economy/pricing';
 import { listingBreakdown, quickSellPayout, validateListingPrice } from '@/features/market/economy/trade';
 
 type Tab = 'buy' | 'sell';
 type Sort = 'price-asc' | 'price-desc' | 'rarity';
+
+/**
+ * Small pill marking an economy figure as SIMULATED (demand/supply come from
+ * the deterministic local pricing model, not real players - see
+ * economy/pricing.ts). Matches the existing chip/badge styles.
+ */
+function SimulatedChip({ styles, C }: PanelStyles) {
+  return (
+    <View style={[styles.simChip, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
+      <Ionicons name="flask" size={9} color={C.navy} />
+      <Text style={[styles.simChipText, { color: C.navy }]}>Simulated</Text>
+    </View>
+  );
+}
 
 /**
  * Companion Market modal: Buy tab (search, rarity filter, sort, listing
@@ -73,6 +88,8 @@ export function CompanionMarketModal({
   const buyListing = detailId ? MARKET_LISTINGS.find((l) => l.id === detailId) ?? null : null;
   const buyCompanion = buyListing ? getCatalogCompanion(buyListing.companionId) ?? null : null;
   const sellCompanion = sellId ? getCatalogCompanion(sellId) ?? null : null;
+  // Simulated market figures for the buy-detail view (pricing module).
+  const detailStats = buyCompanion ? marketStats(buyCompanion.id) : null;
 
   const ownedSellable = useMemo(
     () =>
@@ -267,6 +284,29 @@ export function CompanionMarketModal({
                 <Text style={[styles.metaLine, { color: C.navy }]}>Perk: {perkLine(buyCompanion.id)}</Text>
                 <Text style={[styles.metaLine, { color: C.textMuted }]}>Seller: {buyListing.sellerLabel}</Text>
               </View>
+              {/* Simulated market figures (pricing module). Labeled "Simulated". */}
+              {detailStats ? (
+                <View style={[styles.breakdown, styles.simBox, { borderColor: C.outline, backgroundColor: C.lockedBg }]}>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Reference price</Text>
+                    <View style={styles.simValueRow}>
+                      <Text style={[styles.breakdownValue, { color: C.navy }]}>{formatInkbits(detailStats.referencePrice)}</Text>
+                      <SimulatedChip styles={styles} C={C} />
+                    </View>
+                  </View>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Supply</Text>
+                    <Text style={[styles.breakdownValue, { color: C.navy }]}>{detailStats.supply} listing{detailStats.supply === 1 ? '' : 's'}</Text>
+                  </View>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Demand</Text>
+                    <View style={styles.simValueRow}>
+                      <Text style={[styles.breakdownValue, { color: C.navy }]}>{detailStats.demandPercent}%</Text>
+                      <SimulatedChip styles={styles} C={C} />
+                    </View>
+                  </View>
+                </View>
+              ) : null}
               <View style={styles.priceRow}>
                 <CurrencyIcon size={20} />
                 <Text style={[styles.priceBig, { color: C.navy }]} accessibilityLabel={inkbitsA11yLabel(buyListing.price)}>
@@ -558,6 +598,8 @@ function ListingCard({
   owned: boolean;
   onPress: () => void;
 }) {
+  // Simulated market figures (pricing module) - shown with a "Simulated" chip.
+  const stats = marketStats(companion.id);
   return (
     <Pressable
       onPress={onPress}
@@ -580,6 +622,13 @@ function ListingCard({
         <Text style={[styles.listingPerk, { color: C.textMuted }]} numberOfLines={1}>
           {perkLine(companion.id)}
         </Text>
+        {/* Simulated reference/demand figures from the pricing module. */}
+        <View style={styles.listingMetaRow}>
+          <Text style={[styles.simStatsText, { color: C.textMuted }]} numberOfLines={1}>
+            Ref {formatInkbits(stats.referencePrice)} · Supply {stats.supply} · Demand {stats.demandPercent}%
+          </Text>
+          <SimulatedChip styles={styles} C={C} />
+        </View>
         <View style={styles.listingMetaRow}>
           <Text style={[styles.sellerText, { color: C.textMuted }]}>{sellerLabel}</Text>
           {owned ? (
@@ -628,9 +677,15 @@ function SellPanel({
   const [listPrice, setListPrice] = useState('');
   const [listError, setListError] = useState<string | null>(null);
 
-  const band = selected ? PRICE_BANDS[selected.rarity] : null;
+  // Derived guard rails + simulated figures from the pricing module.
+  const floor = selected ? listingFloor(selected.id) : 0;
+  const ceiling = selected ? listingCeiling(selected.id) : 0;
+  const reference = selected ? suggestedListingPrice(selected.id) : 0;
+  const stats = selected ? marketStats(selected.id) : null;
   const priceValue = parseInt(listPrice, 10);
-  const validation = selected && band ? validateListingPrice(selected.rarity, Number.isFinite(priceValue) ? priceValue : 0) : null;
+  const validation = selected
+    ? validateListingPrice(selected.id, Number.isFinite(priceValue) ? priceValue : 0)
+    : null;
   const effectiveTax = effectiveMarketTaxRate(MARKET_TAX_RATE, equippedId);
   const breakdown = validation && validation.ok ? listingBreakdown(validation.clamped, effectiveTax) : null;
 
@@ -644,7 +699,7 @@ function SellPanel({
       : `Equipped: ${equippedEntry.name}`
     : null;
 
-  if (selected && band) {
+  if (selected) {
     const payout = quickSellPayout(selected.id);
     const isEquipped = equippedId === selected.id;
     return (
@@ -713,14 +768,54 @@ function SellPanel({
                 <Ionicons name="pricetag" size={16} color={C.navy} />
                 <Text style={[styles.sellOptionTitle, { color: C.navy }]}>List on Market</Text>
               </View>
-              <Text style={[styles.sellOptionBody, { color: C.textMuted }]}>
-                Allowed band for {RARITY_LABELS[selected.rarity]}: {formatInkbits(band.min)} - {formatInkbits(band.max)}
-              </Text>
+              {stats ? (
+                <View style={[styles.breakdown, styles.simBox, { borderColor: C.outline, backgroundColor: C.lockedBg }]}>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Reference</Text>
+                    <View style={styles.simValueRow}>
+                      <Text style={[styles.breakdownValue, { color: C.navy }]}>{formatInkbits(stats.referencePrice)}</Text>
+                      <SimulatedChip styles={styles} C={C} />
+                    </View>
+                  </View>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Market range</Text>
+                    <Text style={[styles.breakdownValue, { color: C.navy }]}>
+                      {formatInkbits(floor)} - {formatInkbits(ceiling)}
+                    </Text>
+                  </View>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Supply</Text>
+                    <Text style={[styles.breakdownValue, { color: C.navy }]}>{stats.supply} listing{stats.supply === 1 ? '' : 's'}</Text>
+                  </View>
+                  <View style={styles.breakdownRow}>
+                    <Text style={[styles.breakdownLabel, { color: C.textMuted }]}>Demand</Text>
+                    <View style={styles.simValueRow}>
+                      <Text style={[styles.breakdownValue, { color: C.navy }]}>{stats.demandPercent}%</Text>
+                      <SimulatedChip styles={styles} C={C} />
+                    </View>
+                  </View>
+                </View>
+              ) : null}
+              <View style={styles.suggestRow}>
+                <NeoButton
+                  label={`Suggested: ${formatInkbits(reference)}`}
+                  icon="sparkles"
+                  size="sm"
+                  variant="secondary"
+                  onPress={() => {
+                    setListPrice(String(reference));
+                    setListError(null);
+                  }}
+                />
+                <Text style={[styles.suggestHint, { color: C.textFaint }]} numberOfLines={1}>
+                  Sells at ~{formatInkbits(listingBreakdown(reference, effectiveTax).youReceive)} after tax
+                </Text>
+              </View>
               <View style={styles.stepperRow}>
                 <Pressable
                   onPress={() => {
-                    const current = Number.isFinite(priceValue) ? priceValue : band.min;
-                    setListPrice(String(Math.max(band.min, current - 10)));
+                    const current = Number.isFinite(priceValue) ? priceValue : floor;
+                    setListPrice(String(Math.max(floor, current - 10)));
                     setListError(null);
                   }}
                   accessibilityRole="button"
@@ -736,16 +831,16 @@ function SellPanel({
                       setListPrice(text.replace(/[^0-9]/g, ''));
                       setListError(null);
                     }}
-                    placeholder={String(band.min)}
+                    placeholder={String(floor)}
                     keyboardType="number-pad"
-                    accessibilityLabel="Listing price in Inkbits"
+                    accessibilityLabel={`Listing price in Inkbits, allowed range ${formatInkbits(floor)} to ${formatInkbits(ceiling)}`}
                     invalid={Boolean(validation && !validation.ok && listPrice !== '')}
                   />
                 </View>
                 <Pressable
                   onPress={() => {
-                    const current = Number.isFinite(priceValue) ? priceValue : band.min;
-                    setListPrice(String(Math.min(band.max, current + 10)));
+                    const current = Number.isFinite(priceValue) ? priceValue : floor;
+                    setListPrice(String(Math.min(ceiling, current + 10)));
                     setListError(null);
                   }}
                   accessibilityRole="button"
@@ -758,6 +853,11 @@ function SellPanel({
               {validation && !validation.ok && listPrice !== '' ? (
                 <Text style={[styles.errorText, { color: C.danger }]} accessibilityLiveRegion="polite">
                   {validation.reason}
+                </Text>
+              ) : null}
+              {validation?.capped ? (
+                <Text style={[styles.cappedText, { color: C.textMuted }]} accessibilityLiveRegion="polite">
+                  Capped to the market maximum of {formatInkbits(ceiling)} on submit.
                 </Text>
               ) : null}
               {listError && (!validation || validation.ok) ? (
@@ -1331,6 +1431,51 @@ const makeStyles = (C: Palette) =>
     },
     stepperInput: {
       flex: 1,
+    },
+    simChip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      borderWidth: 1.5,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+    },
+    simChipText: {
+      fontFamily: FONT.bold,
+      fontSize: 9.5,
+    },
+    simValueRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    simBox: {
+      alignSelf: 'stretch',
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+    },
+    simStatsText: {
+      fontFamily: FONT.semibold,
+      fontSize: 11,
+      flexShrink: 1,
+      minWidth: 0,
+    },
+    suggestRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+    },
+    suggestHint: {
+      fontFamily: FONT.semibold,
+      fontSize: 11.5,
+      flex: 1,
+      minWidth: 0,
+    },
+    cappedText: {
+      fontFamily: FONT.bold,
+      fontSize: 12,
     },
     listingsBlock: {
       gap: SPACING.md,

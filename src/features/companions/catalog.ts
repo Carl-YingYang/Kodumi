@@ -8,7 +8,7 @@
 // Ranks: Common 6 / Uncommon 5 / Rare 4 / Epic 2 / Legendary 2 / Mythic 1.
 // Perk numbers per companion are validated against the rank budgets and the
 // global caps in `power.ts` at dev time (see `validateCatalog`).
-import type { ChestId } from '@/features/market/economy/constants';
+import { COMPANION_BASE_VALUE, type ChestId } from '@/features/market/economy/constants';
 
 // ---------------------------------------------------------------------------
 // Rarity
@@ -494,18 +494,15 @@ export function companionsOfRarity(rarity: Rarity): CompanionEntry[] {
 
 export function companionBaseValue(id: string): number {
   const companion = getCatalogCompanion(id);
-  return companion ? COMPANION_BASE_VALUE_BY_RARITY[companion.rarity] : 0;
+  return companion ? COMPANION_BASE_VALUE[companion.rarity] : 0;
 }
 
-/** Base market value per rank (kept beside the catalog for convenience). */
-export const COMPANION_BASE_VALUE_BY_RARITY: Record<Rarity, number> = {
-  common: 40,
-  uncommon: 120,
-  rare: 350,
-  epic: 750,
-  legendary: 3000,
-  mythic: 9000,
-};
+/**
+ * Base market value per rank - kept beside the catalog for convenience, but
+ * the SINGLE SOURCE is `COMPANION_BASE_VALUE` in economy/constants.ts (this
+ * is a re-export so every consumer stays on one set of numbers).
+ */
+export { COMPANION_BASE_VALUE as COMPANION_BASE_VALUE_BY_RARITY } from '@/features/market/economy/constants';
 
 // ---------------------------------------------------------------------------
 // Dev-time validation (counts, unique ids, milestone refs). Throws in dev so

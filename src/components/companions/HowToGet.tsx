@@ -106,15 +106,10 @@ export function HowToGet({
           </Text>
           <View style={[styles.boundChip, { backgroundColor: C.surface, borderColor: C.rarityMythic }]}>
             <Ionicons name="lock-closed" size={12} color={C.navy} />
-            <Text style={[styles.boundText, { color: C.navy }]}>Account-bound: can&apos;t be sold or traded.</Text>
+            <Text style={[styles.boundText, { color: C.navy }]}>
+              Account-bound (Mythic only): can&apos;t be sold or traded.
+            </Text>
           </View>
-        </View>
-      ) : null}
-
-      {companion.bound && companion.rarity !== 'mythic' ? (
-        <View style={[styles.noteRow, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-          <Ionicons name="lock-closed" size={15} color={C.textMuted} />
-          <Text style={[styles.noteText, { color: C.textMuted }]}>Account-bound: can&apos;t be sold or traded.</Text>
         </View>
       ) : null}
     </View>

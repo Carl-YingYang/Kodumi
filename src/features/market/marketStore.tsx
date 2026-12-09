@@ -12,6 +12,7 @@ import { AppState as RNAppState } from 'react-native';
 import { useAuth } from '@/state/AuthProvider';
 
 import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
+import { chestDiscountedPrice } from '@/features/companions/power';
 import { PITY_RESET_RARITIES, getChest, rollChest } from './mock/chests';
 import { duplicateRefund, quickSellPayout, validateListingPrice } from './economy/trade';
 import type { ChestId } from './economy/constants';
@@ -60,13 +61,14 @@ interface MarketActions {
   spend(amount: number): boolean;
   /** Adds Inkbits (earnings, refunds). */
   earn(amount: number): void;
-  /** Spends the chest price, rolls a companion and commits the result atomically. */
+  /** Spends the chest price (AFTER the equipped companion's chest discount),
+   *  rolls a companion and commits the result atomically. */
   openChest(chestId: ChestId): OpenChestResult | null;
   /** Buys a mock listing. Fails when short on funds, already owned or sold out. */
   buyListing(listingId: string, companionId: string, price: number): boolean;
   /** Instant, no-tax sale to the shop. Bound (Mythic) and EQUIPPED companions cannot be sold. */
   quickSell(companionId: string): number;
-  /** Lists an owned companion at a price inside the rarity band. Bound companions cannot be listed. */
+  /** Lists an owned companion at a price inside its floor/ceiling range. Bound companions cannot be listed. */
   listCompanion(companionId: string, price: number): boolean;
   /** Cancels an own listing; the companion returns to the inventory. */
   cancelListing(listingId: string): boolean;
@@ -197,7 +199,10 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       const chest = getChest(chestId);
       if (!chest) return null;
       const current = dataRef.current;
-      if (current.balance < chest.price) return null;
+      // The equipped companion's chest discount applies EVERYWHERE the chest
+      // price is used: display, affordability check and the actual spend.
+      const price = chestDiscountedPrice(chest.price, current.equipped);
+      if (current.balance < price) return null;
       mutatingRef.current = true;
       try {
         const roll = rollChest(chest, current.pity, current.legendaryPity, current.owned);
@@ -205,7 +210,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
         const refund = duplicate ? duplicateRefund(roll.companion.id) : 0;
         const next: MarketData = {
           ...current,
-          balance: current.balance - chest.price + refund,
+          balance: current.balance - price + refund,
           owned: duplicate ? current.owned : [...current.owned, roll.companion.id],
           collectedAt: duplicate
             ? current.collectedAt
@@ -230,7 +235,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
           duplicate,
           refund,
           forcedByPity: roll.forcedByPity,
-          chestPrice: chest.price,
+          chestPrice: price,
         };
       } finally {
         mutatingRef.current = false;
@@ -302,7 +307,8 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       const companion = getCatalogCompanion(companionId);
       // The Mythic is account-bound: it can never be listed.
       if (!companion || companion.bound) return false;
-      const validation = validateListingPrice(companion.rarity, price);
+      // Guard rails come from the pricing module (floor/ceiling per companion).
+      const validation = validateListingPrice(companionId, price);
       if (!validation.ok) return false;
       mutatingRef.current = true;
       try {

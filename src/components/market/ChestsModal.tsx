@@ -31,7 +31,7 @@ import {
   getCatalogCompanion,
   RARITY_LABELS,
 } from '@/features/companions/catalog';
-import { perkLine } from '@/features/companions/power';
+import { perkLine, chestDiscountedPrice, getActivePerk } from '@/features/companions/power';
 import { formatInkbits, inkbitsA11yLabel } from '@/features/market/economy/currency';
 
 /** Pixel chest art, drawn with themed Views (no new image assets). */
@@ -82,6 +82,12 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
   const [expandedId, setExpandedId] = useState<ChestDef['id'] | null>(null);
   const [opening, setOpening] = useState<OpenChestResult | null>(null);
 
+  // The equipped companion's chest discount (5%/10%): the DISPLAYED price, the
+  // affordability check and the actual spend (marketStore.openChest) all use
+  // the same chestDiscountedPrice math.
+  const equippedEntry = data.equipped ? getCatalogCompanion(data.equipped) : undefined;
+  const chestDiscountPct = getActivePerk(data.equipped).chestDiscountPct;
+
   const handleOpen = (chest: ChestDef) => {
     const result = actions.openChest(chest.id);
     if (!result) return; // balance changed underneath; buttons are disabled anyway
@@ -104,8 +110,19 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
           </View>
         </View>
 
+        {chestDiscountPct > 0 && equippedEntry ? (
+          <View style={[styles.discountLine, { backgroundColor: C.mint, borderColor: C.outline }]}>
+            <Ionicons name="pricetag" size={15} color={C.navy} />
+            <Text style={[styles.pityText, { color: C.navy }]}>
+              Equipped {equippedEntry.name}: chest prices -{chestDiscountPct}% (applied below)
+            </Text>
+          </View>
+        ) : null}
+
         {CHESTS.map((chest) => {
-          const affordable = data.balance >= chest.price;
+          const price = chestDiscountedPrice(chest.price, data.equipped);
+          const discounted = price < chest.price;
+          const affordable = data.balance >= price;
           const expanded = expandedId === chest.id;
           return (
             <View key={chest.id} style={[styles.chestRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
@@ -121,9 +138,17 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
                 </View>
                 <View style={styles.priceBox}>
                   <CurrencyIcon size={16} />
-                  <Text style={[styles.priceText, { color: C.navy }]} accessibilityLabel={inkbitsA11yLabel(chest.price)}>
-                    {formatInkbits(chest.price)}
+                  <Text
+                    style={[styles.priceText, { color: C.navy }]}
+                    accessibilityLabel={inkbitsA11yLabel(price)}
+                  >
+                    {formatInkbits(price)}
                   </Text>
+                  {discounted ? (
+                    <Text style={[styles.strikePrice, { color: C.textMuted }]}>
+                      {formatInkbits(chest.price)}
+                    </Text>
+                  ) : null}
                 </View>
               </View>
 
@@ -169,7 +194,7 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
 
               {affordable ? (
                 <NeoButton
-                  label={`Open for ${formatInkbits(chest.price)} Inkbits`}
+                  label={`Open for ${formatInkbits(price)} Inkbits`}
                   icon="cube"
                   fullWidth
                   onPress={() => handleOpen(chest)}
@@ -351,6 +376,19 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.bold,
       fontSize: 12.5,
       flex: 1,
+    },
+    discountLine: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      padding: SPACING.md,
+    },
+    strikePrice: {
+      fontFamily: FONT.bold,
+      fontSize: 10.5,
+      textDecorationLine: 'line-through',
     },
     pityChip: {
       borderWidth: 1.5,

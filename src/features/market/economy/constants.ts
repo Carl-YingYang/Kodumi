@@ -6,40 +6,70 @@
  */
 import type { Rarity } from '@/features/companions/catalog';
 
-/** Chest prices (Inkbits). */
+/**
+ * Chest prices (Inkbits). Tuned by the tools/check-market-economy.mts
+ * simulation (10k players per chest until collection complete):
+ * - Legendary 1,100 -> 1,600: farming its 5-companion pool netted 133% of the
+ *   price (fresh legendary pulls alone are worth more than the chest).
+ * - Wooden 75 -> 95: the pity system injects new Epic pulls into the ~56-open
+ *   wooden journey, netting 119% of the old price. 95 puts the journey at
+ *   ~94% while the fresh-collection EV stays close to the price.
+ */
 export const CHEST_PRICES = {
-  wooden: 75,
+  wooden: 95,
   silver: 300,
   golden: 900,
-  legendary: 1100,
+  legendary: 1600,
 } as const;
 
 export type ChestId = keyof typeof CHEST_PRICES;
 
 /**
- * Allowed listing price band per rarity (Inkbits). Prevents price exploits;
- * sellers can only list inside the band. The Mythic is account-bound and
- * never listed, so its band exists only to keep the type total.
+ * Base market value per rarity (Inkbits) - the SINGLE SOURCE for every price
+ * in the economy (reference prices, listing guards, quick sell, duplicate
+ * refunds). features/companions/catalog.ts re-exports this as
+ * COMPANION_BASE_VALUE_BY_RARITY for convenience.
+ *
+ * The Mythic value exists ONLY for duplicate-refund math: the Mythic is
+ * account-bound and never sellable (quickSellPayout returns 0 for it).
  */
-export const PRICE_BANDS: Record<Rarity, { min: number; max: number }> = {
-  common: { min: 20, max: 80 },
-  uncommon: { min: 60, max: 250 },
-  rare: { min: 200, max: 800 },
-  epic: { min: 600, max: 2500 },
-  legendary: { min: 2000, max: 9000 },
-  mythic: { min: 9000, max: 20000 },
+export const COMPANION_BASE_VALUE: Record<Rarity, number> = {
+  common: 40,
+  uncommon: 140,
+  rare: 450,
+  epic: 1500,
+  legendary: 5000,
+  mythic: 9000,
 };
 
 // --- Trading ---------------------------------------------------------------
 
-/** Quick Sell (to the shop): instant, NO tax, % of the base value. */
-export const QUICK_SELL_RATE = 0.4;
+/**
+ * Quick Sell (to the shop): instant, NO tax, % of the base value.
+ * 55% so quick sell ALWAYS loses to listing at the floor
+ * (floor nets 0.75 * 0.9 = 67.5% of base - asserted in
+ * tools/check-market-economy.mts).
+ */
+export const QUICK_SELL_RATE = 0.55;
 
 /** A duplicate companion pulled from a chest refunds this share of its base value. */
 export const DUPLICATE_REFUND_RATE = 0.3;
 
 /** Market tax on player-to-player sales: seller receives 90%, tax is destroyed. */
 export const MARKET_TAX_RATE = 0.1;
+
+// --- Listing guard rails (derived per companion; see economy/pricing.ts) ---
+
+/** Listing floor: ceil(baseValue * LISTING_FLOOR_RATE). Below-floor prices are rejected. */
+export const LISTING_FLOOR_RATE = 0.75;
+/** Listing ceiling: round(referencePrice * LISTING_CEILING_RATE). Above-ceiling inputs are capped. */
+export const LISTING_CEILING_RATE = 2.5;
+/** Mock sellers list between 0.9x and 1.2x of the reference price (organic look). */
+export const SELLER_PRICE_MIN_RATE = 0.9;
+export const SELLER_PRICE_MAX_RATE = 1.2;
+/** Simulated demand multiplier bounds (see economy/pricing.ts). */
+export const DEMAND_MULTIPLIER_MIN = 0.85;
+export const DEMAND_MULTIPLIER_MAX = 1.5;
 
 // --- Earning rules (wired at lesson completion; see economy/README.md) -----
 
@@ -64,11 +94,20 @@ export const XP_PER_INKBIT = 8;
 /** A "Rare or better" drop is guaranteed after this many opens without one. */
 export const PITY_THRESHOLD = 10;
 
-/** Odds used when the pity guarantee kicks in (always Rare or better). */
+/**
+ * Odds used when the pity guarantee kicks in (always Rare or better).
+ * SIMULATION FINDING (tools/check-market-economy.mts): the previous rates
+ * (Rare 60 / Epic 30 / Legendary 10) made every cheap chest a slow money
+ * printer - a wooden chest (75 Ink) hit pity every ~10 opens and the 10%
+ * Legendary branch alone injected ~30 Ink/open of new legendary value.
+ * The guarantee only promises "Rare or better", so the Legendary branch was
+ * removed and its share merged into Rare (Rare 70 / Epic 30) - the minimal
+ * root-cause fix; Legendary/Mythic stay exclusive to the Golden/Legendary
+ * chests' own rates.
+ */
 export const PITY_RATES: { rarity: Rarity; percent: number }[] = [
-  { rarity: 'rare', percent: 60 },
+  { rarity: 'rare', percent: 70 },
   { rarity: 'epic', percent: 30 },
-  { rarity: 'legendary', percent: 10 },
 ];
 
 // --- Mythic (Legendary Chest only) ------------------------------------------

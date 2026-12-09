@@ -17,7 +17,9 @@ import {
   STREAK_BONUS_PER_DAY,
   UNIT_COMPLETED_BONUS,
   MARKET_TAX_RATE,
-  PRICE_BANDS,
+  COMPANION_BASE_VALUE,
+  LISTING_FLOOR_RATE,
+  LISTING_CEILING_RATE,
   QUICK_SELL_RATE,
 } from '@/features/market/economy/constants';
 import { RARITY_ORDER, type Rarity } from '@/features/companions/catalog';
@@ -140,7 +142,10 @@ function RarityGuideRow({ rarity }: { rarity: Rarity }) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const perk = rankPerkSummary(rarity);
-  const band = PRICE_BANDS[rarity];
+  // Listing guard rails are DERIVED per companion (floor from base value,
+  // ceiling from the simulated reference price) - the guide shows the rarity's
+  // base value instead of a fixed band.
+  const base = COMPANION_BASE_VALUE[rarity];
   const bound = rarity === 'mythic';
   return (
     <View style={[styles.guideRow, { borderColor: C.outline, backgroundColor: C.surface }, bound && { borderColor: C.rarityMythic }]}>
@@ -154,9 +159,7 @@ function RarityGuideRow({ rarity }: { rarity: Rarity }) {
         ) : (
           <View style={styles.bandChip}>
             <CurrencyIcon size={16} />
-            <Text style={[styles.bandText, { color: C.textMuted }]}>
-              {band.min}-{band.max}
-            </Text>
+            <Text style={[styles.bandText, { color: C.textMuted }]}>Base {base}</Text>
           </View>
         )}
       </View>
@@ -178,12 +181,18 @@ export function HowSellingWorksSheet({ visible, onClose }: { visible: boolean; o
         <View style={styles.rows}>
           <InfoRow label="Quick Sell" value={`Instant, no tax, pays ${Math.round(QUICK_SELL_RATE * 100)}% of base value`} />
           <InfoRow label="List on Market" value={`You set the price, ${Math.round(MARKET_TAX_RATE * 100)}% market tax`} />
+          <InfoRow
+            label="Listing range"
+            value={`Floor ${Math.round(LISTING_FLOOR_RATE * 100)}% of base to ${LISTING_CEILING_RATE}x the reference price`}
+          />
         </View>
         <View style={[styles.note, { backgroundColor: C.inkbitSoft, borderColor: C.outline }]}>
           <Ionicons name="information-circle" size={16} color={C.navy} />
           <Text style={[styles.noteText, { color: C.navy }]}>
             The buyer pays your listed price; the {Math.round(MARKET_TAX_RATE * 100)}% tax is destroyed
-            (it leaves the economy for good). Price bands per rarity keep prices fair.
+            (it leaves the economy for good). Below the floor is rejected, above the ceiling your
+            price is capped. Chest-obtained companions sell like any other - ONLY the Mythic is
+            account-bound.
           </Text>
         </View>
       </ScrollView>
