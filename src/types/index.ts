@@ -586,6 +586,8 @@ export interface AudioPrefs {
   sfxEnabled: boolean;
   sfxVolume: number;
   masterMuted: boolean;
+  /** Companion species voices (synthesized cries/purrs), additive since phase 6a. */
+  companionVoiceEnabled: boolean;
 }
 
 export const AUDIO_DEFAULTS: AudioPrefs = {
@@ -594,4 +596,5 @@ export const AUDIO_DEFAULTS: AudioPrefs = {
   sfxEnabled: true,
   sfxVolume: 0.6,
   masterMuted: false,
+  companionVoiceEnabled: true,
 };

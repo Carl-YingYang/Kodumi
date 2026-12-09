@@ -9,6 +9,7 @@
 // Perk numbers per companion are validated against the rank budgets and the
 // global caps in `power.ts` at dev time (see `validateCatalog`).
 import { COMPANION_BASE_VALUE, type ChestId } from '@/features/market/economy/constants';
+import { COMPANION_VOICES } from '@/features/companions/sound/voices';
 
 // ---------------------------------------------------------------------------
 // Rarity
@@ -99,6 +100,8 @@ export interface CompanionEntry {
   eyeStyle: 'round' | 'tall';
   /** Small charm described on the detail view (visual charm is in the art). */
   accessory: string;
+  /** Key into COMPANION_VOICES (sound/voices.ts) - this species' cry. */
+  voice: string;
   perk: CompanionPerk;
   skills: CompanionSkill[];
   obtain: ObtainSource[];
@@ -124,6 +127,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 14 },
     eyeStyle: 'tall',
     accessory: 'Wizard hat',
+    voice: 'kodumi',
     perk: NO_PERK,
     skills: [{ name: 'Ink Splash Cheer', description: 'A little ink-splash cheer during lessons.', cooldown: 'always' }],
     obtain: [{ type: 'starter' }, { type: 'chest', chests: ['wooden', 'silver', 'golden'] }],
@@ -139,6 +143,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 15 },
     eyeStyle: 'round',
     accessory: 'Notched pixel ear',
+    voice: 'bytecat',
     perk: NO_PERK,
     skills: [{ name: 'Purr Applause', description: 'A cozy purring round of applause.', cooldown: 'always' }],
     obtain: [
@@ -157,6 +162,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 7, y: 21 },
     eyeStyle: 'round',
     accessory: 'Spiral shell',
+    voice: 'loopy',
     perk: NO_PERK,
     skills: [{ name: 'Slow Clap', description: 'An encouraging, very slow clap.', cooldown: 'always' }],
     obtain: [
@@ -175,6 +181,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 14 },
     eyeStyle: 'round',
     accessory: 'Cursor-arrow tail',
+    voice: 'nibble',
     perk: NO_PERK,
     skills: [{ name: 'Squeak Cheer', description: 'One loud, tiny squeak of support.', cooldown: 'always' }],
     obtain: [
@@ -193,6 +200,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 11 },
     eyeStyle: 'round',
     accessory: '{} eggshell',
+    voice: 'pip',
     perk: NO_PERK,
     skills: [{ name: 'Peep Chorus', description: 'A cheerful chorus of tiny peeps.', cooldown: 'always' }],
     obtain: [
@@ -211,6 +219,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 13 },
     eyeStyle: 'round',
     accessory: 'Antenna bow',
+    voice: 'bugsy',
     perk: NO_PERK,
     skills: [{ name: 'Ladybug Wave', description: 'A friendly antennae wiggle hello.', cooldown: 'always' }],
     obtain: [
@@ -231,6 +240,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 13 },
     eyeStyle: 'tall',
     accessory: 'Bracket tail tip',
+    voice: 'syntax-fox',
     perk: { inkbitsPct: 3, xpPct: 0, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Comment Cheer', description: 'A quiet, well-formatted cheer.', cooldown: 'always' }],
     obtain: [
@@ -249,6 +259,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 4, y: 19 },
     eyeStyle: 'round',
     accessory: 'Stacked-block shell',
+    voice: 'stack-turtle',
     perk: { inkbitsPct: 2, xpPct: 2, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [],
     obtain: [
@@ -267,6 +278,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 16 },
     eyeStyle: 'round',
     accessory: 'Glowing spike bits',
+    voice: 'cache-hedgehog',
     perk: { inkbitsPct: 4, xpPct: 0, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [],
     obtain: [
@@ -285,6 +297,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 13 },
     eyeStyle: 'round',
     accessory: 'True/false wings',
+    voice: 'boolean-bat',
     perk: { inkbitsPct: 0, xpPct: 4, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [],
     obtain: [
@@ -303,6 +316,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 15 },
     eyeStyle: 'round',
     accessory: 'Three gill fronds',
+    voice: 'array-axolotl',
     perk: { inkbitsPct: 3, xpPct: 0, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [],
     obtain: [
@@ -323,6 +337,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 14 },
     eyeStyle: 'round',
     accessory: 'Magnifying glass',
+    voice: 'debug-panda',
     perk: { inkbitsPct: 6, xpPct: 0, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Hint Spark', description: 'One free hint per day, gently sparked.', cooldown: '1 per day' }],
     obtain: [
@@ -341,6 +356,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 11 },
     eyeStyle: 'tall',
     accessory: 'Nested owl belly',
+    voice: 'recursion-owl',
     perk: { inkbitsPct: 4, xpPct: 4, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Hint Spark', description: 'One free hint per day, hooted softly.', cooldown: '1 per day' }],
     obtain: [
@@ -359,6 +375,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 17 },
     eyeStyle: 'round',
     accessory: 'Cloud spout',
+    voice: 'cloud-whale',
     perk: { inkbitsPct: 8, xpPct: 0, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Hint Spark', description: 'One free hint per day, blown ashore.', cooldown: '1 per day' }],
     obtain: [
@@ -377,6 +394,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 14 },
     eyeStyle: 'round',
     accessory: 'Hoodie + * charm',
+    voice: 'regex-raccoon',
     perk: { inkbitsPct: 2, xpPct: 6, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Hint Spark', description: 'One free hint per day, pattern-matched.', cooldown: '1 per day' }],
     obtain: [
@@ -397,6 +415,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 12 },
     eyeStyle: 'tall',
     accessory: 'Flame brackets',
+    voice: 'compile-dragon',
     perk: { inkbitsPct: 10, xpPct: 3, taxReductionPts: 0, chestDiscountPct: 0 },
     skills: [{ name: 'Second Wind', description: 'Retry a failed exercise once per day.', cooldown: '1 per day' }],
     obtain: [
@@ -415,6 +434,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 15 },
     eyeStyle: 'tall',
     accessory: 'Floating code orbs',
+    voice: 'kernel-kitsune',
     perk: { inkbitsPct: 8, xpPct: 5, taxReductionPts: 2, chestDiscountPct: 0 },
     skills: [{ name: 'Second Wind', description: 'Retry a failed exercise once per day.', cooldown: '1 per day' }],
     obtain: [
@@ -435,6 +455,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 13 },
     eyeStyle: 'tall',
     accessory: 'Rebirth feathers',
+    voice: 'commit-phoenix',
     perk: { inkbitsPct: 15, xpPct: 12, taxReductionPts: 0, chestDiscountPct: 5 },
     skills: [{ name: 'Streak Shield', description: 'Protects your streak once per week.', cooldown: '1 per week' }],
     obtain: [{ type: 'chest', chests: ['golden', 'legendary'] }],
@@ -450,6 +471,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 11, y: 17 },
     eyeStyle: 'round',
     accessory: 'Branching antlers',
+    voice: 'root-stag',
     perk: { inkbitsPct: 18, xpPct: 10, taxReductionPts: 0, chestDiscountPct: 5 },
     skills: [{ name: 'Streak Shield', description: 'Protects your streak once per week.', cooldown: '1 per week' }],
     obtain: [{ type: 'chest', chests: ['golden', 'legendary'] }],
@@ -467,6 +489,7 @@ export const COMPANION_CATALOG: CompanionEntry[] = [
     faceAnchor: { x: 10, y: 15 },
     eyeStyle: 'tall',
     accessory: 'Constellation hat',
+    voice: 'nebulumi',
     perk: { inkbitsPct: 25, xpPct: 20, taxReductionPts: 4, chestDiscountPct: 10 },
     skills: [
       { name: 'Streak Shield', description: 'Protects your streak - recharges faster for Nebulumi.', cooldown: '1 per 3 days' },
@@ -533,6 +556,11 @@ export function validateCatalog(): void {
     }
   }
   if (COMPANION_CATALOG.length !== 20) throw new Error('Catalog must have exactly 20 companions');
+  for (const entry of COMPANION_CATALOG) {
+    if (!COMPANION_VOICES[entry.voice]) {
+      throw new Error(`Companion ${entry.id} references undefined voice: ${entry.voice}`);
+    }
+  }
 }
 
 if (__DEV__) {

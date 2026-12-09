@@ -18,6 +18,11 @@ import { BGM_SOURCE, SFX_SOURCES, type SfxName } from '@/assets/audio';
 import { AUDIO_DEFAULTS, type AudioPrefs } from '@/types';
 import { getAudioPrefs, saveAudioPrefs } from '@/database/repository';
 import { ensureDbAsync } from '@/database/database';
+import {
+  initCompanionVoiceEngine,
+  setCompanionVoiceEnabled,
+  setCompanionVoiceMuted,
+} from '@/features/companions/sound/soundEngine';
 
 /**
  * Audio controller for Kodumi.
@@ -55,6 +60,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const applyPrefs = useCallback((next: AudioPrefs) => {
     prefsRef.current = next;
     setPrefs(next);
+    // Mirror the prefs into the (non-React) companion voice engine. Both the
+    // initial load and updatePrefs funnel through here. The engine bootstraps
+    // itself idempotently; no audio resource is created outside gestures.
+    initCompanionVoiceEngine();
+    setCompanionVoiceEnabled(next.companionVoiceEnabled);
+    setCompanionVoiceMuted(next.masterMuted);
   }, []);
 
   // Load persisted preferences once.

@@ -475,6 +475,10 @@ export async function getAudioPrefs(): Promise<AudioPrefs> {
       Math.min(1, num("audio_sfx_volume", AUDIO_DEFAULTS.sfxVolume)),
     ),
     masterMuted: flag("audio_master_muted", AUDIO_DEFAULTS.masterMuted),
+    companionVoiceEnabled: flag(
+      "audio_companion_voice",
+      AUDIO_DEFAULTS.companionVoiceEnabled,
+    ),
   };
 }
 
@@ -486,6 +490,7 @@ export async function saveAudioPrefs(prefs: AudioPrefs): Promise<void> {
     ["audio_sfx_enabled", prefs.sfxEnabled ? "1" : "0"],
     ["audio_sfx_volume", String(prefs.sfxVolume)],
     ["audio_master_muted", prefs.masterMuted ? "1" : "0"],
+    ["audio_companion_voice", prefs.companionVoiceEnabled ? "1" : "0"],
   ];
   await db.withTransactionAsync(async () => {
     for (const [key, value] of entries) {
