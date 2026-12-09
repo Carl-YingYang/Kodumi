@@ -25,9 +25,11 @@ import {
   CHARACTER_ART,
   resolveCharacterState,
   type CharacterAnimState,
+  type CharacterArt,
   type CharacterDirection,
 } from '@/features/companions/characterManifest';
 
+import { getPixelPerfectSize, type PixelArtSet } from './pixelSize';
 import { subscribeSpriteTicker, spriteTickerSubscriberCount } from './spriteTicker';
 
 // ---------------------------------------------------------------------------
@@ -58,6 +60,27 @@ export async function preloadCharacterFrames(sources: (ImageSourcePropType | nul
 
 export function getPreloadQueueSize(): number {
   return preloadedSources.size;
+}
+
+// ---------------------------------------------------------------------------
+// Baked-set accessors. Every integer scale step maps onto one baked set that
+// renders exactly at that step (see pixelSize.ts). If a build was produced
+// without pre-scaled sets, everything falls back to the base canvas.
+// ---------------------------------------------------------------------------
+
+function rotationsInSet(art: CharacterArt, set: PixelArtSet): CharacterArt['rotations'] {
+  if (set === 1) return art.rotations;
+  return art.scaled[set]?.rotations ?? art.rotations;
+}
+
+function statesInSet(art: CharacterArt, set: PixelArtSet): CharacterArt['states'] {
+  if (set === 1) return art.states;
+  return art.scaled[set]?.states ?? art.states;
+}
+
+function maskInSet(art: CharacterArt, kind: 'solid' | 'rim', set: PixelArtSet): CharacterArt['mask']['solid'] {
+  if (set === 1) return art.mask[kind];
+  return art.mask.scaled[set]?.[kind] ?? art.mask[kind];
 }
 
 // ---------------------------------------------------------------------------
@@ -118,9 +141,11 @@ export interface PixelCharacterProps {
   state?: CharacterAnimState;
   /** Static rotation frame for 8-way look-around; disables the animation while set. */
   direction?: CharacterDirection | null;
-  /** Display box size in px; the normalized canvas is aspect-contained with its
-   *  foot point at the bottom-center, so characters never jump between views. */
+  /** Display BOX size in dp (max). The sprite renders at the largest
+   *  pixel-perfect integer scale that fits the box, centered inside it. */
   size?: number;
+  /** Cap on the integer scale step k (bench stress scenarios). */
+  maxScaleK?: number;
   /** Frame swaps per second (default 8). */
   fps?: number;
   /** Freeze the animation (screen blurred, off-screen). */
@@ -139,24 +164,30 @@ export interface PixelCharacterProps {
 }
 
 /**
- * Efficient PNG pixel-character renderer.
+ * Efficient PNG pixel-character renderer with pixel-perfect scaling.
  *
  * Design (chosen by measurement trade-off, see sprite-bench):
  *  - exactly ONE image element per sprite; the frame source is swapped in
- *    place instead of mounting every frame as stacked layers. The old
- *    stacked-layer approach would mount 53 images per character here.
+ *    place instead of mounting every frame as stacked layers.
+ *  - the display size is an integer multiple of the source pixel grid in
+ *    PHYSICAL pixels (getPixelPerfectSize), and frames come from the baked
+ *    pre-scaled set for that step — never a fractional, smoothed scale.
  *  - all frames of the active state are preloaded/decoded ahead of time
  *    (`preloadCharacterFrames`) so swaps come straight from the memory cache.
  *  - frame stepping runs on ONE shared global ticker that only notifies the
  *    subscribed leaf component — no parent re-renders, no per-frame state in
  *    lists; the leaf re-render at 6-8 fps is a single memoized <Image> swap.
  *  - grids render static frames with no timers at all.
+ *  - locked silhouettes are TWO baked masks (1px outer rim behind, solid
+ *    fill in front), tinted with the theme tokens — one solid shape, no
+ *    outline artifacts, no runtime scaling hacks.
  */
 function PixelCharacterInner({
   companionId,
   state = 'idle',
   direction = null,
   size = 128,
+  maxScaleK,
   fps = 8,
   paused = false,
   silhouette = false,
@@ -170,6 +201,12 @@ function PixelCharacterInner({
   const art = CHARACTER_ART[companionId];
   const C = useThemeColors();
   const reduceMotion = useReducedMotion();
+
+  const pp = useMemo(
+    () => (art ? getPixelPerfectSize(art.size.w, art.size.h, size, maxScaleK) : null),
+    [art, size, maxScaleK],
+  );
+  const set: PixelArtSet = pp?.set ?? 1;
 
   const resolved = useMemo(() => (art ? resolveCharacterState(companionId, state) : null), [art, companionId, state]);
 
@@ -190,24 +227,28 @@ function PixelCharacterInner({
   useEffect(() => {
     if (!resolved || resolved.state === shown?.state) return;
     let alive = true;
-    void preloadCharacterFrames(resolved.frames).then(() => {
+    void preloadCharacterFrames(statesInSet(art, set)[resolved.state] ?? []).then(() => {
       if (alive) setShown(resolved);
     });
     return () => {
       alive = false;
     };
-  }, [resolved, shown?.state]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resolved, shown?.state, set]);
 
-  const frames = useMemo(() => shown?.frames ?? (resolved ? resolved.frames : []), [shown, resolved]);
+  const frames = useMemo(() => {
+    if (!resolved) return [];
+    return statesInSet(art, set)[shown?.state ?? resolved.state] ?? [];
+  }, [art, set, shown?.state, resolved]);
   const hasDirection = direction !== null && direction !== undefined;
 
   // Preload the active state (+ idle as the default baseline) on mount.
   useEffect(() => {
     if (!art || !resolved) return;
-    const idle = art.states.idle ?? [];
-    void preloadCharacterFrames([...resolved.frames, ...idle]);
+    const idle = statesInSet(art, set).idle ?? [];
+    void preloadCharacterFrames([...frames, ...idle]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [art, resolved?.state]);
+  }, [art, resolved?.state, set]);
 
   // Mount accounting + first-paint reset on identity change.
   useEffect(() => {
@@ -253,22 +294,17 @@ function PixelCharacterInner({
   // static require() numbers (Metro-compatible), which expo-image accepts.
   const source: number | null = useMemo(() => {
     if (!art) return null;
-    if (silhouette) {
-      if (hasDirection) {
-        return (art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.rotations.south ?? null) as number | null;
-      }
-      return (art.silhouette.idle ?? null) as number | null;
-    }
+    const rotations = rotationsInSet(art, set);
     if (hasDirection) {
-      return (art.rotations[direction as CharacterDirection] ?? art.rotations.south ?? frames[0] ?? null) as number | null;
+      return (rotations[direction as CharacterDirection] ?? rotations.south ?? frames[0] ?? null) as number | null;
     }
     if (!animating && !animate) {
       // Static single frame (grid cards): canonical front view.
-      return (art.rotations.south ?? frames[0] ?? null) as number | null;
+      return (rotations.south ?? frames[0] ?? null) as number | null;
     }
     if (!frames.length) return null;
     return frames[frame % frames.length] as number;
-  }, [art, silhouette, hasDirection, direction, animating, animate, frames, frame]);
+  }, [art, set, hasDirection, direction, animating, animate, frames, frame]);
 
   // Idle float (UI thread only, hero stage).
   const floatY = useSharedValue(0);
@@ -294,37 +330,75 @@ function PixelCharacterInner({
     transform: [{ translateY: floatY.value }],
   }));
 
-  if (!art || !resolved || !source) {
+  const silhouetteSource = useMemo(() => {
+    if (!art || !silhouette) return null;
+    const masks = maskInSet(art, 'solid', set);
+    if (hasDirection) {
+      return (masks.rotations[direction as CharacterDirection] ?? masks.rotations.south ?? masks.idle ?? null) as number | null;
+    }
+    return (masks.idle ?? masks.rotations.south ?? null) as number | null;
+  }, [art, silhouette, set, hasDirection, direction]);
+
+  const rimSource = useMemo(() => {
+    if (!art || !silhouette) return null;
+    const masks = maskInSet(art, 'rim', set);
+    if (hasDirection) {
+      return (masks.rotations[direction as CharacterDirection] ?? masks.rotations.south ?? masks.idle ?? null) as number | null;
+    }
+    return (masks.idle ?? masks.rotations.south ?? null) as number | null;
+  }, [art, silhouette, set, hasDirection, direction]);
+
+  if (!art || !pp || !resolved) {
     if (__DEV__ && !art) {
       console.log(`[PixelCharacter] no PNG art for "${companionId}" — caller must fall back to PixelCompanion`);
     }
     return null;
   }
 
-  const imageStyle = { width: size, height: size };
+  const exactStyle = { width: pp.widthDp, height: pp.heightDp };
   const imageProps = {
-    style: imageStyle,
-    contentFit: 'contain' as const,
     cachePolicy: 'memory' as const,
     transition: 0,
     onLoad: handleLoad,
   };
 
   const body = (
-    <Animated.View style={[imageStyle, motion]}>
+    <Animated.View style={[exactStyle, motion]}>
       {silhouette ? (
-        <View style={imageStyle}>
-          <Image
-            source={((art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.idle ?? source) as number) ?? undefined}
-            {...imageProps}
-            tintColor={C.silhouetteRim}
-            style={[imageStyle, StyleSheet.absoluteFill, { transform: [{ scale: 1.07 }] }]}
-          />
-          <Image source={source} {...imageProps} tintColor={C.silhouette} style={[imageStyle, StyleSheet.absoluteFill]} />
+        <View style={exactStyle}>
+          {rimSource ? (
+            <Image
+              source={rimSource}
+              style={[StyleSheet.absoluteFill, exactStyle]}
+              contentFit="fill"
+              cachePolicy="memory"
+              transition={0}
+              recyclingKey={`rim:${companionId}`}
+              tintColor={C.silhouetteRim}
+            />
+          ) : null}
+          {silhouetteSource ? (
+            <Image
+              source={silhouetteSource}
+              style={[StyleSheet.absoluteFill, exactStyle]}
+              contentFit="fill"
+              cachePolicy="memory"
+              transition={0}
+              onLoad={handleLoad}
+              recyclingKey={`sil:${companionId}`}
+              tintColor={C.silhouette}
+            />
+          ) : null}
         </View>
-      ) : (
-        <Image source={source} {...imageProps} recyclingKey={`char:${companionId}`} />
-      )}
+      ) : source ? (
+        <Image
+          source={source}
+          style={exactStyle}
+          contentFit="fill"
+          {...imageProps}
+          recyclingKey={`char:${companionId}`}
+        />
+      ) : null}
     </Animated.View>
   );
 
@@ -344,10 +418,11 @@ function PixelCharacterInner({
 export const PixelCharacter = memo(PixelCharacterInner);
 
 // Convenience re-export so screens can compute memory estimates without
-// importing the manifest directly.
-export function getTotalCharacterMemoryEstimate(): number {
+// importing the manifest directly. scale=1 (default) is the base canvas set.
+export function getTotalCharacterMemoryEstimate(scale: 1 | 4 | 6 = 1): number {
   return Object.values(CHARACTER_ART).reduce((total, art) => {
     const frames = Object.values(art.states).reduce((n, list) => n + (list?.length ?? 0), 0) + 8;
-    return total + frames * art.bytesPerFrameDecoded;
+    const bytesPerFrame = scale === 1 ? art.bytesPerFrameDecoded : (art.bytesPerFrameDecodedScaled[scale] ?? art.bytesPerFrameDecoded);
+    return total + frames * bytesPerFrame;
   }, 0);
 }

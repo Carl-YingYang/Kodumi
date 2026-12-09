@@ -16,7 +16,14 @@
  * taps never queue animations (single react-timer, latest wins).
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { StyleSheet, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  type AccessibilityActionEvent,
+  type GestureResponderEvent,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import { PixelCharacter, directionFromTouch } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
@@ -45,11 +52,14 @@ export interface PngCompanionStageProps {
   /** Starting state. */
   state?: CharacterAnimState;
   onInteract?: () => void;
+  /** When present the stage itself becomes an accessible "Play with <name>"
+   *  button exposing Poke/Cheer as accessibility actions (hero, no buttons). */
+  a11y?: { label: string; onPoke?: () => void; onCheer?: () => void } | null;
   style?: StyleProp<ViewStyle>;
 }
 
 export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanionStageProps>(function PngCompanionStage(
-  { companionId, size = 128, silhouette = false, paused = false, state: initialState = 'idle', onInteract, style },
+  { companionId, size = 128, silhouette = false, paused = false, state: initialState = 'idle', onInteract, a11y = null, style },
   ref,
 ) {
   const [state, setState] = useState<CharacterAnimState>(initialState);
@@ -162,24 +172,28 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     resetIdle();
   }
 
+  function pokeNow() {
+    if (silhouette || paused) return;
+    onInteract?.();
+    clearTimers();
+    const woke = wake();
+    if (!woke) react('surprised', TAP_REACT_MS);
+    resetIdle();
+  }
+
+  function cheerNow() {
+    if (silhouette || paused) return;
+    onInteract?.();
+    clearTimers();
+    setSleeping(false);
+    sleepingRef.current = false;
+    react('happy', TAP_REACT_MS);
+    resetIdle();
+  }
+
   useImperativeHandle(ref, () => ({
-    poke: () => {
-      if (silhouette || paused) return;
-      onInteract?.();
-      clearTimers();
-      const woke = wake();
-      if (!woke) react('surprised', TAP_REACT_MS);
-      resetIdle();
-    },
-    cheer: () => {
-      if (silhouette || paused) return;
-      onInteract?.();
-      clearTimers();
-      setSleeping(false);
-      sleepingRef.current = false;
-      react('happy', TAP_REACT_MS);
-      resetIdle();
-    },
+    poke: () => pokeNow(),
+    cheer: () => cheerNow(),
     petStart: () => {
       if (silhouette || paused) return;
       onInteract?.();
@@ -218,13 +232,38 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paused, silhouette]);
 
-  // The stage is decorative; Poke/Cheer/state picker are real buttons.
+  // The stage carries the interaction. Without `a11y` it stays decorative
+  // (Poke/Cheer live in real buttons, e.g. the detail modal); with `a11y` it
+  // IS the button — screen-reader users get Poke/Cheer as custom actions.
+  const a11yProps = a11y
+    ? ({
+        accessible: true,
+        accessibilityRole: 'button' as const,
+        accessibilityLabel: a11y.label,
+        accessibilityActions: [
+          { name: 'poke', label: 'Poke' },
+          { name: 'cheer', label: 'Cheer' },
+        ],
+        onAccessibilityAction: (e: AccessibilityActionEvent) => {
+          if (e.nativeEvent.actionName === 'poke') {
+            a11y.onPoke?.();
+            pokeNow();
+          } else if (e.nativeEvent.actionName === 'cheer') {
+            a11y.onCheer?.();
+            cheerNow();
+          }
+        },
+      } as const)
+    : ({
+        importantForAccessibility: 'no-hide-descendants' as const,
+        'aria-hidden': true,
+        accessible: false,
+      } as const);
+
   return (
     <View
       style={[styles.stage, style]}
-      importantForAccessibility="no-hide-descendants"
-      aria-hidden
-      accessible={false}
+      {...a11yProps}
       onLayout={(e) => {
         wrapWidth.current = e.nativeEvent.layout.width;
       }}

@@ -18,14 +18,16 @@
  * estimate, JS heap when the engine exposes it. Report copies to clipboard.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, PixelRatio } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useFrameCallback, useSharedValue } from 'react-native-reanimated';
 
 import { PixelCharacter, getAnimatedPixelCharacterCount, getMountedPixelCharacterCount, getTotalCharacterMemoryEstimate } from '@/components/characters/PixelCharacter';
+import { getPixelPerfectSize } from '@/components/characters/pixelSize';
 import { CompanionCard } from '@/components/companions/CompanionCard';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -45,11 +47,11 @@ interface ScenarioDef {
 }
 
 const SCENARIOS: ScenarioDef[] = [
-  { id: 'hero', label: '1 · Hero only', detail: '1 animated companion x4 + float, idle @ 8fps', targetFps: 55 },
+  { id: 'hero', label: '1 · Hero only', detail: '1 animated companion (pixel-perfect, k up to 6) + float, idle @ 8fps', targetFps: 55 },
   { id: 'grid-static', label: '2 · Grid static', detail: 'all 20 catalog cards (6 PNG, 14 code-drawn) — scroll during the run', targetFps: 55 },
-  { id: 'grid-mixed', label: '3 · Grid mixed', detail: '6 PNG companions animated at x2, 8fps', targetFps: 55 },
-  { id: 'stress-12', label: '4 · Stress 12', detail: '12 animated sprites at x2, 8fps', targetFps: 50 },
-  { id: 'stress-24', label: '5 · Stress 24', detail: '24 animated sprites at x2, 8fps (informational)', targetFps: null },
+  { id: 'grid-mixed', label: '3 · Grid mixed', detail: '6 PNG companions animated at k=2, 8fps', targetFps: 55 },
+  { id: 'stress-12', label: '4 · Stress 12', detail: '12 animated sprites at k=2, 8fps', targetFps: 50 },
+  { id: 'stress-24', label: '5 · Stress 24', detail: '24 animated sprites at k=2, 8fps (informational)', targetFps: null },
   { id: 'state-churn', label: '6 · State churn', detail: 'one companion switching state every 400ms (swap/preload hitches)', targetFps: null },
   { id: 'cold-start', label: '7 · Cold start', detail: 'scenario start -> first painted hero frame (target < 400ms)', targetFps: null },
 ];
@@ -98,7 +100,7 @@ function heapUsedMb(): number | null {
 // ---------------------------------------------------------------------------
 
 function HeroScenario({ onFirstPaint }: { onFirstPaint?: () => void }) {
-  const size = (CHARACTER_ART.kodumi?.size.w ?? 64) * 4;
+  const size = (CHARACTER_ART.kodumi?.size.w ?? 64) * 6;
   return (
     <View style={benchStyles.centerStage}>
       <PixelCharacter companionId="kodumi" state="idle" size={size} fps={8} floating animate onFirstPaint={onFirstPaint} />
@@ -144,6 +146,7 @@ function AnimatedGrid({ repeat }: { repeat: number }) {
           companionId={id}
           state="idle"
           size={(CHARACTER_ART[id]?.size.w ?? 64) * 2}
+          maxScaleK={2}
           fps={8}
           animate
         />
@@ -164,6 +167,75 @@ function StateChurnScenario() {
     <View style={benchStyles.centerStage}>
       <PixelCharacter companionId="kodumi" state={CHURN_CYCLE[index]} size={256} fps={8} animate />
       <Text style={benchStyles.churnLabel}>state: {CHURN_CYCLE[index]}</Text>
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Dev-only crispness A/B: the OLD rendering method (raw base-canvas image in a
+// square contain box — fractional scale, smoothed) vs the NEW pixel-perfect
+// renderer. Same sprite, same frame, same box — the difference is visible.
+// ---------------------------------------------------------------------------
+
+function CrispnessAB() {
+  const C = useThemeColors();
+  const art = CHARACTER_ART.kodumi;
+  if (!art) return null;
+  const base = art.rotations.south as number;
+  const dpr = PixelRatio.get();
+  const hero = getPixelPerfectSize(art.size.w, art.size.h, 128);
+  const card = getPixelPerfectSize(art.size.w, art.size.h, 76);
+  return (
+    <View style={[benchStyles.abCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
+      <Text style={[benchStyles.abTitle, { color: C.navy }]}>
+        Crispness A/B — device density {dpr.toFixed(2)}x
+      </Text>
+      <View style={benchStyles.abRow}>
+        <View style={benchStyles.abCell}>
+          <View style={[benchStyles.abBox, { width: 128, height: 128, borderColor: C.outline }]}>
+            {/* OLD: base-canvas source stretched by contentFit=contain into a
+                square box — 128dp is NOT an integer multiple of the canvas. */}
+            <Image source={base} style={{ width: 128, height: 128 }} contentFit="contain" cachePolicy="memory" transition={0} />
+          </View>
+          <Text style={[benchStyles.abLabel, { color: C.textMuted }]}>
+            OLD · 128dp contain box
+          </Text>
+          <Text style={[benchStyles.abSub, { color: C.textFaint }]}>
+            fractional scale, bilinear-smoothed
+          </Text>
+        </View>
+        <View style={benchStyles.abCell}>
+          <View style={[benchStyles.abBox, { width: 128, height: 128, borderColor: C.primary }]}>
+            <PixelCharacter companionId="kodumi" size={128} animate={false} />
+          </View>
+          <Text style={[benchStyles.abLabel, { color: C.navy }]}>
+            NEW · k={hero.k} → {Math.round(hero.widthDp)}×{Math.round(hero.heightDp)}dp (x{hero.set} set)
+          </Text>
+          <Text style={[benchStyles.abSub, { color: C.textFaint }]}>
+            integer physical scale, exact set
+          </Text>
+        </View>
+      </View>
+      <View style={benchStyles.abRow}>
+        <View style={benchStyles.abCell}>
+          <View style={[benchStyles.abBoxCard, { width: 76, height: 76, borderColor: C.outline }]}>
+            <Image source={base} style={{ width: 76, height: 76 }} contentFit="contain" cachePolicy="memory" transition={0} />
+          </View>
+          <Text style={[benchStyles.abLabel, { color: C.textMuted }]}>OLD · 76dp card box</Text>
+        </View>
+        <View style={benchStyles.abCell}>
+          <View style={[benchStyles.abBoxCard, { width: 76, height: 76, borderColor: C.primary }]}>
+            <PixelCharacter companionId="kodumi" size={76} animate={false} />
+          </View>
+          <Text style={[benchStyles.abLabel, { color: C.navy }]}>
+            NEW · k={card.k} → {Math.round(card.widthDp)}×{Math.round(card.heightDp)}dp
+          </Text>
+        </View>
+      </View>
+      <Text style={[benchStyles.abNote, { color: C.textFaint }]}>
+        The art itself is AI-generated with anti-aliased edges; crisp scaling
+        removes the smoothing blur but cannot add pixels that were never drawn.
+      </Text>
     </View>
   );
 }
@@ -445,6 +517,10 @@ export default function SpriteBenchScreen() {
 
         {running === 'hero' || running === 'cold-start' ? <HeroScenario onFirstPaint={handleFirstPaint} /> : null}
         {running === 'grid-static' ? <View style={styles.scenarioStage}><GridStaticScenario /></View> : null}
+
+        {/* Crispness A/B: OLD vs NEW rendering, always visible (dev only). */}
+        <CrispnessAB />
+
         {running === 'grid-mixed' ? (
           <View style={styles.scenarioStage}>
             <AnimatedGrid repeat={1} />
@@ -488,9 +564,9 @@ export default function SpriteBenchScreen() {
 
         <Text style={[styles.hintText, { color: C.textFaint }]}>
           Run on a physical mid-range Android device (release build preferred) for honest numbers. Emulator/web numbers are not
-          representative. Scenario sizes use each character&apos;s own canvas at integer multiples (x2/x4) to keep pixels crisp.
-          Cold start reflects the asset cache warm-up from earlier runs — for a true cold measurement, restart the app and run
-          scenario 7 first.
+          representative. Scenarios render through the pixel-perfect pipeline (integer k, pre-scaled sets); stress scenarios cap
+          k=2 to match the old grid sizing. Cold start reflects the asset cache warm-up from earlier runs — for a true cold
+          measurement, restart the app and run scenario 7 first.
         </Text>
       </ScrollView>
     </View>
@@ -522,6 +598,55 @@ const benchStyles = StyleSheet.create({
     fontFamily: FONT.bold,
     fontSize: 12,
     marginTop: 8,
+  },
+  abCard: {
+    borderWidth: 2,
+    borderRadius: 14,
+    padding: SPACING.md,
+    gap: 10,
+  },
+  abTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 13.5,
+  },
+  abRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    gap: 8,
+  },
+  abCell: {
+    alignItems: 'center',
+    gap: 4,
+    flex: 1,
+  },
+  abBox: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderRadius: 8,
+    borderStyle: 'dashed',
+  },
+  abBoxCard: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderRadius: 8,
+    borderStyle: 'dashed',
+  },
+  abLabel: {
+    fontFamily: FONT.bold,
+    fontSize: 11,
+    textAlign: 'center',
+  },
+  abSub: {
+    fontFamily: FONT.semibold,
+    fontSize: 10,
+    textAlign: 'center',
+  },
+  abNote: {
+    fontFamily: FONT.semibold,
+    fontSize: 10.5,
+    lineHeight: 14,
   },
 });
 

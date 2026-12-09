@@ -72,6 +72,9 @@ export interface CompanionStageProps {
   silhouette?: boolean;
   /** Called on the first interaction (tap/pet/cheer) - for hint dismissal. */
   onInteract?: () => void;
+  /** When present the stage itself becomes an accessible "Play with <name>"
+   *  button exposing Poke/Cheer as accessibility actions (hero, no buttons). */
+  a11y?: { label: string; onPoke?: () => void; onCheer?: () => void } | null;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -81,7 +84,7 @@ interface FloaterSeed {
 }
 
 export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStageProps>(function CompanionStage(
-  { companionId, size = 128, expression: initial = 'neutral', silhouette = false, onInteract, style },
+  { companionId, size = 128, expression: initial = 'neutral', silhouette = false, onInteract, a11y = null, style },
   ref,
 ) {
   const C = useThemeColors();
@@ -320,12 +323,37 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     transform: [{ translateY: jump.value }, { rotate: `${spin.value % 360}deg` }, { translateX: wobble.value }],
   }));
 
+  // With `a11y` the stage IS the accessible button (Poke/Cheer as actions);
+  // without it the stage stays decorative and real buttons carry the actions.
+  const a11yProps = a11y
+    ? ({
+        accessible: true,
+        accessibilityRole: 'button' as const,
+        accessibilityLabel: a11y.label,
+        accessibilityActions: [
+          { name: 'poke', label: 'Poke' },
+          { name: 'cheer', label: 'Cheer' },
+        ],
+        onAccessibilityAction: (e: { nativeEvent: { actionName: string } }) => {
+          if (e.nativeEvent.actionName === 'poke') {
+            a11y.onPoke?.();
+            poke();
+          } else if (e.nativeEvent.actionName === 'cheer') {
+            a11y.onCheer?.();
+            cheer();
+          }
+        },
+      } as const)
+    : ({
+        importantForAccessibility: 'no-hide-descendants' as const,
+        'aria-hidden': true,
+        accessible: false,
+      } as const);
+
   return (
     <View
       style={[styles.stage, style]}
-      importantForAccessibility="no-hide-descendants"
-      aria-hidden
-      accessible={false}
+      {...a11yProps}
     >
       <View
         style={styles.spriteWrap}

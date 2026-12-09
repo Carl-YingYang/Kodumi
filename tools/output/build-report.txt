@@ -17,17 +17,17 @@ source folders: 6 mapped, warnings: 0
   root-stag: canvas 60x68 anchor (30,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
     bbox h by group — rotations:60-61px, idle:60-61px, eating:60-63px, happy:59-61px, sad:57-60px, sleeping:58-61px, surprised:58-61px
 
-## Totals: 348 frames, decoded memory ≈ 5.70 MB for all 6 companions
+## Totals: 348 frames per scale set (base + x4/x6) — decoded memory per set: base ≈ 5.70 MB, x4 set ≈ 91.28 MB,  x6 set ≈ 205.37 MB (if every frame of every companion is decoded at that scale)
 
-  wrote commit-phoenix: 8 rotations + 53 frames, disk 140 KB, sheet tools/output/contact-sheets/commit-phoenix.png
-  wrote compile-dragon: 8 rotations + 53 frames, disk 134 KB, sheet tools/output/contact-sheets/compile-dragon.png
-  wrote kernel-kitsune: 8 rotations + 44 frames, disk 131 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
-  wrote kodumi: 8 rotations + 44 frames, disk 90 KB, sheet tools/output/contact-sheets/kodumi.png
-  wrote nebulumi: 8 rotations + 53 frames, disk 132 KB, sheet tools/output/contact-sheets/nebulumi.png
-  wrote root-stag: 8 rotations + 53 frames, disk 123 KB, sheet tools/output/contact-sheets/root-stag.png
+  wrote commit-phoenix: 8 rotations + 53 frames, disk 780 KB, sheet tools/output/contact-sheets/commit-phoenix.png
+  wrote compile-dragon: 8 rotations + 53 frames, disk 771 KB, sheet tools/output/contact-sheets/compile-dragon.png
+  wrote kernel-kitsune: 8 rotations + 44 frames, disk 743 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
+  wrote kodumi: 8 rotations + 44 frames, disk 537 KB, sheet tools/output/contact-sheets/kodumi.png
+  wrote nebulumi: 8 rotations + 53 frames, disk 738 KB, sheet tools/output/contact-sheets/nebulumi.png
+  wrote root-stag: 8 rotations + 53 frames, disk 704 KB, sheet tools/output/contact-sheets/root-stag.png
 
 ## Output: assets/characters-v2
-disk total (normalized): 750 KB
+disk total: 4273 KB (base 728 KB, pre-scaled 3504 KB, masks 41 KB)
 manifest: src/features/companions/characterManifest.ts
 
 ## Remaining warnings

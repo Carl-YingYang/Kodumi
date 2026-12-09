@@ -17,11 +17,24 @@
  *    (mapped to nothing, reported as warning) and no `eating`
  *  - metadata.json keys are prompt-derived and ignored
  *
+ * Pixel-perfect rendering support: expo-image (v58) has no nearest-neighbor
+ * filter, so runtime upscaling is bilinear-smoothed on both platforms. The
+ * pipeline therefore bakes pre-scaled sets (nearest-neighbor, x4 and x6 by
+ * default) that render EXACTLY at integer multiples of the source grid: a
+ * set is displayed 1:1 (k=set) or downscaled by an exact integer divisor
+ * (k=2 from x4, k=3 from x6), which stays pixel-exact even under bilinear
+ * sampling. `getPixelPerfectSize()` on the runtime side picks the k/set.
+ *
+ * Silhouette support: locked companions get TWO baked masks per rotation and
+ * the idle frame — a SOLID mask (white where alpha > 0) and a 1px-dilated
+ * OUTER rim mask (white). Runtime tints rim (behind) + solid (front) with
+ * the theme tokens: one solid shape, no outline-only artifacts.
+ *
  * Pure Node built-ins (zlib) — no image dependencies. Nearest-neighbor only,
  * never resamples with smoothing.
  *
  * Usage:
- *   node tools/build-character-assets.mjs [--report-only] [--prescale=2,4]
+ *   node tools/build-character-assets.mjs [--report-only] [--prescale=4,6|none]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,10 +52,15 @@ const CATALOG_PATH = path.join(REPO_ROOT, 'src', 'features', 'companions', 'cata
 
 const args = process.argv.slice(2);
 const REPORT_ONLY = args.includes('--report-only');
-// Optional pre-scale pass (nearest-neighbor) for devices where runtime
-// upscaling is smoothed. Costs decoded memory; disabled by default.
+// Pre-scaled nearest-neighbor sets for pixel-perfect rendering. Chosen so
+// every useful integer k (1,2,3,4,6) renders exactly: k=1 -> base, k=2/4 ->
+// x4, k=3/6 -> x6. Override with --prescale=4,6 or disable with --prescale=none.
 const prescaleArg = args.find((a) => a.startsWith('--prescale'));
-const PRESCALE = prescaleArg ? prescaleArg.split('=')[1].split(',').map(Number).filter((n) => n > 1) : [];
+const PRESCALE = prescaleArg
+  ? prescaleArg.split('=')[1] === 'none'
+    ? []
+    : prescaleArg.split('=')[1].split(',').map(Number).filter((n) => n > 1)
+  : [4, 6];
 
 const DIRECTIONS = ['south', 'south-east', 'east', 'north-east', 'north', 'north-west', 'west', 'south-west'];
 const STATES = ['idle', 'happy', 'sad', 'surprised', 'eating', 'sleeping'];
@@ -296,19 +314,46 @@ function placeOnCanvas(img, bb, canvasW, canvasH, anchorX, anchorY, scaleFactor 
   return { img: { w: canvasW, h: canvasH, rgba: out }, dx, dy };
 }
 
-/** White outline-only mask (edge of the alpha shape) — tinted at runtime with
- *  the theme silhouetteRim token via tintColor (alpha-mask tint on both platforms). */
-function buildSilhouetteOutline(img) {
+/** SOLID silhouette mask: fully opaque white wherever the character has any
+ *  alpha, transparent elsewhere. Tinted at runtime with the theme silhouette
+ *  token — renders as ONE solid shape (horns, tails, accessories included).
+ *  Hard alpha threshold: no half-transparent interior, no dotted artifacts. */
+function buildSolidMask(img) {
   const { w, h, rgba } = img;
   const out = new Uint8Array(w * h * 4);
-  const alphaAt = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : rgba[(y * w + x) * 4 + 3]);
+  for (let i = 0; i < w * h; i++) {
+    if (rgba[i * 4 + 3] > 8) {
+      out[i * 4] = 255;
+      out[i * 4 + 1] = 255;
+      out[i * 4 + 2] = 255;
+      out[i * 4 + 3] = 255;
+    }
+  }
+  return { w, h, rgba: out };
+}
+
+/** 1px-dilated OUTER rim mask: every transparent pixel touching the solid
+ *  shape (8-neighborhood, so diagonals stay closed) becomes opaque white.
+ *  Rendered BEHIND the solid mask and tinted with the theme silhouetteRim
+ *  token — in dark mode the rim keeps the black silhouette readable. */
+function buildRimMask(img) {
+  const { w, h, rgba } = img;
+  const solidAt = (x, y) => x >= 0 && y >= 0 && x < w && y < h && rgba[(y * w + x) * 4 + 3] > 8;
+  const out = new Uint8Array(w * h * 4);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      const i = (y * w + x) * 4;
-      if (
-        rgba[i + 3] > 8 &&
-        (alphaAt(x - 1, y) <= 8 || alphaAt(x + 1, y) <= 8 || alphaAt(x, y - 1) <= 8 || alphaAt(x, y + 1) <= 8)
-      ) {
+      if (solidAt(x, y)) continue;
+      let touching = false;
+      for (let dy = -1; dy <= 1 && !touching; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (solidAt(x + dx, y + dy)) {
+            touching = true;
+            break;
+          }
+        }
+      }
+      if (touching) {
+        const i = (y * w + x) * 4;
         out[i] = 255;
         out[i + 1] = 255;
         out[i + 2] = 255;
@@ -564,6 +609,11 @@ function manifestTS(normalized) {
   lines.push('// with a consistent bottom-center foot-point anchor (no resampling).');
   lines.push("import type { ImageSourcePropType } from 'react-native';");
   lines.push('');
+  lines.push('/** Pre-scaled nearest-neighbor sets baked by the pipeline (pixel-perfect rendering). */');
+  lines.push(`export const CHARACTER_SCALES = [${PRESCALE.join(', ')}] as const;`);
+  lines.push('');
+  lines.push('export type CharacterScale = (typeof CHARACTER_SCALES)[number];');
+  lines.push('');
   lines.push('export const CHARACTER_DIRS = [');
   for (const d of DIRECTIONS) lines.push(`  '${d}',`);
   lines.push('] as const;');
@@ -583,6 +633,18 @@ function manifestTS(normalized) {
   }
   lines.push('};');
   lines.push('');
+  lines.push('/** One full art set (rotations + animation frames) at a fixed scale. */');
+  lines.push('export interface CharacterArtSet {');
+  lines.push('  rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
+  lines.push('  states: Partial<Record<CharacterAnimState, ImageSourcePropType[]>>;');
+  lines.push('}');
+  lines.push('');
+  lines.push('/** Silhouette masks for locked companions (white, tinted at runtime). */');
+  lines.push('export interface CharacterMaskSet {');
+  lines.push('  rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
+  lines.push('  idle: ImageSourcePropType | null;');
+  lines.push('}');
+  lines.push('');
   lines.push('export interface CharacterArt {');
   lines.push('  /** Normalized canvas size every frame of this character shares. */');
   lines.push('  size: { w: number; h: number };');
@@ -590,16 +652,24 @@ function manifestTS(normalized) {
   lines.push('  anchor: { x: number; y: number };');
   lines.push('  rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
   lines.push('  states: Partial<Record<CharacterAnimState, ImageSourcePropType[]>>;');
-  lines.push('  /** White outline masks for locked/silhouette rendering (tint at runtime). */');
-  lines.push('  silhouette: {');
-  lines.push('    rotations: Record<CharacterDirection, ImageSourcePropType | null>;');
-  lines.push('    idle: ImageSourcePropType | null;');
+  lines.push('  /** Pre-scaled nearest-neighbor sets: display k=4/6 at 1:1, k=2/3 by exact');
+  lines.push('   *  integer-divisor downscale (k=2 from x4, k=3 from x6) — pixel-exact');
+  lines.push('   *  even when the renderer samples bilinearly. */');
+  lines.push('  scaled: Record<CharacterScale, CharacterArtSet>;');
+  lines.push('  /** Solid + 1px outer rim masks for locked silhouettes (rim renders');
+  lines.push('   *  behind solid; both tinted with the theme tokens at runtime). */');
+  lines.push('  mask: {');
+  lines.push('    solid: CharacterMaskSet;');
+  lines.push('    rim: CharacterMaskSet;');
+  lines.push('    scaled: Record<CharacterScale, { solid: CharacterMaskSet; rim: CharacterMaskSet }>;');
   lines.push('  };');
   lines.push('  /** States requested by the app that have no art on disk. */');
   lines.push('  missingStates: CharacterAnimState[];');
   lines.push('  missingRotations: CharacterDirection[];');
-  lines.push('  /** Decoded bytes per frame (w * h * 4). */');
+  lines.push('  /** Decoded bytes per frame at base scale (w * h * 4). */');
   lines.push('  bytesPerFrameDecoded: number;');
+  lines.push('  /** Decoded bytes per frame of each pre-scaled set. */');
+  lines.push('  bytesPerFrameDecodedScaled: Record<CharacterScale, number>;');
   lines.push('}');
   lines.push('');
   lines.push('export const CHARACTER_ART: Record<string, CharacterArt> = {');
@@ -617,20 +687,69 @@ function manifestTS(normalized) {
       lines.push(`      '${d}': ${req},`);
     }
     lines.push('    },');
-    lines.push('    silhouette: {');
-    lines.push('      rotations: {');
-    for (const d of DIRECTIONS) {
-      const has = Boolean(out.rotations[d]);
-      const req = has
-        ? `require('../../../assets/characters-v2/${char.id}/silhouette/rotations/${d}.png')`
-        : 'null';
-      lines.push(`        '${d}': ${req},`);
+    // Pre-scaled sets (pixel-perfect rendering).
+    lines.push('    scaled: {');
+    for (const factor of PRESCALE) {
+      lines.push(`      ${factor}: {`);
+      lines.push('        rotations: {');
+      for (const d of DIRECTIONS) {
+        const f = out.rotations[d];
+        const req = f ? `require('../../../assets/characters-v2/${char.id}/rotations@x${factor}/${d}.png')` : 'null';
+        lines.push(`          '${d}': ${req},`);
+      }
+      lines.push('        },');
+      lines.push('        states: {');
+      for (const s of STATES.filter((st) => out.states[st])) {
+        const frames = out.states[s];
+        lines.push(`          ${s}: [`);
+        frames.forEach((_, i) => {
+          const idx = String(i).padStart(2, '0');
+          lines.push(`            require('../../../assets/characters-v2/${char.id}/states@x${factor}/${s}/${s}_${idx}.png'),`);
+        });
+        lines.push('          ],');
+      }
+      lines.push('        },');
+      lines.push('      },');
     }
-    lines.push('      },');
-    const idleFrames = out.states.idle;
-    lines.push(
-      `      idle: ${idleFrames ? `require('../../../assets/characters-v2/${char.id}/silhouette/states/idle/idle_00.png')` : 'null'},`,
-    );
+    lines.push('    },');
+    // Silhouette masks (solid + rim), base scale and pre-scaled sets.
+    lines.push('    mask: {');
+    for (const kind of ['solid', 'rim']) {
+      lines.push(`      ${kind}: {`);
+      lines.push('        rotations: {');
+      for (const d of DIRECTIONS) {
+        const has = Boolean(out.rotations[d]);
+        const req = has ? `require('../../../assets/characters-v2/${char.id}/mask/${kind}/rotations/${d}.png')` : 'null';
+        lines.push(`          '${d}': ${req},`);
+      }
+      lines.push('        },');
+      const idleFrames = out.states.idle;
+      lines.push(
+        `        idle: ${idleFrames ? `require('../../../assets/characters-v2/${char.id}/mask/${kind}/states/idle/idle_00.png')` : 'null'},`,
+      );
+      lines.push('      },');
+    }
+    lines.push('      scaled: {');
+    for (const factor of PRESCALE) {
+      lines.push(`        ${factor}: {`);
+      for (const kind of ['solid', 'rim']) {
+        lines.push(`          ${kind}: {`);
+          lines.push('            rotations: {');
+          for (const d of DIRECTIONS) {
+            const has = Boolean(out.rotations[d]);
+            const req = has ? `require('../../../assets/characters-v2/${char.id}/mask/${kind}@x${factor}/rotations/${d}.png')` : 'null';
+            lines.push(`              '${d}': ${req},`);
+          }
+          lines.push('            },');
+          const idleFrames = out.states.idle;
+          lines.push(
+            `            idle: ${idleFrames ? `require('../../../assets/characters-v2/${char.id}/mask/${kind}@x${factor}/states/idle/idle_00.png')` : 'null'},`,
+          );
+          lines.push('          },');
+        }
+        lines.push('        },');
+      }
+      lines.push('      },');
     lines.push('    },');
     lines.push('    states: {');
     for (const s of STATES.filter((st) => out.states[st])) {
@@ -646,6 +765,11 @@ function manifestTS(normalized) {
     lines.push(`    missingStates: [${char.missingStates.map((s) => `'${s}'`).join(', ')}],`);
     lines.push(`    missingRotations: [${char.missingRotations.map((s) => `'${s}'`).join(', ')}],`);
     lines.push(`    bytesPerFrameDecoded: ${canvas.canvasW * canvas.canvasH * 4},`);
+    lines.push('    bytesPerFrameDecodedScaled: {');
+    for (const factor of PRESCALE) {
+      lines.push(`      ${factor}: ${canvas.canvasW * factor * (canvas.canvasH * factor) * 4},`);
+    }
+    lines.push('    },');
     lines.push('  },');
   }
   lines.push('};');
@@ -703,6 +827,8 @@ function main() {
   let totalDecodedBytes = 0;
   let totalDiskBytes = 0;
   const perCompanionMemory = [];
+  const scaledDecoded = {};
+  for (const factor of PRESCALE) scaledDecoded[factor] = 0;
   for (const { char, canvas } of planned) {
     const rotFrames = Object.keys(char.rotations).length;
     const stateFrameCount = Object.values(char.states).reduce((n, f) => n + f.length, 0);
@@ -710,6 +836,9 @@ function main() {
     totalFrames += frames;
     const decoded = canvas.canvasW * canvas.canvasH * 4 * frames;
     totalDecodedBytes += decoded;
+    for (const factor of PRESCALE) {
+      scaledDecoded[factor] += frames * canvas.canvasW * factor * canvas.canvasH * factor * 4;
+    }
     perCompanionMemory.push([char.id, decoded]);
     const sizes = new Set(
       [...Object.values(char.rotations), ...Object.values(char.states).flat()].map((f) => `${f.img.w}x${f.img.h}`),
@@ -731,15 +860,13 @@ function main() {
     for (const i of issues) say(`    [scale-drift] ${char.id} ${i}`);
   }
   say('');
+  const scaledTotals = PRESCALE.map(
+    (f) => ` x${f} set ≈ ${(scaledDecoded[f] / 1024 / 1024).toFixed(2)} MB`,
+  ).join(', ');
   say(
-    `## Totals: ${totalFrames} frames, decoded memory ≈ ${(totalDecodedBytes / 1024 / 1024).toFixed(2)} MB for all ${planned.length} companions` +
-      (PRESCALE.length
-        ? ` (+ pre-scaled variants x${PRESCALE.join(', ')}: ≈ ${(
-            (totalDecodedBytes * PRESCALE.reduce((n, f) => n + f * f, 0)) /
-            1024 /
-            1024
-          ).toFixed(1)} MB extra if all pre-scaled sets are held decoded)`
-        : ''),
+    `## Totals: ${totalFrames} frames per scale set (${PRESCALE.length ? `base + ${PRESCALE.map((f) => `x${f}`).join('/')}` : 'base only'})` +
+      ` — decoded memory per set: base ≈ ${(totalDecodedBytes / 1024 / 1024).toFixed(2)} MB` +
+      `${PRESCALE.length ? `,${scaledTotals}` : ''} (if every frame of every companion is decoded at that scale)`,
   );
   say('');
 
@@ -754,6 +881,7 @@ function main() {
   fs.mkdirSync(SHEET_DIR, { recursive: true });
 
   const normalized = [];
+  const diskGroups = { base: 0, scaled: 0, masks: 0 };
   for (const { char, canvas } of planned) {
     const charOutDir = path.join(OUT_DIR, char.id);
     const out = { rotations: {}, states: {} };
@@ -764,6 +892,8 @@ function main() {
       const buf = encodePNG(img.w, img.h, img.rgba);
       fs.writeFileSync(abs, buf);
       charDisk += buf.length;
+      const group = rel.includes('@x') ? 'scaled' : rel.startsWith('mask') ? 'masks' : 'base';
+      diskGroups[group] += buf.length;
     };
     for (const d of DIRECTIONS) {
       const f = char.rotations[d];
@@ -799,15 +929,30 @@ function main() {
       rotations: Object.fromEntries(Object.entries(out.rotations).map(([d, f]) => [d, f])),
       states: Object.fromEntries(Object.entries(out.states).map(([s, fs2]) => [s, fs2])),
     };
-    // Silhouette outline variants (locked companions): rotations + idle frame 0.
+    // Silhouette masks (locked companions): SOLID + 1px outer rim for the 8
+    // rotations and the idle frame 0, at base scale and every pre-scaled set
+    // (masks align with the scaled sprites so runtime stays pixel-exact).
+    const maskSets = [{ suffix: '', factor: 1 }, ...PRESCALE.map((f) => ({ suffix: `@x${f}`, factor: f }))];
     for (const d of DIRECTIONS) {
       const f = out.rotations[d];
       if (!f) continue;
-      writeImg(path.join('silhouette', 'rotations', `${d}.png`), buildSilhouetteOutline(f.img));
+      for (const m of maskSets) {
+        const src =
+          m.factor === 1 ? f.img : resizeNearest(f.img, canvas.canvasW * m.factor, canvas.canvasH * m.factor);
+        writeImg(path.join('mask', 'solid' + m.suffix, 'rotations', `${d}.png`), buildSolidMask(src));
+        writeImg(path.join('mask', 'rim' + m.suffix, 'rotations', `${d}.png`), buildRimMask(src));
+      }
     }
     const idleFramesOut = out.states.idle;
     if (idleFramesOut && idleFramesOut.length) {
-      writeImg(path.join('silhouette', 'states', 'idle', 'idle_00.png'), buildSilhouetteOutline(idleFramesOut[0].img));
+      for (const m of maskSets) {
+        const src =
+          m.factor === 1
+            ? idleFramesOut[0].img
+            : resizeNearest(idleFramesOut[0].img, canvas.canvasW * m.factor, canvas.canvasH * m.factor);
+        writeImg(path.join('mask', 'solid' + m.suffix, 'states', 'idle', 'idle_00.png'), buildSolidMask(src));
+        writeImg(path.join('mask', 'rim' + m.suffix, 'states', 'idle', 'idle_00.png'), buildRimMask(src));
+      }
     }
     const sheetPath = buildContactSheet(char, canvas, SHEET_DIR);
     totalDiskBytes += charDisk;
@@ -819,7 +964,10 @@ function main() {
   }
   say('');
   say(`## Output: ${OUT_DIR ? path.relative(REPO_ROOT, OUT_DIR) : ''}`);
-  say(`disk total (normalized${PRESCALE.length ? ' + prescaled' : ''}): ${(totalDiskBytes / 1024).toFixed(0)} KB`);
+  say(
+    `disk total: ${(totalDiskBytes / 1024).toFixed(0)} KB ` +
+      `(base ${Math.round(diskGroups.base / 1024)} KB, pre-scaled ${Math.round(diskGroups.scaled / 1024)} KB, masks ${Math.round(diskGroups.masks / 1024)} KB)`,
+  );
   say(`manifest: ${path.relative(REPO_ROOT, MANIFEST_PATH)}`);
   fs.writeFileSync(MANIFEST_PATH, manifestTS(normalized));
 
