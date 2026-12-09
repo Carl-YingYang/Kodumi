@@ -23,7 +23,6 @@ import Animated, {
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   CHARACTER_ART,
-  hasCharacterArt,
   resolveCharacterState,
   type CharacterAnimState,
   type CharacterDirection,
@@ -38,7 +37,7 @@ import { subscribeSpriteTicker, spriteTickerSubscriberCount } from './spriteTick
 
 const preloadedSources = new Set<string>();
 
-export async function preloadCharacterFrames(sources: Array<ImageSourcePropType | null>): Promise<void> {
+export async function preloadCharacterFrames(sources: (ImageSourcePropType | null)[]): Promise<void> {
   for (const source of sources) {
     if (source === null || typeof source !== 'number') continue;
     const key = String(source);
@@ -189,11 +188,7 @@ function PixelCharacterInner({
   // first, then swap — no blank flashes, no decode hitches on rapid taps.
   const [shown, setShown] = useState(resolved);
   useEffect(() => {
-    if (!resolved) return;
-    if (resolved.state === shown?.state) {
-      setShown(resolved);
-      return;
-    }
+    if (!resolved || resolved.state === shown?.state) return;
     let alive = true;
     void preloadCharacterFrames(resolved.frames).then(() => {
       if (alive) setShown(resolved);
@@ -203,7 +198,7 @@ function PixelCharacterInner({
     };
   }, [resolved, shown?.state]);
 
-  const frames = shown?.frames ?? (resolved ? resolved.frames : []);
+  const frames = useMemo(() => shown?.frames ?? (resolved ? resolved.frames : []), [shown, resolved]);
   const hasDirection = direction !== null && direction !== undefined;
 
   // Preload the active state (+ idle as the default baseline) on mount.
@@ -240,12 +235,18 @@ function PixelCharacterInner({
   const animating = Boolean(art && resolved && animate && !hasDirection && !paused && !silhouette && !reduceMotion && frames.length > 1);
   useEffect(() => {
     if (!animating) return;
-    setFrame(0);
     const count = frames.length;
+    // The first tick resets to frame 0 (setState inside the subscription
+    // callback, not in the effect body); afterwards the loop advances.
+    let first = true;
     return subscribeSpriteTicker(fps, () => {
+      if (first) {
+        first = false;
+        setFrame(0);
+        return;
+      }
       setFrame((current) => (current + 1) % count);
     });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animating, fps, frames.length, shown?.state]);
 
   // Pick the source for the current visual mode. All manifest entries are

@@ -78,6 +78,17 @@ export default function SpriteLabScreen() {
         mutate only the LOCAL prototype market store - never learning progress.
       </Text>
 
+      {/* Dev-only: Sprite Bench for the PNG character feasibility study. */}
+      <Pressable
+        onPress={() => router.push('/sprite-bench')}
+        accessibilityRole="button"
+        accessibilityLabel="Open Sprite Bench (dev only)"
+        style={({ pressed }) => [styles.benchLink, pressed && styles.pressed, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}
+      >
+        <Ionicons name="speedometer" size={15} color={C.navy} />
+        <Text style={[styles.benchLinkText, { color: C.navy }]}>Sprite Bench — PNG performance proof (dev only)</Text>
+      </Pressable>
+
       {/* Interactions demo */}
       <View style={[styles.section, { backgroundColor: C.surface, borderColor: C.outline }]}>
         <Text style={[styles.sectionTitle, { color: C.navy }]}>Interaction check (tap / hold / poke)</Text>
@@ -254,6 +265,19 @@ const makeStyles = (C: Palette) =>
     pressed: {
       transform: [{ translateY: 1 }],
       opacity: 0.93,
+    },
+    benchLink: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 6,
+      borderWidth: 2,
+      borderRadius: 14,
+      paddingVertical: 12,
+    },
+    benchLinkText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 13,
     },
     header: {
       flexDirection: 'row',
