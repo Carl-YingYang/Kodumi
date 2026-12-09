@@ -122,9 +122,13 @@ const expected = [
 ];
 check('all 12 exercise types present', expected.every((t) => typeSet.has(t)));
 
-// 6. Catalog integrity
-check('catalog has 4 entries', (catalog as unknown[]).length === 4);
-check('two courses available (python + csharp)', (catalog as { available: boolean }[]).filter((c) => c.available).length === 2);
+// 6. Catalog integrity (catalog grows over time; assert uniqueness + core availability)
+const catalogEntries = catalog as { id: string; available: boolean }[];
+check('catalog ids are unique', new Set(catalogEntries.map((c) => c.id)).size === catalogEntries.length);
+check(
+  'python + csharp courses available',
+  catalogEntries.filter((c) => c.available && (c.id === 'python-foundations' || c.id === 'csharp-foundations')).length === 2
+);
 
 console.log('---------------------------------------------');
 if (failures === 0) {
