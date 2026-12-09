@@ -1,0 +1,101 @@
+{
+  "group_id": "fb2b039f-4497-4d1a-be2e-9cc13485b4bf",
+  "states": [
+    {
+      "character": {
+        "id": "8a43f0e4-1a8f-4690-8226-844de9ec06f5",
+        "name": "Idle",
+        "prompt": "Chibi baby squid floating upright, round soft head-mantle body in light periwinkle blue with a slightly lighter belly patch, large dark navy eyes with white star sparkles, pink cheek blushes, tiny mouth with a curious friendly smile, a small purple wizard hat with a lavender band, slightly crooked and tilted to one side with a soft pointed tip that flops a little, two small rounded side fins in a darker periwinkle, six short stubby tentacles in light periwinkle with rounded tips, two small ink-drop shapes floating nearby, simple and cute with no extra accessories, black outline, low top-down perspective",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "custom",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T09:36:15.414347+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "SLEEPING_curled_up_resting_low_tentacles_wrapped_a": {
+            "south": [
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_000.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_001.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_002.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_003.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_004.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_005.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_006.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_007.png",
+              "Idle/animations/SLEEPING_curled_up_resting_low_tentacles_wrapped_a/south/frame_008.png"
+            ]
+          },
+          "SAD_floating_low_teary_eyes_hat_drooped_to_one_sid": {
+            "south": [
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_000.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_001.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_002.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_003.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_004.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_005.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_006.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_007.png",
+              "Idle/animations/SAD_floating_low_teary_eyes_hat_drooped_to_one_sid/south/frame_008.png"
+            ]
+          },
+          "EATING_floating_upright_holding_a_small_rice_ball": {
+            "south": [
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_000.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_001.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_002.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_003.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_004.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_005.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_006.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_007.png",
+              "Idle/animations/EATING_floating_upright_holding_a_small_rice_ball/south/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ]
+          },
+          "HAPPY_floating_upright_big_open_smile_showing_tiny": {
+            "south": [
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_000.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_001.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_002.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_003.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_004.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_005.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_006.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_007.png",
+              "Idle/animations/HAPPY_floating_upright_big_open_smile_showing_tiny/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T09:52:55.063375"
+}

@@ -1,0 +1,114 @@
+{
+  "group_id": "f70336af-c3a6-4272-891b-ac9eaae456a4",
+  "states": [
+    {
+      "character": {
+        "id": "f1fa15da-cfe9-48f5-9d0b-cd655b10b35e",
+        "name": "Idle",
+        "prompt": "Chibi baby phoenix sitting, round fluffy body, cream-gold chest and belly fading into orange and crimson feathers on the back and wings, oversized head, large ruby-red eyes with star sparkles, pink cheek blushes, tiny golden beak, a crest of three bold flame-shaped feathers on top of the head (tall center one in gold, two shorter side ones in orange) glowing brightly, small wings folded at the sides with glowing ember-orange tips and gold edges, three long curved tail feathers sweeping out behind and curling upward, each ending in a bright glowing ember tip, tiny golden ring collar around the neck with a small round gold commit-node charm (a circle with a short vertical line through it), small golden halo floating above the head, floating ember sparks around the body with one spark shaped like a tiny upward arrow, tiny orange talons, black outline, low top-down perspective",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "custom",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-09T08:44:57.604620+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "SAD_sitting_teary_eyes_crest_feathers_drooped_wing": {
+            "south": [
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_000.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_001.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_002.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_003.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_004.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_005.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_006.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_007.png",
+              "Idle/animations/SAD_sitting_teary_eyes_crest_feathers_drooped_wing/south/frame_008.png"
+            ]
+          },
+          "SLEEPING_curled_up_lying_down_head_tucked_into_one": {
+            "south": [
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_000.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_001.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_002.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_003.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_004.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_005.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_006.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_007.png",
+              "Idle/animations/SLEEPING_curled_up_lying_down_head_tucked_into_one/south/frame_008.png"
+            ]
+          },
+          "HAPPY_sitting_big_open_smile_showing_tiny_tongue_h": {
+            "south": [
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_000.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_001.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_002.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_003.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_004.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_005.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_006.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_007.png",
+              "Idle/animations/HAPPY_sitting_big_open_smile_showing_tiny_tongue_h/south/frame_008.png"
+            ]
+          },
+          "EATING_sitting_holding_a_small_rice_ball_in_both_w": {
+            "south": [
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_000.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_001.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_002.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_003.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_004.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_005.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_006.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_007.png",
+              "Idle/animations/EATING_sitting_holding_a_small_rice_ball_in_both_w/south/frame_008.png"
+            ]
+          },
+          "SURPRISED_sitting_wide_eyes_with_tiny_pupils_small": {
+            "south": [
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_000.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_001.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_002.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_003.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_004.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_005.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_006.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_007.png",
+              "Idle/animations/SURPRISED_sitting_wide_eyes_with_tiny_pupils_small/south/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-09T09:10:39.611475"
+}
