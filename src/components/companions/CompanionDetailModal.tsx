@@ -318,7 +318,14 @@ export function CompanionDetailModal({
               Equipped - its perk is the only one that applies.
             </Text>
           </View>
-        ) : owned ? null : claimed ? (
+        ) : owned ? (
+          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <Ionicons name="bed" size={15} color={C.textMuted} />
+            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>
+              Resting - its needs pause while another companion is equipped.
+            </Text>
+          </View>
+        ) : claimed ? (
           <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
             <Ionicons name="time" size={15} color={C.textMuted} />
             <Text style={[styles.statusNoteText, { color: C.textMuted }]}>Milestone claimed - meet the requirement again via chests!</Text>

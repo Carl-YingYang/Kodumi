@@ -14,8 +14,11 @@ import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useToast } from '@/components/ui/Toast';
 import { useAudio } from '@/features/audio/AudioProvider';
-import { ROUTINE_REWARD, STREAK_MILESTONE_REWARDS } from '@/features/care/careConstants';
+import { useMarketStore } from '@/features/market/marketStore';
+import { ROUTINE_REWARD, STAGE_LABELS, STAGE_THRESHOLDS, STREAK_MILESTONE_REWARDS } from '@/features/care/careConstants';
+import { canEvolve, stageProgress } from '@/features/care/careEngine';
 import { useCareStore } from '@/features/care/careStore';
+import { getCatalogCompanion } from '@/features/companions/catalog';
 
 const TASKS: { key: 'feed' | 'play' | 'sleep'; icon: keyof typeof Ionicons.glyphMap; label: string }[] = [
   { key: 'feed', icon: 'restaurant', label: 'Feed once' },
@@ -31,19 +34,43 @@ function nextMilestone(current: number): { days: number; reward: number } | null
   return days ? { days, reward: STREAK_MILESTONE_REWARDS[days] } : null;
 }
 
-export function RoutineSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+export function RoutineSheet({ visible, onClose, onEvolved }: { visible: boolean; onClose: () => void; /** Fired after a successful player-triggered evolution (room plays the flash). */ onEvolved?: (stage: string) => void; }) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { data, actions } = useCareStore();
+  const { data: market } = useMarketStore();
   const toast = useToast();
   const { playSfx } = useAudio();
   const [claiming, setClaiming] = useState(false);
+  const [evolving, setEvolving] = useState(false);
 
   const done = data.routine.done;
   const doneCount = TASKS.filter((t) => done[t.key]).length;
   const allDone = doneCount === TASKS.length;
   const streak = data.careStreak;
   const milestone = nextMilestone(streak.current);
+
+  // --- Evolution (real numbers from the care store) ---------------------------
+  const equippedId = market.equipped;
+  const careEntry = equippedId ? data.companions[equippedId] : undefined;
+  const currentStage = careEntry?.stage ?? 'baby';
+  const progress = careEntry ? stageProgress(careEntry) : { gpTarget: STAGE_THRESHOLDS.baby.gp, daysTarget: STAGE_THRESHOLDS.baby.days, gpCurrent: 0 };
+  const evolveReady = careEntry ? canEvolve(careEntry) : false;
+  const nextStage = currentStage === 'baby' ? 'teen' : currentStage === 'teen' ? 'adult' : 'max';
+
+  const onEvolve = useCallback(() => {
+    if (evolving) return;
+    setEvolving(true);
+    const result = actions.evolve();
+    setEvolving(false);
+    if (result.effective) {
+      playSfx('celebrate');
+      const name = equippedId ? getCatalogCompanion(equippedId)?.name ?? 'Your companion' : 'Your companion';
+      toast.show(`${name} evolved to ${STAGE_LABELS[result.stage]}!`, 'sparkles');
+      onEvolved?.(result.stage);
+      onClose();
+    }
+  }, [actions, equippedId, evolving, onClose, onEvolved, playSfx, toast]);
 
   const onClaim = useCallback(() => {
     if (claiming) return;
@@ -141,6 +168,53 @@ export function RoutineSheet({ visible, onClose }: { visible: boolean; onClose: 
         </Text>
       </Pressable>
 
+      {/* Evolution */}
+      <View style={[styles.evolutionCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
+        <View style={styles.evolutionHeader}>
+          <Ionicons name="trending-up" size={15} color={C.primary} />
+          <Text style={[styles.evolutionTitle, { color: C.navy }]}>Evolution</Text>
+          <Text style={[styles.evolutionStage, { color: C.textMuted }]}>
+            {STAGE_LABELS[currentStage]}
+            {currentStage !== 'max' ? ` → ${STAGE_LABELS[nextStage]}` : ' (final)'}
+          </Text>
+        </View>
+        <View style={[styles.growthTrack, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+          <View
+            style={[
+              styles.growthFill,
+              {
+                backgroundColor: C.primary,
+                width: `${Math.min(100, Math.round((progress.gpCurrent / Math.max(1, progress.gpTarget)) * 100))}%`,
+              },
+            ]}
+          />
+        </View>
+        <Text style={[styles.evolutionMeta, { color: C.textMuted }]} accessibilityLabel={`Growth points ${progress.gpCurrent} of ${progress.gpTarget}, care days ${careEntry?.careDays ?? 0} of ${progress.daysTarget}`}>
+          {progress.gpCurrent}/{progress.gpTarget} Growth Points · {Math.min(careEntry?.careDays ?? 0, progress.daysTarget)}/{progress.daysTarget} care days
+        </Text>
+        {currentStage === 'max' ? (
+          <Text style={[styles.evolutionMax, { color: C.success }]}>Fully evolved — the journey is complete.</Text>
+        ) : (
+          <Pressable
+            onPress={onEvolve}
+            disabled={!evolveReady || evolving}
+            accessibilityRole="button"
+            accessibilityLabel={evolveReady ? `Evolve to ${STAGE_LABELS[nextStage]}` : 'Not ready to evolve yet'}
+            accessibilityState={{ disabled: !evolveReady }}
+            style={({ pressed }) => [
+              styles.evolveButton,
+              pressed && styles.pressed,
+              { backgroundColor: evolveReady ? C.primary : C.disabledBg, borderColor: C.outline },
+            ]}
+          >
+            <Ionicons name="sparkles" size={16} color={evolveReady ? C.onFill : C.textMuted} />
+            <Text style={[styles.evolveText, { color: evolveReady ? C.onFill : C.textMuted }]}>
+              {evolveReady ? `Evolve to ${STAGE_LABELS[nextStage]}` : 'Keep caring to evolve'}
+            </Text>
+          </Pressable>
+        )}
+      </View>
+
       {/* Streak */}
       <View style={[styles.streakCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
         <View style={[styles.streakBadge, { backgroundColor: C.coral, borderColor: C.outline }]}>
@@ -233,6 +307,58 @@ const makeStyles = (C: Palette) =>
     claimText: {
       fontFamily: FONT.extrabold,
       fontSize: 15,
+    },
+    evolutionCard: {
+      borderWidth: 2,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md,
+      marginTop: SPACING.md,
+      gap: 8,
+    },
+    evolutionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 7,
+    },
+    evolutionTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 14,
+      flex: 1,
+    },
+    evolutionStage: {
+      fontFamily: FONT.bold,
+      fontSize: 11.5,
+    },
+    growthTrack: {
+      height: 12,
+      borderRadius: 999,
+      borderWidth: 1.5,
+      overflow: 'hidden',
+    },
+    growthFill: {
+      height: '100%',
+      borderRadius: 999,
+    },
+    evolutionMeta: {
+      fontFamily: FONT.semibold,
+      fontSize: 11.5,
+    },
+    evolutionMax: {
+      fontFamily: FONT.bold,
+      fontSize: 12.5,
+    },
+    evolveButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      borderWidth: 2.5,
+      borderRadius: RADIUS.md,
+      minHeight: 46,
+    },
+    evolveText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 13.5,
     },
     streakCard: {
       flexDirection: 'row',

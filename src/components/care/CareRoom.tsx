@@ -35,6 +35,7 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
+  withSequence,
   withTiming,
 } from 'react-native-reanimated';
 
@@ -430,6 +431,19 @@ export function CareRoom() {
   }, [sleeping, dim]);
   const dimStyle = useAnimatedStyle(() => ({ opacity: dim.value * 0.45 }));
 
+  // --- Evolution celebration: white flash + sparkles (reduced motion: instant)
+  const flash = useSharedValue(0);
+  const onEvolved = useCallback(() => {
+    stageRef.current?.cheer(); // happy + sparkle burst in the room
+    if (reducedMotion) return;
+    // eslint-disable-next-line react-hooks/immutability -- shared value write (reanimated API)
+    flash.value = withSequence(
+      withTiming(0.9, { duration: 90, easing: Easing.out(Easing.quad), reduceMotion: ReduceMotion.System }),
+      withTiming(0, { duration: 480, easing: Easing.out(Easing.quad), reduceMotion: ReduceMotion.System }),
+    );
+  }, [flash, reducedMotion]);
+  const flashStyle = useAnimatedStyle(() => ({ opacity: flash.value }));
+
   // --- Dock actions ----------------------------------------------------------
   const onDockPress = useCallback(
     (action: DockAction) => {
@@ -607,6 +621,9 @@ export function CareRoom() {
       {/* Sleep dim (lights off) */}
       <Animated.View pointerEvents="none" style={[styles.dim, dimStyle, { backgroundColor: C.silhouette }]} />
 
+      {/* Evolution flash */}
+      <Animated.View pointerEvents="none" style={[styles.dim, flashStyle, { backgroundColor: C.surface }]} />
+
       {/* Food drag ghost */}
       {ghost ? (
         <View
@@ -638,7 +655,7 @@ export function CareRoom() {
         onFoodDragMove={onFoodDragMove}
         onFoodDragEnd={onFoodDragEnd}
       />
-      <RoutineSheet visible={routineOpen} onClose={() => setRoutineOpen(false)} />
+      <RoutineSheet visible={routineOpen} onClose={() => setRoutineOpen(false)} onEvolved={onEvolved} />
       <CollectionSheet visible={collectionOpen} onClose={() => setCollectionOpen(false)} />
       <ProfileSheet visible={profileOpen} onClose={() => setProfileOpen(false)} />
     </View>
