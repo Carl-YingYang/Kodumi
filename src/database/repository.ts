@@ -227,82 +227,103 @@ async function addXpInner(db: SQLiteDatabase, xp: number): Promise<void> {
   );
 }
 
-/**
- * Records a correctly answered question for a course. XP of 0 is allowed
- * (replays of already-mastered questions) - the question is still marked but
- * never farmed for extra XP.
- */
-export async function recordQuestionResult(
-  courseId: string,
-  questionId: string,
-  lessonId: string,
-  xp: number,
-): Promise<void> {
-  const db = getDb();
-  await db.withTransactionAsync(async () => {
-    await db.runAsync(
-      "INSERT OR IGNORE INTO completed_questions (question_id, lesson_id, course_id) VALUES (?, ?, ?)",
-      [questionId, lessonId, courseId],
-    );
-    if (xp > 0) {
-      await addXpInner(db, xp);
-      await addCourseXpInner(db, courseId, xp);
-    }
-  });
+/** One correctly-answered question of a session, bulk-recorded at completion. */
+export interface CompletedQuestionEntry {
+  questionId: string;
+  lessonId: string;
+  /** XP this question would award (granted only when its row is newly inserted). */
+  xp: number;
 }
 
-/** Grants a one-time bonus (lesson/module/exam completion). Returns true if newly granted. */
+/** Session-level stats stored on the completed_lessons row. */
+export interface CompletedLessonStats {
+  /** Session total question XP (stored informationally on completed_lessons). */
+  xpEarned: number;
+  correctCount: number;
+  totalQuestions: number;
+}
+
+export interface CompleteLessonRecordsResult {
+  /** True when THIS call performed the first completion of the lesson. */
+  isNewLesson: boolean;
+  /** XP of the completed_questions rows actually inserted (0 on replay). */
+  xpAwarded: number;
+}
+
+/**
+ * THE completion-time write. Runs ONCE when a lesson reaches the completion
+ * rule (lessonEngine.isLessonComplete): inside ONE transaction it
+ *   1. bulk-inserts every correctly-answered question (INSERT OR IGNORE -
+ *      rows from earlier completions are skipped, so replayed sessions can
+ *      never re-award their XP), crediting course-scoped XP per new row,
+ *   2. marks the lesson complete with an atomic INSERT ... ON CONFLICT DO
+ *      NOTHING (`changes > 0` identifies the first completion - no
+ *      check-then-insert window), and
+ *   3. bumps daily_progress.lessons_done only on that first completion.
+ * The caller (finishLesson) banks the returned xpAwarded via addXp once.
+ */
+export async function completeLessonRecords(
+  courseId: string,
+  lessonId: string,
+  moduleId: string,
+  entries: CompletedQuestionEntry[],
+  stats: CompletedLessonStats,
+): Promise<CompleteLessonRecordsResult> {
+  const db = getDb();
+  let isNewLesson = false;
+  let xpAwarded = 0;
+  await db.withTransactionAsync(async () => {
+    for (const entry of entries) {
+      const inserted = await db.runAsync(
+        "INSERT OR IGNORE INTO completed_questions (question_id, lesson_id, course_id) VALUES (?, ?, ?)",
+        [entry.questionId, entry.lessonId, courseId],
+      );
+      if (inserted.changes > 0) {
+        xpAwarded += entry.xp;
+        await addCourseXpInner(db, courseId, entry.xp);
+      }
+    }
+    // Course-scoped: custom courses from different Game Masters can reuse
+    // ids like "lesson-1" - completion is tracked per course.
+    const lessonRow = await db.runAsync(
+      `INSERT INTO completed_lessons
+         (lesson_id, module_id, course_id, xp_earned, correct_count, total_questions)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(course_id, lesson_id) DO NOTHING`,
+      [lessonId, moduleId, courseId, stats.xpEarned, stats.correctCount, stats.totalQuestions],
+    );
+    isNewLesson = lessonRow.changes > 0;
+    if (isNewLesson) {
+      // Upsert so the very first completion of a day counts even when the
+      // daily_progress row does not exist yet (XP is banked right after).
+      await db.runAsync(
+        `INSERT INTO daily_progress (date, xp, lessons_done) VALUES (?, 0, 1)
+         ON CONFLICT(date) DO UPDATE SET lessons_done = lessons_done + 1`,
+        [localDateStr()],
+      );
+    }
+  });
+  return { isNewLesson, xpAwarded };
+}
+
+/**
+ * Grants a one-time bonus (lesson/module/exam completion). Returns true if
+ * newly granted. Single atomic statement: the granted_bonuses primary key
+ * makes INSERT OR IGNORE + `changes` race-free (a concurrent/double call can
+ * never double-grant).
+ */
 export async function grantBonusOnce(bonusId: string): Promise<boolean> {
   const db = getDb();
-  const existing = await db.getFirstAsync<{ bonus_id: string }>(
-    "SELECT bonus_id FROM granted_bonuses WHERE bonus_id = ?",
-    [bonusId],
-  );
-  if (existing) return false;
-  await db.runAsync(
+  const result = await db.runAsync(
     "INSERT OR IGNORE INTO granted_bonuses (bonus_id) VALUES (?)",
     [bonusId],
   );
-  return true;
+  return result.changes > 0;
 }
 
 // ---------------------------------------------------------------------------
 // Lessons
 // ---------------------------------------------------------------------------
-
-/** Marks a lesson complete. Returns true on the first completion only. */
-export async function markLessonCompleted(
-  courseId: string,
-  lessonId: string,
-  moduleId: string,
-  xpEarned: number,
-  correctCount: number,
-  totalQuestions: number,
-): Promise<boolean> {
-  const db = getDb();
-  let isNew = false;
-  await db.withTransactionAsync(async () => {
-    // Course-scoped: custom courses from different Game Masters can reuse
-    // ids like "lesson-1" - completion is tracked per course.
-    const existing = await db.getFirstAsync<{ lesson_id: string }>(
-      "SELECT lesson_id FROM completed_lessons WHERE lesson_id = ? AND course_id = ?",
-      [lessonId, courseId],
-    );
-    if (existing) return;
-    isNew = true;
-    await db.runAsync(
-      `INSERT INTO completed_lessons
-         (lesson_id, module_id, course_id, xp_earned, correct_count, total_questions)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [lessonId, moduleId, courseId, xpEarned, correctCount, totalQuestions],
-    );
-    await db.runAsync(
-      "UPDATE daily_progress SET lessons_done = lessons_done + 1 WHERE date = ?",
-      [localDateStr()],
-    );
-  });
-  return isNew;
-}
 
 async function addCourseXpInner(
   db: SQLiteDatabase,

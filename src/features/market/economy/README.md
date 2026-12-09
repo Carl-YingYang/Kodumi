@@ -3,11 +3,12 @@
 Inkbits are Kodumi's in-app currency: the squid mascot's ink + coding bits.
 This document is the design source of truth; the implementation lives in
 `economy/constants.ts`, `economy/rewards.ts` and `economy/trade.ts` (pure
-constants/functions, no UI wiring to lessons yet). Companion power budgets,
+constants/functions; lesson completion is wired in the lesson screen).
+Companion power budgets,
 per-companion perks and the global caps live in
 `src/features/companions/power.ts` (validated at dev time).
 
-## Earning (designed, implemented as `calculateLessonReward(...)`, NOT wired)
+## Earning (implemented as `calculateLessonReward(...)`, wired at lesson completion)
 
 | Event | Reward |
 | --- | --- |
@@ -17,6 +18,13 @@ per-companion perks and the global caps live in
 | Unit/module completed | +50 and a Wooden Chest |
 | Course completed | +200 and a Silver Chest |
 | Equipped companion perk | +2%..+25% Ink (rank budgets), capped, ONE companion at a time |
+
+Wiring: the lesson screen calls `calculateLessonReward` after a FIRST completion
+(`finishLesson` returns `isNewLesson`) and credits the breakdown total via the
+market store's `earn()`. **Replays earn no Inkbits** - they award no XP by the
+anti-farm rule, so the earning event is the first completion only (reduced
+replay rule). Chests from unit/course bonuses are informational in the
+breakdown (no chest-granting inventory exists yet).
 
 The perk applies to the base reward only. Only the ONE equipped companion's
 perk counts - perks never stack, and perks NEVER apply in Games/Duels scoring
@@ -128,5 +136,6 @@ integrating real gating with the Courses tab is a follow-up.
 Everything in `src/features/market/mock/` is PROTOTYPE DATA to be replaced by
 a backend later. Wallet, inventory and purchases persist locally per account
 scope (signed-in user id or `guest`) in the separate `market_state` table; no
-backend, no real-money purchases, no player-to-player trading yet. Perk
-effects are computed by pure functions but NOT wired into lesson completion.
+backend, no real-money purchases, no player-to-player trading yet. The ONE
+equipped companion's Inkbits perk IS wired into lesson completion (via
+`calculateLessonReward`); the other perk effects remain descriptive.

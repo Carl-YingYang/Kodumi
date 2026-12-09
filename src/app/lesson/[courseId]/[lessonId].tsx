@@ -30,6 +30,7 @@ import {
   createLessonSession,
   fixAsSessionState,
   fixSessionKey,
+  isLessonComplete,
   lessonLoopKey,
   lessonSessionKey,
   orderedQuestions,
@@ -37,6 +38,8 @@ import {
   submitLessonAnswer,
 } from '@/features/learning/lessonEngine';
 import { checkAnswer } from '@/features/learning/answerValidation';
+import { calculateLessonReward } from '@/features/market/economy/rewards';
+import { useMarketStore } from '@/features/market/marketStore';
 import {
   getModule,
   getModuleLessons,
@@ -102,10 +105,21 @@ interface LessonFinishData {
   courseCompleted: boolean;
 }
 
+/** Learn-phase stats the completion sequence needs once the retry queue clears. */
+interface LoopLearnStats {
+  submitted: number;
+  firstCorrect: number;
+  wrongQuestionIds: string[];
+  xpEarned: number;
+}
+
 /**
  * Persisted while the mistake-fix loop is running (resume support). It exists
  * only between the end of the learn phase and the first fully-correct fix
  * pass, so a resumed session can never land on results with mistakes left.
+ *
+ * NOTHING is committed while this payload exists: completion (XP, bonuses,
+ * Inkbits, unlocks) happens only when the loop fully clears.
  */
 interface LessonLoopPayload {
   /** 1 = first fix pass after the learn phase, 2 = second round, ... */
@@ -114,7 +128,24 @@ interface LessonLoopPayload {
   pendingIds: string[];
   /** Outcome of the previous pass (null right after the learn phase). */
   lastPass: { correct: number; total: number } | null;
-  finished: LessonFinishData;
+  /**
+   * Completion summary. Null until the loop fully clears. Legacy payloads
+   * from before the phase-4 completion rules carry a summary because the old
+   * flow committed at the end of the learn phase - those stay valid
+   * (forward-only: their completion was already granted and re-running the
+   * idempotent completion sequence is a no-op for them).
+   */
+  finished: LessonFinishData | null;
+  /** Additive: the lesson attempt row covering the whole lesson incl. fix rounds. */
+  attemptId?: number | null;
+  /** Additive: learn-phase stats used to finalize the attempt at completion. */
+  learn?: LoopLearnStats | null;
+  /**
+   * Additive: fix results accumulated across ALL rounds (questionId -> fixed?).
+   * Each pass's own session only holds its round's results, so the completion
+   * gate needs this cumulative map to see every question as correct.
+   */
+  fixedResults?: Record<string, boolean> | null;
 }
 
 const FIX_INTRO_COPY = {
@@ -137,6 +168,17 @@ function learnerAnswerSummary(question: Question, payload: SubmissionPayload): s
     default:
       return null;
   }
+}
+
+/** Learn-phase stats derived from a restored session (fallback at completion). */
+function learnStatsOf(s: LessonSessionState, qs: Question[]): LoopLearnStats {
+  const stats = sessionStats(s, qs);
+  return {
+    submitted: stats.submitted,
+    firstCorrect: stats.firstCorrect,
+    wrongQuestionIds: stats.wrongQuestionIds,
+    xpEarned: s.xpEarned,
+  };
 }
 
 export default function LessonScreen() {
@@ -175,7 +217,15 @@ export default function LessonScreen() {
   const [lastFixPass, setLastFixPass] = useState<{ correct: number; total: number } | null>(null);
   const [leaveDialog, setLeaveDialog] = useState(false);
   const [attemptId, setAttemptId] = useState<number | null>(null);
+  /** Learn-phase stats kept while the fix loop runs (needed at completion). */
+  const [loopLearn, setLoopLearn] = useState<LoopLearnStats | null>(null);
+  /** Fix results accumulated across ALL loop rounds (drives the completion gate). */
+  const [fixedResults, setFixedResults] = useState<Record<string, boolean>>({});
   const [resuming, setResuming] = useState(false);
+
+  // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
+  // the economy spec in features/market/economy/README.md.
+  const { actions: marketActions } = useMarketStore();
 
   // Double-tap guards: continue/fix-continue trigger async persistence and
   // phase transitions; a second tap while one is in flight must be ignored.
@@ -192,11 +242,13 @@ export default function LessonScreen() {
     }
   }, [result, fixResult]);
 
-  // Leaving mid-loop asks for confirmation (header back + hardware back).
+  // Leaving mid-lesson (learn or fix) asks for confirmation (header back +
+  // hardware back). XP is completion-banked now, so a silent leave would
+  // forfeit every answer of the attempt - the dialog makes that explicit.
   // While the dialog itself is open the listener is released so the modal's
   // own back handling (cancel) works.
   useEffect(() => {
-    if ((phase !== 'fix' && phase !== 'fixIntro') || leaveDialog) return;
+    if ((phase !== 'learn' && phase !== 'fix' && phase !== 'fixIntro') || leaveDialog) return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setLeaveDialog(true);
       return true;
@@ -241,17 +293,27 @@ export default function LessonScreen() {
       const loopKey = lessonLoopKey(course.id, lesson.id);
 
       // Mid-loop resume: the loop payload exists only while mistakes remain,
-      // so a resumed session can never land directly on results.
+      // so a resumed session can never land directly on results. The attempt
+      // row is restored from the payload (additive field) so ONE attempt row
+      // covers the whole lesson incl. fix rounds; legacy payloads without it
+      // fall back to starting a fresh attempt row.
       const loop = await getActiveSession<LessonLoopPayload>(loopKey);
-      if (loop && Array.isArray(loop.pendingIds) && loop.pendingIds.length > 0 && loop.finished) {
+      if (
+        loop &&
+        Array.isArray(loop.pendingIds) &&
+        loop.pendingIds.length > 0 &&
+        (loop.learn || loop.finished)
+      ) {
         const stored = await getActiveSession<LessonSessionState>(key);
         if (stored) {
           setSession(stored);
           setQuestions(orderedQuestions(lesson, stored));
         }
-        const id = await actions.startLessonAttempt(course.id, lesson.id);
+        const id = loop.attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
         setAttemptId(id);
-        setFinished(loop.finished);
+        setFinished(loop.finished ?? null);
+        setLoopLearn(loop.learn ?? null);
+        setFixedResults(loop.fixedResults ?? {});
         setFixRound(loop.round);
         setLastFixPass(loop.lastPass ?? null);
         const fixKey = fixSessionKey(course.id, lesson.id);
@@ -300,6 +362,9 @@ export default function LessonScreen() {
       activeSecRef.current = 0;
       setFixRound(1);
       setLastFixPass(null);
+      setLoopLearn(null);
+      setFixedResults({});
+      setFinished(null);
       setPhase('learn');
     } finally {
       setResuming(false);
@@ -323,7 +388,12 @@ export default function LessonScreen() {
       if (!session || !currentQuestion || !course || !lesson || result) return;
       const check = submitLessonAnswer(session, currentQuestion, payload, isMastered(currentQuestion.id));
       const awarded = await actions.answerQuestion(course.id, currentQuestion, check.result.correct);
-      const effectiveAward = check.result.correct ? awarded : 0;
+      // The engine's session-scoped first-attempt guard wins for DISPLAY too:
+      // a resumed session can re-present an already-recorded question, and its
+      // outcome is never rewritten - so the footer must not advertise an award
+      // the completion sequence will not pay (cross-session anti-farm stays
+      // handled by the read-only answerQuestion check).
+      const effectiveAward = check.result.correct && check.xpAwarded > 0 ? awarded : 0;
       setLastAward(effectiveAward);
       setResult(check.result);
       if (check.result.correct) {
@@ -336,6 +406,105 @@ export default function LessonScreen() {
       setSession(check.nextSession);
     },
     [session, currentQuestion, course, lesson, result, isMastered, actions, playSfx]
+  );
+
+  /**
+   * THE completion sequence. Runs ONCE, only when the completion rule
+   * (lessonEngine.isLessonComplete) is satisfied: the learn pass had zero
+   * wrong answers, or the fix loop just fully cleared. Idempotent end-to-end:
+   * completeLessonRecords is INSERT OR IGNORE / ON CONFLICT DO NOTHING, the
+   * bonuses are ledger-guarded, and the callers' busyRef keeps double-taps
+   * out. Quitting before this point commits NOTHING.
+   */
+  const runCompletionSequence = useCallback(
+    async (args: { learn: LoopLearnStats; attempt: number | null; sfx: 'lesson_complete' | 'celebrate' }) => {
+      if (!course || !lesson) return;
+      const durationSec = activeSeconds();
+      const learn = args.learn;
+
+      // 1. Attempt finalize: ONE row covers the whole lesson incl. fix rounds.
+      const attempt = args.attempt ?? (await actions.startLessonAttempt(course.id, lesson.id));
+      await actions.completeLessonAttempt(attempt, {
+        durationSec,
+        submitted: learn.submitted,
+        firstCorrect: learn.firstCorrect,
+        total: questions.length,
+        accuracy: learn.submitted === 0 ? 0 : Math.round((learn.firstCorrect / learn.submitted) * 100),
+        xpEarned: learn.xpEarned,
+        mistakes: learn.wrongQuestionIds.map((id) => ({ questionId: id })),
+      });
+
+      // 2. Completion: bulk-record the session's correctly-answered questions
+      //    + mark the lesson (one transaction), bank question XP once, apply
+      //    the one-time bonuses, achievements and companion unlocks.
+      //    Rows are recorded for EVERY question that is correct at completion
+      //    (learn first-attempts AND fix-pass corrections), so replays can
+      //    never re-award anything; only learn-phase first attempts carry XP
+      //    ("Second chance - no XP"), so xpAwarded == session.xpEarned.
+      const entries = questions
+        .filter((q) => session?.outcomes[q.id]?.correct === true || fixedResults[q.id] === true)
+        .map((q) => ({
+          questionId: q.id,
+          lessonId: q.lessonId,
+          xp: session?.outcomes[q.id]?.correct === true ? q.xp : 0,
+        }));
+      const summary = await actions.finishLesson(course, lesson, {
+        xpFromQuestions: learn.xpEarned,
+        entries,
+        durationSec,
+        submitted: learn.submitted,
+        firstCorrect: learn.firstCorrect,
+        mistakes: learn.wrongQuestionIds.map((id) => ({ questionId: id })),
+      });
+
+      // 3. Inkbits earn (economy/README.md wiring): first completion only.
+      //    Replays award no XP by the anti-farm rule, so they earn no Ink.
+      if (summary.isNewLesson) {
+        const reward = calculateLessonReward({
+          lessonXp: summary.questionXp,
+          streakDays: summary.streakDays,
+          firstTryPerfect: learn.submitted > 0 && learn.firstCorrect === learn.submitted,
+          equippedCompanionId: state?.selectedCompanion ?? null,
+          unitJustCompleted: summary.moduleJustCompleted,
+          courseJustCompleted: summary.courseCompleted,
+        });
+        marketActions.earn(reward.total);
+      }
+
+      // 4. Course time banked once, at completion.
+      await actions.addTime(course.id, durationSec);
+
+      // 5. The lesson is done: clear every resume key.
+      await clearActiveSession(lessonSessionKey(course.id, lesson.id));
+      await clearActiveSession(fixSessionKey(course.id, lesson.id));
+      await clearActiveSession(lessonLoopKey(course.id, lesson.id));
+
+      // 6. Results screen (unchanged).
+      const finishData: LessonFinishData = {
+        xpFromQuestions: learn.xpEarned,
+        durationSec,
+        submitted: learn.submitted,
+        firstCorrect: learn.firstCorrect,
+        wrongQuestionIds: learn.wrongQuestionIds,
+        questionXp: summary.questionXp,
+        lessonBonus: summary.lessonBonus,
+        moduleBonus: summary.moduleBonus,
+        totalAwarded: summary.totalAwarded,
+        newAchievements: summary.newAchievements.map((a) => ({
+          id: a.id,
+          title: a.title,
+          requirement: a.requirement,
+          icon: a.icon,
+        })),
+        newCompanions: summary.newCompanions,
+        courseCompleted: summary.courseCompleted,
+      };
+      setFinished(finishData);
+      playSfx(args.sfx);
+      setPhase('results');
+      setBurst((b) => b + 1);
+    },
+    [course, lesson, questions, session, fixedResults, state, actions, activeSeconds, playSfx, marketActions]
   );
 
   const handleContinue = useCallback(async () => {
@@ -353,59 +522,33 @@ export default function LessonScreen() {
         await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
         return;
       }
-      // Finish the learn phase.
+      // Learn phase ends here. THE completion rule: the learn pass with zero
+      // wrong answers IS the completion; with mistakes nothing is committed.
       const stats = sessionStats(session, questions);
-      const durationSec = activeSeconds();
-      const attempt = attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
-      await actions.completeLessonAttempt(attempt, {
-        durationSec,
-        submitted: stats.submitted,
-        firstCorrect: stats.firstCorrect,
-        total: questions.length,
-        accuracy: stats.accuracy,
-        xpEarned: session.xpEarned,
-        mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
-      });
-      await actions.addTime(course.id, durationSec);
-      const summary = await actions.finishLesson(course, lesson, {
-        xpFromQuestions: session.xpEarned,
-        durationSec,
-        submitted: stats.submitted,
-        firstCorrect: stats.firstCorrect,
-        mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
-      });
-      const finishData: LessonFinishData = {
-        xpFromQuestions: session.xpEarned,
-        durationSec,
+      const learn: LoopLearnStats = {
         submitted: stats.submitted,
         firstCorrect: stats.firstCorrect,
         wrongQuestionIds: stats.wrongQuestionIds,
-        questionXp: summary.questionXp,
-        lessonBonus: summary.lessonBonus,
-        moduleBonus: summary.moduleBonus,
-        totalAwarded: summary.totalAwarded,
-        newAchievements: summary.newAchievements.map((a) => ({
-          id: a.id,
-          title: a.title,
-          requirement: a.requirement,
-          icon: a.icon,
-        })),
-        newCompanions: summary.newCompanions,
-        courseCompleted: summary.courseCompleted,
+        xpEarned: session.xpEarned,
       };
-      if (stats.wrongQuestionIds.length > 0) {
-        // Mistakes remain: enter the fix loop instead of the results screen.
-        // The lesson completion summary rides along (persisted) so the results
-        // screen can be rendered once every pass is fully correct.
+      if (!isLessonComplete(questions, session.outcomes)) {
+        // Mistakes remain: NO completion, NO XP, NO bonuses, NO Inkbits, NO
+        // unlocks - the attempt row also stays open. Save the fix session +
+        // loop payload (stats ride along for the completion later) and enter
+        // the fix intro exactly as before.
         const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
         await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
         await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
           round: 1,
           pendingIds: stats.wrongQuestionIds,
           lastPass: null,
-          finished: finishData,
+          finished: null,
+          attemptId: attemptId ?? null,
+          learn,
+          fixedResults: {},
         });
-        setFinished(finishData);
+        setLoopLearn(learn);
+        setFixedResults({});
         setFixSession(fix);
         setFixRound(1);
         setLastFixPass(null);
@@ -413,18 +556,13 @@ export default function LessonScreen() {
         setPhase('fixIntro');
         return;
       }
-      await clearActiveSession(lessonSessionKey(course.id, lesson.id));
-      await clearActiveSession(fixSessionKey(course.id, lesson.id));
-      await clearActiveSession(lessonLoopKey(course.id, lesson.id));
-      setFinished(finishData);
-      playSfx('lesson_complete');
-      setPhase('results');
-      setBurst((b) => b + 1);
+      // Zero wrongs: this IS completion.
+      await runCompletionSequence({ learn, attempt: attemptId, sfx: 'lesson_complete' });
     } finally {
       busyRef.current = false;
       setContinueBusy(false);
     }
-  }, [session, course, lesson, questions, attemptId, actions, activeSeconds, playSfx]);
+  }, [session, course, lesson, questions, attemptId, playSfx, runCompletionSequence]);
 
   // ------------------------------------------------------------------ fix loop
   /** Continue from the loop interstitial into the pending fix pass. */
@@ -455,7 +593,7 @@ export default function LessonScreen() {
   );
 
   const handleFixContinue = useCallback(async () => {
-    if (!fixSession || !course || !lesson || !finished) return;
+    if (!fixSession || !course || !lesson) return;
     if (busyRef.current) return;
     busyRef.current = true;
     setContinueBusy(true);
@@ -468,24 +606,45 @@ export default function LessonScreen() {
         await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
         return;
       }
-      // The pass is complete. All correct ends the loop; otherwise loop again
-      // with a new fix session holding exactly the still-wrong questions.
+      // The pass is complete. Accumulate this pass's fix results across ALL
+      // rounds, merge them into the learn outcomes and apply THE completion
+      // rule: the loop ends only when EVERY question of the lesson (learn
+      // pass + full retry queue) is correct.
       const corrected = Object.values(fixSession.results).filter(Boolean).length;
-      const passWrongIds = fixSession.questionIds.filter((id) => !fixSession.results[id]);
-      if (passWrongIds.length > 0) {
+      const cumulative: Record<string, boolean> = { ...fixedResults, ...fixSession.results };
+      const mergedOutcomes: LessonSessionState['outcomes'] = { ...(session?.outcomes ?? {}) };
+      for (const q of questions) {
+        if (cumulative[q.id] === true) {
+          mergedOutcomes[q.id] = {
+            correct: true,
+            payload: fixSession.payloads?.[q.id] ?? mergedOutcomes[q.id]?.payload ?? {},
+          };
+        }
+      }
+      if (!isLessonComplete(questions, mergedOutcomes)) {
+        // Still-wrong (or unsubmitted) ids remain: re-queue exactly those,
+        // still without committing anything.
+        const stillWrongIds = questions
+          .filter((q) => mergedOutcomes[q.id]?.correct !== true)
+          .map((q) => q.id);
+        if (stillWrongIds.length === 0) return; // defensive: nothing to fix, nothing to commit
         // Payloads carry over so the results review can show every fixed
         // question's final answer, not just the last round's.
         const nextFix: FixSessionState = {
-          ...createFixSession(course, lesson, passWrongIds),
+          ...createFixSession(course, lesson, stillWrongIds),
           payloads: { ...fixSession.payloads },
         };
         await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
         await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
           round: fixRound + 1,
-          pendingIds: passWrongIds,
+          pendingIds: stillWrongIds,
           lastPass: { correct: corrected, total: fixSession.questionIds.length },
           finished,
+          attemptId: attemptId ?? null,
+          learn: loopLearn,
+          fixedResults: cumulative,
         });
+        setFixedResults(cumulative);
         setFixSession(nextFix);
         setFixRound((r) => r + 1);
         setLastFixPass({ correct: corrected, total: fixSession.questionIds.length });
@@ -493,22 +652,31 @@ export default function LessonScreen() {
         setPhase('fixIntro');
         return;
       }
-      // Loop complete: every mistake has been fixed. Record the total once
-      // (matching the previous single-pass behavior) and show the results.
+      // Loop complete: every mistake has been fixed - completion time at last.
+      // Legacy payloads (committed under the old rules) and lost learn stats
+      // fall back to the persisted summary / restored session; the idempotent
+      // completion sequence makes any of these safe.
+      const learn =
+        loopLearn ??
+        (finished
+          ? {
+              submitted: finished.submitted,
+              firstCorrect: finished.firstCorrect,
+              wrongQuestionIds: finished.wrongQuestionIds,
+              xpEarned: finished.xpFromQuestions,
+            }
+          : session
+            ? learnStatsOf(session, questions)
+            : { submitted: 0, firstCorrect: 0, wrongQuestionIds: [], xpEarned: 0 });
       if (attemptId) {
-        await actions.recordCorrection(attemptId, finished.wrongQuestionIds.length);
+        await actions.recordCorrection(attemptId, learn.wrongQuestionIds.length);
       }
-      await clearActiveSession(fixSessionKey(course.id, lesson.id));
-      await clearActiveSession(lessonLoopKey(course.id, lesson.id));
-      await clearActiveSession(lessonSessionKey(course.id, lesson.id));
-      playSfx('celebrate');
-      setPhase('results');
-      setBurst((b) => b + 1);
+      await runCompletionSequence({ learn, attempt: attemptId, sfx: 'celebrate' });
     } finally {
       busyRef.current = false;
       setContinueBusy(false);
     }
-  }, [fixSession, course, lesson, finished, fixRound, attemptId, actions, playSfx]);
+  }, [fixSession, course, lesson, questions, session, finished, loopLearn, fixedResults, fixRound, attemptId, actions, playSfx, runCompletionSequence]);
 
   // ------------------------------------------------------------------ guards
   if (!state) return null;
@@ -777,7 +945,7 @@ export default function LessonScreen() {
   }
 
   // ------------------------------------------------------------------ fix loop interstitial
-  if (phase === 'fixIntro' && fixSession && finished) {
+  if (phase === 'fixIntro' && fixSession) {
     const repeat = fixRound > 1;
     return (
       <View style={styles.root}>
@@ -941,7 +1109,7 @@ export default function LessonScreen() {
       {/* Quiz header */}
       <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
         <Pressable
-          onPress={() => router.back()}
+          onPress={() => setLeaveDialog(true)}
           accessibilityRole="button"
           accessibilityLabel="Leave lesson"
           hitSlop={12}
@@ -959,7 +1127,9 @@ export default function LessonScreen() {
             color={C.success}
           />
         </View>
-        <Chip label={`+${session.xpEarned} XP`} icon="flash" bg={C.yellow} />
+        {/* XP is banked at completion now, so the header shows the lesson's
+            static potential instead of a ticking mid-lesson counter. */}
+        <Chip label={`up to ${totalXpOfLesson} XP`} icon="flash" bg={C.yellow} />
       </View>
 
       <ScrollView
@@ -1012,6 +1182,21 @@ export default function LessonScreen() {
           style={{ paddingBottom: insets.bottom + SPACING.md }}
         />
       ) : null}
+
+      {/* Leaving mid-learn now confirms: quitting banks NOTHING (XP is
+          completion-time), matching the fix-phase leave dialog. */}
+      <ConfirmDialog
+        visible={leaveDialog}
+        title="Leave this lesson?"
+        message="Your answers in this lesson won't count yet. Nothing is committed until you finish - your session is saved and you can resume anytime."
+        confirmLabel="Leave lesson"
+        cancelLabel="Keep learning"
+        onConfirm={() => {
+          setLeaveDialog(false);
+          router.back();
+        }}
+        onCancel={() => setLeaveDialog(false)}
+      />
     </View>
   );
 }

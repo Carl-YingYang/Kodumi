@@ -136,6 +136,25 @@ export function submitLessonAnswer(
   return { result, xpAwarded, alreadyMastered: isQuestionMastered, nextSession };
 }
 
+/**
+ * THE lesson completion rule: a lesson is complete if and only if EVERY
+ * question in the session has a first-attempt outcome with correct === true
+ * (the learn pass with zero wrongs, or any pass after the full retry queue
+ * has been cleared). Quitting mid-lesson or mid-retry never satisfies this
+ * predicate, so nothing may be committed in that case.
+ *
+ * This predicate only decides the completion moment of the CURRENT session.
+ * Whether a lesson was ever completed (progress-level persistence) is
+ * tracked separately by `courseRegistry.isLessonCompleted` from the
+ * `completed_lessons` table.
+ */
+export type SessionOutcomes = LessonSessionState['outcomes'];
+
+export function isLessonComplete(questions: Question[], outcomes: SessionOutcomes): boolean {
+  if (questions.length === 0) return false;
+  return questions.every((q) => outcomes[q.id]?.correct === true);
+}
+
 /** First-attempt statistics for the results screen. */
 export function sessionStats(session: LessonSessionState, questions: Question[]): {
   submitted: number;

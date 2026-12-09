@@ -41,7 +41,7 @@ export const DUPLICATE_REFUND_RATE = 0.3;
 /** Market tax on player-to-player sales: seller receives 90%, tax is destroyed. */
 export const MARKET_TAX_RATE = 0.1;
 
-// --- Earning rules (NOT wired into lessons yet; see economy/README.md) -----
+// --- Earning rules (wired at lesson completion; see economy/README.md) -----
 
 /** Bonus for a first-try perfect lesson. */
 export const LESSON_PERFECT_BONUS = 5;

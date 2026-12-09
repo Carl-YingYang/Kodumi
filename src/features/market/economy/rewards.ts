@@ -1,7 +1,8 @@
 /**
  * Earning side of the Inkbits economy, implemented as pure functions.
- * NOT wired into lesson completion yet - integrating with the lesson engine
- * is a documented follow-up (see economy/README.md).
+ * Wired at lesson completion: the lesson screen calls this after a FIRST
+ * completion and credits the breakdown total via the market store's earn()
+ * (see economy/README.md for the spec and the replay rule).
  */
 import {
   COURSE_COMPLETED_BONUS,

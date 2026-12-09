@@ -12,13 +12,12 @@ import {
   addCourseTime,
   addXp,
   clearActiveSession,
+  completeLessonRecords,
   finishExamAttempt,
   finishLessonAttempt,
   grantBonusOnce,
   loadState,
-  markLessonCompleted,
   recordCorrectionOutcome,
-  recordQuestionResult,
   recordTestOut,
   resetAllProgress,
   saveTutorialDone,
@@ -27,6 +26,7 @@ import {
   setSelectedCompanion,
   startLessonAttempt,
   unlockAchievements,
+  type CompletedQuestionEntry,
 } from '@/database/repository';
 import { ensureDbAsync, resetDb } from '@/database/database';
 import { checkAchievements } from '@/features/gamification/achievements';
@@ -57,14 +57,24 @@ import {
 } from '@/types';
 
 interface AppActions {
-  /** Records one first-attempt answer. Returns the XP actually awarded (0 for replays/wrong). */
+  /**
+   * Read-only anti-farm decision for one first-attempt answer: returns the XP
+   * the question WOULD award (0 for replays of already-completed questions).
+   * Performs NO writes - question XP is banked once at lesson completion.
+   */
   answerQuestion(courseId: string, question: Question, correct: boolean): Promise<number>;
-  /** Commits lesson completion, bonuses, achievements and companion unlocks. */
+  /**
+   * Commits lesson completion in one idempotent sequence: bulk-records every
+   * correctly-answered question + marks the lesson (atomic), banks question
+   * XP once, applies ledger-guarded bonuses, achievements and companion
+   * unlocks. Replays re-record nothing and award 0 XP.
+   */
   finishLesson(
     course: Course,
     lesson: Lesson,
     data: {
       xpFromQuestions: number;
+      entries: CompletedQuestionEntry[];
       durationSec: number;
       submitted: number;
       firstCorrect: number;
@@ -117,6 +127,12 @@ export interface LessonFinishSummary {
   lessonBonus: number;
   moduleBonus: number;
   totalAwarded: number;
+  /** True when THIS call performed the first completion of the lesson (replay gate for rewards). */
+  isNewLesson: boolean;
+  /** True when this completion finished the whole module for the first time. */
+  moduleJustCompleted: boolean;
+  /** Daily streak right after completion (the streak ticks only at completion). */
+  streakDays: number;
   newAchievements: { id: string; title: string; description: string; requirement: string; icon: string; accent: string }[];
   newCompanions: CompanionId[];
   courseCompleted: boolean;
@@ -176,15 +192,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const answerQuestion = useCallback(
     async (courseId: string, question: Question, correct: boolean): Promise<number> => {
       if (!correct) return 0;
-      // Re-check against fresh persisted data so replays never award XP twice.
+      // Read-only anti-farm decision: re-check against fresh persisted data so
+      // questions completed by an EARLIER lesson completion award 0. No DB
+      // writes happen during the learn phase anymore - rows and XP are banked
+      // once at completion (completeLessonRecords inside finishLesson).
       const fresh = await loadState();
       const already = fresh.courses[courseId]?.completedQuestionIds.includes(question.id) ?? false;
-      const award = already ? 0 : question.xp;
-      await recordQuestionResult(courseId, question.id, question.lessonId, award);
-      await refresh();
-      return award;
+      return already ? 0 : question.xp;
     },
-    [refresh]
+    []
   );
 
   const finishLesson = useCallback<AppActions['finishLesson']>(
@@ -198,15 +214,30 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       }
       const beforeProgress = before.courses[course.id];
 
-      const isNewLesson = await markLessonCompleted(
+      // ONE atomic sequence: bulk-record every correctly-answered question of
+      // the session (INSERT OR IGNORE - rows from earlier completions are
+      // skipped, so replays never re-award) and mark the lesson complete.
+      const record = await completeLessonRecords(
         course.id,
         lesson.id,
         lesson.moduleId,
-        data.xpFromQuestions,
-        data.firstCorrect,
-        data.submitted
+        data.entries,
+        {
+          xpEarned: data.xpFromQuestions,
+          correctCount: data.firstCorrect,
+          totalQuestions: lesson.questions.length,
+        }
       );
 
+      // Question XP is banked ONCE, here at completion (previously it was
+      // granted per answer). Only XP of NEWLY-recorded questions is granted,
+      // so resumed legacy sessions and replays can never double-grant.
+      const questionXp = record.xpAwarded;
+      if (questionXp > 0) {
+        await addXp(questionXp); // also ticks the streak - only at completion
+      }
+
+      const isNewLesson = record.isNewLesson;
       let lessonBonus = 0;
       if (isNewLesson) {
         const granted = await grantBonusOnce(lessonBonusId(course.id, lesson.id));
@@ -234,7 +265,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      const totalAwarded = data.xpFromQuestions + lessonBonus + moduleBonus;
+      const totalAwarded = questionXp + lessonBonus + moduleBonus;
 
       await setLastActive(course.id, lesson.id);
 
@@ -253,7 +284,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
       applyState(after);
       return {
-        questionXp: data.xpFromQuestions,
+        questionXp,
+        isNewLesson,
+        moduleJustCompleted: moduleBonus > 0,
+        streakDays: after.streak,
         lessonBonus,
         moduleBonus,
         totalAwarded,

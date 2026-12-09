@@ -60,14 +60,18 @@ Checklist items (`CodeCheck`) are substring or regular-expression patterns (`reg
 
 The redesign removes the mid-lesson "Try Again" loop. Wrong answers are locked in, acknowledged, and corrected at the end.
 
-### Lesson flow
+### Lesson completion rules
 
-1. Phases: intro -> learn -> results -> fix -> fixResults.
-2. On a wrong answer: no immediate retry. The answer locks, the companion reacts confused, a bottom sheet explains that the mistake is saved for the end, and the learner continues. The mistake is recorded.
-3. After the last question, the results screen reports first-attempt accuracy and lists the mistakes.
-4. The **Fix Mistakes** session loads only the wrongly answered questions as a separate correction session (fresh seed, new shuffles). Correction results are stored separately (`lesson_attempts.corrected`).
-5. The original first-attempt accuracy is never rewritten. Corrections award no XP.
-6. Fix sessions are resumable through the `active_sessions` table like normal lessons.
+**A lesson counts as completed if and only if EVERY question was answered correctly, including the full retry queue** (`lessonEngine.isLessonComplete`; progress-level persistence lives in `courseRegistry.isLessonCompleted`):
+
+1. Phases: intro -> learn -> fixIntro -> fix -> results.
+2. The learn pass ending with **zero wrong answers is the completion**. The completion sequence runs once: the attempt row is finalized (one row covers the whole lesson), all correctly-answered questions are bulk-recorded and question XP is banked, the one-time lesson/module bonuses fire, achievements/companions unlock, course time is added and the Inkbits reward is earned.
+3. The learn pass ending with **wrong answers commits NOTHING** - no completion flag, no XP, no streak, no bonuses, no unlocks, no Inkbits. Only the fix session + loop payload are saved (resume data), and the attempt row stays open until completion.
+4. Each fix pass must clear its still-wrong ids. Fix results accumulate across rounds (`lessonloop:` payload); the loop ends only when `isLessonComplete` holds for every question of the lesson. Then the same completion sequence runs (the perfect flag is false whenever the learn phase had any mistake).
+5. **Quitting mid-learn or mid-fix grants nothing** and never shows the results screen; the session stays resumable. The learn phase now uses the same leave-confirmation dialog as the fix phases ("Your answers in this lesson won't count yet").
+6. Completion is idempotent: replays re-record nothing (`INSERT OR IGNORE` / `ON CONFLICT DO NOTHING`), re-awarded XP is 0, bonuses stay ledger-guarded and replays earn no Inkbits. Old progress is never deleted (forward-only).
+
+Mechanics (unchanged): on a wrong answer there is no immediate retry - the answer locks, the companion reacts confused and the learner continues. The **Fix Mistakes** session loads only the wrongly answered questions as a separate correction session (fresh seed, new shuffles) and is resumable through the `active_sessions` table like normal lessons. The original first-attempt accuracy is never rewritten; corrections are recorded separately (`lesson_attempts.corrected`) and never award XP.
 
 ### Exam flow
 
@@ -80,18 +84,19 @@ All XP bookkeeping is centralized in `src/features/gamification/xp.ts` and the r
 
 | Rule | Detail |
 | ---- | ------ |
-| Question XP | 10 / 12 / 15 / 20 per question (set per question in content). Awarded once per question, only for a **correct first attempt**, and only if the question was not already mastered in an earlier session |
+| Question XP | 10 / 12 / 15 / 20 per question (set per question in content). Decided per first-attempt answer, but **banked once at lesson completion** (quitting mid-lesson leaves no XP) and only for questions not already mastered in an earlier completion |
 | Lesson bonus | One-time 20 XP for the first completion of a lesson (`lesson:<courseId>:<lessonId>`) |
 | Module bonus | One-time 50 XP when every lesson of a module is completed or tested out (`module:<courseId>:<moduleId>`) |
 | Exam pass bonus | One-time bonus for the first passing attempt: 40 XP per module exam, 100 XP for the course exam (`exam:<courseId>:<examId>:pass`) |
-| Fix Mistakes | Never awards XP |
+| Fix Mistakes | Never awards XP (fix-corrected questions are recorded with 0 XP so replays cannot re-award them) |
 | Jump Ahead diagnostics | Never awards XP |
+| Inkbits | Earned at first completion only: base 1 Ink per ~8 lesson XP (min 6, flat 12 without XP data), +5 first-try perfect, +1/streak day (cap 10), +50 unit / +200 course - see `features/market/economy/README.md` |
 | Time | Tracked for awareness, never converted into XP |
 
 ### Anti-farming
 
-- One-time bonuses are granted through the `granted_bonuses` ledger; `grantBonusOnce` returns false if the id already exists, so bonuses can never re-trigger.
-- `answerQuestion` re-checks the **freshly persisted** `completedQuestionIds` before awarding question XP; replays of mastered questions award 0.
+- One-time bonuses are granted through the `granted_bonuses` ledger; `grantBonusOnce` is a single atomic `INSERT OR IGNORE` (reading `changes`), so bonuses can never re-trigger or double-grant.
+- **No DB writes happen during the learn phase anymore.** `answerQuestion` is read-only: it re-checks the freshly persisted `completedQuestionIds` for the per-answer award decision. At completion, `completeLessonRecords` bulk-inserts the correctly-answered questions (`INSERT OR IGNORE`) and marks the lesson (`INSERT ... ON CONFLICT DO NOTHING`) in one transaction; XP is granted once from the newly-inserted rows only, so resumed legacy sessions and replays never double-grant.
 - The lesson engine additionally refuses to record a second outcome for the same question inside one session.
 - Exam retakes never re-award the pass bonus; the bonus key stays in the ledger.
 - XP awarded during a session is computed against the session's stored outcomes, so a resumed session cannot double-award.
