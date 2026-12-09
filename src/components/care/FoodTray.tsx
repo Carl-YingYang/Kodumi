@@ -7,7 +7,7 @@
  * stays available no matter what.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   Easing,
@@ -24,7 +24,7 @@ import { FOODS, FOOD_ORDER } from '@/features/care/careConstants';
 import type { FeedId } from '@/features/care/careTypes';
 
 /** Food icons drawn with Ionicons (no new assets). */
-const FOOD_ICON: Record<FeedId, { icon: keyof typeof Ionicons.glyphMap; bg: keyof Palette }> = {
+export const FOOD_ICON: Record<FeedId, { icon: keyof typeof Ionicons.glyphMap; bg: keyof Palette }> = {
   'rice-ball': { icon: 'ellipse', bg: 'surface' },
   dumpling: { icon: 'ios-pizza' as keyof typeof Ionicons.glyphMap, bg: 'yellow' },
   'spirit-fruit': { icon: 'nutrition', bg: 'lavender' },
@@ -36,6 +36,9 @@ export function FoodTray({
   onClose,
   onFeed,
   busy,
+  onFoodDragStart,
+  onFoodDragMove,
+  onFoodDragEnd,
 }: {
   visible: boolean;
   balance: number;
@@ -43,6 +46,11 @@ export function FoodTray({
   onFeed: (foodId: FeedId) => void;
   /** True while a feed animation plays (input locked). */
   busy: boolean;
+  /** Drag-to-mouth: the room renders the ghost and resolves the drop. The
+   *  tap-to-feed fallback below stays fully available (accessibility first). */
+  onFoodDragStart?: (foodId: FeedId, e: GestureResponderEvent) => void;
+  onFoodDragMove?: (e: GestureResponderEvent) => void;
+  onFoodDragEnd?: (foodId: FeedId, e: GestureResponderEvent) => void;
 }) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -96,18 +104,17 @@ export function FoodTray({
             const affordable = food.cost === 0 || balance >= food.cost;
             const meta = FOOD_ICON[id];
             return (
-              <Pressable
+              <View
                 key={id}
-                onPress={() => onFeed(id)}
-                disabled={busy}
                 accessibilityRole="button"
                 accessibilityLabel={`Feed ${food.name}, ${food.cost === 0 ? 'free' : `${food.cost} Inkbits`}, restores ${food.hunger} hunger${affordable ? '' : ', not enough Inkbits'}`}
                 accessibilityState={{ disabled: busy }}
-                style={({ pressed }) => [
-                  styles.food,
-                  pressed && !busy && styles.pressed,
-                  { backgroundColor: affordable ? C.background : C.disabledBg, borderColor: C.outline },
-                ]}
+                style={[styles.food, { backgroundColor: affordable ? C.background : C.disabledBg, borderColor: C.outline }]}
+                onStartShouldSetResponder={() => !busy}
+                onResponderGrant={(e) => onFoodDragStart?.(id, e)}
+                onResponderMove={(e) => onFoodDragMove?.(e)}
+                onResponderRelease={(e) => onFoodDragEnd?.(id, e)}
+                onResponderTerminate={(e) => onFoodDragEnd?.(id, e)}
               >
                 <View style={[styles.foodIcon, { backgroundColor: C[meta.bg], borderColor: C.outline }]}>
                   <Ionicons name={meta.icon} size={18} color={C.navy} />
@@ -131,7 +138,7 @@ export function FoodTray({
                   )}
                   <Text style={[styles.hunger, { color: C.textFaint }]}>+{food.hunger} Hunger</Text>
                 </View>
-              </Pressable>
+              </View>
             );
           })}
         </View>

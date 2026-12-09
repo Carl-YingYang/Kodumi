@@ -5,18 +5,27 @@
  * Layout (top to bottom):
  *  1. Slim top overlay: Inkbits pill, care-streak chip, Collection button
  *     (grid icon + "3/20"), profile button. One row, nothing nested.
- *  2. Name + stage badge, then the three compact need meters.
+ *  2. Name + stage badge (+"n/3" while playing), then the need meters.
  *  3. The stage: the companion at the largest crisp integer scale (pixel-perfect
- *     helper), gentle idle float, crossfade on equip swap, thought bubbles.
- *  4. ActionDock: Feed / Play / Sleep / Daily (with "n/3" badge).
+ *     helper), gentle idle float, crossfade on equip swap, thought bubbles,
+ *     the interactive care stage (tap/hold/drag), the play toy, the sleep dim.
+ *  4. ActionDock: Feed / Play / Sleep / Daily (with "n/3" badge) + FoodTray.
+ *
+ * Interactions:
+ *  - Stage: tap = poke, hold = pet (hearts + one capped care pet), drag =
+ *    8-way look-around, low-energy idle yawns. Sleeping companion wakes on tap.
+ *  - Feed: tap a food (fallback) OR drag it onto the companion — eating
+ *    animation + crumbs, input locked ~1.5s; full = crossed bubble, no cost.
+ *  - Play: a draggable toy ball; the companion looks at it; 3 catches complete
+ *    one play session (the store gates the effective ones).
+ *  - Sleep: lights-off dim + Zzz; wake via the dock button or tapping.
  *
  * Performance: the room is static except the sprite (shared ticker, paused
- * when the tab is blurred) and short particle bursts. Needs meters re-render
- * only on care-store commits (actions + coarse tick), never per frame.
- * Reduced motion: no float loop, no pulse.
+ * when blurred) and short particle bursts; ball position lives on shared
+ * values (UI thread); no per-frame React state in parents.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useIsFocused } from 'expo-router';
@@ -32,14 +41,15 @@ import Animated, {
 import { ProfileButton } from '@/components/games/ProfileButton';
 import { ProfileSheet } from '@/components/games/ProfileSheet';
 import { ActionDock, type DockAction } from './ActionDock';
+import { CareStage, type CareStageHandle } from './CareStage';
 import { CollectionSheet } from './CollectionSheet';
-import { FoodTray } from './FoodTray';
+import { FoodTray, FOOD_ICON } from './FoodTray';
 import { NeedMeters } from './NeedMeters';
 import { RoomBackdrop } from './RoomBackdrop';
 import { RoutineSheet } from './RoutineSheet';
 import { ThoughtBubble, type BubbleIcon } from './ThoughtBubble';
-import { CompanionArt } from '@/components/companions/CompanionArt';
 import { FONT, RADIUS, type Palette } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -50,8 +60,10 @@ import {
   getCatalogCompanion,
   STARTER_COMPANION_ID,
 } from '@/features/companions/catalog';
+import { directionFromTouch } from '@/components/characters/PixelCharacter';
+import type { CharacterDirection } from '@/features/companions/characterManifest';
 import { computeMood } from '@/features/care/careEngine';
-import { STAGE_LABELS } from '@/features/care/careConstants';
+import { NEED_LOW_THRESHOLD, STAGE_LABELS } from '@/features/care/careConstants';
 import type { CareNeeds, FeedId, MoodResult, NeedKey } from '@/features/care/careTypes';
 
 const NEED_TO_BUBBLE: Record<NeedKey, BubbleIcon> = {
@@ -63,10 +75,25 @@ const NEED_TO_BUBBLE: Record<NeedKey, BubbleIcon> = {
 /** Safe stand-in until the care store hydrates ("full-ish", never sad). */
 const FALLBACK_NEEDS: CareNeeds = { hunger: 85, happiness: 85, energy: 85 };
 
+/** Release movement below this counts as a tap (food tap-to-feed fallback). */
+const TAP_SLOP_PX = 10;
+
+/** Catches needed to complete one play session (light, not a mini-game). */
+const PLAY_CATCHES = 3;
+
+/** Eating bite duration (input locked, crumbs, then a happy pulse). */
+const EAT_MS = 1500;
+
 interface BubbleState {
   icon: BubbleIcon;
   denied: boolean;
   seq: number;
+}
+
+interface FoodGhost {
+  foodId: FeedId;
+  x: number;
+  y: number;
 }
 
 export function CareRoom() {
@@ -86,19 +113,29 @@ export function CareRoom() {
   const [routineOpen, setRoutineOpen] = useState(false);
   const [trayOpen, setTrayOpen] = useState(false);
   const [feeding, setFeeding] = useState(false);
+  const [eating, setEating] = useState(false);
   const [bubble, setBubble] = useState<BubbleState | null>(null);
   const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const eatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const stageRef = useRef<CareStageHandle>(null);
+  const stageAreaRef = useRef<React.ElementRef<typeof View> | null>(null);
+  /** Stage area rect in window coords (food-drop + toy anchor resolution). */
+  const stageRect = useRef<{ x: number; y: number; width: number; height: number } | null>(null);
+  const measureStage = useCallback(() => {
+    stageAreaRef.current?.measureInWindow((x, y, width, height) => {
+      stageRect.current = { x, y, width, height };
+    });
+  }, []);
 
   const equippedId = market.equipped ?? STARTER_COMPANION_ID;
   const companion = getCatalogCompanion(equippedId) ?? getCatalogCompanion(STARTER_COMPANION_ID)!;
   const companionCare = care.companions[companion.id];
   const sleeping = companionCare?.sleeping ?? false;
-  const needs = useMemo(
-    () => companionCare?.needs ?? FALLBACK_NEEDS,
-    [companionCare?.needs],
-  );
+  const needs = useMemo(() => companionCare?.needs ?? FALLBACK_NEEDS, [companionCare?.needs]);
   const mood: MoodResult = useMemo(() => computeMood(needs, sleeping), [needs, sleeping]);
   const stage = companionCare?.stage ?? 'baby';
+  const energyLow = needs.energy <= NEED_LOW_THRESHOLD;
 
   // --- Coarse needs tick while the tab is focused ---------------------------
   useEffect(() => {
@@ -121,16 +158,14 @@ export function CareRoom() {
   useEffect(() => {
     return () => {
       if (bubbleTimer.current) clearTimeout(bubbleTimer.current);
+      if (eatTimer.current) clearTimeout(eatTimer.current);
     };
   }, []);
 
   // Low-need reminder loop: while sad, show the lowest need's icon briefly
-  // every ~15s (auto-hide; never any text, never guilt). The first show goes
-  // through a timer so the effect never calls setState synchronously.
+  // every ~15s (auto-hide; never any text, never guilt).
   useEffect(() => {
-    if (mood.mood !== 'sad' || !mood.lowest) {
-      return undefined;
-    }
+    if (mood.mood !== 'sad' || !mood.lowest) return undefined;
     const icon = NEED_TO_BUBBLE[mood.lowest];
     const first = setTimeout(() => showBubble(icon, false, 4000), 50);
     const interval = setInterval(() => showBubble(icon, false, 4000), 15_000);
@@ -145,9 +180,6 @@ export function CareRoom() {
   const [displayId, setDisplayId] = useState(equippedId);
   useEffect(() => {
     if (equippedId === displayId) return;
-    // Swap happens in a timer (never synchronously in the effect body); the
-    // fade-out leads, the swap lands, the fade-in follows. Reduced motion
-    // swaps instantly (delay 0).
     if (!reducedMotion) {
       fade.value = withTiming(0, { duration: 150, easing: Easing.in(Easing.quad), reduceMotion: ReduceMotion.System });
     }
@@ -168,29 +200,237 @@ export function CareRoom() {
     [windowWidth, windowHeight],
   );
 
-  // --- Dock actions ----------------------------------------------------------
-  const onFeedFood = useCallback(
+  // --- Eating animation --------------------------------------------------------
+  const startEating = useCallback(() => {
+    setEating(true);
+    setFeeding(true); // input lock for the whole bite
+    if (eatTimer.current) clearTimeout(eatTimer.current);
+    eatTimer.current = setTimeout(() => {
+      setEating(false);
+      setFeeding(false);
+      stageRef.current?.cheer(); // happy + sparkles after the bite
+    }, EAT_MS);
+  }, []);
+
+  const feedNow = useCallback(
     (foodId: FeedId) => {
-      if (feeding) return;
-      setFeeding(true);
+      if (feeding || sleeping) return;
       const result = careActions.feed(foodId);
       if (result.effective) {
         playSfx('correct');
         setTrayOpen(false);
-        // Eating feedback lands with the interactions phase; for now the
-        // meters + mood update through the store commit.
+        startEating();
       } else if (result.reason === 'not_hungry') {
         setTrayOpen(false);
         showBubble('hunger', true, 2600);
         playSfx('wrong');
       } else if (result.reason === 'insufficient_inkbits') {
         playSfx('wrong');
+      } else if (result.reason === 'sleeping') {
+        showBubble('hunger', true, 2000);
       }
-      setFeeding(false);
     },
-    [careActions, feeding, playSfx, showBubble],
+    [careActions, feeding, playSfx, showBubble, sleeping, startEating],
   );
 
+  // --- Food drag (drag-to-mouth with tap fallback) ----------------------------
+  const dragFood = useRef<FeedId | null>(null);
+  const dragStart = useRef<{ x: number; y: number; at: number } | null>(null);
+  const [ghost, setGhost] = useState<FoodGhost | null>(null);
+
+  const onFoodDragStart = useCallback(
+    (foodId: FeedId, e: GestureResponderEvent) => {
+      if (feeding || sleeping) return;
+      dragFood.current = foodId;
+      dragStart.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, at: Date.now() };
+      measureStage();
+      setGhost({ foodId, x: e.nativeEvent.pageX, y: e.nativeEvent.pageY });
+    },
+    [feeding, measureStage, sleeping],
+  );
+
+  const onFoodDragMove = useCallback((e: GestureResponderEvent) => {
+    if (!dragFood.current) return;
+    const pageX = e.nativeEvent.pageX;
+    const pageY = e.nativeEvent.pageY;
+    setGhost((prev) => {
+      if (prev && Math.abs(prev.x - pageX) < 4 && Math.abs(prev.y - pageY) < 4) return prev; // skip micro-moves
+      return { foodId: dragFood.current as FeedId, x: pageX, y: pageY };
+    });
+  }, []);
+
+  const onFoodDragEnd = useCallback(
+    (foodId: FeedId, e: GestureResponderEvent) => {
+      const started = dragStart.current;
+      dragFood.current = null;
+      dragStart.current = null;
+      setGhost(null);
+      if (feeding || sleeping) return;
+      // Tap fallback: a clean short press without movement feeds directly.
+      const isTap =
+        Boolean(started) &&
+        Math.abs(e.nativeEvent.pageX - (started?.x ?? 0)) < TAP_SLOP_PX &&
+        Math.abs(e.nativeEvent.pageY - (started?.y ?? 0)) < TAP_SLOP_PX &&
+        Date.now() - (started?.at ?? 0) < 600;
+      const rect = stageRect.current;
+      const droppedOnCompanion =
+        Boolean(rect) &&
+        e.nativeEvent.pageX >= (rect?.x ?? 0) - 24 &&
+        e.nativeEvent.pageX <= (rect?.x ?? 0) + (rect?.width ?? 0) + 24 &&
+        e.nativeEvent.pageY >= (rect?.y ?? 0) - 24 &&
+        e.nativeEvent.pageY <= (rect?.y ?? 0) + (rect?.height ?? 0) + 24;
+      if (isTap || droppedOnCompanion) {
+        feedNow(foodId);
+      }
+    },
+    [feeding, feedNow, sleeping],
+  );
+
+  // --- Play mode (toy ball) ----------------------------------------------------
+  const [playMode, setPlayMode] = useState(false);
+  const [catches, setCatches] = useState(0);
+  const catchesRef = useRef(0);
+  const [ballActive, setBallActive] = useState(false);
+  const [lookDirection, setLookDirection] = useState<CharacterDirection | null>(null);
+  const ballX = useSharedValue(0);
+  const ballY = useSharedValue(0);
+  const ballStart = useRef<{ x: number; y: number; at: number } | null>(null);
+  const ballPrev = useRef<{ x: number; y: number; at: number } | null>(null);
+  const catchingRef = useRef(false);
+
+  const enterPlayMode = useCallback(() => {
+    if (sleeping || feeding) return;
+    measureStage();
+    catchesRef.current = 0;
+    setCatches(0);
+    catchingRef.current = false;
+    setPlayMode(true);
+    // One beat so the measure callback has landed before placing the ball.
+    setTimeout(() => {
+      const rect = stageRect.current;
+       
+      ballX.value = rect ? rect.width * 0.74 : 120;
+       
+      ballY.value = rect ? rect.height * 0.62 : 160;
+      setBallActive(true);
+    }, 30);
+  }, [ballX, ballY, feeding, measureStage, sleeping]);
+
+  const exitPlayMode = useCallback(() => {
+    setPlayMode(false);
+    setBallActive(false);
+    setLookDirection(null);
+  }, []);
+
+  const completePlaySession = useCallback(() => {
+    const result = careActions.play();
+    if (result.effective) {
+      playSfx('correct');
+      showBubble('ball', false, 2400);
+    } else if (result.reason === 'too_happy') {
+      showBubble('ball', true, 2400);
+      playSfx('tap');
+    } else if (result.reason === 'too_tired') {
+      showBubble('energy', false, 2400);
+    } else {
+      showBubble('ball', false, 1800);
+    }
+    exitPlayMode();
+  }, [careActions, exitPlayMode, playSfx, showBubble]);
+
+  const onBallGrant = useCallback((e: GestureResponderEvent) => {
+    ballStart.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, at: Date.now() };
+    ballPrev.current = ballStart.current;
+  }, []);
+
+  const onBallMove = useCallback(
+    (e: GestureResponderEvent) => {
+      const rect = stageRect.current;
+      if (!rect) return;
+      // Ball coords are relative to the stage area (the ball's parent).
+      const px = Math.max(8, Math.min(rect.width - 52, e.nativeEvent.pageX - rect.x - 22));
+      const py = Math.max(8, Math.min(rect.height - 52, e.nativeEvent.pageY - rect.y - 22));
+      // Reanimated's documented API: shared values are written from event
+      // handlers on the JS thread. The immutability lint rule can't see that
+      // these are shared values, not frozen captures.
+      // eslint-disable-next-line react-hooks/immutability
+      ballX.value = px;
+      // eslint-disable-next-line react-hooks/immutability
+      ballY.value = py;
+      // The companion looks toward the toy (8-way, dead zone).
+      const dx = px - rect.width / 2;
+      const dy = py - rect.height / 2;
+      const dir = directionFromTouch(dx, dy, 24);
+      if (dir) setLookDirection(dir);
+      ballPrev.current = { x: e.nativeEvent.pageX, y: e.nativeEvent.pageY, at: Date.now() };
+    },
+    [ballX, ballY],
+  );
+
+  const onBallRelease = useCallback(
+    (e: GestureResponderEvent) => {
+      if (catchingRef.current) return;
+      const rect = stageRect.current;
+      const prev = ballPrev.current;
+      // Flick: recent fast movement throws the ball to the companion.
+      const dt = Math.max(16, Date.now() - (prev?.at ?? Date.now()));
+      const vx = prev ? (e.nativeEvent.pageX - prev.x) / dt : 0;
+      const vy = prev ? (e.nativeEvent.pageY - prev.y) / dt : 0;
+      const flick = Math.hypot(vx, vy) > 0.9;
+      const withinCatch =
+        Boolean(rect) &&
+        Math.hypot(
+          e.nativeEvent.pageX - (rect?.x ?? 0) - (rect?.width ?? 0) / 2,
+          e.nativeEvent.pageY - (rect?.y ?? 0) - (rect?.height ?? 0) / 2,
+        ) <
+          stageBox * 0.5;
+      if (flick || withinCatch) {
+        catchingRef.current = true;
+        const targetX = rect ? rect.width / 2 - 22 : 0;
+        const targetY = rect ? rect.height / 2 - 30 : 0;
+        // eslint-disable-next-line react-hooks/immutability
+        ballX.value = withTiming(targetX, { duration: flick ? 260 : 140, easing: Easing.out(Easing.quad), reduceMotion: ReduceMotion.System });
+        // eslint-disable-next-line react-hooks/immutability
+        ballY.value = withTiming(targetY, { duration: flick ? 260 : 140, easing: Easing.out(Easing.quad), reduceMotion: ReduceMotion.System });
+        setTimeout(() => {
+          stageRef.current?.petPulse(); // happy + hearts on the catch
+          catchingRef.current = false;
+          catchesRef.current += 1;
+          setCatches(catchesRef.current);
+          if (catchesRef.current >= PLAY_CATCHES) {
+            catchesRef.current = 0;
+            completePlaySession();
+          } else {
+            // Reset the ball to its start corner for the next catch.
+            const r = stageRect.current;
+             
+            ballX.value = r ? r.width * 0.74 : 120;
+             
+            ballY.value = r ? r.height * 0.62 : 160;
+          }
+          setLookDirection(null);
+        }, flick ? 280 : 160);
+      } else {
+        setLookDirection(null);
+      }
+      ballStart.current = null;
+      ballPrev.current = null;
+    },
+    [ballX, ballY, completePlaySession, stageBox],
+  );
+
+  const ballStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: ballX.value }, { translateY: ballY.value }],
+  }));
+
+  // --- Sleep dim overlay (lights off) -----------------------------------------
+  const dim = useSharedValue(sleeping ? 1 : 0);
+  useEffect(() => {
+    dim.value = withTiming(sleeping ? 1 : 0, { duration: 320, reduceMotion: ReduceMotion.System });
+  }, [sleeping, dim]);
+  const dimStyle = useAnimatedStyle(() => ({ opacity: dim.value * 0.45 }));
+
+  // --- Dock actions ----------------------------------------------------------
   const onDockPress = useCallback(
     (action: DockAction) => {
       switch (action) {
@@ -201,29 +441,22 @@ export function CareRoom() {
           }
           setTrayOpen((prev) => !prev);
           return;
-        case 'play': {
+        case 'play':
+          if (playMode) {
+            exitPlayMode();
+            return;
+          }
           if (sleeping) {
             showBubble('ball', true, 2000);
             return;
           }
-          // Full play interactions land with the interactions phase; the store
-          // action already gates effective sessions.
-          const result = careActions.play();
-          if (result.effective) {
-            playSfx('correct');
-            showBubble('ball', false, 2200);
-          } else if (result.reason === 'too_happy') {
-            showBubble('ball', true, 2400);
-            playSfx('tap');
-          } else if (result.reason === 'too_tired') {
-            showBubble('energy', false, 2400);
-          }
+          enterPlayMode();
           return;
-        }
         case 'sleep': {
           const result = careActions.toggleSleep();
           if (result.sleeping) {
             playSfx('tap');
+            setTrayOpen(false);
           } else if (result.napCounted) {
             playSfx('correct');
           }
@@ -235,17 +468,32 @@ export function CareRoom() {
           return;
       }
     },
-    [careActions, playSfx, showBubble, sleeping],
+    [careActions, enterPlayMode, exitPlayMode, playMode, playSfx, showBubble, sleeping],
   );
+
+  const onWakeRequest = useCallback(() => {
+    const result = careActions.toggleSleep();
+    if (result.napCounted) playSfx('correct');
+  }, [careActions, playSfx]);
 
   const routineDone = care.routine.done;
   const dailyDone = [routineDone.feed, routineDone.play, routineDone.sleep].filter(Boolean).length;
   const collectedCount = Math.min(market.owned.length, COMPANION_CATALOG.length);
 
-  const disabledActions: DockAction[] = sleeping ? ['feed', 'play'] : [];
-  const disabledHint = sleeping ? 'Your companion is sleeping' : undefined;
+  const disabledActions: DockAction[] = sleeping || feeding ? ['feed', 'play'] : [];
+  const disabledHint = sleeping ? 'Your companion is sleeping' : feeding ? 'Your companion is eating' : undefined;
 
   const displayName = profile?.display_name ?? 'Guest';
+
+  const baseStageState = eating
+    ? 'eating'
+    : sleeping
+      ? 'sleeping'
+      : mood.mood === 'sad'
+        ? 'sad'
+        : mood.mood === 'happy'
+          ? 'happy'
+          : 'idle';
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -296,6 +544,13 @@ export function CareRoom() {
           <View style={[styles.stageBadge, { backgroundColor: C.mint, borderColor: C.outline }]}>
             <Text style={[styles.stageText, { color: C.navy }]}>{STAGE_LABELS[stage]}</Text>
           </View>
+          {playMode ? (
+            <View style={[styles.stageBadge, { backgroundColor: C.yellow, borderColor: C.outline }]}>
+              <Text style={[styles.stageText, { color: C.navy }]}>
+                {Math.min(catches, PLAY_CATCHES)}/{PLAY_CATCHES}
+              </Text>
+            </View>
+          ) : null}
         </Pressable>
       </View>
       <View style={styles.metersRow} pointerEvents="none">
@@ -303,28 +558,24 @@ export function CareRoom() {
       </View>
 
       {/* 3 - Stage */}
-      <View style={styles.stageArea}>
-        <View
-          style={styles.stageWrap}
-          accessibilityRole={sleeping ? 'button' : 'none'}
-          accessibilityLabel={sleeping ? `${companion.name} is sleeping. Tap to gently wake.` : undefined}
-          onStartShouldSetResponder={() => sleeping}
-          onResponderRelease={() => {
-            if (!sleeping) return;
-            const result = careActions.toggleSleep();
-            if (result.napCounted) playSfx('correct');
-          }}
-        >
+      <View ref={stageAreaRef} style={styles.stageArea} onLayout={measureStage} pointerEvents="box-none">
+        <View style={styles.stageWrap} pointerEvents="box-none">
           <Animated.View style={[styles.stageSprite, fadeStyle]}>
             {careReady ? (
-              <CompanionArt
+              <CareStage
+                ref={stageRef}
                 companionId={companion.id}
                 stage={stage}
-                size={stageBox}
-                animate={!reducedMotion}
+                box={stageBox}
+                baseState={baseStageState}
+                sleeping={sleeping}
+                energyLow={energyLow}
                 paused={!isFocused}
-                floating={mood.mood === 'idle' || mood.mood === 'happy'}
-                state={sleeping ? 'sleeping' : mood.mood === 'sad' ? 'sad' : mood.mood === 'happy' ? 'happy' : 'idle'}
+                inputLocked={feeding || playMode}
+                lookDirection={playMode ? lookDirection : null}
+                onPetEffective={() => careActions.pet()}
+                onWakeRequest={onWakeRequest}
+                a11yLabel={`Play with ${companion.name}. Currently ${sleeping ? 'sleeping' : mood.mood === 'sad' ? 'sad' : 'content'}.`}
               />
             ) : (
               <View
@@ -333,11 +584,38 @@ export function CareRoom() {
               />
             )}
           </Animated.View>
-          {bubble ? (
-            <ThoughtBubble key={bubble.seq} icon={bubble.icon} denied={bubble.denied} visible />
-          ) : null}
+          {bubble ? <ThoughtBubble key={bubble.seq} icon={bubble.icon} denied={bubble.denied} visible /> : null}
         </View>
+
+        {/* Toy ball (play mode) */}
+        {playMode && ballActive ? (
+          <Animated.View
+            style={[styles.ball, ballStyle, { backgroundColor: C.primary, borderColor: C.navy }]}
+            onStartShouldSetResponder={() => true}
+            onResponderGrant={onBallGrant}
+            onResponderMove={onBallMove}
+            onResponderRelease={onBallRelease}
+            onResponderTerminate={onBallRelease}
+            accessibilityRole="button"
+            accessibilityLabel={`Play ball. Drag or flick it toward ${companion.name}. ${Math.min(catches, PLAY_CATCHES)} of ${PLAY_CATCHES} catches.`}
+          >
+            <View style={styles.ballBand} />
+          </Animated.View>
+        ) : null}
       </View>
+
+      {/* Sleep dim (lights off) */}
+      <Animated.View pointerEvents="none" style={[styles.dim, dimStyle, { backgroundColor: C.silhouette }]} />
+
+      {/* Food drag ghost */}
+      {ghost ? (
+        <View
+          pointerEvents="none"
+          style={[styles.ghost, { left: ghost.x - 21, top: ghost.y - 21, backgroundColor: C.surface, borderColor: C.outline }]}
+        >
+          <Ionicons name={FOOD_ICON[ghost.foodId].icon} size={18} color={C.navy} />
+        </View>
+      ) : null}
 
       {/* 4 - Action dock */}
       <ActionDock
@@ -350,7 +628,16 @@ export function CareRoom() {
       />
 
       {/* Sheets + overlays */}
-      <FoodTray visible={trayOpen} balance={market.balance} onClose={() => setTrayOpen(false)} onFeed={onFeedFood} busy={feeding} />
+      <FoodTray
+        visible={trayOpen}
+        balance={market.balance}
+        onClose={() => setTrayOpen(false)}
+        onFeed={feedNow}
+        busy={feeding}
+        onFoodDragStart={onFoodDragStart}
+        onFoodDragMove={onFoodDragMove}
+        onFoodDragEnd={onFoodDragEnd}
+      />
       <RoutineSheet visible={routineOpen} onClose={() => setRoutineOpen(false)} />
       <CollectionSheet visible={collectionOpen} onClose={() => setCollectionOpen(false)} />
       <ProfileSheet visible={profileOpen} onClose={() => setProfileOpen(false)} />
@@ -464,5 +751,43 @@ const makeStyles = (C: Palette) =>
       height: 180,
       borderWidth: 2,
       borderRadius: RADIUS.xl,
+    },
+    ball: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      width: 44,
+      height: 44,
+      borderRadius: 999,
+      borderWidth: 2.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: Z.FLOATING + 1,
+    },
+    ballBand: {
+      width: 30,
+      height: 5,
+      borderRadius: 999,
+      backgroundColor: C.surface,
+      borderWidth: 1,
+      borderColor: C.outline,
+    },
+    dim: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      zIndex: Z.OVERLAY,
+    },
+    ghost: {
+      position: 'absolute',
+      width: 42,
+      height: 42,
+      borderRadius: 999,
+      borderWidth: 2.5,
+      alignItems: 'center',
+      justifyContent: 'center',
+      zIndex: Z.FLOATING + 2,
     },
   });
