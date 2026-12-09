@@ -27,7 +27,7 @@ import {
   startLessonAttempt,
   unlockAchievements,
 } from '@/database/repository';
-import { getDb, resetDb } from '@/database/database';
+import { ensureDbAsync, resetDb } from '@/database/database';
 import { checkAchievements } from '@/features/gamification/achievements';
 import {
   examPassBonusId,
@@ -140,7 +140,9 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const init = useCallback(async () => {
     try {
-      getDb();
+      // Async open so the web SQLite worker race can never surface (native
+      // resolves immediately). getDb() afterwards is always safe.
+      await ensureDbAsync();
       await refresh();
       setError(null);
       setReady(true);

@@ -1,4 +1,4 @@
-import { getDb } from "@/database/database";
+import { ensureDbAsync, getDb } from "@/database/database";
 import { getCourse } from "@/features/learning/courseRegistry";
 import { isCustomCourseId } from "@/features/learning/customCourses";
 
@@ -34,7 +34,8 @@ function enrolledKey(scope: string): string {
 }
 
 async function readSetting(key: string): Promise<string | null> {
-  const db = getDb();
+  // Web-safe: the SQLite worker may still be booting on first launch.
+  const db = await ensureDbAsync();
   const row = await db.getFirstAsync<{ value: string }>(
     "SELECT value FROM settings WHERE key = ?",
     [key],

@@ -17,6 +17,7 @@ import {
 import { BGM_SOURCE, SFX_SOURCES, type SfxName } from '@/assets/audio';
 import { AUDIO_DEFAULTS, type AudioPrefs } from '@/types';
 import { getAudioPrefs, saveAudioPrefs } from '@/database/repository';
+import { ensureDbAsync } from '@/database/database';
 
 /**
  * Audio controller for Kodumi.
@@ -66,6 +67,9 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
           interruptionMode: 'mixWithOthers',
           allowsRecording: false,
         });
+        // On web the SQLite worker may still be booting; await the open so
+        // persisted prefs are honored from the very first launch.
+        await ensureDbAsync();
         const stored = await getAudioPrefs();
         if (!cancelled) applyPrefs(stored);
       } catch {

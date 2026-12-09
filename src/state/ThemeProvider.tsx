@@ -15,6 +15,7 @@ import {
     type ThemeMode,
 } from "@/constants/theme";
 import { getAppearanceMode, saveAppearanceMode } from "@/database/repository";
+import { ensureDbAsync } from "@/database/database";
 
 interface ThemeContextValue {
   /** Persisted preference: 'light', 'dark' or 'system'. */
@@ -45,7 +46,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // simply keeps the 'system' default.
   useEffect(() => {
     let alive = true;
-    getAppearanceMode()
+    // ensureDbAsync first: on web the SQLite worker may still be booting when
+    // this effect runs; awaiting the open keeps the saved mode authoritative.
+    ensureDbAsync()
+      .then(() => getAppearanceMode())
       .then((saved) => {
         if (alive) setModeState(saved);
       })

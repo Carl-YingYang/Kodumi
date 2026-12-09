@@ -1,8 +1,51 @@
 import * as SQLite from 'expo-sqlite';
+import { Platform } from 'react-native';
 
 import { CURRENT_DB_VERSION, MIGRATIONS } from './migrations';
 
 let instance: SQLite.SQLiteDatabase | null = null;
+
+/**
+ * How long we are willing to wait for the SQLite web worker to boot before
+ * giving up (web only). 20 attempts x 100ms = 2s, far above a normal load.
+ */
+const WORKER_WAIT_ATTEMPTS = 20;
+const WORKER_WAIT_MS = 100;
+
+function looksLikeWorkerRace(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.includes('web worker has not finished loading');
+}
+
+/**
+ * Opens (and migrates) the database, awaiting it asynchronously.
+ *
+ * On web expo-sqlite boots its storage in a web worker; calling the sync
+ * open before that worker has finished loading throws. `openDatabaseAsync`
+ * resolves once the worker is ready, and a bounded retry loop guards against
+ * the residual race so the very first launch never lands on the error
+ * screen. Native platforms open synchronously as before.
+ */
+export async function ensureDbAsync(): Promise<SQLite.SQLiteDatabase> {
+  if (instance) return instance;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < WORKER_WAIT_ATTEMPTS; attempt += 1) {
+    try {
+      const db =
+        Platform.OS === 'web'
+          ? await SQLite.openDatabaseAsync('codequest.db')
+          : SQLite.openDatabaseSync('codequest.db');
+      migrate(db);
+      instance = db;
+      return db;
+    } catch (e) {
+      lastError = e;
+      if (!looksLikeWorkerRace(e)) break;
+      await new Promise((resolve) => setTimeout(resolve, WORKER_WAIT_MS));
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
 
 /**
  * Opens (and migrates) the app database.
@@ -16,14 +59,9 @@ let instance: SQLite.SQLiteDatabase | null = null;
  */
 export function getDb(): SQLite.SQLiteDatabase {
   if (instance) return instance;
-  instance = openAndMigrate('codequest.db');
+  instance = SQLite.openDatabaseSync('codequest.db');
+  migrate(instance);
   return instance;
-}
-
-function openAndMigrate(name: string): SQLite.SQLiteDatabase {
-  const db = SQLite.openDatabaseSync(name);
-  migrate(db);
-  return db;
 }
 
 function migrate(db: SQLite.SQLiteDatabase): void {

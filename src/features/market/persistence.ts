@@ -4,7 +4,7 @@
  * from learning progress, keyed by account scope (signed-in user id or
  * 'guest') so accounts never read each other's market state.
  */
-import { getDb } from '@/database/database';
+import { ensureDbAsync, getDb } from '@/database/database';
 
 import { DEMO_STARTING_BALANCE } from './economy/constants';
 import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
@@ -46,7 +46,10 @@ export function defaultMarketData(): MarketData {
 
 export async function loadMarketData(scope: string): Promise<MarketData> {
   try {
-    const db = getDb();
+    // Await the async open first: on web the SQLite worker may still be
+    // booting when the provider mounts, and falling back to defaults here
+    // would discard the player's saved wallet and collection.
+    const db = await ensureDbAsync();
     const row = await db.getFirstAsync<{ state: string }>(
       'SELECT state FROM market_state WHERE scope = ?',
       [scope],
