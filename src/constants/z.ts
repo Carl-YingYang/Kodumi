@@ -16,7 +16,7 @@
  *                outside their parent's box (Inkbits +/- floaters,
  *                CompanionStage hearts/Zzz, Home companion sidekick dock)
  *   40 OVERLAY   full-cover overlays INSIDE a component/sheet (ChestsModal
- *                reveal, CompanionSortMenu dropdown panel)
+ *                reveal)
  *   45 CONFIRM   reserved for in-tree confirm layers (confirm dialogs are
  *                RN Modals today; the tier documents the next slot)
  *   50 TOAST     transient top-most feedback

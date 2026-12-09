@@ -496,6 +496,31 @@ export default function SettingsScreen() {
         />
       </NeoCard>
 
+      {/* Developer (dev builds only — sprite QA tools) */}
+      {__DEV__ ? (
+        <NeoCard>
+          <SectionTitle
+            title="Developer"
+            subtitle="Sprite QA tools. Never included in production builds."
+          />
+          <NeoButton
+            label="Sprite Lab"
+            icon="construct"
+            variant="secondary"
+            fullWidth
+            onPress={() => router.push("/sprite-lab")}
+          />
+          <NeoButton
+            label="Sprite Bench (performance)"
+            icon="speedometer"
+            variant="secondary"
+            fullWidth
+            onPress={() => router.push("/sprite-bench")}
+            style={{ marginTop: SPACING.sm }}
+          />
+        </NeoCard>
+      ) : null}
+
       {/* About */}
       <NeoCard>
         <SectionTitle title="About Kodumi" />

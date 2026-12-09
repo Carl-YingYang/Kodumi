@@ -7,10 +7,14 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { CompanionArt } from '@/components/companions/CompanionArt';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { Z } from '@/constants/z';
+import { hasCharacterArt } from '@/features/companions/characterManifest';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 /** Sprite box is 64px; PNG canvases are 60-68px, code-drawn grids are 32px. */
 const PIXEL_BASE = 64;
+/** PNG companions get a slightly larger pixel-perfect box (integer scale
+ *  steps are the constraint, so the box only caps the rendered size). */
+const PNG_SPRITE_BOX = 76;
 
 export interface CompanionSidekickProps {
   /** Equipped catalog companion id (market store is the source of truth). */
@@ -48,7 +52,11 @@ export function CompanionSidekick({
   // Pause while Home is not the focused tab (no off-screen timers).
   const isFocused = useIsFocused();
 
-  const sprite = narrow ? 56 : 64;
+  const usesPng = hasCharacterArt(companion);
+  // PNG path: PixelCharacter sizes itself to an exact integer multiple of the
+  // sprite grid (no fractional transform), so the wrap just caps the box.
+  // Code-drawn path: unchanged 64px grid + fractional scale as before.
+  const sprite = usesPng ? (narrow ? 56 : PNG_SPRITE_BOX) : narrow ? 56 : PIXEL_BASE;
   const scale = sprite / PIXEL_BASE;
 
   const opacity = useSharedValue(hidden ? 0 : 1);
@@ -118,15 +126,16 @@ export function CompanionSidekick({
       ) : null}
       <View style={[styles.spriteWrap, { width: sprite, height: sprite }]}>
         {/* PNG-art companions render through the efficient PixelCharacter path
-            (one image, shared ticker); the other companions keep PixelCompanion
-            via the CompanionArt adapter — layout is unchanged either way. */}
+            (one image, shared ticker, pixel-perfect size — NO fractional
+            scale transform); the other companions keep PixelCompanion via
+            the CompanionArt adapter with the previous scale behavior. */}
         <CompanionArt
           companionId={companion}
-          size={PIXEL_BASE}
+          size={sprite}
           animate
           floating
           paused={!isFocused}
-          style={{ transform: [{ scale }] }}
+          style={usesPng ? undefined : { transform: [{ scale }] }}
         />
       </View>
     </Animated.View>

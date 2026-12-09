@@ -8,8 +8,8 @@ import { ProfileSheet } from '@/components/games/ProfileSheet';
 import { ProfileButton } from '@/components/games/ProfileButton';
 import { CompanionCard, type CompanionCardStatus } from '@/components/companions/CompanionCard';
 import { CompanionDetailModal } from '@/components/companions/CompanionDetailModal';
+import { CompanionFilterSheet } from '@/components/companions/CompanionFilterSheet';
 import { CompanionHeroCard } from '@/components/companions/CompanionHeroCard';
-import { CompanionSortMenu } from '@/components/companions/CompanionSortMenu';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -30,10 +30,14 @@ import type { CompanionFilter, CompanionSort } from '@/features/market/types';
 const CONTENT_MAX_WIDTH = 560;
 
 /**
- * Companion tab: collection hub for the 20-companion catalog. Hero card with
- * the equipped friend's interactive stage, tidy sort/filter row, a uniform
- * 2-column grid (locked companions are black silhouettes that still show
- * rarity/status), and a full detail modal on the shared BottomSheet shell.
+ * Companion tab, decluttered:
+ *  1. Title row — title + "3/20" count pill + sound toggle + profile button.
+ *  2. ONE clean hero (equipped companion, no buttons — interactions live on
+ *     the stage; tapping the name opens the detail view).
+ *  3. COLLECTION split into "Owned · N" and "Locked · N" (no filter chips on
+ *     the screen; one compact Sort / Filter button opens the wrapping sheet).
+ *  4. Uniform cards with a single corner status icon — the equipped companion
+ *     STAYS in the Owned list, highlighted, so nothing looks duplicated.
  * Counts and statuses are REAL: they come from the local market store and the
  * existing progress data.
  */
@@ -50,6 +54,7 @@ export default function CompanionsScreen() {
 
   const [detailId, setDetailId] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
 
   const displayName = profile?.display_name ?? 'Guest';
   const collected = data.owned.length;
@@ -106,6 +111,16 @@ export default function CompanionsScreen() {
     [appState, data.claimed, data.equipped, data.owned],
   );
 
+  // --- Collection split: the equipped companion stays in Owned (highlighted),
+  //     so the hero and the grid never look like duplicates. Locked section
+  //     also holds "reward ready" companions (not owned yet, gift chip). ---
+  const isOwned = useCallback(
+    (entry: CompanionEntry) => data.owned.includes(entry.id) || data.equipped === entry.id,
+    [data.owned, data.equipped],
+  );
+  const ownedRows = useMemo(() => rows.filter(isOwned), [rows, isOwned]);
+  const lockedRows = useMemo(() => rows.filter((c) => !isOwned(c)), [rows, isOwned]);
+
   // --- Grid metrics (2 columns; 3 on wide screens like the old roster) ------
   const gridCols = windowWidth >= 520 ? 3 : 2;
   const gridGap = SPACING.md;
@@ -113,31 +128,72 @@ export default function CompanionsScreen() {
 
   const detailCompanion = detailId ? getCatalogCompanion(detailId) ?? null : null;
 
+  const renderGrid = (entries: CompanionEntry[]) => (
+    <View style={[styles.grid, { gap: gridGap }]}>
+      {entries.map((companion) => (
+        <CompanionCard
+          key={companion.id}
+          companion={companion}
+          status={statusFor(companion)}
+          width={cardWidth}
+          onPress={() => setDetailId(companion.id)}
+        />
+      ))}
+    </View>
+  );
+
+  const sectionHeader = (label: string, count: number, withSortButton: boolean) => (
+    <View style={styles.sectionRow}>
+      <Text style={[styles.sectionTitle, { color: C.navy }]} accessibilityRole="header">
+        {label} · {count}
+      </Text>
+      {withSortButton ? (
+        <Pressable
+          onPress={() => setFilterOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Sort and filter companions"
+          style={({ pressed }) => [
+            styles.filterButton,
+            pressed && styles.pressed,
+            { backgroundColor: C.surface, borderColor: C.outline },
+          ]}
+        >
+          <Ionicons name="options" size={13} color={C.navy} />
+          <Text style={[styles.filterButtonText, { color: C.navy }]}>Sort / Filter</Text>
+          {data.companionFilter !== 'all' ? (
+            <View style={styles.activeDot} accessibilityLabel="Rarity filter active" />
+          ) : null}
+        </Pressable>
+      ) : null}
+    </View>
+  );
+
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* 0 - Title row: title + collected pill | profile button */}
+        {/* 0 - Title row: title + count pill | sound toggle | profile button */}
         <View style={styles.titleBlock}>
           <View style={styles.titleRow}>
-            <View style={styles.titleText}>
+            <Pressable
+              onLongPress={() => {
+                if (__DEV__) router.push('/sprite-lab');
+              }}
+              accessibilityRole="header"
+              accessibilityLabel={`Companions, collected ${collected} of ${COMPANION_CATALOG.length}`}
+              style={styles.titleTouch}
+            >
               <View style={styles.titleLine}>
-                <Text style={[styles.screenTitle, { color: C.navy }]} accessibilityRole="header">
-                  Companions
-                </Text>
+                <Text style={[styles.screenTitle, { color: C.navy }]}>Companions</Text>
                 <View
                   style={[styles.countPill, { backgroundColor: C.inkbitSoft, borderColor: C.outline }]}
-                  accessibilityLabel={`Collected ${collected} of ${COMPANION_CATALOG.length}`}
                 >
                   <Ionicons name="heart" size={10} color={C.navy} />
                   <Text style={[styles.countText, { color: C.navy }]}>
-                    Collected {collected}/{COMPANION_CATALOG.length}
+                    {collected}/{COMPANION_CATALOG.length}
                   </Text>
                 </View>
               </View>
-              <Text style={[styles.screenSubtitle, { color: C.textMuted }]}>
-                Meet, pet and equip your pixel friends.
-              </Text>
-            </View>
+            </Pressable>
             <Pressable
               onPress={() => updatePrefs({ companionVoiceEnabled: !voiceEnabled })}
               accessibilityRole="button"
@@ -161,15 +217,13 @@ export default function CompanionsScreen() {
 
         {ready ? (
           <>
-            {/* 1 - Hero card (equipped companion, defaults to Kodumi) */}
+            {/* 1 - Hero card (equipped companion, no buttons) */}
             <View style={styles.heroWrap}>
-              <CompanionHeroCard equippedId={data.equipped} />
+              <CompanionHeroCard equippedId={data.equipped} onOpenDetail={setDetailId} />
             </View>
 
-            {/* 2 - Sort + rarity filter (persisted) */}
-            <CompanionSortMenu sort={data.companionSort} filter={data.companionFilter} onChange={onChangePrefs} />
-
-            {/* 3 - Uniform grid */}
+            {/* 2 - COLLECTION: Owned first, then Locked. No filter chips on
+                the screen — one compact Sort / Filter button instead. */}
             {rows.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="funnel" size={26} color={C.textMuted} />
@@ -184,31 +238,13 @@ export default function CompanionsScreen() {
                 </Pressable>
               </View>
             ) : (
-              <View style={[styles.grid, { gap: gridGap }]}>
-                {rows.map((companion) => (
-                  <CompanionCard
-                    key={companion.id}
-                    companion={companion}
-                    status={statusFor(companion)}
-                    width={cardWidth}
-                    onPress={() => setDetailId(companion.id)}
-                  />
-                ))}
+              <View style={styles.sections}>
+                {sectionHeader('Owned', ownedRows.length, true)}
+                {ownedRows.length ? renderGrid(ownedRows) : null}
+                {sectionHeader('Locked', lockedRows.length, ownedRows.length === 0)}
+                {lockedRows.length ? renderGrid(lockedRows) : null}
               </View>
             )}
-
-            {/* Dev-only: Sprite Lab for QA (never reachable in production) */}
-            {__DEV__ ? (
-              <Pressable
-                onPress={() => router.push('/sprite-lab')}
-                accessibilityRole="button"
-                accessibilityLabel="Open sprite lab (dev only)"
-                style={({ pressed }) => [styles.devLink, pressed && styles.pressed]}
-              >
-                <Ionicons name="construct" size={13} color={C.textFaint} />
-                <Text style={[styles.devLinkText, { color: C.textFaint }]}>Sprite Lab (dev only)</Text>
-              </Pressable>
-            ) : null}
           </>
         ) : (
           <>
@@ -216,17 +252,28 @@ export default function CompanionsScreen() {
               style={[styles.heroSkeleton, { backgroundColor: C.lockedBg, borderColor: C.outline }]}
               accessibilityLabel="Loading companions"
             />
-            <View style={[styles.grid, { gap: gridGap }]}>
-              {COMPANION_CATALOG.slice(0, 6).map((companion) => (
-                <View
-                  key={companion.id}
-                  style={[styles.cardSkeleton, { backgroundColor: C.lockedBg, borderColor: C.outline, width: cardWidth }]}
-                />
-              ))}
+            <View style={styles.sections}>
+              <View style={[styles.grid, { gap: gridGap, paddingTop: SPACING.lg }]}>
+                {COMPANION_CATALOG.slice(0, 6).map((companion) => (
+                  <View
+                    key={companion.id}
+                    style={[styles.cardSkeleton, { backgroundColor: C.lockedBg, borderColor: C.outline, width: cardWidth }]}
+                  />
+                ))}
+              </View>
             </View>
           </>
         )}
       </ScrollView>
+
+      {/* Sort / Filter sheet (wrapping chips — nothing clips) */}
+      <CompanionFilterSheet
+        visible={filterOpen}
+        onClose={() => setFilterOpen(false)}
+        sort={data.companionSort}
+        filter={data.companionFilter}
+        onChange={onChangePrefs}
+      />
 
       {/* Detail modal on the shared shell */}
       <CompanionDetailModal
@@ -269,7 +316,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       gap: SPACING.md,
     },
-    titleText: {
+    titleTouch: {
       flex: 1,
       minWidth: 0,
     },
@@ -296,11 +343,6 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.bold,
       fontSize: 10,
     },
-    screenSubtitle: {
-      fontFamily: FONT.semibold,
-      fontSize: 12.5,
-      marginTop: 1,
-    },
     voiceToggle: {
       width: 44,
       height: 44,
@@ -325,14 +367,49 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2,
       borderRadius: 24,
     },
-    grid: {
+    sections: {
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
       paddingHorizontal: SPACING.lg,
+    },
+    sectionRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: SPACING.sm,
       paddingTop: SPACING.lg,
+      paddingBottom: SPACING.sm,
+      minHeight: 44,
+    },
+    sectionTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 15,
+    },
+    filterButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      borderWidth: 2,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 10,
+      minHeight: 36,
+    },
+    filterButtonText: {
+      fontFamily: FONT.bold,
+      fontSize: 12,
+    },
+    activeDot: {
+      width: 7,
+      height: 7,
+      borderRadius: 999,
+      backgroundColor: C.primary,
+    },
+    grid: {
+      width: '100%',
       flexDirection: 'row',
       flexWrap: 'wrap',
+      paddingBottom: 4,
     },
     cardSkeleton: {
       height: 172,
@@ -369,19 +446,5 @@ const makeStyles = (C: Palette) =>
     clearText: {
       fontFamily: FONT.bold,
       fontSize: 13,
-    },
-    devLink: {
-      alignSelf: 'center',
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 5,
-      marginTop: SPACING.lg,
-      padding: SPACING.md,
-      minHeight: 44,
-    },
-    devLinkText: {
-      fontFamily: FONT.semibold,
-      fontSize: 12,
-      textDecorationLine: 'underline',
     },
   });
