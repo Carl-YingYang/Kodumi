@@ -1,0 +1,36 @@
+# build-character-assets report
+mode: BUILD
+
+source folders: 6 mapped, warnings: 0
+
+## Per-character plan (normalized canvas, alpha bbox audit)
+  commit-phoenix: canvas 68x64 anchor (34,62), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
+    bbox h by group — rotations:56-59px, idle:57-58px, eating:56-58px, happy:56-60px, sad:56-58px, sleeping:55-58px, surprised:56-58px
+  compile-dragon: canvas 64x68 anchor (32,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
+    bbox h by group — rotations:56-59px, idle:59-61px, eating:53-60px, happy:56-62px, sad:53-59px, sleeping:52-61px, surprised:55-60px
+  kernel-kitsune: canvas 68x68 anchor (34,66), 8 rotations + 44 animation frames = 52 total, source canvas sizes {64x64, 88x88}, decoded ≈ 0.92 MB, missing states: eating
+    bbox h by group — rotations:56-59px, idle:58-61px, happy:58-60px, sad:56-62px, sleeping:55-59px, surprised:59-62px
+  kodumi: canvas 64x68 anchor (32,66), 8 rotations + 44 animation frames = 52 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.86 MB, missing states: surprised
+    bbox h by group — rotations:51-59px, idle:57-58px, eating:57-58px, happy:57-61px, sad:57-58px, sleeping:53-57px
+  nebulumi: canvas 60x68 anchor (30,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
+    bbox h by group — rotations:52-60px, idle:59-60px, eating:59-62px, happy:59-62px, sad:59-61px, sleeping:58-61px, surprised:59-62px
+  root-stag: canvas 60x68 anchor (30,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
+    bbox h by group — rotations:60-61px, idle:60-61px, eating:60-63px, happy:59-61px, sad:57-60px, sleeping:58-61px, surprised:58-61px
+
+## Totals: 348 frames, decoded memory ≈ 5.70 MB for all 6 companions
+
+  wrote commit-phoenix: 8 rotations + 53 frames, disk 136 KB, sheet tools/output/contact-sheets/commit-phoenix.png
+  wrote compile-dragon: 8 rotations + 53 frames, disk 130 KB, sheet tools/output/contact-sheets/compile-dragon.png
+  wrote kernel-kitsune: 8 rotations + 44 frames, disk 127 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
+  wrote kodumi: 8 rotations + 44 frames, disk 87 KB, sheet tools/output/contact-sheets/kodumi.png
+  wrote nebulumi: 8 rotations + 53 frames, disk 129 KB, sheet tools/output/contact-sheets/nebulumi.png
+  wrote root-stag: 8 rotations + 53 frames, disk 119 KB, sheet tools/output/contact-sheets/root-stag.png
+
+## Output: assets/characters-v2
+disk total (normalized): 728 KB
+manifest: src/features/companions/characterManifest.ts
+
+## Remaining warnings
+  - "Kernel Kitsune": unknown animation state folder(s) blinkk ignored (not in idle/happy/sad/surprised/eating/sleeping)
+  - "Kernel Kitsune": missing states eating — runtime fallback chain {"surprised":["happy","idle"],"eating":["happy","idle"],"happy":["idle"],"sad":["idle"],"sleeping":["idle"],"idle":[]} applies
+  - "Kodumi": missing states surprised — runtime fallback chain {"surprised":["happy","idle"],"eating":["happy","idle"],"happy":["idle"],"sad":["idle"],"sleeping":["idle"],"idle":[]} applies
