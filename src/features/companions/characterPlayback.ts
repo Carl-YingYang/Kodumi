@@ -5,7 +5,9 @@
  *
  * The contract, in one line:
  *   Idle is home. Reactions are temporary (exactly two complete cycles).
- *   Sleep is a controlled looping state (frames 05-08 only).
+ *   Sleep has TWO explicit phases: a one-pass falling-asleep introduction
+ *   (00-08) on a genuine awake -> sleeping transition, then the resting
+ *   05-08 loop until wake. Persisted sleep starts in the resting loop.
  *   Waking returns the companion to idle.
  *
  * - Reactions are bounded by PLAYBACK COMPLETION, never by a hardcoded
@@ -14,8 +16,16 @@
  *   full cycles. Code-drawn companions have no per-state frame lists, so
  *   their transient expressions live for the matched static duration
  *   (CODED_REACTION_MS = two cycles of the nominal 9-frame @ 8fps reaction).
- * - The active sleep loop only uses the settled frames 05-08 of the nine
- *   sleeping frames; 00-04 (falling asleep) never appear while asleep.
+ * - The active sleep playback is TWO explicit phases driven by frame
+ *   progression on the shared ticker (never by a timeout):
+ *     `sleep-intro` — the full nine-frame list (00-08, the falling-asleep
+ *       transition) played exactly ONCE per genuine awake -> sleeping
+ *       transition;
+ *     `sleep-loop`  — the settled frames 05-08 repeating indefinitely; the
+ *       08 -> 05 seam is direct, frames 00-04 never return after the intro.
+ *   Persisted sleep (room remount, app restart) and reduced motion begin in
+ *   the resting loop — only a genuine awake -> sleeping transition plays the
+ *   introduction.
  * - Everything here is backward compatible: existing PixelCharacter callers
  *   that pass none of the playback props keep looping forever, exactly as
  *   before (Home sidekick, grids, detail previews, Sprite Lab/Bench).
@@ -52,11 +62,56 @@ export interface FrameWindow {
 }
 
 /**
- * The settled sleep loop: sleeping frames 05-08 only. Frames 00-04 are the
- * falling-asleep transition and must never appear in the repeating sleep
- * animation (care sleep or cosmetic sleepy alike).
+ * The settled sleep loop: sleeping frames 05-08 only. Frames 00-04 belong to
+ * the one-pass falling-asleep introduction below and must never reappear in
+ * the repeating sleep animation (care sleep or cosmetic sleepy alike).
  */
 export const SLEEPING_LOOP_WINDOW: FrameWindow = { state: 'sleeping', from: 5, to: 8 };
+
+/**
+ * The falling-asleep introduction: the full nine-frame sleeping list (00-08)
+ * played exactly ONCE when the companion genuinely transitions from awake to
+ * sleeping. It is a transition INTO the resting pose — after its single pass
+ * the playback hands off to SLEEPING_LOOP_WINDOW (05-08) forever.
+ */
+export const SLEEPING_INTRO_WINDOW: FrameWindow = { state: 'sleeping', from: 0, to: 8 };
+
+/** Explicit sleeping playback phases (never inferred from a timeout). */
+export type SleepPlaybackPhase = 'sleep-intro' | 'sleep-loop';
+
+/**
+ * Optional two-phase sleeping playback control for the PNG renderer. When
+ * active and the RESOLVED state is 'sleeping':
+ *  - `playIntro: true`  -> phase `sleep-intro` plays the intro window's
+ *    frames ONCE (frame-counted on the shared ticker), then the phase flips
+ *    to `sleep-loop` and the loop window repeats until wake;
+ *  - `playIntro: false` -> start directly in `sleep-loop` (persisted sleep,
+ *    room remount, app restart — the falling-asleep pass is never replayed).
+ * `playIntro` is true ONLY on a genuine awake -> sleeping transition. Pause/
+ * resume preserves the phase and the current frame position: the intro never
+ * restarts after a background, and a completed intro always resumes in the
+ * resting loop. Manifest fallbacks (no sleeping art -> idle) never engage
+ * this control — the resolved fallback list plays untouched.
+ */
+export interface SleepPlayback {
+  /** The one-pass falling-asleep sequence (e.g. sleeping 00-08). */
+  intro: FrameWindow;
+  /** The repeating resting sequence (e.g. sleeping 05-08). */
+  loop: FrameWindow;
+  /** Only a genuine awake -> sleeping transition sets true. */
+  playIntro: boolean;
+}
+
+/**
+ * The explicit sleep phase for a progression frame index — a pure function
+ * of the ACTUAL frame progression (frame-based, never a guessed duration):
+ * while the index is inside the intro list the phase is `sleep-intro`; the
+ * moment the intro's frame sequence has fully played, the phase is
+ * `sleep-loop`.
+ */
+export function sleepPhaseForFrame(frameIndex: number, introLength: number): SleepPlaybackPhase {
+  return frameIndex < introLength ? 'sleep-intro' : 'sleep-loop';
+}
 
 /**
  * Slice `list` down to `window` — but ONLY when the RESOLVED state matches

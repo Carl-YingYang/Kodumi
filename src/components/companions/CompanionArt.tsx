@@ -8,7 +8,7 @@
  */
 import { PixelCharacter } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
-import type { FrameWindow } from '@/features/companions/characterPlayback';
+import type { FrameWindow, SleepPlayback } from '@/features/companions/characterPlayback';
 import { resolveStageArtId } from '@/features/companions/stageArt';
 import type { CareStage } from '@/features/care/careTypes';
 
@@ -47,8 +47,11 @@ export interface CompanionArtProps {
   onFirstPaint?: () => void;
   /** Optional playback controls (PNG path only — the code-drawn fallback
    *  has no frame lists and keeps its own bounded-expression contract):
-   *  finite reaction loops, frame windows (sleep 05-08), generation tokens. */
+   *  finite reaction loops, frame windows, two-phase sleep playback
+   *  (sleep-intro 00-08 once, then the resting 05-08 loop), generation
+   *  tokens. */
   frameWindow?: FrameWindow | null;
+  sleepPlayback?: SleepPlayback | null;
   finite?: boolean;
   loops?: number;
   playbackId?: number;
@@ -71,6 +74,7 @@ export function CompanionArt({
   onPress,
   onFirstPaint,
   frameWindow = null,
+  sleepPlayback = null,
   finite = false,
   loops,
   playbackId = 0,
@@ -96,6 +100,7 @@ export function CompanionArt({
         onPress={onPress}
         onFirstPaint={onFirstPaint}
         frameWindow={frameWindow}
+        sleepPlayback={sleepPlayback}
         finite={finite}
         loops={loops}
         playbackId={playbackId}
@@ -120,6 +125,7 @@ export function CompanionArt({
         onPress={onPress}
         onFirstPaint={onFirstPaint}
         frameWindow={frameWindow}
+        sleepPlayback={sleepPlayback}
         finite={finite}
         loops={loops}
         playbackId={playbackId}

@@ -9,15 +9,23 @@
  *  - Drag: 8-way look-around via the static rotation frames
  *    (`directionFromTouch`), snapping back to south on release.
  *  - ~15s without input + low Energy: yawns into a sleepy pose (cosmetic —
- *    NOT the care sleep; same restricted sleep frames 05-08); any touch
- *    snaps it out.
+ *    NOT the care sleep; same two-phase sleeping playback: intro once, then
+ *    the restricted resting frames 05-08); any touch snaps it out.
  *  - Cheer (accessibility action): happy (two cycles) + hearts + sparkles.
  *
  * ANIMATION CONTRACT (see features/companions/characterPlayback.ts):
  *  - Idle is the resting state; every temporary reaction plays exactly TWO
  *    complete cycles of its RESOLVED frame list (frame-counted by
  *    PixelCharacter, never a hardcoded timeout) and then returns to idle.
- *  - The active sleep loop only ever shows sleeping frames 05-08.
+ *  - Sleep plays TWO explicit phases inside the PNG renderer (frame-counted
+ *    on the shared ticker, never a timeout): a one-pass falling-asleep
+ *    introduction (sleeping 00-08) on a GENUINE awake -> sleeping transition
+ *    — care sleep toggled on, or the cosmetic low-energy yawn — then the
+ *    resting 05-08 loop until wake. A mount with the companion ALREADY
+ *    persisted as sleeping starts directly in the resting loop (a remount,
+ *    app restart or tab refocus never replays the falling-asleep pass).
+ *    Pause/resume preserves the phase and frame position; waking settles to
+ *    idle from its first frame.
  *  - Display-state priority: care sleep > eating > pet hold > finite
  *    reaction > cosmetic sleepy > idle.
  *  - Pause/unmount cancels transient reactions (they never resume stale);
@@ -50,7 +58,7 @@ import { CareParticles, type CareParticlesHandle } from './CareParticles';
 import { CompanionArt } from '@/components/companions/CompanionArt';
 import { directionFromTouch } from '@/components/characters/PixelCharacter';
 import type { CareStage as GrowthStage } from '@/features/care/careTypes';
-import { CODED_REACTION_MS, SLEEPING_LOOP_WINDOW } from '@/features/companions/characterPlayback';
+import { CODED_REACTION_MS, SLEEPING_INTRO_WINDOW, SLEEPING_LOOP_WINDOW, type SleepPlayback } from '@/features/companions/characterPlayback';
 import { hasCharacterArt } from '@/features/companions/characterManifest';
 import { resolveStageArtId } from '@/features/companions/stageArt';
 import type { CharacterAnimState, CharacterDirection } from '@/features/companions/characterManifest';
@@ -217,6 +225,31 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
       setCosmeticSleepy(false);
     }
   }
+
+  // --- Sleep playback mode (two-phase intro -> loop inside PixelCharacter) --
+  // `sleepFromAwake` marks the CURRENT sleeping display period as having
+  // begun with a GENUINE awake -> sleeping flip (care sleep toggled on, or
+  // the cosmetic low-energy yawn): only then does the renderer play the
+  // one-pass falling-asleep introduction (00-08) before the resting 05-08
+  // loop. A mount with the companion ALREADY persisted as sleeping
+  // initializes `prevSleepDisplay` to true and never flips, so
+  // `sleepFromAwake` stays false and playback begins directly in the
+  // resting loop — a remount or app restart never replays the introduction.
+  // Entering care sleep while the cosmetic sleep is already showing is NOT
+  // a new flip (the companion never visually woke), so no second intro
+  // plays; waking flips it back off and the next genuine sleep re-arms it.
+  const sleepDisplay = sleeping || cosmeticSleepy;
+  const [prevSleepDisplay, setPrevSleepDisplay] = useState(sleepDisplay);
+  const [sleepFromAwake, setSleepFromAwake] = useState(false);
+  if (sleepDisplay !== prevSleepDisplay) {
+    setPrevSleepDisplay(sleepDisplay);
+    setSleepFromAwake(sleepDisplay);
+  }
+  // Memoized so the sprite's playback effects see a stable identity.
+  const sleepPlayback = useMemo<SleepPlayback | null>(
+    () => (sleepDisplay ? { intro: SLEEPING_INTRO_WINDOW, loop: SLEEPING_LOOP_WINDOW, playIntro: sleepFromAwake } : null),
+    [sleepDisplay, sleepFromAwake],
+  );
 
   const [prevEnergyLow, setPrevEnergyLow] = useState(energyLow);
   if (energyLow !== prevEnergyLow) {
@@ -410,7 +443,7 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
           state={displayState}
           direction={activeDirection}
           fps={8}
-          frameWindow={SLEEPING_LOOP_WINDOW}
+          sleepPlayback={sleepPlayback}
           finite={finite}
           playbackId={playbackId}
           onPlaybackComplete={onReactionComplete}

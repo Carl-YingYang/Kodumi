@@ -28,7 +28,14 @@ import {
   type CharacterArt,
   type CharacterDirection,
 } from '@/features/companions/characterManifest';
-import { REACTION_LOOPS, applyFrameWindow, type FrameWindow } from '@/features/companions/characterPlayback';
+import {
+  REACTION_LOOPS,
+  applyFrameWindow,
+  sleepPhaseForFrame,
+  type FrameWindow,
+  type SleepPlayback,
+  type SleepPlaybackPhase,
+} from '@/features/companions/characterPlayback';
 
 import { getPixelPerfectSize, type PixelArtSet } from './pixelSize';
 import { subscribeSpriteTicker, spriteTickerSubscriberCount } from './spriteTicker';
@@ -167,6 +174,17 @@ export interface PixelCharacterProps {
    *  settled sleeping subset (05-08). Applied ONLY when the RESOLVED state
    *  matches `window.state` — manifest fallbacks always play the full list. */
   frameWindow?: FrameWindow | null;
+  /** Optional TWO-PHASE sleeping playback (sleep-intro -> sleep-loop). When
+   *  set and the RESOLVED state is 'sleeping': with `playIntro` the intro
+   *  window's frames play exactly ONCE (frame-counted on the shared ticker,
+   *  never a timeout) and the loop window then repeats until wake; without
+   *  `playIntro` (persisted sleep / remount) playback starts directly in the
+   *  resting loop. Pause/resume preserves the phase and the current frame
+   *  position — the introduction never restarts after a background, and a
+   *  completed intro always resumes in the resting loop. Manifest fallbacks
+   *  never engage it (resolved 'idle' keeps playing untouched). Ignored for
+   *  every other state; has no effect on the code-drawn fallback renderer. */
+  sleepPlayback?: SleepPlayback | null;
   /** Finite playback: display the resolved frame list `loops` times, then
    *  fire onPlaybackComplete exactly once. Default false (infinite loop). */
   finite?: boolean;
@@ -202,6 +220,22 @@ export interface PixelCharacterProps {
  *  - locked silhouettes are TWO baked masks (1px outer rim behind, solid
  *    fill in front), tinted with the theme tokens — one solid shape, no
  *    outline artifacts, no runtime scaling hacks.
+ *
+ * Two-phase sleeping playback (`sleepPlayback` prop, optional):
+ *  - the sleeping state plays an explicit `sleep-intro` phase (the intro
+ *    window's frames — 00-08 — exactly ONCE, frame-counted on the shared
+ *    ticker) and then an explicit `sleep-loop` phase (the resting window's
+ *    frames — 05-08 — repeating until wake); the 08 -> 05 seam is direct
+ *    index arithmetic inside one subscription, with no second timer and no
+ *    completion callback that could go stale;
+ *  - `playIntro: false` (persisted sleep, room remount, app restart) begins
+ *    directly in the resting loop — the falling-asleep pass is replayed
+ *    only by a genuine awake -> sleeping transition;
+ *  - pause/resume preserves the phase and the frozen frame: sleep ticks
+ *    always ADVANCE, never reset, so backgrounding can never restart the
+ *    00-08 pass nor drop a sleeping companion back to idle;
+ *  - reduced motion never steps frames: one stable resting-subset frame
+ *    (05-08) while asleep, the static idle representation when awake.
  */
 function PixelCharacterInner({
   companionId,
@@ -217,6 +251,7 @@ function PixelCharacterInner({
   onPress,
   onFirstPaint,
   frameWindow = null,
+  sleepPlayback = null,
   finite = false,
   loops = REACTION_LOOPS,
   playbackId = 0,
@@ -249,13 +284,27 @@ function PixelCharacterInner({
 
   // The state actually shown; for state changes we preload the target frames
   // first, then swap — no blank flashes, no decode hitches on rapid taps.
-  // Only the frames that will actually DISPLAY are preloaded (e.g. the
-  // sleeping window preloads 05-08, not the whole nine-frame list).
+  // Only the frames that will actually DISPLAY are preloaded (the two-phase
+  // sleep preloads its intro pass — the resting loop is a subset — or just
+  // the resting subset under reduced motion).
   const [shown, setShown] = useState(resolved);
   useEffect(() => {
     if (!resolved || resolved.state === shown?.state) return;
     let alive = true;
-    const target = applyFrameWindow(statesInSet(art, set)[resolved.state] ?? [], resolved.state, frameWindow);
+    const full = statesInSet(art, set)[resolved.state] ?? [];
+    // The sleep target's actually-displayed set: the intro pass on a genuine
+    // transition (the resting loop is its subset) — or just the resting
+    // subset when the intro will not play (persisted sleep) or cannot
+    // (reduced motion: one stable resting frame).
+    const sleepWindow =
+      sleepPlayback && resolved.state === sleepPlayback.loop.state && resolved.state === sleepPlayback.intro.state
+        ? reduceMotion || !sleepPlayback.playIntro
+          ? sleepPlayback.loop
+          : sleepPlayback.intro
+        : null;
+    const target = sleepWindow
+      ? applyFrameWindow(full, resolved.state, sleepWindow)
+      : applyFrameWindow(full, resolved.state, frameWindow);
     void preloadCharacterFrames(target).then(() => {
       if (alive) setShown(resolved);
     });
@@ -263,23 +312,53 @@ function PixelCharacterInner({
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resolved, shown?.state, set]);
+  }, [resolved, shown?.state, set, reduceMotion, sleepPlayback]);
+
+  // --- Two-phase sleeping playback plan (sleep-intro -> sleep-loop) --------
+  // Engages ONLY when the RESOLVED state is 'sleeping' (a manifest fallback
+  // such as sleeping -> idle never engages: the fallback list plays intact).
+  // The plan is derived from PRIMITIVE props so its identity is stable across
+  // unrelated parent re-renders — the ticker subscription never churns.
+  const sleepRequested = Boolean(sleepPlayback);
+  const sleepPlayIntro = Boolean(sleepPlayback?.playIntro);
+  const sleepIntroFrom = sleepPlayback?.intro.from ?? -1;
+  const sleepIntroTo = sleepPlayback?.intro.to ?? -1;
+  const sleepLoopFrom = sleepPlayback?.loop.from ?? -1;
+  const sleepLoopTo = sleepPlayback?.loop.to ?? -1;
+  const sleepPlan = useMemo(() => {
+    if (!sleepPlayback || !resolved || resolved.state !== 'sleeping') return null;
+    if ((shown?.state ?? resolved.state) !== 'sleeping') return null;
+    const full = statesInSet(art, set).sleeping ?? [];
+    // The intro pass plays only on a genuine awake -> sleeping transition;
+    // persisted sleep starts with an empty intro (straight in the loop).
+    const intro = sleepPlayback.playIntro ? applyFrameWindow(full, 'sleeping', sleepPlayback.intro) : [];
+    const loop = applyFrameWindow(full, 'sleeping', sleepPlayback.loop);
+    if (!loop.length || (sleepPlayback.playIntro && !intro.length)) return null;
+    return { intro, loop };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sleepRequested, sleepPlayIntro, sleepIntroFrom, sleepIntroTo, sleepLoopFrom, sleepLoopTo, resolved, shown?.state, art, set]);
 
   const frames = useMemo(() => {
     if (!resolved) return [];
+    // Two-phase sleep: one progression list — the intro frames first (played
+    // once), then the resting loop frames (repeated). The intro -> loop
+    // handoff happens INSIDE one ticker subscription via the index mapping
+    // below; there is no second timer and no subscription churn at the seam.
+    if (sleepPlan) return [...sleepPlan.intro, ...sleepPlan.loop];
     const list = statesInSet(art, set)[shown?.state ?? resolved.state] ?? [];
     return applyFrameWindow(list, shown?.state ?? resolved.state, frameWindow);
-  }, [art, set, shown?.state, resolved, frameWindow]);
+  }, [art, set, shown?.state, resolved, frameWindow, sleepPlan]);
   const hasDirection = direction !== null && direction !== undefined;
 
   // Render-phase frame reset (react.dev "adjusting state when props change"):
   // a NEW animation run (state swap, playback restart, companion switch,
-  // window change) starts from frame 0 on its first committed paint — it
-  // never inherits a stale index, so idle restarts from its beginning after
-  // waking and the sleep loop opens on sleeping_05.
+  // window or sleep-mode change) starts from progression frame 0 on its
+  // first committed paint — it never inherits a stale index. Idle restarts
+  // from its beginning after waking, a genuine wake -> sleep intro opens on
+  // sleeping_00, and a persisted sleep opens on sleeping_05.
   const runKey = `${companionId}:${shown?.state ?? ''}:${playbackId}:${
     frameWindow ? `${frameWindow.state}:${frameWindow.from}:${frameWindow.to}` : ''
-  }`;
+  }:${sleepRequested ? `${sleepPlayIntro ? 'intro' : 'loop'}:${sleepIntroFrom}-${sleepIntroTo}:${sleepLoopFrom}-${sleepLoopTo}` : ''}`;
   const [prevRunKey, setPrevRunKey] = useState(runKey);
   const [frame, setFrame] = useState(0);
   if (runKey !== prevRunKey) {
@@ -287,13 +366,21 @@ function PixelCharacterInner({
     setFrame(0);
   }
 
-  // Preload the active state (+ idle as the default baseline) on mount.
+  // Preload the active state (+ idle as the default baseline) on mount. For
+  // the two-phase sleep only frames that can actually DISPLAY are preloaded:
+  // the intro pass (the resting loop is its subset) — or just the resting
+  // subset under reduced motion (no frame playback at all).
   useEffect(() => {
     if (!art || !resolved) return;
     const idle = statesInSet(art, set).idle ?? [];
-    void preloadCharacterFrames([...frames, ...idle]);
+    const displayFrames = sleepPlan
+      ? reduceMotion
+        ? sleepPlan.loop
+        : [...sleepPlan.intro, ...sleepPlan.loop]
+      : frames;
+    void preloadCharacterFrames([...displayFrames, ...idle]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [art, resolved?.state, set]);
+  }, [art, resolved?.state, set, sleepPlan, reduceMotion]);
 
   // Mount accounting + first-paint reset on identity change.
   useEffect(() => {
@@ -327,13 +414,22 @@ function PixelCharacterInner({
   // Finite runs count DISPLAYED frames of the resolved (and windowed) list:
   // after `loops` complete cycles the completion callback fires exactly once
   // and the run stops — never a third cycle.
+  //
+  // The two-phase sleep cycle is INFINITE and lives inside ONE subscription:
+  // every tick advances the progression index through the concatenated
+  // [intro..., loop...] list; the intro -> loop handoff is pure index
+  // arithmetic at the seam (see `source`), so there is no second timer, no
+  // completion callback, and no subscription churn when the phase flips.
+  // Waking (state leaves 'sleeping') tears the subscription down — there is
+  // never a pending intro-to-loop callback left behind.
   const animating = Boolean(art && resolved && animate && !hasDirection && !paused && !silhouette && !reduceMotion && frames.length > 1);
   useEffect(() => {
     if (!animating) return;
     const count = frames.length;
-    const total = finite ? count * Math.max(1, loops) : Number.POSITIVE_INFINITY;
-    // The first tick resets to frame 0 (setState inside the subscription
-    // callback, not in the effect body); afterwards the loop advances.
+    const sleepCycle = sleepPlan !== null;
+    // Finite runs (reactions) end by frame count; the sleep cycle ends only
+    // at wake, which unmounts this subscription.
+    const total = finite && !sleepCycle ? count * Math.max(1, loops) : Number.POSITIVE_INFINITY;
     let first = true;
     let displayed = 0;
     let finished = false;
@@ -341,10 +437,19 @@ function PixelCharacterInner({
       if (finished) return;
       if (first) {
         first = false;
-        displayed = 1;
-        setFrame(0);
+        if (sleepCycle) {
+          // The render-phase reset already painted progression frame 0
+          // (sleeping_00 on a genuine wake -> sleep intro, sleeping_05 for
+          // a persisted sleep). EVERY sleep tick — fresh or resumed-from-
+          // pause — advances the preserved position; the intro therefore
+          // never restarts when the tab regains focus or the app resumes.
+          setFrame((current) => (current + 1) % count);
+        } else {
+          displayed = 1;
+          setFrame(0);
+        }
       } else {
-        displayed += 1;
+        if (!sleepCycle) displayed += 1;
         setFrame((current) => (current + 1) % count);
       }
       if (displayed >= total) {
@@ -352,7 +457,7 @@ function PixelCharacterInner({
         completeRef.current?.();
       }
     });
-  }, [animating, fps, frames.length, shown?.state, finite, loops, playbackId]);
+  }, [animating, fps, frames.length, shown?.state, finite, loops, playbackId, sleepPlan]);
 
   // Finite playback that cannot animate RIGHT NOW (reduced motion, paused,
   // static direction pose, silhouette, single-frame state) completes
@@ -369,6 +474,24 @@ function PixelCharacterInner({
     completeRef.current?.();
   }, [finite, animating, playbackId, shown?.state]);
 
+  // --- Explicit sleeping playback phase -------------------------------------
+  // sleep-intro | sleep-loop, derived from the ACTUAL frame progression on
+  // the shared ticker (never from a timeout): the phase is 'sleep-intro'
+  // while the one-pass introduction is still playing and flips to
+  // 'sleep-loop' exactly when the intro's frame sequence has completed.
+  const sleepPhase: SleepPlaybackPhase | null = sleepPlan ? sleepPhaseForFrame(frame, sleepPlan.intro.length) : null;
+  const loggedSleepPhaseRef = useRef<SleepPlaybackPhase | null>(null);
+  useEffect(() => {
+    if (!__DEV__ || !sleepPhase) return;
+    if (loggedSleepPhaseRef.current === sleepPhase) return;
+    const from = loggedSleepPhaseRef.current;
+    loggedSleepPhaseRef.current = sleepPhase;
+    console.log(
+      `[PixelCharacter] ${companionId}: sleep ${from ?? 'none'} -> ${sleepPhase} at progression frame ${frame}` +
+        (sleepPlan ? ` (intro ${sleepPlan.intro.length}f, loop ${sleepPlan.loop.length}f, playIntro ${sleepPlayIntro})` : ''),
+    );
+  }, [sleepPhase, sleepPlan, sleepPlayIntro, companionId, frame]);
+
   // Pick the source for the current visual mode. All manifest entries are
   // static require() numbers (Metro-compatible), which expo-image accepts.
   const source: number | null = useMemo(() => {
@@ -377,13 +500,27 @@ function PixelCharacterInner({
     if (hasDirection) {
       return (rotations[direction as CharacterDirection] ?? rotations.south ?? frames[0] ?? null) as number | null;
     }
+    if (sleepPlan) {
+      const introLen = sleepPlan.intro.length;
+      const loopLen = sleepPlan.loop.length || 1;
+      const idx = frame < introLen ? frame : introLen + ((frame - introLen) % loopLen);
+      // Reduced motion skips animated frame playback entirely: one stable
+      // frame from the resting subset (05-08) — never an intro frame.
+      if (!animating && reduceMotion) {
+        return (sleepPlan.loop[0] ?? null) as number | null;
+      }
+      // Paused (tab blurred / backgrounded): freeze on the CURRENT
+      // progression frame — phase and position survive the blur, so the
+      // intro resumes where it stopped instead of restarting.
+      return (frames[Math.min(idx, frames.length - 1)] ?? null) as number | null;
+    }
     if (!animating && !animate) {
       // Static single frame (grid cards): canonical front view.
       return (rotations.south ?? frames[0] ?? null) as number | null;
     }
     if (!frames.length) return null;
     return frames[frame % frames.length] as number;
-  }, [art, set, hasDirection, direction, animating, animate, frames, frame]);
+  }, [art, set, hasDirection, direction, animating, animate, frames, frame, sleepPlan, reduceMotion]);
 
   // Idle float (UI thread only, hero stage).
   const floatY = useSharedValue(0);
@@ -499,8 +636,12 @@ function PixelCharacterInner({
  *    behavior every existing screen relies on;
  *  - `finite` + `onPlaybackComplete`: plays the resolved frame list exactly
  *    `loops` (2) times, counted from the ACTUAL frames, then fires once;
- *  - `frameWindow`: loops a sub-range only when the resolved state matches
- *    (the settled sleep loop 05-08), leaving manifest fallbacks untouched;
+ *  - `frameWindow`: loops a sub-range only when the resolved state matches,
+ *    leaving manifest fallbacks untouched;
+ *  - `sleepPlayback`: two-phase sleeping playback — the intro window's
+ *    frames play ONCE (sleep-intro), then the resting window repeats until
+ *    wake (sleep-loop); persisted sleep (`playIntro: false`) starts in the
+ *    resting loop; pause/resume preserves phase and frame position;
  *  - `playbackId`: latest interaction wins — a bump restarts the run from
  *    frame 0 and the previous subscription is torn down by effect cleanup.
  */

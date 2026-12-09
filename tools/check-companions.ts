@@ -14,6 +14,7 @@ import { MILESTONES } from '../src/features/companions/milestones';
 import {
   REACTION_LOOPS,
   SPRITE_FPS,
+  SLEEPING_INTRO_WINDOW,
   SLEEPING_LOOP_WINDOW,
   applyFrameWindow,
 } from '../src/features/companions/characterPlayback';
@@ -229,6 +230,55 @@ check('the active sleep loop resolves to EXACTLY sleeping_05..08 (base, x4, x6)'
       if (loop[0] !== 'sleeping_05.png') throw new Error(`${id}/${s.set}: first sleep frame is ${loop[0]}`);
     }
   }
+});
+
+check('the sleep intro (genuine awake -> sleeping) plays sleeping_00..08 exactly once through', () => {
+  const expected = Array.from({ length: 9 }, (_, i) => `sleeping_0${i}.png`);
+  for (const id of PNG_COMPANIONS) {
+    for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
+      const intro = applyFrameWindow(s.frames, 'sleeping', SLEEPING_INTRO_WINDOW);
+      if (intro.join() !== expected.join()) {
+        throw new Error(`${id}/${s.set}: sleep intro is [${intro.join(',')}]`);
+      }
+      // The introduction must START at frame 00 and complete one full pass.
+      if (intro[0] !== 'sleeping_00.png') throw new Error(`${id}/${s.set}: first intro frame is ${intro[0]}`);
+      if (intro[intro.length - 1] !== 'sleeping_08.png') throw new Error(`${id}/${s.set}: last intro frame is ${intro[intro.length - 1]}`);
+    }
+  }
+});
+
+check('intro -> resting loop handoff: 08 lands directly on 05, then 05-08 repeats seamlessly', () => {
+  for (const id of PNG_COMPANIONS) {
+    for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
+      const intro = applyFrameWindow(s.frames, 'sleeping', SLEEPING_INTRO_WINDOW);
+      const loop = applyFrameWindow(s.frames, 'sleeping', SLEEPING_LOOP_WINDOW);
+      // PixelCharacter's progression mapping: intro frames first (played
+      // once), then the loop repeats — the handoff is pure index arithmetic
+      // inside one subscription, no 00-04 frames after the intro.
+      const displayAt = (idx: number) => (idx < intro.length ? intro[idx] : loop[(idx - intro.length) % loop.length]);
+      const expected = [
+        'sleeping_00.png', 'sleeping_01.png', 'sleeping_02.png', 'sleeping_03.png', 'sleeping_04.png',
+        'sleeping_05.png', 'sleeping_06.png', 'sleeping_07.png', 'sleeping_08.png',
+        // handoff: 08 -> 05 (never back to 00-04), then the loop cycles:
+        'sleeping_05.png', 'sleeping_06.png', 'sleeping_07.png', 'sleeping_08.png', 'sleeping_05.png',
+      ];
+      const displayed = Array.from({ length: expected.length }, (_, idx) => displayAt(idx));
+      if (displayed.join() !== expected.join()) {
+        throw new Error(`${id}/${s.set}: intro->loop display is [${displayed.join(',')}]`);
+      }
+    }
+  }
+});
+
+check('the sleep intro window never corrupts manifest fallbacks either', () => {
+  // A short list (shorter than the intro window) must pass through untouched.
+  const shortList = applyFrameWindow(['a.png', 'b.png'], 'sleeping', SLEEPING_INTRO_WINDOW);
+  if (shortList.join() !== 'a.png,b.png') throw new Error('short list was sliced by the intro window');
+  // A window whose state does not match the RESOLVED state is a no-op
+  // (no sleeping art -> resolved to idle): the fallback list plays intact.
+  const full = ['sleeping_00.png', 'sleeping_01.png', 'sleeping_02.png'];
+  const resolvedIdle = applyFrameWindow(full, 'idle', SLEEPING_INTRO_WINDOW);
+  if (resolvedIdle.length !== full.length) throw new Error('fallback list was sliced by the intro window');
 });
 
 check('frame window never corrupts manifest fallbacks', () => {

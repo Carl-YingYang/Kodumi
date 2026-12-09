@@ -9,10 +9,12 @@
  *   reaction plays at most two complete cycles, then idle.
  * - Drag/touch move: 8-direction look-around via the static rotation frames,
  *   snaps back to south after release.
- * - After ~15s without input: `sleeping` (cosmetic auto-sleep) — its PNG
- *   loop shows ONLY the settled frames 05-08; any touch wakes with
- *   `surprised`. The manual state-picker preview intentionally shows the
- *   full frame list (art preview, not the care sleep).
+ * - After ~15s without input: `sleeping` (cosmetic auto-sleep) — the same
+ *   TWO-PHASE sleeping playback as the Care Room: the genuine idle-timer
+ *   awake -> sleeping transition plays the one-pass falling-asleep intro
+ *   (00-08), then the settled frames 05-08 repeat until wake; any touch
+ *   wakes with `surprised`. The manual state-picker preview intentionally
+ *   shows the full frame list (art preview, not the sleep state).
  * - Poke/Cheer exposed through the same imperative handle as CompanionStage
  *   so the detail modal buttons keep working.
  *
@@ -36,10 +38,24 @@ import {
 
 import { PixelCharacter, directionFromTouch } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
-import { SLEEPING_LOOP_WINDOW } from '@/features/companions/characterPlayback';
+import { SLEEPING_INTRO_WINDOW, SLEEPING_LOOP_WINDOW, type SleepPlayback } from '@/features/companions/characterPlayback';
 
 const IDLE_MS = 15000;
 const HOLD_MS = 350;
+
+/**
+ * The cosmetic auto-sleep plays the full TWO-PHASE sleep experience: the
+ * idle-timer fire IS the genuine awake -> sleeping transition, so the one-
+ * pass falling-asleep intro (00-08) plays before the resting 05-08 loop.
+ * Module-level constant: a stable identity so the sprite's playback
+ * effects never churn. The manual state-picker preview never receives this
+ * control and keeps looping the full nine-frame art list.
+ */
+const COSMETIC_SLEEP_PLAYBACK: SleepPlayback = {
+  intro: SLEEPING_INTRO_WINDOW,
+  loop: SLEEPING_LOOP_WINDOW,
+  playIntro: true,
+};
 
 export interface PngCompanionStageHandle {
   poke(): void;
@@ -320,7 +336,7 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
         silhouette={silhouette}
         floating={!silhouette && state === 'idle' && !direction}
         animate={!silhouette}
-        frameWindow={sleeping ? SLEEPING_LOOP_WINDOW : null}
+        sleepPlayback={sleeping && !silhouette ? COSMETIC_SLEEP_PLAYBACK : null}
         finite={finiteRun && !silhouette}
         playbackId={playbackId}
         onPlaybackComplete={onReactionComplete}
