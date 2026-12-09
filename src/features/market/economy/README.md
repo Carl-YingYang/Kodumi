@@ -254,3 +254,37 @@ backend, no real-money purchases, no player-to-player trading yet. The ONE
 equipped companion's Inkbits perk IS wired into lesson completion (via
 `calculateLessonReward`) and the chest discount into chest opens; the other
 perk effects remain descriptive.
+
+## Companion care economy (features/care)
+
+The care room spends and earns Inkbits through the market store's atomic
+`spend`/`earn` only. Rates (constants in `features/care/careConstants.ts`):
+
+**Spending (foods, pay per use, no inventory)**
+
+| Food | Cost | Hunger | GP | Daily GP cap |
+| --- | --- | --- | --- | --- |
+| Rice ball | Free | +25 | 4 | 3 feeds/day |
+| Dumpling | 20 | +40 | 7 | 3 feeds/day |
+| Spirit fruit | 60 | +70 | 10 | 3 feeds/day |
+
+**Earning (daily care)**
+
+| Event | Reward |
+| --- | --- |
+| Daily routine claimed (feed + play + nap) | +20 |
+| Care streak milestones (3/7/14/30 days) | +30/+100/+200/+500 |
+| Growth Points from care | 70 GP/day cap (30 feed + 18 play + 10 sleep + 12 routine) |
+
+**Break-even check.** A casual player earns ~55-70 Ink/day from lessons. The
+routine pays 20/day (~30% of casual income) but ONLY when all three care tasks
+are done, so it rewards returning without dominating lesson income. The food
+sink counterbalances it: buying only Spirit fruit at the 3-feed cap costs
+180/day against the 20 routine refund (net -160/day, a deliberate voluntary
+sink); the free rice ball keeps the whole loop playable at zero cost. Streak
+milestones (30/100/200/500 every 3/7/14/30 days) average ~28/day across a
+perfect month - under half a casual day's lesson income, paid only on actual
+milestone days. Growth pacing: 70 GP/day cap with stage gates of 120/500/1500
+GP AND 3/10/30 care days means full evolution takes ~6 weeks of daily care -
+the loop is a retention hook, not an Inkbits faucet: max routine income is
+20 + milestone amortization (< 50/day), always below the food sink ceiling.

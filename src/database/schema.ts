@@ -260,3 +260,18 @@ export const V5_STATEMENTS = [
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )`,
 ];
+
+// ---------------------------------------------------------------------------
+// Version 6: Companion care state (Pou-style care room). A separate additive
+// key/value store for the equipped companion's needs/growth and the daily
+// care routine, keyed by account scope (signed-in user id or 'guest') with
+// the same never-leak pattern as market_state. Nothing here participates in
+// cloud sync and no existing table is touched.
+// ---------------------------------------------------------------------------
+export const V6_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS care_state (
+      scope TEXT PRIMARY KEY,
+      state TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`,
+];

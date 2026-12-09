@@ -8,6 +8,8 @@
  */
 import { PixelCharacter } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
+import { resolveStageArtId } from '@/features/companions/stageArt';
+import type { CareStage } from '@/features/care/careTypes';
 
 import { PixelCompanion } from './PixelCompanion';
 
@@ -31,6 +33,9 @@ export interface CompanionArtProps {
   state?: CharacterAnimState;
   /** 8-way look-around direction (PNG path only). */
   direction?: CharacterDirection | null;
+  /** Care growth stage: stage-specific manifest art ("<id>@<stage>") is used
+   *  when present, otherwise the baby art is the honest fallback. */
+  stage?: CareStage | null;
   silhouette?: boolean;
   /** Gentle float loop (PNG path only, hero only). */
   floating?: boolean;
@@ -49,6 +54,7 @@ export function CompanionArt({
   animate = false,
   state = 'idle',
   direction = null,
+  stage = null,
   silhouette = false,
   floating = false,
   paused = false,
@@ -58,6 +64,28 @@ export function CompanionArt({
   accessibilityLabel,
   style,
 }: CompanionArtProps) {
+  // Stage art convention: "<id>@<stage>" entries in the manifest win; the
+  // base (baby) art is the fallback for every stage until real art exists.
+  const artId = resolveStageArtId(companionId, stage);
+  if (artId !== companionId) {
+    return (
+      <PixelCharacter
+        companionId={artId}
+        state={state}
+        direction={direction}
+        size={size}
+        fps={fps ?? 8}
+        paused={paused}
+        silhouette={silhouette}
+        floating={floating}
+        animate={animate}
+        onPress={onPress}
+        onFirstPaint={onFirstPaint}
+        accessibilityLabel={accessibilityLabel}
+        style={style}
+      />
+    );
+  }
   if (hasCharacterArt(companionId)) {
     return (
       <PixelCharacter
