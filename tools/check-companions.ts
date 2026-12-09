@@ -3,12 +3,20 @@
 // useful after retuning the economy or editing art. NOT shipped in the app bundle.
 import './dev-preload'; // must be the FIRST import so __DEV__ exists before catalog evaluation
 
+import fs from 'node:fs';
+
 import { COMPANION_CATALOG, RARITY_ORDER, companionsOfRarity, STARTER_COMPANION_ID } from '../src/features/companions/catalog';
 import { validateCatalog } from '../src/features/companions/catalog';
 import { validateCatalogPower, getActivePerk, PERK_CAPS, effectiveMarketTaxRate, chestDiscountedPrice } from '../src/features/companions/power';
 import { BODY_GRIDS, SPRITE_PALETTES, SPRITE_PARTS, GRID } from '../src/features/companions/sprites';
 import { faceGrid, EXPRESSIONS, MICRO_EXPRESSIONS } from '../src/features/companions/expressions';
 import { MILESTONES } from '../src/features/companions/milestones';
+import {
+  REACTION_LOOPS,
+  SPRITE_FPS,
+  SLEEPING_LOOP_WINDOW,
+  applyFrameWindow,
+} from '../src/features/companions/characterPlayback';
 
 let failures = 0;
 function check(name: string, fn: () => void) {
@@ -151,6 +159,100 @@ check('sprite parts render within 32x32 canvas', () => {
       }
     }
   }
+});
+
+// ---------------------------------------------------------------------------
+// Animation playback contract (PixelCharacter / CareStage / PngCompanionStage)
+// The generated characterManifest.ts cannot be imported here (its require()
+// calls load PNG binaries), so the sleeping frame lists are parsed from the
+// manifest SOURCE TEXT and cross-checked against the assets on disk.
+// ---------------------------------------------------------------------------
+
+const REPO_ROOT = new URL('..', import.meta.url).pathname;
+const MANIFEST_PATH = REPO_ROOT + 'src/features/companions/characterManifest.ts';
+const MANIFEST_SOURCE = fs.readFileSync(MANIFEST_PATH, 'utf8');
+
+interface SleepingSet {
+  set: string; // 'states' | 'states@x4' | 'states@x6'
+  frames: string[]; // file names in manifest order, e.g. sleeping_00.png
+}
+
+function parseSleepingSets(manifestSource: string, companionId: string): SleepingSet[] {
+  const re = new RegExp(`assets/characters-v2/${companionId}/(states(?:@x4|@x6)?)/sleeping/sleeping_(\\d{2})\\.png`, 'g');
+  const bySet = new Map<string, string[]>();
+  for (const m of manifestSource.matchAll(re)) {
+    const list = bySet.get(m[1]) ?? [];
+    list.push(`sleeping_${m[2]}.png`);
+    bySet.set(m[1], list);
+  }
+  return [...bySet.entries()].map(([set, frames]) => ({ set, frames }));
+}
+
+const PNG_COMPANIONS = ['kodumi', 'commit-phoenix', 'compile-dragon', 'kernel-kitsune', 'nebulumi', 'root-stag'];
+
+check('every PNG companion has a full 9-frame sleeping list in the manifest (base, x4, x6)', () => {
+  const expected = Array.from({ length: 9 }, (_, i) => `sleeping_0${i}.png`);
+  for (const id of PNG_COMPANIONS) {
+    const sets = parseSleepingSets(MANIFEST_SOURCE, id);
+    if (sets.length !== 3) throw new Error(`${id}: expected 3 baked sets in the manifest, got ${sets.length}`);
+    for (const s of sets) {
+      if (s.frames.length !== 9) throw new Error(`${id}/${s.set}: ${s.frames.length} sleeping frames, expected 9`);
+      if (s.frames.join() !== expected.join()) {
+        throw new Error(`${id}/${s.set}: frames out of order: ${s.frames.join(',')}`);
+      }
+    }
+  }
+});
+
+check('sleeping assets 00-08 exist on disk for every PNG companion (base, x4, x6)', () => {
+  for (const id of PNG_COMPANIONS) {
+    for (const dir of ['states', 'states@x4', 'states@x6']) {
+      for (let i = 0; i <= 8; i++) {
+        const p = `${REPO_ROOT}assets/characters-v2/${id}/${dir}/sleeping/sleeping_0${i}.png`;
+        if (!fs.existsSync(p)) throw new Error(`missing ${p}`);
+      }
+    }
+  }
+});
+
+check('the active sleep loop resolves to EXACTLY sleeping_05..08 (base, x4, x6)', () => {
+  const expected = ['sleeping_05.png', 'sleeping_06.png', 'sleeping_07.png', 'sleeping_08.png'];
+  for (const id of PNG_COMPANIONS) {
+    for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
+      // PixelCharacter slices the SET-SPECIFIC list when the resolved state
+      // matches the window state — verify the exact resulting sequence.
+      const loop = applyFrameWindow(s.frames, 'sleeping', SLEEPING_LOOP_WINDOW);
+      if (loop.join() !== expected.join()) {
+        throw new Error(`${id}/${s.set}: active sleep loop is [${loop.join(',')}]`);
+      }
+      // The first displayed sleep-loop frame must be 05.
+      if (loop[0] !== 'sleeping_05.png') throw new Error(`${id}/${s.set}: first sleep frame is ${loop[0]}`);
+    }
+  }
+});
+
+check('frame window never corrupts manifest fallbacks', () => {
+  // A short list (shorter than the window) must pass through untouched...
+  const shortList = applyFrameWindow(['a.png', 'b.png'], 'sleeping', SLEEPING_LOOP_WINDOW);
+  if (shortList.join() !== 'a.png,b.png') throw new Error('short list was sliced');
+  // ...and a window whose state does not match the RESOLVED state is a no-op
+  // (e.g. no sleeping art -> resolved to idle): no foreign frames are cut.
+  const full = ['sleeping_00.png', 'sleeping_01.png', 'sleeping_02.png'];
+  const resolvedIdle = applyFrameWindow(full, 'idle', SLEEPING_LOOP_WINDOW);
+  if (resolvedIdle.length !== full.length) throw new Error('fallback list was sliced');
+});
+
+check('reaction two-loop arithmetic uses the real frame count', () => {
+  if (REACTION_LOOPS !== 2) throw new Error(`REACTION_LOOPS is ${REACTION_LOOPS}`);
+  // A nine-frame reaction displays exactly 18 frames before completion,
+  // an eight-frame reaction exactly 16 — completion fires once, no third loop.
+  const displayed = (frames: number) => frames * REACTION_LOOPS;
+  if (displayed(9) !== 18) throw new Error('9-frame reaction should display 18 frames');
+  if (displayed(8) !== 16) throw new Error('8-frame reaction should display 16 frames');
+  // Two loops of the nominal 9-frame reaction at the shared FPS:
+  const twoLoopMs = (displayed(9) / SPRITE_FPS) * 1000;
+  if (Math.round(twoLoopMs) !== 2250) throw new Error(`two loops at ${SPRITE_FPS}fps should be ~2250ms, got ${twoLoopMs}`);
+  if (SPRITE_FPS !== 8) throw new Error('CareStage / PngCompanionStage render at 8fps; update this check if that changes');
 });
 
 if (failures > 0) {

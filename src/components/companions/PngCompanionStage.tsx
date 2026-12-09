@@ -3,19 +3,28 @@
  * (kodumi, commit-phoenix, compile-dragon, kernel-kitsune, nebulumi,
  * root-stag). Mirrors the CompanionStage interaction model, simplified for
  * the 6 animation states the PNG pipeline provides:
- * - Tap: wake + `surprised` once (manifest fallback for missing states,
- *   e.g. Kodumi), then back to idle.
- * - Press & hold (>=350ms): `happy` loop while held, back to idle on release.
+ * - Tap: wake + `surprised` for exactly TWO complete cycles (manifest
+ *   fallback for missing states, e.g. Kodumi), then back to idle.
+ * - Press & hold (>=350ms): `happy` loop while held; on release the happy
+ *   reaction plays at most two complete cycles, then idle.
  * - Drag/touch move: 8-direction look-around via the static rotation frames,
  *   snaps back to south after release.
- * - After ~15s without input: `sleeping`; any touch wakes with `surprised`.
+ * - After ~15s without input: `sleeping` (cosmetic auto-sleep) — its PNG
+ *   loop shows ONLY the settled frames 05-08; any touch wakes with
+ *   `surprised`. The manual state-picker preview intentionally shows the
+ *   full frame list (art preview, not the care sleep).
  * - Poke/Cheer exposed through the same imperative handle as CompanionStage
- *   so the hero card buttons keep working.
+ *   so the detail modal buttons keep working.
  *
- * All timers are cleared on unmount and while paused (screen blurred); rapid
- * taps never queue animations (single react-timer, latest wins).
+ * Reactions are frame-counted by PixelCharacter (finite playback, exactly
+ * REACTION_LOOPS = 2 complete cycles of the RESOLVED frame list) — there are
+ * no reaction timeouts left, so a cleared timer can never strand a reaction.
+ * While paused (sheet closed / blurred) the stage resets to idle: reactions,
+ * holds and the cosmetic auto-sleep are cancelled, never resumed stale.
+ * Rapid taps never queue: every new reaction bumps the playback generation,
+ * which restarts from frame 0 and invalidates the previous run.
  */
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -27,10 +36,10 @@ import {
 
 import { PixelCharacter, directionFromTouch } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
+import { SLEEPING_LOOP_WINDOW } from '@/features/companions/characterPlayback';
 
 const IDLE_MS = 15000;
 const HOLD_MS = 350;
-const TAP_REACT_MS = 900;
 
 export interface PngCompanionStageHandle {
   poke(): void;
@@ -63,12 +72,16 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
   ref,
 ) {
   const [state, setState] = useState<CharacterAnimState>(initialState);
+  /** True while a finite reaction run is playing (exactly two cycles). */
+  const [finiteRun, setFiniteRun] = useState(false);
+  /** Playback generation: bumping restarts the run from frame 0 and tears
+   *  down the previous subscription — latest interaction wins, never queued. */
+  const [playbackId, setPlaybackId] = useState(0);
   const [direction, setDirection] = useState<CharacterDirection | null>(null);
   const [sleeping, setSleeping] = useState(false);
 
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reactTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const grantLocation = useRef<{ x: number; y: number } | null>(null);
   const lastLocation = useRef<{ x: number; y: number } | null>(null);
   const grantTime = useRef(0);
@@ -83,10 +96,8 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
   function clearTimers() {
     if (idleTimer.current) clearTimeout(idleTimer.current);
     if (holdTimer.current) clearTimeout(holdTimer.current);
-    if (reactTimer.current) clearTimeout(reactTimer.current);
     idleTimer.current = null;
     holdTimer.current = null;
-    reactTimer.current = null;
   }
 
   function resetIdle() {
@@ -98,23 +109,28 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     }, IDLE_MS);
   }
 
-  /** A timed state that returns to idle afterwards (latest call wins — rapid
-   *  taps never stack queued reactions). */
-  function react(next: CharacterAnimState, ms: number) {
-    if (reactTimer.current) clearTimeout(reactTimer.current);
+  /** Start a finite reaction: state + generation bump; PixelCharacter counts
+   *  the resolved frames and fires onReactionComplete after two full cycles.
+   *  There is NO timeout — completion cannot be orphaned by a cleared timer. */
+  function react(next: CharacterAnimState) {
     setState(next);
-    reactTimer.current = setTimeout(() => {
-      reactTimer.current = null;
-      setState('idle');
-    }, ms);
+    setFiniteRun(true);
+    setPlaybackId((prev) => prev + 1);
   }
+
+  /** Exactly-once completion of the CURRENT finite run (older runs had their
+   *  subscriptions torn down by effect cleanup, so they cannot fire). */
+  const onReactionComplete = useCallback(() => {
+    setFiniteRun(false);
+    setState('idle');
+  }, []);
 
   /** Wakes from sleep with a surprised reaction. Returns true if it woke. */
   function wake(): boolean {
     if (!sleepingRef.current) return false;
     setSleeping(false);
     sleepingRef.current = false;
-    react('surprised', TAP_REACT_MS);
+    react('surprised');
     return true;
   }
 
@@ -131,7 +147,9 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     if (silhouette) return;
     holdTimer.current = setTimeout(() => {
       heldRef.current = true;
-      setState('happy'); // happy loop while held
+      // The hold shows happy CONTINUOUSLY (no finite run) until release.
+      setFiniteRun(false);
+      setState('happy');
     }, HOLD_MS);
   }
 
@@ -162,10 +180,11 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
       // Snap back to south after the look-around.
       setDirection(null);
     } else if (!heldRef.current && !sleepingRef.current) {
-      // Short clean press = tap: surprised once, then idle.
-      react('surprised', TAP_REACT_MS);
+      // Short clean press = tap: surprised for two cycles, then idle.
+      react('surprised');
     } else if (heldRef.current) {
-      react('happy', 450);
+      // Release: happy is bounded to two complete cycles, then idle.
+      react('happy');
     }
     heldRef.current = false;
     grantLocation.current = null;
@@ -177,7 +196,7 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     onInteract?.();
     clearTimers();
     const woke = wake();
-    if (!woke) react('surprised', TAP_REACT_MS);
+    if (!woke) react('surprised');
     resetIdle();
   }
 
@@ -187,7 +206,7 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
     clearTimers();
     setSleeping(false);
     sleepingRef.current = false;
-    react('happy', TAP_REACT_MS);
+    react('happy');
     resetIdle();
   }
 
@@ -202,14 +221,15 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
       setSleeping(false);
       sleepingRef.current = false;
       heldRef.current = true;
-      setState('happy'); // happy loop while held
+      setFiniteRun(false); // hold = continuous happy, not a finite run
+      setState('happy');
       resetIdle();
     },
     petEnd: () => {
       if (silhouette || paused) return;
       if (heldRef.current) {
         heldRef.current = false;
-        react('happy', 450);
+        react('happy');
       }
       resetIdle();
     },
@@ -219,16 +239,33 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
       clearTimers();
       setSleeping(false);
       sleepingRef.current = false;
+      setFiniteRun(false); // manual preview persists until another action
       const resolved = resolveCharacterState(companionId, next);
       setState(resolved ? resolved.state : 'idle');
       resetIdle();
     },
   }));
 
+  // Predictable reset while hidden (render-phase state adjustment, so the
+  // FIRST hidden frame is already clean): no reaction resumes stale, no
+  // cosmetic sleep keeps looping, no preview state leaks across sheet reopen.
+  const [prevPaused, setPrevPaused] = useState(paused);
+  if (paused !== prevPaused) {
+    setPrevPaused(paused);
+    setSleeping(false);
+    setFiniteRun(false);
+    setState('idle');
+  }
+
+  // Timers and refs clear in effects (never during render).
   useEffect(() => {
+    if (paused) {
+      clearTimers();
+      heldRef.current = false;
+      return clearTimers; // unmount cleanup
+    }
     resetIdle();
-    if (paused) clearTimers();
-    return () => clearTimers();
+    return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paused, silhouette]);
 
@@ -283,6 +320,10 @@ export const PngCompanionStage = forwardRef<PngCompanionStageHandle, PngCompanio
         silhouette={silhouette}
         floating={!silhouette && state === 'idle' && !direction}
         animate={!silhouette}
+        frameWindow={sleeping ? SLEEPING_LOOP_WINDOW : null}
+        finite={finiteRun && !silhouette}
+        playbackId={playbackId}
+        onPlaybackComplete={onReactionComplete}
       />
     </View>
   );

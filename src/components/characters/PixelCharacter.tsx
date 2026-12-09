@@ -28,6 +28,7 @@ import {
   type CharacterArt,
   type CharacterDirection,
 } from '@/features/companions/characterManifest';
+import { REACTION_LOOPS, applyFrameWindow, type FrameWindow } from '@/features/companions/characterPlayback';
 
 import { getPixelPerfectSize, type PixelArtSet } from './pixelSize';
 import { subscribeSpriteTicker, spriteTickerSubscriberCount } from './spriteTicker';
@@ -159,6 +160,26 @@ export interface PixelCharacterProps {
   onPress?: () => void;
   /** Fires once when the first frame has actually painted (cold-start metric). */
   onFirstPaint?: () => void;
+  // --- Optional playback controls (backward compatible; existing callers
+  // that omit them keep the default infinite loop, unchanged) ---
+
+  /** Restrict the active loop to a sub-range of the state's frames, e.g. the
+   *  settled sleeping subset (05-08). Applied ONLY when the RESOLVED state
+   *  matches `window.state` — manifest fallbacks always play the full list. */
+  frameWindow?: FrameWindow | null;
+  /** Finite playback: display the resolved frame list `loops` times, then
+   *  fire onPlaybackComplete exactly once. Default false (infinite loop). */
+  finite?: boolean;
+  /** Complete cycles for finite playback (default REACTION_LOOPS = 2). */
+  loops?: number;
+  /** Playback generation token: bumping it restarts a finite run from frame 0
+   *  (latest interaction wins) without changing the state. */
+  playbackId?: number;
+  /** Fires exactly once per finite playback run, after the final frame of the
+   *  final loop has been displayed. Never fires for infinite playback. If the
+   *  sprite cannot animate (reduced motion, paused, static, single frame),
+   *  completion fires immediately so a reaction can never get stuck. */
+  onPlaybackComplete?: () => void;
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
 }
@@ -195,6 +216,11 @@ function PixelCharacterInner({
   animate = true,
   onPress,
   onFirstPaint,
+  frameWindow = null,
+  finite = false,
+  loops = REACTION_LOOPS,
+  playbackId = 0,
+  onPlaybackComplete,
   accessibilityLabel,
   style,
 }: PixelCharacterProps) {
@@ -223,11 +249,14 @@ function PixelCharacterInner({
 
   // The state actually shown; for state changes we preload the target frames
   // first, then swap — no blank flashes, no decode hitches on rapid taps.
+  // Only the frames that will actually DISPLAY are preloaded (e.g. the
+  // sleeping window preloads 05-08, not the whole nine-frame list).
   const [shown, setShown] = useState(resolved);
   useEffect(() => {
     if (!resolved || resolved.state === shown?.state) return;
     let alive = true;
-    void preloadCharacterFrames(statesInSet(art, set)[resolved.state] ?? []).then(() => {
+    const target = applyFrameWindow(statesInSet(art, set)[resolved.state] ?? [], resolved.state, frameWindow);
+    void preloadCharacterFrames(target).then(() => {
       if (alive) setShown(resolved);
     });
     return () => {
@@ -238,9 +267,25 @@ function PixelCharacterInner({
 
   const frames = useMemo(() => {
     if (!resolved) return [];
-    return statesInSet(art, set)[shown?.state ?? resolved.state] ?? [];
-  }, [art, set, shown?.state, resolved]);
+    const list = statesInSet(art, set)[shown?.state ?? resolved.state] ?? [];
+    return applyFrameWindow(list, shown?.state ?? resolved.state, frameWindow);
+  }, [art, set, shown?.state, resolved, frameWindow]);
   const hasDirection = direction !== null && direction !== undefined;
+
+  // Render-phase frame reset (react.dev "adjusting state when props change"):
+  // a NEW animation run (state swap, playback restart, companion switch,
+  // window change) starts from frame 0 on its first committed paint — it
+  // never inherits a stale index, so idle restarts from its beginning after
+  // waking and the sleep loop opens on sleeping_05.
+  const runKey = `${companionId}:${shown?.state ?? ''}:${playbackId}:${
+    frameWindow ? `${frameWindow.state}:${frameWindow.from}:${frameWindow.to}` : ''
+  }`;
+  const [prevRunKey, setPrevRunKey] = useState(runKey);
+  const [frame, setFrame] = useState(0);
+  if (runKey !== prevRunKey) {
+    setPrevRunKey(runKey);
+    setFrame(0);
+  }
 
   // Preload the active state (+ idle as the default baseline) on mount.
   useEffect(() => {
@@ -270,25 +315,59 @@ function PixelCharacterInner({
     }
   }, [onFirstPaint]);
 
+  // Playback completion — kept in a ref so the latest callback always wins
+  // and no stale closure can ever resolve an older run.
+  const completeRef = useRef(onPlaybackComplete);
+  useEffect(() => {
+    completeRef.current = onPlaybackComplete;
+  }, [onPlaybackComplete]);
+
   // Frame stepping through the shared ticker. Static grids, silhouettes,
   // direction look-around, paused and reduced-motion sprites never subscribe.
-  const [frame, setFrame] = useState(0);
+  // Finite runs count DISPLAYED frames of the resolved (and windowed) list:
+  // after `loops` complete cycles the completion callback fires exactly once
+  // and the run stops — never a third cycle.
   const animating = Boolean(art && resolved && animate && !hasDirection && !paused && !silhouette && !reduceMotion && frames.length > 1);
   useEffect(() => {
     if (!animating) return;
     const count = frames.length;
+    const total = finite ? count * Math.max(1, loops) : Number.POSITIVE_INFINITY;
     // The first tick resets to frame 0 (setState inside the subscription
     // callback, not in the effect body); afterwards the loop advances.
     let first = true;
+    let displayed = 0;
+    let finished = false;
     return subscribeSpriteTicker(fps, () => {
+      if (finished) return;
       if (first) {
         first = false;
+        displayed = 1;
         setFrame(0);
-        return;
+      } else {
+        displayed += 1;
+        setFrame((current) => (current + 1) % count);
       }
-      setFrame((current) => (current + 1) % count);
+      if (displayed >= total) {
+        finished = true;
+        completeRef.current?.();
+      }
     });
-  }, [animating, fps, frames.length, shown?.state]);
+  }, [animating, fps, frames.length, shown?.state, finite, loops, playbackId]);
+
+  // Finite playback that cannot animate RIGHT NOW (reduced motion, paused,
+  // static direction pose, silhouette, single-frame state) completes
+  // immediately — a reaction must never get stuck just because the shared
+  // ticker is not running. The once-per-run guard keeps the callback to a
+  // single fire even when the effect re-runs within the same run (e.g. the
+  // preloaded state swap changing `shown`); the parent transitions to idle.
+  const completedRunRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!finite || animating) return;
+    const runKey = `${playbackId}:${shown?.state ?? ''}`;
+    if (completedRunRef.current === runKey) return;
+    completedRunRef.current = runKey;
+    completeRef.current?.();
+  }, [finite, animating, playbackId, shown?.state]);
 
   // Pick the source for the current visual mode. All manifest entries are
   // static require() numbers (Metro-compatible), which expo-image accepts.
@@ -414,6 +493,16 @@ function PixelCharacterInner({
 /**
  * Memoized leaf: re-renders only itself on frame swaps (8 fps), never its
  * parents. Grids use `animate={false}` and cost one static image.
+ *
+ * Playback contract (see features/companions/characterPlayback.ts):
+ *  - default (no playback props): infinite loop of the resolved state — the
+ *    behavior every existing screen relies on;
+ *  - `finite` + `onPlaybackComplete`: plays the resolved frame list exactly
+ *    `loops` (2) times, counted from the ACTUAL frames, then fires once;
+ *  - `frameWindow`: loops a sub-range only when the resolved state matches
+ *    (the settled sleep loop 05-08), leaving manifest fallbacks untouched;
+ *  - `playbackId`: latest interaction wins — a bump restarts the run from
+ *    frame 0 and the previous subscription is torn down by effect cleanup.
  */
 export const PixelCharacter = memo(PixelCharacterInner);
 

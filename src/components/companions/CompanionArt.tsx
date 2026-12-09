@@ -8,6 +8,7 @@
  */
 import { PixelCharacter } from '@/components/characters/PixelCharacter';
 import { hasCharacterArt, resolveCharacterState, type CharacterAnimState, type CharacterDirection } from '@/features/companions/characterManifest';
+import type { FrameWindow } from '@/features/companions/characterPlayback';
 import { resolveStageArtId } from '@/features/companions/stageArt';
 import type { CareStage } from '@/features/care/careTypes';
 
@@ -44,6 +45,14 @@ export interface CompanionArtProps {
   onPress?: () => void;
   /** Fires on the first painted frame of the PNG path (cold-start metric). */
   onFirstPaint?: () => void;
+  /** Optional playback controls (PNG path only — the code-drawn fallback
+   *  has no frame lists and keeps its own bounded-expression contract):
+   *  finite reaction loops, frame windows (sleep 05-08), generation tokens. */
+  frameWindow?: FrameWindow | null;
+  finite?: boolean;
+  loops?: number;
+  playbackId?: number;
+  onPlaybackComplete?: () => void;
   accessibilityLabel?: string;
   style?: import('react-native').StyleProp<import('react-native').ViewStyle>;
 }
@@ -61,6 +70,11 @@ export function CompanionArt({
   fps,
   onPress,
   onFirstPaint,
+  frameWindow = null,
+  finite = false,
+  loops,
+  playbackId = 0,
+  onPlaybackComplete,
   accessibilityLabel,
   style,
 }: CompanionArtProps) {
@@ -81,6 +95,11 @@ export function CompanionArt({
         animate={animate}
         onPress={onPress}
         onFirstPaint={onFirstPaint}
+        frameWindow={frameWindow}
+        finite={finite}
+        loops={loops}
+        playbackId={playbackId}
+        onPlaybackComplete={onPlaybackComplete}
         accessibilityLabel={accessibilityLabel}
         style={style}
       />
@@ -100,6 +119,11 @@ export function CompanionArt({
         animate={animate}
         onPress={onPress}
         onFirstPaint={onFirstPaint}
+        frameWindow={frameWindow}
+        finite={finite}
+        loops={loops}
+        playbackId={playbackId}
+        onPlaybackComplete={onPlaybackComplete}
         accessibilityLabel={accessibilityLabel}
         style={style}
       />

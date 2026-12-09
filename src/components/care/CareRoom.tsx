@@ -62,7 +62,7 @@ import {
   STARTER_COMPANION_ID,
 } from '@/features/companions/catalog';
 import { directionFromTouch } from '@/components/characters/PixelCharacter';
-import type { CharacterDirection } from '@/features/companions/characterManifest';
+import type { CharacterAnimState, CharacterDirection } from '@/features/companions/characterManifest';
 import { computeMood } from '@/features/care/careEngine';
 import { NEED_LOW_THRESHOLD, STAGE_LABELS } from '@/features/care/careConstants';
 import type { CareNeeds, FeedId, MoodResult, NeedKey } from '@/features/care/careTypes';
@@ -499,15 +499,9 @@ export function CareRoom() {
 
   const displayName = profile?.display_name ?? 'Guest';
 
-  const baseStageState = eating
-    ? 'eating'
-    : sleeping
-      ? 'sleeping'
-      : mood.mood === 'sad'
-        ? 'sad'
-        : mood.mood === 'happy'
-          ? 'happy'
-          : 'idle';
+  // The resting sprite state is IDLE — mood never replaces it (no permanent
+  // happy/sad loop; low needs speak through NeedMeters + thought bubbles).
+  const baseStageState: CharacterAnimState = eating ? 'eating' : sleeping ? 'sleeping' : 'idle';
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -577,6 +571,7 @@ export function CareRoom() {
           <Animated.View style={[styles.stageSprite, fadeStyle]}>
             {careReady ? (
               <CareStage
+                key={companion.id}
                 ref={stageRef}
                 companionId={companion.id}
                 stage={stage}

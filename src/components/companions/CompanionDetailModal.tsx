@@ -143,7 +143,8 @@ export function CompanionDetailModal({
       if (usesPng) {
         pngStageRef.current?.cheer();
       } else {
-        stageRef.current?.setExpression('excited');
+        // cheer() is a bounded reaction — the resting expression is restored
+        // when it ends (no permanent expression change).
         stageRef.current?.cheer();
       }
       setTimeout(() => setClaimNote(null), 3200);
@@ -208,6 +209,7 @@ export function CompanionDetailModal({
         <View style={[styles.stageCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
           {usesPng ? (
             <PngCompanionStage
+              key={companion.id}
               ref={pngStageRef}
               companionId={companion.id}
               size={160}
@@ -216,11 +218,13 @@ export function CompanionDetailModal({
             />
           ) : (
             <CompanionStage
+              key={companion.id}
               ref={stageRef}
               companionId={companion.id}
               size={160}
               expression={owned ? 'happy' : 'neutral'}
               silhouette={!owned}
+              paused={!visible}
             />
           )}
           {owned ? (

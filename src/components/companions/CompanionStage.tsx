@@ -38,6 +38,7 @@ import { FONT } from '@/constants/theme';
 import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { getCatalogCompanion } from '@/features/companions/catalog';
+import { CODED_REACTION_BEAT_MS, CODED_REACTION_MS } from '@/features/companions/characterPlayback';
 import {
   playCompanionVoice,
   playEquipJingle,
@@ -70,6 +71,9 @@ export interface CompanionStageProps {
   expression?: Expression;
   /** Locked companions render the silhouette stage (static, tiny wobble). */
   silhouette?: boolean;
+  /** Freeze everything (screen blurred / sheet closed): all timers clear,
+   *  transient expressions cancel and the resting expression is restored. */
+  paused?: boolean;
   /** Called on the first interaction (tap/pet/cheer) - for hint dismissal. */
   onInteract?: () => void;
   /** When present the stage itself becomes an accessible "Play with <name>"
@@ -84,7 +88,7 @@ interface FloaterSeed {
 }
 
 export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStageProps>(function CompanionStage(
-  { companionId, size = 128, expression: initial = 'neutral', silhouette = false, onInteract, a11y = null, style },
+  { companionId, size = 128, expression: initial = 'neutral', silhouette = false, paused = false, onInteract, a11y = null, style },
   ref,
 ) {
   const C = useThemeColors();
@@ -104,6 +108,11 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
   const heartTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const zzzTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const reactTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** The expression the stage settles on (initial or the last manual
+   *  preview). Transient reactions always restore it when they end. State
+   *  (not a ref) so the paused render can derive the settled expression. */
+  const [restingExpr, setRestingExpr] = useState<Expression>(initial);
   const tapTimes = useRef<number[]>([]);
   const busy = useRef(false);
   /** True after the first real interaction - gates timer-driven sounds so
@@ -137,6 +146,11 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     zzzTimer.current = null;
   }
 
+  function clearReactTimer() {
+    if (reactTimer.current) clearTimeout(reactTimer.current);
+    reactTimer.current = null;
+  }
+
   function spawnFloater(kind: FloaterSeed['kind']) {
     floatId.current += 1;
     const id = floatId.current;
@@ -160,13 +174,26 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     }, IDLE_MS);
   }
 
-  /** A timed expression that returns to the resting state afterwards. */
+  /**
+   * A temporary expression with a BOUNDED two-beat lifetime. The code-drawn
+   * companions have no per-state frame lists to count, so the bound is the
+   * matched static duration (CODED_REACTION_MS = two cycles of the nominal
+   * 9-frame @ 8fps reaction). When the bound elapses the RESTING expression
+   * is restored — a transient expression can never get stuck, and each new
+   * react() call cancels the previous timer (latest wins, nothing queues).
+   */
   function react(expr: Expression, ms: number, after?: () => void) {
+    clearReactTimer();
     busy.current = true;
     setExpressionState(expr);
-    setTimeout(() => {
+    reactTimer.current = setTimeout(() => {
+      reactTimer.current = null;
       busy.current = false;
-      after?.();
+      if (after) {
+        after();
+      } else {
+        setExpressionState(restingExpr);
+      }
     }, ms);
   }
 
@@ -204,7 +231,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
           withTiming(0, { duration: 1 }),
         );
       }
-      react('dizzy', 900, () => react('excited', 800));
+      // Two reaction beats: dizzy, excited, then the resting expression.
+      react('dizzy', CODED_REACTION_BEAT_MS, () => react('excited', CODED_REACTION_BEAT_MS));
       playCompanionVoice(companionId, { rate: voiceRate, pitchOffsetSemitones: voicePitch });
       if (epicPlus) setBurstKey((k) => k + 1);
       return;
@@ -216,7 +244,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
         withTiming(0, { duration: 160, easing: Easing.in(Easing.quad), reduceMotion: ReduceMotion.System }),
       );
     }
-    react('surprised', 450, () => react('happy', 700));
+    // Two reaction beats: surprised, happy, then the resting expression.
+    react('surprised', CODED_REACTION_BEAT_MS, () => react('happy', CODED_REACTION_BEAT_MS));
     playCompanionVoice(companionId, { rate: voiceRate, pitchOffsetSemitones: voicePitch });
     if (epicPlus) setBurstKey((k) => k + 1);
   }
@@ -255,7 +284,7 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     stopPurr();
     if (petting) {
       setPetting(false);
-      react('happy', 700);
+      react('happy', CODED_REACTION_MS); // two beats, then resting
     } else if (asTap && heldFor < PET_DELAY_MS) {
       poke();
     }
@@ -278,7 +307,7 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
         withTiming(0, { duration: 140, easing: Easing.in(Easing.quad), reduceMotion: ReduceMotion.System }),
       );
     }
-    react('excited', 1000);
+    react('excited', CODED_REACTION_MS);
     // Celebratory jingle: the companion's own motif + its rarity flair
     // (visual: excited reaction + particle burst for epic+ rarities).
     playEquipJingle(companionId);
@@ -297,14 +326,45 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
       setSleeping(false);
       if (zzzTimer.current) clearInterval(zzzTimer.current);
       resetIdle();
+      clearReactTimer(); // a manual preview replaces any running reaction
+      busy.current = false;
+      setRestingExpr(expr); // it becomes the resting expression
       setExpressionState(expr);
     },
   }));
+
+  // Predictable reset while hidden (render-phase state adjustment, so the
+  // FIRST hidden frame is already clean): timers clear in the effect below,
+  // transient expressions cancel and the resting expression is restored.
+  // Nothing resumes stale after the sheet reopens.
+  const [prevPaused, setPrevPaused] = useState(paused);
+  if (paused !== prevPaused) {
+    setPrevPaused(paused);
+    setPetting(false);
+    setSleeping(false);
+    setExpressionState(restingExpr);
+  }
+
+  // Timers and refs clear in effects (never during render).
+  useEffect(() => {
+    if (paused) {
+      clearHoldTimers();
+      clearReactTimer();
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+      idleTimer.current = null;
+      busy.current = false;
+      stopPurr();
+      return;
+    }
+    resetIdle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paused, silhouette]);
 
   useEffect(() => {
     resetIdle();
     return () => {
       clearHoldTimers();
+      clearReactTimer();
       if (idleTimer.current) clearTimeout(idleTimer.current);
       stopPurr(); // unmount safety: never leave the purr loop running
     };
