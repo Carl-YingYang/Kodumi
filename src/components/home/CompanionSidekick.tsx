@@ -3,17 +3,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { CharacterStage } from '@/components/characters/CharacterStage';
+import { PixelCompanion } from '@/components/companions/PixelCompanion';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
-import type { CompanionId } from '@/types';
 
-/** Native (unscaled) pixel size of the 'md' sprite frames. */
-const MD_NATIVE = 96;
+/** PixelCompanion renders the 32px art grid; 64px = 2x (crisp integer scale). */
+const PIXEL_BASE = 64;
 
 export interface CompanionSidekickProps {
-  companion: CompanionId;
+  /** Equipped catalog companion id (market store is the source of truth). */
+  companion: string;
   /** Dismissible speech-bubble quote shown next to (or above) the sprite. */
   tip: string;
   /** Top offset inside the side gutter; aligns the sprite with the current lesson row. */
@@ -46,7 +46,7 @@ export function CompanionSidekick({
   const [tipVisible, setTipVisible] = useState(true);
 
   const sprite = narrow ? 56 : 64;
-  const scale = sprite / MD_NATIVE;
+  const scale = sprite / PIXEL_BASE;
 
   const opacity = useSharedValue(hidden ? 0 : 1);
   useEffect(() => {
@@ -114,7 +114,12 @@ export function CompanionSidekick({
         )
       ) : null}
       <View style={[styles.spriteWrap, { width: sprite, height: sprite }]}>
-        <CharacterStage companion={companion} size="md" style={{ transform: [{ scale }] }} />
+        <PixelCompanion
+          companionId={companion}
+          size={PIXEL_BASE}
+          animated
+          style={{ transform: [{ scale }] }}
+        />
       </View>
     </Animated.View>
   );

@@ -11,7 +11,7 @@ import { AppState as RNAppState } from 'react-native';
 
 import { useAuth } from '@/state/AuthProvider';
 
-import { getCatalogCompanion } from '@/features/companions/catalog';
+import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 import { PITY_RESET_RARITIES, getChest, rollChest } from './mock/chests';
 import { duplicateRefund, quickSellPayout, validateListingPrice } from './economy/trade';
 import type { ChestId } from './economy/constants';
@@ -34,6 +34,27 @@ import type {
 
 export type OpenChestResult = ChestOpenResult & { chestPrice: number };
 
+/**
+ * __DEV__ invariant check (rule: exactly ONE equipped companion, always an
+ * owned one, and the starter is always owned). Logs a descriptive error
+ * instead of throwing so production paths are never affected by a dev probe.
+ */
+function assertEquipInvariantsDev(data: MarketData, action: string): void {
+  if (!__DEV__) return;
+  const problems: string[] = [];
+  if (data.equipped === null) problems.push('equipped is null (slot must never be empty)');
+  else if (!data.owned.includes(data.equipped)) problems.push(`equipped "${data.equipped}" is not owned`);
+  if (!data.owned.includes(STARTER_COMPANION_ID)) {
+    problems.push(`starter companion "${STARTER_COMPANION_ID}" is not owned`);
+  }
+  if (problems.length > 0) {
+    console.error(
+      `[market] equip invariant violated after ${action}: ${problems.join('; ')}`,
+      { equipped: data.equipped, owned: data.owned },
+    );
+  }
+}
+
 interface MarketActions {
   /** Atomic spend. Returns false (without mutating) when funds are short. */
   spend(amount: number): boolean;
@@ -43,13 +64,15 @@ interface MarketActions {
   openChest(chestId: ChestId): OpenChestResult | null;
   /** Buys a mock listing. Fails when short on funds, already owned or sold out. */
   buyListing(listingId: string, companionId: string, price: number): boolean;
-  /** Instant, no-tax sale to the shop. Bound (Mythic) companions cannot be sold. */
+  /** Instant, no-tax sale to the shop. Bound (Mythic) and EQUIPPED companions cannot be sold. */
   quickSell(companionId: string): number;
   /** Lists an owned companion at a price inside the rarity band. Bound companions cannot be listed. */
   listCompanion(companionId: string, price: number): boolean;
   /** Cancels an own listing; the companion returns to the inventory. */
   cancelListing(listingId: string): boolean;
-  /** Equips/unequips a companion (null = none). ONE perk applies at a time. */
+  /** Equips a companion. Exactly ONE is equipped at all times: passing null
+   *  (legacy "unequip") resolves to the starter companion instead, so the
+   *  equipped slot is never empty. ONE perk applies at a time. */
   equip(companionId: string | null): void;
   /** Claims a reached milestone companion (atomic; idempotent when already owned). */
   claimMilestone(companionId: string): boolean;
@@ -248,6 +271,9 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       if (mutatingRef.current) return 0;
       const current = dataRef.current;
       if (!current.owned.includes(companionId)) return 0;
+      // The equipped companion cannot be sold (same guard as listCompanion):
+      // unequip it first (which switches back to the starter companion).
+      if (current.equipped === companionId) return 0;
       // The Mythic is account-bound: it can never be sold.
       if (getCatalogCompanion(companionId)?.bound) return 0;
       const payout = quickSellPayout(companionId);
@@ -257,8 +283,8 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
           ...current,
           balance: current.balance + payout,
           owned: current.owned.filter((id) => id !== companionId),
-          equipped: current.equipped === companionId ? null : current.equipped,
         });
+        assertEquipInvariantsDev(dataRef.current, 'quickSell');
         return payout;
       } finally {
         mutatingRef.current = false;
@@ -294,6 +320,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
             },
           ],
         });
+        assertEquipInvariantsDev(dataRef.current, 'listCompanion');
         return true;
       } finally {
         mutatingRef.current = false;
@@ -332,9 +359,15 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       if (mutatingRef.current) return;
       const current = dataRef.current;
       if (companionId && !current.owned.includes(companionId)) return;
+      // Invariant: exactly ONE companion is equipped at all times. The legacy
+      // "unequip to null" resolves to the starter companion instead (it is
+      // always owned), so equipping B atomically replaces A and the slot is
+      // never empty.
+      const nextEquipped = companionId ?? STARTER_COMPANION_ID;
       mutatingRef.current = true;
       try {
-        commit({ ...current, equipped: companionId });
+        commit({ ...current, equipped: nextEquipped });
+        assertEquipInvariantsDev(dataRef.current, 'equip');
       } finally {
         mutatingRef.current = false;
       }

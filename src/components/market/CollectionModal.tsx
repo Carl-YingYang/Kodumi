@@ -13,6 +13,7 @@ import { RarityBadge, RarityText } from './RarityBadge';
 import { SheetHeader } from './MarketInfoSheets';
 import { useMarketStore } from '@/features/market/marketStore';
 import {
+  STARTER_COMPANION_ID,
   getCatalogCompanion,
   RARITY_LABELS,
   type CompanionEntry,
@@ -116,11 +117,22 @@ export function CollectionModal({
               </Text>
             ) : null}
             <NeoButton
-              label={data.equipped === detail.id ? 'Unequip' : 'Equip'}
+              label={
+                data.equipped === detail.id
+                  ? detail.id === STARTER_COMPANION_ID
+                    ? 'Equipped'
+                    : 'Unequip'
+                  : 'Equip'
+              }
               icon={data.equipped === detail.id ? 'star-outline' : 'star'}
               variant={data.equipped === detail.id ? 'secondary' : 'primary'}
               fullWidth
-              onPress={() => actions.equip(data.equipped === detail.id ? null : detail.id)}
+              disabled={data.equipped === detail.id && detail.id === STARTER_COMPANION_ID}
+              onPress={() =>
+                // "Unequip" keeps exactly one companion equipped: it switches
+                // back to the starter companion (Kodumi).
+                actions.equip(data.equipped === detail.id ? STARTER_COMPANION_ID : detail.id)
+              }
             />
           </View>
         </ScrollView>

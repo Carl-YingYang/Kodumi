@@ -634,6 +634,16 @@ function SellPanel({
   const effectiveTax = effectiveMarketTaxRate(MARKET_TAX_RATE, equippedId);
   const breakdown = validation && validation.ok ? listingBreakdown(validation.clamped, effectiveTax) : null;
 
+  // One line naming the equipped companion whose perk sets the market tax.
+  const equippedEntry = equippedId ? getCatalogCompanion(equippedId) : undefined;
+  const baseTaxPct = Math.round(MARKET_TAX_RATE * 100);
+  const effectiveTaxPct = Math.round(effectiveTax * 100);
+  const equippedTaxLine = equippedEntry
+    ? effectiveTaxPct < baseTaxPct
+      ? `Equipped: ${equippedEntry.name} — market tax ${baseTaxPct}%→${effectiveTaxPct}%`
+      : `Equipped: ${equippedEntry.name}`
+    : null;
+
   if (selected && band) {
     const payout = quickSellPayout(selected.id);
     const isEquipped = equippedId === selected.id;
@@ -656,6 +666,10 @@ function SellPanel({
             <Ionicons name="arrow-back" size={18} color={C.navy} />
           </Pressable>
         </View>
+
+        {equippedTaxLine ? (
+          <Text style={[styles.equippedTaxLine, { color: C.textMuted }]}>{equippedTaxLine}</Text>
+        ) : null}
 
         {isEquipped ? (
           <View style={[styles.reasonBox, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
@@ -854,6 +868,9 @@ function SellPanel({
         </View>
       ) : (
         <ScrollView style={styles.listFill} contentContainerStyle={styles.listContent} showsVerticalScrollIndicator={false}>
+          {equippedTaxLine ? (
+            <Text style={[styles.equippedTaxLine, { color: C.textMuted }]}>{equippedTaxLine}</Text>
+          ) : null}
           {owned.map((companion) => {
             const isEquipped = equippedId === companion.id;
             return (
@@ -1327,6 +1344,10 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 11.5,
       lineHeight: 15,
+    },
+    equippedTaxLine: {
+      fontFamily: FONT.bold,
+      fontSize: 12,
     },
     equippedHint: {
       fontFamily: FONT.bold,

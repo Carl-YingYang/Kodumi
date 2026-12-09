@@ -137,7 +137,6 @@ export default function CompanionsScreen() {
             </View>
             <ProfileButton
               displayName={displayName}
-              companionId={appState?.selectedCompanion ?? null}
               onPress={() => setProfileOpen(true)}
             />
           </View>

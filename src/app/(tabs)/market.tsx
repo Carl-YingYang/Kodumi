@@ -17,7 +17,6 @@ import { SkeletonTile } from '@/components/market/SkeletonTile';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
-import { useAppState } from '@/state/AppStateProvider';
 import { useMarketStore } from '@/features/market/marketStore';
 import { inkbitsA11yLabel } from '@/features/market/economy/currency';
 
@@ -36,7 +35,6 @@ export default function MarketScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { profile } = useAuth();
-  const { state: appState } = useAppState();
   const { ready, data, actions } = useMarketStore();
 
   // --- Modals -----------------------------------------------------------
@@ -95,7 +93,6 @@ export default function MarketScreen() {
             )}
             <AvatarButton
               displayName={displayName}
-              companionId={appState?.selectedCompanion ?? null}
               onPress={() => setProfileOpen(true)}
             />
           </View>

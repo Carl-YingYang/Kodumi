@@ -39,6 +39,8 @@ import {
 import { useActiveCourse } from '@/hooks/useActiveCourse';
 import { useAppState } from '@/state/AppStateProvider';
 import { useAuth } from '@/state/AuthProvider';
+import { useMarketStore } from '@/features/market/marketStore';
+import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 
 const TIPS = [
   'Consistency beats intensity.',
@@ -101,6 +103,13 @@ const SCROLL_UI_IDLE: ScrollUiState = {
 export default function HomeScreen() {
   const { state } = useAppState();
   const { user } = useAuth();
+  // Single source of truth for the equipped companion (market store). While
+  // the market data is not ready (or the id is unknown) the starter applies.
+  const { ready: marketReady, data: marketData } = useMarketStore();
+  const equippedCompanionId =
+    marketReady && marketData.equipped && getCatalogCompanion(marketData.equipped)
+      ? marketData.equipped
+      : STARTER_COMPANION_ID;
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { show } = useToast();
@@ -543,7 +552,7 @@ export default function HomeScreen() {
                 key={course.id}
                 course={course}
                 progress={progress}
-                companion={state?.selectedCompanion ?? 'nimbus'}
+                companion={equippedCompanionId}
                 tip={tip}
                 gutterWidth={gutterWidth}
                 narrow={narrow}

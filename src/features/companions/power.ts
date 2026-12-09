@@ -12,6 +12,7 @@
 import {
   COMPANION_CATALOG,
   RARITY_ORDER,
+  STARTER_COMPANION_ID,
   getCatalogCompanion,
   type CompanionEntry,
   type CompanionPerk,
@@ -143,10 +144,11 @@ export function perkLines(perk: Pick<CompanionPerk, 'inkbitsPct' | 'xpPct' | 'ta
   return parts;
 }
 
-/** One-line perk summary ("No perk" for Common). */
+/** One-line perk summary. Unknown/empty ids resolve to the starter companion
+ * (the equipped slot is never empty), so this never says "no companion". */
 export function perkLine(id: string | null | undefined): string {
-  const companion = id ? getCatalogCompanion(id) : undefined;
-  if (!companion) return 'No companion equipped';
+  const companion = (id ? getCatalogCompanion(id) : undefined) ?? getCatalogCompanion(STARTER_COMPANION_ID);
+  if (!companion) return 'No perk (Common rank)';
   const lines = perkLines(companion.perk);
   return lines.length > 0 ? lines.join(', ') : 'No perk (Common rank)';
 }

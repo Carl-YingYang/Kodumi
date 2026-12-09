@@ -1,39 +1,32 @@
 import { useMemo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { FONT, RADIUS, neoShadow, type Palette } from '@/constants/theme';
+import { PixelCompanion } from '@/components/companions/PixelCompanion';
+import { RADIUS, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
-import { SPRITES } from '@/assets/sprites';
+import { useMarketStore } from '@/features/market/marketStore';
+import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 
 export interface AvatarButtonProps {
   displayName: string;
-  /** Selected companion id (avatar sprite source); undefined = initials. */
-  companionId?: string | null;
   onPress?: () => void;
-}
-
-function initialsOf(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 /**
  * Avatar-only profile button for the Market header (44px tap target).
- * Same avatar rules as the Games header's ProfileButton: companion sprite
- * when available, otherwise initials, otherwise a person icon.
+ * Avatar follows the market store's EQUIPPED companion (single source of
+ * truth; falls back to the starter while market data is not ready or the id
+ * is unknown).
  */
-export function AvatarButton({ displayName, companionId, onPress }: AvatarButtonProps) {
+export function AvatarButton({ displayName, onPress }: AvatarButtonProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const { data: marketData } = useMarketStore();
 
-  const sprite =
-    companionId && companionId in SPRITES
-      ? SPRITES[companionId as keyof typeof SPRITES].idle[0]
-      : undefined;
-  const initials = initialsOf(displayName);
+  const equippedCompanionId =
+    marketData.equipped && getCatalogCompanion(marketData.equipped)
+      ? marketData.equipped
+      : STARTER_COMPANION_ID;
 
   return (
     <Pressable
@@ -49,13 +42,7 @@ export function AvatarButton({ displayName, companionId, onPress }: AvatarButton
       ]}
     >
       <View style={[styles.avatar, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-        {sprite ? (
-          <Image source={sprite} style={styles.avatarImage} accessibilityIgnoresInvertColors />
-        ) : initials ? (
-          <Text style={[styles.initials, { color: C.navy }]}>{initials}</Text>
-        ) : (
-          <Ionicons name="person" size={18} color={C.navy} />
-        )}
+        <PixelCompanion companionId={equippedCompanionId} size={32} />
       </View>
     </Pressable>
   );
@@ -83,13 +70,5 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-    },
-    avatarImage: {
-      width: 36,
-      height: 36,
-    },
-    initials: {
-      fontFamily: FONT.extrabold,
-      fontSize: 12,
     },
   });

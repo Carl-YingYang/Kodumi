@@ -160,9 +160,15 @@ function sanitize(parsed: Partial<MarketData>): MarketData {
   const owned = rawOwned.includes(STARTER_COMPANION_ID)
     ? rawOwned
     : [STARTER_COMPANION_ID, ...rawOwned];
-  const equipped = typeof parsed.equipped === 'string' && owned.includes(parsed.equipped)
-    ? parsed.equipped
-    : STARTER_COMPANION_ID;
+  // Equip invariant: exactly ONE companion is equipped at all times and the
+  // slot is never empty. An equipped id that is not owned (or no longer in
+  // the catalog) resolves to the starter companion.
+  const equipped =
+    typeof parsed.equipped === 'string' &&
+    owned.includes(parsed.equipped) &&
+    Boolean(getCatalogCompanion(parsed.equipped))
+      ? parsed.equipped
+      : STARTER_COMPANION_ID;
   const listings = Array.isArray(parsed.listings)
     ? parsed.listings.filter(
         (l) =>

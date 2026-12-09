@@ -1,17 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { NeoButton } from '@/components/ui/NeoButton';
+import { PixelCompanion } from '@/components/companions/PixelCompanion';
 import { ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
-import { SPRITES } from '@/assets/sprites';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { useMarketStore } from '@/features/market/marketStore';
+import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 import {
   availableCourses,
   catalogEntry,
@@ -60,13 +61,14 @@ export function ProfileSheet({
   const { activeCourseId } = useActiveCourse();
 
   const isGuest = !user;
-  const companionId = state?.selectedCompanion;
-  const sprite =
-    companionId && companionId in SPRITES
-      ? SPRITES[companionId as keyof typeof SPRITES].idle[0]
-      : undefined;
+  // Avatar follows the market store's equipped companion (single source of
+  // truth); falls back to the starter while market data is not ready or the
+  // id is unknown.
+  const equippedCompanionId =
+    marketData.equipped && getCatalogCompanion(marketData.equipped)
+      ? marketData.equipped
+      : STARTER_COMPANION_ID;
   const displayName = isGuest ? 'Guest' : (profile?.display_name ?? '');
-  const initials = displayName.trim().slice(0, 2).toUpperCase();
   const roleLabel = isGuest ? 'Guest' : profile?.role === 'teacher' ? 'Game Master' : 'Player';
   const activeCourseTitle = activeCourseId
     ? catalogEntry(activeCourseId)?.title ?? null
@@ -227,13 +229,7 @@ export function ProfileSheet({
         {/* Identity card */}
         <View style={[styles.identity, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(3, C.shadow)]}>
           <View style={[styles.avatar, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-            {sprite ? (
-              <Image source={sprite} style={styles.avatarImage} accessibilityIgnoresInvertColors />
-            ) : initials ? (
-              <Text style={[styles.initials, { color: C.navy }]}>{initials}</Text>
-            ) : (
-              <Ionicons name="person" size={28} color={C.navy} />
-            )}
+            <PixelCompanion companionId={equippedCompanionId} size={64} />
           </View>
           <View style={styles.identityBody}>
             <Text style={[styles.displayName, { color: C.navy }]} numberOfLines={2}>
@@ -470,14 +466,6 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
       overflow: 'hidden',
-    },
-    avatarImage: {
-      width: 68,
-      height: 68,
-    },
-    initials: {
-      fontFamily: FONT.extrabold,
-      fontSize: 22,
     },
     identityBody: {
       flex: 1,

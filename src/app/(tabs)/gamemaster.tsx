@@ -11,7 +11,6 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
-import { useAppState } from '@/state/AppStateProvider';
 import { getSupabaseClient } from '@/service/supabaseClient';
 import { JoinCodeCard } from '@/components/games/JoinCodeCard';
 import { GamesActionTile } from '@/components/games/GamesActionTile';
@@ -38,7 +37,6 @@ export default function GameMasterScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { user, profile, configured, loading } = useAuth();
-  const { state: appState } = useAppState();
 
   // --- Join by code (logic unchanged from the previous screen) ----------
   const [code, setCode] = useState('');
@@ -252,7 +250,6 @@ export default function GameMasterScreen() {
             {/* Profile works for guests too (name falls back to "Guest"). */}
             <ProfileButton
               displayName={profile?.display_name ?? 'Guest'}
-              companionId={appState?.selectedCompanion ?? null}
               onPress={() => setProfileOpen(true)}
             />
           </View>

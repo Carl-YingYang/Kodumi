@@ -22,7 +22,7 @@ import {
   type CourseProgressLike,
 } from '@/features/learning/courseRegistry';
 import { examIdForCourse, examIdForModule } from '@/features/learning/examEngine';
-import { CompanionId, Course, CourseProgressState, Lesson } from '@/types';
+import { Course, CourseProgressState, Lesson } from '@/types';
 
 /** Neutral zero progress used before the learner's first lesson. */
 interface ExamProgressLike {
@@ -41,7 +41,8 @@ export interface LessonPathProps {
   course: Course;
   /** Live progress row for this course (undefined = nothing started yet). */
   progress: CourseProgressState | undefined;
-  companion: CompanionId;
+  /** Equipped catalog companion id (rendered by CompanionSidekick). */
+  companion: string;
   /** Small dismissible motivational tip shown in the companion's bubble. */
   tip: string;
   /** Reserved right-gutter width that docks the companion beside the rows. */

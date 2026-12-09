@@ -26,6 +26,7 @@ import {
   type Expression,
 } from '@/features/companions/expressions';
 import {
+  STARTER_COMPANION_ID,
   getCatalogCompanion,
   RARITY_LABELS,
   RARITY_ORDER,
@@ -241,13 +242,33 @@ export function CompanionDetailModal({
         <View style={styles.actions}>
           {owned ? (
             <NeoButton
-              label={isEquipped ? 'Unequip' : 'Equip'}
+              label={
+                isEquipped
+                  ? companion.id === STARTER_COMPANION_ID
+                    ? 'Equipped'
+                    : 'Unequip'
+                  : 'Equip'
+              }
               icon={isEquipped ? 'star-outline' : 'star'}
               variant={isEquipped ? 'secondary' : 'primary'}
               fullWidth
-              onPress={() => actions.equip(isEquipped ? null : companion.id)}
+              disabled={isEquipped && companion.id === STARTER_COMPANION_ID}
+              onPress={() =>
+                // "Unequip" keeps exactly one companion equipped: it switches
+                // back to the starter companion (Kodumi).
+                actions.equip(isEquipped ? STARTER_COMPANION_ID : companion.id)
+              }
             />
-          ) : null}
+          ) : (
+            <NeoButton
+              label="Locked"
+              icon="lock-closed"
+              variant="secondary"
+              fullWidth
+              disabled
+              onPress={() => {}}
+            />
+          )}
           {canSell ? (
             <NeoButton
               label="Sell in Market"
