@@ -5,6 +5,8 @@
  */
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useThemeColors } from '@/state/ThemeProvider';
+import { useIsFocused } from 'expo-router';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -13,10 +15,10 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { CompanionStage, type CompanionStageHandle } from './CompanionStage';
+import { PngCompanionStage, type PngCompanionStageHandle, pngStageAvailable } from './PngCompanionStage';
 import { RarityBadge } from '@/components/market/RarityBadge';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, neoShadow, type Palette } from '@/constants/theme';
-import { useThemeColors } from '@/state/ThemeProvider';
 import { perkLine } from '@/features/companions/power';
 import { getCatalogCompanion, STARTER_COMPANION_ID } from '@/features/companions/catalog';
 
@@ -24,9 +26,13 @@ export function CompanionHeroCard({ equippedId }: { equippedId: string | null })
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const stageRef = useRef<CompanionStageHandle>(null);
+  const pngStageRef = useRef<PngCompanionStageHandle>(null);
   const [hintVisible, setHintVisible] = useState(true);
+  // Pause the animated hero while the tab is not focused.
+  const isFocused = useIsFocused();
 
   const companion = (equippedId ? getCatalogCompanion(equippedId) : undefined) ?? getCatalogCompanion(STARTER_COMPANION_ID)!;
+  const usesPng = pngStageAvailable(companion.id);
   const hintOpacity = useSharedValue(1);
 
   const dismissHint = () => {
@@ -40,13 +46,23 @@ export function CompanionHeroCard({ equippedId }: { equippedId: string | null })
   return (
     <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.outline }]}>
       <Text style={[styles.kicker, { color: C.textMuted }]}>Currently equipped</Text>
-      <CompanionStage
-        ref={stageRef}
-        companionId={companion.id}
-        size={128}
-        expression="happy"
-        onInteract={dismissHint}
-      />
+      {usesPng ? (
+        <PngCompanionStage
+          ref={pngStageRef}
+          companionId={companion.id}
+          size={128}
+          paused={!isFocused}
+          onInteract={dismissHint}
+        />
+      ) : (
+        <CompanionStage
+          ref={stageRef}
+          companionId={companion.id}
+          size={128}
+          expression="happy"
+          onInteract={dismissHint}
+        />
+      )}
       <View style={styles.nameRow}>
         <Text style={[styles.name, { color: C.navy }]}>{companion.name}</Text>
         <RarityBadge rarity={companion.rarity} tone="solid" />
@@ -62,8 +78,20 @@ export function CompanionHeroCard({ equippedId }: { equippedId: string | null })
         </Animated.View>
       ) : null}
       <View style={styles.quickActions}>
-        <NeoButton label="Poke" icon="hand-left" size="sm" variant="secondary" onPress={() => stageRef.current?.poke()} />
-        <NeoButton label="Cheer" icon="happy" size="sm" variant="secondary" onPress={() => stageRef.current?.cheer()} />
+        <NeoButton
+          label="Poke"
+          icon="hand-left"
+          size="sm"
+          variant="secondary"
+          onPress={() => (usesPng ? pngStageRef.current?.poke() : stageRef.current?.poke())}
+        />
+        <NeoButton
+          label="Cheer"
+          icon="happy"
+          size="sm"
+          variant="secondary"
+          onPress={() => (usesPng ? pngStageRef.current?.cheer() : stageRef.current?.cheer())}
+        />
       </View>
     </View>
   );

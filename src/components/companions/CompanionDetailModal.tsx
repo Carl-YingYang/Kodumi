@@ -16,6 +16,8 @@ import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { CompanionStage, type CompanionStageHandle } from './CompanionStage';
+import { PngCompanionStage, type PngCompanionStageHandle, pngStageAvailable } from './PngCompanionStage';
+import { CHARACTER_STATES, type CharacterAnimState } from '@/features/companions/characterManifest';
 import { CapabilityList } from './CapabilityList';
 import { HowToGet } from './HowToGet';
 import { RarityBadge } from '@/components/market/RarityBadge';
@@ -71,6 +73,7 @@ export function CompanionDetailModal({
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const stageRef = useRef<CompanionStageHandle>(null);
+  const pngStageRef = useRef<PngCompanionStageHandle>(null);
   const [claiming, setClaiming] = useState(false);
   const [claimNote, setClaimNote] = useState<string | null>(null);
 
@@ -78,11 +81,13 @@ export function CompanionDetailModal({
   const lastEquipAt = useRef(0);
   const hearVoiceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const restingExprRef = useRef<Expression>('happy');
+  const restingStateRef = useRef<CharacterAnimState>('happy');
 
   const companion: CompanionEntry | undefined = companionId ? getCatalogCompanion(companionId) : undefined;
   const owned = Boolean(companionId && data.owned.includes(companionId));
   const isEquipped = companionId !== null && data.equipped === companionId;
   const claimed = Boolean(companionId && data.claimed.includes(companionId));
+  const usesPng = companion ? pngStageAvailable(companion.id) : false;
 
   useEffect(() => {
     return () => {
@@ -105,20 +110,28 @@ export function CompanionDetailModal({
     playEquipJingle(targetId);
   }, [actions, companion, isEquipped]);
 
-  /** "Hear voice": play the species voice with a happy expression flick that
-   *  lasts for the motif, then restore the stage's resting expression. */
   const handleHearVoice = useCallback(() => {
     if (!companion) return;
     if (hearVoiceTimer.current) clearTimeout(hearVoiceTimer.current);
     playCompanionVoice(companion.id);
+    const motifMs = (() => {
+      const def = COMPANION_VOICES[companion.id];
+      return def ? def.motif.length * def.noteMs + 260 : 1000;
+    })();
+    if (usesPng) {
+      pngStageRef.current?.setAnimatedState('happy');
+      hearVoiceTimer.current = setTimeout(() => {
+        hearVoiceTimer.current = null;
+        pngStageRef.current?.setAnimatedState(restingStateRef.current);
+      }, motifMs);
+      return;
+    }
     stageRef.current?.setExpression('happy');
-    const def = COMPANION_VOICES[companion.id];
-    const motifMs = def ? def.motif.length * def.noteMs + 260 : 1000;
     hearVoiceTimer.current = setTimeout(() => {
       hearVoiceTimer.current = null;
       stageRef.current?.setExpression(restingExprRef.current); // null-guarded ref
     }, motifMs);
-  }, [companion]);
+  }, [companion, usesPng]);
 
   const handleClaim = useCallback(() => {
     if (!companionId || claiming) return;
@@ -127,11 +140,15 @@ export function CompanionDetailModal({
     setClaiming(false);
     if (ok) {
       setClaimNote(`${companion?.name ?? 'Friend'} joined your collection!`);
-      stageRef.current?.setExpression('excited');
-      stageRef.current?.cheer();
+      if (usesPng) {
+        pngStageRef.current?.cheer();
+      } else {
+        stageRef.current?.setExpression('excited');
+        stageRef.current?.cheer();
+      }
       setTimeout(() => setClaimNote(null), 3200);
     }
-  }, [actions, claiming, companion, companionId]);
+  }, [actions, claiming, companion, companionId, usesPng]);
 
   const stepBack = useCallback(() => onClose(), [onClose]);
 
@@ -186,30 +203,78 @@ export function CompanionDetailModal({
       </View>
 
       <ScrollView style={styles.fill} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Stage (interactive when owned, silhouette when locked) */}
+        {/* Stage (interactive when owned, silhouette when locked). PNG-art
+            companions use PngCompanionStage; the other 14 keep CompanionStage. */}
         <View style={[styles.stageCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <CompanionStage
-            ref={stageRef}
-            companionId={companion.id}
-            size={160}
-            expression={owned ? 'happy' : 'neutral'}
-            silhouette={!owned}
-          />
+          {usesPng ? (
+            <PngCompanionStage
+              ref={pngStageRef}
+              companionId={companion.id}
+              size={160}
+              silhouette={!owned}
+              paused={!visible}
+            />
+          ) : (
+            <CompanionStage
+              ref={stageRef}
+              companionId={companion.id}
+              size={160}
+              expression={owned ? 'happy' : 'neutral'}
+              silhouette={!owned}
+            />
+          )}
           {owned ? (
             <View style={styles.stageActions}>
-              <NeoButton label="Poke" size="sm" variant="secondary" onPress={() => stageRef.current?.poke()} />
+              <NeoButton
+                label="Poke"
+                size="sm"
+                variant="secondary"
+                onPress={() => (usesPng ? pngStageRef.current?.poke() : stageRef.current?.poke())}
+              />
               <NeoButton
                 label="Pet (hold)"
                 size="sm"
                 variant="secondary"
                 onPress={() => {}}
-                onPressIn={() => stageRef.current?.petStart()}
-                onPressOut={() => stageRef.current?.petEnd()}
+                onPressIn={() => (usesPng ? pngStageRef.current?.petStart() : stageRef.current?.petStart())}
+                onPressOut={() =>
+                  usesPng
+                    ? pngStageRef.current?.petEnd()
+                    : stageRef.current?.petEnd()
+                }
               />
-              <NeoButton label="Cheer" size="sm" variant="secondary" onPress={() => stageRef.current?.cheer()} />
+              <NeoButton
+                label="Cheer"
+                size="sm"
+                variant="secondary"
+                onPress={() => (usesPng ? pngStageRef.current?.cheer() : stageRef.current?.cheer())}
+              />
             </View>
           ) : null}
-          {owned ? (
+          {owned && usesPng ? (
+            <View style={styles.expressionRow}>
+              {CHARACTER_STATES.map((animState) => (
+                <Pressable
+                  key={animState}
+                  onPress={() => {
+                    restingStateRef.current = animState;
+                    pngStageRef.current?.setAnimatedState(animState);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Preview animation state: ${animState}`}
+                  style={({ pressed }) => [
+                    styles.stateButton,
+                    pressed && styles.pressed,
+                    { backgroundColor: C.lockedBg, borderColor: C.outline },
+                  ]}
+                >
+                  <Text style={[styles.stateButtonText, { color: C.navy }]} numberOfLines={1}>
+                    {animState}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : owned && !usesPng ? (
             <View style={styles.expressionRow}>
               {EXPRESSIONS.map((expr) => (
                 <Pressable
@@ -446,6 +511,20 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
+    },
+    stateButton: {
+      minWidth: 44,
+      height: 36,
+      borderRadius: RADIUS.sm,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 10,
+    },
+    stateButtonText: {
+      fontFamily: FONT.bold,
+      fontSize: 11,
+      textTransform: 'capitalize',
     },
     identity: {
       alignItems: 'center',

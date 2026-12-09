@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { FONT, RADIUS, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
-import { PixelCompanion } from './PixelCompanion';
+import { CompanionArt } from './CompanionArt';
 import { RarityBadge } from '@/components/market/RarityBadge';
 import { RARITY_LABELS, RARITY_ORDER, type CompanionEntry } from '@/features/companions/catalog';
 
@@ -47,12 +47,14 @@ export function CompanionCard({
       ]}
     >
       <View style={styles.spriteBox}>
-        <PixelCompanion
+        {/* PNG-art companions render one static frame (no timers); the other
+            14 keep the code-drawn renderer through the CompanionArt adapter. */}
+        <CompanionArt
           companionId={companion.id}
           size={64}
+          animate={false}
+          state={status === 'equipped' ? 'happy' : 'idle'}
           silhouette={locked}
-          expression={status === 'equipped' ? 'happy' : 'neutral'}
-          flair={false}
         />
       </View>
       <Text style={[styles.name, { color: locked ? C.textFaint : C.navy }]} numberOfLines={1}>

@@ -603,14 +603,14 @@ function manifestTS(normalized) {
   lines.push('}');
   lines.push('');
   lines.push('export const CHARACTER_ART: Record<string, CharacterArt> = {');
-  for (const char of normalized) {
-    const { canvas } = char;
+  for (const entry of normalized) {
+    const { char, canvas, out } = entry;
     lines.push(`  '${char.id}': {`);
     lines.push(`    size: { w: ${canvas.canvasW}, h: ${canvas.canvasH} },`);
     lines.push(`    anchor: { x: ${canvas.anchorX}, y: ${canvas.anchorY} },`);
     lines.push('    rotations: {');
     for (const d of DIRECTIONS) {
-      const f = char.out.rotations[d];
+      const f = out.rotations[d];
       const req = f
         ? `require('../../../assets/characters-v2/${char.id}/rotations/${d}.png')`
         : 'null';
@@ -620,21 +620,21 @@ function manifestTS(normalized) {
     lines.push('    silhouette: {');
     lines.push('      rotations: {');
     for (const d of DIRECTIONS) {
-      const has = Boolean(char.out.rotations[d]);
+      const has = Boolean(out.rotations[d]);
       const req = has
         ? `require('../../../assets/characters-v2/${char.id}/silhouette/rotations/${d}.png')`
         : 'null';
       lines.push(`        '${d}': ${req},`);
     }
     lines.push('      },');
-    const idleFrames = char.out.states.idle;
+    const idleFrames = out.states.idle;
     lines.push(
       `      idle: ${idleFrames ? `require('../../../assets/characters-v2/${char.id}/silhouette/states/idle/idle_00.png')` : 'null'},`,
     );
     lines.push('    },');
     lines.push('    states: {');
-    for (const s of STATES.filter((st) => char.out.states[st])) {
-      const frames = char.out.states[s];
+    for (const s of STATES.filter((st) => out.states[st])) {
+      const frames = out.states[s];
       lines.push(`      ${s}: [`);
       frames.forEach((_, i) => {
         const idx = String(i).padStart(2, '0');
@@ -643,8 +643,8 @@ function manifestTS(normalized) {
       lines.push('      ],');
     }
     lines.push('    },');
-    lines.push(`    missingStates: [${char.char.missingStates.map((s) => `'${s}'`).join(', ')}],`);
-    lines.push(`    missingRotations: [${char.char.missingRotations.map((s) => `'${s}'`).join(', ')}],`);
+    lines.push(`    missingStates: [${char.missingStates.map((s) => `'${s}'`).join(', ')}],`);
+    lines.push(`    missingRotations: [${char.missingRotations.map((s) => `'${s}'`).join(', ')}],`);
     lines.push(`    bytesPerFrameDecoded: ${canvas.canvasW * canvas.canvasH * 4},`);
     lines.push('  },');
   }

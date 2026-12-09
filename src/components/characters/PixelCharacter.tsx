@@ -248,22 +248,25 @@ function PixelCharacterInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animating, fps, frames.length, shown?.state]);
 
-  // Pick the source for the current visual mode.
-  const source: ImageSourcePropType | null = useMemo(() => {
+  // Pick the source for the current visual mode. All manifest entries are
+  // static require() numbers (Metro-compatible), which expo-image accepts.
+  const source: number | null = useMemo(() => {
     if (!art) return null;
     if (silhouette) {
-      if (hasDirection) return art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.rotations.south ?? null;
-      return art.silhouette.idle ?? null;
+      if (hasDirection) {
+        return (art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.rotations.south ?? null) as number | null;
+      }
+      return (art.silhouette.idle ?? null) as number | null;
     }
     if (hasDirection) {
-      return art.rotations[direction as CharacterDirection] ?? art.rotations.south ?? frames[0] ?? null;
+      return (art.rotations[direction as CharacterDirection] ?? art.rotations.south ?? frames[0] ?? null) as number | null;
     }
     if (!animating && !animate) {
       // Static single frame (grid cards): canonical front view.
-      return art.rotations.south ?? frames[0] ?? null;
+      return (art.rotations.south ?? frames[0] ?? null) as number | null;
     }
     if (!frames.length) return null;
-    return frames[frame % frames.length];
+    return frames[frame % frames.length] as number;
   }, [art, silhouette, hasDirection, direction, animating, animate, frames, frame]);
 
   // Idle float (UI thread only, hero stage).
@@ -311,7 +314,7 @@ function PixelCharacterInner({
       {silhouette ? (
         <View style={imageStyle}>
           <Image
-            source={art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.idle ?? source}
+            source={((art.silhouette.rotations[direction as CharacterDirection] ?? art.silhouette.idle ?? source) as number) ?? undefined}
             {...imageProps}
             tintColor={C.silhouetteRim}
             style={[imageStyle, StyleSheet.absoluteFill, { transform: [{ scale: 1.07 }] }]}

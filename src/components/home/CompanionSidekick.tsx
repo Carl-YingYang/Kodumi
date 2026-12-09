@@ -1,14 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useIsFocused } from 'expo-router';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
-import { PixelCompanion } from '@/components/companions/PixelCompanion';
+import { CompanionArt } from '@/components/companions/CompanionArt';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 
-/** PixelCompanion renders the 32px art grid; 64px = 2x (crisp integer scale). */
+/** Sprite box is 64px; PNG canvases are 60-68px, code-drawn grids are 32px. */
 const PIXEL_BASE = 64;
 
 export interface CompanionSidekickProps {
@@ -44,6 +45,8 @@ export function CompanionSidekick({
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const [tipVisible, setTipVisible] = useState(true);
+  // Pause while Home is not the focused tab (no off-screen timers).
+  const isFocused = useIsFocused();
 
   const sprite = narrow ? 56 : 64;
   const scale = sprite / PIXEL_BASE;
@@ -114,10 +117,15 @@ export function CompanionSidekick({
         )
       ) : null}
       <View style={[styles.spriteWrap, { width: sprite, height: sprite }]}>
-        <PixelCompanion
+        {/* PNG-art companions render through the efficient PixelCharacter path
+            (one image, shared ticker); the other companions keep PixelCompanion
+            via the CompanionArt adapter — layout is unchanged either way. */}
+        <CompanionArt
           companionId={companion}
           size={PIXEL_BASE}
-          animated
+          animate
+          floating
+          paused={!isFocused}
           style={{ transform: [{ scale }] }}
         />
       </View>
