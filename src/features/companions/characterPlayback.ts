@@ -114,6 +114,27 @@ export function sleepPhaseForFrame(frameIndex: number, introLength: number): Sle
 }
 
 /**
+ * Advance the two-phase sleep progression by ONE displayed frame. This is
+ * THE seam contract of the sleeping animation, shared by PixelCharacter's
+ * ticker subscription and tools/check-companions.ts so the tool verifies
+ * exactly what the renderer runs:
+ *
+ *   intro (played once):  00 -> 01 -> ... -> 08
+ *   handoff:              08 lands DIRECTLY on 05 (wrap target = introLength)
+ *   resting loop:         05 -> 06 -> 07 -> 08 -> 05 -> ... (forever)
+ *
+ * The wrap lands on the START OF THE RESTING LOOP (index === introLength),
+ * never on 0 — frames 00-04 can never reappear after the one-pass
+ * introduction. With no intro (persisted sleep, introLength = 0) the whole
+ * progression IS the resting loop, so the wrap target 0 is the loop start.
+ */
+export function nextSleepFrame(current: number, count: number, introLength: number): number {
+  const next = current + 1;
+  if (next < count) return next;
+  return introLength % Math.max(1, count);
+}
+
+/**
  * Slice `list` down to `window` — but ONLY when the RESOLVED state matches
  * the window's state and the list is long enough. If the manifest fell back
  * (missing art, e.g. no sleeping state -> idle), the full resolved list plays

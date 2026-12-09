@@ -31,6 +31,7 @@ import {
 import {
   REACTION_LOOPS,
   applyFrameWindow,
+  nextSleepFrame,
   sleepPhaseForFrame,
   type FrameWindow,
   type SleepPlayback,
@@ -154,6 +155,10 @@ export interface PixelCharacterProps {
   size?: number;
   /** Cap on the integer scale step k (bench stress scenarios). */
   maxScaleK?: number;
+  /** Opt-in extra scale step (e.g. 8 -> the baked x8 set) for hero stages
+   *  that need a LARGER pixel-perfect sprite. Omitted by default: every
+   *  existing caller keeps the standard ladder (k <= 6) unchanged. */
+  upscaleTo?: number;
   /** Frame swaps per second (default 8). */
   fps?: number;
   /** Freeze the animation (screen blurred, off-screen). */
@@ -225,9 +230,10 @@ export interface PixelCharacterProps {
  *  - the sleeping state plays an explicit `sleep-intro` phase (the intro
  *    window's frames — 00-08 — exactly ONCE, frame-counted on the shared
  *    ticker) and then an explicit `sleep-loop` phase (the resting window's
- *    frames — 05-08 — repeating until wake); the 08 -> 05 seam is direct
- *    index arithmetic inside one subscription, with no second timer and no
- *    completion callback that could go stale;
+ *    frames — 05-08 — repeating until wake); the 08 -> 05 seam wraps the
+ *    progression index onto the LOOP START (`nextSleepFrame`), so the intro
+ *    can never replay — one subscription, no second timer, no completion
+ *    callback that could go stale;
  *  - `playIntro: false` (persisted sleep, room remount, app restart) begins
  *    directly in the resting loop — the falling-asleep pass is replayed
  *    only by a genuine awake -> sleeping transition;
@@ -243,6 +249,7 @@ function PixelCharacterInner({
   direction = null,
   size = 128,
   maxScaleK,
+  upscaleTo,
   fps = 8,
   paused = false,
   silhouette = false,
@@ -264,8 +271,8 @@ function PixelCharacterInner({
   const reduceMotion = useReducedMotion();
 
   const pp = useMemo(
-    () => (art ? getPixelPerfectSize(art.size.w, art.size.h, size, maxScaleK) : null),
-    [art, size, maxScaleK],
+    () => (art ? getPixelPerfectSize(art.size.w, art.size.h, size, maxScaleK, upscaleTo) : null),
+    [art, size, maxScaleK, upscaleTo],
   );
   const set: PixelArtSet = pp?.set ?? 1;
 
@@ -433,6 +440,12 @@ function PixelCharacterInner({
     let first = true;
     let displayed = 0;
     let finished = false;
+    // Two-phase sleep wrap target: the START of the resting loop (index ===
+    // intro length), never 0 — after the one-pass intro hands off at frame
+    // 08, playback continues 05-08 forever and frames 00-04 cannot reappear.
+    // With no intro (persisted sleep) the wrap target is 0, which IS the
+    // loop start. `nextSleepFrame` is the shared, tool-tested contract.
+    const sleepWrapTo = sleepPlan ? sleepPlan.intro.length : 0;
     return subscribeSpriteTicker(fps, () => {
       if (finished) return;
       if (first) {
@@ -443,14 +456,18 @@ function PixelCharacterInner({
           // a persisted sleep). EVERY sleep tick — fresh or resumed-from-
           // pause — advances the preserved position; the intro therefore
           // never restarts when the tab regains focus or the app resumes.
-          setFrame((current) => (current + 1) % count);
+          setFrame((current) => nextSleepFrame(current, count, sleepWrapTo));
         } else {
           displayed = 1;
           setFrame(0);
         }
       } else {
         if (!sleepCycle) displayed += 1;
-        setFrame((current) => (current + 1) % count);
+        if (sleepCycle) {
+          setFrame((current) => nextSleepFrame(current, count, sleepWrapTo));
+        } else {
+          setFrame((current) => (current + 1) % count);
+        }
       }
       if (displayed >= total) {
         finished = true;
@@ -649,7 +666,7 @@ export const PixelCharacter = memo(PixelCharacterInner);
 
 // Convenience re-export so screens can compute memory estimates without
 // importing the manifest directly. scale=1 (default) is the base canvas set.
-export function getTotalCharacterMemoryEstimate(scale: 1 | 4 | 6 = 1): number {
+export function getTotalCharacterMemoryEstimate(scale: 1 | 4 | 6 | 8 = 1): number {
   return Object.values(CHARACTER_ART).reduce((total, art) => {
     const frames = Object.values(art.states).reduce((n, list) => n + (list?.length ?? 0), 0) + 8;
     const bytesPerFrame = scale === 1 ? art.bytesPerFrameDecoded : (art.bytesPerFrameDecodedScaled[scale] ?? art.bytesPerFrameDecoded);

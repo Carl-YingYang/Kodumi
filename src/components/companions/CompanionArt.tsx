@@ -56,6 +56,9 @@ export interface CompanionArtProps {
   loops?: number;
   playbackId?: number;
   onPlaybackComplete?: () => void;
+  /** Opt-in extra pixel-perfect scale step (PNG path only, e.g. 8 -> the
+   *  baked x8 set). Default: standard ladder — existing screens unchanged. */
+  upscaleTo?: number;
   accessibilityLabel?: string;
   style?: import('react-native').StyleProp<import('react-native').ViewStyle>;
 }
@@ -79,6 +82,7 @@ export function CompanionArt({
   loops,
   playbackId = 0,
   onPlaybackComplete,
+  upscaleTo,
   accessibilityLabel,
   style,
 }: CompanionArtProps) {
@@ -105,6 +109,7 @@ export function CompanionArt({
         loops={loops}
         playbackId={playbackId}
         onPlaybackComplete={onPlaybackComplete}
+        upscaleTo={upscaleTo}
         accessibilityLabel={accessibilityLabel}
         style={style}
       />
@@ -130,6 +135,7 @@ export function CompanionArt({
         loops={loops}
         playbackId={playbackId}
         onPlaybackComplete={onPlaybackComplete}
+        upscaleTo={upscaleTo}
         accessibilityLabel={accessibilityLabel}
         style={style}
       />

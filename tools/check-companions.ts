@@ -17,6 +17,7 @@ import {
   SLEEPING_INTRO_WINDOW,
   SLEEPING_LOOP_WINDOW,
   applyFrameWindow,
+  nextSleepFrame,
 } from '../src/features/companions/characterPlayback';
 
 let failures = 0;
@@ -173,13 +174,21 @@ const REPO_ROOT = new URL('..', import.meta.url).pathname;
 const MANIFEST_PATH = REPO_ROOT + 'src/features/companions/characterManifest.ts';
 const MANIFEST_SOURCE = fs.readFileSync(MANIFEST_PATH, 'utf8');
 
+/** Baked set names parsed from the generated manifest (base + every xN). */
+function bakedSetNames(manifestSource: string): string[] {
+  const m = manifestSource.match(/export const CHARACTER_SCALES = \[([^\]]+)\] as const;/);
+  if (!m) throw new Error('CHARACTER_SCALES not found in the manifest');
+  const scales = m[1].split(',').map((s) => Number(s.trim())).filter((n) => Number.isFinite(n) && n > 1);
+  return ['states', ...scales.map((s) => `states@x${s}`)];
+}
+
 interface SleepingSet {
-  set: string; // 'states' | 'states@x4' | 'states@x6'
+  set: string; // 'states' | 'states@x4' | 'states@x6' | 'states@x8' | ...
   frames: string[]; // file names in manifest order, e.g. sleeping_00.png
 }
 
 function parseSleepingSets(manifestSource: string, companionId: string): SleepingSet[] {
-  const re = new RegExp(`assets/characters-v2/${companionId}/(states(?:@x4|@x6)?)/sleeping/sleeping_(\\d{2})\\.png`, 'g');
+  const re = new RegExp(`assets/characters-v2/${companionId}/(states(?:@x\\d+)?)/sleeping/sleeping_(\\d{2})\\.png`, 'g');
   const bySet = new Map<string, string[]>();
   for (const m of manifestSource.matchAll(re)) {
     const list = bySet.get(m[1]) ?? [];
@@ -191,11 +200,15 @@ function parseSleepingSets(manifestSource: string, companionId: string): Sleepin
 
 const PNG_COMPANIONS = ['kodumi', 'commit-phoenix', 'compile-dragon', 'kernel-kitsune', 'nebulumi', 'root-stag'];
 
-check('every PNG companion has a full 9-frame sleeping list in the manifest (base, x4, x6)', () => {
+check('every PNG companion has a full 9-frame sleeping list in the manifest (base + every baked set)', () => {
+  const expectedSets = bakedSetNames(MANIFEST_SOURCE);
+  if (expectedSets.length < 3) throw new Error(`expected base + x4 + x6 (+x8) sets, got ${expectedSets.join(',')}`);
   const expected = Array.from({ length: 9 }, (_, i) => `sleeping_0${i}.png`);
   for (const id of PNG_COMPANIONS) {
     const sets = parseSleepingSets(MANIFEST_SOURCE, id);
-    if (sets.length !== 3) throw new Error(`${id}: expected 3 baked sets in the manifest, got ${sets.length}`);
+    if (sets.length !== expectedSets.length) {
+      throw new Error(`${id}: expected ${expectedSets.length} baked sets (${expectedSets.join(', ')}), got ${sets.length}`);
+    }
     for (const s of sets) {
       if (s.frames.length !== 9) throw new Error(`${id}/${s.set}: ${s.frames.length} sleeping frames, expected 9`);
       if (s.frames.join() !== expected.join()) {
@@ -205,9 +218,10 @@ check('every PNG companion has a full 9-frame sleeping list in the manifest (bas
   }
 });
 
-check('sleeping assets 00-08 exist on disk for every PNG companion (base, x4, x6)', () => {
+check('sleeping assets 00-08 exist on disk for every PNG companion (base + every baked set)', () => {
+  const dirs = bakedSetNames(MANIFEST_SOURCE);
   for (const id of PNG_COMPANIONS) {
-    for (const dir of ['states', 'states@x4', 'states@x6']) {
+    for (const dir of dirs) {
       for (let i = 0; i <= 8; i++) {
         const p = `${REPO_ROOT}assets/characters-v2/${id}/${dir}/sleeping/sleeping_0${i}.png`;
         if (!fs.existsSync(p)) throw new Error(`missing ${p}`);
@@ -216,7 +230,7 @@ check('sleeping assets 00-08 exist on disk for every PNG companion (base, x4, x6
   }
 });
 
-check('the active sleep loop resolves to EXACTLY sleeping_05..08 (base, x4, x6)', () => {
+check('the active sleep loop resolves to EXACTLY sleeping_05..08 (base + every baked set)', () => {
   const expected = ['sleeping_05.png', 'sleeping_06.png', 'sleeping_07.png', 'sleeping_08.png'];
   for (const id of PNG_COMPANIONS) {
     for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
@@ -232,7 +246,7 @@ check('the active sleep loop resolves to EXACTLY sleeping_05..08 (base, x4, x6)'
   }
 });
 
-check('the sleep intro (genuine awake -> sleeping) plays sleeping_00..08 exactly once through', () => {
+check('the sleep intro (genuine awake -> sleeping) plays sleeping_00..08 exactly once through (base + every baked set)', () => {
   const expected = Array.from({ length: 9 }, (_, i) => `sleeping_0${i}.png`);
   for (const id of PNG_COMPANIONS) {
     for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
@@ -267,6 +281,50 @@ check('intro -> resting loop handoff: 08 lands directly on 05, then 05-08 repeat
         throw new Error(`${id}/${s.set}: intro->loop display is [${displayed.join(',')}]`);
       }
     }
+  }
+});
+
+check('ticker wrap semantics: advancing past the last resting frame lands on 05, NEVER replays the intro', () => {
+  // This simulates PixelCharacter's ACTUAL advance function (nextSleepFrame,
+  // the shared contract) step by step from the render-phase reset frame 0 —
+  // the exact regression that shipped once: a modulo wrap back to 0 made the
+  // intro replay forever (00..08, 05..08, 00, 01, ...). The displayed
+  // sequence must be: 00-08 once, then 05-08 repeating forever.
+  for (const id of PNG_COMPANIONS) {
+    for (const s of parseSleepingSets(MANIFEST_SOURCE, id)) {
+      const intro = applyFrameWindow(s.frames, 'sleeping', SLEEPING_INTRO_WINDOW);
+      const loop = applyFrameWindow(s.frames, 'sleeping', SLEEPING_LOOP_WINDOW);
+      const progression = [...intro, ...loop]; // PixelCharacter's concatenated list
+      const count = progression.length;
+      const introLength = intro.length;
+      const displayAt = (idx: number) => (idx < introLength ? intro[idx] : loop[(idx - introLength) % loop.length]);
+      let frame = 0;
+      const seen: string[] = [];
+      const ticks = count + loop.length * 3; // full pass + three resting cycles
+      for (let t = 0; t < ticks; t++) {
+        seen.push(displayAt(frame));
+        frame = nextSleepFrame(frame, count, introLength);
+      }
+      const expected: string[] = [...intro, ...loop, ...loop, ...loop, ...loop];
+      if (seen.join() !== expected.join()) {
+        throw new Error(`${id}/${s.set}: ticker display is [${seen.join(',')}]`);
+      }
+    }
+  }
+});
+
+check('nextSleepFrame covers the persisted-sleep path too (no intro -> pure resting loop)', () => {
+  // Persisted sleep: introLength = 0 — the whole progression IS the resting
+  // loop, the wrap target 0 is the loop start, and it cycles 05-08 forever.
+  const loop = ['sleeping_05.png', 'sleeping_06.png', 'sleeping_07.png', 'sleeping_08.png'];
+  let frame = 0;
+  const seen: string[] = [];
+  for (let t = 0; t < loop.length * 3; t++) {
+    seen.push(loop[frame]);
+    frame = nextSleepFrame(frame, loop.length, 0);
+  }
+  if (seen.join() !== [...loop, ...loop, ...loop].join()) {
+    throw new Error(`persisted sleep cycles [${seen.join(',')}]`);
   }
 });
 

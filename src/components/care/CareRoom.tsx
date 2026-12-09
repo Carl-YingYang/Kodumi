@@ -50,7 +50,7 @@ import { RoomBackdrop } from './RoomBackdrop';
 import { RoutineSheet } from './RoutineSheet';
 import { ThoughtBubble, type BubbleIcon } from './ThoughtBubble';
 import { FONT, RADIUS, type Palette } from '@/constants/theme';
-import { Z } from '@/constants/z';
+import { Z, elevationFor } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -195,9 +195,13 @@ export function CareRoom() {
 
   const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.value }));
 
-  // --- Stage size (pixel-perfect helper caps the scale internally) -----------
+  // --- Stage size -------------------------------------------------------------
+  // The BOX is generous so the pixel-perfect helper can reach the opt-in
+  // x8 baked set (upscaleTo={8} below): the companion renders ~33% larger
+  // than the old k=6 ceiling while staying exactly on the pixel grid. The
+  // stage area keeps the companion centered; meters/dock layout untouched.
   const stageBox = useMemo(
-    () => Math.max(140, Math.min(Math.round(windowWidth * 0.66), Math.round(windowHeight * 0.44))),
+    () => Math.max(170, Math.min(Math.round(windowWidth * 0.88), Math.round(windowHeight * 0.52))),
     [windowWidth, windowHeight],
   );
 
@@ -576,6 +580,7 @@ export function CareRoom() {
                 companionId={companion.id}
                 stage={stage}
                 box={stageBox}
+                upscaleTo={8}
                 baseState={baseStageState}
                 sleeping={sleeping}
                 energyLow={energyLow}
@@ -800,6 +805,9 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2.5,
       alignItems: 'center',
       justifyContent: 'center',
-      zIndex: Z.FLOATING + 2,
+      // Above the food tray (Z.OVERLAY) so the dragged food stays visible
+      // while it leaves the tray; still below the RN Modal sheets (Z.CONFIRM).
+      zIndex: Z.OVERLAY + 2,
+      elevation: elevationFor('OVERLAY') + 1,
     },
   });

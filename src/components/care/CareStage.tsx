@@ -77,6 +77,10 @@ export interface CareStageProps {
   stage: GrowthStage | null;
   /** Display box in dp (the pixel-perfect helper caps the scale inside). */
   box: number;
+  /** Opt-in extra pixel-perfect scale step (e.g. 8 -> the baked x8 set) so
+   *  the Care Room companion renders noticeably larger, still pixel-crisp.
+   *  Default: standard ladder — every other screen stays unchanged. */
+  upscaleTo?: number;
   /** Persistent base state from the room: eating / sleeping / idle. */
   baseState: CharacterAnimState;
   /** Care sleep (lights off). Taps wake instead of poke. */
@@ -100,7 +104,7 @@ export interface CareStageProps {
 }
 
 export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function CareStage(
-  { companionId, stage, box, baseState, sleeping, energyLow, paused, inputLocked = false, lookDirection = null, onPetEffective, onWakeRequest, onInteract, a11yLabel },
+  { companionId, stage, box, upscaleTo, baseState, sleeping, energyLow, paused, inputLocked = false, lookDirection = null, onPetEffective, onWakeRequest, onInteract, a11yLabel },
   ref,
 ) {
   const reducedMotion = useReducedMotion();
@@ -437,6 +441,7 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
           companionId={companionId}
           stage={stage}
           size={box}
+          upscaleTo={upscaleTo}
           animate={!reducedMotion}
           paused={paused}
           floating={floating}

@@ -1,10 +1,21 @@
 /**
- * FoodTray: the Feed flow. Slides up above the action dock with the three
- * foods (icon, name, price with the Inkbits currency icon or "Free", and the
- * Hunger it restores). Tap-to-feed is always available (accessibility first);
- * drag-to-mouth is layered on in the interactions phase. Paid foods are
- * disabled with a reason when the balance is short — the free Rice ball
- * stays available no matter what.
+ * FoodTray: the Feed flow. A COMPACT horizontal tray of the three foods
+ * (icon, name, price with the Inkbits currency icon or "Free", and the
+ * Hunger it restores) that slides up above the action dock.
+ *
+ * Layering: the tray renders OVER the stage area (it floats above the
+ * companion's feet), so it carries an explicit zIndex: Z.OVERLAY paired
+ * with the ladder's Android elevation (see constants/z.ts) — native
+ * stacking can no longer depend on sibling order or ambient elevation.
+ * The compact one-row layout keeps the companion's face, sprite reaction
+ * and thought bubble fully visible while the tray is open; feeding closes
+ * the tray so the eating animation and the bounded happy reaction play
+ * unobstructed.
+ *
+ * Tap-to-feed is always available (accessibility first); drag-to-mouth is
+ * layered on in the interactions phase. Paid foods are disabled with a
+ * reason when the balance is short — the free Rice ball stays available no
+ * matter what.
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
@@ -19,6 +30,7 @@ import Animated, {
 
 import { CurrencyIcon } from '@/components/market/CurrencyIcon';
 import { FONT, RADIUS, neoShadow, type Palette } from '@/constants/theme';
+import { Z, elevationFor } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { FOODS, FOOD_ORDER } from '@/features/care/careConstants';
 import type { FeedId } from '@/features/care/careTypes';
@@ -117,27 +129,26 @@ export function FoodTray({
                 onResponderTerminate={(e) => onFoodDragEnd?.(id, e)}
               >
                 <View style={[styles.foodIcon, { backgroundColor: C[meta.bg], borderColor: C.outline }]}>
-                  <Ionicons name={meta.icon} size={18} color={C.navy} />
+                  <Ionicons name={meta.icon} size={20} color={C.navy} />
                 </View>
-                <View style={styles.foodText}>
-                  <Text style={[styles.foodName, { color: C.navy }]} numberOfLines={1}>
-                    {food.name}
+                <Text style={[styles.foodName, { color: affordable ? C.navy : C.textMuted }]} numberOfLines={1}>
+                  {food.name}
+                </Text>
+                {food.cost === 0 ? (
+                  <Text style={[styles.free, { color: C.success }]} numberOfLines={1}>
+                    Free
                   </Text>
-                  <Text style={[styles.foodBlurb, { color: C.textMuted }]} numberOfLines={1}>
-                    {affordable ? food.blurb : 'Not enough Inkbits'}
-                  </Text>
-                </View>
-                <View style={styles.foodMeta}>
-                  {food.cost === 0 ? (
-                    <Text style={[styles.free, { color: C.success }]}>Free</Text>
-                  ) : (
-                    <View style={styles.price}>
-                      <CurrencyIcon size={16} />
-                      <Text style={[styles.priceText, { color: affordable ? C.navy : C.danger }]}>{food.cost}</Text>
-                    </View>
-                  )}
-                  <Text style={[styles.hunger, { color: C.textFaint }]}>+{food.hunger} Hunger</Text>
-                </View>
+                ) : (
+                  <View style={styles.price}>
+                    <CurrencyIcon size={16} />
+                    <Text style={[styles.priceText, { color: affordable ? C.navy : C.danger }]} numberOfLines={1}>
+                      {food.cost}
+                    </Text>
+                  </View>
+                )}
+                <Text style={[styles.hunger, { color: affordable ? C.textFaint : C.danger }]} numberOfLines={1}>
+                  {affordable ? `+${food.hunger} Hunger` : 'Not enough Inkbits'}
+                </Text>
               </View>
             );
           })}
@@ -156,11 +167,16 @@ const makeStyles = (C: Palette) =>
       bottom: 100,
       maxWidth: 480,
       alignSelf: 'center',
+      // Explicit stacking: the tray floats over the stage area, so it can
+      // never depend on sibling order — and Android elevation pairs with the
+      // zIndex tier (constants/z.ts) so native stacking stays correct too.
+      zIndex: Z.OVERLAY,
+      elevation: elevationFor('OVERLAY'),
     },
     tray: {
       borderWidth: 2.5,
       borderRadius: RADIUS.xl,
-      padding: 12,
+      padding: 10,
     },
     header: {
       flexDirection: 'row',
@@ -186,40 +202,34 @@ const makeStyles = (C: Palette) =>
       transform: [{ translateY: 1 }],
     },
     foods: {
+      flexDirection: 'row',
       gap: 8,
     },
     food: {
-      flexDirection: 'row',
+      flex: 1,
+      minWidth: 0,
       alignItems: 'center',
-      gap: 10,
+      gap: 5,
       borderWidth: 2,
       borderRadius: RADIUS.md,
-      padding: 10,
-      minHeight: 56,
+      paddingHorizontal: 8,
+      paddingTop: 10,
+      paddingBottom: 8,
+      minHeight: 104,
     },
     foodIcon: {
-      width: 38,
-      height: 38,
+      width: 40,
+      height: 40,
       borderRadius: 999,
       borderWidth: 2.5,
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    foodText: {
-      flex: 1,
-      minWidth: 0,
+      marginBottom: 2,
     },
     foodName: {
       fontFamily: FONT.bold,
-      fontSize: 13.5,
-    },
-    foodBlurb: {
-      fontFamily: FONT.semibold,
-      fontSize: 10.5,
-    },
-    foodMeta: {
-      alignItems: 'flex-end',
-      gap: 2,
+      fontSize: 12,
+      maxWidth: '100%',
     },
     price: {
       flexDirection: 'row',
@@ -236,6 +246,6 @@ const makeStyles = (C: Palette) =>
     },
     hunger: {
       fontFamily: FONT.semibold,
-      fontSize: 10,
+      fontSize: 9.5,
     },
   });
