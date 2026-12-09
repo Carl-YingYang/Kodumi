@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BackHandler,
+  KeyboardAvoidingView,
   Modal,
   Platform,
   Pressable,
@@ -8,6 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, {
   Easing,
   ReduceMotion,
@@ -62,6 +64,9 @@ export function BottomSheet({
   const styles = useMemo(() => makeStyles(C), [C]);
   const { width } = useWindowDimensions();
   const wide = width >= WIDE_BREAKPOINT;
+  // Bottom safe-area keeps the sheet's lowest content off the home indicator
+  // on devices with one (0 on web / devices without insets).
+  const insets = useSafeAreaInsets();
 
   const stepBack = onStepBack ?? onClose;
 
@@ -160,7 +165,13 @@ export function BottomSheet({
       onRequestClose={stepBack}
       accessibilityViewIsModal
     >
-      <View style={styles.fill}>
+      {/* KeyboardAvoidingView lifts the whole sheet above the keyboard on iOS.
+          Android RN Modals already resize (SOFT_INPUT_ADJUST_RESIZE) and web
+          has no keyboard offset, so behavior stays undefined there. */}
+      <KeyboardAvoidingView
+        style={styles.fill}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <Animated.View style={[styles.backdrop, backdropStyle]}>
           <Pressable
             style={styles.fill}
@@ -175,7 +186,7 @@ export function BottomSheet({
           accessibilityLabel={accessibilityLabel}
           style={[
             styles.sheet,
-            wide ? makeStylesDialog(C, dialogWidth).sheetDialog : styles.sheetBottom,
+            wide ? makeStylesDialog(C, dialogWidth).sheetDialog : [styles.sheetBottom, { paddingBottom: insets.bottom }],
             sheetStyle,
           ]}
         >
@@ -184,7 +195,7 @@ export function BottomSheet({
               sheet is open; the shell animates the exit on its own. */}
           {visible ? children : null}
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

@@ -9,6 +9,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { Z, elevationFor } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import {
@@ -140,6 +141,13 @@ const makeStyles = (C: Palette) =>
   StyleSheet.create({
     wrap: {
       position: 'relative',
+      // The open menu is position:absolute INSIDE this wrap. Every positioned
+      // RNW view creates a z-index:0 stacking context, so the menu's own
+      // Z.OVERLAY is caged here: sibling sections rendered AFTER this wrap
+      // (e.g. the collection grid) would paint over the menu and swallow its
+      // taps. Lifting the wrap itself above sibling sections lets the menu
+      // escape (menu keeps Z.OVERLAY for its native/z-in-context order).
+      zIndex: Z.OVERLAY,
     },
     scroll: {
       flexGrow: 0,
@@ -191,8 +199,8 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.lg,
       padding: SPACING.xs,
       gap: 2,
-      zIndex: 20,
-      elevation: 8,
+      zIndex: Z.OVERLAY,
+      elevation: elevationFor('OVERLAY'),
       shadowColor: C.shadow,
       shadowOffset: { width: 3, height: 3 },
       shadowOpacity: 1,

@@ -31,6 +31,7 @@ import Animated, {
 import { PixelParticles } from '@/components/characters/PixelParticles';
 import { PixelCompanion } from './PixelCompanion';
 import { FONT } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { getCatalogCompanion } from '@/features/companions/catalog';
 import type { Expression } from '@/features/companions/expressions';
@@ -325,7 +326,10 @@ function FloaterParticle({ kind, x, heartColor, zzzColor }: { kind: 'heart' | 'z
   }, [opacity, y]);
   const style = useAnimatedStyle(() => ({ opacity: opacity.value, transform: [{ translateY: y.value }] }));
   return (
-    <Animated.View style={[{ position: 'absolute', left: x, top: 6 }, style]} pointerEvents="none">
+    <Animated.View
+      pointerEvents="none"
+      style={[{ position: 'absolute', left: x, top: 6, zIndex: Z.FLOATING }, style]}
+    >
       {kind === 'heart' ? (
         <Ionicons name="heart" size={16} color={heartColor} />
       ) : (

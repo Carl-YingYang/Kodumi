@@ -15,6 +15,7 @@ import Animated, {
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { CurrencyIcon } from './CurrencyIcon';
@@ -459,6 +460,7 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.xl,
       alignItems: 'center',
       justifyContent: 'center',
+      zIndex: Z.OVERLAY,
     },
     shakeWrap: {
       alignItems: 'center',

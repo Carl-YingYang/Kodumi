@@ -16,6 +16,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { Lesson } from '@/types';
 
@@ -171,7 +172,7 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2.5,
       alignItems: 'center',
       justifyContent: 'center',
-      zIndex: 1,
+      zIndex: Z.NAV,
     },
     pulseRing: {
       position: 'absolute',
@@ -183,7 +184,7 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2,
       borderStyle: 'dashed',
       borderColor: C.gold,
-      zIndex: 0,
+      zIndex: Z.BASE,
     },
     connector: {
       position: 'absolute',
@@ -193,7 +194,7 @@ const makeStyles = (C: Palette) =>
       borderLeftWidth: 2.5,
       borderStyle: 'dashed',
       opacity: 0.45,
-      zIndex: 0,
+      zIndex: Z.BASE,
     },
     info: {
       flex: 1,

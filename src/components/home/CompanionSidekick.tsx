@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 
 import { CharacterStage } from '@/components/characters/CharacterStage';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { CompanionId } from '@/types';
 
@@ -125,7 +126,7 @@ const makeStyles = (C: Palette) =>
       position: 'absolute',
       right: 0,
       alignItems: 'flex-end',
-      zIndex: 5,
+      zIndex: Z.FLOATING,
     },
     spriteWrap: {
       alignItems: 'center',

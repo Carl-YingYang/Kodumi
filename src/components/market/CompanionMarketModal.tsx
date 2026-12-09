@@ -642,7 +642,9 @@ function SellPanel({
         <View style={[styles.sellHead, { backgroundColor: C.surface, borderColor: C.outline }]}>
           <CompanionArt companionId={selected.id} rarity={selected.rarity} size={64} />
           <View style={styles.sellHeadBody}>
-            <Text style={[styles.sellName, { color: C.navy }]}>{selected.name}</Text>
+            <Text style={[styles.sellName, { color: C.navy }]} numberOfLines={1} ellipsizeMode="tail">
+              {selected.name}
+            </Text>
             <RarityBadge rarity={selected.rarity} />
           </View>
           <Pressable

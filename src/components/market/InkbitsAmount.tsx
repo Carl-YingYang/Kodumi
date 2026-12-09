@@ -12,6 +12,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { FONT, RADIUS, type Palette } from '@/constants/theme';
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { CurrencyIcon, type CurrencyIconSize } from './CurrencyIcon';
@@ -236,6 +237,7 @@ const makeStyles = (C: Palette) =>
       position: 'absolute',
       right: 0,
       top: -18,
+      zIndex: Z.FLOATING,
     },
     floatText: {
       fontFamily: FONT.extrabold,

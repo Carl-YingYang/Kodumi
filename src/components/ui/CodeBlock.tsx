@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
+import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface CodeBlockProps {
@@ -76,7 +77,7 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.pill,
       paddingHorizontal: 8,
       paddingVertical: 1,
-      zIndex: 1,
+      zIndex: Z.STICKY,
     },
     tag: {
       fontFamily: FONT.monoBold,
