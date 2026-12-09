@@ -177,6 +177,12 @@ export default function LessonScreen() {
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [resuming, setResuming] = useState(false);
 
+  // Double-tap guards: continue/fix-continue trigger async persistence and
+  // phase transitions; a second tap while one is in flight must be ignored.
+  const busyRef = useRef(false);
+  /** Render mirror of busyRef so the footer CTA can disable itself. */
+  const [continueBusy, setContinueBusy] = useState(false);
+
   // The learn/fix ScrollView. When the feedback footer appears, the screen
   // scrolls so the answered exercise area stays visible above the footer.
   const scrollRef = useRef<ScrollViewInstance | null>(null);
@@ -334,82 +340,90 @@ export default function LessonScreen() {
 
   const handleContinue = useCallback(async () => {
     if (!session || !course || !lesson) return;
-    setResult(null);
-    setLastAward(null);
-    const nextIndex = session.index + 1;
-    if (nextIndex < questions.length) {
-      const nextSession: LessonSessionState = { ...session, index: nextIndex };
-      setSession(nextSession);
-      await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
-      return;
-    }
-    // Finish the learn phase.
-    const stats = sessionStats(session, questions);
-    const durationSec = activeSeconds();
-    const attempt = attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
-    await actions.completeLessonAttempt(attempt, {
-      durationSec,
-      submitted: stats.submitted,
-      firstCorrect: stats.firstCorrect,
-      total: questions.length,
-      accuracy: stats.accuracy,
-      xpEarned: session.xpEarned,
-      mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
-    });
-    await actions.addTime(course.id, durationSec);
-    const summary = await actions.finishLesson(course, lesson, {
-      xpFromQuestions: session.xpEarned,
-      durationSec,
-      submitted: stats.submitted,
-      firstCorrect: stats.firstCorrect,
-      mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
-    });
-    const finishData: LessonFinishData = {
-      xpFromQuestions: session.xpEarned,
-      durationSec,
-      submitted: stats.submitted,
-      firstCorrect: stats.firstCorrect,
-      wrongQuestionIds: stats.wrongQuestionIds,
-      questionXp: summary.questionXp,
-      lessonBonus: summary.lessonBonus,
-      moduleBonus: summary.moduleBonus,
-      totalAwarded: summary.totalAwarded,
-      newAchievements: summary.newAchievements.map((a) => ({
-        id: a.id,
-        title: a.title,
-        requirement: a.requirement,
-        icon: a.icon,
-      })),
-      newCompanions: summary.newCompanions,
-      courseCompleted: summary.courseCompleted,
-    };
-    if (stats.wrongQuestionIds.length > 0) {
-      // Mistakes remain: enter the fix loop instead of the results screen.
-      // The lesson completion summary rides along (persisted) so the results
-      // screen can be rendered once every pass is fully correct.
-      const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
-      await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
-      await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
-        round: 1,
-        pendingIds: stats.wrongQuestionIds,
-        lastPass: null,
-        finished: finishData,
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setContinueBusy(true);
+    try {
+      setResult(null);
+      setLastAward(null);
+      const nextIndex = session.index + 1;
+      if (nextIndex < questions.length) {
+        const nextSession: LessonSessionState = { ...session, index: nextIndex };
+        setSession(nextSession);
+        await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
+        return;
+      }
+      // Finish the learn phase.
+      const stats = sessionStats(session, questions);
+      const durationSec = activeSeconds();
+      const attempt = attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
+      await actions.completeLessonAttempt(attempt, {
+        durationSec,
+        submitted: stats.submitted,
+        firstCorrect: stats.firstCorrect,
+        total: questions.length,
+        accuracy: stats.accuracy,
+        xpEarned: session.xpEarned,
+        mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
       });
+      await actions.addTime(course.id, durationSec);
+      const summary = await actions.finishLesson(course, lesson, {
+        xpFromQuestions: session.xpEarned,
+        durationSec,
+        submitted: stats.submitted,
+        firstCorrect: stats.firstCorrect,
+        mistakes: stats.wrongQuestionIds.map((id) => ({ questionId: id })),
+      });
+      const finishData: LessonFinishData = {
+        xpFromQuestions: session.xpEarned,
+        durationSec,
+        submitted: stats.submitted,
+        firstCorrect: stats.firstCorrect,
+        wrongQuestionIds: stats.wrongQuestionIds,
+        questionXp: summary.questionXp,
+        lessonBonus: summary.lessonBonus,
+        moduleBonus: summary.moduleBonus,
+        totalAwarded: summary.totalAwarded,
+        newAchievements: summary.newAchievements.map((a) => ({
+          id: a.id,
+          title: a.title,
+          requirement: a.requirement,
+          icon: a.icon,
+        })),
+        newCompanions: summary.newCompanions,
+        courseCompleted: summary.courseCompleted,
+      };
+      if (stats.wrongQuestionIds.length > 0) {
+        // Mistakes remain: enter the fix loop instead of the results screen.
+        // The lesson completion summary rides along (persisted) so the results
+        // screen can be rendered once every pass is fully correct.
+        const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
+        await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
+        await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
+          round: 1,
+          pendingIds: stats.wrongQuestionIds,
+          lastPass: null,
+          finished: finishData,
+        });
+        setFinished(finishData);
+        setFixSession(fix);
+        setFixRound(1);
+        setLastFixPass(null);
+        playSfx('tap');
+        setPhase('fixIntro');
+        return;
+      }
+      await clearActiveSession(lessonSessionKey(course.id, lesson.id));
+      await clearActiveSession(fixSessionKey(course.id, lesson.id));
+      await clearActiveSession(lessonLoopKey(course.id, lesson.id));
       setFinished(finishData);
-      setFixSession(fix);
-      setFixRound(1);
-      setLastFixPass(null);
-      playSfx('tap');
-      setPhase('fixIntro');
-      return;
+      playSfx('lesson_complete');
+      setPhase('results');
+      setBurst((b) => b + 1);
+    } finally {
+      busyRef.current = false;
+      setContinueBusy(false);
     }
-    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
-    await clearActiveSession(fixSessionKey(course.id, lesson.id));
-    await clearActiveSession(lessonLoopKey(course.id, lesson.id));
-    setFinished(finishData);
-    playSfx('lesson_complete');
-    setPhase('results');
-    setBurst((b) => b + 1);
   }, [session, course, lesson, questions, attemptId, actions, activeSeconds, playSfx]);
 
   // ------------------------------------------------------------------ fix loop
@@ -442,50 +456,58 @@ export default function LessonScreen() {
 
   const handleFixContinue = useCallback(async () => {
     if (!fixSession || !course || !lesson || !finished) return;
-    setFixResult(null);
-    const nextIndex = fixSession.index + 1;
-    if (nextIndex < fixSession.questionIds.length) {
-      const nextFix: FixSessionState = { ...fixSession, index: nextIndex };
-      setFixSession(nextFix);
-      await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
-      return;
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setContinueBusy(true);
+    try {
+      setFixResult(null);
+      const nextIndex = fixSession.index + 1;
+      if (nextIndex < fixSession.questionIds.length) {
+        const nextFix: FixSessionState = { ...fixSession, index: nextIndex };
+        setFixSession(nextFix);
+        await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
+        return;
+      }
+      // The pass is complete. All correct ends the loop; otherwise loop again
+      // with a new fix session holding exactly the still-wrong questions.
+      const corrected = Object.values(fixSession.results).filter(Boolean).length;
+      const passWrongIds = fixSession.questionIds.filter((id) => !fixSession.results[id]);
+      if (passWrongIds.length > 0) {
+        // Payloads carry over so the results review can show every fixed
+        // question's final answer, not just the last round's.
+        const nextFix: FixSessionState = {
+          ...createFixSession(course, lesson, passWrongIds),
+          payloads: { ...fixSession.payloads },
+        };
+        await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
+        await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
+          round: fixRound + 1,
+          pendingIds: passWrongIds,
+          lastPass: { correct: corrected, total: fixSession.questionIds.length },
+          finished,
+        });
+        setFixSession(nextFix);
+        setFixRound((r) => r + 1);
+        setLastFixPass({ correct: corrected, total: fixSession.questionIds.length });
+        playSfx('tap');
+        setPhase('fixIntro');
+        return;
+      }
+      // Loop complete: every mistake has been fixed. Record the total once
+      // (matching the previous single-pass behavior) and show the results.
+      if (attemptId) {
+        await actions.recordCorrection(attemptId, finished.wrongQuestionIds.length);
+      }
+      await clearActiveSession(fixSessionKey(course.id, lesson.id));
+      await clearActiveSession(lessonLoopKey(course.id, lesson.id));
+      await clearActiveSession(lessonSessionKey(course.id, lesson.id));
+      playSfx('celebrate');
+      setPhase('results');
+      setBurst((b) => b + 1);
+    } finally {
+      busyRef.current = false;
+      setContinueBusy(false);
     }
-    // The pass is complete. All correct ends the loop; otherwise loop again
-    // with a new fix session holding exactly the still-wrong questions.
-    const corrected = Object.values(fixSession.results).filter(Boolean).length;
-    const passWrongIds = fixSession.questionIds.filter((id) => !fixSession.results[id]);
-    if (passWrongIds.length > 0) {
-      // Payloads carry over so the results review can show every fixed
-      // question's final answer, not just the last round's.
-      const nextFix: FixSessionState = {
-        ...createFixSession(course, lesson, passWrongIds),
-        payloads: { ...fixSession.payloads },
-      };
-      await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
-      await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
-        round: fixRound + 1,
-        pendingIds: passWrongIds,
-        lastPass: { correct: corrected, total: fixSession.questionIds.length },
-        finished,
-      });
-      setFixSession(nextFix);
-      setFixRound((r) => r + 1);
-      setLastFixPass({ correct: corrected, total: fixSession.questionIds.length });
-      playSfx('tap');
-      setPhase('fixIntro');
-      return;
-    }
-    // Loop complete: every mistake has been fixed. Record the total once
-    // (matching the previous single-pass behavior) and show the results.
-    if (attemptId) {
-      await actions.recordCorrection(attemptId, finished.wrongQuestionIds.length);
-    }
-    await clearActiveSession(fixSessionKey(course.id, lesson.id));
-    await clearActiveSession(lessonLoopKey(course.id, lesson.id));
-    await clearActiveSession(lessonSessionKey(course.id, lesson.id));
-    playSfx('celebrate');
-    setPhase('results');
-    setBurst((b) => b + 1);
   }, [fixSession, course, lesson, finished, fixRound, attemptId, actions, playSfx]);
 
   // ------------------------------------------------------------------ guards
@@ -884,6 +906,7 @@ export default function LessonScreen() {
               fixSession.index + 1 < fixSession.questionIds.length ? 'Next mistake' : 'Finish correction'
             }
             onPrimary={handleFixContinue}
+            disabled={continueBusy}
             style={{ paddingBottom: insets.bottom + SPACING.md }}
           />
         ) : null}
@@ -985,6 +1008,7 @@ export default function LessonScreen() {
           explanation={currentQuestion.explanation}
           primaryLabel={session.index + 1 < questions.length ? 'Continue' : 'Finish lesson'}
           onPrimary={handleContinue}
+          disabled={continueBusy}
           style={{ paddingBottom: insets.bottom + SPACING.md }}
         />
       ) : null}

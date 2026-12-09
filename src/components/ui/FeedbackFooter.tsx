@@ -62,6 +62,11 @@ export interface FeedbackFooterProps {
   /** Label of the primary button (Continue / Finish lesson / Next mistake / ...). */
   primaryLabel: string;
   onPrimary: () => void;
+  /**
+   * Disables the primary CTA while its handler is in flight (double-tap
+   * guard). Purely a reinforcement of the handler's own busy guard.
+   */
+  disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -99,6 +104,7 @@ export function FeedbackFooter({
   explanation,
   primaryLabel,
   onPrimary,
+  disabled = false,
   style,
 }: FeedbackFooterProps) {
   const C = useThemeColors();
@@ -201,6 +207,7 @@ export function FeedbackFooter({
         icon="arrow-forward"
         size="lg"
         fullWidth
+        disabled={disabled}
         onPress={onPrimary}
       />
     </Animated.View>

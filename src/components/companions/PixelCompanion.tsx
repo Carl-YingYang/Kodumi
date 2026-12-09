@@ -11,8 +11,8 @@
  * `animated` runs the idle bob, part motion and random blink; grid cards run
  * static (no timers) for scroll performance.
  */
-import { useEffect, useState } from 'react';
-import { View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { memo, useEffect, useRef, useState } from 'react';
+import { AppState as RNAppState, View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   Easing,
@@ -56,7 +56,7 @@ export interface PixelCompanionProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function PixelCompanion({
+export const PixelCompanion = memo(function PixelCompanion({
   companionId,
   size,
   expression = 'neutral',
@@ -70,6 +70,17 @@ export function PixelCompanion({
   const C = useThemeColors();
   const reducedMotion = useReducedMotion();
   const [blinking, setBlinking] = useState(false);
+
+  // Whether the app is in the foreground; hidden/backgrounded companions
+  // pause their blink timers instead of blinking invisibly.
+  const isActiveRef = useRef(true);
+  useEffect(() => {
+    isActiveRef.current = RNAppState.currentState === 'active';
+    const sub = RNAppState.addEventListener('change', (appState) => {
+      isActiveRef.current = appState === 'active';
+    });
+    return () => sub.remove();
+  }, []);
 
   // Graceful fallback: unknown/missing sprite falls back to the starter.
   const bodyRows = BODY_GRIDS[companionId] ?? BODY_GRIDS.kodumi;
@@ -88,19 +99,37 @@ export function PixelCompanion({
     : null;
 
   // Random blink every 3-6s (a 130ms micro-state; instant swap, safe with
-  // reduced motion).
+  // reduced motion). The chain pauses entirely while the app is not active
+  // and resumes on 'active' - the scheduling is gated on the isActive ref.
   useEffect(() => {
     if (!animated) return undefined;
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | null = null;
     const schedule = () => {
       timer = setTimeout(() => {
+        timer = null;
         setBlinking(true);
         setTimeout(() => setBlinking(false), 130);
         schedule();
       }, 3000 + Math.random() * 3000);
     };
-    schedule();
-    return () => clearTimeout(timer);
+    const stop = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+    if (isActiveRef.current) schedule();
+    const sub = RNAppState.addEventListener('change', (appState) => {
+      if (appState === 'active') {
+        if (!timer) schedule();
+      } else {
+        stop();
+      }
+    });
+    return () => {
+      stop();
+      sub.remove();
+    };
   }, [animated]);
 
   const activeExpression: Expression = blinking ? 'blink' : expression;
@@ -154,7 +183,7 @@ export function PixelCompanion({
       {flair && !silhouette ? <FlairFront rarity={rarity} scale={scale} animated={animated} reducedMotion={!!reducedMotion} C={C} /> : null}
     </View>
   );
-}
+});
 
 // ---------------------------------------------------------------------------
 // Animated parts (ear/tail/aura wiggles)

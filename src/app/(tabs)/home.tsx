@@ -79,6 +79,25 @@ interface UnitAnchor {
   y: number;
 }
 
+/**
+ * All scroll-driven UI flags in ONE state object. A single scroll flush per
+ * animation frame updates every field at most once, so scrolling never
+ * triggers a cascade of individual setStates.
+ */
+interface ScrollUiState {
+  bannerModuleId: string | null;
+  bannerVisible: boolean;
+  companionVisible: boolean;
+  showJump: boolean;
+}
+
+const SCROLL_UI_IDLE: ScrollUiState = {
+  bannerModuleId: null,
+  bannerVisible: false,
+  companionVisible: false,
+  showJump: false,
+};
+
 export default function HomeScreen() {
   const { state } = useAppState();
   const { user } = useAuth();
@@ -253,27 +272,44 @@ export default function HomeScreen() {
   // ---------------------------------------------------------------------------
   const scrollRef = useRef<ScrollViewInstance | null>(null);
   const scrollYRef = useRef(0);
-  const jumpVisibleRef = useRef(false);
-  const bannerVisibleRef = useRef(false);
-  const companionVisibleRef = useRef(false);
   const autoScrolledRef = useRef('');
   const [unitLayouts, setUnitLayouts] = useState<Record<string, UnitLayout>>({});
   const [pathRowAnchor, setPathRowAnchor] = useState<UnitAnchor | null>(null);
   const [rowAnchor, setRowAnchor] = useState<UnitAnchor | null>(null);
-  const [bannerModuleId, setBannerModuleId] = useState<string | null>(null);
-  const [bannerVisible, setBannerVisible] = useState(false);
-  const [companionVisible, setCompanionVisible] = useState(false);
   const [switcherOpen, setSwitcherOpen] = useState(false);
-  const [showJump, setShowJump] = useState(false);
+  // One collapsed state for every scroll-driven flag (banner content,
+  // banner visibility, companion visibility, jump FAB).
+  const [scrollUi, setScrollUi] = useState<ScrollUiState>(SCROLL_UI_IDLE);
+  /** Committed mirror of scrollUi so flushes can no-op without re-renders. */
+  const scrollUiRef = useRef(scrollUi);
+  /** rAF handle of the pending scroll flush (null = nothing scheduled). */
+  const scrollFlushRafRef = useRef<number | null>(null);
+
+  /** Commits the next scroll-UI snapshot only when a field actually changed. */
+  const applyScrollUi = useCallback((next: ScrollUiState) => {
+    const prev = scrollUiRef.current;
+    if (
+      prev.bannerModuleId === next.bannerModuleId &&
+      prev.bannerVisible === next.bannerVisible &&
+      prev.companionVisible === next.companionVisible &&
+      prev.showJump === next.showJump
+    ) {
+      return;
+    }
+    scrollUiRef.current = next;
+    setScrollUi(next);
+  }, []);
 
   const bannerModule = useMemo(() => {
     if (!course || course.modules.length === 0) return null;
-    const found = bannerModuleId ? course.modules.find((m) => m.id === bannerModuleId) : undefined;
+    const found = scrollUi.bannerModuleId
+      ? course.modules.find((m) => m.id === scrollUi.bannerModuleId)
+      : undefined;
     if (found) return found;
     // Default: the unit holding the next lesson, else the first unit.
     const next = getNextLesson(course, progress ?? { completedLessonIds: [], testedOut: [] });
     return course.modules.find((m) => m.id === next?.moduleId) ?? course.modules[0];
-  }, [course, bannerModuleId, progress]);
+  }, [course, scrollUi.bannerModuleId, progress]);
   const bannerIndex = course && bannerModule ? course.modules.findIndex((m) => m.id === bannerModule.id) : 0;
 
   /** The unit that holds the up-next lesson (companion + scroll anchor owner). */
@@ -286,19 +322,14 @@ export default function HomeScreen() {
    * the compiler rule is disabled per the codebase's established pattern.
    */
   useEffect(() => {
-    jumpVisibleRef.current = false;
-    bannerVisibleRef.current = false;
-    companionVisibleRef.current = false;
+    scrollUiRef.current = SCROLL_UI_IDLE;
     autoScrolledRef.current = '';
     scrollYRef.current = 0;
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setUnitLayouts({});
     setPathRowAnchor(null);
     setRowAnchor(null);
-    setBannerModuleId(null);
-    setBannerVisible(false);
-    setCompanionVisible(false);
-    setShowJump(false);
+    setScrollUi(SCROLL_UI_IDLE);
   }, [activeCourseId]);
 
   const registerUnitLayout = useCallback((moduleId: string, y: number, h: number) => {
@@ -343,59 +374,72 @@ export default function HomeScreen() {
   }, [course, currentNodeY, progress, scrollToNode]);
 
   // Companion tracks the current row: visible only while the row is on screen.
+  // Covers layout-driven changes (unit expand/collapse) between scroll events.
   useEffect(() => {
     let onScreen = false;
     if (currentNodeY != null) {
       const screenY = currentNodeY - scrollYRef.current;
       onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
     }
-    if (onScreen !== companionVisibleRef.current) {
-      companionVisibleRef.current = onScreen;
-      setCompanionVisible(onScreen);
+    if (onScreen !== scrollUiRef.current.companionVisible) {
+      applyScrollUi({ ...scrollUiRef.current, companionVisible: onScreen });
     }
-  }, [currentNodeY, windowH]);
+  }, [currentNodeY, windowH, applyScrollUi]);
+
+  /**
+   * Flushes the scroll-derived UI (banner content, banner visibility, jump
+   * FAB, companion visibility) at most once per animation frame. Reads the
+   * latest committed snapshot from refs, so no-op flushes never re-render.
+   */
+  const flushScrollUi = useCallback(() => {
+    const y = scrollYRef.current;
+    let next = scrollUiRef.current;
+    if (course) {
+      // The unit currently under the sticky bars drives banner content.
+      let current: string | null = course.modules[0]?.id ?? null;
+      for (const mod of course.modules) {
+        const layout = unitLayouts[mod.id];
+        if (layout && layout.y <= y + 12) current = mod.id;
+      }
+      // Compact sticky banner only while that unit's inline card is fully
+      // scrolled out of view - the two never show at the same time.
+      let nextBannerVisible = false;
+      if (current) {
+        const layout = unitLayouts[current];
+        nextBannerVisible = Boolean(layout && layout.y + layout.h <= y + 4);
+      }
+      next = { ...next, bannerModuleId: current, bannerVisible: nextBannerVisible };
+    }
+    // Floating "jump to current lesson" appears when the row is far away.
+    const far = currentNodeY != null && Math.abs(currentNodeY - y) > 780;
+    // Companion hides while the current row is off-screen.
+    let companionVisible = next.companionVisible;
+    if (currentNodeY != null) {
+      const screenY = currentNodeY - y;
+      companionVisible = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
+    }
+    applyScrollUi({ ...next, companionVisible, showJump: far });
+  }, [course, currentNodeY, windowH, unitLayouts, applyScrollUi]);
+
+  // Cancel a pending scroll flush on unmount.
+  useEffect(() => {
+    return () => {
+      if (scrollFlushRafRef.current !== null) cancelAnimationFrame(scrollFlushRafRef.current);
+    };
+  }, []);
 
   const handleScroll = useCallback(
     (event: { nativeEvent: { contentOffset: { y: number } } }) => {
-      const y = event.nativeEvent.contentOffset.y;
-      scrollYRef.current = y;
-      if (course) {
-        // The unit currently under the sticky bars drives banner content.
-        let current: string | null = course.modules[0]?.id ?? null;
-        for (const mod of course.modules) {
-          const layout = unitLayouts[mod.id];
-          if (layout && layout.y <= y + 12) current = mod.id;
-        }
-        if (current && current !== bannerModuleId) setBannerModuleId(current);
-        // Compact sticky banner only while that unit's inline card is fully
-        // scrolled out of view - the two never show at the same time.
-        let nextBannerVisible = false;
-        if (current) {
-          const layout = unitLayouts[current];
-          nextBannerVisible = Boolean(layout && layout.y + layout.h <= y + 4);
-        }
-        if (nextBannerVisible !== bannerVisibleRef.current) {
-          bannerVisibleRef.current = nextBannerVisible;
-          setBannerVisible(nextBannerVisible);
-        }
-      }
-      // Floating "jump to current lesson" appears when the row is far away.
-      const far = currentNodeY != null && Math.abs(currentNodeY - y) > 780;
-      if (far !== jumpVisibleRef.current) {
-        jumpVisibleRef.current = far;
-        setShowJump(far);
-      }
-      // Companion hides while the current row is off-screen.
-      if (currentNodeY != null) {
-        const screenY = currentNodeY - y;
-        const onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
-        if (onScreen !== companionVisibleRef.current) {
-          companionVisibleRef.current = onScreen;
-          setCompanionVisible(onScreen);
-        }
-      }
+      // The raw offset is recorded immediately; the (comparatively expensive)
+      // flag computation is throttled to one flush per animation frame.
+      scrollYRef.current = event.nativeEvent.contentOffset.y;
+      if (scrollFlushRafRef.current !== null) return;
+      scrollFlushRafRef.current = requestAnimationFrame(() => {
+        scrollFlushRafRef.current = null;
+        flushScrollUi();
+      });
     },
-    [course, bannerModuleId, currentNodeY, windowH, unitLayouts],
+    [flushScrollUi],
   );
 
   const openLesson = useCallback(
@@ -474,7 +518,7 @@ export default function HomeScreen() {
             onOpenSwitcher={() => setSwitcherOpen(true)}
             onOpenSettings={() => router.push('/settings')}
           />
-          {bannerModule && bannerVisible ? (
+          {bannerModule && scrollUi.bannerVisible ? (
             <UnitBanner
               unitNumber={bannerIndex + 1}
               title={bannerModule.title}
@@ -503,7 +547,7 @@ export default function HomeScreen() {
                 tip={tip}
                 gutterWidth={gutterWidth}
                 narrow={narrow}
-                companionHidden={!companionVisible}
+                companionHidden={!scrollUi.companionVisible}
                 expansion={effectiveExpansion}
                 onToggleUnit={toggleUnit}
                 onOpenLesson={openLesson}
@@ -554,7 +598,7 @@ export default function HomeScreen() {
       </ScrollView>
 
       {/* Floating jump-to-current button */}
-      {showJump && currentNodeY != null ? (
+      {scrollUi.showJump && currentNodeY != null ? (
         <Pressable
           onPress={() => scrollToNode(currentNodeY, true)}
           accessibilityRole="button"

@@ -79,6 +79,63 @@ export async function saveMarketData(scope: string, data: MarketData): Promise<v
   }
 }
 
+// ---------------------------------------------------------------------------
+// Debounced writer: market commits fire on every tap (chests, quick sells,
+// equip toggles, sort/filter), so full JSON stringify + SQLite writes are
+// coalesced into one trailing write per scope (300ms quiet window).
+// ---------------------------------------------------------------------------
+
+const MARKET_SAVE_DEBOUNCE_MS = 300;
+
+/** Per-scope pending entry: the latest data plus its trailing timer. */
+const pendingMarketSaves = new Map<
+  string,
+  { data: MarketData; timer: ReturnType<typeof setTimeout> }
+>();
+
+/**
+ * Schedules a debounced persist for `scope`. Only the last data committed
+ * within the window is written; keyed by scope so concurrent account
+ * switches can never mix one scope's pending data into another's write.
+ */
+export function saveMarketDataDebounced(scope: string, data: MarketData): void {
+  const existing = pendingMarketSaves.get(scope);
+  if (existing) clearTimeout(existing.timer);
+  const timer = setTimeout(() => {
+    pendingMarketSaves.delete(scope);
+    void saveMarketData(scope, data);
+  }, MARKET_SAVE_DEBOUNCE_MS);
+  pendingMarketSaves.set(scope, { data, timer });
+}
+
+/**
+ * Immediately writes every pending debounced entry (all scopes). Resolves
+ * when the writes land, so callers can flush before reloading a scope or
+ * backgrounding/unmounting.
+ */
+export async function flushPendingMarketSave(): Promise<void> {
+  const entries = [...pendingMarketSaves.entries()];
+  pendingMarketSaves.clear();
+  await Promise.all(
+    entries.map(([scope, entry]) => {
+      clearTimeout(entry.timer);
+      return saveMarketData(scope, entry.data);
+    }),
+  );
+}
+
+/**
+ * Drops a scope's pending debounced entry without writing it (used when the
+ * stored row is being deleted/reset; a late debounce write would resurrect it).
+ */
+export function cancelPendingMarketSave(scope: string): void {
+  const existing = pendingMarketSaves.get(scope);
+  if (existing) {
+    clearTimeout(existing.timer);
+    pendingMarketSaves.delete(scope);
+  }
+}
+
 export async function deleteMarketData(scope: string): Promise<void> {
   try {
     await getDb().runAsync('DELETE FROM market_state WHERE scope = ?', [scope]);

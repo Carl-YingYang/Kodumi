@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { AppState as RNAppState } from 'react-native';
 
 import { useAuth } from '@/state/AuthProvider';
 
@@ -16,10 +17,12 @@ import { duplicateRefund, quickSellPayout, validateListingPrice } from './econom
 import type { ChestId } from './economy/constants';
 import {
   GUEST_SCOPE,
+  cancelPendingMarketSave,
   defaultMarketData,
   deleteMarketData,
+  flushPendingMarketSave,
   loadMarketData,
-  saveMarketData,
+  saveMarketDataDebounced,
   scopeForUser,
 } from './persistence';
 import type {
@@ -87,33 +90,54 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
   const mutatingRef = useRef(false);
 
   // (Re)load this scope's state whenever the account scope changes. All state
-  // updates happen inside the async callbacks, never synchronously.
+  // updates happen inside the async callbacks, never synchronously. Any
+  // pending debounced save is flushed BEFORE the reload so a concurrent
+  // scope switch can never write scope A's pending data into scope B.
   useEffect(() => {
     let cancelled = false;
     scopeRef.current = scope;
-    loadMarketData(scope)
-      .then((loaded) => {
+    void (async () => {
+      await flushPendingMarketSave();
+      if (cancelled) return;
+      try {
+        const loaded = await loadMarketData(scope);
         if (cancelled) return;
         dataRef.current = loaded;
         setData(loaded);
         setLoadedScope(scope);
-      })
-      .catch(() => {
+      } catch {
         if (cancelled) return;
         const fallback = defaultMarketData();
         dataRef.current = fallback;
         setData(fallback);
         setLoadedScope(scope);
-      });
+      }
+    })();
     return () => {
       cancelled = true;
     };
   }, [scope]);
 
+  // Durability net: flush debounced saves when the app leaves the foreground
+  // (on web this maps to the tab being hidden) and when the provider unmounts.
+  useEffect(() => {
+    const sub = RNAppState.addEventListener('change', (appState) => {
+      if (appState === 'background' || appState === 'inactive') {
+        void flushPendingMarketSave();
+      }
+    });
+    return () => {
+      sub.remove();
+      void flushPendingMarketSave();
+    };
+  }, []);
+
   const commit = useCallback((next: MarketData) => {
     dataRef.current = next;
     setData(next);
-    void saveMarketData(scopeRef.current, next);
+    // Debounced: one trailing SQLite write per scope per 300ms window instead
+    // of a full stringify + write on every tap.
+    saveMarketDataDebounced(scopeRef.current, next);
   }, []);
 
   const spend = useCallback<MarketActions['spend']>(
@@ -303,9 +327,17 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
 
   const equip = useCallback<MarketActions['equip']>(
     (companionId) => {
+      // Same re-entrancy guard as the financial actions: rapid double-taps
+      // must not race the optimistic equip toggle.
+      if (mutatingRef.current) return;
       const current = dataRef.current;
       if (companionId && !current.owned.includes(companionId)) return;
-      commit({ ...current, equipped: companionId });
+      mutatingRef.current = true;
+      try {
+        commit({ ...current, equipped: companionId });
+      } finally {
+        mutatingRef.current = false;
+      }
     },
     [commit],
   );
@@ -372,6 +404,8 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
   );
 
   const resetDemo = useCallback(() => {
+    // A pending debounced write would resurrect the deleted row.
+    cancelPendingMarketSave(scopeRef.current);
     void deleteMarketData(scopeRef.current);
     const fresh = defaultMarketData();
     dataRef.current = fresh;

@@ -4,6 +4,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -33,6 +34,7 @@ import {
   examPassBonusId,
   lessonBonusId,
   moduleBonusId,
+  LESSON_BONUS_XP,
   MODULE_BONUS_XP,
 } from '@/features/gamification/xp';
 import { COMPANIONS, isCompanionUnlocked } from '@/features/companions/companions';
@@ -134,9 +136,23 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [state, setState] = useState<AppState | null>(null);
 
-  const refresh = useCallback(async () => {
-    setState(await loadState());
+  /**
+   * Latest committed state, readable synchronously by the stable actions
+   * below (they never depend on `state`, so the actions object keeps a
+   * stable identity across renders and consumers stop re-rendering on every
+   * progress change).
+   */
+  const stateRef = useRef<AppState | null>(null);
+
+  /** Single writer: keeps the ref mirror and the state in sync. */
+  const applyState = useCallback((next: AppState | null) => {
+    stateRef.current = next;
+    setState(next);
   }, []);
+
+  const refresh = useCallback(async () => {
+    applyState(await loadState());
+  }, [applyState]);
 
   const init = useCallback(async () => {
     try {
@@ -173,7 +189,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   const finishLesson = useCallback<AppActions['finishLesson']>(
     async (course, lesson, data) => {
-      const before = state ?? (await loadState());
+      // Read the latest state through the ref (never the render snapshot):
+      // keeps this callback stable across renders.
+      let before = stateRef.current;
+      if (!before) {
+        before = await loadState();
+        stateRef.current = before;
+      }
       const beforeProgress = before.courses[course.id];
 
       const isNewLesson = await markLessonCompleted(
@@ -189,7 +211,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       if (isNewLesson) {
         const granted = await grantBonusOnce(lessonBonusId(course.id, lesson.id));
         if (granted) {
-          lessonBonus = 20;
+          lessonBonus = LESSON_BONUS_XP;
           await addXp(lessonBonus);
           await addCourseTime(course.id, 0); // keep row present
         }
@@ -216,19 +238,20 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
       await setLastActive(course.id, lesson.id);
 
-      const afterXp = await loadState();
+      // ONE fresh load after every write: feeds the achievements check, the
+      // companion unlock diff and the final state commit below.
+      const after = await loadState();
       const perfectLesson =
         data.submitted > 0 && data.firstCorrect === data.submitted && data.submitted >= 3;
-      const newAchievements = checkAchievements(afterXp, { perfectLesson });
+      const newAchievements = checkAchievements(after, { perfectLesson });
       await unlockAchievements(newAchievements.map((a) => a.id));
 
-      const final = await loadState();
       const beforeUnlocked = COMPANIONS.filter((c) => isCompanionUnlocked(c.id, before)).map((c) => c.id);
       const newCompanions = COMPANIONS.filter(
-        (c) => isCompanionUnlocked(c.id, final) && !beforeUnlocked.includes(c.id)
+        (c) => isCompanionUnlocked(c.id, after) && !beforeUnlocked.includes(c.id)
       ).map((c) => c.id);
 
-      setState(final);
+      applyState(after);
       return {
         questionXp: data.xpFromQuestions,
         lessonBonus,
@@ -243,10 +266,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           accent: a.accent,
         })),
         newCompanions,
-        courseCompleted: isCourseCompleted(course, final.courses[course.id] ?? progressAfterLesson),
+        courseCompleted: isCourseCompleted(course, after.courses[course.id] ?? progressAfterLesson),
       };
     },
-    [state]
+    [applyState]
   );
 
   const submitExam = useCallback<AppActions['submitExam']>(

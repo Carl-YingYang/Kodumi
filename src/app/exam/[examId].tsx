@@ -116,17 +116,13 @@ export default function ExamScreen() {
   const [formError, setFormError] = useState<string | null>(null);
 
   // Timer (timed exams count down; untimed exams record elapsed active time).
+  // ONE 1s interval drives the whole running phase: each tick updates the
+  // single elapsed-seconds state (one re-render per second) and auto-submits
+  // a timed exam that has expired.
   const durationSec = course ? examDurationSec(course, kind, moduleId) : 0;
   const startedAtRef = useRef<number>(0);
   const bgAtRef = useRef<number | null>(null);
   const pausedSecRef = useRef<number>(0);
-  const [, setTick] = useState(0);
-
-  useEffect(() => {
-    if (phase !== 'running') return;
-    const timer = setInterval(() => setTick((t) => t + 1), 1000);
-    return () => clearInterval(timer);
-  }, [phase]);
 
   useEffect(() => {
     const sub = RNAppState.addEventListener('change', (appState) => {
@@ -148,8 +144,8 @@ export default function ExamScreen() {
     return pausedSecRef.current + live;
   }, []);
 
-  // Elapsed active time lives in state so renders stay pure; the interval
-  // callback is the only place that reads the refs.
+  // Elapsed active time lives in state so renders stay pure; the single 1s
+  // interval is the only place that reads the refs.
   const [elapsedSec, setElapsedSec] = useState(0);
   const doSubmitRef = useRef<(auto?: boolean) => Promise<void>>(async () => {});
 
@@ -174,47 +170,57 @@ export default function ExamScreen() {
     return map;
   }, [course]);
 
+  // Re-entrancy guard: the confirm button, the timer's auto-submit and rapid
+  // double taps must never run two submissions concurrently.
+  const submitBusyRef = useRef(false);
+
   const doSubmit = useCallback(
     async (auto = false) => {
       if (!session || !course || !parsed || !examIdRaw) return;
-      setSubmitDialog(false);
-      const duration = elapsedActiveSec();
-      // Correctness is computed here (and in the review), never while the
-      // learner is still answering - no feedback leaks during the exam.
-      const correctByQid: Record<string, boolean> = {};
-      for (const q of formQuestions) {
-        const saved = session.answers[q.id];
-        correctByQid[q.id] = saved ? checkAnswer(q, saved.payload).correct : false;
+      if (submitBusyRef.current) return;
+      submitBusyRef.current = true;
+      try {
+        setSubmitDialog(false);
+        const duration = elapsedActiveSec();
+        // Correctness is computed here (and in the review), never while the
+        // learner is still answering - no feedback leaks during the exam.
+        const correctByQid: Record<string, boolean> = {};
+        for (const q of formQuestions) {
+          const saved = session.answers[q.id];
+          correctByQid[q.id] = saved ? checkAnswer(q, saved.payload).correct : false;
+        }
+        const answers = Object.fromEntries(
+          formQuestions.map((q) => [q.id, { correct: correctByQid[q.id] }])
+        );
+        const examResult = await actions.submitExam(
+          course,
+          examIdRaw,
+          kind,
+          moduleId,
+          session.attemptId,
+          formQuestions,
+          answers,
+          duration
+        );
+        await clearActiveSession(sessionKey(examIdRaw));
+        setResult({
+          score: examResult.score,
+          passed: examResult.passed,
+          passScore: examResult.passScore,
+          correctCount: examResult.correctCount,
+          total: examResult.total,
+          durationSec: examResult.durationSec,
+          wrongQuestionIds: examResult.wrongQuestionIds,
+          attemptId: session.attemptId,
+          correctByQid,
+        });
+        playSfx('exam_result');
+        if (examResult.passed) playSfx('achievement');
+        setPhase('results');
+        if (auto) playSfx('exam_submit');
+      } finally {
+        submitBusyRef.current = false;
       }
-      const answers = Object.fromEntries(
-        formQuestions.map((q) => [q.id, { correct: correctByQid[q.id] }])
-      );
-      const examResult = await actions.submitExam(
-        course,
-        examIdRaw,
-        kind,
-        moduleId,
-        session.attemptId,
-        formQuestions,
-        answers,
-        duration
-      );
-      await clearActiveSession(sessionKey(examIdRaw));
-      setResult({
-        score: examResult.score,
-        passed: examResult.passed,
-        passScore: examResult.passScore,
-        correctCount: examResult.correctCount,
-        total: examResult.total,
-        durationSec: examResult.durationSec,
-        wrongQuestionIds: examResult.wrongQuestionIds,
-        attemptId: session.attemptId,
-        correctByQid,
-      });
-      playSfx('exam_result');
-      if (examResult.passed) playSfx('achievement');
-      setPhase('results');
-      if (auto) playSfx('exam_submit');
     },
     [
       session,

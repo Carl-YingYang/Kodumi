@@ -11,10 +11,30 @@ let instance: SQLite.SQLiteDatabase | null = null;
  */
 const WORKER_WAIT_ATTEMPTS = 20;
 const WORKER_WAIT_MS = 100;
+/**
+ * OPFS access handles recover slower than the worker boot (the previous
+ * holder must fully release), so this retryable class backs off longer:
+ * 20 attempts x 250ms = 5s.
+ */
+const ACCESS_HANDLE_WAIT_MS = 250;
 
 function looksLikeWorkerRace(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error);
   return message.includes('web worker has not finished loading');
+}
+
+/**
+ * Web OPFS race: "Access Handles cannot be created if there is another open
+ * Access Handle" (thrown by createSyncAccessHandle). Transient - another
+ * connection still holds the handle - so it is retried with the same bounded
+ * loop, just with a longer backoff.
+ */
+function looksLikeAccessHandleRace(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return (
+    message.includes('createSyncAccessHandle') ||
+    message.includes('Access Handles cannot be created')
+  );
 }
 
 /**
@@ -40,6 +60,11 @@ export async function ensureDbAsync(): Promise<SQLite.SQLiteDatabase> {
       return db;
     } catch (e) {
       lastError = e;
+      // Access-handle races need a longer backoff than the plain worker boot.
+      if (looksLikeAccessHandleRace(e)) {
+        await new Promise((resolve) => setTimeout(resolve, ACCESS_HANDLE_WAIT_MS));
+        continue;
+      }
       if (!looksLikeWorkerRace(e)) break;
       await new Promise((resolve) => setTimeout(resolve, WORKER_WAIT_MS));
     }

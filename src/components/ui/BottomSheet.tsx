@@ -180,7 +180,9 @@ export function BottomSheet({
           ]}
         >
           {!wide ? <View style={[styles.grabber, { backgroundColor: C.outline }]} /> : null}
-          {children}
+          {/* Mount-on-demand: the heavy child subtree only renders while the
+              sheet is open; the shell animates the exit on its own. */}
+          {visible ? children : null}
         </Animated.View>
       </View>
     </Modal>

@@ -6,7 +6,7 @@
  * an integer pixel scale. Encodings are cached, so each grid/palette pair is
  * encoded once per app session.
  */
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Image, StyleSheet, type StyleProp, type ImageStyle } from 'react-native';
 
 import { NAVY, type SpritePalette } from '@/features/companions/sprites';
@@ -233,8 +233,10 @@ export interface PixelSpriteProps {
 /**
  * One pixel grid as a crisp PNG image. The 'o' palette slot is the outline
  * color (navy by default); interior ink strokes are plain palette chars.
+ * Memoized: sprites render dozens of times per screen and their props are
+ * almost always referentially stable across parent re-renders.
  */
-export function PixelSprite({ rows, palette, size, silhouette = null, flip = false, style }: PixelSpriteProps) {
+export const PixelSprite = memo(function PixelSprite({ rows, palette, size, silhouette = null, flip = false, style }: PixelSpriteProps) {
   const w = rows[0]?.length ?? 0;
   const h = rows.length;
   const scale = Math.max(1, Math.round(size / Math.max(1, w)));
@@ -258,7 +260,7 @@ export function PixelSprite({ rows, palette, size, silhouette = null, flip = fal
       accessibilityIgnoresInvertColors
     />
   );
-}
+});
 
 /** Face overlay palette (ink strokes + white glints + heart eyes). */
 export const FACE_PALETTE: SpritePalette = { o: FACE_INK, x: FACE_INK, w: '#FFFFFF', h: FACE_HEART };

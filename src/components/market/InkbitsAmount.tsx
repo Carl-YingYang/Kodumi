@@ -30,6 +30,10 @@ export interface InkbitsAmountProps {
 }
 
 const COUNT_UP_MS = 550;
+/** Stepped count-up tick: 550ms / 75ms ≈ 8 updates instead of one per frame. */
+const COUNT_STEP_MS = 75;
+/** Deltas this small change instantly - animating would cost more than it shows. */
+const INSTANT_DELTA = 20;
 const FLOAT_HOLD_MS = 700;
 /**
  * Icon + formatted Inkbits amount. Variants: inline (icon+number), pill
@@ -55,30 +59,42 @@ export function InkbitsAmount({
   const [floatDelta, setFloatDelta] = useState<number | null>(null);
   const floatVisible = useSharedValue(0);
 
-  // Animated count-up toward the latest value (skipped with reduced motion).
-  // All setState happens inside async rAF callbacks, never synchronously.
+  // Count-up toward the latest value in ≤8 eased steps (~75ms apart) instead
+  // of one setState per frame. Small deltas (|Δ| ≤ 20) and reduced motion set
+  // the value instantly. All setState happens inside async timer callbacks,
+  // never synchronously.
   useEffect(() => {
-    if (reduceMotion) {
-      const raf = requestAnimationFrame(() => {
-        displayRef.current = value;
-        setDisplay(value);
-      });
-      return () => cancelAnimationFrame(raf);
-    }
     const from = displayRef.current;
     if (from === value) return;
+    const finish = () => {
+      displayRef.current = value;
+      setDisplay(value);
+    };
+    if (reduceMotion || Math.abs(value - from) <= INSTANT_DELTA) {
+      const raf = requestAnimationFrame(finish);
+      return () => cancelAnimationFrame(raf);
+    }
     const start = Date.now();
-    let raf = 0;
+    let interval: ReturnType<typeof setInterval> | null = null;
     const step = () => {
       const p = Math.min(1, (Date.now() - start) / COUNT_UP_MS);
+      if (p >= 1) {
+        finish();
+        if (interval) {
+          clearInterval(interval);
+          interval = null;
+        }
+        return;
+      }
       const eased = 1 - Math.pow(1 - p, 3);
       const next = Math.round(from + (value - from) * eased);
       displayRef.current = next;
       setDisplay(next);
-      if (p < 1) raf = requestAnimationFrame(step);
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    interval = setInterval(step, COUNT_STEP_MS);
+    return () => {
+      if (interval) clearInterval(interval);
+    };
   }, [value, reduceMotion]);
 
   // Brief "+N" / "-N" float on change (skipped with reduced motion).

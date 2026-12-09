@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import {
+  AppState as RNAppState,
   Image,
   Pressable,
   StyleSheet,
@@ -97,15 +98,37 @@ export function AnimatedSprite({
   const floatY = useSharedValue(0);
   const pressScale = useSharedValue(1);
 
+  // Frame stepper: the interval only runs while the app is in the foreground
+  // (per-instance). Hidden/backgrounded sprites pause their loop entirely and
+  // resume from the same frame when the app returns to 'active'. The reanimated
+  // worklets stay untouched (UI thread, cheap).
   useEffect(() => {
     idx.value = 0;
-    const interval = setInterval(
-      () => {
-        idx.value = (idx.value + 1) % frameList.length;
-      },
-      Math.max(90, Math.round(1000 / fps))
-    );
-    return () => clearInterval(interval);
+    let interval: ReturnType<typeof setInterval> | null = null;
+    const start = () => {
+      if (interval) return;
+      interval = setInterval(
+        () => {
+          idx.value = (idx.value + 1) % frameList.length;
+        },
+        Math.max(90, Math.round(1000 / fps))
+      );
+    };
+    const stop = () => {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+      }
+    };
+    if (RNAppState.currentState === 'active') start();
+    const sub = RNAppState.addEventListener('change', (appState) => {
+      if (appState === 'active') start();
+      else stop();
+    });
+    return () => {
+      sub.remove();
+      stop();
+    };
   }, [companion, state, fps, frameList.length, idx]);
 
   useEffect(() => {
