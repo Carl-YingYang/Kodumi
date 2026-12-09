@@ -179,6 +179,10 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setError(null);
       setReady(true);
     } catch (e) {
+      if (__DEV__) {
+        // Temporary phase-6b instrumentation: see where the shell error originates.
+        console.warn('[appState] init failed:', e instanceof Error ? e.message : String(e));
+      }
       setError(e instanceof Error ? e.message : String(e));
     }
   }, [refresh]);

@@ -108,6 +108,9 @@ interface PlayOpts {
   expression?: CompanionExpression;
   /** Tempo multiplier 0.5..2 (1 = as defined). */
   rate?: number;
+  /** Additive pitch shift in semitones, clamped to ±12 (rapid-tap excitement
+   *  uses fractions of a semitone per tap; a "happy" expression stacks on top). */
+  pitchOffsetSemitones?: number;
 }
 
 function toneNote(spec: {
@@ -145,7 +148,7 @@ function buildMotifNotes(def: VoiceDef, opts?: PlayOpts): { specs: NoteSpec[]; t
   const happy = opts?.expression === 'happy';
   const rate = clamp((opts?.rate ?? 1) * (happy ? 1.12 : 1), 0.5, 2);
   const noteMs = def.noteMs / rate;
-  const transpose = happy ? 2 : 0;
+  const transpose = (happy ? 2 : 0) + clamp(opts?.pitchOffsetSemitones ?? 0, -12, 12);
   const brightness = clamp(def.brightness * (happy ? 1.15 : 1), 400, 8000);
   const peakBase = (0.5 / Math.sqrt(Math.max(1, def.motif.length))) * (happy ? 1.05 : 1);
   const specs: NoteSpec[] = def.motif.map((semis, i) => {
@@ -172,8 +175,8 @@ function buildMotifNotes(def: VoiceDef, opts?: PlayOpts): { specs: NoteSpec[]; t
 }
 
 /** Accent flourish appended right after a motif ends. */
-function buildAccentNotes(def: VoiceDef, startMs: number, happy: boolean): NoteSpec[] {
-  const root = semitones(def.baseHz, happy ? 2 : 0);
+function buildAccentNotes(def: VoiceDef, startMs: number, happy: boolean, pitchOffset = 0): NoteSpec[] {
+  const root = semitones(def.baseHz, (happy ? 2 : 0) + clamp(pitchOffset, -12, 12));
   switch (def.accent) {
     case 'none':
       return [];
@@ -257,6 +260,24 @@ function buildLockedBlipSpecs(): NoteSpec[] {
   }));
 }
 
+/** Tiny rising "awake again" blip for waking a sleepy companion (phase 6b). */
+function buildWakeBlipSpecs(): NoteSpec[] {
+  return [
+    toneNote({
+      wave: 'sine',
+      f: 392,
+      fTarget: 660,
+      offsetMs: 0,
+      bodyMs: 70,
+      attackMs: 5,
+      decayMs: 65,
+      peak: 0.26,
+      lowpassHz: 3200,
+      noiseMix: 0.02,
+    }),
+  ];
+}
+
 const totalMsOf = (specs: NoteSpec[]): number =>
   specs.reduce((max, s) => Math.max(max, s.offsetMs + s.bodyMs + s.decayMs), 0);
 
@@ -296,6 +317,11 @@ export const __voiceDebug = {
   /** Current backend: 'none' | 'web' | 'native' | 'disabled'. */
   get backend(): Backend {
     return state.backend;
+  },
+  /** True once the web AudioContext exists (it is created lazily, inside a
+   *  gesture-driven call; before that no audio resource is allocated). */
+  get contextCreated(): boolean {
+    return webCtx !== null;
   },
 };
 
@@ -912,10 +938,11 @@ export function playCompanionVoice(companionId: string, opts?: PlayOpts): void {
   }
   const expression = opts?.expression ?? 'normal';
   const rate = clamp(opts?.rate ?? 1, 0.5, 2);
-  const key = `voice:${companionId}:${expression}:${rate.toFixed(2)}`;
+  const pitchOffset = clamp(opts?.pitchOffsetSemitones ?? 0, -12, 12);
+  const key = `voice:${companionId}:${expression}:${rate.toFixed(2)}:${pitchOffset.toFixed(1)}`;
   const happy = expression === 'happy';
   const motif = buildMotifNotes(def, opts);
-  const specs = [...motif.specs, ...buildAccentNotes(def, motif.totalMs, happy)];
+  const specs = [...motif.specs, ...buildAccentNotes(def, motif.totalMs, happy, pitchOffset)];
   dispatchPlay(key, specs);
 }
 
@@ -926,8 +953,9 @@ export function playCompanionVoice(companionId: string, opts?: PlayOpts): void {
 export function playVoiceMotif(def: VoiceDef, opts?: PlayOpts): void {
   const key = `motif:${def.wave}:${def.baseHz}:${def.motif.join('-')}:${opts?.expression ?? 'normal'}:${(opts?.rate ?? 1).toFixed(2)}`;
   const happy = opts?.expression === 'happy';
+  const pitchOffset = clamp(opts?.pitchOffsetSemitones ?? 0, -12, 12);
   const motif = buildMotifNotes(def, opts);
-  const specs = [...motif.specs, ...buildAccentNotes(def, motif.totalMs, happy)];
+  const specs = [...motif.specs, ...buildAccentNotes(def, motif.totalMs, happy, pitchOffset)];
   dispatchPlay(key, specs);
 }
 
@@ -967,6 +995,27 @@ export function playEquipJingle(companionId: string): void {
 /** Low "locked/denied" double blip. Gesture contract: locked-tap handler. */
 export function playLockedBlip(): void {
   dispatchPlay('locked', buildLockedBlipSpecs());
+}
+
+/**
+ * Tiny rising "awake again" blip (phase 6b): plays when an interaction wakes a
+ * sleepy companion. Gesture contract: the waking tap/press handler.
+ */
+export function playWakeBlip(): void {
+  dispatchPlay('wake', buildWakeBlipSpecs());
+}
+
+/**
+ * Prime the audio backend WITHOUT playing anything (phase 6b): creates and/or
+ * resumes the web AudioContext so a later, timer-driven play (e.g. the chest
+ * reveal sting ~0.6-1.1s after the Open tap) finds a live, running context
+ * even though the reveal itself happens outside the original gesture. Call it
+ * from a user-gesture handler (the chest Open tap). On native this is a no-op
+ * (there is no AudioContext; players are created lazily per sound).
+ */
+export function primeVoiceEngine(): void {
+  ensureInitialized();
+  if (state.backend === 'web') ensureWebContext();
 }
 
 /**
@@ -1028,4 +1077,11 @@ export function setCompanionVoiceMuted(muted: boolean): void {
 
 export function isCompanionVoiceEnabled(): boolean {
   return state.enabled;
+}
+
+// Dev-only QA hook: expose the debug counters on the global object so browser
+// automation / console verification can read play counts without importing
+// the module. Production builds never attach it.
+if (__DEV__) {
+  (globalThis as unknown as { __kodumiVoice?: typeof __voiceDebug }).__kodumiVoice = __voiceDebug;
 }

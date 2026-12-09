@@ -8,7 +8,11 @@
  * - Eyes subtly follow the pointer/touch point (skipped for reduced motion).
  * - ~15s idle: yawn, then sleepy with Zzz; touching wakes it up.
  * - Optional light haptic via navigator.vibrate (web only, where supported).
- * - No sound, no fake stats.
+ * - Phase 6b: every interaction also has a synthesized SOUND counterpart
+ *   through the companion voice engine (poke voice with capped pitch rise on
+ *   rapid taps, purr while petting, yawn, wake blip, equip jingle on cheer).
+ *   Sounds are gated by the companion-voice toggle + master mute inside the
+ *   engine and always mirror a visual that exists independently.
  *
  * The stage itself is decorative (aria-hidden), with Poke / Pet / Cheer
  * exposed as real buttons through the imperative ref; the detail view renders
@@ -34,6 +38,15 @@ import { FONT } from '@/constants/theme';
 import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { getCatalogCompanion } from '@/features/companions/catalog';
+import {
+  playCompanionVoice,
+  playEquipJingle,
+  playVoiceMotif,
+  playWakeBlip,
+  startPurr,
+  stopPurr,
+} from '@/features/companions/sound/soundEngine';
+import { YAWN_VOICE_DEF } from '@/features/companions/sound/voices';
 import type { Expression } from '@/features/companions/expressions';
 
 const IDLE_MS = 15000;
@@ -90,6 +103,9 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
   const zzzTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const tapTimes = useRef<number[]>([]);
   const busy = useRef(false);
+  /** True after the first real interaction - gates timer-driven sounds so
+   *  nothing ever autoplays before a gesture has unlocked the audio backend. */
+  const hasInteracted = useRef(false);
   const wrapWidth = useRef(size);
 
   const jump = useSharedValue(0);
@@ -129,8 +145,14 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     if (idleTimer.current) clearTimeout(idleTimer.current);
     if (silhouette) return;
     idleTimer.current = setTimeout(() => {
-      // yawn -> sleepy with Zzz
-      if (!busy.current) setExpressionState('sleepy');
+      // yawn -> sleepy with Zzz. The yawn sound only plays once a prior user
+      // gesture has unlocked the audio backend (gesture contract: a stage
+      // that was never touched stays silent).
+      if (!busy.current) {
+        setExpressionState('sleepy');
+        setSleeping(true);
+        if (hasInteracted.current) playVoiceMotif(YAWN_VOICE_DEF);
+      }
       zzzTimer.current = setInterval(() => spawnFloater('zzz'), 900);
     }, IDLE_MS);
   }
@@ -148,6 +170,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
   function poke() {
     haptic();
     onInteract?.();
+    hasInteracted.current = true;
+    if (sleeping) playWakeBlip(); // wake from idle (visual: sleepy -> surprised below)
     setSleeping(false);
     if (zzzTimer.current) clearInterval(zzzTimer.current);
     resetIdle();
@@ -163,7 +187,12 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     }
     const now = Date.now();
     tapTimes.current = [...tapTimes.current.filter((t) => now - t < RAPID_WINDOW_MS), now];
-    if (tapTimes.current.length >= RAPID_TAPS) {
+    const tapCount = tapTimes.current.length;
+    // Rapid taps excite the voice: capped tempo + pitch rise, resetting after
+    // ~1.5s of idle (RAPID_WINDOW_MS). Always paired with a visual below.
+    const voiceRate = 1 + Math.min(tapCount, RAPID_TAPS) * 0.08;
+    const voicePitch = Math.min(tapCount, RAPID_TAPS) * 0.5;
+    if (tapCount >= RAPID_TAPS) {
       tapTimes.current = [];
       if (!reducedMotion) {
         spin.value = withSequence(
@@ -173,6 +202,7 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
         );
       }
       react('dizzy', 900, () => react('excited', 800));
+      playCompanionVoice(companionId, { rate: voiceRate, pitchOffsetSemitones: voicePitch });
       if (epicPlus) setBurstKey((k) => k + 1);
       return;
     }
@@ -184,19 +214,26 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
       );
     }
     react('surprised', 450, () => react('happy', 700));
+    playCompanionVoice(companionId, { rate: voiceRate, pitchOffsetSemitones: voicePitch });
     if (epicPlus) setBurstKey((k) => k + 1);
   }
 
   function beginPet() {
     if (silhouette) return;
+    hasInteracted.current = true;
     grantTime.current = Date.now();
     clearHoldTimers();
     resetIdle();
     onInteract?.();
     haptic(6);
     holdTimer.current = setTimeout(() => {
+      // Hold registered (>=350ms): pet mode. Wake if the pet catches it
+      // asleep, then start the purr loop (visual: love + floating hearts).
+      if (sleeping) playWakeBlip();
+      setSleeping(false);
       setPetting(true);
       setExpressionState('love');
+      startPurr(companionId);
       if (reducedMotion) {
         spawnFloater('heart');
       } else {
@@ -211,6 +248,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     if (heartTimer.current) clearInterval(heartTimer.current);
     holdTimer.current = null;
     heartTimer.current = null;
+    // Purr stops on every release path (tap, hold end, responder terminate).
+    stopPurr();
     if (petting) {
       setPetting(false);
       react('happy', 700);
@@ -223,6 +262,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
   function cheer() {
     if (silhouette) return;
     haptic(12);
+    hasInteracted.current = true;
+    if (sleeping) playWakeBlip();
     setSleeping(false);
     if (zzzTimer.current) clearInterval(zzzTimer.current);
     resetIdle();
@@ -235,6 +276,9 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
       );
     }
     react('excited', 1000);
+    // Celebratory jingle: the companion's own motif + its rarity flair
+    // (visual: excited reaction + particle burst for epic+ rarities).
+    playEquipJingle(companionId);
     if (epicPlus) setBurstKey((k) => k + 1);
   }
 
@@ -245,6 +289,8 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     cheer: () => cheer(),
     setExpression: (expr: Expression) => {
       if (silhouette) return;
+      hasInteracted.current = true;
+      if (sleeping) playWakeBlip();
       setSleeping(false);
       if (zzzTimer.current) clearInterval(zzzTimer.current);
       resetIdle();
@@ -257,6 +303,7 @@ export const CompanionStage = forwardRef<CompanionStageHandle, CompanionStagePro
     return () => {
       clearHoldTimers();
       if (idleTimer.current) clearTimeout(idleTimer.current);
+      stopPurr(); // unmount safety: never leave the purr loop running
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

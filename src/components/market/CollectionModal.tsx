@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -6,6 +6,7 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { playEquipJingle } from '@/features/companions/sound/soundEngine';
 
 import { CompanionArt } from './CompanionArt';
 import { CurrencyIcon } from './CurrencyIcon';
@@ -20,6 +21,9 @@ import {
 } from '@/features/companions/catalog';
 import { perkLine } from '@/features/companions/power';
 import { formatInkbits } from '@/features/market/economy/currency';
+
+/** Double-tap guard window for the equip toggle (one jingle per action). */
+const EQUIP_GUARD_MS = 300;
 
 /**
  * My Collection modal: every owned companion with rarity frames, the active
@@ -55,6 +59,19 @@ export function CollectionModal({
   const gridCols = windowWidth >= 500 ? 3 : 2;
   const gridGap = SPACING.md;
   const gridWidth = (windowWidth - 2 * SPACING.lg - (gridCols - 1) * gridGap) / gridCols;
+
+  // Equip/Unequip with a one-jingle-per-action guard (phase 6b): the jingle
+  // plays for the companion that ends up equipped (unequip -> starter).
+  const lastEquipAt = useRef(0);
+  const handleEquipToggle = useCallback(() => {
+    if (!detail) return;
+    const now = Date.now();
+    if (now - lastEquipAt.current < EQUIP_GUARD_MS) return;
+    lastEquipAt.current = now;
+    const targetId = data.equipped === detail.id ? STARTER_COMPANION_ID : detail.id;
+    actions.equip(targetId);
+    playEquipJingle(targetId);
+  }, [actions, data.equipped, detail]);
 
   const handleStepBack = useCallback(() => {
     if (detail) {
@@ -128,11 +145,7 @@ export function CollectionModal({
               variant={data.equipped === detail.id ? 'secondary' : 'primary'}
               fullWidth
               disabled={data.equipped === detail.id && detail.id === STARTER_COMPANION_ID}
-              onPress={() =>
-                // "Unequip" keeps exactly one companion equipped: it switches
-                // back to the starter companion (Kodumi).
-                actions.equip(data.equipped === detail.id ? STARTER_COMPANION_ID : detail.id)
-              }
+              onPress={handleEquipToggle}
             />
           </View>
         </ScrollView>

@@ -6,7 +6,7 @@
  * and claim, chest drop rates, and Equip/Unequip + a sell shortcut that
  * navigates to the Market (no duplicated sell UI).
  */
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -21,6 +21,8 @@ import { HowToGet } from './HowToGet';
 import { RarityBadge } from '@/components/market/RarityBadge';
 import { useMarketStore } from '@/features/market/marketStore';
 import { useAppState } from '@/state/AppStateProvider';
+import { playCompanionVoice, playEquipJingle } from '@/features/companions/sound/soundEngine';
+import { COMPANION_VOICES } from '@/features/companions/sound/voices';
 import {
   EXPRESSIONS,
   type Expression,
@@ -48,6 +50,9 @@ const EXPRESSION_ICONS: Record<Expression, keyof typeof Ionicons.glyphMap> = {
   dizzy: 'sparkles',
 };
 
+/** Double-tap guard window for the equip toggle (one jingle per action). */
+const EQUIP_GUARD_MS = 300;
+
 export function CompanionDetailModal({
   companionId,
   visible,
@@ -69,10 +74,51 @@ export function CompanionDetailModal({
   const [claiming, setClaiming] = useState(false);
   const [claimNote, setClaimNote] = useState<string | null>(null);
 
+  // Equip double-tap guard + "Hear voice" flick bookkeeping (phase 6b).
+  const lastEquipAt = useRef(0);
+  const hearVoiceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restingExprRef = useRef<Expression>('happy');
+
   const companion: CompanionEntry | undefined = companionId ? getCatalogCompanion(companionId) : undefined;
   const owned = Boolean(companionId && data.owned.includes(companionId));
   const isEquipped = companionId !== null && data.equipped === companionId;
   const claimed = Boolean(companionId && data.claimed.includes(companionId));
+
+  useEffect(() => {
+    return () => {
+      if (hearVoiceTimer.current) clearTimeout(hearVoiceTimer.current);
+    };
+  }, []);
+
+  /**
+   * Equip / Unequip toggle. One jingle per action: the jingle plays for the
+   * companion that ENDS UP equipped (unequip resolves to the starter), and a
+   * short guard window swallows rapid double-taps (phase 1 busy pattern).
+   */
+  const handleEquipToggle = useCallback(() => {
+    if (!companion) return;
+    const now = Date.now();
+    if (now - lastEquipAt.current < EQUIP_GUARD_MS) return;
+    lastEquipAt.current = now;
+    const targetId = isEquipped ? STARTER_COMPANION_ID : companion.id;
+    actions.equip(targetId);
+    playEquipJingle(targetId);
+  }, [actions, companion, isEquipped]);
+
+  /** "Hear voice": play the species voice with a happy expression flick that
+   *  lasts for the motif, then restore the stage's resting expression. */
+  const handleHearVoice = useCallback(() => {
+    if (!companion) return;
+    if (hearVoiceTimer.current) clearTimeout(hearVoiceTimer.current);
+    playCompanionVoice(companion.id);
+    stageRef.current?.setExpression('happy');
+    const def = COMPANION_VOICES[companion.id];
+    const motifMs = def ? def.motif.length * def.noteMs + 260 : 1000;
+    hearVoiceTimer.current = setTimeout(() => {
+      hearVoiceTimer.current = null;
+      stageRef.current?.setExpression(restingExprRef.current); // null-guarded ref
+    }, motifMs);
+  }, [companion]);
 
   const handleClaim = useCallback(() => {
     if (!companionId || claiming) return;
@@ -168,7 +214,10 @@ export function CompanionDetailModal({
               {EXPRESSIONS.map((expr) => (
                 <Pressable
                   key={expr}
-                  onPress={() => stageRef.current?.setExpression(expr)}
+                  onPress={() => {
+                    restingExprRef.current = expr;
+                    stageRef.current?.setExpression(expr);
+                  }}
                   accessibilityRole="button"
                   accessibilityLabel={`Preview expression: ${expr}`}
                   style={({ pressed }) => [
@@ -253,11 +302,7 @@ export function CompanionDetailModal({
               variant={isEquipped ? 'secondary' : 'primary'}
               fullWidth
               disabled={isEquipped && companion.id === STARTER_COMPANION_ID}
-              onPress={() =>
-                // "Unequip" keeps exactly one companion equipped: it switches
-                // back to the starter companion (Kodumi).
-                actions.equip(isEquipped ? STARTER_COMPANION_ID : companion.id)
-              }
+              onPress={handleEquipToggle}
             />
           ) : (
             <NeoButton
@@ -269,6 +314,16 @@ export function CompanionDetailModal({
               onPress={() => {}}
             />
           )}
+          {owned ? (
+            <NeoButton
+              label={`Hear ${companion.name}'s voice`}
+              icon="volume-high-outline"
+              size="sm"
+              variant="secondary"
+              fullWidth
+              onPress={handleHearVoice}
+            />
+          ) : null}
           {canSell ? (
             <NeoButton
               label="Sell in Market"

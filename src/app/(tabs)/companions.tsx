@@ -10,8 +10,9 @@ import { CompanionCard, type CompanionCardStatus } from '@/components/companions
 import { CompanionDetailModal } from '@/components/companions/CompanionDetailModal';
 import { CompanionHeroCard } from '@/components/companions/CompanionHeroCard';
 import { CompanionSortMenu } from '@/components/companions/CompanionSortMenu';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { useAudio } from '@/features/audio/AudioProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { useMarketStore } from '@/features/market/marketStore';
@@ -44,6 +45,8 @@ export default function CompanionsScreen() {
   const { profile } = useAuth();
   const { state: appState } = useAppState();
   const { ready, data, actions } = useMarketStore();
+  const { prefs: audioPrefs, updatePrefs } = useAudio();
+  const voiceEnabled = audioPrefs.companionVoiceEnabled;
 
   const [detailId, setDetailId] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -135,6 +138,20 @@ export default function CompanionsScreen() {
                 Meet, pet and equip your pixel friends.
               </Text>
             </View>
+            <Pressable
+              onPress={() => updatePrefs({ companionVoiceEnabled: !voiceEnabled })}
+              accessibilityRole="button"
+              accessibilityLabel="Toggle companion sounds"
+              accessibilityState={{ checked: voiceEnabled }}
+              hitSlop={4}
+              style={({ pressed }) => [
+                styles.voiceToggle,
+                pressed && styles.pressed,
+                { backgroundColor: C.surface, borderColor: C.outline },
+              ]}
+            >
+              <Ionicons name={voiceEnabled ? 'volume-high' : 'volume-mute'} size={18} color={C.navy} />
+            </Pressable>
             <ProfileButton
               displayName={displayName}
               onPress={() => setProfileOpen(true)}
@@ -283,6 +300,15 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 12.5,
       marginTop: 1,
+    },
+    voiceToggle: {
+      width: 44,
+      height: 44,
+      borderRadius: RADIUS.pill,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
     },
     heroWrap: {
       width: '100%',

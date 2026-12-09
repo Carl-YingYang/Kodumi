@@ -26,6 +26,7 @@ import { SheetHeader } from './MarketInfoSheets';
 import { useMarketStore, type OpenChestResult } from '@/features/market/marketStore';
 import { CHESTS, MYTHIC_PITY_HINT, PITY_HINT, type ChestDef } from '@/features/market/mock/chests';
 import { MYTHIC_PITY_OPENS } from '@/features/market/economy/constants';
+import { playRankSting, primeVoiceEngine } from '@/features/companions/sound/soundEngine';
 import {
   companionsOfRarity,
   getCatalogCompanion,
@@ -89,6 +90,10 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
   const chestDiscountPct = getActivePerk(data.equipped).chestDiscountPct;
 
   const handleOpen = (chest: ChestDef) => {
+    // Prime the audio backend INSIDE this gesture (creates/resumes the web
+    // AudioContext without playing anything) so the reveal sting ~0.6-1.1s
+    // later can sound even though the reveal itself is timer-driven.
+    primeVoiceEngine();
     const result = actions.openChest(chest.id);
     if (!result) return; // balance changed underneath; buttons are disabled anyway
     setOpening(result);
@@ -248,6 +253,13 @@ function ChestOpenSequence({ result, onDone }: { result: OpenChestResult; onDone
     const timer = setTimeout(() => setPhase('reveal'), SHAKE_MS + GLOW_MS);
     return () => clearTimeout(timer);
   }, [reduceMotion, shake, glow, aura, isSpecial]);
+
+  // Rank sting when the reveal card appears (reduced motion = immediately).
+  // The context was primed by the Open tap's gesture, so this later play can
+  // sound; muted/toggled-off is a no-op inside the engine.
+  useEffect(() => {
+    if (phase === 'reveal') playRankSting(result.rarity);
+  }, [phase, result.rarity]);
 
   const chestStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: shake.value * 7 }, { rotate: `${shake.value * 3}deg` }],

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { NeoButton } from '@/components/ui/NeoButton';
@@ -9,6 +9,7 @@ import { PixelCompanion } from '@/components/companions/PixelCompanion';
 import { ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { useAudio } from '@/features/audio/AudioProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useAppState } from '@/state/AppStateProvider';
 import { useMarketStore } from '@/features/market/marketStore';
@@ -58,6 +59,7 @@ export function ProfileSheet({
   const { user, profile } = useAuth();
   const { state } = useAppState();
   const { data: marketData } = useMarketStore();
+  const { prefs: audioPrefs, updatePrefs } = useAudio();
   const { activeCourseId } = useActiveCourse();
 
   const isGuest = !user;
@@ -323,6 +325,20 @@ export function ProfileSheet({
           <Text style={[styles.achText, { color: C.navy }]}>
             Achievements: {state.achievements.length} unlocked
           </Text>
+        </View>
+
+        {/* Companion sounds toggle (persists via AudioProvider prefs) */}
+        <View style={[styles.achLine, styles.soundsRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
+          <Ionicons name="musical-notes" size={16} color={C.navy} />
+          <Text style={[styles.achText, { color: C.navy }]}>Companion sounds</Text>
+          <Switch
+            value={audioPrefs.companionVoiceEnabled}
+            onValueChange={(on) => updatePrefs({ companionVoiceEnabled: on })}
+            accessibilityLabel="Companion sounds"
+            trackColor={{ false: C.lockedBg, true: C.primary }}
+            ios_backgroundColor={C.lockedBg}
+            thumbColor={C.surface}
+          />
         </View>
 
         {/* Recent activity preview (real data, last 3) */}
@@ -592,6 +608,9 @@ const makeStyles = (C: Palette) =>
       fontSize: 13,
       flex: 1,
       minWidth: 0,
+    },
+    soundsRow: {
+      minHeight: 44,
     },
     activityList: {
       gap: SPACING.sm,

@@ -404,6 +404,32 @@ export const COMPANION_VOICES: Record<string, VoiceDef> = {
 };
 
 // ---------------------------------------------------------------------------
+// Idle yawn flavor (phase 6b - NOT a species voice)
+// ---------------------------------------------------------------------------
+
+/**
+ * A slow, low, droopy two-note sag played by CompanionStage when the 15s idle
+ * timer fires (the yawn before "sleepy + Zzz"). Deliberately kept OUT of
+ * COMPANION_VOICES so the exactly-20-species invariant in
+ * tools/check-companion-voices.mts stays intact; it is played via the engine's
+ * playVoiceMotif. Subtle by design: low register, dark filter, slow attack,
+ * heavy downward glide (the "aaahh" sag), no accent.
+ */
+export const YAWN_VOICE_DEF: VoiceDef = {
+  wave: 'sine',
+  baseHz: 196,
+  motif: [0, -3],
+  noteMs: 260,
+  glideSemitones: -2,
+  vibrato: null,
+  brightness: 700,
+  noiseMix: 0.06,
+  attackMs: 60,
+  decayMs: 220,
+  accent: 'none',
+};
+
+// ---------------------------------------------------------------------------
 // Rank flair layers (equip jingle + chest stings)
 // ---------------------------------------------------------------------------
 

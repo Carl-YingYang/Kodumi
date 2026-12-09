@@ -6,16 +6,24 @@ import { CURRENT_DB_VERSION, MIGRATIONS } from './migrations';
 let instance: SQLite.SQLiteDatabase | null = null;
 
 /**
- * How long we are willing to wait for the SQLite web worker to boot before
- * giving up (web only). 20 attempts x 100ms = 2s, far above a normal load.
+ * Web-only open retry tuning. All retryable failure classes share ONE total
+ * time budget (deadline-based, not attempt-based):
+ *
+ * - worker boot race ("web worker has not finished loading") is retried every
+ *   100ms;
+ * - OPFS access-handle race ("Access Handles cannot be created...", e.g. the
+ *   previous holder from a reset/erase still releasing) is retried every 250ms;
+ * - post-reset reopen race (SQLiteError code 21 / SQLITE_MISUSE, the same
+ *   teardown window surfacing as a misuse error) is retried every 250ms.
+ *
+ * Budget: 9s. The old per-class caps (20 x 100ms / 20 x 250ms) were measured
+ * to be insufficient for the Settings "Erase everything" flow on web, where
+ * resetDb() closes + deletes and the reopen races the old OPFS access-handle
+ * / worker teardown in flight; a fresh close->reopen can take several seconds
+ * before it succeeds. Non-transient errors still fail fast.
  */
-const WORKER_WAIT_ATTEMPTS = 20;
+const RETRY_BUDGET_MS = 9000;
 const WORKER_WAIT_MS = 100;
-/**
- * OPFS access handles recover slower than the worker boot (the previous
- * holder must fully release), so this retryable class backs off longer:
- * 20 attempts x 250ms = 5s.
- */
 const ACCESS_HANDLE_WAIT_MS = 250;
 
 function looksLikeWorkerRace(error: unknown): boolean {
@@ -38,6 +46,34 @@ function looksLikeAccessHandleRace(error: unknown): boolean {
 }
 
 /**
+ * Post-reset reopen race (web): after resetDb() closes + deletes while the
+ * worker still tears the old connection down, the very next open surfaces as
+ * SQLiteError code 21 (SQLITE_MISUSE - "bad parameter or other API misuse")
+ * instead of the access-handle text. Same transient teardown window, same
+ * remedy: retry within the shared budget, then give up for real errors.
+ */
+function looksLikeReopenMisuse(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.includes('code 21') || message.includes('bad parameter or other API misuse');
+}
+
+/**
+ * In-flight open promise (single-flight). Concurrent first-boot callers
+ * (app state, audio prefs, theme, market hydration) all await ONE open
+ * instead of each opening their own connection.
+ *
+ * Why this matters for the web reset flow: expo-sqlite's web worker caches
+ * database entities per path, so N concurrent opens of 'codequest.db'
+ * produce N main-thread connection ids that all alias ONE worker entity.
+ * resetDb() then closes only the last id; the leaked aliases keep the
+ * entity alive, and every post-reset reopen resolves to the stale (deleted
+ * file) entity whose very first PRAGMA throws SQLITE_MISUSE - forever, so
+ * no retry budget can recover it. Single-flight means one connection id,
+ * so closeSync() fully releases the entity and the reopen is a fresh one.
+ */
+let openingPromise: Promise<SQLite.SQLiteDatabase> | null = null;
+
+/**
  * Opens (and migrates) the database, awaiting it asynchronously.
  *
  * On web expo-sqlite boots its storage in a web worker; calling the sync
@@ -48,25 +84,47 @@ function looksLikeAccessHandleRace(error: unknown): boolean {
  */
 export async function ensureDbAsync(): Promise<SQLite.SQLiteDatabase> {
   if (instance) return instance;
+  if (!openingPromise) {
+    openingPromise = openOnce().then(
+      (db) => {
+        instance = db;
+        openingPromise = null;
+        return db;
+      },
+      (e: unknown) => {
+        // Drop the failed attempt so a later call (error screen "Try again")
+        // can start a fresh open.
+        openingPromise = null;
+        throw e;
+      }
+    );
+  }
+  return openingPromise;
+}
+
+/** One deadline-bounded open attempt chain (see retry docs above). */
+async function openOnce(): Promise<SQLite.SQLiteDatabase> {
+  const deadline = Date.now() + RETRY_BUDGET_MS;
   let lastError: unknown = null;
-  for (let attempt = 0; attempt < WORKER_WAIT_ATTEMPTS; attempt += 1) {
+  for (;;) {
     try {
       const db =
         Platform.OS === 'web'
           ? await SQLite.openDatabaseAsync('codequest.db')
           : SQLite.openDatabaseSync('codequest.db');
       migrate(db);
-      instance = db;
       return db;
     } catch (e) {
       lastError = e;
-      // Access-handle races need a longer backoff than the plain worker boot.
-      if (looksLikeAccessHandleRace(e)) {
-        await new Promise((resolve) => setTimeout(resolve, ACCESS_HANDLE_WAIT_MS));
-        continue;
-      }
-      if (!looksLikeWorkerRace(e)) break;
-      await new Promise((resolve) => setTimeout(resolve, WORKER_WAIT_MS));
+      // Only the three transient web-open races are retried (worker boot,
+      // access-handle release, post-reset reopen misuse); everything else
+      // fails fast so real errors surface to the recoverable error screen
+      // instead of hiding for 9s.
+      const accessHandleRace = looksLikeAccessHandleRace(e);
+      const slowRace = accessHandleRace || looksLikeReopenMisuse(e);
+      if (!slowRace && !looksLikeWorkerRace(e)) break;
+      if (Date.now() >= deadline) break;
+      await new Promise((resolve) => setTimeout(resolve, slowRace ? ACCESS_HANDLE_WAIT_MS : WORKER_WAIT_MS));
     }
   }
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
