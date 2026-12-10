@@ -11,10 +11,12 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { checkAnswer } from '@/features/learning/answerValidation';
+import { ActiveTimer, formatActiveDuration } from '@/features/learning/activeTimer';
 import {
   arrangeOrderFor,
   choiceOrderFor,
@@ -118,30 +120,27 @@ export default function ExamScreen() {
   // Timer (timed exams count down; untimed exams record elapsed active time).
   // ONE 1s interval drives the whole running phase: each tick updates the
   // single elapsed-seconds state (one re-render per second) and auto-submits
-  // a timed exam that has expired.
+  // a timed exam that has expired. ActiveTimer counts ONLY foreground time
+  // while running (the old ref math double-counted every backgrounded span
+  // after resume, expiring timed exams early).
   const durationSec = course ? examDurationSec(course, kind, moduleId) : 0;
-  const startedAtRef = useRef<number>(0);
-  const bgAtRef = useRef<number | null>(null);
-  const pausedSecRef = useRef<number>(0);
+  const activeTimerRef = useRef<ActiveTimer>(new ActiveTimer());
 
   useEffect(() => {
+    const timer = activeTimerRef.current;
     const sub = RNAppState.addEventListener('change', (appState) => {
       if (phase !== 'running') return;
       if (appState === 'background' || appState === 'inactive') {
-        if (bgAtRef.current === null) bgAtRef.current = Date.now();
+        timer.pause(Date.now());
       } else if (appState === 'active') {
-        if (bgAtRef.current !== null) {
-          pausedSecRef.current += Math.floor((Date.now() - bgAtRef.current) / 1000);
-          bgAtRef.current = null;
-        }
+        timer.resume(Date.now());
       }
     });
     return () => sub.remove();
   }, [phase]);
 
   const elapsedActiveSec = useCallback(() => {
-    const live = bgAtRef.current === null ? Math.floor((Date.now() - startedAtRef.current) / 1000) : 0;
-    return pausedSecRef.current + live;
+    return activeTimerRef.current.elapsedSec(Date.now());
   }, []);
 
   // Elapsed active time lives in state so renders stay pure; the single 1s
@@ -255,8 +254,7 @@ export default function ExamScreen() {
           existing.questionIds.map((id) => questionById.get(id)).filter((q): q is Question => Boolean(q))
         );
         setSession(existing);
-        startedAtRef.current = Date.now();
-        pausedSecRef.current = existing.elapsedSecSaved ?? 0;
+        activeTimerRef.current.restart(Date.now(), existing.elapsedSecSaved ?? 0);
         setElapsedSec(existing.elapsedSecSaved ?? 0);
         setPhase('running');
         playSfx('tap');
@@ -287,8 +285,7 @@ export default function ExamScreen() {
         payload.questionIds.map((id) => questionById.get(id)).filter((q): q is Question => Boolean(q))
       );
       setSession(payload);
-      startedAtRef.current = Date.now();
-      pausedSecRef.current = 0;
+      activeTimerRef.current.restart(Date.now(), 0);
       setPhase('running');
       playSfx('tap');
     } catch (err) {
@@ -498,6 +495,7 @@ export default function ExamScreen() {
             blocks are re-shuffled.
           </Text>
         </ScrollView>
+        <StatusBarScrim />
       </View>
     );
   }
@@ -534,7 +532,7 @@ export default function ExamScreen() {
               <Text style={styles.scoreLabel}>correct</Text>
             </View>
             <View style={styles.scoreBox}>
-              <Text style={styles.scoreValue}>{Math.max(1, Math.round(result.durationSec / 60))}m</Text>
+              <Text style={styles.scoreValue}>{formatActiveDuration(result.durationSec)}</Text>
               <Text style={styles.scoreLabel}>time used</Text>
             </View>
           </View>
@@ -617,6 +615,7 @@ export default function ExamScreen() {
             onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
           />
         </ScrollView>
+        <StatusBarScrim />
       </View>
     );
   }
@@ -801,6 +800,7 @@ export default function ExamScreen() {
             onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
           />
         </ScrollView>
+        <StatusBarScrim />
       </View>
     );
   }

@@ -9,6 +9,7 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, NeoCard, NeoCard as Card, SectionTitle } from '@/components/ui/primitives';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { useAuth } from '@/state/AuthProvider';
 import { getSupabaseClient } from '@/service/supabaseClient';
 
@@ -203,7 +204,8 @@ export default function GameDetailScreen() {
   const isArchived = overview?.status === 'archived';
 
   return (
-    <ScrollView
+    <View style={styles.root}>
+      <ScrollView
       contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 }]}
       showsVerticalScrollIndicator={false}
     >
@@ -450,11 +452,17 @@ export default function GameDetailScreen() {
         onCancel={() => setLeaveVisible(false)}
       />
     </ScrollView>
+      <StatusBarScrim insetTop={insets.top} />
+    </View>
   );
 }
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: C.background,
+    },
     content: {
       paddingHorizontal: SPACING.lg,
       gap: SPACING.lg,

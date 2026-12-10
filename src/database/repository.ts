@@ -11,6 +11,7 @@ import {
     RecentActivityItem,
 } from "@/types";
 import { addDays, lastNDays, localDateStr } from "@/utils/date";
+import { clampStoredDurationSec } from "@/features/learning/activeTimer";
 import { getDb } from "./database";
 import { makeEventId } from "@/utils/eventId";
 
@@ -87,10 +88,14 @@ export async function loadState(): Promise<AppState> {
     "SELECT id, course_id, exam_id, kind, score, passed, submitted, started_at FROM exam_attempts WHERE submitted = 1",
   );
   const timeRows = await db.getAllAsync<{ course_id: string; sec: number }>(
-    `SELECT course_id, SUM(duration_sec) as sec FROM lesson_attempts GROUP BY course_id`,
+    // Per-attempt read clamp: rows above 24h are legacy garbage from the old
+    // timer bug and are ignored for stats (never truncated to 24h).
+    `SELECT course_id, SUM(CASE WHEN duration_sec BETWEEN 0 AND 86400 THEN duration_sec ELSE 0 END) as sec
+     FROM lesson_attempts GROUP BY course_id`,
   );
   const examTimeRows = await db.getAllAsync<{ course_id: string; sec: number }>(
-    `SELECT course_id, SUM(duration_sec) as sec FROM exam_attempts WHERE submitted = 1 GROUP BY course_id`,
+    `SELECT course_id, SUM(CASE WHEN duration_sec BETWEEN 0 AND 86400 THEN duration_sec ELSE 0 END) as sec
+     FROM exam_attempts WHERE submitted = 1 GROUP BY course_id`,
   );
 
   const weekMap = new Map(week.map((w) => [w.date, w.xp]));
@@ -658,7 +663,7 @@ export async function latestLessonAttempt(
     lessonId: row.lesson_id,
     startedAt: row.started_at,
     finishedAt: row.finished_at,
-    durationSec: row.duration_sec,
+    durationSec: clampStoredDurationSec(row.duration_sec),
     submitted: row.submitted,
     firstCorrect: row.first_correct,
     total: row.total,

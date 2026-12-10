@@ -9,6 +9,7 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, SectionTitle } from '@/components/ui/primitives';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { useAuth } from '@/state/AuthProvider';
 import { getSupabaseClient } from '@/service/supabaseClient';
 
@@ -195,7 +196,8 @@ export default function DiscoverGameScreen() {
   }
 
   return (
-    <ScrollView
+    <View style={styles.root}>
+      <ScrollView
       contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 }]}
       showsVerticalScrollIndicator={false}
     >
@@ -402,6 +404,8 @@ export default function DiscoverGameScreen() {
         onCancel={() => setWelcomeName(null)}
       />
     </ScrollView>
+      <StatusBarScrim insetTop={insets.top} />
+    </View>
   );
 }
 

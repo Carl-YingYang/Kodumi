@@ -138,6 +138,8 @@ const makeStyles = (C: Palette) =>
     roleText: {
       fontFamily: FONT.bold,
       fontSize: 11.5,
+      // Long roles shrink inside the chip instead of overflowing it.
+      flexShrink: 1,
     },
     scenarioText: {
       fontFamily: FONT.semibold,

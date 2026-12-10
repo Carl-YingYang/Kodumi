@@ -20,6 +20,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
@@ -39,7 +40,8 @@ import {
   stepOrderFor,
   submitLessonAnswer,
 } from '@/features/learning/lessonEngine';
-import { checkAnswer } from '@/features/learning/answerValidation';
+import { ActiveTimer, formatActiveDuration } from '@/features/learning/activeTimer';
+import { checkAnswer, correctAnswerText } from '@/features/learning/answerValidation';
 import { calculateLessonReward } from '@/features/market/economy/rewards';
 import { useMarketStore } from '@/features/market/marketStore';
 import {
@@ -259,6 +261,8 @@ export default function LessonScreen() {
   /** Fix results accumulated across ALL loop rounds (drives the completion gate). */
   const [fixedResults, setFixedResults] = useState<Record<string, boolean>>({});
   const [resuming, setResuming] = useState(false);
+  /** Which "Your answers" row is expanded (results screen). */
+  const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
 
   // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
   // the economy spec in features/market/economy/README.md.
@@ -318,32 +322,38 @@ export default function LessonScreen() {
     return () => sub.remove();
   }, [phase, leaveDialog]);
 
-  // Count-up active-learning timer, paused while the app is backgrounded.
-  // All Date.now() calls live inside event handlers/effects, never in render.
-  const startedAtRef = useRef<number>(0);
-  const activeSecRef = useRef<number>(0);
-  const bgAtRef = useRef<number | null>(null);
+  // Active-learning timer (ActiveTimer): counts ONLY foreground time while
+  // the learn/fix phases are actually running, so no `Date.now() - 0` bug can
+  // ever produce absurd durations again. The timer starts when the quiz
+  // begins (beginLearn / resume), pauses on AppState background AND while the
+  // leave dialog is open, and resumes on foreground / dialog cancel.
+  const activeTimerRef = useRef<ActiveTimer>(new ActiveTimer());
 
   useEffect(() => {
+    const timer = activeTimerRef.current;
     const sub = RNAppState.addEventListener('change', (appState) => {
       if (appState === 'background' || appState === 'inactive') {
-        if (bgAtRef.current === null) {
-          bgAtRef.current = Date.now();
-          activeSecRef.current += Math.floor((Date.now() - startedAtRef.current) / 1000);
-        }
+        timer.pause(Date.now());
       } else if (appState === 'active') {
-        if (bgAtRef.current !== null) {
-          startedAtRef.current = Date.now();
-          bgAtRef.current = null;
-        }
+        timer.resume(Date.now());
       }
     });
     return () => sub.remove();
   }, []);
 
+  // The leave dialog is also a pause: time spent staring at the dialog must
+  // not count toward the attempt duration.
+  useEffect(() => {
+    if (leaveDialog) {
+      activeTimerRef.current.pause(Date.now());
+    } else {
+      activeTimerRef.current.resume(Date.now());
+    }
+  }, [leaveDialog]);
+
+  /** Clamped active seconds at THIS moment (event handlers only, never render). */
   const activeSeconds = useCallback(() => {
-    const live = bgAtRef.current === null ? Math.floor((Date.now() - startedAtRef.current) / 1000) : 0;
-    return activeSecRef.current + live;
+    return activeTimerRef.current.elapsedSec(Date.now());
   }, []);
 
   // ---------------------------------------------------------------- session bootstrap
@@ -373,6 +383,10 @@ export default function LessonScreen() {
         }
         const id = loop.attemptId ?? (await actions.startLessonAttempt(course.id, lesson.id));
         setAttemptId(id);
+        // Resumed fix-loop attempts restart the active timer here: the
+        // duration recorded at completion stays sane and never inherits a
+        // stale (or absurd) segment.
+        activeTimerRef.current.restart(Date.now());
         setFinished(loop.finished ?? null);
         setLoopLearn(loop.learn ?? null);
         setFixedResults(loop.fixedResults ?? {});
@@ -403,8 +417,7 @@ export default function LessonScreen() {
         setQuestions(orderedQuestions(lesson, existing));
         const id = await actions.startLessonAttempt(course.id, lesson.id);
         setAttemptId(id);
-        startedAtRef.current = Date.now();
-        activeSecRef.current = 0;
+        activeTimerRef.current.restart(Date.now());
         setPhase('learn');
         return;
       }
@@ -420,8 +433,7 @@ export default function LessonScreen() {
       await saveActiveSession(key, fresh);
       const id = await actions.startLessonAttempt(course.id, lesson.id);
       setAttemptId(id);
-      startedAtRef.current = Date.now();
-      activeSecRef.current = 0;
+      activeTimerRef.current.restart(Date.now());
       setFixRound(1);
       setLastFixPass(null);
       setLoopLearn(null);
@@ -876,6 +888,8 @@ export default function LessonScreen() {
             </Text>
           ) : null}
         </ScrollView>
+        {/* Scrim above scrolling content: nothing glides under the status bar. */}
+        <StatusBarScrim />
       </View>
     );
   }
@@ -892,7 +906,7 @@ export default function LessonScreen() {
         ).length
       : 0;
     const companionState = accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'confused';
-    const minutes = Math.max(1, Math.round(finished.durationSec / 60));
+    const minutes = formatActiveDuration(finished.durationSec);
 
     return (
       <View style={styles.root}>
@@ -910,7 +924,7 @@ export default function LessonScreen() {
               textStyle={{ fontSize: 14 }}
             />
             <Chip label={`${accuracy}% accuracy`} icon="stats-chart" bg={C.secondaryBlue} textStyle={{ fontSize: 14 }} />
-            <Chip label={`${minutes} min`} icon="time" bg={C.lavender} textStyle={{ fontSize: 14 }} />
+            <Chip label={minutes} icon="time" bg={C.lavender} textStyle={{ fontSize: 14 }} />
           </View>
 
           <NeoCard style={styles.resultCard}>
@@ -971,11 +985,11 @@ export default function LessonScreen() {
 
           <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
             <Text style={styles.reviewHeading}>Your answers</Text>
-            <ScrollView
-              style={styles.reviewScroll}
-              nestedScrollEnabled
-              showsVerticalScrollIndicator={false}
-            >
+            {/* Page-flow rows (no nested ScrollView): every row expands to the
+                full prompt, the learner's answer, the correct answer and the
+                explanation. Rows wrap freely so nothing clips at 360dp or
+                130% font scale. */}
+            <View style={styles.reviewList}>
               {questions.map((q, index) => {
                 const outcome = session?.outcomes[q.id];
                 if (!outcome) return null;
@@ -983,28 +997,65 @@ export default function LessonScreen() {
                   ? outcome.payload
                   : (fixSession?.payloads?.[q.id] ?? outcome.payload);
                 const summary = learnerAnswerSummary(q, payload);
+                const expanded = expandedReviewId === q.id;
+                const correctText = outcome.correct ? null : correctAnswerText(q);
                 return (
-                  <View key={q.id} style={styles.reviewRow}>
-                    <Text style={styles.reviewIndex}>{index + 1}</Text>
+                  <Pressable
+                    key={q.id}
+                    onPress={() => setExpandedReviewId(expanded ? null : q.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Question ${index + 1}: ${q.prompt}`}
+                    accessibilityHint={expanded ? 'Double-tap to collapse' : 'Double-tap to expand for the correct answer'}
+                    accessibilityState={{ expanded }}
+                    style={({ pressed }) => [styles.reviewRow, pressed && styles.reviewRowPressed]}
+                  >
+                    <View style={styles.reviewIndexBadge}>
+                      <Text style={styles.reviewIndex}>{index + 1}</Text>
+                    </View>
                     <View style={styles.reviewBody}>
-                      <Text style={styles.reviewPrompt} numberOfLines={2}>
+                      <Text style={styles.reviewPrompt} numberOfLines={expanded ? undefined : 3}>
                         {q.prompt}
                       </Text>
-                      {summary ? (
+                      {expanded ? (
+                        <View style={styles.reviewDetail}>
+                          {summary ? (
+                            <Text style={styles.reviewAnswer} numberOfLines={undefined}>
+                              Your answer: {summary}
+                            </Text>
+                          ) : null}
+                          {correctText ? (
+                            <Text style={styles.reviewCorrect} numberOfLines={undefined}>
+                              Correct answer: {correctText}
+                            </Text>
+                          ) : null}
+                          {q.explanation ? (
+                            <Text style={styles.reviewExplanation} numberOfLines={undefined}>
+                              {q.explanation}
+                            </Text>
+                          ) : null}
+                        </View>
+                      ) : summary ? (
                         <Text style={styles.reviewAnswer} numberOfLines={2}>
                           {summary}
                         </Text>
                       ) : null}
+                      <View style={styles.reviewChipRow}>
+                        <Chip
+                          label={outcome.correct ? 'First try' : 'Fixed'}
+                          icon={outcome.correct ? 'checkmark-circle' : 'build'}
+                          bg={outcome.correct ? C.mint : C.lavender}
+                        />
+                        <Ionicons
+                          name={expanded ? 'chevron-up' : 'chevron-down'}
+                          size={14}
+                          color={C.textMuted}
+                        />
+                      </View>
                     </View>
-                    <Chip
-                      label={outcome.correct ? 'First try' : 'Fixed'}
-                      icon={outcome.correct ? 'checkmark-circle' : 'build'}
-                      bg={outcome.correct ? C.mint : C.lavender}
-                    />
-                  </View>
+                  </Pressable>
                 );
               })}
-            </ScrollView>
+            </View>
           </NeoCard>
 
           {finished.newAchievements.length > 0 ? (
@@ -1049,6 +1100,7 @@ export default function LessonScreen() {
             onPress={() => router.replace('/(tabs)/home')}
           />
         </ScrollView>
+        <StatusBarScrim />
       </View>
     );
   }
@@ -1525,21 +1577,19 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     opacity: 0.85,
   },
   reviewPanel: {
-    maxHeight: 300,
     gap: SPACING.sm,
+  },
+  reviewList: {
+    gap: 12,
   },
   reviewHeading: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
     color: C.navy,
   },
-  reviewScroll: {
-    flexGrow: 0,
-    flexShrink: 1,
-  },
   reviewRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: SPACING.md,
     borderWidth: 2,
     borderColor: C.outline,
@@ -1547,16 +1597,39 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     padding: SPACING.md,
     backgroundColor: C.surface,
   },
+  reviewRowPressed: {
+    opacity: 0.88,
+  },
+  reviewIndexBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 2,
+    borderColor: C.outline,
+    backgroundColor: C.secondaryBlue,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   reviewIndex: {
     fontFamily: FONT.monoBold,
-    fontSize: 13.5,
+    fontSize: 13,
     color: C.navy,
-    minWidth: 20,
-    textAlign: 'right',
+    textAlign: 'center',
   },
   reviewBody: {
     flex: 1,
-    gap: 2,
+    minWidth: 0,
+    gap: 4,
+  },
+  reviewChipRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 2,
+  },
+  reviewDetail: {
+    gap: 4,
+    marginTop: 2,
   },
   reviewPrompt: {
     fontFamily: FONT.semibold,
@@ -1566,6 +1639,18 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   },
   reviewAnswer: {
     fontFamily: FONT.mono,
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: C.textMuted,
+  },
+  reviewCorrect: {
+    fontFamily: FONT.mono,
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: C.success,
+  },
+  reviewExplanation: {
+    fontFamily: FONT.regular,
     fontSize: 12.5,
     lineHeight: 17,
     color: C.textMuted,

@@ -128,5 +128,8 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: FONT.extrabold,
     letterSpacing: 0.2,
+    // Long labels shrink inside the row instead of pushing the button wider
+    // (labelLines={2} lets a specific call wrap to two lines).
+    flexShrink: 1,
   },
 });

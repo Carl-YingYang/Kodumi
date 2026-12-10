@@ -10,6 +10,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { NeoButton } from "@/components/ui/NeoButton";
 import { NeoSlider } from "@/components/ui/NeoSlider";
 import { Chip, NeoCard, SectionTitle } from "@/components/ui/primitives";
+import { StatusBarScrim } from "@/components/ui/StatusBarScrim";
 import { useToast } from "@/components/ui/Toast";
 import { FONT, SPACING, type Palette, type ThemeMode } from "@/constants/theme";
 import { useAudio } from "@/features/audio/AudioProvider";
@@ -113,7 +114,8 @@ export default function SettingsScreen() {
   const preview = (name: SfxName) => playSfx(name);
 
   return (
-    <ScrollView
+    <View style={styles.root}>
+      <ScrollView
       contentContainerStyle={[
         styles.content,
         { paddingTop: insets.top + SPACING.lg, paddingBottom: 140 },
@@ -628,11 +630,17 @@ export default function SettingsScreen() {
         onCancel={() => setUpgradeSuccessVisible(false)}
       />
     </ScrollView>
+      <StatusBarScrim insetTop={insets.top} />
+    </View>
   );
 }
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: C.background,
+    },
     content: {
       paddingHorizontal: SPACING.lg,
       gap: SPACING.lg,

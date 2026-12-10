@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
+import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { DifficultyStars } from '@/components/courses/DifficultyStars';
 import { useToast } from '@/components/ui/Toast';
 import {
@@ -249,7 +250,6 @@ export default function CourseOverviewScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
         <View style={styles.headerRow}>
           <Pressable
             onPress={() => router.back()}
@@ -469,6 +469,8 @@ export default function CourseOverviewScreen() {
           </NeoCard>
         ) : null}
       </ScrollView>
+      {/* Scrim above scrolling content: nothing glides under the status bar. */}
+      <StatusBarScrim insetTop={insets.top} />
     </View>
   );
 }

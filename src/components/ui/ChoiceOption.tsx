@@ -160,6 +160,7 @@ const makeStyles = (C: Palette) =>
     },
     label: {
       flex: 1,
+      flexShrink: 1,
       fontFamily: FONT.semibold,
       fontSize: 15,
     },
