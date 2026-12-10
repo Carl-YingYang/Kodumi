@@ -1,8 +1,8 @@
 /**
  * RoutineSheet: "Today's care" — the daily routine (Feed once / Play once /
- * Take a nap) with check marks, the day's progress on the kit's pixel bar,
- * an idempotent PixelButton Claim with the reward, the per-day action caps
- * and the care streak with the next milestone. All numbers are REAL from the
+ * Take a nap) with check marks, the day's progress on the Neo bar, an
+ * idempotent Neo Claim button with the reward, the per-day action caps and
+ * the care streak with the next milestone. All numbers are REAL from the
  * care store. (The Evolution section is added with the evolution UI phase.)
  */
 import { useCallback, useMemo, useState } from 'react';
@@ -10,8 +10,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
-import { CurrencyIcon } from '@/components/market/CurrencyIcon';
-import { PixelButton, PixelProgressBar } from '@/components/ui/pixel';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useToast } from '@/components/ui/Toast';
@@ -118,17 +118,13 @@ export function RoutineSheet({ visible, onClose, onEvolved }: { visible: boolean
         </Pressable>
       </View>
 
-      {/* Tasks + today's progress on the kit's pixel bar */}
+      {/* Tasks + today's progress on the Neo bar */}
       <View style={[styles.tasks, { borderColor: C.outline, backgroundColor: C.surface }]}>
         <View style={styles.progressRow} accessibilityLabel={`Daily progress ${doneCount} of ${TASKS.length} tasks`}>
           <Text style={[styles.progressLabel, { color: C.textMuted }]}>Today&apos;s progress</Text>
-          <PixelProgressBar
-            value={doneCount / TASKS.length}
-            variant="health"
-            scale={2}
-            width={96}
-            accessibilityLabel={`Daily progress ${doneCount} of ${TASKS.length}`}
-          />
+          <View style={styles.progressBox}>
+            <ProgressBar value={doneCount} max={TASKS.length} color={C.success} height={10} />
+          </View>
           <Text style={[styles.progressCount, { color: C.navy }]}>
             {doneCount}/{TASKS.length}
           </Text>
@@ -170,14 +166,13 @@ export function RoutineSheet({ visible, onClose, onEvolved }: { visible: boolean
           <Text style={[styles.claimedText, { color: C.success }]}>Claimed today — come back tomorrow</Text>
         </View>
       ) : (
-        <PixelButton
+        <NeoButton
           label={allDone ? `Claim +${ROUTINE_REWARD} Inkbits` : `Claim +${ROUTINE_REWARD} (finish the tasks)`}
+          icon="diamond"
           onPress={onClaim}
           disabled={!allDone || claiming}
-          block
-        >
-          <CurrencyIcon size={16} />
-        </PixelButton>
+          fullWidth
+        />
       )}
 
       {/* Evolution */}
@@ -292,6 +287,9 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       gap: 8,
       minHeight: 24,
+    },
+    progressBox: {
+      width: 110,
     },
     progressLabel: {
       fontFamily: FONT.semibold,

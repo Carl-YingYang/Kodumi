@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { PixelButton, PixelProgressBar } from '@/components/ui/pixel';
-import { NeoCard } from '@/components/ui/primitives';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { Course } from '@/types';
@@ -24,8 +24,8 @@ export interface ContinueLearningCardProps {
  * "Continue learning" card for the Courses hub: the learner's active course
  * with REAL progress (never fabricated - all numbers come from the progress
  * state and the loaded course), the current position and the primary
- * continue action. Uses the pixel kit accents (wood progress bar + pixel
- * button) as the hub's one deliberate pixel moment.
+ * continue action. Clean Neo components (the wooden kit pieces were
+ * removed): animated Neo progress bar + NeoButton CTA.
  */
 export function ContinueLearningCard({
   course,
@@ -56,13 +56,15 @@ export function ContinueLearningCard({
         </View>
       </View>
 
-      <PixelProgressBar
-        value={percent / 100}
-        variant={finished ? 'mana' : 'health'}
-        width="100%"
-        style={styles.pixelBar}
-        accessibilityLabel={`Course progress ${percent} percent`}
+      <ProgressBar
+        value={percent}
+        max={100}
+        color={finished ? C.primary : C.success}
+        height={14}
+        style={styles.progressBar}
       />
+      {/* The "x/y lessons completed" line right below carries the same
+          numbers for screen readers (ProgressBar exposes no label prop). */}
       <Text style={[styles.progressMeta, { color: C.navy }]}>
         {doneLessons}/{totalLessons} lessons completed
       </Text>
@@ -83,10 +85,10 @@ export function ContinueLearningCard({
         </View>
       )}
 
-      <PixelButton
+      <NeoButton
         label={finished ? 'Review course' : doneLessons > 0 ? 'Continue lesson' : 'Start course'}
-        block
-        scale={3}
+        icon={finished ? 'book' : 'play'}
+        fullWidth
         onPress={onContinue}
         style={styles.cta}
       />
@@ -158,7 +160,7 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 13,
     },
-    pixelBar: {
+    progressBar: {
       marginTop: SPACING.xs,
     },
     progressMeta: {

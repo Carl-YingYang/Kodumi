@@ -14,7 +14,6 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { PixelButton } from '@/components/ui/pixel';
 import { useToast } from '@/components/ui/Toast';
 import {
   LearningPathMilestone,
@@ -321,16 +320,19 @@ export default function CourseOverviewScreen() {
             ) : null}
           </View>
           {nextLesson ? (
-            <PixelButton
+            <NeoButton
               label={courseStarted ? `Continue: ${nextLesson.title}` : 'Start course'}
-              block
+              icon="play"
+              fullWidth
+              labelLines={2}
               onPress={() => openLesson(nextLesson.id, 'current')}
               style={{ marginTop: SPACING.lg }}
             />
           ) : (
-            <PixelButton
+            <NeoButton
               label="Course finished - review any lesson"
-              block
+              icon="book"
+              fullWidth
               onPress={() => openLesson(order[0].id, 'completed')}
               style={{ marginTop: SPACING.lg }}
             />

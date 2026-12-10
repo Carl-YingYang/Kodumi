@@ -563,19 +563,21 @@ export function CareRoom() {
           accessibilityRole="text"
           style={styles.nameRow}
         >
-          <Text style={[styles.name, { color: C.navy }]} numberOfLines={1}>
-            {companion.name}
-          </Text>
-          <View style={[styles.stageBadge, { backgroundColor: C.mint, borderColor: C.outline }]}>
-            <Text style={[styles.stageText, { color: C.navy }]}>{STAGE_LABELS[stage]}</Text>
-          </View>
-          {playMode ? (
-            <View style={[styles.stageBadge, { backgroundColor: C.yellow, borderColor: C.outline }]}>
-              <Text style={[styles.stageText, { color: C.navy }]}>
-                {Math.min(catches, PLAY_CATCHES)}/{PLAY_CATCHES}
-              </Text>
+          <View style={[styles.namePill, { backgroundColor: C.surface, borderColor: C.outline }]}>
+            <Text style={[styles.name, { color: C.navy }]} numberOfLines={1}>
+              {companion.name}
+            </Text>
+            <View style={[styles.stageBadge, { backgroundColor: C.mint, borderColor: C.outline }]}>
+              <Text style={[styles.stageText, { color: C.navy }]}>{STAGE_LABELS[stage]}</Text>
             </View>
-          ) : null}
+            {playMode ? (
+              <View style={[styles.stageBadge, { backgroundColor: C.yellow, borderColor: C.outline }]}>
+                <Text style={[styles.stageText, { color: C.navy }]}>
+                  {Math.min(catches, PLAY_CATCHES)}/{PLAY_CATCHES}
+                </Text>
+              </View>
+            ) : null}
+          </View>
         </Pressable>
       </View>
       <View style={styles.metersRow} pointerEvents="none">
@@ -764,12 +766,27 @@ const makeStyles = (C: Palette) =>
     nameRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 7,
+      justifyContent: 'center',
       maxWidth: '90%',
+    },
+    // Surface pill: the name + stage badge sit on a themed opaque surface so
+    // they stay readable on BOTH the day and the night room art.
+    namePill: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 7,
+      borderWidth: 2,
+      borderRadius: RADIUS.pill,
+      paddingLeft: 12,
+      paddingRight: 6,
+      paddingVertical: 4,
+      maxWidth: '100%',
     },
     name: {
       fontFamily: FONT.extrabold,
       fontSize: 17,
+      flexShrink: 1,
+      minWidth: 0,
     },
     stageBadge: {
       borderWidth: 1.5,

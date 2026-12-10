@@ -1,19 +1,18 @@
 /**
- * SleepCard: the sleep status card shown while the companion is asleep
- * (Part D4). A compact themed card floating above the action dock (same
- * band and stacking rules as the FoodTray — Z.OVERLAY paired with the
- * ladder's Android elevation — so it stays visible above the room without
- * covering the companion's face).
+ * SleepCard: the sleep status card shown while the companion is asleep.
+ * Restored to the clean Neo look (wooden kit pieces removed): a COMPACT
+ * themed card floating directly above the action dock (same band and
+ * stacking rules as the FoodTray — Z.OVERLAY paired with the ladder's
+ * Android elevation), so it never covers the companion — the companion's
+ * face, the meters and the thought bubbles all stay visible above it.
  *
  * Content (all REAL care state, never a local countdown timer):
  *  - "Zzz... Resting" header (sleepStatusMessage);
- *  - "Energy: 68%" numeric readout;
- *  - the kit's PixelProgressBar (mana variant) at energy/100;
- *  - "Approximately 2h 18m until fully rested" (formatSleepEta of
- *    sleepRemainingMinutes(energy, SLEEP_ENERGY_PER_HOUR));
- *  - a clear Wake action wired to the room's EXISTING manual wake flow.
- * At 100 energy the message becomes "Fully rested! ..." with wake emphasis.
- * The companion is NEVER auto-woken here.
+ *  - one compact row: "Energy 68%" + the animated Neo ProgressBar;
+ *  - "About 6 min until fully rested" ("Almost ready" under 1 min);
+ *  - a clear Neo "Wake up" action wired to the room's EXISTING manual wake
+ *    flow. At 100 energy the message becomes "Fully rested! ...".
+ * The companion is NEVER auto-woken from the card itself.
  *
  * The estimate recomputes on every care-store update (the room re-renders
  * when needs change; the store ticks on focus, on a 60s interval and on app
@@ -22,7 +21,8 @@
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { PixelButton, PixelProgressBar } from '@/components/ui/pixel';
+import { NeoButton } from '@/components/ui/NeoButton';
+import { ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, neoShadow, type Palette } from '@/constants/theme';
 import { Z, elevationFor } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -34,42 +34,40 @@ export function SleepCard({ energy, onWake }: { energy: number; /** The room's E
   const styles = useMemo(() => makeStyles(C), [C]);
   const minutes = useMemo(() => sleepRemainingMinutes(energy, SLEEP_ENERGY_PER_HOUR), [energy]);
   const fullyRested = minutes === 0;
+  const etaLabel = fullyRested
+    ? 'Ready to wake up — no more rest needed.'
+    : minutes < 1
+      ? 'Almost ready — waking up any moment now.'
+      : `About ${formatSleepEta(minutes)} until fully rested`;
 
   return (
     <View
       style={[styles.wrap, { backgroundColor: C.surface, borderColor: C.outline, ...neoShadow(4, C.shadow) }]}
       accessibilityLabel={`Sleep status. ${sleepStatusMessage(minutes)} Energy ${Math.round(energy)} percent${
-        fullyRested ? '' : `, approximately ${formatSleepEta(minutes)} until fully rested`
+        fullyRested ? '' : `, about ${formatSleepEta(minutes)} until fully rested`
       }`}
     >
-      <View style={styles.header}>
+      <View style={styles.row}>
         <Text style={[styles.status, { color: C.navy }]} accessibilityRole="header">
           {sleepStatusMessage(minutes)}
         </Text>
-      </View>
-      <Text style={[styles.energyLine, { color: C.textMuted }]}>
-        Energy: <Text style={[styles.energyValue, { color: C.navy }]}>{Math.round(energy)}%</Text>
-      </Text>
-      <PixelProgressBar
-        value={Math.max(0, Math.min(100, energy)) / 100}
-        variant="mana"
-        scale={2}
-        width="100%"
-        accessibilityLabel={`Energy ${Math.round(energy)} percent`}
-      />
-      {fullyRested ? (
-        <Text style={[styles.eta, { color: C.success }]}>Ready to wake up — no more rest needed.</Text>
-      ) : (
-        <Text style={[styles.eta, { color: C.textMuted }]}>
-          Approximately {formatSleepEta(minutes)} until fully rested
+        <Text style={[styles.energy, { color: C.textMuted }]}>
+          Energy <Text style={[styles.energyValue, { color: C.navy }]}>{Math.round(energy)}%</Text>
         </Text>
-      )}
-      <PixelButton
-        label={fullyRested ? 'Wake up now!' : 'Wake up'}
-        onPress={onWake}
-        block
-        style={styles.wakeButton}
-      />
+      </View>
+      <ProgressBar value={Math.max(0, Math.min(100, energy))} max={100} color={C.primary} height={10} />
+      <View style={styles.bottomRow}>
+        <Text style={[styles.eta, { color: fullyRested ? C.success : C.textMuted }]} numberOfLines={2}>
+          {etaLabel}
+        </Text>
+        <NeoButton
+          label="Wake up"
+          icon="sunny"
+          variant="yellow"
+          size="sm"
+          onPress={onWake}
+        />
+      </View>
     </View>
   );
 }
@@ -80,28 +78,33 @@ const makeStyles = (C: Palette) =>
       position: 'absolute',
       left: 16,
       right: 16,
-      bottom: 100,
+      bottom: 96,
       maxWidth: 420,
       alignSelf: 'center',
       borderWidth: 2.5,
-      borderRadius: RADIUS.xl,
-      padding: 12,
-      gap: 8,
-      // Same stacking contract as the FoodTray: floats over the stage with
-      // the ladder's paired zIndex + Android elevation (constants/z.ts).
+      borderRadius: RADIUS.lg,
+      paddingVertical: 10,
+      paddingHorizontal: 12,
+      gap: 7,
+      // Same stacking contract as the FoodTray: floats over the stage's
+      // LOWER band only (docked just above the action dock) with the
+      // ladder's paired zIndex + Android elevation (constants/z.ts).
       zIndex: Z.OVERLAY,
       elevation: elevationFor('OVERLAY'),
     },
-    header: {
+    row: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 8,
     },
     status: {
       fontFamily: FONT.extrabold,
-      fontSize: 15,
+      fontSize: 14,
       flex: 1,
+      minWidth: 0,
     },
-    energyLine: {
+    energy: {
       fontFamily: FONT.semibold,
       fontSize: 12,
     },
@@ -109,11 +112,15 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 12,
     },
+    bottomRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+    },
     eta: {
       fontFamily: FONT.semibold,
-      fontSize: 12,
-    },
-    wakeButton: {
-      marginTop: 2,
+      fontSize: 11.5,
+      flex: 1,
+      minWidth: 0,
     },
   });
