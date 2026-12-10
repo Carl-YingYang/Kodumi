@@ -57,11 +57,30 @@ const SUPPORTED_TYPES = new Set([
   'write_code', 'mini_challenge',
   // Task 4-b interactive types (rendered by the new interactive components).
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
+  // Interactive coverage phase: tap-first matching / bucketing exercises.
+  'match_pairs', 'sort_buckets',
 ]);
+
+// Interactive exercise types (anything beyond plain answer-picking). The
+// coverage rules below are enforced against this set.
+const INTERACTIVE_TYPES = new Set([
+  'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
+  'arrange_code', 'complete_code', 'debug_code', 'write_code', 'mini_challenge',
+  'match_pairs', 'sort_buckets',
+]);
+
+// Answer-picking (choice) types for the "no more than 2 in a row" rule.
+const CHOICE_TYPES = new Set([
+  'multiple_choice', 'predict_output', 'missing_code', 'correct_syntax', 'find_error',
+]);
+
+// Difficulty-star derivation bands (explicit values must stay in-band).
+const STAR_BANDS = { beginner: [1, 2], intermediate: [3, 3], advanced: [4, 5] };
 
 // Appended interactive questions allowed at the end of new-course lessons.
 const INTERACTIVE_APPEND_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare', 'mini_challenge',
+  'match_pairs', 'sort_buckets',
 ]);
 
 // Shared 28-color palette (assets/foods/palette.hex == assets/UI_Kit/palette.hex).
@@ -189,6 +208,26 @@ function validateCourse(courseId, spec, isPreExisting) {
   }
   if (course.available !== true) fail(courseId, `${tag} course not available`, isPreExisting);
 
+  // Difficulty stars: integer 1..5, in-band for the declared difficulty,
+  // and consistent with the catalog entry.
+  {
+    const stars = course.difficultyStars;
+    if (stars === undefined) {
+      fail(courseId, `${tag} missing difficultyStars (explicit 1..5 required)`, isPreExisting);
+    } else if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+      fail(courseId, `${tag} difficultyStars must be an integer 1..5, got ${stars}`, isPreExisting);
+    } else {
+      const band = STAR_BANDS[String(course.difficulty).toLowerCase()];
+      if (band && (stars < band[0] || stars > band[1])) {
+        fail(courseId, `${tag} difficultyStars ${stars} out of band for ${course.difficulty} (${band[0]}-${band[1]})`, isPreExisting);
+      }
+      const entry = catalogById.get(courseId);
+      if (entry && entry.difficultyStars !== undefined && entry.difficultyStars !== stars) {
+        fail(courseId, `${tag} catalog difficultyStars ${entry.difficultyStars} != course JSON ${stars}`);
+      }
+    }
+  }
+
   // Modules.
   if (!Array.isArray(course.modules)) { fail(courseId, `${tag} no modules array`, isPreExisting); return; }
   if (!isPreExisting) {
@@ -271,6 +310,30 @@ function validateCourse(courseId, spec, isPreExisting) {
     // 9. Exactly five base questions (new courses) plus at most two appended
     //    interactive questions (validated in the id-convention block below).
     const questions = lesson.questions ?? [];
+
+    // Interactive coverage (Phase: courses feel interactive):
+    //   a) at least one interactive exercise per lesson,
+    //   b) at least 40% of the lesson's non-exam exercises interactive,
+    //   c) no more than 2 choice-type questions in a row.
+    // Checked for every playable course (new + existing).
+    if (questions.length > 0) {
+      const interactiveCount = questions.filter((q) => INTERACTIVE_TYPES.has(q.type)).length;
+      if (interactiveCount === 0) {
+        fail(scope, `no interactive exercise (every lesson needs at least one)`, isPreExisting);
+      }
+      if (interactiveCount / questions.length < 0.4) {
+        fail(scope, `interactive coverage ${(100 * interactiveCount / questions.length).toFixed(0)}% < 40% (${interactiveCount}/${questions.length})`, isPreExisting);
+      }
+      let run = 0;
+      let worst = 0;
+      for (const q of questions) {
+        if (CHOICE_TYPES.has(q.type)) { run += 1; worst = Math.max(worst, run); }
+        else run = 0;
+      }
+      if (worst > 2) {
+        fail(scope, `${worst} choice questions in a row (max 2)`, isPreExisting);
+      }
+    }
     if (!isPreExisting && questions.length < 5) {
       fail(scope, `expected exactly 5 base questions plus optional interactive additions, found ${questions.length}`);
     }
@@ -408,6 +471,65 @@ function validateCourse(courseId, spec, isPreExisting) {
             }
           }
         }
+      } else if (q.type === 'match_pairs') {
+        const left = q.left ?? [];
+        const right = q.right ?? [];
+        const correctPairs = q.correctPairs ?? [];
+        if (!Array.isArray(left) || left.length < 2 || left.length > 4) {
+          fail(qscope, `match_pairs expects 2-4 left cards, found ${left.length}`);
+        }
+        if (!Array.isArray(right) || right.length !== left.length) {
+          fail(qscope, `match_pairs right cards (${right.length}) must equal left cards (${left.length})`);
+        }
+        if (!Array.isArray(correctPairs) || correctPairs.length !== left.length) {
+          fail(qscope, `match_pairs correctPairs (${correctPairs.length}) must equal left cards (${left.length})`);
+        } else {
+          const leftIds = new Set(left.map((l) => l.id));
+          const rightIds = new Set(right.map((r) => r.id));
+          const seenLeft = new Set();
+          const seenRight = new Set();
+          for (const p of correctPairs) {
+            if (!leftIds.has(p.leftId)) fail(qscope, `match_pairs correctPair left "${p.leftId}" is not a left card`);
+            if (!rightIds.has(p.rightId)) fail(qscope, `match_pairs correctPair right "${p.rightId}" is not a right card`);
+            if (seenLeft.has(p.leftId)) fail(qscope, `match_pairs correctPair reuses left "${p.leftId}"`);
+            if (seenRight.has(p.rightId)) fail(qscope, `match_pairs correctPair reuses right "${p.rightId}"`);
+            seenLeft.add(p.leftId);
+            seenRight.add(p.rightId);
+          }
+          for (const l of left) {
+            if (!l.id || !l.text || String(l.text).trim().length === 0) fail(qscope, `match_pairs empty left card id/text`);
+          }
+          for (const r of right) {
+            if (!r.id || !r.text || String(r.text).trim().length === 0) fail(qscope, `match_pairs empty right card id/text`);
+          }
+        }
+      } else if (q.type === 'sort_buckets') {
+        const buckets = q.buckets ?? [];
+        const items = q.items ?? [];
+        if (!Array.isArray(buckets) || buckets.length < 2 || buckets.length > 3) {
+          fail(qscope, `sort_buckets expects 2-3 buckets, found ${buckets.length}`);
+        } else {
+          const bucketIds = new Set(buckets.map((b) => b.id));
+          if (bucketIds.size !== buckets.length) fail(qscope, `sort_buckets duplicate bucket ids`);
+          for (const b of buckets) {
+            if (!b.id || !b.label || String(b.label).trim().length === 0) fail(qscope, `sort_buckets empty bucket id/label`);
+          }
+          if (!Array.isArray(items) || items.length < 4 || items.length > 6) {
+            fail(qscope, `sort_buckets expects 4-6 items, found ${items.length}`);
+          } else {
+            for (const item of items) {
+              if (!item.id || !item.text || String(item.text).trim().length === 0) fail(qscope, `sort_buckets empty item id/text`);
+              if (!bucketIds.has(item.bucketId)) fail(qscope, `sort_buckets item "${item.id}" targets unknown bucket "${item.bucketId}"`);
+            }
+            const ids = items.map((i) => i.id);
+            if (new Set(ids).size !== ids.length) fail(qscope, `sort_buckets duplicate item ids`);
+            const perBucket = new Map();
+            for (const item of items) perBucket.set(item.bucketId, (perBucket.get(item.bucketId) ?? 0) + 1);
+            for (const [bid, n] of perBucket) {
+              if (n < 2) fail(qscope, `sort_buckets bucket "${bid}" holds only ${n} item(s) — every bucket needs at least 2`);
+            }
+          }
+        }
       } else if (q.type === 'visual_compare') {
         const opts = q.options ?? [];
         if (opts.length !== 2) {
@@ -503,8 +625,15 @@ if (preExisting.length > 0) {
 }
 if (fresh.length > 0) {
   console.log(`\nNEW ISSUES: ${errors - preExisting.length} errors, ${warnings} warnings`);
-  for (const line of fresh.slice(0, 80)) console.log(`  - ${line}`);
-  if (fresh.length > 80) console.log(`  ... and ${fresh.length - 80} more`);
+  // Compact per-course roll-up first (the raw list can be very long).
+  const perCourse = new Map();
+  for (const line of fresh) {
+    const course = line.includes(': ') ? line.split(': ')[0].split('/')[0] : '(global)';
+    perCourse.set(course, (perCourse.get(course) ?? 0) + 1);
+  }
+  for (const [course, count] of perCourse) console.log(`  [roll-up] ${course}: ${count}`);
+  for (const line of fresh.slice(0, 120)) console.log(`  - ${line}`);
+  if (fresh.length > 120) console.log(`  ... and ${fresh.length - 120} more`);
 }
 if (errors === 0 && fresh.length === 0) {
   console.log('\nRESULT: ALL CHECKS PASSED');

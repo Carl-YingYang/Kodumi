@@ -9,7 +9,8 @@
     "available": true,
     "accent": "blue",
     "icon": "logo-python",
-    "lessonCount": 15
+    "lessonCount": 15,
+    "difficultyStars": 1
   },
   {
     "id": "csharp-foundations",
@@ -21,7 +22,8 @@
     "available": true,
     "accent": "lavender",
     "icon": "terminal",
-    "lessonCount": 15
+    "lessonCount": 15,
+    "difficultyStars": 2
   },
   {
     "id": "javascript-basics",
@@ -33,7 +35,8 @@
     "available": false,
     "accent": "mint",
     "icon": "logo-javascript",
-    "statusNote": "Coming soon"
+    "statusNote": "Coming soon",
+    "difficultyStars": 2
   },
   {
     "id": "sql-fundamentals",
@@ -45,7 +48,8 @@
     "available": false,
     "accent": "coral",
     "icon": "server",
-    "statusNote": "Planned"
+    "statusNote": "Planned",
+    "difficultyStars": 1
   },
   {
     "id": "ai-foundations",
@@ -57,7 +61,8 @@
     "available": true,
     "accent": "blue",
     "icon": "sparkles",
-    "lessonCount": 15
+    "lessonCount": 15,
+    "difficultyStars": 2
   },
   {
     "id": "prompt-engineering",
@@ -69,7 +74,8 @@
     "available": true,
     "accent": "mint",
     "icon": "chatbubble-ellipses-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "machine-learning-basics",
@@ -114,7 +120,8 @@
           "Choosing the right metric"
         ]
       }
-    ]
+    ],
+    "difficultyStars": 3
   },
   {
     "id": "entrepreneurship-fundamentals",
@@ -126,7 +133,8 @@
     "available": true,
     "accent": "blue",
     "icon": "rocket-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "marketing-fundamentals",
@@ -138,7 +146,8 @@
     "available": true,
     "accent": "mint",
     "icon": "megaphone-outline",
-    "lessonCount": 9
+    "lessonCount": 9,
+    "difficultyStars": 2
   },
   {
     "id": "project-management-basics",
@@ -150,7 +159,8 @@
     "available": true,
     "accent": "lavender",
     "icon": "layers-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "customer-service-sales",
@@ -162,7 +172,8 @@
     "available": true,
     "accent": "blue",
     "icon": "people-outline",
-    "lessonCount": 8
+    "lessonCount": 8,
+    "difficultyStars": 1
   },
   {
     "id": "freelancing-client-management",
@@ -174,7 +185,8 @@
     "available": true,
     "accent": "mint",
     "icon": "laptop-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "personal-finance-foundations",
@@ -186,7 +198,8 @@
     "available": true,
     "accent": "blue",
     "icon": "calculator-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "budgeting-saving",
@@ -198,7 +211,8 @@
     "available": true,
     "accent": "mint",
     "icon": "pie-chart-outline",
-    "lessonCount": 8
+    "lessonCount": 8,
+    "difficultyStars": 1
   },
   {
     "id": "banking-digital-payments",
@@ -210,7 +224,8 @@
     "available": true,
     "accent": "lavender",
     "icon": "card-outline",
-    "lessonCount": 8
+    "lessonCount": 8,
+    "difficultyStars": 1
   },
   {
     "id": "credit-debt-loans",
@@ -222,7 +237,8 @@
     "available": true,
     "accent": "blue",
     "icon": "trending-down-outline",
-    "lessonCount": 9
+    "lessonCount": 9,
+    "difficultyStars": 2
   },
   {
     "id": "investing-fundamentals",
@@ -234,7 +250,8 @@
     "available": true,
     "accent": "mint",
     "icon": "trending-up-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "graphic-design-foundations",
@@ -246,7 +263,8 @@
     "available": true,
     "accent": "lavender",
     "icon": "color-palette-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "photography-fundamentals",
@@ -258,7 +276,8 @@
     "available": true,
     "accent": "blue",
     "icon": "camera-outline",
-    "lessonCount": 8
+    "lessonCount": 8,
+    "difficultyStars": 2
   },
   {
     "id": "video-editing-storytelling",
@@ -270,7 +289,8 @@
     "available": true,
     "accent": "mint",
     "icon": "videocam-outline",
-    "lessonCount": 10
+    "lessonCount": 10,
+    "difficultyStars": 2
   },
   {
     "id": "digital-writing-communication",
@@ -282,7 +302,8 @@
     "available": true,
     "accent": "lavender",
     "icon": "create-outline",
-    "lessonCount": 9
+    "lessonCount": 9,
+    "difficultyStars": 1
   },
   {
     "id": "public-speaking-presentations",
@@ -294,6 +315,7 @@
     "available": true,
     "accent": "blue",
     "icon": "mic-outline",
-    "lessonCount": 8
+    "lessonCount": 8,
+    "difficultyStars": 2
   }
 ]

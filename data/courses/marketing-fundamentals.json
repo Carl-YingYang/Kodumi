@@ -4,6 +4,7 @@
   "language": "marketing",
   "description": "Learn how marketing really works: audiences, needs, brands, the 4Ps, social content and campaigns you can actually measure.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "mint",
   "objectives": [
@@ -159,9 +160,9 @@
           "lessonId": "mkt-l01-marketing-vs-selling",
           "topicId": "t-marketing",
           "learningObjective": "Distinguish a marketing message from a pushy one.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
-          "prompt": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other posts outfit ideas for students on a budget. Why does the second approach count as marketing?",
+          "prompt": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other posts outfit ideas for students on a budget. Why does the second…",
           "explanation": "The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it.",
           "xp": 12,
           "answers": [
@@ -182,7 +183,14 @@
               "text": "Because it matches a message to a specific audience's needs instead of pushing at everyone"
             }
           ],
-          "correctAnswerId": "mkt-l01-marketing-vs-selling-q3-a3"
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q3-a3",
+          "scenario": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other posts outfit ideas for students on a budget. Why does the second approach count as marketing? Take a moment and commit to the choice that best answers it — this is the Marketing vs. Selling lesson.",
+          "consequences": {
+            "mkt-l01-marketing-vs-selling-q3-a0": "Choosing \"Because posting more often is always marketing\" sends you the wrong way. The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it.",
+            "mkt-l01-marketing-vs-selling-q3-a1": "Choosing \"Because marketing simply means shouting the loudest\" sends you the wrong way. The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it.",
+            "mkt-l01-marketing-vs-selling-q3-a2": "Choosing \"Because discounts are never part of marketing\" sends you the wrong way. The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it.",
+            "mkt-l01-marketing-vs-selling-q3-a3": "Right on — The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it."
+          }
         },
         {
           "id": "mkt-l01-marketing-vs-selling-q4",
@@ -191,9 +199,9 @@
           "lessonId": "mkt-l01-marketing-vs-selling",
           "topicId": "t-marketing",
           "learningObjective": "Identify a misconception about marketing.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which statement is a common misconception about marketing?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Marketing is not just noise about your product; it starts with listening and fits the offer to buyers. The other statements describe real marketing.",
           "xp": 10,
           "answers": [
@@ -214,7 +222,49 @@
               "text": "Marketing involves product, price, message and place"
             }
           ],
-          "correctAnswerId": "mkt-l01-marketing-vs-selling-q4-a1"
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q4-a1",
+          "left": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-l0",
+              "text": "What is the main difference between marketing and selling?"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-l1",
+              "text": "You run a food stall. You notice nearby office workers want fast, affordable lunches, so you…"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-l2",
+              "text": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other…"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-r2",
+              "text": "Because it matches a message to a specific audience's needs instead of pushing at everyone"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-r1",
+              "text": "Marketing: fitting the offer to what a specific group needs"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-r0",
+              "text": "Selling pushes the product you have; marketing starts earlier by understanding buyers and…"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l01-marketing-vs-selling-q4-l0",
+              "rightId": "mkt-l01-marketing-vs-selling-q4-r2"
+            },
+            {
+              "leftId": "mkt-l01-marketing-vs-selling-q4-l1",
+              "rightId": "mkt-l01-marketing-vs-selling-q4-r1"
+            },
+            {
+              "leftId": "mkt-l01-marketing-vs-selling-q4-l2",
+              "rightId": "mkt-l01-marketing-vs-selling-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l01-marketing-vs-selling-q5",
@@ -334,7 +384,7 @@
           "lessonId": "mkt-l02-target-audience",
           "topicId": "t-marketing",
           "learningObjective": "Connect audience knowledge to channel choice.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How does knowing your target audience help you choose where to advertise?",
           "explanation": "You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel.",
@@ -357,7 +407,14 @@
               "text": "It makes no difference at all"
             }
           ],
-          "correctAnswerId": "mkt-l02-target-audience-q3-a0"
+          "correctAnswerId": "mkt-l02-target-audience-q3-a0",
+          "scenario": "How does knowing your target audience help you choose where to advertise? Take a moment and commit to the choice that best answers it — this is the Identifying Your Target Audience lesson.",
+          "consequences": {
+            "mkt-l02-target-audience-q3-a0": "Right on — You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel.",
+            "mkt-l02-target-audience-q3-a1": "Choosing \"You advertise only in the cheapest places available\" sends you the wrong way. You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel.",
+            "mkt-l02-target-audience-q3-a2": "Choosing \"You print flyers and scatter them at random\" sends you the wrong way. You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel.",
+            "mkt-l02-target-audience-q3-a3": "Choosing \"It makes no difference at all\" sends you the wrong way. You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel."
+          }
         },
         {
           "id": "mkt-l02-target-audience-q4",
@@ -366,9 +423,9 @@
           "lessonId": "mkt-l02-target-audience",
           "topicId": "t-marketing",
           "learningObjective": "Avoid targeting everyone at once.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which mistake do beginners make when defining an audience?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Targeting everyone makes the message so bland that nobody feels spoken to. Asking about habits and starting with one clear group are the correct moves.",
           "xp": 12,
           "answers": [
@@ -389,7 +446,49 @@
               "text": "Expanding the audience later after early success"
             }
           ],
-          "correctAnswerId": "mkt-l02-target-audience-q4-a2"
+          "correctAnswerId": "mkt-l02-target-audience-q4-a2",
+          "left": [
+            {
+              "id": "mkt-l02-target-audience-q4-l0",
+              "text": "What is a target audience?"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-l1",
+              "text": "You run a thrift shop and must describe your target audience. Which definition is the most…"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-l2",
+              "text": "How does knowing your target audience help you choose where to advertise?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l02-target-audience-q4-r2",
+              "text": "You post where that specific group already spends time"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-r1",
+              "text": "College students on a budget who shop near campus on weekends"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-r0",
+              "text": "The specific group of people most likely to buy from you"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l02-target-audience-q4-l0",
+              "rightId": "mkt-l02-target-audience-q4-r2"
+            },
+            {
+              "leftId": "mkt-l02-target-audience-q4-l1",
+              "rightId": "mkt-l02-target-audience-q4-r1"
+            },
+            {
+              "leftId": "mkt-l02-target-audience-q4-l2",
+              "rightId": "mkt-l02-target-audience-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l02-target-audience-q5",
@@ -509,7 +608,7 @@
           "lessonId": "mkt-l03-customer-needs",
           "topicId": "t-marketing",
           "learningObjective": "Separate features from needs.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which pair correctly separates a feature from a need?",
           "explanation": "Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense.",
@@ -532,7 +631,14 @@
               "text": "Feature: happiness; Need: cotton stitching"
             }
           ],
-          "correctAnswerId": "mkt-l03-customer-needs-q3-a2"
+          "correctAnswerId": "mkt-l03-customer-needs-q3-a2",
+          "scenario": "Which pair correctly separates a feature from a need? Take a moment and commit to the choice that best answers it — this is the Understanding Customer Needs lesson.",
+          "consequences": {
+            "mkt-l03-customer-needs-q3-a0": "Choosing \"Feature: saving money; Need: waterproof fabric\" sends you the wrong way. Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense.",
+            "mkt-l03-customer-needs-q3-a1": "Choosing \"Feature: convenience; Need: a zipper\" sends you the wrong way. Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense.",
+            "mkt-l03-customer-needs-q3-a2": "Right on — Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense.",
+            "mkt-l03-customer-needs-q3-a3": "Choosing \"Feature: happiness; Need: cotton stitching\" sends you the wrong way. Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense."
+          }
         },
         {
           "id": "mkt-l03-customer-needs-q4",
@@ -541,9 +647,9 @@
           "lessonId": "mkt-l03-customer-needs",
           "topicId": "t-marketing",
           "learningObjective": "Correct the features-first misconception.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which belief is a common mistake about customer needs?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Customers buy outcomes, not features for their own sake. Watching behavior and asking about difficulties are the correct discovery habits.",
           "xp": 10,
           "answers": [
@@ -564,7 +670,49 @@
               "text": "Looking for the outcome behind the purchase"
             }
           ],
-          "correctAnswerId": "mkt-l03-customer-needs-q4-a0"
+          "correctAnswerId": "mkt-l03-customer-needs-q4-a0",
+          "left": [
+            {
+              "id": "mkt-l03-customer-needs-q4-l0",
+              "text": "A student buys a bag mainly because of its thick strap. What is the need behind the purchase?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-l1",
+              "text": "You sell lunch boxes to office workers. Which question best uncovers their real need?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-l2",
+              "text": "Which pair correctly separates a feature from a need?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l03-customer-needs-q4-r2",
+              "text": "Feature: waterproof fabric; Need: keeping schoolwork dry on rainy commutes"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-r1",
+              "text": "What makes packing lunch difficult for you on busy mornings?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-r0",
+              "text": "Carrying heavy books comfortably every day"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l03-customer-needs-q4-l0",
+              "rightId": "mkt-l03-customer-needs-q4-r2"
+            },
+            {
+              "leftId": "mkt-l03-customer-needs-q4-l1",
+              "rightId": "mkt-l03-customer-needs-q4-r1"
+            },
+            {
+              "leftId": "mkt-l03-customer-needs-q4-l2",
+              "rightId": "mkt-l03-customer-needs-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l03-customer-needs-q5",
@@ -684,7 +832,7 @@
           "lessonId": "mkt-l04-brand-identity-positioning",
           "topicId": "t-marketing",
           "learningObjective": "Separate identity from positioning.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which pair correctly separates brand identity from positioning?",
           "explanation": "Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different.",
@@ -707,7 +855,14 @@
               "text": "They are two names for exactly the same thing"
             }
           ],
-          "correctAnswerId": "mkt-l04-brand-identity-positioning-q3-a1"
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q3-a1",
+          "scenario": "Which pair correctly separates brand identity from positioning? Take a moment and commit to the choice that best answers it — this is the Brand Identity and Positioning lesson.",
+          "consequences": {
+            "mkt-l04-brand-identity-positioning-q3-a0": "Choosing \"Identity: being the cheapest in town; Positioning: your color palette\" sends you the wrong way. Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different.",
+            "mkt-l04-brand-identity-positioning-q3-a1": "Right on — Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different.",
+            "mkt-l04-brand-identity-positioning-q3-a2": "Choosing \"Identity: your daily sales; Positioning: your supplier list\" sends you the wrong way. Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different.",
+            "mkt-l04-brand-identity-positioning-q3-a3": "Choosing \"They are two names for exactly the same thing\" sends you the wrong way. Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different."
+          }
         },
         {
           "id": "mkt-l04-brand-identity-positioning-q4",
@@ -716,9 +871,9 @@
           "lessonId": "mkt-l04-brand-identity-positioning",
           "topicId": "t-marketing",
           "learningObjective": "Avoid inconsistency that confuses customers.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which habit causes customers to become confused about a brand?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Switching style and message weekly erases recognition and trust. Consistency across signs, posts, packaging and replies is what builds a brand.",
           "xp": 12,
           "answers": [
@@ -739,7 +894,49 @@
               "text": "Switching your style and message every week to chase trends"
             }
           ],
-          "correctAnswerId": "mkt-l04-brand-identity-positioning-q4-a3"
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q4-a3",
+          "left": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-l0",
+              "text": "What is brand positioning?"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-l1",
+              "text": "You want your milk tea stand to be the affordable quick treat for students. Which choice fits…"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-l2",
+              "text": "Which pair correctly separates brand identity from positioning?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-r2",
+              "text": "Identity: your colors, tone and style; Positioning: your place in the customer's mind"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-r1",
+              "text": "Bright simple cups, fast counter service and student-friendly prices"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-r0",
+              "text": "The specific spot your business occupies in customers' minds compared with alternatives"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l04-brand-identity-positioning-q4-l0",
+              "rightId": "mkt-l04-brand-identity-positioning-q4-r2"
+            },
+            {
+              "leftId": "mkt-l04-brand-identity-positioning-q4-l1",
+              "rightId": "mkt-l04-brand-identity-positioning-q4-r1"
+            },
+            {
+              "leftId": "mkt-l04-brand-identity-positioning-q4-l2",
+              "rightId": "mkt-l04-brand-identity-positioning-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l04-brand-identity-positioning-q5",
@@ -894,7 +1091,7 @@
           "lessonId": "mkt-l05-customer-journey",
           "topicId": "t-marketing",
           "learningObjective": "Diagnose which journey stage needs attention.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which journey stage needs the most attention?",
           "explanation": "Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage.",
@@ -917,7 +1114,14 @@
               "text": "Purchase: make checkout slower and more formal"
             }
           ],
-          "correctAnswerId": "mkt-l05-customer-journey-q3-a0"
+          "correctAnswerId": "mkt-l05-customer-journey-q3-a0",
+          "scenario": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which journey stage needs the most attention? Take a moment and commit to the choice that best answers it — this is the The Customer Journey lesson.",
+          "consequences": {
+            "mkt-l05-customer-journey-q3-a0": "Right on — Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage.",
+            "mkt-l05-customer-journey-q3-a1": "Choosing \"Awareness: add ten more hashtags to every post\" sends you the wrong way. Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage.",
+            "mkt-l05-customer-journey-q3-a2": "Choosing \"Consideration: hide the prices to create mystery\" sends you the wrong way. Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage.",
+            "mkt-l05-customer-journey-q3-a3": "Choosing \"Purchase: make checkout slower and more formal\" sends you the wrong way. Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage."
+          }
         },
         {
           "id": "mkt-l05-customer-journey-q4",
@@ -926,9 +1130,9 @@
           "lessonId": "mkt-l05-customer-journey",
           "topicId": "t-marketing",
           "learningObjective": "Correct the misconception that marketing ends at purchase.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which belief is a common mistake about the customer journey?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The after stage decides whether buyers return, so work continues after purchase. Different stages and trust signals are correct ideas, not mistakes.",
           "xp": 10,
           "answers": [
@@ -949,7 +1153,49 @@
               "text": "Awareness is about making a clear first impression"
             }
           ],
-          "correctAnswerId": "mkt-l05-customer-journey-q4-a1"
+          "correctAnswerId": "mkt-l05-customer-journey-q4-a1",
+          "left": [
+            {
+              "id": "mkt-l05-customer-journey-q4-l0",
+              "text": "Which list shows a simple customer journey in the correct order?"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-l1",
+              "text": "Someone asks on your plant shop's page: does this plant survive indoors with little sunlight?…"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-l2",
+              "text": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which…"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l05-customer-journey-q4-r2",
+              "text": "The after stage: follow up, thank buyers and give a reason to come back"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-r1",
+              "text": "Consideration; answer honestly and quickly with photos and care details"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-r0",
+              "text": "Awareness, consideration, purchase, and the after stage"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l05-customer-journey-q4-l0",
+              "rightId": "mkt-l05-customer-journey-q4-r2"
+            },
+            {
+              "leftId": "mkt-l05-customer-journey-q4-l1",
+              "rightId": "mkt-l05-customer-journey-q4-r1"
+            },
+            {
+              "leftId": "mkt-l05-customer-journey-q4-l2",
+              "rightId": "mkt-l05-customer-journey-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l05-customer-journey-q5",
@@ -1069,7 +1315,7 @@
           "lessonId": "mkt-l06-marketing-mix-4ps",
           "topicId": "t-marketing",
           "learningObjective": "Distinguish promotion from place.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which choice is about promotion rather than place?",
           "explanation": "Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place.",
@@ -1092,7 +1338,14 @@
               "text": "Posting today's menu in class group chats"
             }
           ],
-          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q3-a3"
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q3-a3",
+          "scenario": "Which choice is about promotion rather than place? Take a moment and commit to the choice that best answers it — this is the The Marketing Mix: The 4Ps lesson.",
+          "consequences": {
+            "mkt-l06-marketing-mix-4ps-q3-a0": "Choosing \"Opening a second stall near the terminal\" sends you the wrong way. Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place.",
+            "mkt-l06-marketing-mix-4ps-q3-a1": "Choosing \"Selling through a classmate's canteen shelf\" sends you the wrong way. Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place.",
+            "mkt-l06-marketing-mix-4ps-q3-a2": "Choosing \"Delivering to dorm gates at lunch hour\" sends you the wrong way. Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place.",
+            "mkt-l06-marketing-mix-4ps-q3-a3": "Right on — Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place."
+          }
         },
         {
           "id": "mkt-l06-marketing-mix-4ps-q4",
@@ -1101,9 +1354,9 @@
           "lessonId": "mkt-l06-marketing-mix-4ps",
           "topicId": "t-marketing",
           "learningObjective": "Correct the one-P-at-a-time misconception.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which belief is a common mistake about the marketing mix?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The Ps interact, so perfecting one alone fails: a premium price clashes with a humble cart. The other statements are correct parts of the mix.",
           "xp": 12,
           "answers": [
@@ -1124,7 +1377,49 @@
               "text": "Place includes where and when customers can buy"
             }
           ],
-          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q4-a2"
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q4-a2",
+          "left": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-l0",
+              "text": "What are the 4Ps of the marketing mix?"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-l1",
+              "text": "You sell cold drinks from a cart. Sales are slow because your cart sits two streets away from…"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-l2",
+              "text": "Which choice is about promotion rather than place?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-r2",
+              "text": "Posting today's menu in class group chats"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-r1",
+              "text": "Place: move the cart closer to student foot traffic"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-r0",
+              "text": "Product, price, place, promotion"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l06-marketing-mix-4ps-q4-l0",
+              "rightId": "mkt-l06-marketing-mix-4ps-q4-r2"
+            },
+            {
+              "leftId": "mkt-l06-marketing-mix-4ps-q4-l1",
+              "rightId": "mkt-l06-marketing-mix-4ps-q4-r1"
+            },
+            {
+              "leftId": "mkt-l06-marketing-mix-4ps-q4-l2",
+              "rightId": "mkt-l06-marketing-mix-4ps-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l06-marketing-mix-4ps-q5",
@@ -1244,7 +1539,7 @@
           "lessonId": "mkt-l07-content-social-media",
           "topicId": "t-marketing",
           "learningObjective": "Contrast value posts with hard-sell posts.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "How is a useful tip post different from a hard-sell advertisement post?",
           "explanation": "A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length.",
@@ -1267,7 +1562,14 @@
               "text": "There is no difference; both are identical"
             }
           ],
-          "correctAnswerId": "mkt-l07-content-social-media-q3-a1"
+          "correctAnswerId": "mkt-l07-content-social-media-q3-a1",
+          "scenario": "How is a useful tip post different from a hard-sell advertisement post? Take a moment and commit to the choice that best answers it — this is the Content and Social Media Marketing lesson.",
+          "consequences": {
+            "mkt-l07-content-social-media-q3-a0": "Choosing \"Tip posts always cost more money to make\" sends you the wrong way. A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length.",
+            "mkt-l07-content-social-media-q3-a1": "Right on — A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length.",
+            "mkt-l07-content-social-media-q3-a2": "Choosing \"Advertisements are always longer than tips\" sends you the wrong way. A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length.",
+            "mkt-l07-content-social-media-q3-a3": "Choosing \"There is no difference; both are identical\" sends you the wrong way. A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length."
+          }
         },
         {
           "id": "mkt-l07-content-social-media-q4",
@@ -1276,9 +1578,9 @@
           "lessonId": "mkt-l07-content-social-media",
           "topicId": "t-marketing",
           "learningObjective": "Correct the burst-posting misconception.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which belief is a common mistake about social content?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Twenty posts in one day followed by silence helps nobody; steady consistency wins. The other statements are the lesson's actual advice.",
           "xp": 10,
           "answers": [
@@ -1299,7 +1601,49 @@
               "text": "Behind-the-scenes posts can interest an audience"
             }
           ],
-          "correctAnswerId": "mkt-l07-content-social-media-q4-a0"
+          "correctAnswerId": "mkt-l07-content-social-media-q4-a0",
+          "left": [
+            {
+              "id": "mkt-l07-content-social-media-q4-l0",
+              "text": "What is content marketing on social media?"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-l1",
+              "text": "You run a tutoring service and must post something today. Which post best passes the value test?"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-l2",
+              "text": "How is a useful tip post different from a hard-sell advertisement post?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l07-content-social-media-q4-r2",
+              "text": "Tip posts give value first and build trust, while hard-sell ads push a purchase immediately"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-r1",
+              "text": "One short tip: how to check a division answer in five seconds"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-r0",
+              "text": "Posting material your audience values so they find and trust you"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l07-content-social-media-q4-l0",
+              "rightId": "mkt-l07-content-social-media-q4-r2"
+            },
+            {
+              "leftId": "mkt-l07-content-social-media-q4-l1",
+              "rightId": "mkt-l07-content-social-media-q4-r1"
+            },
+            {
+              "leftId": "mkt-l07-content-social-media-q4-l2",
+              "rightId": "mkt-l07-content-social-media-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l07-content-social-media-q5",
@@ -1419,7 +1763,7 @@
           "lessonId": "mkt-l08-simple-campaign",
           "topicId": "t-marketing",
           "learningObjective": "Match channels to the campaign audience.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Your campaign audience is dorm students and your message is buy one, get one before nine in the morning. Which channel choice fits?",
           "explanation": "Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them.",
@@ -1442,7 +1786,14 @@
               "text": "Billboards spread across the whole province"
             }
           ],
-          "correctAnswerId": "mkt-l08-simple-campaign-q3-a2"
+          "correctAnswerId": "mkt-l08-simple-campaign-q3-a2",
+          "scenario": "Your campaign audience is dorm students and your message is buy one, get one before nine in the morning. Which channel choice fits? Take a moment and commit to the choice that best answers it — this is the Planning a Simple Marketing Campaign lesson.",
+          "consequences": {
+            "mkt-l08-simple-campaign-q3-a0": "Choosing \"Radio jingles broadcast during office hours\" sends you the wrong way. Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them.",
+            "mkt-l08-simple-campaign-q3-a1": "Choosing \"Posters inside a distant shopping mall\" sends you the wrong way. Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them.",
+            "mkt-l08-simple-campaign-q3-a2": "Right on — Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them.",
+            "mkt-l08-simple-campaign-q3-a3": "Choosing \"Billboards spread across the whole province\" sends you the wrong way. Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them."
+          }
         },
         {
           "id": "mkt-l08-simple-campaign-q4",
@@ -1451,9 +1802,9 @@
           "lessonId": "mkt-l08-simple-campaign",
           "topicId": "t-marketing",
           "learningObjective": "Recognize why unmeasured campaigns teach nothing.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which mistake makes it impossible to judge a campaign afterwards?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Without recorded numbers there is nothing to compare against, so success stays a guess. Goals, channels and deadlines all support measurement.",
           "xp": 12,
           "answers": [
@@ -1474,7 +1825,49 @@
               "text": "Running the promo without recording any numbers to compare against"
             }
           ],
-          "correctAnswerId": "mkt-l08-simple-campaign-q4-a3"
+          "correctAnswerId": "mkt-l08-simple-campaign-q4-a3",
+          "left": [
+            {
+              "id": "mkt-l08-simple-campaign-q4-l0",
+              "text": "What makes a marketing campaign different from everyday posting?"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-l1",
+              "text": "Your food stall plans a weekend promo. Which goal follows the lesson best?"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-l2",
+              "text": "Your campaign audience is dorm students and your message is buy one, get one before nine in…"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l08-simple-campaign-q4-r2",
+              "text": "Dorm group chats and handouts at the campus gate"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-r1",
+              "text": "Get fifty new orders this weekend from nearby dorm students"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-r0",
+              "text": "It has a specific goal, audience, message, channels, timeframe and one number to measure"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l08-simple-campaign-q4-l0",
+              "rightId": "mkt-l08-simple-campaign-q4-r2"
+            },
+            {
+              "leftId": "mkt-l08-simple-campaign-q4-l1",
+              "rightId": "mkt-l08-simple-campaign-q4-r1"
+            },
+            {
+              "leftId": "mkt-l08-simple-campaign-q4-l2",
+              "rightId": "mkt-l08-simple-campaign-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l08-simple-campaign-q5",
@@ -1636,7 +2029,7 @@
           "lessonId": "mkt-l09-measuring-results",
           "topicId": "t-marketing",
           "learningObjective": "Compare results against a baseline.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "You want to know whether this week's campaign worked. What is the most direct comparison?",
           "explanation": "Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines.",
@@ -1659,7 +2052,14 @@
               "text": "Ask friends whether the campaign felt good"
             }
           ],
-          "correctAnswerId": "mkt-l09-measuring-results-q3-a1"
+          "correctAnswerId": "mkt-l09-measuring-results-q3-a1",
+          "scenario": "You want to know whether this week's campaign worked. What is the most direct comparison? Take a moment and commit to the choice that best answers it — this is the Measuring Marketing Results lesson.",
+          "consequences": {
+            "mkt-l09-measuring-results-q3-a0": "Choosing \"Compare your follower count with a celebrity's\" sends you the wrong way. Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines.",
+            "mkt-l09-measuring-results-q3-a1": "Right on — Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines.",
+            "mkt-l09-measuring-results-q3-a2": "Choosing \"Count the total likes the page has ever received\" sends you the wrong way. Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines.",
+            "mkt-l09-measuring-results-q3-a3": "Choosing \"Ask friends whether the campaign felt good\" sends you the wrong way. Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines."
+          }
         },
         {
           "id": "mkt-l09-measuring-results-q4",
@@ -1668,9 +2068,9 @@
           "lessonId": "mkt-l09-measuring-results",
           "topicId": "t-marketing",
           "learningObjective": "Recognize vanity metrics.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which behavior is known as chasing vanity numbers?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Celebrating reach while ignoring sales is vanity, because reach does not pay rent. Tracking orders, comparisons and records are the healthy habits.",
           "xp": 10,
           "answers": [
@@ -1691,7 +2091,49 @@
               "text": "Celebrating huge reach while ignoring that it produced no sales"
             }
           ],
-          "correctAnswerId": "mkt-l09-measuring-results-q4-a3"
+          "correctAnswerId": "mkt-l09-measuring-results-q4-a3",
+          "left": [
+            {
+              "id": "mkt-l09-measuring-results-q4-l0",
+              "text": "Which numbers matter most when judging marketing results?"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-l1",
+              "text": "Post A reached two thousand people and brought five orders. Post B reached three hundred…"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-l2",
+              "text": "You want to know whether this week's campaign worked. What is the most direct comparison?"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l09-measuring-results-q4-r2",
+              "text": "Compare this week's orders with a normal week before the campaign"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-r1",
+              "text": "Post B performed far better for sales; study what it did differently"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-r0",
+              "text": "Inquiries, orders, sales, and what each result cost you"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l09-measuring-results-q4-l0",
+              "rightId": "mkt-l09-measuring-results-q4-r2"
+            },
+            {
+              "leftId": "mkt-l09-measuring-results-q4-l1",
+              "rightId": "mkt-l09-measuring-results-q4-r1"
+            },
+            {
+              "leftId": "mkt-l09-measuring-results-q4-l2",
+              "rightId": "mkt-l09-measuring-results-q4-r0"
+            }
+          ]
         },
         {
           "id": "mkt-l09-measuring-results-q5",

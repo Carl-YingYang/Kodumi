@@ -4,6 +4,7 @@
   "language": "ai",
   "description": "Meet AI from the inside out: learn what it is, how models learn from data, and how to judge AI answers with care - Kodumi style.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -192,7 +193,7 @@
           "lessonId": "l01-what-is-ai",
           "topicId": "t-ai-concepts",
           "learningObjective": "Explain what AI is and what it is not.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which task fits AI best?",
           "explanation": "Recognizing what a picture shows is fuzzy and hard to write as exact rules, so it is a classic AI task. Adding numbers, saving files and printing text are simple fixed steps ordinary software handles.",
@@ -215,7 +216,14 @@
               "text": "Saving a file to a folder"
             }
           ],
-          "correctAnswerId": "l01-what-is-ai-q3-a3"
+          "correctAnswerId": "l01-what-is-ai-q3-a3",
+          "scenario": "Which task fits AI best? Take a moment and commit to the choice that best answers it — this is the What AI is (and isn't) lesson.",
+          "consequences": {
+            "l01-what-is-ai-q3-a0": "Choosing \"Printing your name on screen\" sends you the wrong way. Recognizing what a picture shows is fuzzy and hard to write as exact rules, so it is a classic AI task. Adding numbers, saving files and printing text are simple fixed steps ordinary software handles.",
+            "l01-what-is-ai-q3-a1": "Choosing \"Deciding whether a photo shows a dog or a cat\" sends you the wrong way. Recognizing what a picture shows is fuzzy and hard to write as exact rules, so it is a classic AI task. Adding numbers, saving files and printing text are simple fixed steps ordinary software handles.",
+            "l01-what-is-ai-q3-a2": "Choosing \"Adding 2 + 2 with a fixed formula\" sends you the wrong way. Recognizing what a picture shows is fuzzy and hard to write as exact rules, so it is a classic AI task. Adding numbers, saving files and printing text are simple fixed steps ordinary software handles.",
+            "l01-what-is-ai-q3-a3": "Right on — Recognizing what a picture shows is fuzzy and hard to write as exact rules, so it is a classic AI task. Adding numbers, saving files and printing text are simple fixed steps ordinary software handles."
+          }
         },
         {
           "id": "l01-what-is-ai-q4",
@@ -224,9 +232,9 @@
           "lessonId": "l01-what-is-ai",
           "topicId": "t-ai-concepts",
           "learningObjective": "Explain what AI is and what it is not.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The rule checks if word equals \"hi\". It does, so the program prints Hello! This is fixed rule-following, not learned behavior - a good reminder that lots of software is still plain rules.",
           "xp": 10,
           "answers": [
@@ -248,7 +256,49 @@
             }
           ],
           "correctAnswerId": "l01-what-is-ai-q4-a0",
-          "code": "word = \"hi\"\nif word == \"hi\":\n    print(\"Hello!\")"
+          "code": "word = \"hi\"\nif word == \"hi\":\n    print(\"Hello!\")",
+          "left": [
+            {
+              "id": "l01-what-is-ai-q4-l0",
+              "text": "What is artificial intelligence?"
+            },
+            {
+              "id": "l01-what-is-ai-q4-l1",
+              "text": "What is the usual difference between ordinary software and AI software?"
+            },
+            {
+              "id": "l01-what-is-ai-q4-l2",
+              "text": "Which task fits AI best?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-what-is-ai-q4-r2",
+              "text": "Saving a file to a folder"
+            },
+            {
+              "id": "l01-what-is-ai-q4-r1",
+              "text": "Ordinary software follows fixed rules; AI can learn behavior from examples"
+            },
+            {
+              "id": "l01-what-is-ai-q4-r0",
+              "text": "A faster kind of computer chip"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-what-is-ai-q4-l0",
+              "rightId": "l01-what-is-ai-q4-r2"
+            },
+            {
+              "leftId": "l01-what-is-ai-q4-l1",
+              "rightId": "l01-what-is-ai-q4-r1"
+            },
+            {
+              "leftId": "l01-what-is-ai-q4-l2",
+              "rightId": "l01-what-is-ai-q4-r0"
+            }
+          ]
         },
         {
           "id": "l01-what-is-ai-q5",
@@ -450,6 +500,144 @@
             }
           ],
           "correctAnswerId": "l01-what-is-ai-q7-a3"
+        },
+        {
+          "id": "l01-what-is-ai-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l01-what-is-ai",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what AI is and what it is not.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "AI is software: instructions that run on a normal computer. What makes it special is that it handles tasks like recognizing pictures or answering questions, which we used to think needed human thinking.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-what-is-ai-q1-a0",
+              "text": "A robot with feelings and opinions"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a1",
+              "text": "A faster kind of computer chip"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a2",
+              "text": "The internet with extra steps"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a3",
+              "text": "A program that can do tasks that normally need human thinking"
+            }
+          ],
+          "correctAnswerId": "l01-what-is-ai-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l01-what-is-ai-q1-it0",
+              "text": "A faster kind of computer chip",
+              "bucketId": "works"
+            },
+            {
+              "id": "l01-what-is-ai-q1-it1",
+              "text": "Ordinary software follows fixed rules; AI can learn behavior from examples",
+              "bucketId": "works"
+            },
+            {
+              "id": "l01-what-is-ai-q1-ia0",
+              "text": "A robot with feelings and opinions",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l01-what-is-ai-q1-ia1",
+              "text": "AI is always made of robots",
+              "bucketId": "trouble"
+            }
+          ]
+        },
+        {
+          "id": "l01-what-is-ai-i2",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l01-what-is-ai",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what AI is and what it is not.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
+          "explanation": "AI is software: instructions that run on a normal computer. What makes it special is that it handles tasks like recognizing pictures or answering questions, which we used to think needed human thinking.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-what-is-ai-q1-a0",
+              "text": "A robot with feelings and opinions"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a1",
+              "text": "A faster kind of computer chip"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a2",
+              "text": "The internet with extra steps"
+            },
+            {
+              "id": "l01-what-is-ai-q1-a3",
+              "text": "A program that can do tasks that normally need human thinking"
+            }
+          ],
+          "correctAnswerId": "l01-what-is-ai-q1-a1",
+          "left": [
+            {
+              "id": "l01-what-is-ai-q1-l0",
+              "text": "What is the usual difference between ordinary software and AI software?"
+            },
+            {
+              "id": "l01-what-is-ai-q1-l1",
+              "text": "Which task fits AI best?"
+            },
+            {
+              "id": "l01-what-is-ai-q1-l2",
+              "text": "What does this program print?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-what-is-ai-q1-r2",
+              "text": "Hello!"
+            },
+            {
+              "id": "l01-what-is-ai-q1-r1",
+              "text": "Saving a file to a folder"
+            },
+            {
+              "id": "l01-what-is-ai-q1-r0",
+              "text": "Ordinary software follows fixed rules; AI can learn behavior from examples"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-what-is-ai-q1-l0",
+              "rightId": "l01-what-is-ai-q1-r2"
+            },
+            {
+              "leftId": "l01-what-is-ai-q1-l1",
+              "rightId": "l01-what-is-ai-q1-r1"
+            },
+            {
+              "leftId": "l01-what-is-ai-q1-l2",
+              "rightId": "l01-what-is-ai-q1-r0"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -538,7 +726,7 @@
           "lessonId": "l02-ai-vs-ml",
           "topicId": "t-ai-concepts",
           "learningObjective": "Tell AI, machine learning and deep learning apart.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do we call deep learning 'deep'?",
           "explanation": "Deep learning uses neural networks with many stacked layers. Each layer builds a slightly richer understanding of the data, so the word deep describes the layers, not the mood.",
@@ -561,7 +749,14 @@
               "text": "It runs on underwater servers"
             }
           ],
-          "correctAnswerId": "l02-ai-vs-ml-q3-a3"
+          "correctAnswerId": "l02-ai-vs-ml-q3-a3",
+          "scenario": "Why do we call deep learning 'deep'? Take a moment and commit to the choice that best answers it — this is the AI vs ML vs Deep Learning lesson.",
+          "consequences": {
+            "l02-ai-vs-ml-q3-a0": "Choosing \"It understands deep philosophy\" sends you the wrong way. Deep learning uses neural networks with many stacked layers. Each layer builds a slightly richer understanding of the data, so the word deep describes the layers, not the mood.",
+            "l02-ai-vs-ml-q3-a1": "Choosing \"Its networks stack many layers\" sends you the wrong way. Deep learning uses neural networks with many stacked layers. Each layer builds a slightly richer understanding of the data, so the word deep describes the layers, not the mood.",
+            "l02-ai-vs-ml-q3-a2": "Choosing \"It needs very deep thoughts\" sends you the wrong way. Deep learning uses neural networks with many stacked layers. Each layer builds a slightly richer understanding of the data, so the word deep describes the layers, not the mood.",
+            "l02-ai-vs-ml-q3-a3": "Right on — Deep learning uses neural networks with many stacked layers. Each layer builds a slightly richer understanding of the data, so the word deep describes the layers, not the mood."
+          }
         },
         {
           "id": "l02-ai-vs-ml-q4",
@@ -570,9 +765,9 @@
           "lessonId": "l02-ai-vs-ml",
           "topicId": "t-ai-concepts",
           "learningObjective": "Tell AI, machine learning and deep learning apart.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A spam filter learns from thousands of emails labeled spam or not spam. What is this?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Learning from labeled examples to find the pattern is exactly what machine learning means. It is the standard way modern spam filters are built.",
           "xp": 10,
           "answers": [
@@ -593,7 +788,49 @@
               "text": "Ordinary file storage"
             }
           ],
-          "correctAnswerId": "l02-ai-vs-ml-q4-a0"
+          "correctAnswerId": "l02-ai-vs-ml-q4-a0",
+          "left": [
+            {
+              "id": "l02-ai-vs-ml-q4-l0",
+              "text": "Which sentence is correct?"
+            },
+            {
+              "id": "l02-ai-vs-ml-q4-l1",
+              "text": "What makes machine learning different from classic programming?"
+            },
+            {
+              "id": "l02-ai-vs-ml-q4-l2",
+              "text": "Why do we call deep learning 'deep'?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-ai-vs-ml-q4-r2",
+              "text": "It runs on underwater servers"
+            },
+            {
+              "id": "l02-ai-vs-ml-q4-r1",
+              "text": "You provide examples and the computer works out the rules"
+            },
+            {
+              "id": "l02-ai-vs-ml-q4-r0",
+              "text": "AI and machine learning are the exact same thing"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-ai-vs-ml-q4-l0",
+              "rightId": "l02-ai-vs-ml-q4-r2"
+            },
+            {
+              "leftId": "l02-ai-vs-ml-q4-l1",
+              "rightId": "l02-ai-vs-ml-q4-r1"
+            },
+            {
+              "leftId": "l02-ai-vs-ml-q4-l2",
+              "rightId": "l02-ai-vs-ml-q4-r0"
+            }
+          ]
         },
         {
           "id": "l02-ai-vs-ml-q5",
@@ -778,6 +1015,144 @@
             }
           ],
           "correctAnswerId": "l02-ai-vs-ml-q8-a0"
+        },
+        {
+          "id": "l02-ai-vs-ml-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l02-ai-vs-ml",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI, machine learning and deep learning apart.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Deep learning is a subfield of machine learning, and machine learning is one approach inside AI. The three ideas nest like boxes, from small to big.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-ai-vs-ml-q1-a0",
+              "text": "Machine learning is one kind of deep learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a1",
+              "text": "AI and machine learning are the exact same thing"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a2",
+              "text": "Deep learning replaced machine learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a3",
+              "text": "Deep learning is one kind of machine learning"
+            }
+          ],
+          "correctAnswerId": "l02-ai-vs-ml-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l02-ai-vs-ml-q1-it0",
+              "text": "AI and machine learning are the exact same thing",
+              "bucketId": "works"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-it1",
+              "text": "You provide examples and the computer works out the rules",
+              "bucketId": "works"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-ia0",
+              "text": "Machine learning is one kind of deep learning",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-ia1",
+              "text": "It only works with pictures",
+              "bucketId": "trouble"
+            }
+          ]
+        },
+        {
+          "id": "l02-ai-vs-ml-i2",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l02-ai-vs-ml",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI, machine learning and deep learning apart.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
+          "explanation": "Deep learning is a subfield of machine learning, and machine learning is one approach inside AI. The three ideas nest like boxes, from small to big.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-ai-vs-ml-q1-a0",
+              "text": "Machine learning is one kind of deep learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a1",
+              "text": "AI and machine learning are the exact same thing"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a2",
+              "text": "Deep learning replaced machine learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-a3",
+              "text": "Deep learning is one kind of machine learning"
+            }
+          ],
+          "correctAnswerId": "l02-ai-vs-ml-q1-a1",
+          "left": [
+            {
+              "id": "l02-ai-vs-ml-q1-l0",
+              "text": "What makes machine learning different from classic programming?"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-l1",
+              "text": "Why do we call deep learning 'deep'?"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-l2",
+              "text": "A spam filter learns from thousands of emails labeled spam or not spam. What is this?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-ai-vs-ml-q1-r2",
+              "text": "Machine learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-r1",
+              "text": "It runs on underwater servers"
+            },
+            {
+              "id": "l02-ai-vs-ml-q1-r0",
+              "text": "You provide examples and the computer works out the rules"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-ai-vs-ml-q1-l0",
+              "rightId": "l02-ai-vs-ml-q1-r2"
+            },
+            {
+              "leftId": "l02-ai-vs-ml-q1-l1",
+              "rightId": "l02-ai-vs-ml-q1-r1"
+            },
+            {
+              "leftId": "l02-ai-vs-ml-q1-l2",
+              "rightId": "l02-ai-vs-ml-q1-r0"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -867,7 +1242,7 @@
           "lessonId": "l03-learning-from-data",
           "topicId": "t-ai-learning",
           "learningObjective": "Describe how machines learn from data.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do we show the model many examples instead of one?",
           "explanation": "A pattern must hold for all kinds of inputs, not just one. Many varied examples help the model find what stays the same across them.",
@@ -890,7 +1265,14 @@
               "text": "Models can only count to one"
             }
           ],
-          "correctAnswerId": "l03-learning-from-data-q3-a3"
+          "correctAnswerId": "l03-learning-from-data-q3-a3",
+          "scenario": "Why do we show the model many examples instead of one? Take a moment and commit to the choice that best answers it — this is the How machines learn from data lesson.",
+          "consequences": {
+            "l03-learning-from-data-q3-a0": "Choosing \"Examples are only used for decoration\" sends you the wrong way. A pattern must hold for all kinds of inputs, not just one. Many varied examples help the model find what stays the same across them.",
+            "l03-learning-from-data-q3-a1": "Choosing \"One example is not enough to find a reliable pattern\" sends you the wrong way. A pattern must hold for all kinds of inputs, not just one. Many varied examples help the model find what stays the same across them.",
+            "l03-learning-from-data-q3-a2": "Choosing \"Each example makes the program slower forever\" sends you the wrong way. A pattern must hold for all kinds of inputs, not just one. Many varied examples help the model find what stays the same across them.",
+            "l03-learning-from-data-q3-a3": "Right on — A pattern must hold for all kinds of inputs, not just one. Many varied examples help the model find what stays the same across them."
+          }
         },
         {
           "id": "l03-learning-from-data-q4",
@@ -899,9 +1281,9 @@
           "lessonId": "l03-learning-from-data",
           "topicId": "t-ai-learning",
           "learningObjective": "Describe how machines learn from data.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "error starts at 9. The loop runs twice and subtracts 4 each time, so 9 - 4 - 4 = 1. Like this loop, training keeps shrinking the error step by step.",
           "xp": 10,
           "answers": [
@@ -923,7 +1305,49 @@
             }
           ],
           "correctAnswerId": "l03-learning-from-data-q4-a0",
-          "code": "error = 9\nfor step in range(2):\n    error = error - 4\nprint(error)"
+          "code": "error = 9\nfor step in range(2):\n    error = error - 4\nprint(error)",
+          "left": [
+            {
+              "id": "l03-learning-from-data-q4-l0",
+              "text": "In machine learning, what plays the role of the teacher?"
+            },
+            {
+              "id": "l03-learning-from-data-q4-l1",
+              "text": "What does the program do with its wrong guesses while learning?"
+            },
+            {
+              "id": "l03-learning-from-data-q4-l2",
+              "text": "Why do we show the model many examples instead of one?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-learning-from-data-q4-r2",
+              "text": "Models can only count to one"
+            },
+            {
+              "id": "l03-learning-from-data-q4-r1",
+              "text": "It adjusts itself to be a little less wrong"
+            },
+            {
+              "id": "l03-learning-from-data-q4-r0",
+              "text": "The user clicking buttons"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-learning-from-data-q4-l0",
+              "rightId": "l03-learning-from-data-q4-r2"
+            },
+            {
+              "leftId": "l03-learning-from-data-q4-l1",
+              "rightId": "l03-learning-from-data-q4-r1"
+            },
+            {
+              "leftId": "l03-learning-from-data-q4-l2",
+              "rightId": "l03-learning-from-data-q4-r0"
+            }
+          ]
         },
         {
           "id": "l03-learning-from-data-q5",
@@ -1084,6 +1508,70 @@
             }
           ],
           "correctAnswerId": "l03-learning-from-data-q7-a3"
+        },
+        {
+          "id": "l03-learning-from-data-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe how machines learn from data.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "The program learns by studying many examples and checking itself against the right answers in them. Better examples make better lessons, just like a good teacher.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-learning-from-data-q1-a0",
+              "text": "The electricity powering the chip"
+            },
+            {
+              "id": "l03-learning-from-data-q1-a1",
+              "text": "The user clicking buttons"
+            },
+            {
+              "id": "l03-learning-from-data-q1-a2",
+              "text": "The screen resolution"
+            },
+            {
+              "id": "l03-learning-from-data-q1-a3",
+              "text": "The examples in the data"
+            }
+          ],
+          "correctAnswerId": "l03-learning-from-data-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l03-learning-from-data-q1-it0",
+              "text": "The user clicking buttons",
+              "bucketId": "works"
+            },
+            {
+              "id": "l03-learning-from-data-q1-it1",
+              "text": "It adjusts itself to be a little less wrong",
+              "bucketId": "works"
+            },
+            {
+              "id": "l03-learning-from-data-q1-ia0",
+              "text": "The electricity powering the chip",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l03-learning-from-data-q1-ia1",
+              "text": "It stops and waits for a human",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -1172,7 +1660,7 @@
           "lessonId": "l04-training-vs-using",
           "topicId": "t-ai-learning",
           "learningObjective": "Separate the training phase from the using phase.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do we train before using, instead of learning while answering?",
           "explanation": "By doing the slow study work up front, using the model is quick: one input goes in, one prediction comes out. That split is what makes AI practical.",
@@ -1195,7 +1683,14 @@
               "text": "Training needs no electricity"
             }
           ],
-          "correctAnswerId": "l04-training-vs-using-q3-a3"
+          "correctAnswerId": "l04-training-vs-using-q3-a3",
+          "scenario": "Why do we train before using, instead of learning while answering? Take a moment and commit to the choice that best answers it — this is the Training vs using a model lesson.",
+          "consequences": {
+            "l04-training-vs-using-q3-a0": "Choosing \"Users must write the training data\" sends you the wrong way. By doing the slow study work up front, using the model is quick: one input goes in, one prediction comes out. That split is what makes AI practical.",
+            "l04-training-vs-using-q3-a1": "Choosing \"Training first makes answers fast and steady\" sends you the wrong way. By doing the slow study work up front, using the model is quick: one input goes in, one prediction comes out. That split is what makes AI practical.",
+            "l04-training-vs-using-q3-a2": "Choosing \"Answers would print twice\" sends you the wrong way. By doing the slow study work up front, using the model is quick: one input goes in, one prediction comes out. That split is what makes AI practical.",
+            "l04-training-vs-using-q3-a3": "Right on — By doing the slow study work up front, using the model is quick: one input goes in, one prediction comes out. That split is what makes AI practical."
+          }
         },
         {
           "id": "l04-training-vs-using-q4",
@@ -1204,9 +1699,9 @@
           "lessonId": "l04-training-vs-using",
           "topicId": "t-ai-learning",
           "learningObjective": "Separate the training phase from the using phase.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Lists count from 0, so steps[2] is the third item: use. Train twice, then use - the usual order of an AI project.",
           "xp": 10,
           "answers": [
@@ -1228,7 +1723,49 @@
             }
           ],
           "correctAnswerId": "l04-training-vs-using-q4-a0",
-          "code": "steps = [\"train\", \"train\", \"use\"]\nprint(steps[2])"
+          "code": "steps = [\"train\", \"train\", \"use\"]\nprint(steps[2])",
+          "left": [
+            {
+              "id": "l04-training-vs-using-q4-l0",
+              "text": "What happens during training?"
+            },
+            {
+              "id": "l04-training-vs-using-q4-l1",
+              "text": "What is different about using a trained model (inference)?"
+            },
+            {
+              "id": "l04-training-vs-using-q4-l2",
+              "text": "Why do we train before using, instead of learning while answering?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-training-vs-using-q4-r2",
+              "text": "Training needs no electricity"
+            },
+            {
+              "id": "l04-training-vs-using-q4-r1",
+              "text": "The model gives an answer without changing itself"
+            },
+            {
+              "id": "l04-training-vs-using-q4-r0",
+              "text": "The model deletes old data"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-training-vs-using-q4-l0",
+              "rightId": "l04-training-vs-using-q4-r2"
+            },
+            {
+              "leftId": "l04-training-vs-using-q4-l1",
+              "rightId": "l04-training-vs-using-q4-r1"
+            },
+            {
+              "leftId": "l04-training-vs-using-q4-l2",
+              "rightId": "l04-training-vs-using-q4-r0"
+            }
+          ]
         },
         {
           "id": "l04-training-vs-using-q5",
@@ -1509,7 +2046,7 @@
           "lessonId": "l05-ai-everyday",
           "topicId": "t-ai-concepts",
           "learningObjective": "Recognize how AI appears in everyday apps.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "When is a plain fixed rule better than AI?",
           "explanation": "If a task can be written as a few exact rules - like showing the settings screen when tapped - ordinary code is simpler, faster and always correct. AI earns its keep on fuzzy tasks.",
@@ -1532,7 +2069,14 @@
               "text": "When the data changes every day"
             }
           ],
-          "correctAnswerId": "l05-ai-everyday-q3-a3"
+          "correctAnswerId": "l05-ai-everyday-q3-a3",
+          "scenario": "When is a plain fixed rule better than AI? Take a moment and commit to the choice that best answers it — this is the AI in everyday life lesson.",
+          "consequences": {
+            "l05-ai-everyday-q3-a0": "Choosing \"When you need to handle typos\" sends you the wrong way. If a task can be written as a few exact rules - like showing the settings screen when tapped - ordinary code is simpler, faster and always correct. AI earns its keep on fuzzy tasks.",
+            "l05-ai-everyday-q3-a1": "Choosing \"When the job already has exact, simple rules\" sends you the wrong way. If a task can be written as a few exact rules - like showing the settings screen when tapped - ordinary code is simpler, faster and always correct. AI earns its keep on fuzzy tasks.",
+            "l05-ai-everyday-q3-a2": "Choosing \"When the task is fuzzy and hard to describe\" sends you the wrong way. If a task can be written as a few exact rules - like showing the settings screen when tapped - ordinary code is simpler, faster and always correct. AI earns its keep on fuzzy tasks.",
+            "l05-ai-everyday-q3-a3": "Right on — If a task can be written as a few exact rules - like showing the settings screen when tapped - ordinary code is simpler, faster and always correct. AI earns its keep on fuzzy tasks."
+          }
         },
         {
           "id": "l05-ai-everyday-q4",
@@ -1541,9 +2085,9 @@
           "lessonId": "l05-ai-everyday",
           "topicId": "t-ai-concepts",
           "learningObjective": "Recognize how AI appears in everyday apps.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "List positions start at 0, so apps[0] is the first item, maps. The other items stay safely in the list.",
           "xp": 10,
           "answers": [
@@ -1565,7 +2109,49 @@
             }
           ],
           "correctAnswerId": "l05-ai-everyday-q4-a0",
-          "code": "apps = [\"maps\", \"photos\", \"keyboard\"]\nprint(apps[0])"
+          "code": "apps = [\"maps\", \"photos\", \"keyboard\"]\nprint(apps[0])",
+          "left": [
+            {
+              "id": "l05-ai-everyday-q4-l0",
+              "text": "What do everyday AI features have in common?"
+            },
+            {
+              "id": "l05-ai-everyday-q4-l1",
+              "text": "Your keyboard suggests the next word while you type. What is it doing?"
+            },
+            {
+              "id": "l05-ai-everyday-q4-l2",
+              "text": "When is a plain fixed rule better than AI?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-ai-everyday-q4-r2",
+              "text": "When the data changes every day"
+            },
+            {
+              "id": "l05-ai-everyday-q4-r1",
+              "text": "Predicting from patterns it learned"
+            },
+            {
+              "id": "l05-ai-everyday-q4-r0",
+              "text": "They work without any training"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-ai-everyday-q4-l0",
+              "rightId": "l05-ai-everyday-q4-r2"
+            },
+            {
+              "leftId": "l05-ai-everyday-q4-l1",
+              "rightId": "l05-ai-everyday-q4-r1"
+            },
+            {
+              "leftId": "l05-ai-everyday-q4-l2",
+              "rightId": "l05-ai-everyday-q4-r0"
+            }
+          ]
         },
         {
           "id": "l05-ai-everyday-q5",
@@ -1721,7 +2307,7 @@
           "lessonId": "l05-ai-everyday",
           "topicId": "t-ai-concepts",
           "learningObjective": "Recognize how AI appears in everyday apps.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is the main benefit of knowing the AI recipe?",
           "explanation": "Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?",
@@ -1744,7 +2330,14 @@
               "text": "You can judge when AI helps and when it is just guessing"
             }
           ],
-          "correctAnswerId": "l05-ai-everyday-q9-a1"
+          "correctAnswerId": "l05-ai-everyday-q9-a1",
+          "scenario": "What is the main benefit of knowing the AI recipe? Take a moment and commit to the choice that best answers it — this is the AI in everyday life lesson.",
+          "consequences": {
+            "l05-ai-everyday-q9-a0": "Choosing \"It makes your phone battery last longer\" sends you the wrong way. Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?",
+            "l05-ai-everyday-q9-a1": "Right on — Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?",
+            "l05-ai-everyday-q9-a2": "Choosing \"It turns you into a model\" sends you the wrong way. Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?",
+            "l05-ai-everyday-q9-a3": "Choosing \"You can judge when AI helps and when it is just guessing\" sends you the wrong way. Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?"
+          }
         }
       ],
       "objectives": [
@@ -1834,7 +2427,7 @@
           "lessonId": "l06-data-and-labels",
           "topicId": "t-ai-learning",
           "learningObjective": "Explain inputs, labels and labeled examples.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Two annotators label the same photo cat and puppy. What is the risk?",
           "explanation": "The model treats labels as truth. When truth itself is contradictory, the pattern gets muddy, so clear labeling rules matter.",
@@ -1857,7 +2450,14 @@
               "text": "The model becomes twice as smart"
             }
           ],
-          "correctAnswerId": "l06-data-and-labels-q3-a3"
+          "correctAnswerId": "l06-data-and-labels-q3-a3",
+          "scenario": "Two annotators label the same photo cat and puppy. What is the risk? Take a moment and commit to the choice that best answers it — this is the Data and labels lesson.",
+          "consequences": {
+            "l06-data-and-labels-q3-a0": "Choosing \"Nothing can go wrong\" sends you the wrong way. The model treats labels as truth. When truth itself is contradictory, the pattern gets muddy, so clear labeling rules matter.",
+            "l06-data-and-labels-q3-a1": "Choosing \"Inconsistent labels confuse the model\" sends you the wrong way. The model treats labels as truth. When truth itself is contradictory, the pattern gets muddy, so clear labeling rules matter.",
+            "l06-data-and-labels-q3-a2": "Choosing \"The photo will delete itself\" sends you the wrong way. The model treats labels as truth. When truth itself is contradictory, the pattern gets muddy, so clear labeling rules matter.",
+            "l06-data-and-labels-q3-a3": "Right on — The model treats labels as truth. When truth itself is contradictory, the pattern gets muddy, so clear labeling rules matter."
+          }
         },
         {
           "id": "l06-data-and-labels-q4",
@@ -1866,9 +2466,9 @@
           "lessonId": "l06-data-and-labels",
           "topicId": "t-ai-learning",
           "learningObjective": "Explain inputs, labels and labeled examples.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The variable label stores cat, so the joined string prints Answer: cat. Printing the word label in quotes would show the variable's name instead.",
           "xp": 10,
           "answers": [
@@ -1890,7 +2490,49 @@
             }
           ],
           "correctAnswerId": "l06-data-and-labels-q4-a0",
-          "code": "label = \"cat\"\nprint(\"Answer: \" + label)"
+          "code": "label = \"cat\"\nprint(\"Answer: \" + label)",
+          "left": [
+            {
+              "id": "l06-data-and-labels-q4-l0",
+              "text": "What is a label in training data?"
+            },
+            {
+              "id": "l06-data-and-labels-q4-l1",
+              "text": "What makes one labeled example?"
+            },
+            {
+              "id": "l06-data-and-labels-q4-l2",
+              "text": "Two annotators label the same photo cat and puppy. What is the risk?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-data-and-labels-q4-r2",
+              "text": "The model becomes twice as smart"
+            },
+            {
+              "id": "l06-data-and-labels-q4-r1",
+              "text": "An input plus its correct answer"
+            },
+            {
+              "id": "l06-data-and-labels-q4-r0",
+              "text": "A sticker on your laptop"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-data-and-labels-q4-l0",
+              "rightId": "l06-data-and-labels-q4-r2"
+            },
+            {
+              "leftId": "l06-data-and-labels-q4-l1",
+              "rightId": "l06-data-and-labels-q4-r1"
+            },
+            {
+              "leftId": "l06-data-and-labels-q4-l2",
+              "rightId": "l06-data-and-labels-q4-r0"
+            }
+          ]
         },
         {
           "id": "l06-data-and-labels-q5",
@@ -2047,6 +2689,70 @@
             }
           ],
           "correctAnswerId": "l06-data-and-labels-q7-a3"
+        },
+        {
+          "id": "l06-data-and-labels-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "A label is the ground truth: what the answer should be for that input. The model uses labels to measure how wrong its guesses are during training.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-data-and-labels-q1-a0",
+              "text": "The name of the data file"
+            },
+            {
+              "id": "l06-data-and-labels-q1-a1",
+              "text": "A sticker on your laptop"
+            },
+            {
+              "id": "l06-data-and-labels-q1-a2",
+              "text": "The model's final guess"
+            },
+            {
+              "id": "l06-data-and-labels-q1-a3",
+              "text": "The correct answer attached to an example"
+            }
+          ],
+          "correctAnswerId": "l06-data-and-labels-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l06-data-and-labels-q1-it0",
+              "text": "A sticker on your laptop",
+              "bucketId": "works"
+            },
+            {
+              "id": "l06-data-and-labels-q1-it1",
+              "text": "An input plus its correct answer",
+              "bucketId": "works"
+            },
+            {
+              "id": "l06-data-and-labels-q1-ia0",
+              "text": "The name of the data file",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l06-data-and-labels-q1-ia1",
+              "text": "A label without any input",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2136,7 +2842,7 @@
           "lessonId": "l07-finding-patterns",
           "topicId": "t-ai-learning",
           "learningObjective": "Explain patterns and weights in plain words.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A model trained only on white dogs sees a black dog. What happens?",
           "explanation": "The model can only use patterns from its training data. Anything outside them - like dark fur it never saw - is risky territory where guesses can go wrong.",
@@ -2159,7 +2865,14 @@
               "text": "It refuses to run"
             }
           ],
-          "correctAnswerId": "l07-finding-patterns-q3-a3"
+          "correctAnswerId": "l07-finding-patterns-q3-a3",
+          "scenario": "A model trained only on white dogs sees a black dog. What happens? Take a moment and commit to the choice that best answers it — this is the Finding patterns lesson.",
+          "consequences": {
+            "l07-finding-patterns-q3-a0": "Choosing \"It prints a warning label\" sends you the wrong way. The model can only use patterns from its training data. Anything outside them - like dark fur it never saw - is risky territory where guesses can go wrong.",
+            "l07-finding-patterns-q3-a1": "Choosing \"It may guess wrong because the pattern missed black dogs\" sends you the wrong way. The model can only use patterns from its training data. Anything outside them - like dark fur it never saw - is risky territory where guesses can go wrong.",
+            "l07-finding-patterns-q3-a2": "Choosing \"It instantly learns black dogs\" sends you the wrong way. The model can only use patterns from its training data. Anything outside them - like dark fur it never saw - is risky territory where guesses can go wrong.",
+            "l07-finding-patterns-q3-a3": "Right on — The model can only use patterns from its training data. Anything outside them - like dark fur it never saw - is risky territory where guesses can go wrong."
+          }
         },
         {
           "id": "l07-finding-patterns-q4",
@@ -2168,9 +2881,9 @@
           "lessonId": "l07-finding-patterns",
           "topicId": "t-ai-learning",
           "learningObjective": "Explain patterns and weights in plain words.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "ears * 3 is 9 and fur * 2 is 4, so 9 + 4 = 13. The weights 3 and 2 decide how much each feature matters - exactly how learned patterns score inputs.",
           "xp": 10,
           "answers": [
@@ -2192,7 +2905,49 @@
             }
           ],
           "correctAnswerId": "l07-finding-patterns-q4-a0",
-          "code": "ears = 3\nfur = 2\nscore = ears * 3 + fur * 2\nprint(score)"
+          "code": "ears = 3\nfur = 2\nscore = ears * 3 + fur * 2\nprint(score)",
+          "left": [
+            {
+              "id": "l07-finding-patterns-q4-l0",
+              "text": "What is a pattern in machine learning?"
+            },
+            {
+              "id": "l07-finding-patterns-q4-l1",
+              "text": "Where does a learned pattern live?"
+            },
+            {
+              "id": "l07-finding-patterns-q4-l2",
+              "text": "A model trained only on white dogs sees a black dog. What happens?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-finding-patterns-q4-r2",
+              "text": "It refuses to run"
+            },
+            {
+              "id": "l07-finding-patterns-q4-r1",
+              "text": "As numbers called weights inside the model"
+            },
+            {
+              "id": "l07-finding-patterns-q4-r0",
+              "text": "The folder where data is saved"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-finding-patterns-q4-l0",
+              "rightId": "l07-finding-patterns-q4-r2"
+            },
+            {
+              "leftId": "l07-finding-patterns-q4-l1",
+              "rightId": "l07-finding-patterns-q4-r1"
+            },
+            {
+              "leftId": "l07-finding-patterns-q4-l2",
+              "rightId": "l07-finding-patterns-q4-r0"
+            }
+          ]
         },
         {
           "id": "l07-finding-patterns-q5",
@@ -2440,7 +3195,7 @@
           "lessonId": "l08-neural-networks",
           "topicId": "t-ai-learning",
           "learningObjective": "Describe neural networks in plain words.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does 'deep' learning add to this picture?",
           "explanation": "Deep means many layers stacked on top of each other. More layers let the network build richer patterns, at the cost of more training.",
@@ -2463,7 +3218,14 @@
               "text": "Faster internet"
             }
           ],
-          "correctAnswerId": "l08-neural-networks-q3-a3"
+          "correctAnswerId": "l08-neural-networks-q3-a3",
+          "scenario": "What does 'deep' learning add to this picture? Take a moment and commit to the choice that best answers it — this is the Neural networks in plain words lesson.",
+          "consequences": {
+            "l08-neural-networks-q3-a0": "Choosing \"Longer file names\" sends you the wrong way. Deep means many layers stacked on top of each other. More layers let the network build richer patterns, at the cost of more training.",
+            "l08-neural-networks-q3-a1": "Choosing \"More stacked layers\" sends you the wrong way. Deep means many layers stacked on top of each other. More layers let the network build richer patterns, at the cost of more training.",
+            "l08-neural-networks-q3-a2": "Choosing \"Bigger monitors\" sends you the wrong way. Deep means many layers stacked on top of each other. More layers let the network build richer patterns, at the cost of more training.",
+            "l08-neural-networks-q3-a3": "Right on — Deep means many layers stacked on top of each other. More layers let the network build richer patterns, at the cost of more training."
+          }
         },
         {
           "id": "l08-neural-networks-q4",
@@ -2472,9 +3234,9 @@
           "lessonId": "l08-neural-networks",
           "topicId": "t-ai-learning",
           "learningObjective": "Describe neural networks in plain words.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Who adjusts the weights in a neural network?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The learning loop tunes the weights on its own: guess, measure the error, nudge the weights. Hand-tuning millions of weights is impossible.",
           "xp": 10,
           "answers": [
@@ -2495,7 +3257,49 @@
               "text": "They never change"
             }
           ],
-          "correctAnswerId": "l08-neural-networks-q4-a0"
+          "correctAnswerId": "l08-neural-networks-q4-a0",
+          "left": [
+            {
+              "id": "l08-neural-networks-q4-l0",
+              "text": "What is a neural network built from?"
+            },
+            {
+              "id": "l08-neural-networks-q4-l1",
+              "text": "What do early layers usually detect?"
+            },
+            {
+              "id": "l08-neural-networks-q4-l2",
+              "text": "What does 'deep' learning add to this picture?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-neural-networks-q4-r2",
+              "text": "Faster internet"
+            },
+            {
+              "id": "l08-neural-networks-q4-r1",
+              "text": "Very simple clues like edges or word shapes"
+            },
+            {
+              "id": "l08-neural-networks-q4-r0",
+              "text": "A stack of hard drives"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-neural-networks-q4-l0",
+              "rightId": "l08-neural-networks-q4-r2"
+            },
+            {
+              "leftId": "l08-neural-networks-q4-l1",
+              "rightId": "l08-neural-networks-q4-r1"
+            },
+            {
+              "leftId": "l08-neural-networks-q4-l2",
+              "rightId": "l08-neural-networks-q4-r0"
+            }
+          ]
         },
         {
           "id": "l08-neural-networks-q5",
@@ -2653,6 +3457,70 @@
             }
           ],
           "correctAnswerId": "l08-neural-networks-q7-a3"
+        },
+        {
+          "id": "l08-neural-networks-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe neural networks in plain words.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "A network stacks layers of tiny units. Each unit spots a simple pattern, connections carry weights, and training tunes the weights until the answers improve.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-neural-networks-q1-a0",
+              "text": "One giant rule written by hand"
+            },
+            {
+              "id": "l08-neural-networks-q1-a1",
+              "text": "A stack of hard drives"
+            },
+            {
+              "id": "l08-neural-networks-q1-a2",
+              "text": "The computer's clock speed"
+            },
+            {
+              "id": "l08-neural-networks-q1-a3",
+              "text": "Layers of small pattern spotters with weighted connections"
+            }
+          ],
+          "correctAnswerId": "l08-neural-networks-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l08-neural-networks-q1-it0",
+              "text": "A stack of hard drives",
+              "bucketId": "works"
+            },
+            {
+              "id": "l08-neural-networks-q1-it1",
+              "text": "Very simple clues like edges or word shapes",
+              "bucketId": "works"
+            },
+            {
+              "id": "l08-neural-networks-q1-ia0",
+              "text": "One giant rule written by hand",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l08-neural-networks-q1-ia1",
+              "text": "The user's location",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2742,7 +3610,7 @@
           "lessonId": "l09-overfitting",
           "topicId": "t-ai-learning",
           "learningObjective": "Recognize overfitting and generalization.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why test on data the model never trained on?",
           "explanation": "Testing on unseen examples checks generalization. Scores on training data hide overfitting, because the model has already seen those answers.",
@@ -2765,7 +3633,14 @@
               "text": "Because tests run faster"
             }
           ],
-          "correctAnswerId": "l09-overfitting-q3-a3"
+          "correctAnswerId": "l09-overfitting-q3-a3",
+          "scenario": "Why test on data the model never trained on? Take a moment and commit to the choice that best answers it — this is the Overfitting vs generalizing lesson.",
+          "consequences": {
+            "l09-overfitting-q3-a0": "Choosing \"To delete the training data\" sends you the wrong way. Testing on unseen examples checks generalization. Scores on training data hide overfitting, because the model has already seen those answers.",
+            "l09-overfitting-q3-a1": "Choosing \"It reveals whether the model truly learned the pattern\" sends you the wrong way. Testing on unseen examples checks generalization. Scores on training data hide overfitting, because the model has already seen those answers.",
+            "l09-overfitting-q3-a2": "Choosing \"To give the model new memories\" sends you the wrong way. Testing on unseen examples checks generalization. Scores on training data hide overfitting, because the model has already seen those answers.",
+            "l09-overfitting-q3-a3": "Right on — Testing on unseen examples checks generalization. Scores on training data hide overfitting, because the model has already seen those answers."
+          }
         },
         {
           "id": "l09-overfitting-q4",
@@ -2774,9 +3649,9 @@
           "lessonId": "l09-overfitting",
           "topicId": "t-ai-learning",
           "learningObjective": "Recognize overfitting and generalization.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A model scores 100% on training data and 60% on new data. What is the likely problem?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A big gap between training and new-data scores is the classic overfitting signature: the model memorized its practice set instead of learning the general pattern.",
           "xp": 10,
           "answers": [
@@ -2797,7 +3672,49 @@
               "text": "Nothing, that is ideal"
             }
           ],
-          "correctAnswerId": "l09-overfitting-q4-a0"
+          "correctAnswerId": "l09-overfitting-q4-a0",
+          "left": [
+            {
+              "id": "l09-overfitting-q4-l0",
+              "text": "What is overfitting?"
+            },
+            {
+              "id": "l09-overfitting-q4-l1",
+              "text": "What does generalizing mean?"
+            },
+            {
+              "id": "l09-overfitting-q4-l2",
+              "text": "Why test on data the model never trained on?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l09-overfitting-q4-r2",
+              "text": "Because tests run faster"
+            },
+            {
+              "id": "l09-overfitting-q4-r1",
+              "text": "Working well on examples the model never saw"
+            },
+            {
+              "id": "l09-overfitting-q4-r0",
+              "text": "Using too little data on purpose"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l09-overfitting-q4-l0",
+              "rightId": "l09-overfitting-q4-r2"
+            },
+            {
+              "leftId": "l09-overfitting-q4-l1",
+              "rightId": "l09-overfitting-q4-r1"
+            },
+            {
+              "leftId": "l09-overfitting-q4-l2",
+              "rightId": "l09-overfitting-q4-r0"
+            }
+          ]
         },
         {
           "id": "l09-overfitting-q5",
@@ -2872,7 +3789,7 @@
           "lessonId": "l09-overfitting",
           "topicId": "t-ai-learning",
           "learningObjective": "Recognize overfitting and generalization.",
-          "type": "correct_syntax",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which comment describes a GENERALIZED model?",
           "explanation": "A general pattern describes features that hold for many dogs: fur, ears, tail. Details tied to one specific photo are memorized quirks, not understanding.",
@@ -2895,7 +3812,14 @@
               "text": "photo_17 has a red background"
             }
           ],
-          "correctAnswerId": "l09-overfitting-q7-a3"
+          "correctAnswerId": "l09-overfitting-q7-a3",
+          "scenario": "Which comment describes a GENERALIZED model? Take a moment and commit to the choice that best answers it — this is the Overfitting vs generalizing lesson.",
+          "consequences": {
+            "l09-overfitting-q7-a0": "Choosing \"photo_17 was taken on Tuesday\" sends you the wrong way. A general pattern describes features that hold for many dogs: fur, ears, tail. Details tied to one specific photo are memorized quirks, not understanding.",
+            "l09-overfitting-q7-a1": "Choosing \"fur + ears + tail -> dog\" sends you the wrong way. A general pattern describes features that hold for many dogs: fur, ears, tail. Details tied to one specific photo are memorized quirks, not understanding.",
+            "l09-overfitting-q7-a2": "Choosing \"photo_17 is a dog\" sends you the wrong way. A general pattern describes features that hold for many dogs: fur, ears, tail. Details tied to one specific photo are memorized quirks, not understanding.",
+            "l09-overfitting-q7-a3": "Right on — A general pattern describes features that hold for many dogs: fur, ears, tail. Details tied to one specific photo are memorized quirks, not understanding."
+          }
         },
         {
           "id": "l09-overfitting-xa1",
@@ -3023,6 +3947,70 @@
             "l09-overfitting-i1-s2",
             "l09-overfitting-i1-s3"
           ]
+        },
+        {
+          "id": "l09-overfitting-i2",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l09-overfitting",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Recognize overfitting and generalization.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "An overfit model clings to details unique to its training examples. It scores beautifully on them but fails on anything new - memorized, not understood.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l09-overfitting-q1-a0",
+              "text": "Training for too few rounds"
+            },
+            {
+              "id": "l09-overfitting-q1-a1",
+              "text": "Using too little data on purpose"
+            },
+            {
+              "id": "l09-overfitting-q1-a2",
+              "text": "Making the model smaller"
+            },
+            {
+              "id": "l09-overfitting-q1-a3",
+              "text": "Memorizing the training set instead of the real pattern"
+            }
+          ],
+          "correctAnswerId": "l09-overfitting-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l09-overfitting-q1-it0",
+              "text": "Using too little data on purpose",
+              "bucketId": "works"
+            },
+            {
+              "id": "l09-overfitting-q1-it1",
+              "text": "Working well on examples the model never saw",
+              "bucketId": "works"
+            },
+            {
+              "id": "l09-overfitting-q1-ia0",
+              "text": "Training for too few rounds",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l09-overfitting-q1-ia1",
+              "text": "Storing every example forever",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -3112,7 +4100,7 @@
           "lessonId": "l10-measuring-predictions",
           "topicId": "t-ai-learning",
           "learningObjective": "Compute and question accuracy.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "During training, what does the model do with its measured errors?",
           "explanation": "Measured mistakes are the steering wheel of training: the loop adjusts the model so those mistakes become less likely next round.",
@@ -3135,7 +4123,14 @@
               "text": "Hides them from the user"
             }
           ],
-          "correctAnswerId": "l10-measuring-predictions-q3-a3"
+          "correctAnswerId": "l10-measuring-predictions-q3-a3",
+          "scenario": "During training, what does the model do with its measured errors? Take a moment and commit to the choice that best answers it — this is the Measuring right and wrong predictions lesson.",
+          "consequences": {
+            "l10-measuring-predictions-q3-a0": "Choosing \"Nothing - errors are ignored\" sends you the wrong way. Measured mistakes are the steering wheel of training: the loop adjusts the model so those mistakes become less likely next round.",
+            "l10-measuring-predictions-q3-a1": "Choosing \"Adjusts to repeat fewer of them\" sends you the wrong way. Measured mistakes are the steering wheel of training: the loop adjusts the model so those mistakes become less likely next round.",
+            "l10-measuring-predictions-q3-a2": "Choosing \"Saves them to post online\" sends you the wrong way. Measured mistakes are the steering wheel of training: the loop adjusts the model so those mistakes become less likely next round.",
+            "l10-measuring-predictions-q3-a3": "Right on — Measured mistakes are the steering wheel of training: the loop adjusts the model so those mistakes become less likely next round."
+          }
         },
         {
           "id": "l10-measuring-predictions-q4",
@@ -3144,9 +4139,9 @@
           "lessonId": "l10-measuring-predictions",
           "topicId": "t-ai-learning",
           "learningObjective": "Compute and question accuracy.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "8 divided by 10 is 0.8. If you want a percentage you would multiply by 100, but the raw share is 0.8.",
           "xp": 10,
           "answers": [
@@ -3168,7 +4163,49 @@
             }
           ],
           "correctAnswerId": "l10-measuring-predictions-q4-a0",
-          "code": "correct = 8\ntotal = 10\naccuracy = correct / total\nprint(accuracy)"
+          "code": "correct = 8\ntotal = 10\naccuracy = correct / total\nprint(accuracy)",
+          "left": [
+            {
+              "id": "l10-measuring-predictions-q4-l0",
+              "text": "What is accuracy?"
+            },
+            {
+              "id": "l10-measuring-predictions-q4-l1",
+              "text": "Why can accuracy alone be misleading?"
+            },
+            {
+              "id": "l10-measuring-predictions-q4-l2",
+              "text": "During training, what does the model do with its measured errors?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-measuring-predictions-q4-r2",
+              "text": "Hides them from the user"
+            },
+            {
+              "id": "l10-measuring-predictions-q4-r1",
+              "text": "Some mistakes matter much more than others"
+            },
+            {
+              "id": "l10-measuring-predictions-q4-r0",
+              "text": "How fast the model answers"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-measuring-predictions-q4-l0",
+              "rightId": "l10-measuring-predictions-q4-r2"
+            },
+            {
+              "leftId": "l10-measuring-predictions-q4-l1",
+              "rightId": "l10-measuring-predictions-q4-r1"
+            },
+            {
+              "leftId": "l10-measuring-predictions-q4-l2",
+              "rightId": "l10-measuring-predictions-q4-r0"
+            }
+          ]
         },
         {
           "id": "l10-measuring-predictions-q5",
@@ -3453,7 +4490,7 @@
           "lessonId": "l11-bias-in-data",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain how biased data leads to biased models.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is the best defense against biased models?",
           "explanation": "Fair collection and balance give the model a fair teacher, and testing per group shows whether the pattern works for everyone. Secrecy fixes nothing.",
@@ -3476,7 +4513,14 @@
               "text": "Faster computers"
             }
           ],
-          "correctAnswerId": "l11-bias-in-data-q3-a3"
+          "correctAnswerId": "l11-bias-in-data-q3-a3",
+          "scenario": "What is the best defense against biased models? Take a moment and commit to the choice that best answers it — this is the Bias in data lesson.",
+          "consequences": {
+            "l11-bias-in-data-q3-a0": "Choosing \"Keeping the dataset secret\" sends you the wrong way. Fair collection and balance give the model a fair teacher, and testing per group shows whether the pattern works for everyone. Secrecy fixes nothing.",
+            "l11-bias-in-data-q3-a1": "Choosing \"Balanced data plus testing on every group\" sends you the wrong way. Fair collection and balance give the model a fair teacher, and testing per group shows whether the pattern works for everyone. Secrecy fixes nothing.",
+            "l11-bias-in-data-q3-a2": "Choosing \"Bigger fonts\" sends you the wrong way. Fair collection and balance give the model a fair teacher, and testing per group shows whether the pattern works for everyone. Secrecy fixes nothing.",
+            "l11-bias-in-data-q3-a3": "Right on — Fair collection and balance give the model a fair teacher, and testing per group shows whether the pattern works for everyone. Secrecy fixes nothing."
+          }
         },
         {
           "id": "l11-bias-in-data-q4",
@@ -3485,9 +4529,9 @@
           "lessonId": "l11-bias-in-data",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain how biased data leads to biased models.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The plus adds the two counts: 1000 examples in total. The share calculation showed that group A made up 90% of them - a heavy imbalance.",
           "xp": 10,
           "answers": [
@@ -3509,7 +4553,49 @@
             }
           ],
           "correctAnswerId": "l11-bias-in-data-q4-a0",
-          "code": "group_a = 900\ngroup_b = 100\nprint(group_a + group_b)"
+          "code": "group_a = 900\ngroup_b = 100\nprint(group_a + group_b)",
+          "left": [
+            {
+              "id": "l11-bias-in-data-q4-l0",
+              "text": "How does bias usually get into a model?"
+            },
+            {
+              "id": "l11-bias-in-data-q4-l1",
+              "text": "A photo model trained mostly on indoor dog pictures sees an outdoor dog. What is this data…"
+            },
+            {
+              "id": "l11-bias-in-data-q4-l2",
+              "text": "What is the best defense against biased models?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l11-bias-in-data-q4-r2",
+              "text": "Faster computers"
+            },
+            {
+              "id": "l11-bias-in-data-q4-r1",
+              "text": "A coverage gap in the training data"
+            },
+            {
+              "id": "l11-bias-in-data-q4-r0",
+              "text": "Because models prefer unfairness"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l11-bias-in-data-q4-l0",
+              "rightId": "l11-bias-in-data-q4-r2"
+            },
+            {
+              "leftId": "l11-bias-in-data-q4-l1",
+              "rightId": "l11-bias-in-data-q4-r1"
+            },
+            {
+              "leftId": "l11-bias-in-data-q4-l2",
+              "rightId": "l11-bias-in-data-q4-r0"
+            }
+          ]
         },
         {
           "id": "l11-bias-in-data-q5",
@@ -3675,6 +4761,70 @@
             }
           ],
           "correctAnswerId": "l11-bias-in-data-q7-a3"
+        },
+        {
+          "id": "l11-bias-in-data-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain how biased data leads to biased models.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Models learn exactly what their examples show. If those examples leave groups out or stereotype them, the learned pattern copies that unfairness.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-bias-in-data-q1-a0",
+              "text": "Through the mouse cursor"
+            },
+            {
+              "id": "l11-bias-in-data-q1-a1",
+              "text": "Because models prefer unfairness"
+            },
+            {
+              "id": "l11-bias-in-data-q1-a2",
+              "text": "Through slow internet"
+            },
+            {
+              "id": "l11-bias-in-data-q1-a3",
+              "text": "Through examples that do not represent everyone"
+            }
+          ],
+          "correctAnswerId": "l11-bias-in-data-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l11-bias-in-data-q1-it0",
+              "text": "Because models prefer unfairness",
+              "bucketId": "works"
+            },
+            {
+              "id": "l11-bias-in-data-q1-it1",
+              "text": "A coverage gap in the training data",
+              "bucketId": "works"
+            },
+            {
+              "id": "l11-bias-in-data-q1-ia0",
+              "text": "Through the mouse cursor",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l11-bias-in-data-q1-ia1",
+              "text": "A broken keyboard",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -3764,7 +4914,7 @@
           "lessonId": "l12-hallucinations",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain hallucinations and verify AI answers.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is the smartest way to treat an AI answer?",
           "explanation": "AI answers are great starting points and terrible final sources. Check important claims against trusted references before you use them.",
@@ -3787,7 +4937,14 @@
               "text": "As a legal document"
             }
           ],
-          "correctAnswerId": "l12-hallucinations-q3-a3"
+          "correctAnswerId": "l12-hallucinations-q3-a3",
+          "scenario": "What is the smartest way to treat an AI answer? Take a moment and commit to the choice that best answers it — this is the Hallucinations and verifying answers lesson.",
+          "consequences": {
+            "l12-hallucinations-q3-a0": "Choosing \"As a joke to ignore\" sends you the wrong way. AI answers are great starting points and terrible final sources. Check important claims against trusted references before you use them.",
+            "l12-hallucinations-q3-a1": "Choosing \"As a draft to verify\" sends you the wrong way. AI answers are great starting points and terrible final sources. Check important claims against trusted references before you use them.",
+            "l12-hallucinations-q3-a2": "Choosing \"As the final truth\" sends you the wrong way. AI answers are great starting points and terrible final sources. Check important claims against trusted references before you use them.",
+            "l12-hallucinations-q3-a3": "Right on — AI answers are great starting points and terrible final sources. Check important claims against trusted references before you use them."
+          }
         },
         {
           "id": "l12-hallucinations-q4",
@@ -3796,9 +4953,9 @@
           "lessonId": "l12-hallucinations",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain hallucinations and verify AI answers.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The question goes in and whatever the model generates comes out. In this example that output was invented - which is why the next step is verification.",
           "xp": 10,
           "answers": [
@@ -3820,7 +4977,49 @@
             }
           ],
           "correctAnswerId": "l12-hallucinations-q4-a0",
-          "code": "reply = model.answer(\"Who invented the spaceship?\")\nprint(reply)"
+          "code": "reply = model.answer(\"Who invented the spaceship?\")\nprint(reply)",
+          "left": [
+            {
+              "id": "l12-hallucinations-q4-l0",
+              "text": "What is an AI hallucination?"
+            },
+            {
+              "id": "l12-hallucinations-q4-l1",
+              "text": "Why are hallucinations risky?"
+            },
+            {
+              "id": "l12-hallucinations-q4-l2",
+              "text": "What is the smartest way to treat an AI answer?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l12-hallucinations-q4-r2",
+              "text": "As a legal document"
+            },
+            {
+              "id": "l12-hallucinations-q4-r1",
+              "text": "They sound believable, so people trust them"
+            },
+            {
+              "id": "l12-hallucinations-q4-r0",
+              "text": "A dream the computer has"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l12-hallucinations-q4-l0",
+              "rightId": "l12-hallucinations-q4-r2"
+            },
+            {
+              "leftId": "l12-hallucinations-q4-l1",
+              "rightId": "l12-hallucinations-q4-r1"
+            },
+            {
+              "leftId": "l12-hallucinations-q4-l2",
+              "rightId": "l12-hallucinations-q4-r0"
+            }
+          ]
         },
         {
           "id": "l12-hallucinations-q5",
@@ -3968,6 +5167,70 @@
             }
           ],
           "correctAnswerId": "l12-hallucinations-q8-a0"
+        },
+        {
+          "id": "l12-hallucinations-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain hallucinations and verify AI answers.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Hallucination is the term for confident, fluent answers that are simply invented. The model is continuing patterns, not checking facts.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-hallucinations-q1-a0",
+              "text": "A screen glitch"
+            },
+            {
+              "id": "l12-hallucinations-q1-a1",
+              "text": "A dream the computer has"
+            },
+            {
+              "id": "l12-hallucinations-q1-a2",
+              "text": "A slow internet connection"
+            },
+            {
+              "id": "l12-hallucinations-q1-a3",
+              "text": "A made-up answer that sounds correct"
+            }
+          ],
+          "correctAnswerId": "l12-hallucinations-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l12-hallucinations-q1-it0",
+              "text": "A dream the computer has",
+              "bucketId": "works"
+            },
+            {
+              "id": "l12-hallucinations-q1-it1",
+              "text": "They sound believable, so people trust them",
+              "bucketId": "works"
+            },
+            {
+              "id": "l12-hallucinations-q1-ia0",
+              "text": "A screen glitch",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l12-hallucinations-q1-ia1",
+              "text": "They are printed in red",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -4057,7 +5320,7 @@
           "lessonId": "l13-privacy",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Protect private information when using AI tools.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A friend asks you to paste someone else's private photo into a tool. What do you do?",
           "explanation": "Consent matters. Data about other people is not yours to feed into systems, and cropping does not change ownership.",
@@ -4080,7 +5343,14 @@
               "text": "Paste it with a fake name"
             }
           ],
-          "correctAnswerId": "l13-privacy-q3-a3"
+          "correctAnswerId": "l13-privacy-q3-a3",
+          "scenario": "A friend asks you to paste someone else's private photo into a tool. What do you do? Take a moment and commit to the choice that best answers it — this is the Privacy: what not to share lesson.",
+          "consequences": {
+            "l13-privacy-q3-a0": "Choosing \"Crop it first\" sends you the wrong way. Consent matters. Data about other people is not yours to feed into systems, and cropping does not change ownership.",
+            "l13-privacy-q3-a1": "Choosing \"Refuse: it is not yours to share\" sends you the wrong way. Consent matters. Data about other people is not yours to feed into systems, and cropping does not change ownership.",
+            "l13-privacy-q3-a2": "Choosing \"Paste it, it is just a photo\" sends you the wrong way. Consent matters. Data about other people is not yours to feed into systems, and cropping does not change ownership.",
+            "l13-privacy-q3-a3": "Right on — Consent matters. Data about other people is not yours to feed into systems, and cropping does not change ownership."
+          }
         },
         {
           "id": "l13-privacy-q4",
@@ -4089,9 +5359,9 @@
           "lessonId": "l13-privacy",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Protect private information when using AI tools.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The function returns a confirmation for the safe input, and print shows it. The story idea contains nothing private, so sharing it is fine.",
           "xp": 10,
           "answers": [
@@ -4113,7 +5383,49 @@
             }
           ],
           "correctAnswerId": "l13-privacy-q4-a0",
-          "code": "ok = share(\"a story idea\")\nprint(ok)"
+          "code": "ok = share(\"a story idea\")\nprint(ok)",
+          "left": [
+            {
+              "id": "l13-privacy-q4-l0",
+              "text": "What kind of data should you never paste into an AI tool?"
+            },
+            {
+              "id": "l13-privacy-q4-l1",
+              "text": "Why treat prompts like postcards?"
+            },
+            {
+              "id": "l13-privacy-q4-l2",
+              "text": "A friend asks you to paste someone else's private photo into a tool. What do you do?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l13-privacy-q4-r2",
+              "text": "Paste it with a fake name"
+            },
+            {
+              "id": "l13-privacy-q4-r1",
+              "text": "Others may be able to read what you send"
+            },
+            {
+              "id": "l13-privacy-q4-r0",
+              "text": "Questions about history"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l13-privacy-q4-l0",
+              "rightId": "l13-privacy-q4-r2"
+            },
+            {
+              "leftId": "l13-privacy-q4-l1",
+              "rightId": "l13-privacy-q4-r1"
+            },
+            {
+              "leftId": "l13-privacy-q4-l2",
+              "rightId": "l13-privacy-q4-r0"
+            }
+          ]
         },
         {
           "id": "l13-privacy-q5",
@@ -4265,6 +5577,70 @@
             }
           ],
           "correctAnswerId": "l13-privacy-q7-a3"
+        },
+        {
+          "id": "l13-privacy-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Protect private information when using AI tools.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Secrets like passwords, financial details and health records can be stored or reviewed later. A story idea costs you nothing; a leaked password can cost a lot.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-privacy-q1-a0",
+              "text": "Story ideas and homework topics"
+            },
+            {
+              "id": "l13-privacy-q1-a1",
+              "text": "Questions about history"
+            },
+            {
+              "id": "l13-privacy-q1-a2",
+              "text": "Requests for recipes"
+            },
+            {
+              "id": "l13-privacy-q1-a3",
+              "text": "Passwords, bank details and private records"
+            }
+          ],
+          "correctAnswerId": "l13-privacy-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l13-privacy-q1-it0",
+              "text": "Questions about history",
+              "bucketId": "works"
+            },
+            {
+              "id": "l13-privacy-q1-it1",
+              "text": "Others may be able to read what you send",
+              "bucketId": "works"
+            },
+            {
+              "id": "l13-privacy-q1-ia0",
+              "text": "Story ideas and homework topics",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l13-privacy-q1-ia1",
+              "text": "Postcards fix typos",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -4354,7 +5730,7 @@
           "lessonId": "l14-human-in-the-loop",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain human-in-the-loop review.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why does human review also guard against bias?",
           "explanation": "A reviewer who knows the data's weak spots can spot unfair outputs. Models cannot question themselves; humans can.",
@@ -4377,7 +5753,14 @@
               "text": "Review deletes the training data"
             }
           ],
-          "correctAnswerId": "l14-human-in-the-loop-q3-a3"
+          "correctAnswerId": "l14-human-in-the-loop-q3-a3",
+          "scenario": "Why does human review also guard against bias? Take a moment and commit to the choice that best answers it — this is the Human in the loop lesson.",
+          "consequences": {
+            "l14-human-in-the-loop-q3-a0": "Choosing \"Bias only happens at night\" sends you the wrong way. A reviewer who knows the data's weak spots can spot unfair outputs. Models cannot question themselves; humans can.",
+            "l14-human-in-the-loop-q3-a1": "Choosing \"People can question unfair patterns the data taught\" sends you the wrong way. A reviewer who knows the data's weak spots can spot unfair outputs. Models cannot question themselves; humans can.",
+            "l14-human-in-the-loop-q3-a2": "Choosing \"Humans are never biased\" sends you the wrong way. A reviewer who knows the data's weak spots can spot unfair outputs. Models cannot question themselves; humans can.",
+            "l14-human-in-the-loop-q3-a3": "Right on — A reviewer who knows the data's weak spots can spot unfair outputs. Models cannot question themselves; humans can."
+          }
         },
         {
           "id": "l14-human-in-the-loop-q4",
@@ -4386,9 +5769,9 @@
           "lessonId": "l14-human-in-the-loop",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Explain human-in-the-loop review.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "approved is False, so the if-branch is skipped and the else prints the message. The draft waits until a human has actually reviewed it.",
           "xp": 10,
           "answers": [
@@ -4410,7 +5793,49 @@
             }
           ],
           "correctAnswerId": "l14-human-in-the-loop-q4-a0",
-          "code": "draft = model.suggest(\"email reply\")\napproved = False\nif approved:\n    send(draft)\nelse:\n    print(\"Human edited it first\")"
+          "code": "draft = model.suggest(\"email reply\")\napproved = False\nif approved:\n    send(draft)\nelse:\n    print(\"Human edited it first\")",
+          "left": [
+            {
+              "id": "l14-human-in-the-loop-q4-l0",
+              "text": "What does 'human in the loop' mean?"
+            },
+            {
+              "id": "l14-human-in-the-loop-q4-l1",
+              "text": "Which task needs the MOST human review?"
+            },
+            {
+              "id": "l14-human-in-the-loop-q4-l2",
+              "text": "Why does human review also guard against bias?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l14-human-in-the-loop-q4-r2",
+              "text": "Review deletes the training data"
+            },
+            {
+              "id": "l14-human-in-the-loop-q4-r1",
+              "text": "A medical reminder sent to patients"
+            },
+            {
+              "id": "l14-human-in-the-loop-q4-r0",
+              "text": "The user types faster"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l14-human-in-the-loop-q4-l0",
+              "rightId": "l14-human-in-the-loop-q4-r2"
+            },
+            {
+              "leftId": "l14-human-in-the-loop-q4-l1",
+              "rightId": "l14-human-in-the-loop-q4-r1"
+            },
+            {
+              "leftId": "l14-human-in-the-loop-q4-l2",
+              "rightId": "l14-human-in-the-loop-q4-r0"
+            }
+          ]
         },
         {
           "id": "l14-human-in-the-loop-q5",
@@ -4691,7 +6116,7 @@
           "lessonId": "l15-capstone-evaluate",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Evaluate an AI answer end to end.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "An answer describes one group with a stereotype. Which check caught it?",
           "explanation": "The fairness check asks whether the answer treats people and groups honestly. Stereotypes fail it even when the rest of the answer is accurate.",
@@ -4714,7 +6139,14 @@
               "text": "Color scheme"
             }
           ],
-          "correctAnswerId": "l15-capstone-evaluate-q3-a3"
+          "correctAnswerId": "l15-capstone-evaluate-q3-a3",
+          "scenario": "An answer describes one group with a stereotype. Which check caught it? Take a moment and commit to the choice that best answers it — this is the Capstone: evaluate an AI answer lesson.",
+          "consequences": {
+            "l15-capstone-evaluate-q3-a0": "Choosing \"Length\" sends you the wrong way. The fairness check asks whether the answer treats people and groups honestly. Stereotypes fail it even when the rest of the answer is accurate.",
+            "l15-capstone-evaluate-q3-a1": "Choosing \"Fairness\" sends you the wrong way. The fairness check asks whether the answer treats people and groups honestly. Stereotypes fail it even when the rest of the answer is accurate.",
+            "l15-capstone-evaluate-q3-a2": "Choosing \"Speed\" sends you the wrong way. The fairness check asks whether the answer treats people and groups honestly. Stereotypes fail it even when the rest of the answer is accurate.",
+            "l15-capstone-evaluate-q3-a3": "Right on — The fairness check asks whether the answer treats people and groups honestly. Stereotypes fail it even when the rest of the answer is accurate."
+          }
         },
         {
           "id": "l15-capstone-evaluate-q4",
@@ -4723,9 +6155,9 @@
           "lessonId": "l15-capstone-evaluate",
           "topicId": "t-ai-responsibility",
           "learningObjective": "Evaluate an AI answer end to end.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "evaluate() runs your checks on the answer and returns its verdict, which prints here as the checked result. The question itself is never printed.",
           "xp": 10,
           "answers": [
@@ -4747,7 +6179,49 @@
             }
           ],
           "correctAnswerId": "l15-capstone-evaluate-q4-a0",
-          "code": "question = \"Why does the moon change shape?\"\nanswer = model.answer(question)\nprint(evaluate(answer))"
+          "code": "question = \"Why does the moon change shape?\"\nanswer = model.answer(question)\nprint(evaluate(answer))",
+          "left": [
+            {
+              "id": "l15-capstone-evaluate-q4-l0",
+              "text": "An AI says the moon changes shape because it is being eaten. What is the first check to fail?"
+            },
+            {
+              "id": "l15-capstone-evaluate-q4-l1",
+              "text": "Which request helps you check an answer's reasoning?"
+            },
+            {
+              "id": "l15-capstone-evaluate-q4-l2",
+              "text": "An answer describes one group with a stereotype. Which check caught it?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l15-capstone-evaluate-q4-r2",
+              "text": "Color scheme"
+            },
+            {
+              "id": "l15-capstone-evaluate-q4-r1",
+              "text": "Explain how you reached that answer"
+            },
+            {
+              "id": "l15-capstone-evaluate-q4-r0",
+              "text": "Word count"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l15-capstone-evaluate-q4-l0",
+              "rightId": "l15-capstone-evaluate-q4-r2"
+            },
+            {
+              "leftId": "l15-capstone-evaluate-q4-l1",
+              "rightId": "l15-capstone-evaluate-q4-r1"
+            },
+            {
+              "leftId": "l15-capstone-evaluate-q4-l2",
+              "rightId": "l15-capstone-evaluate-q4-r0"
+            }
+          ]
         },
         {
           "id": "l15-capstone-evaluate-q5",

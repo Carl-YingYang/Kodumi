@@ -4,6 +4,7 @@
   "language": "credit-debt",
   "description": "Borrow wisely, not blindly: how interest works, loan types, repayment plans, borrowing risks and building healthy credit habits.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -159,7 +160,7 @@
           "lessonId": "cd-l01-what-is-credit",
           "topicId": "t-credit-debt",
           "learningObjective": "Identify the principal in a loan.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "In any loan, what is the principal?",
           "explanation": "The principal is the original borrowed amount, while interest is the added charge for borrowing it.",
@@ -182,7 +183,14 @@
               "text": "The lender's branch address"
             }
           ],
-          "correctAnswerId": "cd-l01-what-is-credit-q3-a0"
+          "correctAnswerId": "cd-l01-what-is-credit-q3-a0",
+          "scenario": "In any loan, what is the principal? Take a moment and commit to the choice that best answers it — this is the What Is Credit? lesson.",
+          "consequences": {
+            "cd-l01-what-is-credit-q3-a0": "Right on — The principal is the original borrowed amount, while interest is the added charge for borrowing it.",
+            "cd-l01-what-is-credit-q3-a1": "Choosing \"The extra charge for borrowing\" sends you the wrong way. The principal is the original borrowed amount, while interest is the added charge for borrowing it.",
+            "cd-l01-what-is-credit-q3-a2": "Choosing \"The total of every payment made\" sends you the wrong way. The principal is the original borrowed amount, while interest is the added charge for borrowing it.",
+            "cd-l01-what-is-credit-q3-a3": "Choosing \"The lender's branch address\" sends you the wrong way. The principal is the original borrowed amount, while interest is the added charge for borrowing it."
+          }
         },
         {
           "id": "cd-l01-what-is-credit-q4",
@@ -191,9 +199,9 @@
           "lessonId": "cd-l01-what-is-credit",
           "topicId": "t-credit-debt",
           "learningObjective": "Correct the belief that credit is free money.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Nena thinks credit means extra money she gets to keep. What is wrong with that view?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Credit is not a gift: repayment of the full amount, usually with interest, is the whole basis of borrowing.",
           "xp": 12,
           "answers": [
@@ -214,7 +222,49 @@
               "text": "Every borrowed peso must be repaid, usually with added interest"
             }
           ],
-          "correctAnswerId": "cd-l01-what-is-credit-q4-a3"
+          "correctAnswerId": "cd-l01-what-is-credit-q4-a3",
+          "left": [
+            {
+              "id": "cd-l01-what-is-credit-q4-l0",
+              "text": "What is credit in simple terms?"
+            },
+            {
+              "id": "cd-l01-what-is-credit-q4-l1",
+              "text": "Jay-R takes home a phone today through an installment plan and will pay monthly for a year…"
+            },
+            {
+              "id": "cd-l01-what-is-credit-q4-l2",
+              "text": "In any loan, what is the principal?"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l01-what-is-credit-q4-r2",
+              "text": "The original amount borrowed"
+            },
+            {
+              "id": "cd-l01-what-is-credit-q4-r1",
+              "text": "Credit"
+            },
+            {
+              "id": "cd-l01-what-is-credit-q4-r0",
+              "text": "Using money or goods now with a promise to pay later"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l01-what-is-credit-q4-l0",
+              "rightId": "cd-l01-what-is-credit-q4-r2"
+            },
+            {
+              "leftId": "cd-l01-what-is-credit-q4-l1",
+              "rightId": "cd-l01-what-is-credit-q4-r1"
+            },
+            {
+              "leftId": "cd-l01-what-is-credit-q4-l2",
+              "rightId": "cd-l01-what-is-credit-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l01-what-is-credit-q5",
@@ -334,7 +384,7 @@
           "lessonId": "cd-l02-how-interest-works",
           "topicId": "t-credit-debt",
           "learningObjective": "Compute a sample total repayment.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Using the same sample loan of ₱1,000 at 5 percent per month, what is the total repayment if you pay after exactly one month?",
           "explanation": "Add the ₱50 interest to the principal: ₱1,000 + ₱50 = ₱1,050.",
@@ -357,7 +407,14 @@
               "text": "₱950"
             }
           ],
-          "correctAnswerId": "cd-l02-how-interest-works-q3-a1"
+          "correctAnswerId": "cd-l02-how-interest-works-q3-a1",
+          "scenario": "Using the same sample loan of ₱1,000 at 5 percent per month, what is the total repayment if you pay after exactly one month? Take a moment and commit to the choice that best answers it — this is the How Interest Works lesson.",
+          "consequences": {
+            "cd-l02-how-interest-works-q3-a0": "Choosing \"₱1,005\" sends you the wrong way. Add the ₱50 interest to the principal: ₱1,000 + ₱50 = ₱1,050.",
+            "cd-l02-how-interest-works-q3-a1": "Right on — Add the ₱50 interest to the principal: ₱1,000 + ₱50 = ₱1,050.",
+            "cd-l02-how-interest-works-q3-a2": "Choosing \"₱1,500\" sends you the wrong way. Add the ₱50 interest to the principal: ₱1,000 + ₱50 = ₱1,050.",
+            "cd-l02-how-interest-works-q3-a3": "Choosing \"₱950\" sends you the wrong way. Add the ₱50 interest to the principal: ₱1,000 + ₱50 = ₱1,050."
+          }
         },
         {
           "id": "cd-l02-how-interest-works-q4",
@@ -366,9 +423,9 @@
           "lessonId": "cd-l02-how-interest-works",
           "topicId": "t-credit-debt",
           "learningObjective": "Compute simple interest over several months.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A ₱2,000 sample loan charges 10 percent simple interest per month. How much interest accumulates over three months?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Monthly interest is ₱2,000 × 0.10 = ₱200, so three months cost ₱200 × 3 = ₱600; the ₱2,600 figure would be the total including principal.",
           "xp": 12,
           "answers": [
@@ -389,7 +446,49 @@
               "text": "₱2,600"
             }
           ],
-          "correctAnswerId": "cd-l02-how-interest-works-q4-a2"
+          "correctAnswerId": "cd-l02-how-interest-works-q4-a2",
+          "left": [
+            {
+              "id": "cd-l02-how-interest-works-q4-l0",
+              "text": "What does interest represent in a loan?"
+            },
+            {
+              "id": "cd-l02-how-interest-works-q4-l1",
+              "text": "For example, a ₱1,000 sample loan charges 5 percent interest per month. How much interest is…"
+            },
+            {
+              "id": "cd-l02-how-interest-works-q4-l2",
+              "text": "Using the same sample loan of ₱1,000 at 5 percent per month, what is the total repayment if…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l02-how-interest-works-q4-r2",
+              "text": "₱1,050"
+            },
+            {
+              "id": "cd-l02-how-interest-works-q4-r1",
+              "text": "₱50"
+            },
+            {
+              "id": "cd-l02-how-interest-works-q4-r0",
+              "text": "The charge paid for using borrowed money"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l02-how-interest-works-q4-l0",
+              "rightId": "cd-l02-how-interest-works-q4-r2"
+            },
+            {
+              "leftId": "cd-l02-how-interest-works-q4-l1",
+              "rightId": "cd-l02-how-interest-works-q4-r1"
+            },
+            {
+              "leftId": "cd-l02-how-interest-works-q4-l2",
+              "rightId": "cd-l02-how-interest-works-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l02-how-interest-works-q5",
@@ -509,7 +608,7 @@
           "lessonId": "cd-l03-types-of-loans",
           "topicId": "t-credit-debt",
           "learningObjective": "Contrast informal and formal borrowing.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How does informal borrowing from family or friends usually differ from a formal loan?",
           "explanation": "Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
@@ -532,7 +631,14 @@
               "text": "It relies on personal trust instead of formal written terms"
             }
           ],
-          "correctAnswerId": "cd-l03-types-of-loans-q3-a3"
+          "correctAnswerId": "cd-l03-types-of-loans-q3-a3",
+          "scenario": "How does informal borrowing from family or friends usually differ from a formal loan? Take a moment and commit to the choice that best answers it — this is the Understanding Different Types of Loans lesson.",
+          "consequences": {
+            "cd-l03-types-of-loans-q3-a0": "Choosing \"It always charges more than any bank\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a1": "Choosing \"It can never be repaid early\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a2": "Choosing \"It never involves any repayment at all\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a3": "Right on — Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements."
+          }
         },
         {
           "id": "cd-l03-types-of-loans-q4",
@@ -541,9 +647,9 @@
           "lessonId": "cd-l03-types-of-loans",
           "topicId": "t-credit-debt",
           "learningObjective": "Match equipment needs to a business loan.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Mang Danny wants to buy a freezer to grow his fish vending business. Which loan purpose matches?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Equipment that supports a business, like a freezer for vending, points toward a small business loan.",
           "xp": 12,
           "answers": [
@@ -564,7 +670,49 @@
               "text": "Borrowing to repay a neighbor's debt"
             }
           ],
-          "correctAnswerId": "cd-l03-types-of-loans-q4-a1"
+          "correctAnswerId": "cd-l03-types-of-loans-q4-a1",
+          "left": [
+            {
+              "id": "cd-l03-types-of-loans-q4-l0",
+              "text": "Which borrowing arrangement ties the loan directly to an item you take home, like a phone?"
+            },
+            {
+              "id": "cd-l03-types-of-loans-q4-l1",
+              "text": "Aling Nena needs ₱15,000 in cash for tuition and will repay monthly from her market earnings…"
+            },
+            {
+              "id": "cd-l03-types-of-loans-q4-l2",
+              "text": "How does informal borrowing from family or friends usually differ from a formal loan?"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l03-types-of-loans-q4-r2",
+              "text": "It relies on personal trust instead of formal written terms"
+            },
+            {
+              "id": "cd-l03-types-of-loans-q4-r1",
+              "text": "A personal or salary loan"
+            },
+            {
+              "id": "cd-l03-types-of-loans-q4-r0",
+              "text": "An installment plan or purchase financing"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l03-types-of-loans-q4-l0",
+              "rightId": "cd-l03-types-of-loans-q4-r2"
+            },
+            {
+              "leftId": "cd-l03-types-of-loans-q4-l1",
+              "rightId": "cd-l03-types-of-loans-q4-r1"
+            },
+            {
+              "leftId": "cd-l03-types-of-loans-q4-l2",
+              "rightId": "cd-l03-types-of-loans-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l03-types-of-loans-q5",
@@ -684,7 +832,7 @@
           "lessonId": "cd-l04-comparing-loan-costs",
           "topicId": "t-credit-debt",
           "learningObjective": "Compare two offers by total repayment.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Sample Offer A repays ₱4,500 in total. Sample Offer B repays a ₱4,000 principal plus ₱300 interest. Which offer costs less overall?",
           "explanation": "Offer A totals ₱4,500 while Offer B totals ₱4,000 + ₱300 = ₱4,300, so Offer B costs ₱200 less overall.",
@@ -707,7 +855,14 @@
               "text": "Offer A, because it charges less interest"
             }
           ],
-          "correctAnswerId": "cd-l04-comparing-loan-costs-q3-a2"
+          "correctAnswerId": "cd-l04-comparing-loan-costs-q3-a2",
+          "scenario": "Sample Offer A repays ₱4,500 in total. Sample Offer B repays a ₱4,000 principal plus ₱300 interest. Which offer costs less overall? Take a moment and commit to the choice that best answers it — this is the Comparing Loan Costs and Repayment Terms lesson.",
+          "consequences": {
+            "cd-l04-comparing-loan-costs-q3-a0": "Choosing \"Offer A, because it finishes sooner\" sends you the wrong way. Offer A totals ₱4,500 while Offer B totals ₱4,000 + ₱300 = ₱4,300, so Offer B costs ₱200 less overall.",
+            "cd-l04-comparing-loan-costs-q3-a1": "Choosing \"Both cost exactly the same\" sends you the wrong way. Offer A totals ₱4,500 while Offer B totals ₱4,000 + ₱300 = ₱4,300, so Offer B costs ₱200 less overall.",
+            "cd-l04-comparing-loan-costs-q3-a2": "Right on — Offer A totals ₱4,500 while Offer B totals ₱4,000 + ₱300 = ₱4,300, so Offer B costs ₱200 less overall.",
+            "cd-l04-comparing-loan-costs-q3-a3": "Choosing \"Offer A, because it charges less interest\" sends you the wrong way. Offer A totals ₱4,500 while Offer B totals ₱4,000 + ₱300 = ₱4,300, so Offer B costs ₱200 less overall."
+          }
         },
         {
           "id": "cd-l04-comparing-loan-costs-q4",
@@ -716,9 +871,9 @@
           "lessonId": "cd-l04-comparing-loan-costs",
           "topicId": "t-credit-debt",
           "learningObjective": "Correct the belief that longer terms are cheaper.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Ren believes a longer repayment term always makes a loan cheaper. What is the flaw in that belief?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Stretching the term lowers each monthly payment but often adds more interest, raising the total cost.",
           "xp": 10,
           "answers": [
@@ -739,7 +894,49 @@
               "text": "Longer terms are banned in lending"
             }
           ],
-          "correctAnswerId": "cd-l04-comparing-loan-costs-q4-a0"
+          "correctAnswerId": "cd-l04-comparing-loan-costs-q4-a0",
+          "left": [
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-l0",
+              "text": "When comparing two loan offers, which figure shows the truest cost?"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-l1",
+              "text": "A sample loan of ₱6,000 is repaid as a total of ₱6,600 across six equal monthly payments. How…"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-l2",
+              "text": "Sample Offer A repays ₱4,500 in total. Sample Offer B repays a ₱4,000 principal plus ₱300…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-r2",
+              "text": "Offer B, because its total of ₱4,300 is lower"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-r1",
+              "text": "₱1,100"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-q4-r0",
+              "text": "The total repayable amount, including interest and fees"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l04-comparing-loan-costs-q4-l0",
+              "rightId": "cd-l04-comparing-loan-costs-q4-r2"
+            },
+            {
+              "leftId": "cd-l04-comparing-loan-costs-q4-l1",
+              "rightId": "cd-l04-comparing-loan-costs-q4-r1"
+            },
+            {
+              "leftId": "cd-l04-comparing-loan-costs-q4-l2",
+              "rightId": "cd-l04-comparing-loan-costs-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l04-comparing-loan-costs-q5",
@@ -894,7 +1091,7 @@
           "lessonId": "cd-l05-borrowing-risks",
           "topicId": "t-credit-debt",
           "learningObjective": "Correct the belief that missed payments pause debt.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Tito Louie believes missed payments simply pause the loan. What tends to happen instead?",
           "explanation": "Unpaid periods usually add interest and penalties, so the debt grows rather than pausing.",
@@ -917,7 +1114,14 @@
               "text": "Interest and penalties can make the debt grow while unpaid"
             }
           ],
-          "correctAnswerId": "cd-l05-borrowing-risks-q3-a3"
+          "correctAnswerId": "cd-l05-borrowing-risks-q3-a3",
+          "scenario": "Tito Louie believes missed payments simply pause the loan. What tends to happen instead? Take a moment and commit to the choice that best answers it — this is the Understanding Borrowing Risks lesson.",
+          "consequences": {
+            "cd-l05-borrowing-risks-q3-a0": "Choosing \"The debt stops growing during missed months\" sends you the wrong way. Unpaid periods usually add interest and penalties, so the debt grows rather than pausing.",
+            "cd-l05-borrowing-risks-q3-a1": "Choosing \"The lender cancels the debt out of kindness\" sends you the wrong way. Unpaid periods usually add interest and penalties, so the debt grows rather than pausing.",
+            "cd-l05-borrowing-risks-q3-a2": "Choosing \"Missed payments improve the borrower's record\" sends you the wrong way. Unpaid periods usually add interest and penalties, so the debt grows rather than pausing.",
+            "cd-l05-borrowing-risks-q3-a3": "Right on — Unpaid periods usually add interest and penalties, so the debt grows rather than pausing."
+          }
         },
         {
           "id": "cd-l05-borrowing-risks-q4",
@@ -926,9 +1130,9 @@
           "lessonId": "cd-l05-borrowing-risks",
           "topicId": "t-credit-debt",
           "learningObjective": "Test affordability against income loss.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Before borrowing ₱10,000, which question best tests whether Ana can really handle the risk?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Testing the payment against possible income loss reveals whether the loan survives real-life setbacks.",
           "xp": 12,
           "answers": [
@@ -949,7 +1153,49 @@
               "text": "Does the lender have a nice office?"
             }
           ],
-          "correctAnswerId": "cd-l05-borrowing-risks-q4-a1"
+          "correctAnswerId": "cd-l05-borrowing-risks-q4-a1",
+          "left": [
+            {
+              "id": "cd-l05-borrowing-risks-q4-l0",
+              "text": "What does default on a loan mean?"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-q4-l1",
+              "text": "Rey's motorcycle loan uses the motorcycle itself as collateral. What is at stake if he cannot…"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-q4-l2",
+              "text": "Tito Louie believes missed payments simply pause the loan. What tends to happen instead?"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l05-borrowing-risks-q4-r2",
+              "text": "Interest and penalties can make the debt grow while unpaid"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-q4-r1",
+              "text": "The motorcycle pledged as collateral"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-q4-r0",
+              "text": "Failing to repay as agreed"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l05-borrowing-risks-q4-l0",
+              "rightId": "cd-l05-borrowing-risks-q4-r2"
+            },
+            {
+              "leftId": "cd-l05-borrowing-risks-q4-l1",
+              "rightId": "cd-l05-borrowing-risks-q4-r1"
+            },
+            {
+              "leftId": "cd-l05-borrowing-risks-q4-l2",
+              "rightId": "cd-l05-borrowing-risks-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l05-borrowing-risks-q5",
@@ -1069,7 +1315,7 @@
           "lessonId": "cd-l06-recognizing-overborrowing",
           "topicId": "t-credit-debt",
           "learningObjective": "Compute the share of income spent on debt.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A household earns ₱12,000 monthly and pays ₱4,000 in debt payments. Roughly what share of income goes to debt?",
           "explanation": "₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
@@ -1092,7 +1338,14 @@
               "text": "About nine tenths"
             }
           ],
-          "correctAnswerId": "cd-l06-recognizing-overborrowing-q3-a2"
+          "correctAnswerId": "cd-l06-recognizing-overborrowing-q3-a2",
+          "scenario": "A household earns ₱12,000 monthly and pays ₱4,000 in debt payments. Roughly what share of income goes to debt? Take a moment and commit to the choice that best answers it — this is the Recognizing Overborrowing lesson.",
+          "consequences": {
+            "cd-l06-recognizing-overborrowing-q3-a0": "Choosing \"About one tenth\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
+            "cd-l06-recognizing-overborrowing-q3-a1": "Choosing \"About one half\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
+            "cd-l06-recognizing-overborrowing-q3-a2": "Right on — ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
+            "cd-l06-recognizing-overborrowing-q3-a3": "Choosing \"About nine tenths\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials."
+          }
         },
         {
           "id": "cd-l06-recognizing-overborrowing-q4",
@@ -1101,9 +1354,9 @@
           "lessonId": "cd-l06-recognizing-overborrowing",
           "topicId": "t-credit-debt",
           "learningObjective": "Explain why more debt deepens the problem.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Joel believes borrowing more is the best fix when payments feel tight. Why can that deepen the problem?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Adding new debt stacks more payments and interest on top of the old load, deepening the strain instead of easing it.",
           "xp": 10,
           "answers": [
@@ -1124,7 +1377,49 @@
               "text": "New debt adds payments and charges on top of the existing load"
             }
           ],
-          "correctAnswerId": "cd-l06-recognizing-overborrowing-q4-a3"
+          "correctAnswerId": "cd-l06-recognizing-overborrowing-q4-a3",
+          "left": [
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-l0",
+              "text": "What does overborrowing mean?"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-l1",
+              "text": "Mila pays three lenders on different dates and last week borrowed from a fourth just to cover…"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-l2",
+              "text": "A household earns ₱12,000 monthly and pays ₱4,000 in debt payments. Roughly what share of…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-r2",
+              "text": "About one third"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-r1",
+              "text": "Borrowing from a new source to repay an old one"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-q4-r0",
+              "text": "Taking on debt payments that crowd out daily needs"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-q4-l0",
+              "rightId": "cd-l06-recognizing-overborrowing-q4-r2"
+            },
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-q4-l1",
+              "rightId": "cd-l06-recognizing-overborrowing-q4-r1"
+            },
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-q4-l2",
+              "rightId": "cd-l06-recognizing-overborrowing-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l06-recognizing-overborrowing-q5",
@@ -1244,7 +1539,7 @@
           "lessonId": "cd-l07-debt-repayment-plan",
           "topicId": "t-credit-debt",
           "learningObjective": "Contrast the two repayment ordering strategies.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How do the two common ordering strategies for repayment differ?",
           "explanation": "Highest-interest-first minimizes total charges, while smallest-balance-first delivers quick wins that keep motivation up.",
@@ -1267,7 +1562,14 @@
               "text": "One works only for business loans"
             }
           ],
-          "correctAnswerId": "cd-l07-debt-repayment-plan-q3-a1"
+          "correctAnswerId": "cd-l07-debt-repayment-plan-q3-a1",
+          "scenario": "How do the two common ordering strategies for repayment differ? Take a moment and commit to the choice that best answers it — this is the Creating a Debt Repayment Plan lesson.",
+          "consequences": {
+            "cd-l07-debt-repayment-plan-q3-a0": "Choosing \"One is legal while the other is not\" sends you the wrong way. Highest-interest-first minimizes total charges, while smallest-balance-first delivers quick wins that keep motivation up.",
+            "cd-l07-debt-repayment-plan-q3-a1": "Right on — Highest-interest-first minimizes total charges, while smallest-balance-first delivers quick wins that keep motivation up.",
+            "cd-l07-debt-repayment-plan-q3-a2": "Choosing \"One pays nothing while the other pays double\" sends you the wrong way. Highest-interest-first minimizes total charges, while smallest-balance-first delivers quick wins that keep motivation up.",
+            "cd-l07-debt-repayment-plan-q3-a3": "Choosing \"One works only for business loans\" sends you the wrong way. Highest-interest-first minimizes total charges, while smallest-balance-first delivers quick wins that keep motivation up."
+          }
         },
         {
           "id": "cd-l07-debt-repayment-plan-q4",
@@ -1276,9 +1578,9 @@
           "lessonId": "cd-l07-debt-repayment-plan",
           "topicId": "t-credit-debt",
           "learningObjective": "Explain the cost of late payments.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Dindo treats due dates as loose suggestions and often pays a few days late. Why do on-time payments matter more?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Late payments can trigger extra charges and weaken your record, which makes future borrowing harder or costlier.",
           "xp": 10,
           "answers": [
@@ -1299,7 +1601,49 @@
               "text": "Due dates exist only for decoration"
             }
           ],
-          "correctAnswerId": "cd-l07-debt-repayment-plan-q4-a0"
+          "correctAnswerId": "cd-l07-debt-repayment-plan-q4-a0",
+          "left": [
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-l0",
+              "text": "What is the first step in building a debt repayment plan?"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-l1",
+              "text": "Wanda has covered all her minimum payments and has one extra ₱500 this month. Using the…"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-l2",
+              "text": "How do the two common ordering strategies for repayment differ?"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-r2",
+              "text": "One attacks the highest interest first while the other clears the smallest balance first"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-r1",
+              "text": "Toward the debt charging the most interest"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-q4-r0",
+              "text": "Listing every debt with its balance, rate and due date"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l07-debt-repayment-plan-q4-l0",
+              "rightId": "cd-l07-debt-repayment-plan-q4-r2"
+            },
+            {
+              "leftId": "cd-l07-debt-repayment-plan-q4-l1",
+              "rightId": "cd-l07-debt-repayment-plan-q4-r1"
+            },
+            {
+              "leftId": "cd-l07-debt-repayment-plan-q4-l2",
+              "rightId": "cd-l07-debt-repayment-plan-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l07-debt-repayment-plan-q5",
@@ -1479,7 +1823,7 @@
           "lessonId": "cd-l08-predatory-lending-scams",
           "topicId": "t-credit-debt",
           "learningObjective": "Compute the weekly percentage cost of a sample scheme.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "In one generic daily-collection scheme, you borrow ₱100 today and repay ₱150 after seven days. What percentage cost does that week carry on the ₱100?",
           "explanation": "The extra ₱50 on ₱100 is 50 percent for just seven days, a cost that becomes enormous if repeated every week.",
@@ -1502,7 +1846,14 @@
               "text": "150 percent"
             }
           ],
-          "correctAnswerId": "cd-l08-predatory-lending-scams-q3-a0"
+          "correctAnswerId": "cd-l08-predatory-lending-scams-q3-a0",
+          "scenario": "In one generic daily-collection scheme, you borrow ₱100 today and repay ₱150 after seven days. What percentage cost does that week carry on the ₱100? Take a moment and commit to the choice that best answers it — this is the Recognizing Predatory Lending and Loan Scams lesson.",
+          "consequences": {
+            "cd-l08-predatory-lending-scams-q3-a0": "Right on — The extra ₱50 on ₱100 is 50 percent for just seven days, a cost that becomes enormous if repeated every week.",
+            "cd-l08-predatory-lending-scams-q3-a1": "Choosing \"15 percent\" sends you the wrong way. The extra ₱50 on ₱100 is 50 percent for just seven days, a cost that becomes enormous if repeated every week.",
+            "cd-l08-predatory-lending-scams-q3-a2": "Choosing \"5 percent\" sends you the wrong way. The extra ₱50 on ₱100 is 50 percent for just seven days, a cost that becomes enormous if repeated every week.",
+            "cd-l08-predatory-lending-scams-q3-a3": "Choosing \"150 percent\" sends you the wrong way. The extra ₱50 on ₱100 is 50 percent for just seven days, a cost that becomes enormous if repeated every week."
+          }
         },
         {
           "id": "cd-l08-predatory-lending-scams-q4",
@@ -1511,9 +1862,9 @@
           "lessonId": "cd-l08-predatory-lending-scams",
           "topicId": "t-credit-debt",
           "learningObjective": "Identify coercion through held personal items.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A collector insists on keeping Mila's phone and ID until her small loan is repaid. Why is this a warning sign?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Holding personal items or documents as leverage is a coercive tactic associated with predatory informal lending.",
           "xp": 10,
           "answers": [
@@ -1534,7 +1885,49 @@
               "text": "IDs expire faster while held"
             }
           ],
-          "correctAnswerId": "cd-l08-predatory-lending-scams-q4-a1"
+          "correctAnswerId": "cd-l08-predatory-lending-scams-q4-a1",
+          "left": [
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-l0",
+              "text": "Which is a typical sign of predatory lending?"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-l1",
+              "text": "An online lending app promises guaranteed approval if you send a processing fee before any…"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-l2",
+              "text": "In one generic daily-collection scheme, you borrow ₱100 today and repay ₱150 after seven days…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-r2",
+              "text": "50 percent"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-r1",
+              "text": "An advance-fee scam"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-q4-r0",
+              "text": "Charges that are never fully explained"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l08-predatory-lending-scams-q4-l0",
+              "rightId": "cd-l08-predatory-lending-scams-q4-r2"
+            },
+            {
+              "leftId": "cd-l08-predatory-lending-scams-q4-l1",
+              "rightId": "cd-l08-predatory-lending-scams-q4-r1"
+            },
+            {
+              "leftId": "cd-l08-predatory-lending-scams-q4-l2",
+              "rightId": "cd-l08-predatory-lending-scams-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l08-predatory-lending-scams-q5",
@@ -1654,7 +2047,7 @@
           "lessonId": "cd-l09-responsible-credit-habits",
           "topicId": "t-credit-debt",
           "learningObjective": "Explain what on-time repayment protects.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Ben treats due dates as flexible suggestions. What does steady on-time repayment actually protect?",
           "explanation": "On-time repayment avoids late charges and protects the record that future credit decisions may rely on.",
@@ -1677,7 +2070,14 @@
               "text": "His ability to skip reading contracts"
             }
           ],
-          "correctAnswerId": "cd-l09-responsible-credit-habits-q3-a2"
+          "correctAnswerId": "cd-l09-responsible-credit-habits-q3-a2",
+          "scenario": "Ben treats due dates as flexible suggestions. What does steady on-time repayment actually protect? Take a moment and commit to the choice that best answers it — this is the Building Responsible Credit Habits lesson.",
+          "consequences": {
+            "cd-l09-responsible-credit-habits-q3-a0": "Choosing \"His freedom from ever budgeting again\" sends you the wrong way. On-time repayment avoids late charges and protects the record that future credit decisions may rely on.",
+            "cd-l09-responsible-credit-habits-q3-a1": "Choosing \"His chance to borrow triple next time\" sends you the wrong way. On-time repayment avoids late charges and protects the record that future credit decisions may rely on.",
+            "cd-l09-responsible-credit-habits-q3-a2": "Right on — On-time repayment avoids late charges and protects the record that future credit decisions may rely on.",
+            "cd-l09-responsible-credit-habits-q3-a3": "Choosing \"His ability to skip reading contracts\" sends you the wrong way. On-time repayment avoids late charges and protects the record that future credit decisions may rely on."
+          }
         },
         {
           "id": "cd-l09-responsible-credit-habits-q4",
@@ -1686,9 +2086,9 @@
           "lessonId": "cd-l09-responsible-credit-habits",
           "topicId": "t-credit-debt",
           "learningObjective": "Prepare responsibly before urgent borrowing.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Facing a family emergency, which preparation shows the most responsible approach to taking a salary loan?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Matching the payment to your budget and reading all terms turns an urgent need into a managed, responsible decision.",
           "xp": 12,
           "answers": [
@@ -1709,7 +2109,49 @@
               "text": "Skipping the terms because approval feels exciting"
             }
           ],
-          "correctAnswerId": "cd-l09-responsible-credit-habits-q4-a0"
+          "correctAnswerId": "cd-l09-responsible-credit-habits-q4-a0",
+          "left": [
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-l0",
+              "text": "Which habit belongs to responsible borrowing?"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-l1",
+              "text": "Karla repaid a ₱2,000 sample loan exactly on schedule. What does that track record most likely…"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-l2",
+              "text": "Ben treats due dates as flexible suggestions. What does steady on-time repayment actually…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-r2",
+              "text": "His record and wallet from extra charges and weaker future options"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-r1",
+              "text": "Makes future credit easier and possibly cheaper"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-q4-r0",
+              "text": "Reading every term before signing"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l09-responsible-credit-habits-q4-l0",
+              "rightId": "cd-l09-responsible-credit-habits-q4-r2"
+            },
+            {
+              "leftId": "cd-l09-responsible-credit-habits-q4-l1",
+              "rightId": "cd-l09-responsible-credit-habits-q4-r1"
+            },
+            {
+              "leftId": "cd-l09-responsible-credit-habits-q4-l2",
+              "rightId": "cd-l09-responsible-credit-habits-q4-r0"
+            }
+          ]
         },
         {
           "id": "cd-l09-responsible-credit-habits-q5",

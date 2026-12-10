@@ -4,6 +4,7 @@
   "language": "banking",
   "description": "Everyday money, explained: bank accounts, fees, statements, debit cards, e-wallets, QR payments and staying safe from scams.",
   "difficulty": "beginner",
+  "difficultyStars": 1,
   "available": true,
   "accent": "lavender",
   "objectives": [
@@ -158,7 +159,7 @@
           "lessonId": "bp-l01-what-is-a-bank",
           "topicId": "t-banking",
           "learningObjective": "Identify which actions move money in or out.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which action moves money OUT of a bank account?",
           "explanation": "A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds.",
@@ -181,7 +182,14 @@
               "text": "Checking the balance on an app"
             }
           ],
-          "correctAnswerId": "bp-l01-what-is-a-bank-q3-a2"
+          "correctAnswerId": "bp-l01-what-is-a-bank-q3-a2",
+          "scenario": "Which action moves money OUT of a bank account? Take a moment and commit to the choice that best answers it — this is the What Is a Bank and How Does It Work? lesson.",
+          "consequences": {
+            "bp-l01-what-is-a-bank-q3-a0": "Choosing \"Receiving a salary deposit\" sends you the wrong way. A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds.",
+            "bp-l01-what-is-a-bank-q3-a1": "Choosing \"Receiving a transfer from a relative\" sends you the wrong way. A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds.",
+            "bp-l01-what-is-a-bank-q3-a2": "Right on — A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds.",
+            "bp-l01-what-is-a-bank-q3-a3": "Choosing \"Checking the balance on an app\" sends you the wrong way. A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds."
+          }
         },
         {
           "id": "bp-l01-what-is-a-bank-q4",
@@ -190,9 +198,9 @@
           "lessonId": "bp-l01-what-is-a-bank",
           "topicId": "t-banking",
           "learningObjective": "Explain how banks use deposits while honoring withdrawals.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Some people think deposited money just sits untouched in a vault forever. Why is that view incomplete?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Banks pool deposits and lend much of the money out, but they keep enough on hand so customers can still withdraw anytime.",
           "xp": 12,
           "answers": [
@@ -213,7 +221,49 @@
               "text": "Banks use deposits to fund loans while keeping withdrawals available"
             }
           ],
-          "correctAnswerId": "bp-l01-what-is-a-bank-q4-a3"
+          "correctAnswerId": "bp-l01-what-is-a-bank-q4-a3",
+          "left": [
+            {
+              "id": "bp-l01-what-is-a-bank-q4-l0",
+              "text": "What is the main job of a bank?"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-l1",
+              "text": "Mika deposits her ₱300 school allowance at a local bank on Monday morning. What does the bank…"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-l2",
+              "text": "Which action moves money OUT of a bank account?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l01-what-is-a-bank-q4-r2",
+              "text": "Withdrawing cash for market money"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-r1",
+              "text": "The amount credited to her account"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-r0",
+              "text": "Keep deposits safe and help move money"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l01-what-is-a-bank-q4-l0",
+              "rightId": "bp-l01-what-is-a-bank-q4-r2"
+            },
+            {
+              "leftId": "bp-l01-what-is-a-bank-q4-l1",
+              "rightId": "bp-l01-what-is-a-bank-q4-r1"
+            },
+            {
+              "leftId": "bp-l01-what-is-a-bank-q4-l2",
+              "rightId": "bp-l01-what-is-a-bank-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l01-what-is-a-bank-q5",
@@ -333,7 +383,7 @@
           "lessonId": "bp-l02-basic-bank-accounts",
           "topicId": "t-banking",
           "learningObjective": "Contrast savings and checking accounts.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A classmate claims savings and checking accounts are exactly the same. What is the clearest difference?",
           "explanation": "Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks.",
@@ -356,7 +406,14 @@
               "text": "Savings accounts can never be closed once opened"
             }
           ],
-          "correctAnswerId": "bp-l02-basic-bank-accounts-q3-a1"
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q3-a1",
+          "scenario": "A classmate claims savings and checking accounts are exactly the same. What is the clearest difference? Take a moment and commit to the choice that best answers it — this is the Understanding Basic Bank Accounts lesson.",
+          "consequences": {
+            "bp-l02-basic-bank-accounts-q3-a0": "Choosing \"They differ only in the color of the card\" sends you the wrong way. Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks.",
+            "bp-l02-basic-bank-accounts-q3-a1": "Right on — Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks.",
+            "bp-l02-basic-bank-accounts-q3-a2": "Choosing \"Checking accounts always earn more interest than savings accounts\" sends you the wrong way. Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks.",
+            "bp-l02-basic-bank-accounts-q3-a3": "Choosing \"Savings accounts can never be closed once opened\" sends you the wrong way. Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks."
+          }
         },
         {
           "id": "bp-l02-basic-bank-accounts-q4",
@@ -365,9 +422,9 @@
           "lessonId": "bp-l02-basic-bank-accounts",
           "topicId": "t-banking",
           "learningObjective": "Pair accounts with salary flow and a savings goal.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Bea just started her first job and wants her salary deposited somewhere easy to withdraw, plus a separate emergency fund. What is a sensible setup?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Pairing a transaction-friendly account for salary with a separate savings account keeps everyday money and emergency money apart.",
           "xp": 12,
           "answers": [
@@ -388,7 +445,49 @@
               "text": "A lending account that automatically borrows every month"
             }
           ],
-          "correctAnswerId": "bp-l02-basic-bank-accounts-q4-a0"
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q4-a0",
+          "left": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-l0",
+              "text": "Which account type is mainly designed for setting money aside and saving it?"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-l1",
+              "text": "Lito owns a sari-sari store, receives many payments daily, and occasionally writes checks to…"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-l2",
+              "text": "A classmate claims savings and checking accounts are exactly the same. What is the clearest…"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-r2",
+              "text": "Savings accounts focus on keeping money while checking accounts handle frequent transactions"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-r1",
+              "text": "A checking account built for frequent transactions"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-r0",
+              "text": "A savings account"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l02-basic-bank-accounts-q4-l0",
+              "rightId": "bp-l02-basic-bank-accounts-q4-r2"
+            },
+            {
+              "leftId": "bp-l02-basic-bank-accounts-q4-l1",
+              "rightId": "bp-l02-basic-bank-accounts-q4-r1"
+            },
+            {
+              "leftId": "bp-l02-basic-bank-accounts-q4-l2",
+              "rightId": "bp-l02-basic-bank-accounts-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l02-basic-bank-accounts-q5",
@@ -508,7 +607,7 @@
           "lessonId": "bp-l03-fees-and-statements",
           "topicId": "t-banking",
           "learningObjective": "Recognize items that appear on a statement.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which item would most likely appear on a bank statement?",
           "explanation": "Statements list money movements and charges like transfer fees, not unrelated personal details.",
@@ -531,7 +630,14 @@
               "text": "The account holder's school grades"
             }
           ],
-          "correctAnswerId": "bp-l03-fees-and-statements-q3-a0"
+          "correctAnswerId": "bp-l03-fees-and-statements-q3-a0",
+          "scenario": "Which item would most likely appear on a bank statement? Take a moment and commit to the choice that best answers it — this is the Understanding Banking Fees and Statements lesson.",
+          "consequences": {
+            "bp-l03-fees-and-statements-q3-a0": "Right on — Statements list money movements and charges like transfer fees, not unrelated personal details.",
+            "bp-l03-fees-and-statements-q3-a1": "Choosing \"The weather on withdrawal days\" sends you the wrong way. Statements list money movements and charges like transfer fees, not unrelated personal details.",
+            "bp-l03-fees-and-statements-q3-a2": "Choosing \"Your favorite store's promo schedule\" sends you the wrong way. Statements list money movements and charges like transfer fees, not unrelated personal details.",
+            "bp-l03-fees-and-statements-q3-a3": "Choosing \"The account holder's school grades\" sends you the wrong way. Statements list money movements and charges like transfer fees, not unrelated personal details."
+          }
         },
         {
           "id": "bp-l03-fees-and-statements-q4",
@@ -540,9 +646,9 @@
           "lessonId": "bp-l03-fees-and-statements",
           "topicId": "t-banking",
           "learningObjective": "Use statements to question and avoid fees.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Jonas believes bank fees are always hidden and unavoidable. How does reading a statement actually help him?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Statements make each charge visible with dates and amounts, which lets you question errors and avoid avoidable fees.",
           "xp": 12,
           "answers": [
@@ -563,7 +669,49 @@
               "text": "It converts fees into interest earnings"
             }
           ],
-          "correctAnswerId": "bp-l03-fees-and-statements-q4-a2"
+          "correctAnswerId": "bp-l03-fees-and-statements-q4-a2",
+          "left": [
+            {
+              "id": "bp-l03-fees-and-statements-q4-l0",
+              "text": "What is a bank statement?"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-l1",
+              "text": "One sample account charges a ₱240 maintenance fee per year. On average, how much is that per…"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-l2",
+              "text": "Which item would most likely appear on a bank statement?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l03-fees-and-statements-q4-r2",
+              "text": "A ₱20 electronic transfer fee"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-r1",
+              "text": "₱20"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-r0",
+              "text": "A record of every activity and balance change over a period"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l03-fees-and-statements-q4-l0",
+              "rightId": "bp-l03-fees-and-statements-q4-r2"
+            },
+            {
+              "leftId": "bp-l03-fees-and-statements-q4-l1",
+              "rightId": "bp-l03-fees-and-statements-q4-r1"
+            },
+            {
+              "leftId": "bp-l03-fees-and-statements-q4-l2",
+              "rightId": "bp-l03-fees-and-statements-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l03-fees-and-statements-q5",
@@ -718,7 +866,7 @@
           "lessonId": "bp-l04-debit-cards-everyday",
           "topicId": "t-banking",
           "learningObjective": "Contrast debit and credit cards.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which statement correctly tells debit cards and credit cards apart?",
           "explanation": "A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later.",
@@ -741,7 +889,14 @@
               "text": "A debit card spends your own money while a credit card spends borrowed money"
             }
           ],
-          "correctAnswerId": "bp-l04-debit-cards-everyday-q3-a3"
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q3-a3",
+          "scenario": "Which statement correctly tells debit cards and credit cards apart? Take a moment and commit to the choice that best answers it — this is the Debit Cards and Everyday Banking lesson.",
+          "consequences": {
+            "bp-l04-debit-cards-everyday-q3-a0": "Choosing \"A debit card works only in other countries\" sends you the wrong way. A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later.",
+            "bp-l04-debit-cards-everyday-q3-a1": "Choosing \"A credit card has no limit on spending at all\" sends you the wrong way. A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later.",
+            "bp-l04-debit-cards-everyday-q3-a2": "Choosing \"A debit card always earns higher interest\" sends you the wrong way. A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later.",
+            "bp-l04-debit-cards-everyday-q3-a3": "Right on — A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later."
+          }
         },
         {
           "id": "bp-l04-debit-cards-everyday-q4",
@@ -750,9 +905,9 @@
           "lessonId": "bp-l04-debit-cards-everyday",
           "topicId": "t-banking",
           "learningObjective": "Predict what happens when funds are insufficient.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Marco thinks a debit card can spend more than his balance if he really needs it to. What usually happens instead?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Debit cards only access available funds, so transactions without enough balance are commonly declined.",
           "xp": 10,
           "answers": [
@@ -773,7 +928,49 @@
               "text": "The card quietly becomes a credit card"
             }
           ],
-          "correctAnswerId": "bp-l04-debit-cards-everyday-q4-a1"
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q4-a1",
+          "left": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-l0",
+              "text": "Where does a debit card payment come from?"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-l1",
+              "text": "Karla has ₱950 in her account. She buys ₱120 of mobile load and then ₱200 of groceries with…"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-l2",
+              "text": "Which statement correctly tells debit cards and credit cards apart?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-r2",
+              "text": "A debit card spends your own money while a credit card spends borrowed money"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-r1",
+              "text": "₱630"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-r0",
+              "text": "The money in your own linked account"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l04-debit-cards-everyday-q4-l0",
+              "rightId": "bp-l04-debit-cards-everyday-q4-r2"
+            },
+            {
+              "leftId": "bp-l04-debit-cards-everyday-q4-l1",
+              "rightId": "bp-l04-debit-cards-everyday-q4-r1"
+            },
+            {
+              "leftId": "bp-l04-debit-cards-everyday-q4-l2",
+              "rightId": "bp-l04-debit-cards-everyday-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l04-debit-cards-everyday-q5",
@@ -893,7 +1090,7 @@
           "lessonId": "bp-l05-ewallets-digital-payments",
           "topicId": "t-banking",
           "learningObjective": "Contrast cashing in and cashing out.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "What is the difference between cashing in and cashing out an e-wallet?",
           "explanation": "Cash in means loading money into the wallet, while cash out means converting balance back into physical cash.",
@@ -916,7 +1113,14 @@
               "text": "Cashing in works only outside the country"
             }
           ],
-          "correctAnswerId": "bp-l05-ewallets-digital-payments-q3-a1"
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q3-a1",
+          "scenario": "What is the difference between cashing in and cashing out an e-wallet? Take a moment and commit to the choice that best answers it — this is the E-Wallets and Digital Payments lesson.",
+          "consequences": {
+            "bp-l05-ewallets-digital-payments-q3-a0": "Choosing \"They are two names for the same step\" sends you the wrong way. Cash in means loading money into the wallet, while cash out means converting balance back into physical cash.",
+            "bp-l05-ewallets-digital-payments-q3-a1": "Right on — Cash in means loading money into the wallet, while cash out means converting balance back into physical cash.",
+            "bp-l05-ewallets-digital-payments-q3-a2": "Choosing \"Cashing out adds money while cashing in deletes it\" sends you the wrong way. Cash in means loading money into the wallet, while cash out means converting balance back into physical cash.",
+            "bp-l05-ewallets-digital-payments-q3-a3": "Choosing \"Cashing in works only outside the country\" sends you the wrong way. Cash in means loading money into the wallet, while cash out means converting balance back into physical cash."
+          }
         },
         {
           "id": "bp-l05-ewallets-digital-payments-q4",
@@ -925,9 +1129,9 @@
           "lessonId": "bp-l05-ewallets-digital-payments",
           "topicId": "t-banking",
           "learningObjective": "Compute a sample cash-out fee.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "For example, a sample e-wallet charges a 2 percent fee on cash outs. If you cash out ₱500 at a partner outlet, how much do you receive?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Two percent of ₱500 is ₱10, so the cash out delivers ₱500 − ₱10 = ₱490.",
           "xp": 12,
           "answers": [
@@ -948,7 +1152,49 @@
               "text": "₱490"
             }
           ],
-          "correctAnswerId": "bp-l05-ewallets-digital-payments-q4-a3"
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q4-a3",
+          "left": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-l0",
+              "text": "What is an e-wallet?"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-l1",
+              "text": "Tita Rosa sends ₱400 to her niece through an e-wallet for school supplies. Where does the…"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-l2",
+              "text": "What is the difference between cashing in and cashing out an e-wallet?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-r2",
+              "text": "Cashing in adds money to the wallet while cashing out turns balance into physical cash"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-r1",
+              "text": "Into the niece's e-wallet balance"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-r0",
+              "text": "A mobile app that stores and moves digital money"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l05-ewallets-digital-payments-q4-l0",
+              "rightId": "bp-l05-ewallets-digital-payments-q4-r2"
+            },
+            {
+              "leftId": "bp-l05-ewallets-digital-payments-q4-l1",
+              "rightId": "bp-l05-ewallets-digital-payments-q4-r1"
+            },
+            {
+              "leftId": "bp-l05-ewallets-digital-payments-q4-l2",
+              "rightId": "bp-l05-ewallets-digital-payments-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l05-ewallets-digital-payments-q5",
@@ -1068,7 +1314,7 @@
           "lessonId": "bp-l06-qr-payments-transfers",
           "topicId": "t-banking",
           "learningObjective": "React to mismatched QR payment details.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "You scan a stall's QR code and it shows a different name and ₱2,500 instead of the ₱85 you owe. What should you do?",
           "explanation": "Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly.",
@@ -1091,7 +1337,14 @@
               "text": "Scan it again repeatedly until the name changes"
             }
           ],
-          "correctAnswerId": "bp-l06-qr-payments-transfers-q3-a0"
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q3-a0",
+          "scenario": "You scan a stall's QR code and it shows a different name and ₱2,500 instead of the ₱85 you owe. What should you do? Take a moment and commit to the choice that best answers it — this is the QR Payments and Electronic Transfers lesson.",
+          "consequences": {
+            "bp-l06-qr-payments-transfers-q3-a0": "Right on — Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly.",
+            "bp-l06-qr-payments-transfers-q3-a1": "Choosing \"Confirm anyway since QR codes are always safe\" sends you the wrong way. Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly.",
+            "bp-l06-qr-payments-transfers-q3-a2": "Choosing \"Enter your PIN and expect the app to fix it later\" sends you the wrong way. Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly.",
+            "bp-l06-qr-payments-transfers-q3-a3": "Choosing \"Scan it again repeatedly until the name changes\" sends you the wrong way. Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly."
+          }
         },
         {
           "id": "bp-l06-qr-payments-transfers-q4",
@@ -1100,9 +1353,9 @@
           "lessonId": "bp-l06-qr-payments-transfers",
           "topicId": "t-banking",
           "learningObjective": "Compute the total cost of a fee-charging transfer.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "You send ₱300 through an electronic transfer that charges a ₱15 fee. How much leaves your wallet in total?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The total leaving your wallet is the amount plus the fee: ₱300 + ₱15 = ₱315.",
           "xp": 10,
           "answers": [
@@ -1123,7 +1376,49 @@
               "text": "₱330"
             }
           ],
-          "correctAnswerId": "bp-l06-qr-payments-transfers-q4-a2"
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q4-a2",
+          "left": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-l0",
+              "text": "What does scanning a payment QR code usually do?"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-l1",
+              "text": "Aling Cita displays her own QR code on her fishball cart. When a customer scans it to pay…"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-l2",
+              "text": "You scan a stall's QR code and it shows a different name and ₱2,500 instead of the ₱85 you…"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-r2",
+              "text": "Cancel the payment and tell the seller the details look wrong"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-r1",
+              "text": "Aling Cita's receiving details"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-r0",
+              "text": "It fills in the receiver's payment details for you to confirm"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l06-qr-payments-transfers-q4-l0",
+              "rightId": "bp-l06-qr-payments-transfers-q4-r2"
+            },
+            {
+              "leftId": "bp-l06-qr-payments-transfers-q4-l1",
+              "rightId": "bp-l06-qr-payments-transfers-q4-r1"
+            },
+            {
+              "leftId": "bp-l06-qr-payments-transfers-q4-l2",
+              "rightId": "bp-l06-qr-payments-transfers-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l06-qr-payments-transfers-q5",
@@ -1243,7 +1538,7 @@
           "lessonId": "bp-l07-safe-digital-transactions",
           "topicId": "t-banking",
           "learningObjective": "Identify habits that support safe transactions.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which habit belongs to safe digital transactions?",
           "explanation": "Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk.",
@@ -1266,7 +1561,14 @@
               "text": "Using the official app downloaded from a trusted source"
             }
           ],
-          "correctAnswerId": "bp-l07-safe-digital-transactions-q3-a3"
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q3-a3",
+          "scenario": "Which habit belongs to safe digital transactions? Take a moment and commit to the choice that best answers it — this is the Making Safe Digital Transactions lesson.",
+          "consequences": {
+            "bp-l07-safe-digital-transactions-q3-a0": "Choosing \"Entering your PIN on a stranger's phone\" sends you the wrong way. Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk.",
+            "bp-l07-safe-digital-transactions-q3-a1": "Choosing \"Turning off all transaction notifications\" sends you the wrong way. Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk.",
+            "bp-l07-safe-digital-transactions-q3-a2": "Choosing \"Writing your PIN on the back of your card\" sends you the wrong way. Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk.",
+            "bp-l07-safe-digital-transactions-q3-a3": "Right on — Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk."
+          }
         },
         {
           "id": "bp-l07-safe-digital-transactions-q4",
@@ -1275,9 +1577,9 @@
           "lessonId": "bp-l07-safe-digital-transactions",
           "topicId": "t-banking",
           "learningObjective": "Correct the belief that scams target only the rich.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Dina thinks scammers only target people with big accounts, so she skips basic precautions. What does that belief get wrong?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Scam messages are blasted to many people at once, so small everyday balances are targeted too; caution matters for everyone.",
           "xp": 12,
           "answers": [
@@ -1298,7 +1600,49 @@
               "text": "Students are automatically excluded from scam lists"
             }
           ],
-          "correctAnswerId": "bp-l07-safe-digital-transactions-q4-a2"
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q4-a2",
+          "left": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-l0",
+              "text": "What should you always verify before confirming a digital payment?"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-l1",
+              "text": "A message claiming to be your e-wallet provider asks for your one-time PIN to verify your…"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-l2",
+              "text": "Which habit belongs to safe digital transactions?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-r2",
+              "text": "Using the official app downloaded from a trusted source"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-r1",
+              "text": "Never share the PIN and report or ignore the message"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-r0",
+              "text": "The receiver's details and the exact amount"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l07-safe-digital-transactions-q4-l0",
+              "rightId": "bp-l07-safe-digital-transactions-q4-r2"
+            },
+            {
+              "leftId": "bp-l07-safe-digital-transactions-q4-l1",
+              "rightId": "bp-l07-safe-digital-transactions-q4-r1"
+            },
+            {
+              "leftId": "bp-l07-safe-digital-transactions-q4-l2",
+              "rightId": "bp-l07-safe-digital-transactions-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l07-safe-digital-transactions-q5",
@@ -1455,7 +1799,7 @@
           "lessonId": "bp-l08-payment-scams-fraud",
           "topicId": "t-banking",
           "learningObjective": "Spot offers that match scam patterns.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which offer matches a classic scam pattern?",
           "explanation": "Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern.",
@@ -1478,7 +1822,14 @@
               "text": "A store promo read on its official page"
             }
           ],
-          "correctAnswerId": "bp-l08-payment-scams-fraud-q3-a1"
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q3-a1",
+          "scenario": "Which offer matches a classic scam pattern? Take a moment and commit to the choice that best answers it — this is the Recognizing Payment Scams and Fraud lesson.",
+          "consequences": {
+            "bp-l08-payment-scams-fraud-q3-a0": "Choosing \"A cashier handing over an official printed receipt\" sends you the wrong way. Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern.",
+            "bp-l08-payment-scams-fraud-q3-a1": "Right on — Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern.",
+            "bp-l08-payment-scams-fraud-q3-a2": "Choosing \"A savings account brochure from a local bank\" sends you the wrong way. Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern.",
+            "bp-l08-payment-scams-fraud-q3-a3": "Choosing \"A store promo read on its official page\" sends you the wrong way. Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern."
+          }
         },
         {
           "id": "bp-l08-payment-scams-fraud-q4",
@@ -1487,9 +1838,9 @@
           "lessonId": "bp-l08-payment-scams-fraud",
           "topicId": "t-banking",
           "learningObjective": "Explain why notifications matter for everyone.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Berto believes only careless people get scammed, so he ignores his transaction notifications. Why is that risky?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Scams target anyone, and timely notifications let you catch and report unauthorized movements early.",
           "xp": 12,
           "answers": [
@@ -1510,7 +1861,49 @@
               "text": "Careful people cannot open e-wallet accounts"
             }
           ],
-          "correctAnswerId": "bp-l08-payment-scams-fraud-q4-a0"
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q4-a0",
+          "left": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-l0",
+              "text": "Which is a common warning sign of a payment scam?"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-l1",
+              "text": "A caller says your e-wallet is blocked and demands your one-time PIN to unlock it. What is the…"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-l2",
+              "text": "Which offer matches a classic scam pattern?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-r2",
+              "text": "A message saying you won a raffle you never joined"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-r1",
+              "text": "Hang up and contact the provider through its official channels"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-r0",
+              "text": "Urgent pressure to act within minutes"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bp-l08-payment-scams-fraud-q4-l0",
+              "rightId": "bp-l08-payment-scams-fraud-q4-r2"
+            },
+            {
+              "leftId": "bp-l08-payment-scams-fraud-q4-l1",
+              "rightId": "bp-l08-payment-scams-fraud-q4-r1"
+            },
+            {
+              "leftId": "bp-l08-payment-scams-fraud-q4-l2",
+              "rightId": "bp-l08-payment-scams-fraud-q4-r0"
+            }
+          ]
         },
         {
           "id": "bp-l08-payment-scams-fraud-q5",

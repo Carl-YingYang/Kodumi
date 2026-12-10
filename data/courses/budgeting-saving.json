@@ -4,6 +4,7 @@
   "language": "budgeting",
   "description": "Build a budget that actually works: track expenses, separate fixed and variable costs, set savings goals and pay yourself first.",
   "difficulty": "beginner",
+  "difficultyStars": 1,
   "available": true,
   "accent": "mint",
   "objectives": [
@@ -158,7 +159,7 @@
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
           "learningObjective": "Explain why budgets are not punishments.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Why is calling a budget a punishment misleading?",
           "explanation": "A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
@@ -181,7 +182,14 @@
               "text": "Because budgets forbid tracking expenses"
             }
           ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q3-a0"
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q3-a0",
+          "scenario": "Why is calling a budget a punishment misleading? Take a moment and commit to the choice that best answers it — this is the Why Budgeting Matters lesson.",
+          "consequences": {
+            "bs-l01-why-budgeting-matters-q3-a0": "Right on — A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
+            "bs-l01-why-budgeting-matters-q3-a1": "Choosing \"Because budgets are only for adults with salaries\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
+            "bs-l01-why-budgeting-matters-q3-a2": "Choosing \"Because punishments always work better than plans\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
+            "bs-l01-why-budgeting-matters-q3-a3": "Choosing \"Because budgets forbid tracking expenses\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early."
+          }
         },
         {
           "id": "bs-l01-why-budgeting-matters-q4",
@@ -190,9 +198,9 @@
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
           "learningObjective": "Describe the visibility a budget provides.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does a budget change about I wonder where my money went?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Because every peso is assigned in advance, you can trace exactly where money went. Visibility is the budget's core benefit.",
           "xp": 10,
           "answers": [
@@ -213,7 +221,49 @@
               "text": "It deletes past records"
             }
           ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q4-a2"
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q4-a2",
+          "left": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-l0",
+              "text": "What is a budget?"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-l1",
+              "text": "Miko's ₱500 allowance usually disappears by Wednesday, and he borrows for Friday fares. How…"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-l2",
+              "text": "Why is calling a budget a punishment misleading?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-r2",
+              "text": "A budget gives wants a planned share instead of banning them"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-r1",
+              "text": "It assigns amounts to fare, food, wants and savings before the week starts"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-r0",
+              "text": "A plan that assigns money to expenses and savings before spending starts"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l01-why-budgeting-matters-q4-l0",
+              "rightId": "bs-l01-why-budgeting-matters-q4-r2"
+            },
+            {
+              "leftId": "bs-l01-why-budgeting-matters-q4-l1",
+              "rightId": "bs-l01-why-budgeting-matters-q4-r1"
+            },
+            {
+              "leftId": "bs-l01-why-budgeting-matters-q4-l2",
+              "rightId": "bs-l01-why-budgeting-matters-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l01-why-budgeting-matters-q5",
@@ -333,7 +383,7 @@
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
           "learningObjective": "Contrast tracking with budgeting.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How do tracking and budgeting differ?",
           "explanation": "Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
@@ -356,7 +406,14 @@
               "text": "Tracking shows what you really spent; budgeting plans what you intend to spend"
             }
           ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q3-a3"
+          "correctAnswerId": "bs-l02-tracking-expenses-q3-a3",
+          "scenario": "How do tracking and budgeting differ? Take a moment and commit to the choice that best answers it — this is the Tracking Your Expenses lesson.",
+          "consequences": {
+            "bs-l02-tracking-expenses-q3-a0": "Choosing \"Tracking replaces budgeting entirely\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
+            "bs-l02-tracking-expenses-q3-a1": "Choosing \"Budgeting happens daily; tracking happens once a year\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
+            "bs-l02-tracking-expenses-q3-a2": "Choosing \"Both are only for adults with jobs\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
+            "bs-l02-tracking-expenses-q3-a3": "Right on — Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest."
+          }
         },
         {
           "id": "bs-l02-tracking-expenses-q4",
@@ -365,9 +422,9 @@
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
           "learningObjective": "Identify habits that make tracking reliable.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which habit makes tracking most reliable?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Same-day notes with amounts and purposes capture details memory drops. Reconstructing later invites forgotten purchases and wrong totals.",
           "xp": 10,
           "answers": [
@@ -388,7 +445,49 @@
               "text": "Rounding everything to ₱100"
             }
           ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q4-a1"
+          "correctAnswerId": "bs-l02-tracking-expenses-q4-a1",
+          "left": [
+            {
+              "id": "bs-l02-tracking-expenses-q4-l0",
+              "text": "What does tracking your expenses involve?"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-l1",
+              "text": "Rex buys ₱25 of sari-sari store snacks every school day, five days a week. About how much does…"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-l2",
+              "text": "How do tracking and budgeting differ?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l02-tracking-expenses-q4-r2",
+              "text": "Tracking shows what you really spent; budgeting plans what you intend to spend"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-r1",
+              "text": "₱500"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-r0",
+              "text": "Writing down each purchase with its amount soon after it happens"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l02-tracking-expenses-q4-l0",
+              "rightId": "bs-l02-tracking-expenses-q4-r2"
+            },
+            {
+              "leftId": "bs-l02-tracking-expenses-q4-l1",
+              "rightId": "bs-l02-tracking-expenses-q4-r1"
+            },
+            {
+              "leftId": "bs-l02-tracking-expenses-q4-l2",
+              "rightId": "bs-l02-tracking-expenses-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l02-tracking-expenses-q5",
@@ -508,7 +607,7 @@
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
           "learningObjective": "Fix an over-budget month sensibly.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings ₱300, wants ₱300. What is the standard fix?",
           "explanation": "The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
@@ -531,7 +630,14 @@
               "text": "Ignore the gap and hope income rises"
             }
           ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q3-a2"
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q3-a2",
+          "scenario": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings ₱300, wants ₱300. What is the standard fix? Take a moment and commit to the choice that best answers it — this is the Creating a Simple Monthly Budget lesson.",
+          "consequences": {
+            "bs-l03-simple-monthly-budget-q3-a0": "Choosing \"Cut ₱100 from needs even if fares suffer\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
+            "bs-l03-simple-monthly-budget-q3-a1": "Choosing \"Drop savings entirely for good\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
+            "bs-l03-simple-monthly-budget-q3-a2": "Right on — The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
+            "bs-l03-simple-monthly-budget-q3-a3": "Choosing \"Ignore the gap and hope income rises\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection."
+          }
         },
         {
           "id": "bs-l03-simple-monthly-budget-q4",
@@ -540,9 +646,9 @@
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
           "learningObjective": "Explain why savings need their own line.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Why should savings be its own line in a budget?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A savings line makes setting money aside a decision rather than an accident. Waiting for leftovers usually means saving almost nothing.",
           "xp": 10,
           "answers": [
@@ -563,7 +669,49 @@
               "text": "So money is deliberately set aside instead of saved only if leftovers remain"
             }
           ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q4-a3"
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q4-a3",
+          "left": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-l0",
+              "text": "What is the correct order for building a simple monthly budget?"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-l1",
+              "text": "A monthly budget shows fares ₱600, food ₱800, load ₱100, savings ₱300 and wants ₱200 against a…"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-l2",
+              "text": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings…"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-r2",
+              "text": "Cut ₱100 from wants so money out matches money in"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-r1",
+              "text": "Yes, because expenses and savings total exactly ₱2,000"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-r0",
+              "text": "List money in, list and sort expenses, assign amounts, check the balance"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q4-l0",
+              "rightId": "bs-l03-simple-monthly-budget-q4-r2"
+            },
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q4-l1",
+              "rightId": "bs-l03-simple-monthly-budget-q4-r1"
+            },
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q4-l2",
+              "rightId": "bs-l03-simple-monthly-budget-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l03-simple-monthly-budget-q5",
@@ -753,7 +901,7 @@
           "lessonId": "bs-l04-fixed-variable-expenses",
           "topicId": "t-budgeting",
           "learningObjective": "Explain why fixed costs come first.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do many budgets assign fixed expenses first?",
           "explanation": "Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras.",
@@ -776,7 +924,14 @@
               "text": "Because fixed costs change every single week"
             }
           ],
-          "correctAnswerId": "bs-l04-fixed-variable-expenses-q3-a0"
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q3-a0",
+          "scenario": "Why do many budgets assign fixed expenses first? Take a moment and commit to the choice that best answers it — this is the Understanding Fixed and Variable Expenses lesson.",
+          "consequences": {
+            "bs-l04-fixed-variable-expenses-q3-a0": "Right on — Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras.",
+            "bs-l04-fixed-variable-expenses-q3-a1": "Choosing \"Because fixed costs are always the largest\" sends you the wrong way. Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras.",
+            "bs-l04-fixed-variable-expenses-q3-a2": "Choosing \"Because fixed costs can be skipped when convenient\" sends you the wrong way. Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras.",
+            "bs-l04-fixed-variable-expenses-q3-a3": "Choosing \"Because fixed costs change every single week\" sends you the wrong way. Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras."
+          }
         },
         {
           "id": "bs-l04-fixed-variable-expenses-q4",
@@ -785,9 +940,9 @@
           "lessonId": "bs-l04-fixed-variable-expenses",
           "topicId": "t-budgeting",
           "learningObjective": "Respond to the idea that variable costs cannot be budgeted.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Renz says variable expenses are impossible to budget because they change. What is the better view?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Variable does not mean unknowable; tracking reveals a typical range to budget. Adjustments come from comparing plan to reality.",
           "xp": 10,
           "answers": [
@@ -808,7 +963,49 @@
               "text": "Give up budgeting altogether"
             }
           ],
-          "correctAnswerId": "bs-l04-fixed-variable-expenses-q4-a1"
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q4-a1",
+          "left": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-l0",
+              "text": "Which expense is most likely fixed?"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-l1",
+              "text": "Ana's monthly budget has a fixed ₱300 data plan and variable food costs that swing between…"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-l2",
+              "text": "Why do many budgets assign fixed expenses first?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-r2",
+              "text": "They repeat at known amounts, so they are commitments the plan must cover"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-r1",
+              "text": "The variable food budget, since fixed costs are commitments already made"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-r0",
+              "text": "A data plan that bills the same ₱300 every month"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l04-fixed-variable-expenses-q4-l0",
+              "rightId": "bs-l04-fixed-variable-expenses-q4-r2"
+            },
+            {
+              "leftId": "bs-l04-fixed-variable-expenses-q4-l1",
+              "rightId": "bs-l04-fixed-variable-expenses-q4-r1"
+            },
+            {
+              "leftId": "bs-l04-fixed-variable-expenses-q4-l2",
+              "rightId": "bs-l04-fixed-variable-expenses-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l04-fixed-variable-expenses-q5",
@@ -928,7 +1125,7 @@
           "lessonId": "bs-l05-realistic-savings-goals",
           "topicId": "t-budgeting",
           "learningObjective": "Adjust a goal to fit real savings capacity.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Dino can save only ₱100 a week but wants ₱900 for a school project in six weeks. Which response is realistic?",
           "explanation": "₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it.",
@@ -951,7 +1148,14 @@
               "text": "Borrow the whole ₱900 now with no repayment plan"
             }
           ],
-          "correctAnswerId": "bs-l05-realistic-savings-goals-q3-a2"
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q3-a2",
+          "scenario": "Dino can save only ₱100 a week but wants ₱900 for a school project in six weeks. Which response is realistic? Take a moment and commit to the choice that best answers it — this is the Setting Realistic Savings Goals lesson.",
+          "consequences": {
+            "bs-l05-realistic-savings-goals-q3-a0": "Choosing \"Keep six weeks and hope for a miracle\" sends you the wrong way. ₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it.",
+            "bs-l05-realistic-savings-goals-q3-a1": "Choosing \"Cut the project budget to zero\" sends you the wrong way. ₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it.",
+            "bs-l05-realistic-savings-goals-q3-a2": "Right on — ₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it.",
+            "bs-l05-realistic-savings-goals-q3-a3": "Choosing \"Borrow the whole ₱900 now with no repayment plan\" sends you the wrong way. ₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it."
+          }
         },
         {
           "id": "bs-l05-realistic-savings-goals-q4",
@@ -960,9 +1164,9 @@
           "lessonId": "bs-l05-realistic-savings-goals",
           "topicId": "t-budgeting",
           "learningObjective": "Explain why ambitious goals fail.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Why do overly ambitious savings goals often fail?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The weekly requirement decides success, not enthusiasm. When required savings exceed income, the plan collapses by week two.",
           "xp": 10,
           "answers": [
@@ -983,7 +1187,49 @@
               "text": "They demand more weekly money than the income supplies, so they break early"
             }
           ],
-          "correctAnswerId": "bs-l05-realistic-savings-goals-q4-a3"
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q4-a3",
+          "left": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-l0",
+              "text": "What makes a savings goal realistic?"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-l1",
+              "text": "Nadine needs ₱900 for a school project in six weeks. How much must she save weekly?"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-l2",
+              "text": "Dino can save only ₱100 a week but wants ₱900 for a school project in six weeks. Which…"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-r2",
+              "text": "Extend the deadline to nine weeks at ₱100 a week"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-r1",
+              "text": "₱150"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-r0",
+              "text": "Its weekly requirement fits the income you actually have"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l05-realistic-savings-goals-q4-l0",
+              "rightId": "bs-l05-realistic-savings-goals-q4-r2"
+            },
+            {
+              "leftId": "bs-l05-realistic-savings-goals-q4-l1",
+              "rightId": "bs-l05-realistic-savings-goals-q4-r1"
+            },
+            {
+              "leftId": "bs-l05-realistic-savings-goals-q4-l2",
+              "rightId": "bs-l05-realistic-savings-goals-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l05-realistic-savings-goals-q5",
@@ -1103,7 +1349,7 @@
           "lessonId": "bs-l06-paying-yourself-first",
           "topicId": "t-budgeting",
           "learningObjective": "Choose suitable storage for savings.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which storage choice fits the pay-yourself-first habit?",
           "explanation": "Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless.",
@@ -1126,7 +1372,14 @@
               "text": "Any separate spot away from daily cash, like a labeled envelope"
             }
           ],
-          "correctAnswerId": "bs-l06-paying-yourself-first-q3-a3"
+          "correctAnswerId": "bs-l06-paying-yourself-first-q3-a3",
+          "scenario": "Which storage choice fits the pay-yourself-first habit? Take a moment and commit to the choice that best answers it — this is the Paying Yourself First lesson.",
+          "consequences": {
+            "bs-l06-paying-yourself-first-q3-a0": "Choosing \"The same pocket used for fares and snacks\" sends you the wrong way. Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless.",
+            "bs-l06-paying-yourself-first-q3-a1": "Choosing \"Lending it to whoever asks during the week\" sends you the wrong way. Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless.",
+            "bs-l06-paying-yourself-first-q3-a2": "Choosing \"Hiding it so well even you cannot find it\" sends you the wrong way. Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless.",
+            "bs-l06-paying-yourself-first-q3-a3": "Right on — Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless."
+          }
         },
         {
           "id": "bs-l06-paying-yourself-first-q4",
@@ -1135,9 +1388,9 @@
           "lessonId": "bs-l06-paying-yourself-first",
           "topicId": "t-budgeting",
           "learningObjective": "Describe how the habit feels over time.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "The first weeks of paying yourself first feel tight. What usually happens afterward?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "People adapt spending to what remains, so the pinch fades. The tight start is temporary, not a sign the method fails.",
           "xp": 10,
           "answers": [
@@ -1158,7 +1411,49 @@
               "text": "The allowance automatically increases"
             }
           ],
-          "correctAnswerId": "bs-l06-paying-yourself-first-q4-a0"
+          "correctAnswerId": "bs-l06-paying-yourself-first-q4-a0",
+          "left": [
+            {
+              "id": "bs-l06-paying-yourself-first-q4-l0",
+              "text": "What does paying yourself first mean?"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-l1",
+              "text": "Toto receives ₱500 on Monday, spends freely, and plans to save what remains on Saturday. Most…"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-l2",
+              "text": "Which storage choice fits the pay-yourself-first habit?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l06-paying-yourself-first-q4-r2",
+              "text": "Any separate spot away from daily cash, like a labeled envelope"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-r1",
+              "text": "Spending quietly absorbs the money before savings get a chance"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-r0",
+              "text": "Setting aside savings as soon as money arrives, before other spending"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l06-paying-yourself-first-q4-l0",
+              "rightId": "bs-l06-paying-yourself-first-q4-r2"
+            },
+            {
+              "leftId": "bs-l06-paying-yourself-first-q4-l1",
+              "rightId": "bs-l06-paying-yourself-first-q4-r1"
+            },
+            {
+              "leftId": "bs-l06-paying-yourself-first-q4-l2",
+              "rightId": "bs-l06-paying-yourself-first-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l06-paying-yourself-first-q5",
@@ -1278,7 +1573,7 @@
           "lessonId": "bs-l07-emergency-savings-fund",
           "topicId": "t-budgeting",
           "learningObjective": "Choose a sensible starting fund size.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is a sensible starting size for a student's emergency fund?",
           "explanation": "Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans.",
@@ -1301,7 +1596,14 @@
               "text": "Whatever a stranger online recommends"
             }
           ],
-          "correctAnswerId": "bs-l07-emergency-savings-fund-q3-a2"
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q3-a2",
+          "scenario": "What is a sensible starting size for a student's emergency fund? Take a moment and commit to the choice that best answers it — this is the Building an Emergency Savings Fund lesson.",
+          "consequences": {
+            "bs-l07-emergency-savings-fund-q3-a0": "Choosing \"One giant deposit that empties the whole allowance\" sends you the wrong way. Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans.",
+            "bs-l07-emergency-savings-fund-q3-a1": "Choosing \"Nothing, until after graduation\" sends you the wrong way. Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans.",
+            "bs-l07-emergency-savings-fund-q3-a2": "Right on — Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans.",
+            "bs-l07-emergency-savings-fund-q3-a3": "Choosing \"Whatever a stranger online recommends\" sends you the wrong way. Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans."
+          }
         },
         {
           "id": "bs-l07-emergency-savings-fund-q4",
@@ -1310,9 +1612,9 @@
           "lessonId": "bs-l07-emergency-savings-fund",
           "topicId": "t-budgeting",
           "learningObjective": "Describe the practice of rebuilding a fund.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "After spending ₱300 from the emergency fund, what is the general practice?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Rebuilding restores the cushion for the next surprise. Skipping meals harms health, and waiting for others leaves you unprotected.",
           "xp": 10,
           "answers": [
@@ -1333,7 +1635,49 @@
               "text": "Wait for someone else to refill it"
             }
           ],
-          "correctAnswerId": "bs-l07-emergency-savings-fund-q4-a0"
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q4-a0",
+          "left": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-l0",
+              "text": "Which withdrawal fits an emergency savings fund?"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-l1",
+              "text": "How is an emergency fund different from goal savings?"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-l2",
+              "text": "What is a sensible starting size for a student's emergency fund?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-r2",
+              "text": "A small weekly line, like ₱50, added consistently"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-r1",
+              "text": "Goal savings has a known purpose and date; the emergency fund waits for surprises"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-r0",
+              "text": "Medicine bought suddenly when a sibling gets sick at night"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l07-emergency-savings-fund-q4-l0",
+              "rightId": "bs-l07-emergency-savings-fund-q4-r2"
+            },
+            {
+              "leftId": "bs-l07-emergency-savings-fund-q4-l1",
+              "rightId": "bs-l07-emergency-savings-fund-q4-r1"
+            },
+            {
+              "leftId": "bs-l07-emergency-savings-fund-q4-l2",
+              "rightId": "bs-l07-emergency-savings-fund-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l07-emergency-savings-fund-q5",
@@ -1488,7 +1832,7 @@
           "lessonId": "bs-l08-reviewing-your-budget",
           "topicId": "t-budgeting",
           "learningObjective": "Choose a sensible review rhythm.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How often do many people review a personal budget, and why?",
           "explanation": "Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps.",
@@ -1511,7 +1855,14 @@
               "text": "Hourly, since money changes every minute"
             }
           ],
-          "correctAnswerId": "bs-l08-reviewing-your-budget-q3-a1"
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q3-a1",
+          "scenario": "How often do many people review a personal budget, and why? Take a moment and commit to the choice that best answers it — this is the Reviewing and Adjusting Your Budget lesson.",
+          "consequences": {
+            "bs-l08-reviewing-your-budget-q3-a0": "Choosing \"Only at year's end, when the damage is total\" sends you the wrong way. Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps.",
+            "bs-l08-reviewing-your-budget-q3-a1": "Right on — Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps.",
+            "bs-l08-reviewing-your-budget-q3-a2": "Choosing \"Never, because budgets run themselves\" sends you the wrong way. Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps.",
+            "bs-l08-reviewing-your-budget-q3-a3": "Choosing \"Hourly, since money changes every minute\" sends you the wrong way. Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps."
+          }
         },
         {
           "id": "bs-l08-reviewing-your-budget-q4",
@@ -1520,9 +1871,9 @@
           "lessonId": "bs-l08-reviewing-your-budget",
           "topicId": "t-budgeting",
           "learningObjective": "Identify which categories flex and which stay protected.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which category is usually the safest to trim when a budget must adjust?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Wants are flexible by nature, while needs like fares and medicine are commitments. Cutting savings first removes future protection.",
           "xp": 10,
           "answers": [
@@ -1543,7 +1894,49 @@
               "text": "Wants, while needs stay protected"
             }
           ],
-          "correctAnswerId": "bs-l08-reviewing-your-budget-q4-a3"
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q4-a3",
+          "left": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-l0",
+              "text": "What does reviewing a budget involve?"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-l1",
+              "text": "Ika planned ₱200 for snacks but spent ₱280 this month. By how much was the plan off, and what…"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-l2",
+              "text": "How often do many people review a personal budget, and why?"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-r2",
+              "text": "Weekly or monthly, so problems are caught while still small"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-r1",
+              "text": "Off by ₱80; raise the snack line using money from a lower-priority category, or hold a firmer…"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-r0",
+              "text": "Comparing planned amounts with actual tracked spending, category by category"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l08-reviewing-your-budget-q4-l0",
+              "rightId": "bs-l08-reviewing-your-budget-q4-r2"
+            },
+            {
+              "leftId": "bs-l08-reviewing-your-budget-q4-l1",
+              "rightId": "bs-l08-reviewing-your-budget-q4-r1"
+            },
+            {
+              "leftId": "bs-l08-reviewing-your-budget-q4-l2",
+              "rightId": "bs-l08-reviewing-your-budget-q4-r0"
+            }
+          ]
         },
         {
           "id": "bs-l08-reviewing-your-budget-q5",

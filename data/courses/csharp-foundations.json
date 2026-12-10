@@ -4,6 +4,7 @@
   "language": "csharp",
   "description": "Learn C# from zero with short, friendly lessons. Read real code, trace how it runs, build it yourself, fix broken programs, and prove your skills with randomized module and course examinations.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "lavender",
   "objectives": [
@@ -236,7 +237,7 @@
           "lessonId": "l01-what-is-csharp",
           "topicId": "t-syntax",
           "learningObjective": "Explain what C# is and recognize valid C# syntax.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which character ends most C# statements?",
           "answers": [
@@ -259,7 +260,14 @@
           ],
           "correctAnswerId": "l01-what-is-csharp-q30",
           "explanation": "Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which character ends most C# statements? Take a moment and commit to the choice that best answers it — this is the What is C#? lesson.",
+          "consequences": {
+            "l01-what-is-csharp-q32": "Choosing \"Nothing at all\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
+            "l01-what-is-csharp-q33": "Choosing \"A colon :\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
+            "l01-what-is-csharp-q30": "Right on — Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
+            "l01-what-is-csharp-q31": "Choosing \"A question mark ?\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error."
+          }
         },
         {
           "id": "l01-what-is-csharp-q4",
@@ -268,9 +276,9 @@
           "lessonId": "l01-what-is-csharp",
           "topicId": "t-syntax",
           "learningObjective": "Predict what simple Console.WriteLine calls print.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "Console.WriteLine(\"Hello\");",
           "answers": [
             {
@@ -292,7 +300,49 @@
           ],
           "correctAnswerId": "l01-what-is-csharp-q40",
           "explanation": "Console.WriteLine() shows the text between the quotes on the screen, without the quotes themselves. It prints Hello exactly as written, with a capital H.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l01-what-is-csharp-q4-l0",
+              "text": "What is C#?"
+            },
+            {
+              "id": "l01-what-is-csharp-q4-l1",
+              "text": "What does a C# program look like to the computer?"
+            },
+            {
+              "id": "l01-what-is-csharp-q4-l2",
+              "text": "Which character ends most C# statements?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-what-is-csharp-q4-r2",
+              "text": "A semicolon ;"
+            },
+            {
+              "id": "l01-what-is-csharp-q4-r1",
+              "text": "A list of instructions the computer runs from top to bottom"
+            },
+            {
+              "id": "l01-what-is-csharp-q4-r0",
+              "text": "A popular programming language made by Microsoft"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-what-is-csharp-q4-l0",
+              "rightId": "l01-what-is-csharp-q4-r2"
+            },
+            {
+              "leftId": "l01-what-is-csharp-q4-l1",
+              "rightId": "l01-what-is-csharp-q4-r1"
+            },
+            {
+              "leftId": "l01-what-is-csharp-q4-l2",
+              "rightId": "l01-what-is-csharp-q4-r0"
+            }
+          ]
         },
         {
           "id": "l01-what-is-csharp-q5",
@@ -596,7 +646,7 @@
           "lessonId": "l02-console-output",
           "topicId": "t-print",
           "learningObjective": "Use Console.Write and WriteLine with text, numbers and joined values.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How do you print the text Hello World with a space between the words?",
           "answers": [
@@ -619,7 +669,14 @@
           ],
           "correctAnswerId": "l02-console-output-q30",
           "explanation": "Printed text must be inside quotes, and the space is part of the text. Without quotes, C# looks for two variables named Hello and World and gives an error.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "How do you print the text Hello World with a space between the words? Take a moment and commit to the choice that best answers it — this is the Using Console.WriteLine() lesson.",
+          "consequences": {
+            "l02-console-output-q30": "Right on — Printed text must be inside quotes, and the space is part of the text. Without quotes, C# looks for two variables named Hello and World and gives an error.",
+            "l02-console-output-q31": "Choosing \"Console.WriteLine(Hello World);\" sends you the wrong way. Printed text must be inside quotes, and the space is part of the text. Without quotes, C# looks for two variables named Hello and World and gives an error.",
+            "l02-console-output-q32": "Choosing \"Console.WriteLine(\"Hello\" \"World\");\" sends you the wrong way. Printed text must be inside quotes, and the space is part of the text. Without quotes, C# looks for two variables named Hello and World and gives an error.",
+            "l02-console-output-q33": "Choosing \"Console.WriteLine(\"Hello+World\");\" sends you the wrong way. Printed text must be inside quotes, and the space is part of the text. Without quotes, C# looks for two variables named Hello and World and gives an error."
+          }
         },
         {
           "id": "l02-console-output-q4",
@@ -628,9 +685,9 @@
           "lessonId": "l02-console-output",
           "topicId": "t-print",
           "learningObjective": "Use Console.Write and WriteLine with text, numbers and joined values.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "Console.Write(\"A\");\nConsole.Write(\"B\");\nConsole.Write(\"C\");",
           "answers": [
             {
@@ -652,7 +709,49 @@
           ],
           "correctAnswerId": "l02-console-output-q40",
           "explanation": "Console.Write() does not move to a new line, so the three letters land side by side: ABC on one line.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l02-console-output-q4-l0",
+              "text": "Which command prints text without starting a new line afterwards?"
+            },
+            {
+              "id": "l02-console-output-q4-l1",
+              "text": "What does Console.WriteLine(2 + 3) print?"
+            },
+            {
+              "id": "l02-console-output-q4-l2",
+              "text": "How do you print the text Hello World with a space between the words?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-console-output-q4-r2",
+              "text": "Console.WriteLine(\"Hello World\");"
+            },
+            {
+              "id": "l02-console-output-q4-r1",
+              "text": "5"
+            },
+            {
+              "id": "l02-console-output-q4-r0",
+              "text": "Console.Write"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-console-output-q4-l0",
+              "rightId": "l02-console-output-q4-r2"
+            },
+            {
+              "leftId": "l02-console-output-q4-l1",
+              "rightId": "l02-console-output-q4-r1"
+            },
+            {
+              "leftId": "l02-console-output-q4-l2",
+              "rightId": "l02-console-output-q4-r0"
+            }
+          ]
         },
         {
           "id": "l02-console-output-q5",
@@ -945,7 +1044,7 @@
           "lessonId": "l03-comments",
           "topicId": "t-comments",
           "learningObjective": "Write and locate comments, and predict what C# ignores.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does the computer do with this line: // Console.WriteLine(\"Hi\");",
           "answers": [
@@ -968,7 +1067,14 @@
           ],
           "correctAnswerId": "l03-comments-q32",
           "explanation": "The // at the start turns the whole line into a comment, so the WriteLine never runs. Programmers often use this to switch a line off while testing.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What does the computer do with this line: // Console.WriteLine(\"Hi\"); Take a moment and commit to the choice that best answers it — this is the Comments lesson.",
+          "consequences": {
+            "l03-comments-q30": "Choosing \"It prints Hi\" sends you the wrong way. The // at the start turns the whole line into a comment, so the WriteLine never runs. Programmers often use this to switch a line off while testing.",
+            "l03-comments-q31": "Choosing \"It prints // Hi\" sends you the wrong way. The // at the start turns the whole line into a comment, so the WriteLine never runs. Programmers often use this to switch a line off while testing.",
+            "l03-comments-q32": "Right on — The // at the start turns the whole line into a comment, so the WriteLine never runs. Programmers often use this to switch a line off while testing.",
+            "l03-comments-q33": "Choosing \"It crashes with an error\" sends you the wrong way. The // at the start turns the whole line into a comment, so the WriteLine never runs. Programmers often use this to switch a line off while testing."
+          }
         },
         {
           "id": "l03-comments-q4",
@@ -977,9 +1083,9 @@
           "lessonId": "l03-comments",
           "topicId": "t-comments",
           "learningObjective": "Write and locate comments, and predict what C# ignores.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "// greeting below\nConsole.WriteLine(\"Yo\");",
           "answers": [
             {
@@ -1001,7 +1107,49 @@
           ],
           "correctAnswerId": "l03-comments-q40",
           "explanation": "The first line is a comment and is skipped. Only the WriteLine runs, so the output is Yo.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l03-comments-q4-l0",
+              "text": "What is a comment in C#?"
+            },
+            {
+              "id": "l03-comments-q4-l1",
+              "text": "How does a single-line comment start in C#?"
+            },
+            {
+              "id": "l03-comments-q4-l2",
+              "text": "What does the computer do with this line: // Console.WriteLine(\"Hi\");"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-comments-q4-r2",
+              "text": "It prints nothing - the whole line is a comment"
+            },
+            {
+              "id": "l03-comments-q4-r1",
+              "text": "Two slashes: //"
+            },
+            {
+              "id": "l03-comments-q4-r0",
+              "text": "A note for people that the computer ignores"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-comments-q4-l0",
+              "rightId": "l03-comments-q4-r2"
+            },
+            {
+              "leftId": "l03-comments-q4-l1",
+              "rightId": "l03-comments-q4-r1"
+            },
+            {
+              "leftId": "l03-comments-q4-l2",
+              "rightId": "l03-comments-q4-r0"
+            }
+          ]
         },
         {
           "id": "l03-comments-q5",
@@ -1268,7 +1416,7 @@
           "lessonId": "l04-variables",
           "topicId": "t-variables",
           "learningObjective": "Create variables with types and read their values.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "The variable score stores 10. What does Console.WriteLine(score); print?",
           "answers": [
@@ -1291,7 +1439,14 @@
           ],
           "correctAnswerId": "l04-variables-q31",
           "explanation": "A variable name without quotes means \"the value inside\". With quotes, \"score\" would print the word itself instead of the number.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "The variable score stores 10. What does Console.WriteLine(score); print? Take a moment and commit to the choice that best answers it — this is the Variables lesson.",
+          "consequences": {
+            "l04-variables-q33": "Choosing \"score = 10\" sends you the wrong way. A variable name without quotes means \"the value inside\". With quotes, \"score\" would print the word itself instead of the number.",
+            "l04-variables-q30": "Choosing \"score\" sends you the wrong way. A variable name without quotes means \"the value inside\". With quotes, \"score\" would print the word itself instead of the number.",
+            "l04-variables-q31": "Right on — A variable name without quotes means \"the value inside\". With quotes, \"score\" would print the word itself instead of the number.",
+            "l04-variables-q32": "Choosing \"\"score\"\" sends you the wrong way. A variable name without quotes means \"the value inside\". With quotes, \"score\" would print the word itself instead of the number."
+          }
         },
         {
           "id": "l04-variables-q4",
@@ -1300,9 +1455,9 @@
           "lessonId": "l04-variables",
           "topicId": "t-variables",
           "learningObjective": "Create variables with types and read their values.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "string name = \"Ana\";\nname = \"Leo\";\nConsole.WriteLine(name);",
           "answers": [
             {
@@ -1324,7 +1479,49 @@
           ],
           "correctAnswerId": "l04-variables-q41",
           "explanation": "The second line replaces the value: name now stores Leo. When it is printed, only the newest value comes out.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l04-variables-q4-l0",
+              "text": "What is a variable?"
+            },
+            {
+              "id": "l04-variables-q4-l1",
+              "text": "Which line creates a variable that stores the number of lives?"
+            },
+            {
+              "id": "l04-variables-q4-l2",
+              "text": "The variable score stores 10. What does Console.WriteLine(score); print?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-variables-q4-r2",
+              "text": "10"
+            },
+            {
+              "id": "l04-variables-q4-r1",
+              "text": "int lives = 3;"
+            },
+            {
+              "id": "l04-variables-q4-r0",
+              "text": "A named box that stores a value"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-variables-q4-l0",
+              "rightId": "l04-variables-q4-r2"
+            },
+            {
+              "leftId": "l04-variables-q4-l1",
+              "rightId": "l04-variables-q4-r1"
+            },
+            {
+              "leftId": "l04-variables-q4-l2",
+              "rightId": "l04-variables-q4-r0"
+            }
+          ]
         },
         {
           "id": "l04-variables-q5",
@@ -1636,7 +1833,7 @@
           "lessonId": "l05-data-types",
           "topicId": "t-types",
           "learningObjective": "Tell int, double, string and bool apart.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "What is the difference between 5 and \"5\" in C#?",
           "answers": [
@@ -1659,7 +1856,14 @@
           ],
           "correctAnswerId": "l05-data-types-q30",
           "explanation": "Quotes make text. 5 is an int the computer can do math with; \"5\" is a string - joining it to 3 would not give 8.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What is the difference between 5 and \"5\" in C#? Take a moment and commit to the choice that best answers it — this is the Data Types lesson.",
+          "consequences": {
+            "l05-data-types-q32": "Choosing \"\"5\" is bigger than 5\" sends you the wrong way. Quotes make text. 5 is an int the computer can do math with; \"5\" is a string - joining it to 3 would not give 8.",
+            "l05-data-types-q33": "Choosing \"5 is text and \"5\" is a number\" sends you the wrong way. Quotes make text. 5 is an int the computer can do math with; \"5\" is a string - joining it to 3 would not give 8.",
+            "l05-data-types-q30": "Right on — Quotes make text. 5 is an int the computer can do math with; \"5\" is a string - joining it to 3 would not give 8.",
+            "l05-data-types-q31": "Choosing \"Nothing, they are the same\" sends you the wrong way. Quotes make text. 5 is an int the computer can do math with; \"5\" is a string - joining it to 3 would not give 8."
+          }
         },
         {
           "id": "l05-data-types-q4",
@@ -1668,9 +1872,9 @@
           "lessonId": "l05-data-types",
           "topicId": "t-types",
           "learningObjective": "Tell int, double, string and bool apart.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "double price = 2.5;\nConsole.WriteLine(price);",
           "answers": [
             {
@@ -1692,7 +1896,49 @@
           ],
           "correctAnswerId": "l05-data-types-q40",
           "explanation": "double stores decimals, so price holds 2.5 and prints 2.5. C# writes decimals with a dot.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l05-data-types-q4-l0",
+              "text": "Which type stores whole numbers?"
+            },
+            {
+              "id": "l05-data-types-q4-l1",
+              "text": "Which type should hold the text Kodumi?"
+            },
+            {
+              "id": "l05-data-types-q4-l2",
+              "text": "What is the difference between 5 and \"5\" in C#?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-data-types-q4-r2",
+              "text": "5 is a number, \"5\" is text"
+            },
+            {
+              "id": "l05-data-types-q4-r1",
+              "text": "string"
+            },
+            {
+              "id": "l05-data-types-q4-r0",
+              "text": "int"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-data-types-q4-l0",
+              "rightId": "l05-data-types-q4-r2"
+            },
+            {
+              "leftId": "l05-data-types-q4-l1",
+              "rightId": "l05-data-types-q4-r1"
+            },
+            {
+              "leftId": "l05-data-types-q4-l2",
+              "rightId": "l05-data-types-q4-r0"
+            }
+          ]
         },
         {
           "id": "l05-data-types-q5",
@@ -2010,7 +2256,7 @@
           "lessonId": "l06-arithmetic",
           "topicId": "t-operators",
           "learningObjective": "Use +, -, *, / and % and predict their results.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which operator multiplies two values?",
           "answers": [
@@ -2033,7 +2279,14 @@
           ],
           "correctAnswerId": "l06-arithmetic-q30",
           "explanation": "C# uses * for multiplication. + adds, - subtracts, / divides and % gives the remainder.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which operator multiplies two values? Take a moment and commit to the choice that best answers it — this is the Arithmetic Operators lesson.",
+          "consequences": {
+            "l06-arithmetic-q30": "Right on — C# uses * for multiplication. + adds, - subtracts, / divides and % gives the remainder.",
+            "l06-arithmetic-q31": "Choosing \"%\" sends you the wrong way. C# uses * for multiplication. + adds, - subtracts, / divides and % gives the remainder.",
+            "l06-arithmetic-q32": "Choosing \"x\" sends you the wrong way. C# uses * for multiplication. + adds, - subtracts, / divides and % gives the remainder.",
+            "l06-arithmetic-q33": "Choosing \"^\" sends you the wrong way. C# uses * for multiplication. + adds, - subtracts, / divides and % gives the remainder."
+          }
         },
         {
           "id": "l06-arithmetic-q4",
@@ -2042,9 +2295,9 @@
           "lessonId": "l06-arithmetic",
           "topicId": "t-operators",
           "learningObjective": "Use +, -, *, / and % and predict their results.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "Console.WriteLine(2 + 3 * 4);",
           "answers": [
             {
@@ -2066,7 +2319,49 @@
           ],
           "correctAnswerId": "l06-arithmetic-q41",
           "explanation": "Multiplication comes before addition, like in math class: 3 * 4 is 12, then 2 + 12 is 14.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l06-arithmetic-q4-l0",
+              "text": "What does 7 % 3 calculate in C#?"
+            },
+            {
+              "id": "l06-arithmetic-q4-l1",
+              "text": "What does int result = 10 / 4; store?"
+            },
+            {
+              "id": "l06-arithmetic-q4-l2",
+              "text": "Which operator multiplies two values?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-arithmetic-q4-r2",
+              "text": "*"
+            },
+            {
+              "id": "l06-arithmetic-q4-r1",
+              "text": "2"
+            },
+            {
+              "id": "l06-arithmetic-q4-r0",
+              "text": "The remainder after dividing 7 by 3"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-arithmetic-q4-l0",
+              "rightId": "l06-arithmetic-q4-r2"
+            },
+            {
+              "leftId": "l06-arithmetic-q4-l1",
+              "rightId": "l06-arithmetic-q4-r1"
+            },
+            {
+              "leftId": "l06-arithmetic-q4-l2",
+              "rightId": "l06-arithmetic-q4-r0"
+            }
+          ]
         },
         {
           "id": "l06-arithmetic-q5",
@@ -2377,7 +2672,7 @@
           "lessonId": "l07-comparisons",
           "topicId": "t-comparisons",
           "learningObjective": "Use ==, !=, <, >, <= and >= and predict their bool results.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "In C#, how do you check that the string name holds Carl?",
           "answers": [
@@ -2400,7 +2695,14 @@
           ],
           "correctAnswerId": "l07-comparisons-q30",
           "explanation": "In C#, == compares strings by their content, so name == \"Carl\" works. One = would store instead of compare, and === belongs to JavaScript, not C#.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "In C#, how do you check that the string name holds Carl? Take a moment and commit to the choice that best answers it — this is the Comparisons lesson.",
+          "consequences": {
+            "l07-comparisons-q32": "Choosing \"name === \"Carl\"\" sends you the wrong way. In C#, == compares strings by their content, so name == \"Carl\" works. One = would store instead of compare, and === belongs to JavaScript, not C#.",
+            "l07-comparisons-q33": "Choosing \"name equal \"Carl\"\" sends you the wrong way. In C#, == compares strings by their content, so name == \"Carl\" works. One = would store instead of compare, and === belongs to JavaScript, not C#.",
+            "l07-comparisons-q30": "Right on — In C#, == compares strings by their content, so name == \"Carl\" works. One = would store instead of compare, and === belongs to JavaScript, not C#.",
+            "l07-comparisons-q31": "Choosing \"name = \"Carl\"\" sends you the wrong way. In C#, == compares strings by their content, so name == \"Carl\" works. One = would store instead of compare, and === belongs to JavaScript, not C#."
+          }
         },
         {
           "id": "l07-comparisons-q4",
@@ -2409,9 +2711,9 @@
           "lessonId": "l07-comparisons",
           "topicId": "t-comparisons",
           "learningObjective": "Use ==, !=, <, >, <= and >= and predict their bool results.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "int age = 15;\nConsole.WriteLine(age >= 18);",
           "answers": [
             {
@@ -2433,7 +2735,49 @@
           ],
           "correctAnswerId": "l07-comparisons-q41",
           "explanation": "age >= 18 asks \"is 15 at least 18?\" - it is not, so the bool false is printed. C# prints bools with a capital first letter: False.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l07-comparisons-q4-l0",
+              "text": "What does the comparison 5 > 2 produce?"
+            },
+            {
+              "id": "l07-comparisons-q4-l1",
+              "text": "Which operator checks if two values are equal?"
+            },
+            {
+              "id": "l07-comparisons-q4-l2",
+              "text": "In C#, how do you check that the string name holds Carl?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-comparisons-q4-r2",
+              "text": "name == \"Carl\""
+            },
+            {
+              "id": "l07-comparisons-q4-r1",
+              "text": "=="
+            },
+            {
+              "id": "l07-comparisons-q4-r0",
+              "text": "A bool: true"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-comparisons-q4-l0",
+              "rightId": "l07-comparisons-q4-r2"
+            },
+            {
+              "leftId": "l07-comparisons-q4-l1",
+              "rightId": "l07-comparisons-q4-r1"
+            },
+            {
+              "leftId": "l07-comparisons-q4-l2",
+              "rightId": "l07-comparisons-q4-r0"
+            }
+          ]
         },
         {
           "id": "l07-comparisons-q5",
@@ -2756,7 +3100,7 @@
           "lessonId": "l08-if-else",
           "topicId": "t-conditions",
           "learningObjective": "Read and write if / else branches.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Why does C# need the braces { } around an if block?",
           "answers": [
@@ -2779,7 +3123,14 @@
           ],
           "correctAnswerId": "l08-if-else-q30",
           "explanation": "The braces group lines: everything between { and } belongs to the if. Without them, only the single next line would be controlled.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Why does C# need the braces { } around an if block? Take a moment and commit to the choice that best answers it — this is the if / else lesson.",
+          "consequences": {
+            "l08-if-else-q30": "Right on — The braces group lines: everything between { and } belongs to the if. Without them, only the single next line would be controlled.",
+            "l08-if-else-q31": "Choosing \"They make the program run faster\" sends you the wrong way. The braces group lines: everything between { and } belongs to the if. Without them, only the single next line would be controlled.",
+            "l08-if-else-q32": "Choosing \"They are decoration and can always be removed\" sends you the wrong way. The braces group lines: everything between { and } belongs to the if. Without them, only the single next line would be controlled.",
+            "l08-if-else-q33": "Choosing \"They turn the code into a comment\" sends you the wrong way. The braces group lines: everything between { and } belongs to the if. Without them, only the single next line would be controlled."
+          }
         },
         {
           "id": "l08-if-else-q4",
@@ -2788,9 +3139,9 @@
           "lessonId": "l08-if-else",
           "topicId": "t-conditions",
           "learningObjective": "Read and write if / else branches.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "int hp = 5;\nif (hp > 0)\n{\n    Console.WriteLine(\"alive\");\n}\nelse\n{\n    Console.WriteLine(\"game over\");\n}",
           "answers": [
             {
@@ -2812,7 +3163,49 @@
           ],
           "correctAnswerId": "l08-if-else-q40",
           "explanation": "hp > 0 is true because 5 is greater than 0, so only the if block runs: alive. The else block is skipped completely.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l08-if-else-q4-l0",
+              "text": "What does an if statement do?"
+            },
+            {
+              "id": "l08-if-else-q4-l1",
+              "text": "What runs when the if condition is false?"
+            },
+            {
+              "id": "l08-if-else-q4-l2",
+              "text": "Why does C# need the braces { } around an if block?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-if-else-q4-r2",
+              "text": "They mark exactly which lines belong to the if"
+            },
+            {
+              "id": "l08-if-else-q4-r1",
+              "text": "The else block, if there is one"
+            },
+            {
+              "id": "l08-if-else-q4-r0",
+              "text": "Runs its block only when the condition is true"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-if-else-q4-l0",
+              "rightId": "l08-if-else-q4-r2"
+            },
+            {
+              "leftId": "l08-if-else-q4-l1",
+              "rightId": "l08-if-else-q4-r1"
+            },
+            {
+              "leftId": "l08-if-else-q4-l2",
+              "rightId": "l08-if-else-q4-r0"
+            }
+          ]
         },
         {
           "id": "l08-if-else-q5",
@@ -3151,7 +3544,7 @@
           "lessonId": "l09-booleans",
           "topicId": "t-booleans",
           "learningObjective": "Use bool values and the &&, || and ! operators.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does !isReady do when isReady stores false?",
           "answers": [
@@ -3174,7 +3567,14 @@
           ],
           "correctAnswerId": "l09-booleans-q30",
           "explanation": "! means \"not\": it flips the bool. Not false is true; not true is false.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What does !isReady do when isReady stores false? Take a moment and commit to the choice that best answers it — this is the Booleans and Logic lesson.",
+          "consequences": {
+            "l09-booleans-q32": "Choosing \"Deletes the variable\" sends you the wrong way. ! means \"not\": it flips the bool. Not false is true; not true is false.",
+            "l09-booleans-q33": "Choosing \"Prints the value twice\" sends you the wrong way. ! means \"not\": it flips the bool. Not false is true; not true is false.",
+            "l09-booleans-q30": "Right on — ! means \"not\": it flips the bool. Not false is true; not true is false.",
+            "l09-booleans-q31": "Choosing \"Flips it to false\" sends you the wrong way. ! means \"not\": it flips the bool. Not false is true; not true is false."
+          }
         },
         {
           "id": "l09-booleans-q4",
@@ -3183,9 +3583,9 @@
           "lessonId": "l09-booleans",
           "topicId": "t-booleans",
           "learningObjective": "Use bool values and the &&, || and ! operators.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "bool isRaining = true;\nbool hasUmbrella = false;\nConsole.WriteLine(isRaining && hasUmbrella);",
           "answers": [
             {
@@ -3207,7 +3607,49 @@
           ],
           "correctAnswerId": "l09-booleans-q41",
           "explanation": "Both sides must be true for && to give true. isRaining is true but hasUmbrella is false, so the result is False.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l09-booleans-q4-l0",
+              "text": "What are the only two values a bool can hold?"
+            },
+            {
+              "id": "l09-booleans-q4-l1",
+              "text": "What does true && false give?"
+            },
+            {
+              "id": "l09-booleans-q4-l2",
+              "text": "What does !isReady do when isReady stores false?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l09-booleans-q4-r2",
+              "text": "Flips it to true"
+            },
+            {
+              "id": "l09-booleans-q4-r1",
+              "text": "false"
+            },
+            {
+              "id": "l09-booleans-q4-r0",
+              "text": "true and false"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l09-booleans-q4-l0",
+              "rightId": "l09-booleans-q4-r2"
+            },
+            {
+              "leftId": "l09-booleans-q4-l1",
+              "rightId": "l09-booleans-q4-r1"
+            },
+            {
+              "leftId": "l09-booleans-q4-l2",
+              "rightId": "l09-booleans-q4-r0"
+            }
+          ]
         },
         {
           "id": "l09-booleans-q5",
@@ -3523,7 +3965,7 @@
           "lessonId": "l10-while-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace while loops and spot infinite loops.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is an infinite loop?",
           "answers": [
@@ -3546,7 +3988,14 @@
           ],
           "correctAnswerId": "l10-while-loops-q30",
           "explanation": "If nothing in the body changes the condition, it stays true forever and the program hangs. That is why loops usually update a counter.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What is an infinite loop? Take a moment and commit to the choice that best answers it — this is the While Loops lesson.",
+          "consequences": {
+            "l10-while-loops-q30": "Right on — If nothing in the body changes the condition, it stays true forever and the program hangs. That is why loops usually update a counter.",
+            "l10-while-loops-q31": "Choosing \"A loop that runs exactly 100 times\" sends you the wrong way. If nothing in the body changes the condition, it stays true forever and the program hangs. That is why loops usually update a counter.",
+            "l10-while-loops-q32": "Choosing \"A loop with no body\" sends you the wrong way. If nothing in the body changes the condition, it stays true forever and the program hangs. That is why loops usually update a counter.",
+            "l10-while-loops-q33": "Choosing \"A loop that prints forever and then stops by itself\" sends you the wrong way. If nothing in the body changes the condition, it stays true forever and the program hangs. That is why loops usually update a counter."
+          }
         },
         {
           "id": "l10-while-loops-q4",
@@ -3555,9 +4004,9 @@
           "lessonId": "l10-while-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace while loops and spot infinite loops.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "int n = 1;\nwhile (n <= 3)\n{\n    Console.WriteLine(n);\n    n++;\n}",
           "answers": [
             {
@@ -3579,7 +4028,49 @@
           ],
           "correctAnswerId": "l10-while-loops-q40",
           "explanation": "Each round prints n and then adds 1. Rounds run for n = 1, 2, 3; when n becomes 4, n <= 3 is false and the loop stops.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l10-while-loops-q4-l0",
+              "text": "What does a while loop do?"
+            },
+            {
+              "id": "l10-while-loops-q4-l1",
+              "text": "What makes this loop stop: int n = 3; while (n > 0) { n--; }"
+            },
+            {
+              "id": "l10-while-loops-q4-l2",
+              "text": "What is an infinite loop?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-while-loops-q4-r2",
+              "text": "A loop whose condition never becomes false"
+            },
+            {
+              "id": "l10-while-loops-q4-r1",
+              "text": "n gets smaller each round until the condition is false"
+            },
+            {
+              "id": "l10-while-loops-q4-r0",
+              "text": "Repeats its block while the condition stays true"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-while-loops-q4-l0",
+              "rightId": "l10-while-loops-q4-r2"
+            },
+            {
+              "leftId": "l10-while-loops-q4-l1",
+              "rightId": "l10-while-loops-q4-r1"
+            },
+            {
+              "leftId": "l10-while-loops-q4-l2",
+              "rightId": "l10-while-loops-q4-r0"
+            }
+          ]
         },
         {
           "id": "l10-while-loops-q5",
@@ -3922,7 +4413,7 @@
           "lessonId": "l11-for-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace for loops over counters.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "In the loop for (int i = 5; i > 0; i--), how many rounds run?",
           "answers": [
@@ -3945,7 +4436,14 @@
           ],
           "correctAnswerId": "l11-for-loops-q30",
           "explanation": "i counts down 5, 4, 3, 2, 1 - five rounds. After the round with i = 1, i becomes 0 and i > 0 is false.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "In the loop for (int i = 5; i > 0; i--), how many rounds run? Take a moment and commit to the choice that best answers it — this is the For Loops lesson.",
+          "consequences": {
+            "l11-for-loops-q32": "Choosing \"4\" sends you the wrong way. i counts down 5, 4, 3, 2, 1 - five rounds. After the round with i = 1, i becomes 0 and i > 0 is false.",
+            "l11-for-loops-q33": "Choosing \"0\" sends you the wrong way. i counts down 5, 4, 3, 2, 1 - five rounds. After the round with i = 1, i becomes 0 and i > 0 is false.",
+            "l11-for-loops-q30": "Right on — i counts down 5, 4, 3, 2, 1 - five rounds. After the round with i = 1, i becomes 0 and i > 0 is false.",
+            "l11-for-loops-q31": "Choosing \"6\" sends you the wrong way. i counts down 5, 4, 3, 2, 1 - five rounds. After the round with i = 1, i becomes 0 and i > 0 is false."
+          }
         },
         {
           "id": "l11-for-loops-q4",
@@ -3954,9 +4452,9 @@
           "lessonId": "l11-for-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace for loops over counters.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "for (int i = 1; i <= 2; i++)\n{\n    Console.WriteLine(\"lap \" + i);\n}",
           "answers": [
             {
@@ -3978,7 +4476,49 @@
           ],
           "correctAnswerId": "l11-for-loops-q40",
           "explanation": "Round 1 prints lap 1 (i is 1), round 2 prints lap 2. Then i becomes 3, 3 <= 2 is false, and the loop ends. Each WriteLine ends with a new line.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l11-for-loops-q4-l0",
+              "text": "What are the three parts of the header: for (int i = 0; i < 3; i++)"
+            },
+            {
+              "id": "l11-for-loops-q4-l1",
+              "text": "What does this loop print: for (int i = 0; i < 3; i++) { Console.WriteLine(i); }"
+            },
+            {
+              "id": "l11-for-loops-q4-l2",
+              "text": "In the loop for (int i = 5; i > 0; i--), how many rounds run?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l11-for-loops-q4-r2",
+              "text": "5"
+            },
+            {
+              "id": "l11-for-loops-q4-r1",
+              "text": "0, 1, 2"
+            },
+            {
+              "id": "l11-for-loops-q4-r0",
+              "text": "Start value, keep-going condition, step"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l11-for-loops-q4-l0",
+              "rightId": "l11-for-loops-q4-r2"
+            },
+            {
+              "leftId": "l11-for-loops-q4-l1",
+              "rightId": "l11-for-loops-q4-r1"
+            },
+            {
+              "leftId": "l11-for-loops-q4-l2",
+              "rightId": "l11-for-loops-q4-r0"
+            }
+          ]
         },
         {
           "id": "l11-for-loops-q5",
@@ -4309,7 +4849,7 @@
           "lessonId": "l12-lists",
           "topicId": "t-lists",
           "learningObjective": "Create lists, add values and read them by index.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which property tells you how many values a List holds?",
           "answers": [
@@ -4332,7 +4872,14 @@
           ],
           "correctAnswerId": "l12-lists-q30",
           "explanation": "Lists use Count. (Strings use Length, which is a classic mix-up.)",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which property tells you how many values a List holds? Take a moment and commit to the choice that best answers it — this is the Lists lesson.",
+          "consequences": {
+            "l12-lists-q30": "Right on — Lists use Count. (Strings use Length, which is a classic mix-up.)",
+            "l12-lists-q31": "Choosing \"Length\" sends you the wrong way. Lists use Count. (Strings use Length, which is a classic mix-up.)",
+            "l12-lists-q32": "Choosing \"Size\" sends you the wrong way. Lists use Count. (Strings use Length, which is a classic mix-up.)",
+            "l12-lists-q33": "Choosing \"Total\" sends you the wrong way. Lists use Count. (Strings use Length, which is a classic mix-up.)"
+          }
         },
         {
           "id": "l12-lists-q4",
@@ -4341,9 +4888,9 @@
           "lessonId": "l12-lists",
           "topicId": "t-lists",
           "learningObjective": "Create lists, add values and read them by index.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "List<string> pets = new List<string>();\npets.Add(\"cat\");\npets.Add(\"dog\");\nConsole.WriteLine(pets.Count);",
           "answers": [
             {
@@ -4365,7 +4912,49 @@
           ],
           "correctAnswerId": "l12-lists-q40",
           "explanation": "Two values were added, so the Count is 2. Add() appends each value to the end of the List.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l12-lists-q4-l0",
+              "text": "What is a List in C#?"
+            },
+            {
+              "id": "l12-lists-q4-l1",
+              "text": "What is the starting position (index) in a C# List?"
+            },
+            {
+              "id": "l12-lists-q4-l2",
+              "text": "Which property tells you how many values a List holds?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l12-lists-q4-r2",
+              "text": "Count"
+            },
+            {
+              "id": "l12-lists-q4-r1",
+              "text": "0"
+            },
+            {
+              "id": "l12-lists-q4-r0",
+              "text": "A box that holds many values in order"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l12-lists-q4-l0",
+              "rightId": "l12-lists-q4-r2"
+            },
+            {
+              "leftId": "l12-lists-q4-l1",
+              "rightId": "l12-lists-q4-r1"
+            },
+            {
+              "leftId": "l12-lists-q4-l2",
+              "rightId": "l12-lists-q4-r0"
+            }
+          ]
         },
         {
           "id": "l12-lists-q5",
@@ -4680,7 +5269,7 @@
           "lessonId": "l13-methods",
           "topicId": "t-functions",
           "learningObjective": "Define and call simple methods.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "What does void mean in void ShowScore()?",
           "answers": [
@@ -4703,7 +5292,14 @@
           ],
           "correctAnswerId": "l13-methods-q30",
           "explanation": "void says the method does its job but returns nothing. Methods that give a value back name the type instead, like int.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What does void mean in void ShowScore()? Take a moment and commit to the choice that best answers it — this is the Methods lesson.",
+          "consequences": {
+            "l13-methods-q32": "Choosing \"The method cannot be called\" sends you the wrong way. void says the method does its job but returns nothing. Methods that give a value back name the type instead, like int.",
+            "l13-methods-q33": "Choosing \"The method has no name\" sends you the wrong way. void says the method does its job but returns nothing. Methods that give a value back name the type instead, like int.",
+            "l13-methods-q30": "Right on — void says the method does its job but returns nothing. Methods that give a value back name the type instead, like int.",
+            "l13-methods-q31": "Choosing \"The method is empty\" sends you the wrong way. void says the method does its job but returns nothing. Methods that give a value back name the type instead, like int."
+          }
         },
         {
           "id": "l13-methods-q4",
@@ -4712,9 +5308,9 @@
           "lessonId": "l13-methods",
           "topicId": "t-functions",
           "learningObjective": "Define and call simple methods.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "void Cheer()\n{\n    Console.WriteLine(\"Go!\");\n}\nCheer();\nCheer();",
           "answers": [
             {
@@ -4736,7 +5332,49 @@
           ],
           "correctAnswerId": "l13-methods-q40",
           "explanation": "The method is only instructions until it is called. Two calls mean the body runs twice: Go! appears on two lines.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l13-methods-q4-l0",
+              "text": "What is a method in C#?"
+            },
+            {
+              "id": "l13-methods-q4-l1",
+              "text": "How do you run (call) a method named Cheer?"
+            },
+            {
+              "id": "l13-methods-q4-l2",
+              "text": "What does void mean in void ShowScore()?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l13-methods-q4-r2",
+              "text": "The method gives no value back"
+            },
+            {
+              "id": "l13-methods-q4-r1",
+              "text": "Cheer();"
+            },
+            {
+              "id": "l13-methods-q4-r0",
+              "text": "A named block of code you can run whenever you call it"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l13-methods-q4-l0",
+              "rightId": "l13-methods-q4-r2"
+            },
+            {
+              "leftId": "l13-methods-q4-l1",
+              "rightId": "l13-methods-q4-r1"
+            },
+            {
+              "leftId": "l13-methods-q4-l2",
+              "rightId": "l13-methods-q4-r0"
+            }
+          ]
         },
         {
           "id": "l13-methods-q5",
@@ -5055,7 +5693,7 @@
           "lessonId": "l14-debugging",
           "topicId": "t-debugging",
           "learningObjective": "Locate and fix common beginner bugs.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "You typed console.WriteLine(\"Hi\"); and nothing works. What is the bug?",
           "answers": [
@@ -5078,7 +5716,14 @@
           ],
           "correctAnswerId": "l14-debugging-q30",
           "explanation": "C# is case-sensitive: Console with a capital C is the real command; console is an unknown name and gives an error.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "You typed console.WriteLine(\"Hi\"); and nothing works. What is the bug? Take a moment and commit to the choice that best answers it — this is the Finding Bugs lesson.",
+          "consequences": {
+            "l14-debugging-q30": "Right on — C# is case-sensitive: Console with a capital C is the real command; console is an unknown name and gives an error.",
+            "l14-debugging-q31": "Choosing \"The quotes are wrong\" sends you the wrong way. C# is case-sensitive: Console with a capital C is the real command; console is an unknown name and gives an error.",
+            "l14-debugging-q32": "Choosing \"Hi must be in brackets only\" sends you the wrong way. C# is case-sensitive: Console with a capital C is the real command; console is an unknown name and gives an error.",
+            "l14-debugging-q33": "Choosing \"Semicolons are not allowed here\" sends you the wrong way. C# is case-sensitive: Console with a capital C is the real command; console is an unknown name and gives an error."
+          }
         },
         {
           "id": "l14-debugging-q4",
@@ -5087,9 +5732,9 @@
           "lessonId": "l14-debugging",
           "topicId": "t-debugging",
           "learningObjective": "Locate and fix common beginner bugs.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "string msg = \"fix me\";\nmsg = \"fixed\";\nConsole.WriteLine(msg);",
           "answers": [
             {
@@ -5111,7 +5756,49 @@
           ],
           "correctAnswerId": "l14-debugging-q40",
           "explanation": "The second assignment replaces the first text, so the print shows the newest value: fixed. Reading line by line like this is exactly how you hunt bugs.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l14-debugging-q4-l0",
+              "text": "What is a bug?"
+            },
+            {
+              "id": "l14-debugging-q4-l1",
+              "text": "The program will not start and the error says CS1002: ; expected. What is missing?"
+            },
+            {
+              "id": "l14-debugging-q4-l2",
+              "text": "You typed console.WriteLine(\"Hi\"); and nothing works. What is the bug?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l14-debugging-q4-r2",
+              "text": "The capital C - it must be Console"
+            },
+            {
+              "id": "l14-debugging-q4-r1",
+              "text": "A semicolon"
+            },
+            {
+              "id": "l14-debugging-q4-r0",
+              "text": "A mistake in the code that stops it working as intended"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l14-debugging-q4-l0",
+              "rightId": "l14-debugging-q4-r2"
+            },
+            {
+              "leftId": "l14-debugging-q4-l1",
+              "rightId": "l14-debugging-q4-r1"
+            },
+            {
+              "leftId": "l14-debugging-q4-l2",
+              "rightId": "l14-debugging-q4-r0"
+            }
+          ]
         },
         {
           "id": "l14-debugging-q5",
@@ -5422,7 +6109,7 @@
           "lessonId": "l15-problem-solving",
           "topicId": "t-problem-solving",
           "learningObjective": "Choose the right tool and plan small programs.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which plan solves: print High when hp is at least 50, otherwise print Low?",
           "answers": [
@@ -5445,7 +6132,14 @@
           ],
           "correctAnswerId": "l15-problem-solving-q30",
           "explanation": "Two possible outcomes from one check is exactly if / else: the condition picks which block runs.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which plan solves: print High when hp is at least 50, otherwise print Low? Take a moment and commit to the choice that best answers it — this is the Put It Together lesson.",
+          "consequences": {
+            "l15-problem-solving-q32": "Choosing \"A List of messages\" sends you the wrong way. Two possible outcomes from one check is exactly if / else: the condition picks which block runs.",
+            "l15-problem-solving-q33": "Choosing \"A comment beside the print\" sends you the wrong way. Two possible outcomes from one check is exactly if / else: the condition picks which block runs.",
+            "l15-problem-solving-q30": "Right on — Two possible outcomes from one check is exactly if / else: the condition picks which block runs.",
+            "l15-problem-solving-q31": "Choosing \"Two while loops\" sends you the wrong way. Two possible outcomes from one check is exactly if / else: the condition picks which block runs."
+          }
         },
         {
           "id": "l15-problem-solving-q4",
@@ -5454,9 +6148,9 @@
           "lessonId": "l15-problem-solving",
           "topicId": "t-problem-solving",
           "learningObjective": "Choose the right tool and plan small programs.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "int stars = 0;\nfor (int i = 0; i < 3; i++)\n{\n    stars = stars + 1;\n}\nConsole.WriteLine(stars);",
           "answers": [
             {
@@ -5478,7 +6172,49 @@
           ],
           "correctAnswerId": "l15-problem-solving-q40",
           "explanation": "The loop runs three rounds and adds 1 each time: 0 becomes 1, then 2, then 3. Counting with a loop plus a total is a classic pattern.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l15-problem-solving-q4-l0",
+              "text": "You need to print the numbers 1 to 10. Which tool fits best?"
+            },
+            {
+              "id": "l15-problem-solving-q4-l1",
+              "text": "What is the best first step when a program does the wrong thing?"
+            },
+            {
+              "id": "l15-problem-solving-q4-l2",
+              "text": "Which plan solves: print High when hp is at least 50, otherwise print Low?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l15-problem-solving-q4-r2",
+              "text": "One if with an else"
+            },
+            {
+              "id": "l15-problem-solving-q4-r1",
+              "text": "Read the code line by line and follow the values"
+            },
+            {
+              "id": "l15-problem-solving-q4-r0",
+              "text": "A for loop"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l15-problem-solving-q4-l0",
+              "rightId": "l15-problem-solving-q4-r2"
+            },
+            {
+              "leftId": "l15-problem-solving-q4-l1",
+              "rightId": "l15-problem-solving-q4-r1"
+            },
+            {
+              "leftId": "l15-problem-solving-q4-l2",
+              "rightId": "l15-problem-solving-q4-r0"
+            }
+          ]
         },
         {
           "id": "l15-problem-solving-q5",

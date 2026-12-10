@@ -1,6 +1,8 @@
 import {
   AllocateBudgetQuestion,
   AnswerCheckResult,
+  MatchPairsQuestion,
+  SortBucketsQuestion,
   CompleteCodeQuestion,
   DebugCodeQuestion,
   MiniChallengeQuestion,
@@ -92,6 +94,14 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
     case 'allocate_budget': {
       const q = question as AllocateBudgetQuestion;
       return { correct: allocationIsCorrect(q, payload.allocation ?? {}), correctAnswerText: targetRangeText(q) };
+    }
+    case 'match_pairs': {
+      const q = question as MatchPairsQuestion;
+      return { correct: pairsAreCorrect(q, payload.pairs ?? []), correctAnswerText: correctPairsText(q) };
+    }
+    case 'sort_buckets': {
+      const q = question as SortBucketsQuestion;
+      return { correct: placementIsCorrect(q, payload.placement ?? {}), correctAnswerText: correctBucketsText(q) };
     }
     case 'write_code':
     case 'mini_challenge': {
@@ -213,4 +223,51 @@ export function correctAnswerText(question: Question): string {
     default:
       return '';
   }
+}
+
+/**
+ * Match-pairs validation contract: the submission must contain exactly one
+ * entry per LEFT id (a bijection onto the right cards), and every entry must
+ * equal its correct pair. Duplicate left ids or unknown ids fail.
+ */
+export function pairsAreCorrect(question: MatchPairsQuestion, pairs: { leftId: string; rightId: string }[]): boolean {
+  if (pairs.length !== question.left.length) return false;
+  const seenLeft = new Set<string>();
+  const correct = new Map(question.correctPairs.map((p) => [p.leftId, p.rightId]));
+  for (const pair of pairs) {
+    if (seenLeft.has(pair.leftId)) return false;
+    seenLeft.add(pair.leftId);
+    if (!correct.has(pair.leftId)) return false;
+    if (correct.get(pair.leftId) !== pair.rightId) return false;
+  }
+  return seenLeft.size === question.left.length;
+}
+
+/** Sort-buckets validation contract: EVERY item must be placed, in its own correct bucket. */
+export function placementIsCorrect(question: SortBucketsQuestion, placement: Record<string, string>): boolean {
+  for (const item of question.items) {
+    if (placement[item.id] !== item.bucketId) return false;
+  }
+  return true;
+}
+
+/** Numbered correct pairings for the feedback sheet. */
+function correctPairsText(question: MatchPairsQuestion): string {
+  const left = new Map(question.left.map((l) => [l.id, l.text]));
+  const right = new Map(question.right.map((r) => [r.id, r.text]));
+  return question.correctPairs
+    .map((p, i) => `${i + 1}. ${left.get(p.leftId) ?? p.leftId} -> ${right.get(p.rightId) ?? p.rightId}`)
+    .join('\n');
+}
+
+/** Bucket contents for the feedback sheet. */
+function correctBucketsText(question: SortBucketsQuestion): string {
+  const labels = new Map(question.buckets.map((b) => [b.id, b.label]));
+  const byBucket = new Map<string, string[]>();
+  for (const item of question.items) {
+    const list = byBucket.get(item.bucketId) ?? [];
+    list.push(item.text);
+    byBucket.set(item.bucketId, list);
+  }
+  return [...byBucket.entries()].map(([id, texts]) => `${labels.get(id) ?? id}: ${texts.join('; ')}`).join('\n');
 }

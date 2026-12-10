@@ -4,6 +4,7 @@
   "language": "ai",
   "description": "Learn to talk to AI with purpose: build clear prompts with context, roles, formats and examples, then iterate, constrain and repair your way to better results.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "mint",
   "objectives": [
@@ -158,7 +159,7 @@
           "lessonId": "l01-anatomy-of-a-prompt",
           "topicId": "t-prompting",
           "learningObjective": "Name the parts of a strong prompt.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What happens when a prompt leaves out its context?",
           "explanation": "Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
@@ -181,7 +182,14 @@
               "text": "The answer gets shorter"
             }
           ],
-          "correctAnswerId": "l01-anatomy-of-a-prompt-q3-a3"
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q3-a3",
+          "scenario": "What happens when a prompt leaves out its context? Take a moment and commit to the choice that best answers it — this is the Anatomy of a prompt lesson.",
+          "consequences": {
+            "l01-anatomy-of-a-prompt-q3-a0": "Choosing \"Nothing changes\" sends you the wrong way. Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
+            "l01-anatomy-of-a-prompt-q3-a1": "Choosing \"The model must guess, so answers drift\" sends you the wrong way. Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
+            "l01-anatomy-of-a-prompt-q3-a2": "Choosing \"The model refuses to work\" sends you the wrong way. Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
+            "l01-anatomy-of-a-prompt-q3-a3": "Right on — Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place."
+          }
         },
         {
           "id": "l01-anatomy-of-a-prompt-q4",
@@ -190,9 +198,9 @@
           "lessonId": "l01-anatomy-of-a-prompt",
           "topicId": "t-prompting",
           "learningObjective": "Name the parts of a strong prompt.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "print shows the stored text exactly. The prompt works, but note what is missing: length, audience and tone - all left to the model's guess.",
           "xp": 10,
           "answers": [
@@ -214,7 +222,49 @@
             }
           ],
           "correctAnswerId": "l01-anatomy-of-a-prompt-q4-a0",
-          "code": "prompt = \"Write a story about a snail\"\nprint(prompt)"
+          "code": "prompt = \"Write a story about a snail\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-l0",
+              "text": "What is a prompt?"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-l1",
+              "text": "Which are the four useful parts of a strong prompt?"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-l2",
+              "text": "What happens when a prompt leaves out its context?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-r2",
+              "text": "The answer gets shorter"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-r1",
+              "text": "Task, context, format, tone"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q4-r0",
+              "text": "A kind of error message"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q4-l0",
+              "rightId": "l01-anatomy-of-a-prompt-q4-r2"
+            },
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q4-l1",
+              "rightId": "l01-anatomy-of-a-prompt-q4-r1"
+            },
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q4-l2",
+              "rightId": "l01-anatomy-of-a-prompt-q4-r0"
+            }
+          ]
         },
         {
           "id": "l01-anatomy-of-a-prompt-q5",
@@ -409,6 +459,144 @@
             }
           ],
           "correctAnswerId": "l01-anatomy-of-a-prompt-q7-a3"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "A prompt is your instruction: the request plus any details that steer the model. The answer that comes back is the response, not the prompt.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a0",
+              "text": "The model's answer"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a1",
+              "text": "A kind of error message"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a2",
+              "text": "The app's login screen"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a3",
+              "text": "The instruction you give an AI tool"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-it0",
+              "text": "A kind of error message",
+              "bucketId": "works"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-it1",
+              "text": "Task, context, format, tone",
+              "bucketId": "works"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-ia0",
+              "text": "The model's answer",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-ia1",
+              "text": "Input, output, upload, download",
+              "bucketId": "trouble"
+            }
+          ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-i2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the parts of a strong prompt.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
+          "explanation": "A prompt is your instruction: the request plus any details that steer the model. The answer that comes back is the response, not the prompt.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a0",
+              "text": "The model's answer"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a1",
+              "text": "A kind of error message"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a2",
+              "text": "The app's login screen"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-a3",
+              "text": "The instruction you give an AI tool"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q1-a1",
+          "left": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-l0",
+              "text": "Which are the four useful parts of a strong prompt?"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-l1",
+              "text": "What happens when a prompt leaves out its context?"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-l2",
+              "text": "What does this program print?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-r2",
+              "text": "Write a story about a snail"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-r1",
+              "text": "The answer gets shorter"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q1-r0",
+              "text": "Task, context, format, tone"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q1-l0",
+              "rightId": "l01-anatomy-of-a-prompt-q1-r2"
+            },
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q1-l1",
+              "rightId": "l01-anatomy-of-a-prompt-q1-r1"
+            },
+            {
+              "leftId": "l01-anatomy-of-a-prompt-q1-l2",
+              "rightId": "l01-anatomy-of-a-prompt-q1-r0"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -498,7 +686,7 @@
           "lessonId": "l02-be-specific",
           "topicId": "t-prompting",
           "learningObjective": "Turn vague prompts into specific ones.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "An answer disappoints you. Where do you look first?",
           "explanation": "Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
@@ -521,7 +709,14 @@
               "text": "For more emojis to add"
             }
           ],
-          "correctAnswerId": "l02-be-specific-q3-a3"
+          "correctAnswerId": "l02-be-specific-q3-a3",
+          "scenario": "An answer disappoints you. Where do you look first? Take a moment and commit to the choice that best answers it — this is the Be specific (vague vs clear) lesson.",
+          "consequences": {
+            "l02-be-specific-q3-a0": "Choosing \"For a longer password\" sends you the wrong way. Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
+            "l02-be-specific-q3-a1": "Choosing \"For vague words in your prompt\" sends you the wrong way. Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
+            "l02-be-specific-q3-a2": "Choosing \"For a new AI tool\" sends you the wrong way. Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
+            "l02-be-specific-q3-a3": "Right on — Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool."
+          }
         },
         {
           "id": "l02-be-specific-q4",
@@ -530,9 +725,9 @@
           "lessonId": "l02-be-specific",
           "topicId": "t-prompting",
           "learningObjective": "Turn vague prompts into specific ones.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The clear prompt is longer than the vague one, so the comparison vague > clear is False. Good prompts are usually longer because detail takes words.",
           "xp": 10,
           "answers": [
@@ -554,7 +749,49 @@
             }
           ],
           "correctAnswerId": "l02-be-specific-q4-a0",
-          "code": "vague = \"Write about dogs\"\nclear = \"Write three funny sentences about a dog\"\nprint(len(vague) > len(clear))"
+          "code": "vague = \"Write about dogs\"\nclear = \"Write three funny sentences about a dog\"\nprint(len(vague) > len(clear))",
+          "left": [
+            {
+              "id": "l02-be-specific-q4-l0",
+              "text": "Why do vague prompts give generic answers?"
+            },
+            {
+              "id": "l02-be-specific-q4-l1",
+              "text": "Which prompt is the most specific?"
+            },
+            {
+              "id": "l02-be-specific-q4-l2",
+              "text": "An answer disappoints you. Where do you look first?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-be-specific-q4-r2",
+              "text": "For more emojis to add"
+            },
+            {
+              "id": "l02-be-specific-q4-r1",
+              "text": "Write two polite sentences declining a party invite, for a coworker"
+            },
+            {
+              "id": "l02-be-specific-q4-r0",
+              "text": "Vague words crash the model"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-be-specific-q4-l0",
+              "rightId": "l02-be-specific-q4-r2"
+            },
+            {
+              "leftId": "l02-be-specific-q4-l1",
+              "rightId": "l02-be-specific-q4-r1"
+            },
+            {
+              "leftId": "l02-be-specific-q4-l2",
+              "rightId": "l02-be-specific-q4-r0"
+            }
+          ]
         },
         {
           "id": "l02-be-specific-q5",
@@ -706,6 +943,70 @@
             }
           ],
           "correctAnswerId": "l02-be-specific-q7-a3"
+        },
+        {
+          "id": "l02-be-specific-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Details you skip become guesses. Guesses aim at the average case, which is exactly what generic output feels like.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l02-be-specific-q1-a0",
+              "text": "The model is being lazy"
+            },
+            {
+              "id": "l02-be-specific-q1-a1",
+              "text": "Vague words crash the model"
+            },
+            {
+              "id": "l02-be-specific-q1-a2",
+              "text": "The model prefers short answers"
+            },
+            {
+              "id": "l02-be-specific-q1-a3",
+              "text": "The model must guess all the details"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l02-be-specific-q1-it0",
+              "text": "Vague words crash the model",
+              "bucketId": "works"
+            },
+            {
+              "id": "l02-be-specific-q1-it1",
+              "text": "Write two polite sentences declining a party invite, for a coworker",
+              "bucketId": "works"
+            },
+            {
+              "id": "l02-be-specific-q1-ia0",
+              "text": "The model is being lazy",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l02-be-specific-q1-ia1",
+              "text": "Decline something politely",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -795,7 +1096,7 @@
           "lessonId": "l03-context-and-role",
           "topicId": "t-prompting",
           "learningObjective": "Use roles and context deliberately.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do roles change answers so much?",
           "explanation": "A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
@@ -818,7 +1119,14 @@
               "text": "They remove all limits"
             }
           ],
-          "correctAnswerId": "l03-context-and-role-q3-a3"
+          "correctAnswerId": "l03-context-and-role-q3-a3",
+          "scenario": "Why do roles change answers so much? Take a moment and commit to the choice that best answers it — this is the Give context and a role lesson.",
+          "consequences": {
+            "l03-context-and-role-q3-a0": "Choosing \"They make the model type faster\" sends you the wrong way. A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
+            "l03-context-and-role-q3-a1": "Choosing \"They set the perspective the model writes from\" sends you the wrong way. A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
+            "l03-context-and-role-q3-a2": "Choosing \"They unlock hidden settings\" sends you the wrong way. A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
+            "l03-context-and-role-q3-a3": "Right on — A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits."
+          }
         },
         {
           "id": "l03-context-and-role-q4",
@@ -827,9 +1135,9 @@
           "lessonId": "l03-context-and-role",
           "topicId": "t-prompting",
           "learningObjective": "Use roles and context deliberately.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "print shows the exact stored text, period included. The role sentence is short but it already tilts the whole answer toward friendly teaching.",
           "xp": 10,
           "answers": [
@@ -851,7 +1159,49 @@
             }
           ],
           "correctAnswerId": "l03-context-and-role-q4-a0",
-          "code": "prompt = \"You are a friendly math tutor.\"\nprint(prompt)"
+          "code": "prompt = \"You are a friendly math tutor.\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l03-context-and-role-q4-l0",
+              "text": "What does giving a role do?"
+            },
+            {
+              "id": "l03-context-and-role-q4-l1",
+              "text": "Which sentence adds CONTEXT?"
+            },
+            {
+              "id": "l03-context-and-role-q4-l2",
+              "text": "Why do roles change answers so much?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-context-and-role-q4-r2",
+              "text": "They remove all limits"
+            },
+            {
+              "id": "l03-context-and-role-q4-r1",
+              "text": "This explanation is for a test tomorrow"
+            },
+            {
+              "id": "l03-context-and-role-q4-r0",
+              "text": "Changes the model's language settings"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-context-and-role-q4-l0",
+              "rightId": "l03-context-and-role-q4-r2"
+            },
+            {
+              "leftId": "l03-context-and-role-q4-l1",
+              "rightId": "l03-context-and-role-q4-r1"
+            },
+            {
+              "leftId": "l03-context-and-role-q4-l2",
+              "rightId": "l03-context-and-role-q4-r0"
+            }
+          ]
         },
         {
           "id": "l03-context-and-role-q5",
@@ -1127,7 +1477,7 @@
           "lessonId": "l04-ask-for-a-format",
           "topicId": "t-prompting",
           "learningObjective": "Request formats that fit the job.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How do formats help you CHECK an answer?",
           "explanation": "If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan.",
@@ -1150,7 +1500,14 @@
               "text": "Checks only work on paragraphs"
             }
           ],
-          "correctAnswerId": "l04-ask-for-a-format-q3-a3"
+          "correctAnswerId": "l04-ask-for-a-format-q3-a3",
+          "scenario": "How do formats help you CHECK an answer? Take a moment and commit to the choice that best answers it — this is the Ask for a format lesson.",
+          "consequences": {
+            "l04-ask-for-a-format-q3-a0": "Choosing \"They do not help at all\" sends you the wrong way. If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan.",
+            "l04-ask-for-a-format-q3-a1": "Choosing \"A promised shape is easy to verify\" sends you the wrong way. If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan.",
+            "l04-ask-for-a-format-q3-a2": "Choosing \"Formats hide mistakes\" sends you the wrong way. If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan.",
+            "l04-ask-for-a-format-q3-a3": "Right on — If you asked for three rows, you can count three rows. Missing pieces become visible immediately, which turns checking into a quick scan."
+          }
         },
         {
           "id": "l04-ask-for-a-format-q4",
@@ -1159,9 +1516,9 @@
           "lessonId": "l04-ask-for-a-format",
           "topicId": "t-prompting",
           "learningObjective": "Request formats that fit the job.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The += joined both sentences, so print shows the complete prompt: task plus requested template. The model now knows the shape before it starts.",
           "xp": 10,
           "answers": [
@@ -1183,7 +1540,49 @@
             }
           ],
           "correctAnswerId": "l04-ask-for-a-format-q4-a0",
-          "code": "prompt = \"Give 3 smoothie ideas.\"\nprompt += \" Answer as: Name - Fruit - One benefit.\"\nprint(prompt)"
+          "code": "prompt = \"Give 3 smoothie ideas.\"\nprompt += \" Answer as: Name - Fruit - One benefit.\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l04-ask-for-a-format-q4-l0",
+              "text": "Why ask for a specific format?"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-l1",
+              "text": "Which prompt requests a format?"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-l2",
+              "text": "How do formats help you CHECK an answer?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-ask-for-a-format-q4-r2",
+              "text": "Checks only work on paragraphs"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-r1",
+              "text": "Answer as a table with 3 rows"
+            },
+            {
+              "id": "l04-ask-for-a-format-q4-r0",
+              "text": "It hides the task"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-ask-for-a-format-q4-l0",
+              "rightId": "l04-ask-for-a-format-q4-r2"
+            },
+            {
+              "leftId": "l04-ask-for-a-format-q4-l1",
+              "rightId": "l04-ask-for-a-format-q4-r1"
+            },
+            {
+              "leftId": "l04-ask-for-a-format-q4-l2",
+              "rightId": "l04-ask-for-a-format-q4-r0"
+            }
+          ]
         },
         {
           "id": "l04-ask-for-a-format-q5",
@@ -1335,6 +1734,70 @@
             }
           ],
           "correctAnswerId": "l04-ask-for-a-format-q7-a3"
+        },
+        {
+          "id": "l04-ask-for-a-format-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request formats that fit the job.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "A requested format pins the shape of the answer: list, table, paragraph or template. Predictable shapes save you reformatting time.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q1-a0",
+              "text": "It makes the model smarter"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a1",
+              "text": "It hides the task"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a2",
+              "text": "It deletes the context"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-a3",
+              "text": "It makes answers predictable and easy to use"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l04-ask-for-a-format-q1-it0",
+              "text": "It hides the task",
+              "bucketId": "works"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-it1",
+              "text": "Answer as a table with 3 rows",
+              "bucketId": "works"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-ia0",
+              "text": "It makes the model smarter",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l04-ask-for-a-format-q1-ia1",
+              "text": "Answer about fruit",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -1424,7 +1887,7 @@
           "lessonId": "l05-show-examples",
           "topicId": "t-prompting",
           "learningObjective": "Steer output with examples.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How many examples are usually enough?",
           "explanation": "A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
@@ -1447,7 +1910,14 @@
               "text": "Exactly one hundred"
             }
           ],
-          "correctAnswerId": "l05-show-examples-q3-a3"
+          "correctAnswerId": "l05-show-examples-q3-a3",
+          "scenario": "How many examples are usually enough? Take a moment and commit to the choice that best answers it — this is the Show examples lesson.",
+          "consequences": {
+            "l05-show-examples-q3-a0": "Choosing \"None - examples are useless\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
+            "l05-show-examples-q3-a1": "Choosing \"Two or three good ones\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
+            "l05-show-examples-q3-a2": "Choosing \"Every example you can find\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
+            "l05-show-examples-q3-a3": "Right on — A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases."
+          }
         },
         {
           "id": "l05-show-examples-q4",
@@ -1456,9 +1926,9 @@
           "lessonId": "l05-show-examples",
           "topicId": "t-prompting",
           "learningObjective": "Steer output with examples.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "+= joins the task and the example into one prompt. The model now sees exactly what polite means through the rewrite you showed.",
           "xp": 10,
           "answers": [
@@ -1480,7 +1950,49 @@
             }
           ],
           "correctAnswerId": "l05-show-examples-q4-a0",
-          "code": "prompt = \"Rewrite reviews to be polite.\"\nprompt += \" Example: too slow -> could be quicker\"\nprint(prompt)"
+          "code": "prompt = \"Rewrite reviews to be polite.\"\nprompt += \" Example: too slow -> could be quicker\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l05-show-examples-q4-l0",
+              "text": "What is showing examples to a model called?"
+            },
+            {
+              "id": "l05-show-examples-q4-l1",
+              "text": "Why do examples often beat descriptions?"
+            },
+            {
+              "id": "l05-show-examples-q4-l2",
+              "text": "How many examples are usually enough?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-show-examples-q4-r2",
+              "text": "Exactly one hundred"
+            },
+            {
+              "id": "l05-show-examples-q4-r1",
+              "text": "They remove ambiguity completely"
+            },
+            {
+              "id": "l05-show-examples-q4-r0",
+              "text": "Fine-tuning the weights"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-show-examples-q4-l0",
+              "rightId": "l05-show-examples-q4-r2"
+            },
+            {
+              "leftId": "l05-show-examples-q4-l1",
+              "rightId": "l05-show-examples-q4-r1"
+            },
+            {
+              "leftId": "l05-show-examples-q4-l2",
+              "rightId": "l05-show-examples-q4-r0"
+            }
+          ]
         },
         {
           "id": "l05-show-examples-q5",
@@ -1632,6 +2144,70 @@
             }
           ],
           "correctAnswerId": "l05-show-examples-q7-a3"
+        },
+        {
+          "id": "l05-show-examples-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Steer output with examples.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Handing a few worked examples inside the prompt is few-shot prompting. It steers the model without any retraining.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q1-a0",
+              "text": "Full retraining"
+            },
+            {
+              "id": "l05-show-examples-q1-a1",
+              "text": "Fine-tuning the weights"
+            },
+            {
+              "id": "l05-show-examples-q1-a2",
+              "text": "Uploading a dataset"
+            },
+            {
+              "id": "l05-show-examples-q1-a3",
+              "text": "Few-shot prompting"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l05-show-examples-q1-it0",
+              "text": "Fine-tuning the weights",
+              "bucketId": "works"
+            },
+            {
+              "id": "l05-show-examples-q1-it1",
+              "text": "They remove ambiguity completely",
+              "bucketId": "works"
+            },
+            {
+              "id": "l05-show-examples-q1-ia0",
+              "text": "Full retraining",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l05-show-examples-q1-ia1",
+              "text": "Descriptions are forbidden",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -1721,7 +2297,7 @@
           "lessonId": "l06-step-by-step-thinking",
           "topicId": "t-prompting",
           "learningObjective": "Ask for step-by-step reasoning.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Step 2 of a step-by-step answer is wrong. What do you do?",
           "explanation": "Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything.",
@@ -1744,7 +2320,14 @@
               "text": "Delete the conversation"
             }
           ],
-          "correctAnswerId": "l06-step-by-step-thinking-q3-a3"
+          "correctAnswerId": "l06-step-by-step-thinking-q3-a3",
+          "scenario": "Step 2 of a step-by-step answer is wrong. What do you do? Take a moment and commit to the choice that best answers it — this is the Ask for step-by-step thinking lesson.",
+          "consequences": {
+            "l06-step-by-step-thinking-q3-a0": "Choosing \"Start a completely different task\" sends you the wrong way. Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything.",
+            "l06-step-by-step-thinking-q3-a1": "Choosing \"Point at step 2 and ask for a fix there\" sends you the wrong way. Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything.",
+            "l06-step-by-step-thinking-q3-a2": "Choosing \"Accept the whole answer\" sends you the wrong way. Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything.",
+            "l06-step-by-step-thinking-q3-a3": "Right on — Visible steps give you an exact place to push back. Fixing the broken step is cheaper than redoing everything."
+          }
         },
         {
           "id": "l06-step-by-step-thinking-q4",
@@ -1753,9 +2336,9 @@
           "lessonId": "l06-step-by-step-thinking",
           "topicId": "t-prompting",
           "learningObjective": "Ask for step-by-step reasoning.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "+= builds the prompt piece by piece: the setup, the question, the reasoning request. The model sees all three before answering.",
           "xp": 10,
           "answers": [
@@ -1777,7 +2360,49 @@
             }
           ],
           "correctAnswerId": "l06-step-by-step-thinking-q4-a0",
-          "code": "prompt = \"A pen costs 2 coins.\"\nprompt += \" 3 pens and 1 book at 5 coins?\"\nprompt += \" Think step by step.\"\nprint(prompt)"
+          "code": "prompt = \"A pen costs 2 coins.\"\nprompt += \" 3 pens and 1 book at 5 coins?\"\nprompt += \" Think step by step.\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l06-step-by-step-thinking-q4-l0",
+              "text": "What does 'think step by step' change?"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-l1",
+              "text": "When is step-by-step reasoning worth it?"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-l2",
+              "text": "Step 2 of a step-by-step answer is wrong. What do you do?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-step-by-step-thinking-q4-r2",
+              "text": "Delete the conversation"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-r1",
+              "text": "When correctness matters more than speed"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q4-r0",
+              "text": "The model skips the question"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-step-by-step-thinking-q4-l0",
+              "rightId": "l06-step-by-step-thinking-q4-r2"
+            },
+            {
+              "leftId": "l06-step-by-step-thinking-q4-l1",
+              "rightId": "l06-step-by-step-thinking-q4-r1"
+            },
+            {
+              "leftId": "l06-step-by-step-thinking-q4-l2",
+              "rightId": "l06-step-by-step-thinking-q4-r0"
+            }
+          ]
         },
         {
           "id": "l06-step-by-step-thinking-q5",
@@ -1938,6 +2563,70 @@
             }
           ],
           "correctAnswerId": "l06-step-by-step-thinking-q7-a3"
+        },
+        {
+          "id": "l06-step-by-step-thinking-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for step-by-step reasoning.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "The request turns a direct guess into visible steps: read, compute, conclude. Each step becomes something you can verify.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q1-a0",
+              "text": "The model answers twice as fast"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a1",
+              "text": "The model skips the question"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a2",
+              "text": "The model becomes a calculator"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-a3",
+              "text": "The model writes out its reasoning in order"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l06-step-by-step-thinking-q1-it0",
+              "text": "The model skips the question",
+              "bucketId": "works"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-it1",
+              "text": "When correctness matters more than speed",
+              "bucketId": "works"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-ia0",
+              "text": "The model answers twice as fast",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q1-ia1",
+              "text": "Only for greetings",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2027,7 +2716,7 @@
           "lessonId": "l07-iterate-and-refine",
           "topicId": "t-prompting",
           "learningObjective": "Iterate on prompts round by round.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why change one lever at a time?",
           "explanation": "One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
@@ -2050,7 +2739,14 @@
               "text": "Models refuse big changes"
             }
           ],
-          "correctAnswerId": "l07-iterate-and-refine-q3-a3"
+          "correctAnswerId": "l07-iterate-and-refine-q3-a3",
+          "scenario": "Why change one lever at a time? Take a moment and commit to the choice that best answers it — this is the Iterate and refine lesson.",
+          "consequences": {
+            "l07-iterate-and-refine-q3-a0": "Choosing \"Levers are a hardware thing\" sends you the wrong way. One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
+            "l07-iterate-and-refine-q3-a1": "Choosing \"You learn which wording causes which change\" sends you the wrong way. One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
+            "l07-iterate-and-refine-q3-a2": "Choosing \"It is faster to type\" sends you the wrong way. One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
+            "l07-iterate-and-refine-q3-a3": "Right on — One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped."
+          }
         },
         {
           "id": "l07-iterate-and-refine-q4",
@@ -2059,9 +2755,9 @@
           "lessonId": "l07-iterate-and-refine",
           "topicId": "t-prompting",
           "learningObjective": "Iterate on prompts round by round.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The refined prompt is the original task plus the focused fix. Sending the whole string keeps the task and the new constraint together.",
           "xp": 10,
           "answers": [
@@ -2083,7 +2779,49 @@
             }
           ],
           "correctAnswerId": "l07-iterate-and-refine-q4-a0",
-          "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences.\"\nprint(prompt)"
+          "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences.\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l07-iterate-and-refine-q4-l0",
+              "text": "What does iterating on a prompt mean?"
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-l1",
+              "text": "Which refinement is most focused?"
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-l2",
+              "text": "Why change one lever at a time?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-iterate-and-refine-q4-r2",
+              "text": "Models refuse big changes"
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-r1",
+              "text": "Make it 2 sentences and keep the numbers"
+            },
+            {
+              "id": "l07-iterate-and-refine-q4-r0",
+              "text": "Restarting the app each time"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-iterate-and-refine-q4-l0",
+              "rightId": "l07-iterate-and-refine-q4-r2"
+            },
+            {
+              "leftId": "l07-iterate-and-refine-q4-l1",
+              "rightId": "l07-iterate-and-refine-q4-r1"
+            },
+            {
+              "leftId": "l07-iterate-and-refine-q4-l2",
+              "rightId": "l07-iterate-and-refine-q4-r0"
+            }
+          ]
         },
         {
           "id": "l07-iterate-and-refine-q5",
@@ -2235,6 +2973,70 @@
             }
           ],
           "correctAnswerId": "l07-iterate-and-refine-q7-a3"
+        },
+        {
+          "id": "l07-iterate-and-refine-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Iterate on prompts round by round.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Iteration is the loop: read the result, name the gap, refine. Each round nudges the answer closer to what you need.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q1-a0",
+              "text": "Typing it once perfectly"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a1",
+              "text": "Restarting the app each time"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a2",
+              "text": "Deleting your first attempt forever"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-a3",
+              "text": "Refining it round by round based on results"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l07-iterate-and-refine-q1-it0",
+              "text": "Restarting the app each time",
+              "bucketId": "works"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-it1",
+              "text": "Make it 2 sentences and keep the numbers",
+              "bucketId": "works"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-ia0",
+              "text": "Typing it once perfectly",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l07-iterate-and-refine-q1-ia1",
+              "text": "Try again",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2324,7 +3126,7 @@
           "lessonId": "l08-constraints-and-tone",
           "topicId": "t-prompting",
           "learningObjective": "Apply constraints and tone deliberately.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do constraints make checking easier?",
           "explanation": "Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
@@ -2347,7 +3149,14 @@
               "text": "They make answers longer"
             }
           ],
-          "correctAnswerId": "l08-constraints-and-tone-q3-a3"
+          "correctAnswerId": "l08-constraints-and-tone-q3-a3",
+          "scenario": "Why do constraints make checking easier? Take a moment and commit to the choice that best answers it — this is the Constraints and tone lesson.",
+          "consequences": {
+            "l08-constraints-and-tone-q3-a0": "Choosing \"They hide the format\" sends you the wrong way. Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
+            "l08-constraints-and-tone-q3-a1": "Choosing \"A broken rule is easy to spot\" sends you the wrong way. Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
+            "l08-constraints-and-tone-q3-a2": "Choosing \"They remove the answer\" sends you the wrong way. Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
+            "l08-constraints-and-tone-q3-a3": "Right on — Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules."
+          }
         },
         {
           "id": "l08-constraints-and-tone-q4",
@@ -2356,9 +3165,9 @@
           "lessonId": "l08-constraints-and-tone",
           "topicId": "t-prompting",
           "learningObjective": "Apply constraints and tone deliberately.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The task and its constraint arrive together. The model now knows both what to do and the fence to stay inside.",
           "xp": 10,
           "answers": [
@@ -2380,7 +3189,49 @@
             }
           ],
           "correctAnswerId": "l08-constraints-and-tone-q4-a0",
-          "code": "prompt = \"Explain clouds to a 5-year-old.\"\nprompt += \" Max 40 words.\"\nprint(prompt)"
+          "code": "prompt = \"Explain clouds to a 5-year-old.\"\nprompt += \" Max 40 words.\"\nprint(prompt)",
+          "left": [
+            {
+              "id": "l08-constraints-and-tone-q4-l0",
+              "text": "What is a constraint in a prompt?"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-l1",
+              "text": "Which is a TONE instruction?"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-l2",
+              "text": "Why do constraints make checking easier?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-constraints-and-tone-q4-r2",
+              "text": "They make answers longer"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-r1",
+              "text": "Sound encouraging and friendly"
+            },
+            {
+              "id": "l08-constraints-and-tone-q4-r0",
+              "text": "The model's mood"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-constraints-and-tone-q4-l0",
+              "rightId": "l08-constraints-and-tone-q4-r2"
+            },
+            {
+              "leftId": "l08-constraints-and-tone-q4-l1",
+              "rightId": "l08-constraints-and-tone-q4-r1"
+            },
+            {
+              "leftId": "l08-constraints-and-tone-q4-l2",
+              "rightId": "l08-constraints-and-tone-q4-r0"
+            }
+          ]
         },
         {
           "id": "l08-constraints-and-tone-q5",
@@ -2532,6 +3383,70 @@
             }
           ],
           "correctAnswerId": "l08-constraints-and-tone-q7-a3"
+        },
+        {
+          "id": "l08-constraints-and-tone-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply constraints and tone deliberately.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Constraints fence the answer: length limits, banned jargon, required facts. They narrow freedom on purpose.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q1-a0",
+              "text": "A kind of error"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a1",
+              "text": "The model's mood"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a2",
+              "text": "The speed of the answer"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-a3",
+              "text": "A rule the answer must obey"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q1-a1",
+          "buckets": [
+            {
+              "id": "works",
+              "label": "Works well"
+            },
+            {
+              "id": "trouble",
+              "label": "Leads to trouble"
+            }
+          ],
+          "items": [
+            {
+              "id": "l08-constraints-and-tone-q1-it0",
+              "text": "The model's mood",
+              "bucketId": "works"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-it1",
+              "text": "Sound encouraging and friendly",
+              "bucketId": "works"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-ia0",
+              "text": "A kind of error",
+              "bucketId": "trouble"
+            },
+            {
+              "id": "l08-constraints-and-tone-q1-ia1",
+              "text": "Answer as a table",
+              "bucketId": "trouble"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2621,7 +3536,7 @@
           "lessonId": "l09-fix-a-broken-prompt",
           "topicId": "t-prompting",
           "learningObjective": "Diagnose and repair broken prompts.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "The answer is accurate but written for experts, and your reader is 8. What is missing?",
           "explanation": "Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
@@ -2644,7 +3559,14 @@
               "text": "More constraints"
             }
           ],
-          "correctAnswerId": "l09-fix-a-broken-prompt-q3-a3"
+          "correctAnswerId": "l09-fix-a-broken-prompt-q3-a3",
+          "scenario": "The answer is accurate but written for experts, and your reader is 8. What is missing? Take a moment and commit to the choice that best answers it — this is the Fix a broken prompt lesson.",
+          "consequences": {
+            "l09-fix-a-broken-prompt-q3-a0": "Choosing \"A longer password\" sends you the wrong way. Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
+            "l09-fix-a-broken-prompt-q3-a1": "Choosing \"Context about the audience\" sends you the wrong way. Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
+            "l09-fix-a-broken-prompt-q3-a2": "Choosing \"A stricter format\" sends you the wrong way. Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
+            "l09-fix-a-broken-prompt-q3-a3": "Right on — Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer."
+          }
         },
         {
           "id": "l09-fix-a-broken-prompt-q4",
@@ -2653,9 +3575,9 @@
           "lessonId": "l09-fix-a-broken-prompt",
           "topicId": "t-prompting",
           "learningObjective": "Diagnose and repair broken prompts.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The two pieces join into one prompt: task with a count, context, and a format. Compare it to the broken version to see every gap that got filled.",
           "xp": 10,
           "answers": [
@@ -2677,7 +3599,49 @@
             }
           ],
           "correctAnswerId": "l09-fix-a-broken-prompt-q4-a0",
-          "code": "fixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, one line each.\"\nprint(fixed)"
+          "code": "fixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, one line each.\"\nprint(fixed)",
+          "left": [
+            {
+              "id": "l09-fix-a-broken-prompt-q4-l0",
+              "text": "A prompt gives a generic wall of text. What is the likely gap?"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-l1",
+              "text": "The prompt says make it short but cover everything. What is broken?"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-l2",
+              "text": "The answer is accurate but written for experts, and your reader is 8. What is missing?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l09-fix-a-broken-prompt-q4-r2",
+              "text": "More constraints"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-r1",
+              "text": "Conflicting rules"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q4-r0",
+              "text": "Too polite"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l09-fix-a-broken-prompt-q4-l0",
+              "rightId": "l09-fix-a-broken-prompt-q4-r2"
+            },
+            {
+              "leftId": "l09-fix-a-broken-prompt-q4-l1",
+              "rightId": "l09-fix-a-broken-prompt-q4-r1"
+            },
+            {
+              "leftId": "l09-fix-a-broken-prompt-q4-l2",
+              "rightId": "l09-fix-a-broken-prompt-q4-r0"
+            }
+          ]
         },
         {
           "id": "l09-fix-a-broken-prompt-q5",
@@ -2960,7 +3924,7 @@
           "lessonId": "l10-capstone-prompt-checklist",
           "topicId": "t-prompting",
           "learningObjective": "Build a personal prompt checklist.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "When should you upgrade your checklist?",
           "explanation": "Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
@@ -2983,7 +3947,14 @@
               "text": "Only on birthdays"
             }
           ],
-          "correctAnswerId": "l10-capstone-prompt-checklist-q3-a3"
+          "correctAnswerId": "l10-capstone-prompt-checklist-q3-a3",
+          "scenario": "When should you upgrade your checklist? Take a moment and commit to the choice that best answers it — this is the Capstone: build a prompt checklist lesson.",
+          "consequences": {
+            "l10-capstone-prompt-checklist-q3-a0": "Choosing \"After every single word typed\" sends you the wrong way. Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
+            "l10-capstone-prompt-checklist-q3-a1": "Choosing \"Whenever an answer surprises you\" sends you the wrong way. Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
+            "l10-capstone-prompt-checklist-q3-a2": "Choosing \"Never\" sends you the wrong way. Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
+            "l10-capstone-prompt-checklist-q3-a3": "Right on — Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill."
+          }
         },
         {
           "id": "l10-capstone-prompt-checklist-q4",
@@ -2992,9 +3963,9 @@
           "lessonId": "l10-capstone-prompt-checklist",
           "topicId": "t-prompting",
           "learningObjective": "Build a personal prompt checklist.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The list starts with 4 items and append adds a 5th, so len prints 5. Task, context, format, tone and example - the full checklist.",
           "xp": 10,
           "answers": [
@@ -3016,7 +3987,49 @@
             }
           ],
           "correctAnswerId": "l10-capstone-prompt-checklist-q4-a0",
-          "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.append(\"example\")\nprint(len(checklist))"
+          "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.append(\"example\")\nprint(len(checklist))",
+          "left": [
+            {
+              "id": "l10-capstone-prompt-checklist-q4-l0",
+              "text": "What is the point of a prompt checklist?"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-l1",
+              "text": "Which check is MISSING from this list: task, format, tone, example?"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-l2",
+              "text": "When should you upgrade your checklist?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-capstone-prompt-checklist-q4-r2",
+              "text": "Only on birthdays"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-r1",
+              "text": "Context"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q4-r0",
+              "text": "A replacement for the model"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-capstone-prompt-checklist-q4-l0",
+              "rightId": "l10-capstone-prompt-checklist-q4-r2"
+            },
+            {
+              "leftId": "l10-capstone-prompt-checklist-q4-l1",
+              "rightId": "l10-capstone-prompt-checklist-q4-r1"
+            },
+            {
+              "leftId": "l10-capstone-prompt-checklist-q4-l2",
+              "rightId": "l10-capstone-prompt-checklist-q4-r0"
+            }
+          ]
         },
         {
           "id": "l10-capstone-prompt-checklist-q5",

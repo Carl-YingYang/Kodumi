@@ -17,6 +17,8 @@ import { FONT } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { AllocateBudgetExercise } from './AllocateBudgetExercise';
+import { MatchPairsExercise } from './MatchPairsExercise';
+import { SortBucketsExercise } from './SortBucketsExercise';
 import { ArrangeCodeExercise } from './ArrangeCodeExercise';
 import { CompleteCodeExercise } from './CompleteCodeExercise';
 import { DebugCodeExercise } from './DebugCodeExercise';
@@ -195,6 +197,26 @@ export function ExerciseRenderer(props: {
     case 'write_code':
       return (
         <WriteCodeExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'match_pairs':
+      return (
+        <MatchPairsExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'sort_buckets':
+      return (
+        <SortBucketsExercise
           question={question}
           onSubmit={onSubmit}
           result={result}

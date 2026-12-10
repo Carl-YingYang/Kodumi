@@ -4,6 +4,7 @@
   "language": "customer-service",
   "description": "Serve and sell with confidence: listen well, communicate professionally, explain products honestly and turn complaints into loyalty.",
   "difficulty": "beginner",
+  "difficultyStars": 1,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -158,7 +159,7 @@
           "lessonId": "cs-l01-good-customer-service",
           "topicId": "t-customer-service",
           "learningObjective": "Recognize the behaviors that win repeat customers.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Two cafes sell the same coffee at the same price, yet customers keep returning to one crew member's counter. What most likely explains it?",
           "explanation": "When product and price are equal, the service behaviors create the difference customers come back for.",
@@ -181,7 +182,14 @@
               "text": "That crew member greets customers warmly, listens carefully and follows through on requests"
             }
           ],
-          "correctAnswerId": "cs-l01-good-customer-service-q3-a3"
+          "correctAnswerId": "cs-l01-good-customer-service-q3-a3",
+          "scenario": "Two cafes sell the same coffee at the same price, yet customers keep returning to one crew member's counter. What most likely explains it? Take a moment and commit to the choice that best answers it — this is the What Good Customer Service Looks Like lesson.",
+          "consequences": {
+            "cs-l01-good-customer-service-q3-a0": "Choosing \"That counter is closer to the exit\" sends you the wrong way. When product and price are equal, the service behaviors create the difference customers come back for.",
+            "cs-l01-good-customer-service-q3-a1": "Choosing \"The other crew members are newer hires\" sends you the wrong way. When product and price are equal, the service behaviors create the difference customers come back for.",
+            "cs-l01-good-customer-service-q3-a2": "Choosing \"The coffee tastes different at each counter\" sends you the wrong way. When product and price are equal, the service behaviors create the difference customers come back for.",
+            "cs-l01-good-customer-service-q3-a3": "Right on — When product and price are equal, the service behaviors create the difference customers come back for."
+          }
         },
         {
           "id": "cs-l01-good-customer-service-q4",
@@ -190,9 +198,9 @@
           "lessonId": "cs-l01-good-customer-service",
           "topicId": "t-customer-service",
           "learningObjective": "Balance speed with how customers feel.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A new cafe crew believes good service means pushing every order out as fast as possible, even if customers feel brushed off. What is wrong with that view?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Speed is one ingredient, not the whole recipe. A fast transaction that makes a customer feel dismissed still counts as poor service.",
           "xp": 12,
           "answers": [
@@ -213,7 +221,49 @@
               "text": "Fast service is impossible during busy hours"
             }
           ],
-          "correctAnswerId": "cs-l01-good-customer-service-q4-a1"
+          "correctAnswerId": "cs-l01-good-customer-service-q4-a1",
+          "left": [
+            {
+              "id": "cs-l01-good-customer-service-q4-l0",
+              "text": "What best describes good customer service?"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-l1",
+              "text": "A customer asks for phone load, but your sari-sari store is out of stock. Which response shows…"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-l2",
+              "text": "Two cafes sell the same coffee at the same price, yet customers keep returning to one crew…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l01-good-customer-service-q4-r2",
+              "text": "That crew member greets customers warmly, listens carefully and follows through on requests"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-r1",
+              "text": "Apologize, say when it will be restocked and offer a similar item you do carry"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-r0",
+              "text": "Meeting the customer's need while making them feel respected and welcome"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l01-good-customer-service-q4-l0",
+              "rightId": "cs-l01-good-customer-service-q4-r2"
+            },
+            {
+              "leftId": "cs-l01-good-customer-service-q4-l1",
+              "rightId": "cs-l01-good-customer-service-q4-r1"
+            },
+            {
+              "leftId": "cs-l01-good-customer-service-q4-l2",
+              "rightId": "cs-l01-good-customer-service-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l01-good-customer-service-q5",
@@ -333,7 +383,7 @@
           "lessonId": "cs-l02-understanding-customer-needs",
           "topicId": "t-customer-service",
           "learningObjective": "Serve the need behind an expensive request.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A student asks for the most expensive running shoes on the shelf. Which response serves the underlying need best?",
           "explanation": "Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation.",
@@ -356,7 +406,14 @@
               "text": "Steer them toward the cheapest pair without asking anything"
             }
           ],
-          "correctAnswerId": "cs-l02-understanding-customer-needs-q3-a0"
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q3-a0",
+          "scenario": "A student asks for the most expensive running shoes on the shelf. Which response serves the underlying need best? Take a moment and commit to the choice that best answers it — this is the Understanding Customer Needs lesson.",
+          "consequences": {
+            "cs-l02-understanding-customer-needs-q3-a0": "Right on — Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation.",
+            "cs-l02-understanding-customer-needs-q3-a1": "Choosing \"Get the most expensive pair immediately, since that was the exact request\" sends you the wrong way. Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation.",
+            "cs-l02-understanding-customer-needs-q3-a2": "Choosing \"Say all running shoes are basically the same and let them choose alone\" sends you the wrong way. Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation.",
+            "cs-l02-understanding-customer-needs-q3-a3": "Choosing \"Steer them toward the cheapest pair without asking anything\" sends you the wrong way. Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation."
+          }
         },
         {
           "id": "cs-l02-understanding-customer-needs-q4",
@@ -365,9 +422,9 @@
           "lessonId": "cs-l02-understanding-customer-needs",
           "topicId": "t-customer-service",
           "learningObjective": "Use observation to spot ongoing needs.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A regular sari-sari store customer buys a small packet of sugar every single day. What does that observation suggest?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A repeated small purchase often points to a steady need. Offering a bigger pack is service, provided it genuinely fits her budget and use.",
           "xp": 10,
           "answers": [
@@ -388,7 +445,49 @@
               "text": "Sugar buyers always hide their real needs"
             }
           ],
-          "correctAnswerId": "cs-l02-understanding-customer-needs-q4-a1"
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q4-a1",
+          "left": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-l0",
+              "text": "What is the difference between a customer's request and their need?"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-l1",
+              "text": "A customer walks into a phone repair shop and says her phone is useless. What is the best…"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-l2",
+              "text": "A student asks for the most expensive running shoes on the shelf. Which response serves the…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-r2",
+              "text": "Ask how often and where they run, then suggest options that fit that use and budget"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-r1",
+              "text": "Ask what she uses the phone for and what exactly is going wrong"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-r0",
+              "text": "The request is what they ask for; the need is the underlying problem or goal behind it"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l02-understanding-customer-needs-q4-l0",
+              "rightId": "cs-l02-understanding-customer-needs-q4-r2"
+            },
+            {
+              "leftId": "cs-l02-understanding-customer-needs-q4-l1",
+              "rightId": "cs-l02-understanding-customer-needs-q4-r1"
+            },
+            {
+              "leftId": "cs-l02-understanding-customer-needs-q4-l2",
+              "rightId": "cs-l02-understanding-customer-needs-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l02-understanding-customer-needs-q5",
@@ -508,7 +607,7 @@
           "lessonId": "cs-l03-active-listening-questions",
           "topicId": "t-customer-service",
           "learningObjective": "Recognize open-ended questions.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which question is open-ended?",
           "explanation": "Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no.",
@@ -531,7 +630,14 @@
               "text": "Are you paying in cash?"
             }
           ],
-          "correctAnswerId": "cs-l03-active-listening-questions-q3-a1"
+          "correctAnswerId": "cs-l03-active-listening-questions-q3-a1",
+          "scenario": "Which question is open-ended? Take a moment and commit to the choice that best answers it — this is the Active Listening and Asking Better Questions lesson.",
+          "consequences": {
+            "cs-l03-active-listening-questions-q3-a0": "Choosing \"Do you want the small size?\" sends you the wrong way. Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no.",
+            "cs-l03-active-listening-questions-q3-a1": "Right on — Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no.",
+            "cs-l03-active-listening-questions-q3-a2": "Choosing \"Is this your final decision?\" sends you the wrong way. Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no.",
+            "cs-l03-active-listening-questions-q3-a3": "Choosing \"Are you paying in cash?\" sends you the wrong way. Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no."
+          }
         },
         {
           "id": "cs-l03-active-listening-questions-q4",
@@ -540,9 +646,9 @@
           "lessonId": "cs-l03-active-listening-questions",
           "topicId": "t-customer-service",
           "learningObjective": "Focus a rambling conversation respectfully.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A phone repair customer talks for five minutes about many minor issues, and the queue behind them is growing. You need the key facts fast but respectfully. What is the best move?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A focused question plus a paraphrase gathers the key facts quickly while showing respect, unlike cutting them off or tuning out.",
           "xp": 12,
           "answers": [
@@ -563,7 +669,49 @@
               "text": "Ask a focused question like when did it stop charging, then paraphrase their answer back"
             }
           ],
-          "correctAnswerId": "cs-l03-active-listening-questions-q4-a3"
+          "correctAnswerId": "cs-l03-active-listening-questions-q4-a3",
+          "left": [
+            {
+              "id": "cs-l03-active-listening-questions-q4-l0",
+              "text": "What does active listening involve?"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-l1",
+              "text": "A salon client talks quickly and mentions her scalp is sensitive, but you have already started…"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-l2",
+              "text": "Which question is open-ended?"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l03-active-listening-questions-q4-r2",
+              "text": "What will you mostly use the laptop for?"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-r1",
+              "text": "Paraphrased her request and confirmed the treatment details before booking"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-r0",
+              "text": "Full attention, letting the speaker finish, and confirming what you heard"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l03-active-listening-questions-q4-l0",
+              "rightId": "cs-l03-active-listening-questions-q4-r2"
+            },
+            {
+              "leftId": "cs-l03-active-listening-questions-q4-l1",
+              "rightId": "cs-l03-active-listening-questions-q4-r1"
+            },
+            {
+              "leftId": "cs-l03-active-listening-questions-q4-l2",
+              "rightId": "cs-l03-active-listening-questions-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l03-active-listening-questions-q5",
@@ -718,7 +866,7 @@
           "lessonId": "cs-l04-communicating-professionally",
           "topicId": "t-customer-service",
           "learningObjective": "Recognize why writing style matters in chat.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A crew member insists that texting shortcuts and abrupt one-word replies are fine with angry customers because speed matters most. What is the flaw?",
           "explanation": "Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation.",
@@ -741,7 +889,14 @@
               "text": "All caps always make messages friendlier"
             }
           ],
-          "correctAnswerId": "cs-l04-communicating-professionally-q3-a0"
+          "correctAnswerId": "cs-l04-communicating-professionally-q3-a0",
+          "scenario": "A crew member insists that texting shortcuts and abrupt one-word replies are fine with angry customers because speed matters most. What is the flaw? Take a moment and commit to the choice that best answers it — this is the Communicating Professionally lesson.",
+          "consequences": {
+            "cs-l04-communicating-professionally-q3-a0": "Right on — Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation.",
+            "cs-l04-communicating-professionally-q3-a1": "Choosing \"Angry customers never read messages anyway\" sends you the wrong way. Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation.",
+            "cs-l04-communicating-professionally-q3-a2": "Choosing \"Speed has no value in customer service\" sends you the wrong way. Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation.",
+            "cs-l04-communicating-professionally-q3-a3": "Choosing \"All caps always make messages friendlier\" sends you the wrong way. Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation."
+          }
         },
         {
           "id": "cs-l04-communicating-professionally-q4",
@@ -750,9 +905,9 @@
           "lessonId": "cs-l04-communicating-professionally",
           "topicId": "t-customer-service",
           "learningObjective": "Decline requests politely and honestly.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "You must decline a refund because the item shows clear signs of use. Which message is professional and honest?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The second reply states the reason honestly and pairs the refusal with a genuine alternative, which keeps the relationship intact.",
           "xp": 12,
           "answers": [
@@ -773,7 +928,49 @@
               "text": "Blame the courier for the whole situation."
             }
           ],
-          "correctAnswerId": "cs-l04-communicating-professionally-q4-a1"
+          "correctAnswerId": "cs-l04-communicating-professionally-q4-a1",
+          "left": [
+            {
+              "id": "cs-l04-communicating-professionally-q4-l0",
+              "text": "What does communicating professionally mean in customer service?"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-l1",
+              "text": "A buyer chats your online shop asking where the package is. Which reply is most professional?"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-l2",
+              "text": "A crew member insists that texting shortcuts and abrupt one-word replies are fine with angry…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l04-communicating-professionally-q4-r2",
+              "text": "In chat, your writing style is your tone, and careless writing reads as disrespectful"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-r1",
+              "text": "Hi, thank you for reaching out. Your parcel left our hub yesterday, and here is the tracking…"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-r0",
+              "text": "Being clear, polite and honest in every channel you use"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l04-communicating-professionally-q4-l0",
+              "rightId": "cs-l04-communicating-professionally-q4-r2"
+            },
+            {
+              "leftId": "cs-l04-communicating-professionally-q4-l1",
+              "rightId": "cs-l04-communicating-professionally-q4-r1"
+            },
+            {
+              "leftId": "cs-l04-communicating-professionally-q4-l2",
+              "rightId": "cs-l04-communicating-professionally-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l04-communicating-professionally-q5",
@@ -893,7 +1090,7 @@
           "lessonId": "cs-l05-explaining-products-honestly",
           "topicId": "t-customer-service",
           "learningObjective": "Explain how honesty affects sales long term.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A seller believes that mentioning a product's weaknesses will scare customers away and hurt sales. When is that belief wrong?",
           "explanation": "One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty.",
@@ -916,7 +1113,14 @@
               "text": "Mentioning weaknesses makes the product cheaper to make"
             }
           ],
-          "correctAnswerId": "cs-l05-explaining-products-honestly-q3-a0"
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q3-a0",
+          "scenario": "A seller believes that mentioning a product's weaknesses will scare customers away and hurt sales. When is that belief wrong? Take a moment and commit to the choice that best answers it — this is the Explaining Products and Services Honestly lesson.",
+          "consequences": {
+            "cs-l05-explaining-products-honestly-q3-a0": "Right on — One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty.",
+            "cs-l05-explaining-products-honestly-q3-a1": "Choosing \"Weaknesses only matter for expensive products\" sends you the wrong way. One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty.",
+            "cs-l05-explaining-products-honestly-q3-a2": "Choosing \"Honesty is required only when the customer asks directly\" sends you the wrong way. One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty.",
+            "cs-l05-explaining-products-honestly-q3-a3": "Choosing \"Mentioning weaknesses makes the product cheaper to make\" sends you the wrong way. One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty."
+          }
         },
         {
           "id": "cs-l05-explaining-products-honestly-q4",
@@ -925,9 +1129,9 @@
           "lessonId": "cs-l05-explaining-products-honestly",
           "topicId": "t-customer-service",
           "learningObjective": "Disclose product limits proactively.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A sari-sari owner notices a canned good expires in two weeks. A customer wants it for a family gathering next month. What is the honest move?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Disclosing the limit and steering to a better option costs one sale but protects the customer and the store's name.",
           "xp": 10,
           "answers": [
@@ -948,7 +1152,49 @@
               "text": "Sell it and blame the customer for not checking"
             }
           ],
-          "correctAnswerId": "cs-l05-explaining-products-honestly-q4-a1"
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q4-a1",
+          "left": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-l0",
+              "text": "What does explaining a product honestly require?"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-l1",
+              "text": "A customer on a tight budget needs a screen replacement. The shop offers a cheaper refurbished…"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-l2",
+              "text": "A seller believes that mentioning a product's weaknesses will scare customers away and hurt…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-r2",
+              "text": "Customers usually reward honest limits with trust and repeat business, while overselling leads…"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-r1",
+              "text": "Explain the trade-off between price and durability, then let the customer choose with full…"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-r0",
+              "text": "Describing its strengths and limits truthfully and recommending what fits the customer's need"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l05-explaining-products-honestly-q4-l0",
+              "rightId": "cs-l05-explaining-products-honestly-q4-r2"
+            },
+            {
+              "leftId": "cs-l05-explaining-products-honestly-q4-l1",
+              "rightId": "cs-l05-explaining-products-honestly-q4-r1"
+            },
+            {
+              "leftId": "cs-l05-explaining-products-honestly-q4-l2",
+              "rightId": "cs-l05-explaining-products-honestly-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l05-explaining-products-honestly-q5",
@@ -1068,7 +1314,7 @@
           "lessonId": "cs-l06-handling-complaints",
           "topicId": "t-customer-service",
           "learningObjective": "Handle public complaints professionally.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A cafe customer shouts about a wrong order while other customers watch. Which behavior is most professional?",
           "explanation": "A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene.",
@@ -1091,7 +1337,14 @@
               "text": "Stay calm, apologize for the mix-up and offer to remake the order right away"
             }
           ],
-          "correctAnswerId": "cs-l06-handling-complaints-q3-a3"
+          "correctAnswerId": "cs-l06-handling-complaints-q3-a3",
+          "scenario": "A cafe customer shouts about a wrong order while other customers watch. Which behavior is most professional? Take a moment and commit to the choice that best answers it — this is the Handling Complaints and Difficult Conversations lesson.",
+          "consequences": {
+            "cs-l06-handling-complaints-q3-a0": "Choosing \"Shout back so the queue learns who is right\" sends you the wrong way. A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene.",
+            "cs-l06-handling-complaints-q3-a1": "Choosing \"Argue about which crew member took the order\" sends you the wrong way. A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene.",
+            "cs-l06-handling-complaints-q3-a2": "Choosing \"Ignore them until they get tired\" sends you the wrong way. A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene.",
+            "cs-l06-handling-complaints-q3-a3": "Right on — A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene."
+          }
         },
         {
           "id": "cs-l06-handling-complaints-q4",
@@ -1100,9 +1353,9 @@
           "lessonId": "cs-l06-handling-complaints",
           "topicId": "t-customer-service",
           "learningObjective": "Explain the role of acknowledgment.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Why does acknowledging a customer's feeling not mean agreeing with every claim they make?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "You can validate that someone feels ignored without conceding every detail. Facts come after feelings have been respected.",
           "xp": 12,
           "answers": [
@@ -1123,7 +1376,49 @@
               "text": "Customers always exaggerate, so acknowledgment is never accurate"
             }
           ],
-          "correctAnswerId": "cs-l06-handling-complaints-q4-a2"
+          "correctAnswerId": "cs-l06-handling-complaints-q4-a2",
+          "left": [
+            {
+              "id": "cs-l06-handling-complaints-q4-l0",
+              "text": "What is the recommended first response when a customer complains angrily?"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-l1",
+              "text": "A customer messages you angrily about a late delivery, using harsh words. What is the best…"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-l2",
+              "text": "A cafe customer shouts about a wrong order while other customers watch. Which behavior is most…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l06-handling-complaints-q4-r2",
+              "text": "Stay calm, apologize for the mix-up and offer to remake the order right away"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-r1",
+              "text": "Apologize for the delay, acknowledge the frustration and ask for the order details so you can…"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-r0",
+              "text": "Listen fully, acknowledge how the customer feels and apologize for the experience"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l06-handling-complaints-q4-l0",
+              "rightId": "cs-l06-handling-complaints-q4-r2"
+            },
+            {
+              "leftId": "cs-l06-handling-complaints-q4-l1",
+              "rightId": "cs-l06-handling-complaints-q4-r1"
+            },
+            {
+              "leftId": "cs-l06-handling-complaints-q4-l2",
+              "rightId": "cs-l06-handling-complaints-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l06-handling-complaints-q5",
@@ -1280,9 +1575,9 @@
           "lessonId": "cs-l07-resolving-problems-fairly",
           "topicId": "t-customer-service",
           "learningObjective": "Resolve fairly within posted policy.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
-          "prompt": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair response within that policy?",
+          "prompt": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair…",
           "explanation": "Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
           "xp": 10,
           "answers": [
@@ -1303,7 +1598,14 @@
               "text": "Tell the customer that policies are unfair anyway"
             }
           ],
-          "correctAnswerId": "cs-l07-resolving-problems-fairly-q3-a2"
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q3-a2",
+          "scenario": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair response within that policy? Take a moment and commit to the choice that best answers it — this is the Resolving Customer Problems Fairly lesson.",
+          "consequences": {
+            "cs-l07-resolving-problems-fairly-q3-a0": "Choosing \"Break the policy quietly and hide it from the owner\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
+            "cs-l07-resolving-problems-fairly-q3-a1": "Choosing \"Refuse any action at all, because day nine is past the limit\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
+            "cs-l07-resolving-problems-fairly-q3-a2": "Right on — Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
+            "cs-l07-resolving-problems-fairly-q3-a3": "Choosing \"Tell the customer that policies are unfair anyway\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules."
+          }
         },
         {
           "id": "cs-l07-resolving-problems-fairly-q4",
@@ -1312,9 +1614,9 @@
           "lessonId": "cs-l07-resolving-problems-fairly",
           "topicId": "t-customer-service",
           "learningObjective": "Spot mistaken beliefs about resolution.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which belief about problem resolution is a common mistake?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Reflex refusal is not resolution; it just relocates the argument. Options within policy resolve more cases at less cost to reputation.",
           "xp": 10,
           "answers": [
@@ -1335,7 +1637,49 @@
               "text": "Confirming satisfaction after the fix is good practice"
             }
           ],
-          "correctAnswerId": "cs-l07-resolving-problems-fairly-q4-a0"
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q4-a0",
+          "left": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-l0",
+              "text": "What makes a problem resolution fair?"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-l1",
+              "text": "A salon client returns claiming her new color faded in two days. Before deciding anything…"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-l2",
+              "text": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-r2",
+              "text": "Offer what is possible, such as a free recheck or a discounted repair redo, and explain the…"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-r1",
+              "text": "Ask how the hair has been washed and check which products were used, then review the service…"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-r0",
+              "text": "Investigating the facts, then offering real options within policy that address the problem"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l07-resolving-problems-fairly-q4-l0",
+              "rightId": "cs-l07-resolving-problems-fairly-q4-r2"
+            },
+            {
+              "leftId": "cs-l07-resolving-problems-fairly-q4-l1",
+              "rightId": "cs-l07-resolving-problems-fairly-q4-r1"
+            },
+            {
+              "leftId": "cs-l07-resolving-problems-fairly-q4-l2",
+              "rightId": "cs-l07-resolving-problems-fairly-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l07-resolving-problems-fairly-q5",
@@ -1455,9 +1799,9 @@
           "lessonId": "cs-l08-followup-and-loyalty",
           "topicId": "t-customer-service",
           "learningObjective": "Identify stronger loyalty builders than discounts.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
-          "prompt": "A shop owner believes loyalty is bought mainly through constant discounts and giveaways. According to good service practice, what builds loyalty more durably at little cost?",
+          "prompt": "A shop owner believes loyalty is bought mainly through constant discounts and giveaways. According to good service practice, what builds loyalty more durably…",
           "explanation": "Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers.",
           "xp": 12,
           "answers": [
@@ -1478,7 +1822,14 @@
               "text": "Pressuring customers to post five-star ratings"
             }
           ],
-          "correctAnswerId": "cs-l08-followup-and-loyalty-q3-a1"
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q3-a1",
+          "scenario": "A shop owner believes loyalty is bought mainly through constant discounts and giveaways. According to good service practice, what builds loyalty more durably at little cost? Take a moment and commit to the choice that best answers it — this is the Following Up and Building Customer Loyalty lesson.",
+          "consequences": {
+            "cs-l08-followup-and-loyalty-q3-a0": "Choosing \"Expensive billboards near the store\" sends you the wrong way. Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers.",
+            "cs-l08-followup-and-loyalty-q3-a1": "Right on — Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers.",
+            "cs-l08-followup-and-loyalty-q3-a2": "Choosing \"Making returns as difficult as possible\" sends you the wrong way. Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers.",
+            "cs-l08-followup-and-loyalty-q3-a3": "Choosing \"Pressuring customers to post five-star ratings\" sends you the wrong way. Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers."
+          }
         },
         {
           "id": "cs-l08-followup-and-loyalty-q4",
@@ -1487,9 +1838,9 @@
           "lessonId": "cs-l08-followup-and-loyalty",
           "topicId": "t-customer-service",
           "learningObjective": "Write an effective follow-up message.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A phone repair shop fixed a customer's charging port yesterday. Which follow-up message is best?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A short, caring check-in catches problems early and reinforces trust. Surveys and ad blasts feel like paperwork, not care.",
           "xp": 10,
           "answers": [
@@ -1510,7 +1861,49 @@
               "text": "Blast an advertisement for unrelated products with no greeting"
             }
           ],
-          "correctAnswerId": "cs-l08-followup-and-loyalty-q4-a2"
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q4-a2",
+          "left": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-l0",
+              "text": "What is a follow-up in customer service?"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-l1",
+              "text": "A regular cafe customer orders the same drink every morning. Which behavior best builds loyalty?"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-l2",
+              "text": "A shop owner believes loyalty is bought mainly through constant discounts and giveaways…"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-r2",
+              "text": "Attention and consistency, such as follow-ups, remembered preferences and honest updates"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-r1",
+              "text": "Greet them warmly and start preparing their usual order"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-r0",
+              "text": "A message or check-in after the sale to see how the product or service worked out"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l08-followup-and-loyalty-q4-l0",
+              "rightId": "cs-l08-followup-and-loyalty-q4-r2"
+            },
+            {
+              "leftId": "cs-l08-followup-and-loyalty-q4-l1",
+              "rightId": "cs-l08-followup-and-loyalty-q4-r1"
+            },
+            {
+              "leftId": "cs-l08-followup-and-loyalty-q4-l2",
+              "rightId": "cs-l08-followup-and-loyalty-q4-r0"
+            }
+          ]
         },
         {
           "id": "cs-l08-followup-and-loyalty-q5",

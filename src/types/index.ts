@@ -31,7 +31,9 @@ export type ExerciseType =
   | 'scenario_choice'
   | 'order_steps'
   | 'allocate_budget'
-  | 'visual_compare';
+  | 'visual_compare'
+  | 'match_pairs'
+  | 'sort_buckets';
 
 /** Choice-based types are all rendered by MultipleChoiceExercise. */
 export const CHOICE_TYPES: ExerciseType[] = [
@@ -53,6 +55,8 @@ export const INTERACTIVE_LESSON_TYPES: ExerciseType[] = [
   'order_steps',
   'allocate_budget',
   'visual_compare',
+  'match_pairs',
+  'sort_buckets',
 ];
 
 /** True when the exercise type must never appear inside a randomized exam. */
@@ -81,6 +85,8 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
   order_steps: 'Order the steps',
   allocate_budget: 'Allocate the budget',
   visual_compare: 'Compare the visuals',
+  match_pairs: 'Match the pairs',
+  sort_buckets: 'Sort into buckets',
 };
 
 export interface Answer {
@@ -335,6 +341,51 @@ export interface VisualSpec {
   cluttered?: boolean;
 }
 
+export interface MatchPair {
+  leftId: string;
+  rightId: string;
+}
+
+/** Match-pairs exercise: tap a LEFT card, then the matching RIGHT card. */
+export interface MatchPairsQuestion {
+  id: string;
+  courseId: string;
+  moduleId: string;
+  lessonId: string;
+  topicId: TopicId;
+  learningObjective?: string;
+  type: 'match_pairs';
+  difficulty: 1 | 2 | 3;
+  prompt: string;
+  explanation: string;
+  xp: number;
+  /** Left cards (situations/terms). */
+  left: Answer[];
+  /** Right cards (responses/definitions; same count as left). */
+  right: Answer[];
+  /** The one correct pairing (bijection over left ids). */
+  correctPairs: MatchPair[];
+}
+
+/** Sort-into-buckets exercise: tap an item, then the bucket it belongs to. */
+export interface SortBucketsQuestion {
+  id: string;
+  courseId: string;
+  moduleId: string;
+  lessonId: string;
+  topicId: TopicId;
+  learningObjective?: string;
+  type: 'sort_buckets';
+  difficulty: 1 | 2 | 3;
+  prompt: string;
+  explanation: string;
+  xp: number;
+  /** 2-3 labeled buckets. */
+  buckets: { id: string; label: string }[];
+  /** 4-6 items, each with its correct bucket. */
+  items: { id: string; text: string; bucketId: string }[];
+}
+
 export type Question =
   | ChoiceQuestion
   | UnderstandCodeQuestion
@@ -347,7 +398,9 @@ export type Question =
   | ScenarioChoiceQuestion
   | OrderStepsQuestion
   | AllocateBudgetQuestion
-  | VisualCompareQuestion;
+  | VisualCompareQuestion
+  | MatchPairsQuestion
+  | SortBucketsQuestion;
 
 /** What an exercise component hands back to the lesson runner on submit. */
 export interface SubmissionPayload {
@@ -363,6 +416,10 @@ export interface SubmissionPayload {
   orderedIds?: string[];
   /** categoryId -> allocated amount (allocate_budget). */
   allocation?: Record<string, number>;
+  /** Submitted left->right matches (match_pairs; one entry per LEFT id). */
+  pairs?: MatchPair[];
+  /** itemId -> bucketId placement (sort_buckets). */
+  placement?: Record<string, string>;
 }
 
 export interface AnswerCheckResult {
@@ -437,6 +494,12 @@ export interface Course {
   language: string;
   description: string;
   difficulty: CourseDifficulty;
+  /**
+   * Optional 1..5 star difficulty shown on cards/detail. Additive field:
+   * when absent, UI falls back to the difficulty word alone. Explicit
+   * values exist for every bundled course (validator-checked).
+   */
+  difficultyStars?: number;
   /** Whether the course can be studied (false = placeholder only). */
   available: boolean;
   accent: ModuleAccent;
@@ -464,6 +527,8 @@ export interface CatalogEntry {
   title: string;
   language: string;
   difficulty: CourseDifficulty;
+  /** Optional 1..5 star difficulty (mirrors the course JSON; validated). */
+  difficultyStars?: number;
   description: string;
   /** Whether the course can be studied right now. */
   available: boolean;

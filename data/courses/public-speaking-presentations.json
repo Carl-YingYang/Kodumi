@@ -4,6 +4,7 @@
   "language": "public-speaking",
   "description": "Speak with confidence: structure a talk, open and close strong, design clean slides and manage nerves in front of any audience.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -159,7 +160,7 @@
           "lessonId": "ps-l01-audience-and-purpose",
           "topicId": "t-public-speaking",
           "learningObjective": "Adapt content to a real audience.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students present. What should guide her choice of examples?",
           "explanation": "Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in.",
@@ -182,7 +183,14 @@
               "text": "Jokes unrelated to the topic"
             }
           ],
-          "correctAnswerId": "ps-l01-audience-and-purpose-q3-a1"
+          "correctAnswerId": "ps-l01-audience-and-purpose-q3-a1",
+          "scenario": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students present. What should guide her choice of examples? Take a moment and commit to the choice that best answers it — this is the Understanding Your Audience and Purpose lesson.",
+          "consequences": {
+            "ps-l01-audience-and-purpose-q3-a0": "Choosing \"Whatever is easiest for her to memorize\" sends you the wrong way. Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in.",
+            "ps-l01-audience-and-purpose-q3-a1": "Right on — Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in.",
+            "ps-l01-audience-and-purpose-q3-a2": "Choosing \"Only technical jargon, to sound expert\" sends you the wrong way. Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in.",
+            "ps-l01-audience-and-purpose-q3-a3": "Choosing \"Jokes unrelated to the topic\" sends you the wrong way. Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in."
+          }
         },
         {
           "id": "ps-l01-audience-and-purpose-q4",
@@ -191,9 +199,9 @@
           "lessonId": "ps-l01-audience-and-purpose",
           "topicId": "t-public-speaking",
           "learningObjective": "Match content to a persuasive purpose.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A student must persuade the student council to fund a film-showing fundraiser. Which content best serves that purpose?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Persuasion means giving decision-makers the reasons they weigh: money in, money out, and value gained. Personal taste does not move a budget vote.",
           "xp": 12,
           "answers": [
@@ -214,7 +222,49 @@
               "text": "Expected costs, ticket income and benefits to the school"
             }
           ],
-          "correctAnswerId": "ps-l01-audience-and-purpose-q4-a3"
+          "correctAnswerId": "ps-l01-audience-and-purpose-q4-a3",
+          "left": [
+            {
+              "id": "ps-l01-audience-and-purpose-q4-l0",
+              "text": "Which two questions should you answer before preparing any presentation?"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-l1",
+              "text": "Which list names the three common purposes of a talk?"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-l2",
+              "text": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l01-audience-and-purpose-q4-r2",
+              "text": "What this audience cares about and understands"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-r1",
+              "text": "To inform, to persuade, to inspire"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-r0",
+              "text": "Who is listening, and why am I speaking?"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l01-audience-and-purpose-q4-l0",
+              "rightId": "ps-l01-audience-and-purpose-q4-r2"
+            },
+            {
+              "leftId": "ps-l01-audience-and-purpose-q4-l1",
+              "rightId": "ps-l01-audience-and-purpose-q4-r1"
+            },
+            {
+              "leftId": "ps-l01-audience-and-purpose-q4-l2",
+              "rightId": "ps-l01-audience-and-purpose-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l01-audience-and-purpose-q5",
@@ -335,7 +385,7 @@
           "lessonId": "ps-l02-clear-structure",
           "topicId": "t-public-speaking",
           "learningObjective": "Recognize signposting language.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which phrase is an example of a signpost?",
           "explanation": "Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map.",
@@ -358,7 +408,14 @@
               "text": "What time is lunch?"
             }
           ],
-          "correctAnswerId": "ps-l02-clear-structure-q3-a0"
+          "correctAnswerId": "ps-l02-clear-structure-q3-a0",
+          "scenario": "Which phrase is an example of a signpost? Take a moment and commit to the choice that best answers it — this is the Structuring a Clear Presentation lesson.",
+          "consequences": {
+            "ps-l02-clear-structure-q3-a0": "Right on — Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map.",
+            "ps-l02-clear-structure-q3-a1": "Choosing \"I forgot my notes at home\" sends you the wrong way. Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map.",
+            "ps-l02-clear-structure-q3-a2": "Choosing \"This slide has too much text\" sends you the wrong way. Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map.",
+            "ps-l02-clear-structure-q3-a3": "Choosing \"What time is lunch?\" sends you the wrong way. Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map."
+          }
         },
         {
           "id": "ps-l02-clear-structure-q4",
@@ -367,9 +424,9 @@
           "lessonId": "ps-l02-clear-structure",
           "topicId": "t-public-speaking",
           "learningObjective": "Apply structure to a class report.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Miguel reports on waste segregation in class. Which body plan follows a clear structure best?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A small set of organized points gives the audience a map they can follow and recall. Chaos in the body erases the message.",
           "xp": 10,
           "answers": [
@@ -390,7 +447,49 @@
               "text": "No body at all, just an intro and conclusion"
             }
           ],
-          "correctAnswerId": "ps-l02-clear-structure-q4-a2"
+          "correctAnswerId": "ps-l02-clear-structure-q4-a2",
+          "left": [
+            {
+              "id": "ps-l02-clear-structure-q4-l0",
+              "text": "What are the three classic parts of a presentation?"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-l1",
+              "text": "A common guideline suggests keeping the body of a short talk to about how many main points?"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-l2",
+              "text": "Which phrase is an example of a signpost?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l02-clear-structure-q4-r2",
+              "text": "Next, let's look at the results"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-r1",
+              "text": "Around three"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-r0",
+              "text": "Opening, body, conclusion"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l02-clear-structure-q4-l0",
+              "rightId": "ps-l02-clear-structure-q4-r2"
+            },
+            {
+              "leftId": "ps-l02-clear-structure-q4-l1",
+              "rightId": "ps-l02-clear-structure-q4-r1"
+            },
+            {
+              "leftId": "ps-l02-clear-structure-q4-l2",
+              "rightId": "ps-l02-clear-structure-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l02-clear-structure-q5",
@@ -511,7 +610,7 @@
           "lessonId": "ps-l03-openings-conclusions",
           "topicId": "t-public-speaking",
           "learningObjective": "Explain why new information belongs in the body.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Why does introducing brand-new information in the conclusion confuse an audience?",
           "explanation": "Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body.",
@@ -534,7 +633,14 @@
               "text": "It is against every school's rules"
             }
           ],
-          "correctAnswerId": "ps-l03-openings-conclusions-q3-a1"
+          "correctAnswerId": "ps-l03-openings-conclusions-q3-a1",
+          "scenario": "Why does introducing brand-new information in the conclusion confuse an audience? Take a moment and commit to the choice that best answers it — this is the Creating Strong Openings and Conclusions lesson.",
+          "consequences": {
+            "ps-l03-openings-conclusions-q3-a0": "Choosing \"New facts are always too long to say aloud\" sends you the wrong way. Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body.",
+            "ps-l03-openings-conclusions-q3-a1": "Right on — Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body.",
+            "ps-l03-openings-conclusions-q3-a2": "Choosing \"It makes the slides load more slowly\" sends you the wrong way. Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body.",
+            "ps-l03-openings-conclusions-q3-a3": "Choosing \"It is against every school's rules\" sends you the wrong way. Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body."
+          }
         },
         {
           "id": "ps-l03-openings-conclusions-q4",
@@ -543,9 +649,9 @@
           "lessonId": "ps-l03-openings-conclusions",
           "topicId": "t-public-speaking",
           "learningObjective": "Choose a landing closing line.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Lara defends a school project tomorrow. Which closing line lands best?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A strong close restates the core message in one crisp sentence. Trailing off or adding leftovers weakens everything built before it.",
           "xp": 10,
           "answers": [
@@ -566,7 +672,49 @@
               "text": "I hope someone was listening, anyway, next slide"
             }
           ],
-          "correctAnswerId": "ps-l03-openings-conclusions-q4-a0"
+          "correctAnswerId": "ps-l03-openings-conclusions-q4-a0",
+          "left": [
+            {
+              "id": "ps-l03-openings-conclusions-q4-l0",
+              "text": "Which opening is most likely to earn audience attention?"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-l1",
+              "text": "Ben is finishing his talk and remembers a new statistic he never mentioned. What should he do?"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-l2",
+              "text": "Why does introducing brand-new information in the conclusion confuse an audience?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l03-openings-conclusions-q4-r2",
+              "text": "The audience is ready to wrap up, so the new item has no context to stick to"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-r1",
+              "text": "Leave it out and close by restating his core message"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-r0",
+              "text": "A short surprising fact connected to the topic"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l03-openings-conclusions-q4-l0",
+              "rightId": "ps-l03-openings-conclusions-q4-r2"
+            },
+            {
+              "leftId": "ps-l03-openings-conclusions-q4-l1",
+              "rightId": "ps-l03-openings-conclusions-q4-r1"
+            },
+            {
+              "leftId": "ps-l03-openings-conclusions-q4-l2",
+              "rightId": "ps-l03-openings-conclusions-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l03-openings-conclusions-q5",
@@ -722,7 +870,7 @@
           "lessonId": "ps-l04-effective-slides",
           "topicId": "t-public-speaking",
           "learningObjective": "Choose a clarifying visual for data.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Dennis must present survey results about study habits. Which slide design helps most?",
           "explanation": "One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide.",
@@ -745,7 +893,14 @@
               "text": "One simple chart, with the takeaway spoken aloud"
             }
           ],
-          "correctAnswerId": "ps-l04-effective-slides-q3-a3"
+          "correctAnswerId": "ps-l04-effective-slides-q3-a3",
+          "scenario": "Dennis must present survey results about study habits. Which slide design helps most? Take a moment and commit to the choice that best answers it — this is the Designing Effective Presentation Slides lesson.",
+          "consequences": {
+            "ps-l04-effective-slides-q3-a0": "Choosing \"A paragraph explaining every respondent's answer\" sends you the wrong way. One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide.",
+            "ps-l04-effective-slides-q3-a1": "Choosing \"Twenty pie charts crowded onto one slide\" sends you the wrong way. One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide.",
+            "ps-l04-effective-slides-q3-a2": "Choosing \"A screenshot of the raw spreadsheet\" sends you the wrong way. One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide.",
+            "ps-l04-effective-slides-q3-a3": "Right on — One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide."
+          }
         },
         {
           "id": "ps-l04-effective-slides-q4",
@@ -754,9 +909,9 @@
           "lessonId": "ps-l04-effective-slides",
           "topicId": "t-public-speaking",
           "learningObjective": "Explain why consistent design matters.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Why should fonts and colors stay consistent across slides?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Every redesign forces the audience to readjust, stealing attention from content. Consistency makes the message, not the styling, the star.",
           "xp": 12,
           "answers": [
@@ -777,7 +932,49 @@
               "text": "Different fonts make each slide feel fresh"
             }
           ],
-          "correctAnswerId": "ps-l04-effective-slides-q4-a2"
+          "correctAnswerId": "ps-l04-effective-slides-q4-a2",
+          "left": [
+            {
+              "id": "ps-l04-effective-slides-q4-l0",
+              "text": "What is the main job of presentation slides?"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-l1",
+              "text": "Which matches a common guideline for slide text?"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-l2",
+              "text": "Dennis must present survey results about study habits. Which slide design helps most?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l04-effective-slides-q4-r2",
+              "text": "One simple chart, with the takeaway spoken aloud"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-r1",
+              "text": "One main idea per slide, in short phrases"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-r0",
+              "text": "To support and highlight what you say"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l04-effective-slides-q4-l0",
+              "rightId": "ps-l04-effective-slides-q4-r2"
+            },
+            {
+              "leftId": "ps-l04-effective-slides-q4-l1",
+              "rightId": "ps-l04-effective-slides-q4-r1"
+            },
+            {
+              "leftId": "ps-l04-effective-slides-q4-l2",
+              "rightId": "ps-l04-effective-slides-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l04-effective-slides-q5",
@@ -898,7 +1095,7 @@
           "lessonId": "ps-l05-voice-pace-clarity",
           "topicId": "t-public-speaking",
           "learningObjective": "Explain the purpose of pauses.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does a short pause after a key point achieve?",
           "explanation": "Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation.",
@@ -921,7 +1118,14 @@
               "text": "It makes the talk worse by wasting time"
             }
           ],
-          "correctAnswerId": "ps-l05-voice-pace-clarity-q3-a1"
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q3-a1",
+          "scenario": "What does a short pause after a key point achieve? Take a moment and commit to the choice that best answers it — this is the Voice, Pace, and Clarity lesson.",
+          "consequences": {
+            "ps-l05-voice-pace-clarity-q3-a0": "Choosing \"It signals that the speaker forgot the script\" sends you the wrong way. Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation.",
+            "ps-l05-voice-pace-clarity-q3-a1": "Right on — Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation.",
+            "ps-l05-voice-pace-clarity-q3-a2": "Choosing \"It forces the audience to clap\" sends you the wrong way. Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation.",
+            "ps-l05-voice-pace-clarity-q3-a3": "Choosing \"It makes the talk worse by wasting time\" sends you the wrong way. Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation."
+          }
         },
         {
           "id": "ps-l05-voice-pace-clarity-q4",
@@ -930,9 +1134,9 @@
           "lessonId": "ps-l05-voice-pace-clarity",
           "topicId": "t-public-speaking",
           "learningObjective": "Plan a voice rehearsal routine.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Riza will report in a large classroom tomorrow. Which practice best prepares her voice?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Voice skills only develop out loud. Projecting during rehearsal builds the habit, and a recording reveals habits she cannot hear mid-speech.",
           "xp": 10,
           "answers": [
@@ -953,7 +1157,49 @@
               "text": "Rehearsing aloud while projecting to the back row, and recording herself"
             }
           ],
-          "correctAnswerId": "ps-l05-voice-pace-clarity-q4-a3"
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q4-a3",
+          "left": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-l0",
+              "text": "Jonah's classmates in the back row keep asking him to repeat his words during his report. What…"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-l1",
+              "text": "What is a common guideline for speaking pace during a presentation?"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-l2",
+              "text": "What does a short pause after a key point achieve?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-r2",
+              "text": "It lets the point sink in and reads as confidence"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-r1",
+              "text": "Speak a bit slower than feels natural"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-r0",
+              "text": "Rushing and mumbling through his material"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l05-voice-pace-clarity-q4-l0",
+              "rightId": "ps-l05-voice-pace-clarity-q4-r2"
+            },
+            {
+              "leftId": "ps-l05-voice-pace-clarity-q4-l1",
+              "rightId": "ps-l05-voice-pace-clarity-q4-r1"
+            },
+            {
+              "leftId": "ps-l05-voice-pace-clarity-q4-l2",
+              "rightId": "ps-l05-voice-pace-clarity-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l05-voice-pace-clarity-q5",
@@ -1074,7 +1320,7 @@
           "lessonId": "ps-l06-body-language-eye-contact",
           "topicId": "t-public-speaking",
           "learningObjective": "Use gestures deliberately.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How should hand gestures be used during a talk?",
           "explanation": "A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words.",
@@ -1097,7 +1343,14 @@
               "text": "Only to click a pen nervously"
             }
           ],
-          "correctAnswerId": "ps-l06-body-language-eye-contact-q3-a2"
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q3-a2",
+          "scenario": "How should hand gestures be used during a talk? Take a moment and commit to the choice that best answers it — this is the Body Language and Eye Contact lesson.",
+          "consequences": {
+            "ps-l06-body-language-eye-contact-q3-a0": "Choosing \"Constantly, to fill every silence\" sends you the wrong way. A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words.",
+            "ps-l06-body-language-eye-contact-q3-a1": "Choosing \"Never, hands must stay frozen\" sends you the wrong way. A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words.",
+            "ps-l06-body-language-eye-contact-q3-a2": "Right on — A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words.",
+            "ps-l06-body-language-eye-contact-q3-a3": "Choosing \"Only to click a pen nervously\" sends you the wrong way. A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words."
+          }
         },
         {
           "id": "ps-l06-body-language-eye-contact-q4",
@@ -1106,9 +1359,9 @@
           "lessonId": "ps-l06-body-language-eye-contact",
           "topicId": "t-public-speaking",
           "learningObjective": "Apply body language to a real setting.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Marco presents a family business proposal to relatives around a dining table. Which body language choice fits best?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Small settings allow personal eye contact, and tying each point to the right listener makes it land. Avoiding eyes or reading from a screen kills the connection.",
           "xp": 12,
           "answers": [
@@ -1129,7 +1382,49 @@
               "text": "Keeping both hands in his pockets while mumbling"
             }
           ],
-          "correctAnswerId": "ps-l06-body-language-eye-contact-q4-a1"
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q4-a1",
+          "left": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-l0",
+              "text": "In a video of her practice run, Bea sees herself pacing in circles and playing with a pen…"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-l1",
+              "text": "What is a common guideline for eye contact with a small audience?"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-l2",
+              "text": "How should hand gestures be used during a talk?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-r2",
+              "text": "Purposefully, to emphasize key points"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-r1",
+              "text": "Holding each person's gaze for a few seconds, then moving on"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-r0",
+              "text": "Stand balanced with feet planted and hands purposeful"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l06-body-language-eye-contact-q4-l0",
+              "rightId": "ps-l06-body-language-eye-contact-q4-r2"
+            },
+            {
+              "leftId": "ps-l06-body-language-eye-contact-q4-l1",
+              "rightId": "ps-l06-body-language-eye-contact-q4-r1"
+            },
+            {
+              "leftId": "ps-l06-body-language-eye-contact-q4-l2",
+              "rightId": "ps-l06-body-language-eye-contact-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l06-body-language-eye-contact-q5",
@@ -1250,7 +1545,7 @@
           "lessonId": "ps-l07-managing-anxiety",
           "topicId": "t-public-speaking",
           "learningObjective": "Apply calming breath technique.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "How should you breathe to calm nerves right before speaking?",
           "explanation": "A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite.",
@@ -1273,7 +1568,14 @@
               "text": "Breathing only when you feel dizzy"
             }
           ],
-          "correctAnswerId": "ps-l07-managing-anxiety-q3-a0"
+          "correctAnswerId": "ps-l07-managing-anxiety-q3-a0",
+          "scenario": "How should you breathe to calm nerves right before speaking? Take a moment and commit to the choice that best answers it — this is the Managing Speaking Anxiety lesson.",
+          "consequences": {
+            "ps-l07-managing-anxiety-q3-a0": "Right on — A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite.",
+            "ps-l07-managing-anxiety-q3-a1": "Choosing \"As fast and shallow as possible\" sends you the wrong way. A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite.",
+            "ps-l07-managing-anxiety-q3-a2": "Choosing \"Holding your breath until the speech ends\" sends you the wrong way. A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite.",
+            "ps-l07-managing-anxiety-q3-a3": "Choosing \"Breathing only when you feel dizzy\" sends you the wrong way. A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite."
+          }
         },
         {
           "id": "ps-l07-managing-anxiety-q4",
@@ -1282,9 +1584,9 @@
           "lessonId": "ps-l07-managing-anxiety",
           "topicId": "t-public-speaking",
           "learningObjective": "Choose a helpful speaking mindset.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Ivy feels her heart pounding right before her class report and worries everyone can see it. Which mindset helps most?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Shifting attention outward, to the message and the listeners' needs, leaves less room for self-monitoring. The audience sees actions, not the internal storm.",
           "xp": 10,
           "answers": [
@@ -1305,7 +1607,49 @@
               "text": "Focusing on helping the audience rather than on being judged"
             }
           ],
-          "correctAnswerId": "ps-l07-managing-anxiety-q4-a3"
+          "correctAnswerId": "ps-l07-managing-anxiety-q4-a3",
+          "left": [
+            {
+              "id": "ps-l07-managing-anxiety-q4-l0",
+              "text": "Before his first talk at a barangay meeting, Rico admits his hands are shaking. What is true…"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-l1",
+              "text": "Which is the strongest anxiety reducer mentioned in this lesson?"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-l2",
+              "text": "How should you breathe to calm nerves right before speaking?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l07-managing-anxiety-q4-r2",
+              "text": "Slowly and deeply, with the exhale longer than the inhale"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-r1",
+              "text": "Thorough preparation, especially of the opening and closing"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-r0",
+              "text": "It is normal, even for experienced speakers"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l07-managing-anxiety-q4-l0",
+              "rightId": "ps-l07-managing-anxiety-q4-r2"
+            },
+            {
+              "leftId": "ps-l07-managing-anxiety-q4-l1",
+              "rightId": "ps-l07-managing-anxiety-q4-r1"
+            },
+            {
+              "leftId": "ps-l07-managing-anxiety-q4-l2",
+              "rightId": "ps-l07-managing-anxiety-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l07-managing-anxiety-q5",
@@ -1463,7 +1807,7 @@
           "lessonId": "ps-l08-first-presentation-challenge",
           "topicId": "t-public-speaking",
           "learningObjective": "Apply the structure guideline to a real talk.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A student prepares a four-minute talk on a school recycling project. Which body fits the common guideline?",
           "explanation": "Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well.",
@@ -1486,7 +1830,14 @@
               "text": "No points, only weekend stories"
             }
           ],
-          "correctAnswerId": "ps-l08-first-presentation-challenge-q3-a2"
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q3-a2",
+          "scenario": "A student prepares a four-minute talk on a school recycling project. Which body fits the common guideline? Take a moment and commit to the choice that best answers it — this is the Your First Presentation Challenge lesson.",
+          "consequences": {
+            "ps-l08-first-presentation-challenge-q3-a0": "Choosing \"Twelve detailed points, one every twenty seconds\" sends you the wrong way. Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well.",
+            "ps-l08-first-presentation-challenge-q3-a1": "Choosing \"One point stretched with repeated filler\" sends you the wrong way. Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well.",
+            "ps-l08-first-presentation-challenge-q3-a2": "Right on — Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well.",
+            "ps-l08-first-presentation-challenge-q3-a3": "Choosing \"No points, only weekend stories\" sends you the wrong way. Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well."
+          }
         },
         {
           "id": "ps-l08-first-presentation-challenge-q4",
@@ -1495,9 +1846,9 @@
           "lessonId": "ps-l08-first-presentation-challenge",
           "topicId": "t-public-speaking",
           "learningObjective": "Choose a productive post-talk review.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "After delivering the talk, what should you do?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A specific, balanced review turns each talk into training for the next. Total avoidance or total harshness both block improvement.",
           "xp": 10,
           "answers": [
@@ -1518,7 +1869,49 @@
               "text": "Declare the first attempt perfect forever"
             }
           ],
-          "correctAnswerId": "ps-l08-first-presentation-challenge-q4-a1"
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q4-a1",
+          "left": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-l0",
+              "text": "What is the sensible first step of the presentation challenge?"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-l1",
+              "text": "Which rehearsal routine does the lesson recommend?"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-l2",
+              "text": "A student prepares a four-minute talk on a school recycling project. Which body fits the…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-r2",
+              "text": "About three main points, developed one by one"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-r1",
+              "text": "Rehearse aloud at least twice with a timer, and record yourself once"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-r0",
+              "text": "Choosing a known topic and naming audience and purpose"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l08-first-presentation-challenge-q4-l0",
+              "rightId": "ps-l08-first-presentation-challenge-q4-r2"
+            },
+            {
+              "leftId": "ps-l08-first-presentation-challenge-q4-l1",
+              "rightId": "ps-l08-first-presentation-challenge-q4-r1"
+            },
+            {
+              "leftId": "ps-l08-first-presentation-challenge-q4-l2",
+              "rightId": "ps-l08-first-presentation-challenge-q4-r0"
+            }
+          ]
         },
         {
           "id": "ps-l08-first-presentation-challenge-q5",

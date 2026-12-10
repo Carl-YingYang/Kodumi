@@ -4,6 +4,7 @@
   "language": "entrepreneurship",
   "description": "Turn a problem into a small business: find real opportunities, understand customers, validate ideas and present a simple plan.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -160,7 +161,7 @@
           "lessonId": "ent-l01-what-is-entrepreneurship",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Distinguish an entrepreneur from someone who only has ideas.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Your classmate constantly talks about brilliant business ideas but never starts anything. How is an actual entrepreneur different?",
           "explanation": "The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur.",
@@ -183,7 +184,14 @@
               "text": "An entrepreneur acts on ideas and takes responsibility for the results"
             }
           ],
-          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q3-a3"
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q3-a3",
+          "scenario": "Your classmate constantly talks about brilliant business ideas but never starts anything. How is an actual entrepreneur different? Take a moment and commit to the choice that best answers it — this is the What Is Entrepreneurship? lesson.",
+          "consequences": {
+            "ent-l01-what-is-entrepreneurship-q3-a0": "Choosing \"An entrepreneur never takes any risk\" sends you the wrong way. The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur.",
+            "ent-l01-what-is-entrepreneurship-q3-a1": "Choosing \"An entrepreneur only works in technology companies\" sends you the wrong way. The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur.",
+            "ent-l01-what-is-entrepreneurship-q3-a2": "Choosing \"An entrepreneur always finishes a degree before starting\" sends you the wrong way. The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur.",
+            "ent-l01-what-is-entrepreneurship-q3-a3": "Right on — The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur."
+          }
         },
         {
           "id": "ent-l01-what-is-entrepreneurship-q4",
@@ -192,9 +200,9 @@
           "lessonId": "ent-l01-what-is-entrepreneurship",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Identify a common misconception about starting a business.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which statement is a common misconception about entrepreneurship?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Many small businesses start with very little money; the sandwich seller and the sari-sari owner prove it. The misconception is that capital and offices must come first.",
           "xp": 10,
           "answers": [
@@ -215,7 +223,49 @@
               "text": "Entrepreneurs take responsibility for what they build"
             }
           ],
-          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q4-a1"
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q4-a1",
+          "left": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-l0",
+              "text": "Which statement best describes what entrepreneurship means?"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-l1",
+              "text": "You notice students at your school arrive hungry because breakfast is rushed and expensive, so…"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-l2",
+              "text": "Your classmate constantly talks about brilliant business ideas but never starts anything. How…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-r2",
+              "text": "An entrepreneur acts on ideas and takes responsibility for the results"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-r1",
+              "text": "You noticed a real need and created a paid solution for it"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-r0",
+              "text": "Noticing a problem people have and building a solution they will pay for"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-q4-l0",
+              "rightId": "ent-l01-what-is-entrepreneurship-q4-r2"
+            },
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-q4-l1",
+              "rightId": "ent-l01-what-is-entrepreneurship-q4-r1"
+            },
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-q4-l2",
+              "rightId": "ent-l01-what-is-entrepreneurship-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l01-what-is-entrepreneurship-q5",
@@ -335,7 +385,7 @@
           "lessonId": "ent-l02-problems-ideas-opportunities",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Recognize an opportunity, not just an idea.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which statement describes an opportunity rather than just an idea?",
           "explanation": "Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand.",
@@ -358,7 +408,14 @@
               "text": "A friend mentioned an app idea in passing last year"
             }
           ],
-          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q3-a0"
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q3-a0",
+          "scenario": "Which statement describes an opportunity rather than just an idea? Take a moment and commit to the choice that best answers it — this is the Problems, Ideas, and Opportunities lesson.",
+          "consequences": {
+            "ent-l02-problems-ideas-opportunities-q3-a0": "Right on — Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand.",
+            "ent-l02-problems-ideas-opportunities-q3-a1": "Choosing \"You once dreamed of a robot that cooks rice automatically\" sends you the wrong way. Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand.",
+            "ent-l02-problems-ideas-opportunities-q3-a2": "Choosing \"You think a floating shoe store would be funny\" sends you the wrong way. Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand.",
+            "ent-l02-problems-ideas-opportunities-q3-a3": "Choosing \"A friend mentioned an app idea in passing last year\" sends you the wrong way. Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand."
+          }
         },
         {
           "id": "ent-l02-problems-ideas-opportunities-q4",
@@ -367,9 +424,9 @@
           "lessonId": "ent-l02-problems-ideas-opportunities",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Spot the classic mistake of falling in love with an idea.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which common mistake do first-time entrepreneurs make with ideas?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Falling in love with an idea before checking demand wastes months of effort. The other choices are healthy habits, not mistakes.",
           "xp": 12,
           "answers": [
@@ -390,7 +447,49 @@
               "text": "They start with small problems close to home"
             }
           ],
-          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q4-a2"
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q4-a2",
+          "left": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-l0",
+              "text": "What is the difference between a problem and an idea?"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-l1",
+              "text": "Your neighbors keep complaining that they queue for an hour to pay utility bills, and you…"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-l2",
+              "text": "Which statement describes an opportunity rather than just an idea?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-r2",
+              "text": "Busy office workers in one building say they would pay a fee for lunch delivery to their desks"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-r1",
+              "text": "People who are both willing and able to pay for the service"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-r0",
+              "text": "A problem is a difficulty people experience; an idea is a possible solution you imagine"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l02-problems-ideas-opportunities-q4-l0",
+              "rightId": "ent-l02-problems-ideas-opportunities-q4-r2"
+            },
+            {
+              "leftId": "ent-l02-problems-ideas-opportunities-q4-l1",
+              "rightId": "ent-l02-problems-ideas-opportunities-q4-r1"
+            },
+            {
+              "leftId": "ent-l02-problems-ideas-opportunities-q4-l2",
+              "rightId": "ent-l02-problems-ideas-opportunities-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l02-problems-ideas-opportunities-q5",
@@ -510,9 +609,9 @@
           "lessonId": "ent-l03-problems-worth-solving",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Prioritize between two frequent problems by intensity.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
-          "prompt": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a vendor several lost sales every day. Which should you prioritize and why?",
+          "prompt": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a vendor several lost sales every day. Which should you prioritize and…",
           "explanation": "Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet.",
           "xp": 12,
           "answers": [
@@ -533,7 +632,14 @@
               "text": "The mild one, because it is easier to design for"
             }
           ],
-          "correctAnswerId": "ent-l03-problems-worth-solving-q3-a2"
+          "correctAnswerId": "ent-l03-problems-worth-solving-q3-a2",
+          "scenario": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a vendor several lost sales every day. Which should you prioritize and why? Take a moment and commit to the choice that best answers it — this is the Finding Problems Worth Solving lesson.",
+          "consequences": {
+            "ent-l03-problems-worth-solving-q3-a0": "Choosing \"The mild one, because more people can relate to it\" sends you the wrong way. Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet.",
+            "ent-l03-problems-worth-solving-q3-a1": "Choosing \"Either one, since frequency is the only thing that matters\" sends you the wrong way. Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet.",
+            "ent-l03-problems-worth-solving-q3-a2": "Right on — Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet.",
+            "ent-l03-problems-worth-solving-q3-a3": "Choosing \"The mild one, because it is easier to design for\" sends you the wrong way. Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet."
+          }
         },
         {
           "id": "ent-l03-problems-worth-solving-q4",
@@ -542,9 +648,9 @@
           "lessonId": "ent-l03-problems-worth-solving",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Identify a mistake when choosing a problem.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which belief is a common mistake when choosing a problem to solve?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Annoyance does not equal demand; people tolerate many annoyances for free. The other options are parts of the tests, not mistakes.",
           "xp": 10,
           "answers": [
@@ -565,7 +671,49 @@
               "text": "Looking for problems that cost people money or time"
             }
           ],
-          "correctAnswerId": "ent-l03-problems-worth-solving-q4-a0"
+          "correctAnswerId": "ent-l03-problems-worth-solving-q4-a0",
+          "left": [
+            {
+              "id": "ent-l03-problems-worth-solving-q4-l0",
+              "text": "Which question best helps you test whether a problem is worth solving?"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-l1",
+              "text": "You run a small printing shop near a university. Students come in daily asking for last-minute…"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-l2",
+              "text": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l03-problems-worth-solving-q4-r2",
+              "text": "The costly one, because lost money makes people willing to pay for a fix"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-r1",
+              "text": "It is frequent, painful for the business, and the students are nearby and willing to pay"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-r0",
+              "text": "Does the problem happen often and cost people real money or time?"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l03-problems-worth-solving-q4-l0",
+              "rightId": "ent-l03-problems-worth-solving-q4-r2"
+            },
+            {
+              "leftId": "ent-l03-problems-worth-solving-q4-l1",
+              "rightId": "ent-l03-problems-worth-solving-q4-r1"
+            },
+            {
+              "leftId": "ent-l03-problems-worth-solving-q4-l2",
+              "rightId": "ent-l03-problems-worth-solving-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l03-problems-worth-solving-q5",
@@ -685,7 +833,7 @@
           "lessonId": "ent-l04-target-customers",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Evaluate target customer descriptions.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which is the better description of a target customer for a lunch pre-order service?",
           "explanation": "The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing.",
@@ -708,7 +856,14 @@
               "text": "Everyone in the country who owns a phone"
             }
           ],
-          "correctAnswerId": "ent-l04-target-customers-q3-a1"
+          "correctAnswerId": "ent-l04-target-customers-q3-a1",
+          "scenario": "Which is the better description of a target customer for a lunch pre-order service? Take a moment and commit to the choice that best answers it — this is the Understanding Your Target Customers lesson.",
+          "consequences": {
+            "ent-l04-target-customers-q3-a0": "Choosing \"All humans who eat food\" sends you the wrong way. The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing.",
+            "ent-l04-target-customers-q3-a1": "Right on — The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing.",
+            "ent-l04-target-customers-q3-a2": "Choosing \"People who are hungry at some point in their lives\" sends you the wrong way. The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing.",
+            "ent-l04-target-customers-q3-a3": "Choosing \"Everyone in the country who owns a phone\" sends you the wrong way. The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing."
+          }
         },
         {
           "id": "ent-l04-target-customers-q4",
@@ -717,9 +872,9 @@
           "lessonId": "ent-l04-target-customers",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Avoid guessing instead of observing customers.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which mistake do beginners often make when defining target customers?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Beginners assume customers behave like themselves instead of watching and asking. Observing routines, asking questions and starting narrow are the correct habits.",
           "xp": 12,
           "answers": [
@@ -740,7 +895,49 @@
               "text": "Guessing from their own habits instead of observing real customers"
             }
           ],
-          "correctAnswerId": "ent-l04-target-customers-q4-a3"
+          "correctAnswerId": "ent-l04-target-customers-q4-a3",
+          "left": [
+            {
+              "id": "ent-l04-target-customers-q4-l0",
+              "text": "What is a target customer?"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-l1",
+              "text": "You sell iced coffee. A friend says you should target everyone who gets thirsty. Why is a…"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-l2",
+              "text": "Which is the better description of a target customer for a lunch pre-order service?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l04-target-customers-q4-r2",
+              "text": "Commuting college students who buy lunch near campus and spend about ₱100 a day"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-r1",
+              "text": "It tells you exactly what price, cup size and selling spot fit your real buyers"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-r0",
+              "text": "The specific group of people you design and price your product for"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l04-target-customers-q4-l0",
+              "rightId": "ent-l04-target-customers-q4-r2"
+            },
+            {
+              "leftId": "ent-l04-target-customers-q4-l1",
+              "rightId": "ent-l04-target-customers-q4-r1"
+            },
+            {
+              "leftId": "ent-l04-target-customers-q4-l2",
+              "rightId": "ent-l04-target-customers-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l04-target-customers-q5",
@@ -860,7 +1057,7 @@
           "lessonId": "ent-l05-validating-a-business-idea",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Recognize evidence rather than polite praise.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which result shows real validation rather than polite praise?",
           "explanation": "Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all.",
@@ -883,7 +1080,14 @@
               "text": "Your post gets many likes from people who never buy anything"
             }
           ],
-          "correctAnswerId": "ent-l05-validating-a-business-idea-q3-a0"
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q3-a0",
+          "scenario": "Which result shows real validation rather than polite praise? Take a moment and commit to the choice that best answers it — this is the Validating a Business Idea lesson.",
+          "consequences": {
+            "ent-l05-validating-a-business-idea-q3-a0": "Right on — Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all.",
+            "ent-l05-validating-a-business-idea-q3-a1": "Choosing \"Ten classmates say the idea sounds cool\" sends you the wrong way. Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all.",
+            "ent-l05-validating-a-business-idea-q3-a2": "Choosing \"Your mother says she is proud of you\" sends you the wrong way. Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all.",
+            "ent-l05-validating-a-business-idea-q3-a3": "Choosing \"Your post gets many likes from people who never buy anything\" sends you the wrong way. Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all."
+          }
         },
         {
           "id": "ent-l05-validating-a-business-idea-q4",
@@ -892,9 +1096,9 @@
           "lessonId": "ent-l05-validating-a-business-idea",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Correct the misconception that validation is expensive.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which statement is a common misconception about validating an idea?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Validation is deliberately cheap: conversations, pre-orders and weekend pilots cost almost nothing. Spending everything upfront is the opposite of validation.",
           "xp": 10,
           "answers": [
@@ -915,7 +1119,49 @@
               "text": "Watching what people do beats listening to compliments"
             }
           ],
-          "correctAnswerId": "ent-l05-validating-a-business-idea-q4-a1"
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q4-a1",
+          "left": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-l0",
+              "text": "What does validating a business idea mean?"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-l1",
+              "text": "You want to sell ice candy. Your best friend says it will surely sell out. What is the…"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-l2",
+              "text": "Which result shows real validation rather than polite praise?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-r2",
+              "text": "Twelve strangers pre-order and pay a deposit for your meal plan service"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-r1",
+              "text": "Making one batch and counting how many neighbors actually buy it"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-r0",
+              "text": "Testing the idea with real people to see whether they will pay"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l05-validating-a-business-idea-q4-l0",
+              "rightId": "ent-l05-validating-a-business-idea-q4-r2"
+            },
+            {
+              "leftId": "ent-l05-validating-a-business-idea-q4-l1",
+              "rightId": "ent-l05-validating-a-business-idea-q4-r1"
+            },
+            {
+              "leftId": "ent-l05-validating-a-business-idea-q4-l2",
+              "rightId": "ent-l05-validating-a-business-idea-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l05-validating-a-business-idea-q5",
@@ -1072,7 +1318,7 @@
           "lessonId": "ent-l06-value-proposition",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Spot a value proposition that is too vague.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which sentence is too vague to be a useful value proposition?",
           "explanation": "Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need.",
@@ -1095,7 +1341,14 @@
               "text": "We offer great service and amazing products for everybody"
             }
           ],
-          "correctAnswerId": "ent-l06-value-proposition-q3-a3"
+          "correctAnswerId": "ent-l06-value-proposition-q3-a3",
+          "scenario": "Which sentence is too vague to be a useful value proposition? Take a moment and commit to the choice that best answers it — this is the Writing a Clear Value Proposition lesson.",
+          "consequences": {
+            "ent-l06-value-proposition-q3-a0": "Choosing \"For pet owners who work long hours, we offer scheduled home feeding visits\" sends you the wrong way. Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need.",
+            "ent-l06-value-proposition-q3-a1": "Choosing \"For students on a budget, we sell second-hand textbooks at half price\" sends you the wrong way. Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need.",
+            "ent-l06-value-proposition-q3-a2": "Choosing \"For small eateries, we supply fresh vegetables every morning at market price\" sends you the wrong way. Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need.",
+            "ent-l06-value-proposition-q3-a3": "Right on — Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need."
+          }
         },
         {
           "id": "ent-l06-value-proposition-q4",
@@ -1104,9 +1357,9 @@
           "lessonId": "ent-l06-value-proposition",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Correct the misconception that broader sounds better.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which belief is a common mistake about value propositions?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Broad claims sound impressive but say nothing, so customers cannot tell why to choose you. Naming a specific customer, problem and benefit is the lesson's whole point.",
           "xp": 12,
           "answers": [
@@ -1127,7 +1380,49 @@
               "text": "It should highlight the benefit the customer actually gets"
             }
           ],
-          "correctAnswerId": "ent-l06-value-proposition-q4-a2"
+          "correctAnswerId": "ent-l06-value-proposition-q4-a2",
+          "left": [
+            {
+              "id": "ent-l06-value-proposition-q4-l0",
+              "text": "What should a clear value proposition state?"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-l1",
+              "text": "You sell packed lunches to office workers. Which is the strongest value proposition?"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-l2",
+              "text": "Which sentence is too vague to be a useful value proposition?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l06-value-proposition-q4-r2",
+              "text": "We offer great service and amazing products for everybody"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-r1",
+              "text": "For busy office workers who cannot leave the office, we deliver warm packed lunches to your…"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-r0",
+              "text": "Who you help, what problem you solve, and why customers should choose you"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l06-value-proposition-q4-l0",
+              "rightId": "ent-l06-value-proposition-q4-r2"
+            },
+            {
+              "leftId": "ent-l06-value-proposition-q4-l1",
+              "rightId": "ent-l06-value-proposition-q4-r1"
+            },
+            {
+              "leftId": "ent-l06-value-proposition-q4-l2",
+              "rightId": "ent-l06-value-proposition-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l06-value-proposition-q5",
@@ -1247,7 +1542,7 @@
           "lessonId": "ent-l07-simple-business-models",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Contrast subscription and one-time sale models.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "How does a subscription model differ from a one-time sale model?",
           "explanation": "Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase.",
@@ -1270,7 +1565,14 @@
               "text": "Subscriptions mean the customer never pays anything"
             }
           ],
-          "correctAnswerId": "ent-l07-simple-business-models-q3-a1"
+          "correctAnswerId": "ent-l07-simple-business-models-q3-a1",
+          "scenario": "How does a subscription model differ from a one-time sale model? Take a moment and commit to the choice that best answers it — this is the Understanding Simple Business Models lesson.",
+          "consequences": {
+            "ent-l07-simple-business-models-q3-a0": "Choosing \"Subscriptions only work for large companies\" sends you the wrong way. Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase.",
+            "ent-l07-simple-business-models-q3-a1": "Right on — Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase.",
+            "ent-l07-simple-business-models-q3-a2": "Choosing \"One-time sales guarantee income forever after one deal\" sends you the wrong way. Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase.",
+            "ent-l07-simple-business-models-q3-a3": "Choosing \"Subscriptions mean the customer never pays anything\" sends you the wrong way. Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase."
+          }
         },
         {
           "id": "ent-l07-simple-business-models-q4",
@@ -1279,9 +1581,9 @@
           "lessonId": "ent-l07-simple-business-models",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Correct the misconception that one model fits all.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which statement is a common misconception about business models?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The right model depends on the product and customer habits, so no single model wins everywhere. The other statements are true descriptions from the lesson.",
           "xp": 10,
           "answers": [
@@ -1302,7 +1604,49 @@
               "text": "You should be able to explain your model briefly"
             }
           ],
-          "correctAnswerId": "ent-l07-simple-business-models-q4-a0"
+          "correctAnswerId": "ent-l07-simple-business-models-q4-a0",
+          "left": [
+            {
+              "id": "ent-l07-simple-business-models-q4-l0",
+              "text": "What does a business model describe?"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-l1",
+              "text": "A carinderia regular eats there five times a week and pays each time. Which model does the…"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-l2",
+              "text": "How does a subscription model differ from a one-time sale model?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l07-simple-business-models-q4-r2",
+              "text": "Subscriptions collect smaller payments regularly, while one-time sales depend on each new…"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-r1",
+              "text": "Service charged per meal, earned through frequent repeat visits"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-r0",
+              "text": "What you sell, to whom, and how the business earns money"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l07-simple-business-models-q4-l0",
+              "rightId": "ent-l07-simple-business-models-q4-r2"
+            },
+            {
+              "leftId": "ent-l07-simple-business-models-q4-l1",
+              "rightId": "ent-l07-simple-business-models-q4-r1"
+            },
+            {
+              "leftId": "ent-l07-simple-business-models-q4-l2",
+              "rightId": "ent-l07-simple-business-models-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l07-simple-business-models-q5",
@@ -1422,7 +1766,7 @@
           "lessonId": "ent-l08-startup-costs-and-pricing",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Distinguish startup costs from running costs.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is the difference between startup costs and running costs?",
           "explanation": "Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable.",
@@ -1445,7 +1789,14 @@
               "text": "They are two names for exactly the same thing"
             }
           ],
-          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q3-a2"
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q3-a2",
+          "scenario": "What is the difference between startup costs and running costs? Take a moment and commit to the choice that best answers it — this is the Startup Costs and Basic Pricing lesson.",
+          "consequences": {
+            "ent-l08-startup-costs-and-pricing-q3-a0": "Choosing \"Startup costs repeat weekly; running costs happen once\" sends you the wrong way. Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable.",
+            "ent-l08-startup-costs-and-pricing-q3-a1": "Choosing \"Startup costs are always cheaper than running costs\" sends you the wrong way. Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable.",
+            "ent-l08-startup-costs-and-pricing-q3-a2": "Right on — Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable.",
+            "ent-l08-startup-costs-and-pricing-q3-a3": "Choosing \"They are two names for exactly the same thing\" sends you the wrong way. Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable."
+          }
         },
         {
           "id": "ent-l08-startup-costs-and-pricing-q4",
@@ -1454,9 +1805,9 @@
           "lessonId": "ent-l08-startup-costs-and-pricing",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Avoid pricing by guesswork.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which belief leads beginners into pricing mistakes?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Choosing a price before knowing cost per unit hides losses. Checking alternatives, computing unit cost and leaving a margin are the correct habits.",
           "xp": 12,
           "answers": [
@@ -1477,7 +1828,49 @@
               "text": "Choosing a price that sounds nice without knowing the cost per unit"
             }
           ],
-          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q4-a3"
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q4-a3",
+          "left": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-l0",
+              "text": "Which of these is a startup cost rather than a running cost?"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-l1",
+              "text": "Your halo-halo costs ₱25 per cup to make and you sell it at ₱30. Sales are booming, yet you…"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-l2",
+              "text": "What is the difference between startup costs and running costs?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-r2",
+              "text": "Startup costs are one-time; running costs repeat as long as you operate"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-r1",
+              "text": "The margin is so thin that waste or one mistake wipes out your profit"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-r0",
+              "text": "A second-hand freezer bought once to begin selling ice candy"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l08-startup-costs-and-pricing-q4-l0",
+              "rightId": "ent-l08-startup-costs-and-pricing-q4-r2"
+            },
+            {
+              "leftId": "ent-l08-startup-costs-and-pricing-q4-l1",
+              "rightId": "ent-l08-startup-costs-and-pricing-q4-r1"
+            },
+            {
+              "leftId": "ent-l08-startup-costs-and-pricing-q4-l2",
+              "rightId": "ent-l08-startup-costs-and-pricing-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l08-startup-costs-and-pricing-q5",
@@ -1657,7 +2050,7 @@
           "lessonId": "ent-l09-operations-and-first-customers",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Identify realistic first customers.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "You just launched a small tutoring service. Who are your most realistic first customers?",
           "explanation": "First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic.",
@@ -1680,7 +2073,14 @@
               "text": "Nobody, until your page ranks first in search results"
             }
           ],
-          "correctAnswerId": "ent-l09-operations-and-first-customers-q3-a1"
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q3-a1",
+          "scenario": "You just launched a small tutoring service. Who are your most realistic first customers? Take a moment and commit to the choice that best answers it — this is the Planning Operations and Finding First Customers lesson.",
+          "consequences": {
+            "ent-l09-operations-and-first-customers-q3-a0": "Choosing \"Strangers in another city who have never heard of you\" sends you the wrong way. First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic.",
+            "ent-l09-operations-and-first-customers-q3-a1": "Right on — First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic.",
+            "ent-l09-operations-and-first-customers-q3-a2": "Choosing \"A large school that signs a contract immediately\" sends you the wrong way. First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic.",
+            "ent-l09-operations-and-first-customers-q3-a3": "Choosing \"Nobody, until your page ranks first in search results\" sends you the wrong way. First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic."
+          }
         },
         {
           "id": "ent-l09-operations-and-first-customers-q4",
@@ -1689,9 +2089,9 @@
           "lessonId": "ent-l09-operations-and-first-customers",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Correct the misconception about first customers.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which statement is a common misconception about first customers?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Customers do not appear automatically; early sellers reach people they know and ask for feedback and referrals. The other statements are the lesson's advice.",
           "xp": 10,
           "answers": [
@@ -1712,7 +2112,49 @@
               "text": "First customers will appear automatically once you start selling"
             }
           ],
-          "correctAnswerId": "ent-l09-operations-and-first-customers-q4-a3"
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q4-a3",
+          "left": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-l0",
+              "text": "What does planning operations mean for a small business?"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-l1",
+              "text": "You run weekend snack delivery, but orders keep arriving late and ingredients run out by noon…"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-l2",
+              "text": "You just launched a small tutoring service. Who are your most realistic first customers?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-r2",
+              "text": "Neighbors and parents in your community group chat who already know you"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-r1",
+              "text": "Write a simple routine: shop Friday night, cook and pack Saturday morning, deliver before…"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-r0",
+              "text": "Deciding how daily work happens: supplies, steps, timing and quality checks"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l09-operations-and-first-customers-q4-l0",
+              "rightId": "ent-l09-operations-and-first-customers-q4-r2"
+            },
+            {
+              "leftId": "ent-l09-operations-and-first-customers-q4-l1",
+              "rightId": "ent-l09-operations-and-first-customers-q4-r1"
+            },
+            {
+              "leftId": "ent-l09-operations-and-first-customers-q4-l2",
+              "rightId": "ent-l09-operations-and-first-customers-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l09-operations-and-first-customers-q5",
@@ -1832,7 +2274,7 @@
           "lessonId": "ent-l10-presenting-a-business-plan",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Make plan statements concrete with numbers.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which line makes a business plan concrete rather than vague?",
           "explanation": "A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all.",
@@ -1855,7 +2297,14 @@
               "text": "Customers love us, according to a feeling I have"
             }
           ],
-          "correctAnswerId": "ent-l10-presenting-a-business-plan-q3-a0"
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q3-a0",
+          "scenario": "Which line makes a business plan concrete rather than vague? Take a moment and commit to the choice that best answers it — this is the Presenting a Simple Business Plan lesson.",
+          "consequences": {
+            "ent-l10-presenting-a-business-plan-q3-a0": "Right on — A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all.",
+            "ent-l10-presenting-a-business-plan-q3-a1": "Choosing \"Profits will definitely be enormous within a month\" sends you the wrong way. A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all.",
+            "ent-l10-presenting-a-business-plan-q3-a2": "Choosing \"We will use world-class synergies and innovation\" sends you the wrong way. A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all.",
+            "ent-l10-presenting-a-business-plan-q3-a3": "Choosing \"Customers love us, according to a feeling I have\" sends you the wrong way. A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all."
+          }
         },
         {
           "id": "ent-l10-presenting-a-business-plan-q4",
@@ -1864,9 +2313,9 @@
           "lessonId": "ent-l10-presenting-a-business-plan",
           "topicId": "t-entrepreneurship",
           "learningObjective": "Avoid hiding the numbers in a pitch.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which mistake weakens many first business plan presentations?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Hiding small numbers makes the plan uncheckable, and small honest numbers are still persuasive. Naming the problem, practicing aloud and stating next steps are strengths.",
           "xp": 12,
           "answers": [
@@ -1887,7 +2336,49 @@
               "text": "Stating next steps like a cart deposit and initial stock"
             }
           ],
-          "correctAnswerId": "ent-l10-presenting-a-business-plan-q4-a2"
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q4-a2",
+          "left": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-l0",
+              "text": "Which parts belong in a simple business plan presentation?"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-l1",
+              "text": "You will pitch your snack stand plan to a lending officer tomorrow. Which presentation style…"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-l2",
+              "text": "Which line makes a business plan concrete rather than vague?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-r2",
+              "text": "Each sandwich costs fifteen pesos to make and sells for thirty"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-r1",
+              "text": "Five short parts in plain words with concrete peso numbers, practiced out loud"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-r0",
+              "text": "Problem, customer, solution and value proposition, how it earns, and next steps"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l10-presenting-a-business-plan-q4-l0",
+              "rightId": "ent-l10-presenting-a-business-plan-q4-r2"
+            },
+            {
+              "leftId": "ent-l10-presenting-a-business-plan-q4-l1",
+              "rightId": "ent-l10-presenting-a-business-plan-q4-r1"
+            },
+            {
+              "leftId": "ent-l10-presenting-a-business-plan-q4-l2",
+              "rightId": "ent-l10-presenting-a-business-plan-q4-r0"
+            }
+          ]
         },
         {
           "id": "ent-l10-presenting-a-business-plan-q5",

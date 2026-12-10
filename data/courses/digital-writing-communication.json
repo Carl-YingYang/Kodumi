@@ -4,6 +4,7 @@
   "language": "digital-writing",
   "description": "Write clearly for every screen: purpose, structure, headlines, emails, captions, inclusive language and sharp editing.",
   "difficulty": "beginner",
+  "difficultyStars": 1,
   "available": true,
   "accent": "lavender",
   "objectives": [
@@ -159,7 +160,7 @@
           "lessonId": "dw-l01-know-your-audience",
           "topicId": "t-digital-writing",
           "learningObjective": "Distinguish audience from purpose.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which sentence separates audience from purpose correctly?",
           "explanation": "Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome.",
@@ -182,7 +183,14 @@
               "text": "Purpose depends only on the length of the message"
             }
           ],
-          "correctAnswerId": "dw-l01-know-your-audience-q3-a2"
+          "correctAnswerId": "dw-l01-know-your-audience-q3-a2",
+          "scenario": "Which sentence separates audience from purpose correctly? Take a moment and commit to the choice that best answers it — this is the Understanding Your Audience lesson.",
+          "consequences": {
+            "dw-l01-know-your-audience-q3-a0": "Choosing \"Audience is what you want to happen; purpose is who reads it\" sends you the wrong way. Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome.",
+            "dw-l01-know-your-audience-q3-a1": "Choosing \"Audience and purpose are the same thing\" sends you the wrong way. Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome.",
+            "dw-l01-know-your-audience-q3-a2": "Right on — Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome.",
+            "dw-l01-know-your-audience-q3-a3": "Choosing \"Purpose depends only on the length of the message\" sends you the wrong way. Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome."
+          }
         },
         {
           "id": "dw-l01-know-your-audience-q4",
@@ -191,9 +199,9 @@
           "lessonId": "dw-l01-know-your-audience",
           "topicId": "t-digital-writing",
           "learningObjective": "Reject writing for everyone at once.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate says writing for everyone means packing every possible detail into one message. Why does that usually fail?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Writing for everyone usually serves no one, since each reader must dig for what matters. Targeted messages feel personal and get finished.",
           "xp": 10,
           "answers": [
@@ -214,7 +222,49 @@
               "text": "Officials refuse to read anything shorter than one page"
             }
           ],
-          "correctAnswerId": "dw-l01-know-your-audience-q4-a1"
+          "correctAnswerId": "dw-l01-know-your-audience-q4-a1",
+          "left": [
+            {
+              "id": "dw-l01-know-your-audience-q4-l0",
+              "text": "What does it mean to know your audience before writing?"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-l1",
+              "text": "You must announce a barangay youth clean-up day. Teenagers will join, but officials approve…"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-l2",
+              "text": "Which sentence separates audience from purpose correctly?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l01-know-your-audience-q4-r2",
+              "text": "Audience is who reads the message, while purpose is what you want the message to do"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-r1",
+              "text": "The teen version uses short energetic lines about what to bring; the official version includes…"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-r0",
+              "text": "Picturing who will read it and what they already know and need"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l01-know-your-audience-q4-l0",
+              "rightId": "dw-l01-know-your-audience-q4-r2"
+            },
+            {
+              "leftId": "dw-l01-know-your-audience-q4-l1",
+              "rightId": "dw-l01-know-your-audience-q4-r1"
+            },
+            {
+              "leftId": "dw-l01-know-your-audience-q4-l2",
+              "rightId": "dw-l01-know-your-audience-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l01-know-your-audience-q5",
@@ -334,7 +384,7 @@
           "lessonId": "dw-l02-purpose-and-clarity",
           "topicId": "t-digital-writing",
           "learningObjective": "Reject fancy words as a proxy for professionalism.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A student believes long, impressive words make writing look professional. What does that habit usually cause?",
           "explanation": "Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point.",
@@ -357,7 +407,14 @@
               "text": "Readers spend effort decoding words instead of understanding the message"
             }
           ],
-          "correctAnswerId": "dw-l02-purpose-and-clarity-q3-a3"
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q3-a3",
+          "scenario": "A student believes long, impressive words make writing look professional. What does that habit usually cause? Take a moment and commit to the choice that best answers it — this is the Writing with Purpose and Clarity lesson.",
+          "consequences": {
+            "dw-l02-purpose-and-clarity-q3-a0": "Choosing \"Readers automatically trust big words more\" sends you the wrong way. Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point.",
+            "dw-l02-purpose-and-clarity-q3-a1": "Choosing \"Apps shorten long words without asking\" sends you the wrong way. Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point.",
+            "dw-l02-purpose-and-clarity-q3-a2": "Choosing \"Long words always carry more exact meanings\" sends you the wrong way. Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point.",
+            "dw-l02-purpose-and-clarity-q3-a3": "Right on — Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point."
+          }
         },
         {
           "id": "dw-l02-purpose-and-clarity-q4",
@@ -366,9 +423,9 @@
           "lessonId": "dw-l02-purpose-and-clarity",
           "topicId": "t-digital-writing",
           "learningObjective": "Recognize a usable purpose statement.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which sentence states a purpose you could actually write toward?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "A purpose names a concrete outcome for the reader. Vague goals give you nothing to check the finished message against.",
           "xp": 10,
           "answers": [
@@ -389,7 +446,49 @@
               "text": "Sound important without asking for anything"
             }
           ],
-          "correctAnswerId": "dw-l02-purpose-and-clarity-q4-a0"
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q4-a0",
+          "left": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-l0",
+              "text": "What is the purpose of a message?"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-l1",
+              "text": "A customer asks where her parcel is. Which reply leads with the main point?"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-l2",
+              "text": "A student believes long, impressive words make writing look professional. What does that habit…"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-r2",
+              "text": "Readers spend effort decoding words instead of understanding the message"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-r1",
+              "text": "Your parcel ships today and arrives Friday; here is the tracking number"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-r0",
+              "text": "What you want the reader to know, feel or do after reading"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l02-purpose-and-clarity-q4-l0",
+              "rightId": "dw-l02-purpose-and-clarity-q4-r2"
+            },
+            {
+              "leftId": "dw-l02-purpose-and-clarity-q4-l1",
+              "rightId": "dw-l02-purpose-and-clarity-q4-r1"
+            },
+            {
+              "leftId": "dw-l02-purpose-and-clarity-q4-l2",
+              "rightId": "dw-l02-purpose-and-clarity-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l02-purpose-and-clarity-q5",
@@ -509,7 +608,7 @@
           "lessonId": "dw-l03-ideas-and-paragraphs",
           "topicId": "t-digital-writing",
           "learningObjective": "Identify topic sentences among details.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which sentence works as a topic sentence for a paragraph about the sports fest schedule?",
           "explanation": "A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence.",
@@ -532,7 +631,14 @@
               "text": "The prizes are grocery packs and medals"
             }
           ],
-          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q3-a0"
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q3-a0",
+          "scenario": "Which sentence works as a topic sentence for a paragraph about the sports fest schedule? Take a moment and commit to the choice that best answers it — this is the Organizing Ideas and Paragraphs lesson.",
+          "consequences": {
+            "dw-l03-ideas-and-paragraphs-q3-a0": "Right on — A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence.",
+            "dw-l03-ideas-and-paragraphs-q3-a1": "Choosing \"Team jerseys may be borrowed from the barangay office\" sends you the wrong way. A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence.",
+            "dw-l03-ideas-and-paragraphs-q3-a2": "Choosing \"Water bottles will be sold for a small fee\" sends you the wrong way. A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence.",
+            "dw-l03-ideas-and-paragraphs-q3-a3": "Choosing \"The prizes are grocery packs and medals\" sends you the wrong way. A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence."
+          }
         },
         {
           "id": "dw-l03-ideas-and-paragraphs-q4",
@@ -541,9 +647,9 @@
           "lessonId": "dw-l03-ideas-and-paragraphs",
           "topicId": "t-digital-writing",
           "learningObjective": "Diagnose the wall-of-text problem.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate writes one giant paragraph containing the event, the rules, the prizes and the contact number. Why is that hard to read?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Packing everything into one block hides the structure. Separate paragraphs act like signposts, letting readers jump straight to what they need.",
           "xp": 10,
           "answers": [
@@ -564,7 +670,49 @@
               "text": "Readers cannot skim or find specific facts when every idea is packed together"
             }
           ],
-          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q4-a3"
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q4-a3",
+          "left": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-l0",
+              "text": "What is the job of a topic sentence?"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-l1",
+              "text": "Your event announcement must cover the schedule, the games, and registration. How should the…"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-l2",
+              "text": "Which sentence works as a topic sentence for a paragraph about the sports fest schedule?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-r2",
+              "text": "The sports fest happens on the last Saturday of the month at the covered court"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-r1",
+              "text": "Three paragraphs: event basics, activities, then how to register"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-r0",
+              "text": "To state the paragraph's main idea up front"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l03-ideas-and-paragraphs-q4-l0",
+              "rightId": "dw-l03-ideas-and-paragraphs-q4-r2"
+            },
+            {
+              "leftId": "dw-l03-ideas-and-paragraphs-q4-l1",
+              "rightId": "dw-l03-ideas-and-paragraphs-q4-r1"
+            },
+            {
+              "leftId": "dw-l03-ideas-and-paragraphs-q4-l2",
+              "rightId": "dw-l03-ideas-and-paragraphs-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l03-ideas-and-paragraphs-q5",
@@ -684,7 +832,7 @@
           "lessonId": "dw-l04-writing-headlines",
           "topicId": "t-digital-writing",
           "learningObjective": "Tell specific headlines from vague ones.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which headline is specific?",
           "explanation": "Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them.",
@@ -707,7 +855,14 @@
               "text": "We have an important announcement"
             }
           ],
-          "correctAnswerId": "dw-l04-writing-headlines-q3-a1"
+          "correctAnswerId": "dw-l04-writing-headlines-q3-a1",
+          "scenario": "Which headline is specific? Take a moment and commit to the choice that best answers it — this is the Writing Better Headlines lesson.",
+          "consequences": {
+            "dw-l04-writing-headlines-q3-a0": "Choosing \"Amazing changes coming soon to our menu\" sends you the wrong way. Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them.",
+            "dw-l04-writing-headlines-q3-a1": "Right on — Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them.",
+            "dw-l04-writing-headlines-q3-a2": "Choosing \"Something big is happening, stay tuned\" sends you the wrong way. Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them.",
+            "dw-l04-writing-headlines-q3-a3": "Choosing \"We have an important announcement\" sends you the wrong way. Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them."
+          }
         },
         {
           "id": "dw-l04-writing-headlines-q4",
@@ -716,9 +871,9 @@
           "lessonId": "dw-l04-writing-headlines",
           "topicId": "t-digital-writing",
           "learningObjective": "Weigh the cost of exaggerated headlines.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A seller writes wildly exaggerated headlines to win clicks, even when the posts do not deliver. What is the real cost?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Overpromising buys a single click and spends your credibility. Readers remember the mismatch longer than the headline.",
           "xp": 12,
           "answers": [
@@ -739,7 +894,49 @@
               "text": "Exaggeration improves the writing inside the post"
             }
           ],
-          "correctAnswerId": "dw-l04-writing-headlines-q4-a2"
+          "correctAnswerId": "dw-l04-writing-headlines-q4-a2",
+          "left": [
+            {
+              "id": "dw-l04-writing-headlines-q4-l0",
+              "text": "What does a good headline mainly do?"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-l1",
+              "text": "Your online clothing shop is posting about a weekend sale. Which headline follows the lesson…"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-l2",
+              "text": "Which headline is specific?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l04-writing-headlines-q4-r2",
+              "text": "New buko pie flavor launches Monday at our Laguna stall"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-r1",
+              "text": "Weekend sale: twenty percent off all dresses, Friday to Sunday"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-r0",
+              "text": "Makes a specific promise that the post then keeps"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l04-writing-headlines-q4-l0",
+              "rightId": "dw-l04-writing-headlines-q4-r2"
+            },
+            {
+              "leftId": "dw-l04-writing-headlines-q4-l1",
+              "rightId": "dw-l04-writing-headlines-q4-r1"
+            },
+            {
+              "leftId": "dw-l04-writing-headlines-q4-l2",
+              "rightId": "dw-l04-writing-headlines-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l04-writing-headlines-q5",
@@ -859,7 +1056,7 @@
           "lessonId": "dw-l05-professional-email",
           "topicId": "t-digital-writing",
           "learningObjective": "Place the request within the email.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "In your email about the late report, where does the request, such as asking whether feedback is still possible, belong?",
           "explanation": "Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do.",
@@ -882,7 +1079,14 @@
               "text": "Sent as a separate message three days later"
             }
           ],
-          "correctAnswerId": "dw-l05-professional-email-q3-a2"
+          "correctAnswerId": "dw-l05-professional-email-q3-a2",
+          "scenario": "In your email about the late report, where does the request, such as asking whether feedback is still possible, belong? Take a moment and commit to the choice that best answers it — this is the Professional Email Communication lesson.",
+          "consequences": {
+            "dw-l05-professional-email-q3-a0": "Choosing \"Hidden in the middle of a long apology story\" sends you the wrong way. Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do.",
+            "dw-l05-professional-email-q3-a1": "Choosing \"In the subject line only\" sends you the wrong way. Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do.",
+            "dw-l05-professional-email-q3-a2": "Right on — Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do.",
+            "dw-l05-professional-email-q3-a3": "Choosing \"Sent as a separate message three days later\" sends you the wrong way. Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do."
+          }
         },
         {
           "id": "dw-l05-professional-email-q4",
@@ -891,9 +1095,9 @@
           "lessonId": "dw-l05-professional-email",
           "topicId": "t-digital-writing",
           "learningObjective": "Avoid burying the point in pleasantries.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A classmate fills the email with five paragraphs of greetings and compliments before mentioning the late report. What is the likely result?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Politeness is one or two words, not paragraphs. When the real point arrives late, busy readers skim past what you actually need.",
           "xp": 12,
           "answers": [
@@ -914,7 +1118,49 @@
               "text": "Greetings replace the need for a subject line"
             }
           ],
-          "correctAnswerId": "dw-l05-professional-email-q4-a0"
+          "correctAnswerId": "dw-l05-professional-email-q4-a0",
+          "left": [
+            {
+              "id": "dw-l05-professional-email-q4-l0",
+              "text": "Which parts make up the basic skeleton of a professional email?"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-l1",
+              "text": "You missed a project deadline and must email your teacher. Which subject line works best?"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-l2",
+              "text": "In your email about the late report, where does the request, such as asking whether feedback…"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l05-professional-email-q4-r2",
+              "text": "Stated plainly after the main point, before the sign-off"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-r1",
+              "text": "Late submission of the science report, Section B"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-r0",
+              "text": "Clear subject, greeting, main point early, plain request, sign-off with name"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l05-professional-email-q4-l0",
+              "rightId": "dw-l05-professional-email-q4-r2"
+            },
+            {
+              "leftId": "dw-l05-professional-email-q4-l1",
+              "rightId": "dw-l05-professional-email-q4-r1"
+            },
+            {
+              "leftId": "dw-l05-professional-email-q4-l2",
+              "rightId": "dw-l05-professional-email-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l05-professional-email-q5",
@@ -1076,7 +1322,7 @@
           "lessonId": "dw-l06-social-media-captions",
           "topicId": "t-digital-writing",
           "learningObjective": "Identify calls to action.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which line is a call to action?",
           "explanation": "A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action.",
@@ -1099,7 +1345,14 @@
               "text": "Message us the word SUN to reserve your size"
             }
           ],
-          "correctAnswerId": "dw-l06-social-media-captions-q3-a3"
+          "correctAnswerId": "dw-l06-social-media-captions-q3-a3",
+          "scenario": "Which line is a call to action? Take a moment and commit to the choice that best answers it — this is the Writing Social Media Captions lesson.",
+          "consequences": {
+            "dw-l06-social-media-captions-q3-a0": "Choosing \"New stock alert for the weekend drop\" sends you the wrong way. A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action.",
+            "dw-l06-social-media-captions-q3-a1": "Choosing \"Sizes small to extra large now available\" sends you the wrong way. A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action.",
+            "dw-l06-social-media-captions-q3-a2": "Choosing \"Linen dresses are perfect for hot days\" sends you the wrong way. A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action.",
+            "dw-l06-social-media-captions-q3-a3": "Right on — A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action."
+          }
         },
         {
           "id": "dw-l06-social-media-captions-q4",
@@ -1108,9 +1361,9 @@
           "lessonId": "dw-l06-social-media-captions",
           "topicId": "t-digital-writing",
           "learningObjective": "Diagnose the too-many-requests problem.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A seller ends every caption with five requests: like, share, comment, follow and message to buy. Why does that weaken the caption?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "One clear action converts better than a list of demands. Splitting attention across five asks usually produces zero actions.",
           "xp": 10,
           "answers": [
@@ -1131,7 +1384,49 @@
               "text": "Long captions lower the price of the dress"
             }
           ],
-          "correctAnswerId": "dw-l06-social-media-captions-q4-a2"
+          "correctAnswerId": "dw-l06-social-media-captions-q4-a2",
+          "left": [
+            {
+              "id": "dw-l06-social-media-captions-q4-l0",
+              "text": "What is the hook of a caption?"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-l1",
+              "text": "Your online clothing shop is posting a new dress. Which caption follows the structure taught…"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-l2",
+              "text": "Which line is a call to action?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l06-social-media-captions-q4-r2",
+              "text": "Message us the word SUN to reserve your size"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-r1",
+              "text": "New linen dress just landed. Small to XL, 450 pesos, message us the word SUN to reserve"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-r0",
+              "text": "The first line that grabs attention before the text gets cut off"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l06-social-media-captions-q4-l0",
+              "rightId": "dw-l06-social-media-captions-q4-r2"
+            },
+            {
+              "leftId": "dw-l06-social-media-captions-q4-l1",
+              "rightId": "dw-l06-social-media-captions-q4-r1"
+            },
+            {
+              "leftId": "dw-l06-social-media-captions-q4-l2",
+              "rightId": "dw-l06-social-media-captions-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l06-social-media-captions-q5",
@@ -1286,7 +1581,7 @@
           "lessonId": "dw-l07-inclusive-accessible-writing",
           "topicId": "t-digital-writing",
           "learningObjective": "Spot practices that support accessibility.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which practice supports accessibility?",
           "explanation": "Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers.",
@@ -1309,7 +1604,14 @@
               "text": "Leaving the fee details inside the image only"
             }
           ],
-          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q3-a0"
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q3-a0",
+          "scenario": "Which practice supports accessibility? Take a moment and commit to the choice that best answers it — this is the Inclusive and Accessible Digital Writing lesson.",
+          "consequences": {
+            "dw-l07-inclusive-accessible-writing-q3-a0": "Right on — Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers.",
+            "dw-l07-inclusive-accessible-writing-q3-a1": "Choosing \"Marking the fee only by printing it in red ink\" sends you the wrong way. Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers.",
+            "dw-l07-inclusive-accessible-writing-q3-a2": "Choosing \"Explaining the fee with a local idiom only insiders use\" sends you the wrong way. Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers.",
+            "dw-l07-inclusive-accessible-writing-q3-a3": "Choosing \"Leaving the fee details inside the image only\" sends you the wrong way. Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers."
+          }
         },
         {
           "id": "dw-l07-inclusive-accessible-writing-q4",
@@ -1318,9 +1620,9 @@
           "lessonId": "dw-l07-inclusive-accessible-writing",
           "topicId": "t-digital-writing",
           "learningObjective": "Widen the case for accessible writing.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate says accessible writing only matters for readers with disabilities. What is incomplete about that view?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Accessibility measures are designed with disabled readers in mind but serve everyone: skimmers, learners and people in a hurry all gain.",
           "xp": 10,
           "answers": [
@@ -1341,7 +1643,49 @@
               "text": "Plain language and text descriptions also help busy readers, new language learners and anyone on a small screen"
             }
           ],
-          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q4-a3"
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q4-a3",
+          "left": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-l0",
+              "text": "What is the goal of accessible digital writing?"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-l1",
+              "text": "Your barangay youth event announcement is only a photo of a handwritten poster. Why does that…"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-l2",
+              "text": "Which practice supports accessibility?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-r2",
+              "text": "Writing the fee as 50 pesos in plain text beside the poster"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-r1",
+              "text": "Screen reader users cannot read text inside an image, so the key details are lost to them"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-r0",
+              "text": "Letting every reader understand and act, including those using screen readers or new to the…"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-q4-l0",
+              "rightId": "dw-l07-inclusive-accessible-writing-q4-r2"
+            },
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-q4-l1",
+              "rightId": "dw-l07-inclusive-accessible-writing-q4-r1"
+            },
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-q4-l2",
+              "rightId": "dw-l07-inclusive-accessible-writing-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l07-inclusive-accessible-writing-q5",
@@ -1461,7 +1805,7 @@
           "lessonId": "dw-l08-editing-proofreading",
           "topicId": "t-digital-writing",
           "learningObjective": "Sort tasks into editing or proofreading.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which task belongs to editing rather than proofreading?",
           "explanation": "Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass.",
@@ -1484,7 +1828,14 @@
               "text": "Correcting a misspelled name"
             }
           ],
-          "correctAnswerId": "dw-l08-editing-proofreading-q3-a0"
+          "correctAnswerId": "dw-l08-editing-proofreading-q3-a0",
+          "scenario": "Which task belongs to editing rather than proofreading? Take a moment and commit to the choice that best answers it — this is the Editing and Proofreading lesson.",
+          "consequences": {
+            "dw-l08-editing-proofreading-q3-a0": "Right on — Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass.",
+            "dw-l08-editing-proofreading-q3-a1": "Choosing \"Fixing a misspelled word\" sends you the wrong way. Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass.",
+            "dw-l08-editing-proofreading-q3-a2": "Choosing \"Adding a missing comma\" sends you the wrong way. Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass.",
+            "dw-l08-editing-proofreading-q3-a3": "Choosing \"Correcting a misspelled name\" sends you the wrong way. Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass."
+          }
         },
         {
           "id": "dw-l08-editing-proofreading-q4",
@@ -1493,9 +1844,9 @@
           "lessonId": "dw-l08-editing-proofreading",
           "topicId": "t-digital-writing",
           "learningObjective": "Explain why fresh eyes catch more.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A student proofreads immediately after typing and still misses errors. Why does that happen?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Familiarity makes the eye glide over mistakes. A short break or reading aloud breaks the spell of expectation.",
           "xp": 10,
           "answers": [
@@ -1516,7 +1867,49 @@
               "text": "Screens hide all spelling mistakes"
             }
           ],
-          "correctAnswerId": "dw-l08-editing-proofreading-q4-a2"
+          "correctAnswerId": "dw-l08-editing-proofreading-q4-a2",
+          "left": [
+            {
+              "id": "dw-l08-editing-proofreading-q4-l0",
+              "text": "What does proofreading mainly target?"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-l1",
+              "text": "Your announcement reads smoothly but says Saturday instead of Sunday for the event. Which pass…"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-l2",
+              "text": "Which task belongs to editing rather than proofreading?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l08-editing-proofreading-q4-r2",
+              "text": "Moving the registration details earlier so the flow makes sense"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-r1",
+              "text": "Proofreading, before posting, by double-checking dates"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-r0",
+              "text": "Typos, spelling, punctuation and grammar"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l08-editing-proofreading-q4-l0",
+              "rightId": "dw-l08-editing-proofreading-q4-r2"
+            },
+            {
+              "leftId": "dw-l08-editing-proofreading-q4-l1",
+              "rightId": "dw-l08-editing-proofreading-q4-r1"
+            },
+            {
+              "leftId": "dw-l08-editing-proofreading-q4-l2",
+              "rightId": "dw-l08-editing-proofreading-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l08-editing-proofreading-q5",
@@ -1636,7 +2029,7 @@
           "lessonId": "dw-l09-first-writing-project",
           "topicId": "t-digital-writing",
           "learningObjective": "Order the review steps correctly.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Your draft is done. Which review step comes before checking spelling?",
           "explanation": "Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes.",
@@ -1659,7 +2052,14 @@
               "text": "Doubling every paragraph for emphasis"
             }
           ],
-          "correctAnswerId": "dw-l09-first-writing-project-q3-a1"
+          "correctAnswerId": "dw-l09-first-writing-project-q3-a1",
+          "scenario": "Your draft is done. Which review step comes before checking spelling? Take a moment and commit to the choice that best answers it — this is the Your First Digital Writing Project lesson.",
+          "consequences": {
+            "dw-l09-first-writing-project-q3-a0": "Choosing \"Publishing immediately while the topic feels fresh\" sends you the wrong way. Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes.",
+            "dw-l09-first-writing-project-q3-a1": "Right on — Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes.",
+            "dw-l09-first-writing-project-q3-a2": "Choosing \"Adding more idioms for personality\" sends you the wrong way. Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes.",
+            "dw-l09-first-writing-project-q3-a3": "Choosing \"Doubling every paragraph for emphasis\" sends you the wrong way. Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes."
+          }
         },
         {
           "id": "dw-l09-first-writing-project-q4",
@@ -1668,9 +2068,9 @@
           "lessonId": "dw-l09-first-writing-project",
           "topicId": "t-digital-writing",
           "learningObjective": "Treat first drafts as raw material.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate treats the first draft as the final draft and posts instantly. What does the workflow say about first drafts?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Every writer produces rough first drafts. The loop exists precisely because checking and fixing are separate, essential steps.",
           "xp": 10,
           "answers": [
@@ -1691,7 +2091,49 @@
               "text": "First drafts are raw material; editing and proofreading turn them into something publishable"
             }
           ],
-          "correctAnswerId": "dw-l09-first-writing-project-q4-a3"
+          "correctAnswerId": "dw-l09-first-writing-project-q4-a3",
+          "left": [
+            {
+              "id": "dw-l09-first-writing-project-q4-l0",
+              "text": "Which order matches the writing workflow taught here?"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-l1",
+              "text": "You are drafting the barangay clean-up announcement. What belongs in the first line?"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-l2",
+              "text": "Your draft is done. Which review step comes before checking spelling?"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l09-first-writing-project-q4-r2",
+              "text": "Editing the structure so the most important facts come first"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-r1",
+              "text": "The date, place and what to bring, such as Saturday, covered court, bring gloves"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-r0",
+              "text": "Name the reader and purpose, draft, edit structure, proofread, publish and review"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l09-first-writing-project-q4-l0",
+              "rightId": "dw-l09-first-writing-project-q4-r2"
+            },
+            {
+              "leftId": "dw-l09-first-writing-project-q4-l1",
+              "rightId": "dw-l09-first-writing-project-q4-r1"
+            },
+            {
+              "leftId": "dw-l09-first-writing-project-q4-l2",
+              "rightId": "dw-l09-first-writing-project-q4-r0"
+            }
+          ]
         },
         {
           "id": "dw-l09-first-writing-project-q5",

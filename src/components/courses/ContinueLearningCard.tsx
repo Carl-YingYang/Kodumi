@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { NeoButton } from '@/components/ui/NeoButton';
+import { DifficultyStars } from '@/components/courses/DifficultyStars';
 import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
@@ -50,6 +51,7 @@ export function ContinueLearningCard({
           <Text style={[styles.title, { color: C.navy }]} numberOfLines={1}>
             {course.title}
           </Text>
+          <DifficultyStars stars={course.difficultyStars} difficulty={capitalizeDifficulty(course.difficulty)} size={10} style={styles.stars} />
         </View>
         <View style={[styles.percentPill, { backgroundColor: C.surface, borderColor: C.outline }]}>
           <Text style={[styles.percentText, { color: C.navy }]}>{percent}%</Text>
@@ -94,6 +96,11 @@ export function ContinueLearningCard({
       />
     </NeoCard>
   );
+}
+
+/** Difficulty word capitalized for the stars label. */
+function capitalizeDifficulty(difficulty: string): string {
+  return difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
 }
 
 /** Icon for the active-course tile: catalog identity or a generic school icon. */
@@ -149,6 +156,9 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 16.5,
       lineHeight: 21,
+    },
+    stars: {
+      marginTop: 2,
     },
     percentPill: {
       borderWidth: 2,

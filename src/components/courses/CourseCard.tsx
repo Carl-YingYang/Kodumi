@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ProgressBar } from '@/components/ui/primitives';
 import { CourseStatusBadge } from '@/components/courses/CourseStatusBadge';
+import { DifficultyStars } from '@/components/courses/DifficultyStars';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { CatalogCardView } from '@/features/learning/coursesCatalog';
@@ -89,8 +90,7 @@ export function CourseCard({ view, tint, onPress }: CourseCardProps) {
 
       <View style={styles.metaRow}>
         <View style={[styles.pill, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-          <Ionicons name="barbell-outline" size={11} color={C.textMuted} />
-          <Text style={[styles.pillText, { color: C.navy }]}>{capitalize(entry.difficulty)}</Text>
+          <DifficultyStars stars={entry.difficultyStars} difficulty={capitalize(entry.difficulty)} size={10} />
         </View>
         {entry.category ? (
           <View style={[styles.pill, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>

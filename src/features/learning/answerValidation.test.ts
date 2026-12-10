@@ -11,14 +11,17 @@
  */
 import type {
   AllocateBudgetQuestion,
+  MatchPairsQuestion,
   OrderStepsQuestion,
   ScenarioChoiceQuestion,
+  SortBucketsQuestion,
   VisualCompareQuestion,
 } from '@/types';
 import {
   allocationIsCorrect,
   checkAnswer,
   correctAnswerText,
+  pairsAreCorrect,
 } from './answerValidation';
 
 // ---------------------------------------------------------------------------
@@ -157,6 +160,53 @@ function fixtureVisual(patch: Partial<VisualCompareQuestion> = {}): VisualCompar
   };
 }
 
+/** Match-pairs fixture (3 pairs). */
+function fixtureMatchPairs(): MatchPairsQuestion {
+  return {
+    id: 'mp-1', courseId: 'c', moduleId: 'm', lessonId: 'l', topicId: 't-syntax',
+    type: 'match_pairs', difficulty: 1,
+    prompt: 'Match each situation to the best response.',
+    explanation: 'Each situation has one best response.',
+    xp: 8,
+    left: [
+      { id: 'l1', text: 'Program prints nothing' },
+      { id: 'l2', text: 'NameError on a variable' },
+      { id: 'l3', text: 'Loop never ends' },
+    ],
+    right: [
+      { id: 'r2', text: 'Declare it before use' },
+      { id: 'r3', text: 'Change the condition so it can fail' },
+      { id: 'r1', text: 'Add a print call' },
+    ],
+    correctPairs: [
+      { leftId: 'l1', rightId: 'r1' },
+      { leftId: 'l2', rightId: 'r2' },
+      { leftId: 'l3', rightId: 'r3' },
+    ],
+  };
+}
+
+/** Sort-buckets fixture (2 buckets, 4 items). */
+function fixtureSortBuckets(): SortBucketsQuestion {
+  return {
+    id: 'sb-1', courseId: 'c', moduleId: 'm', lessonId: 'l', topicId: 't-syntax',
+    type: 'sort_buckets', difficulty: 1,
+    prompt: 'Sort each habit into its bucket.',
+    explanation: 'Good habits keep code clear; the rest cause bugs.',
+    xp: 8,
+    buckets: [
+      { id: 'good', label: 'Good habit' },
+      { id: 'avoid', label: 'Avoid it' },
+    ],
+    items: [
+      { id: 'i1', text: 'Descriptive variable names', bucketId: 'good' },
+      { id: 'i2', text: 'Copy-pasting without reading', bucketId: 'avoid' },
+      { id: 'i3', text: 'Testing as you go', bucketId: 'good' },
+      { id: 'i4', text: 'Ignoring error messages', bucketId: 'avoid' },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -224,6 +274,61 @@ export function runAnswerValidationTests(): string[] {
     'visual_compare feedback text is the correct option label',
   );
   eq(correctAnswerText(fixtureVisual()), 'Poster A', 'visual_compare correctAnswerText');
+
+  // --- match_pairs -----------------------------------------------------------
+  const mp = fixtureMatchPairs();
+  eq(
+    checkAnswer(mp, { pairs: mp.correctPairs }).correct,
+    true,
+    'match_pairs exact correct pairing',
+  );
+  eq(
+    checkAnswer(mp, { pairs: [...mp.correctPairs.slice(0, 2), { leftId: 'l3', rightId: 'r1' }] }).correct,
+    false,
+    'match_pairs one wrong pair fails',
+  );
+  eq(checkAnswer(mp, { pairs: [] }).correct, false, 'match_pairs empty submission fails');
+  eq(checkAnswer(mp, {}).correct, false, 'match_pairs missing payload fails');
+  eq(
+    checkAnswer(mp, { pairs: [...mp.correctPairs, { leftId: 'l1', rightId: 'r1' }] }).correct,
+    false,
+    'match_pairs duplicate left id fails',
+  );
+  eq(
+    checkAnswer(mp, { pairs: [{ leftId: 'l1', rightId: 'r1' }] }).correct,
+    false,
+    'match_pairs incomplete pairing fails',
+  );
+  eq(
+    pairsAreCorrect(mp, [{ leftId: 'l2', rightId: 'r2' }, { leftId: 'l1', rightId: 'r1' }, { leftId: 'l3', rightId: 'r3' }]),
+    true,
+    'match_pairs order of submission does not matter',
+  );
+  eq(checkAnswer(mp, { pairs: mp.correctPairs }).correctAnswerText.includes('->'), true, 'match_pairs feedback lists pairings');
+
+  // --- sort_buckets ------------------------------------------------------------
+  const sb = fixtureSortBuckets();
+  eq(
+    checkAnswer(sb, { placement: Object.fromEntries(sb.items.map((i) => [i.id, i.bucketId])) }).correct,
+    true,
+    'sort_buckets all items in their buckets',
+  );
+  eq(
+    checkAnswer(sb, { placement: { i1: 'good', i2: 'good', i3: 'good', i4: 'avoid' } }).correct,
+    false,
+    'sort_buckets one misplaced item fails',
+  );
+  eq(
+    checkAnswer(sb, { placement: { i1: 'good', i3: 'good' } }).correct,
+    false,
+    'sort_buckets missing placements fail (no silent skip)',
+  );
+  eq(checkAnswer(sb, {}).correct, false, 'sort_buckets empty payload fails');
+  eq(
+    checkAnswer(sb, { placement: Object.fromEntries(sb.items.map((i) => [i.id, i.bucketId])) }).correctAnswerText.includes('Good habit:'),
+    true,
+    'sort_buckets feedback lists bucket contents',
+  );
 
   return failures;
 }

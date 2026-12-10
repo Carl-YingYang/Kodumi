@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
+import { DifficultyStars } from '@/components/courses/DifficultyStars';
 import { useToast } from '@/components/ui/Toast';
 import {
   LearningPathMilestone,
@@ -266,6 +267,7 @@ export default function CourseOverviewScreen() {
             bg={C.surface}
             textStyle={{ textTransform: 'capitalize' }}
           />
+          <DifficultyStars stars={course.difficultyStars} difficulty={course.difficulty} size={12} style={{ marginLeft: 4 }} />
         </View>
 
         <Text style={styles.courseTitle}>{course.title}</Text>

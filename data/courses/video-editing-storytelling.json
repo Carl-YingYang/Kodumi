@@ -4,6 +4,7 @@
   "language": "video-editing",
   "description": "Tell stories with video: shots, footage organization, timelines, cuts and continuity, pacing, audio, captions and clean exports.",
   "difficulty": "beginner",
+  "difficultyStars": 2,
   "available": true,
   "accent": "mint",
   "objectives": [
@@ -160,7 +161,7 @@
           "lessonId": "ve-l01-video-storytelling",
           "topicId": "t-video-editing",
           "learningObjective": "Explain what turns raw clips into a story.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile, the other feels like a story. What made the difference?",
           "explanation": "Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories.",
@@ -183,7 +184,14 @@
               "text": "The day the clips were filmed"
             }
           ],
-          "correctAnswerId": "ve-l01-video-storytelling-q3-a0"
+          "correctAnswerId": "ve-l01-video-storytelling-q3-a0",
+          "scenario": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile, the other feels like a story. What made the difference? Take a moment and commit to the choice that best answers it — this is the Understanding Video Storytelling lesson.",
+          "consequences": {
+            "ve-l01-video-storytelling-q3-a0": "Right on — Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories.",
+            "ve-l01-video-storytelling-q3-a1": "Choosing \"The total number of clips used\" sends you the wrong way. Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories.",
+            "ve-l01-video-storytelling-q3-a2": "Choosing \"The length of each individual clip\" sends you the wrong way. Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories.",
+            "ve-l01-video-storytelling-q3-a3": "Choosing \"The day the clips were filmed\" sends you the wrong way. Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories."
+          }
         },
         {
           "id": "ve-l01-video-storytelling-q4",
@@ -192,9 +200,9 @@
           "lessonId": "ve-l01-video-storytelling",
           "topicId": "t-video-editing",
           "learningObjective": "Reject the myth that stories need narration.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate claims a video cannot tell a story unless someone talks over the footage the whole time. What is the flaw in that claim?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Story comes from arrangement, not narration. A silent reel showing sizzling food, a happy customer and a closing shot of the stall still has a beginning, middle and end.",
           "xp": 10,
           "answers": [
@@ -215,7 +223,49 @@
               "text": "Narration makes videos harder to understand"
             }
           ],
-          "correctAnswerId": "ve-l01-video-storytelling-q4-a2"
+          "correctAnswerId": "ve-l01-video-storytelling-q4-a2",
+          "left": [
+            {
+              "id": "ve-l01-video-storytelling-q4-l0",
+              "text": "In a short promo video, what is the job of the first few seconds?"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-l1",
+              "text": "You are planning a short video for your classmate's milk tea stall. What should you write down…"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-l2",
+              "text": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l01-video-storytelling-q4-r2",
+              "text": "The order and purpose given to the clips during editing"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-r1",
+              "text": "One sentence saying who the video is about, what happens, and what viewers should feel or do"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-r0",
+              "text": "To grab attention so viewers keep watching"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l01-video-storytelling-q4-l0",
+              "rightId": "ve-l01-video-storytelling-q4-r2"
+            },
+            {
+              "leftId": "ve-l01-video-storytelling-q4-l1",
+              "rightId": "ve-l01-video-storytelling-q4-r1"
+            },
+            {
+              "leftId": "ve-l01-video-storytelling-q4-l2",
+              "rightId": "ve-l01-video-storytelling-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l01-video-storytelling-q5",
@@ -335,7 +385,7 @@
           "lessonId": "ve-l02-shot-types-framing",
           "topicId": "t-video-editing",
           "learningObjective": "Match emotion moments to close-ups.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "You want viewers to feel your grandmother's happiness during a family reunion video. Which shot type fits that moment?",
           "explanation": "Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene.",
@@ -358,7 +408,14 @@
               "text": "A close-up of her smiling face"
             }
           ],
-          "correctAnswerId": "ve-l02-shot-types-framing-q3-a3"
+          "correctAnswerId": "ve-l02-shot-types-framing-q3-a3",
+          "scenario": "You want viewers to feel your grandmother's happiness during a family reunion video. Which shot type fits that moment? Take a moment and commit to the choice that best answers it — this is the Shot Types and Camera Framing lesson.",
+          "consequences": {
+            "ve-l02-shot-types-framing-q3-a0": "Choosing \"A wide shot of the whole yard\" sends you the wrong way. Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene.",
+            "ve-l02-shot-types-framing-q3-a1": "Choosing \"A medium shot of the dining table\" sends you the wrong way. Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene.",
+            "ve-l02-shot-types-framing-q3-a2": "Choosing \"A shot of the ceiling fan\" sends you the wrong way. Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene.",
+            "ve-l02-shot-types-framing-q3-a3": "Right on — Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene."
+          }
         },
         {
           "id": "ve-l02-shot-types-framing-q4",
@@ -367,9 +424,9 @@
           "lessonId": "ve-l02-shot-types-framing",
           "topicId": "t-video-editing",
           "learningObjective": "Explain why varied shot types work together.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A beginner plans to film everything as close-ups because details look impressive. What is the main problem with that plan?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Shot types work as a team: wide shots give context while close-ups give feeling. All close-ups means no orientation, so viewers lose the sense of place.",
           "xp": 12,
           "answers": [
@@ -390,7 +447,49 @@
               "text": "Close-ups take longer to edit than other shots"
             }
           ],
-          "correctAnswerId": "ve-l02-shot-types-framing-q4-a1"
+          "correctAnswerId": "ve-l02-shot-types-framing-q4-a1",
+          "left": [
+            {
+              "id": "ve-l02-shot-types-framing-q4-l0",
+              "text": "Which shot type usually frames a person from about the waist up and works well for actions…"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-l1",
+              "text": "You want viewers to see the whole night market street before following your cousin to her…"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-l2",
+              "text": "You want viewers to feel your grandmother's happiness during a family reunion video. Which…"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l02-shot-types-framing-q4-r2",
+              "text": "A close-up of her smiling face"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-r1",
+              "text": "A wide shot of the full street"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-r0",
+              "text": "Medium shot"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l02-shot-types-framing-q4-l0",
+              "rightId": "ve-l02-shot-types-framing-q4-r2"
+            },
+            {
+              "leftId": "ve-l02-shot-types-framing-q4-l1",
+              "rightId": "ve-l02-shot-types-framing-q4-r1"
+            },
+            {
+              "leftId": "ve-l02-shot-types-framing-q4-l2",
+              "rightId": "ve-l02-shot-types-framing-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l02-shot-types-framing-q5",
@@ -560,7 +659,7 @@
           "lessonId": "ve-l03-organizing-footage",
           "topicId": "t-video-editing",
           "learningObjective": "Separate organizing tasks from editing tasks.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which task belongs to organizing footage rather than editing it?",
           "explanation": "Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline.",
@@ -583,7 +682,14 @@
               "text": "Placing two clips side by side on the timeline"
             }
           ],
-          "correctAnswerId": "ve-l03-organizing-footage-q3-a1"
+          "correctAnswerId": "ve-l03-organizing-footage-q3-a1",
+          "scenario": "Which task belongs to organizing footage rather than editing it? Take a moment and commit to the choice that best answers it — this is the Organizing Video Footage lesson.",
+          "consequences": {
+            "ve-l03-organizing-footage-q3-a0": "Choosing \"Cutting a clip so it starts at the right word\" sends you the wrong way. Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline.",
+            "ve-l03-organizing-footage-q3-a1": "Right on — Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline.",
+            "ve-l03-organizing-footage-q3-a2": "Choosing \"Adding background music under a montage\" sends you the wrong way. Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline.",
+            "ve-l03-organizing-footage-q3-a3": "Choosing \"Placing two clips side by side on the timeline\" sends you the wrong way. Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline."
+          }
         },
         {
           "id": "ve-l03-organizing-footage-q4",
@@ -592,9 +698,9 @@
           "lessonId": "ve-l03-organizing-footage",
           "topicId": "t-video-editing",
           "learningObjective": "Recognize the real cost of skipping organization.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A friend says organizing is a waste of time because a good editor can find anything in a messy camera roll. What is the realistic downside?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Organization costs a few minutes up front and saves hours later. In a messy library, great moments get overlooked exactly when you need them.",
           "xp": 10,
           "answers": [
@@ -615,7 +721,49 @@
               "text": "You waste time searching and may miss your best takes"
             }
           ],
-          "correctAnswerId": "ve-l03-organizing-footage-q4-a3"
+          "correctAnswerId": "ve-l03-organizing-footage-q4-a3",
+          "left": [
+            {
+              "id": "ve-l03-organizing-footage-q4-l0",
+              "text": "What does organizing footage mean in practice?"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-l1",
+              "text": "Your camera roll holds school fair clips from three different days, all named like…"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-l2",
+              "text": "Which task belongs to organizing footage rather than editing it?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l03-organizing-footage-q4-r2",
+              "text": "Grouping clips into folders and marking favorites"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-r1",
+              "text": "Move clips into folders such as fair-setup, fair-games and fair-awards"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-r0",
+              "text": "Sorting clips into clearly named folders and marking the best takes"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l03-organizing-footage-q4-l0",
+              "rightId": "ve-l03-organizing-footage-q4-r2"
+            },
+            {
+              "leftId": "ve-l03-organizing-footage-q4-l1",
+              "rightId": "ve-l03-organizing-footage-q4-r1"
+            },
+            {
+              "leftId": "ve-l03-organizing-footage-q4-l2",
+              "rightId": "ve-l03-organizing-footage-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l03-organizing-footage-q5",
@@ -735,7 +883,7 @@
           "lessonId": "ve-l04-editing-timeline",
           "topicId": "t-video-editing",
           "learningObjective": "Tell trimming apart from repositioning.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which timeline action changes when a clip appears in the story without changing its length?",
           "explanation": "Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline.",
@@ -758,7 +906,14 @@
               "text": "Adding text over it"
             }
           ],
-          "correctAnswerId": "ve-l04-editing-timeline-q3-a2"
+          "correctAnswerId": "ve-l04-editing-timeline-q3-a2",
+          "scenario": "Which timeline action changes when a clip appears in the story without changing its length? Take a moment and commit to the choice that best answers it — this is the Understanding the Editing Timeline lesson.",
+          "consequences": {
+            "ve-l04-editing-timeline-q3-a0": "Choosing \"Trimming its ends\" sends you the wrong way. Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline.",
+            "ve-l04-editing-timeline-q3-a1": "Choosing \"Lowering its volume\" sends you the wrong way. Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline.",
+            "ve-l04-editing-timeline-q3-a2": "Right on — Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline.",
+            "ve-l04-editing-timeline-q3-a3": "Choosing \"Adding text over it\" sends you the wrong way. Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline."
+          }
         },
         {
           "id": "ve-l04-editing-timeline-q4",
@@ -767,9 +922,9 @@
           "lessonId": "ve-l04-editing-timeline",
           "topicId": "t-video-editing",
           "learningObjective": "Correct the belief that timeline edits destroy files.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A beginner deletes a clip from the timeline and panics, worried the original file is gone. What is actually true in most editing apps?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "The timeline holds references to media, not the files themselves. Removed or trimmed clips stay in your project library until you truly delete them.",
           "xp": 12,
           "answers": [
@@ -790,7 +945,49 @@
               "text": "The file disappears unless you edit a copy each time"
             }
           ],
-          "correctAnswerId": "ve-l04-editing-timeline-q4-a0"
+          "correctAnswerId": "ve-l04-editing-timeline-q4-a0",
+          "left": [
+            {
+              "id": "ve-l04-editing-timeline-q4-l0",
+              "text": "What does the timeline in an editing app show?"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-l1",
+              "text": "Your editing app shows a video track on top and an audio track below. Where should a music…"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-l2",
+              "text": "Which timeline action changes when a clip appears in the story without changing its length?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l04-editing-timeline-q4-r2",
+              "text": "Sliding it to a new position"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-r1",
+              "text": "On the audio track, below the clips"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-r0",
+              "text": "Clips laid out left to right in the order they will play"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l04-editing-timeline-q4-l0",
+              "rightId": "ve-l04-editing-timeline-q4-r2"
+            },
+            {
+              "leftId": "ve-l04-editing-timeline-q4-l1",
+              "rightId": "ve-l04-editing-timeline-q4-r1"
+            },
+            {
+              "leftId": "ve-l04-editing-timeline-q4-l2",
+              "rightId": "ve-l04-editing-timeline-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l04-editing-timeline-q5",
@@ -910,7 +1107,7 @@
           "lessonId": "ve-l05-cuts-transitions-continuity",
           "topicId": "t-video-editing",
           "learningObjective": "Tell cuts and transitions apart.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which statement separates cuts from transitions correctly?",
           "explanation": "Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs.",
@@ -933,7 +1130,14 @@
               "text": "Transitions are only used at the start of videos"
             }
           ],
-          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q3-a0"
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q3-a0",
+          "scenario": "Which statement separates cuts from transitions correctly? Take a moment and commit to the choice that best answers it — this is the Cuts, Transitions, and Continuity lesson.",
+          "consequences": {
+            "ve-l05-cuts-transitions-continuity-q3-a0": "Right on — Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs.",
+            "ve-l05-cuts-transitions-continuity-q3-a1": "Choosing \"A cut takes several seconds to complete, while a transition is instant\" sends you the wrong way. Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs.",
+            "ve-l05-cuts-transitions-continuity-q3-a2": "Choosing \"Cuts and transitions are two names for the same effect\" sends you the wrong way. Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs.",
+            "ve-l05-cuts-transitions-continuity-q3-a3": "Choosing \"Transitions are only used at the start of videos\" sends you the wrong way. Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs."
+          }
         },
         {
           "id": "ve-l05-cuts-transitions-continuity-q4",
@@ -942,9 +1146,9 @@
           "lessonId": "ve-l05-cuts-transitions-continuity",
           "topicId": "t-video-editing",
           "learningObjective": "Identify the cost of overusing transitions.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate adds a spinning transition between every pair of shots because it looks fun. What is the realistic result?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Transitions are seasonings, not staples. Constant effects steal attention from the story and make an edit feel amateur.",
           "xp": 10,
           "answers": [
@@ -965,7 +1169,49 @@
               "text": "The app exports faster when transitions are used"
             }
           ],
-          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q4-a2"
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q4-a2",
+          "left": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-l0",
+              "text": "What is a cut in video editing?"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-l1",
+              "text": "In your school event highlights video, a dancer spins clockwise in one shot. Which next shot…"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-l2",
+              "text": "Which statement separates cuts from transitions correctly?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-r2",
+              "text": "A cut is an instant switch, while a transition like a dissolve gradually blends two shots"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-r1",
+              "text": "The same spin continuing in the same direction from a closer angle"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-r0",
+              "text": "An instant switch from one shot to another"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-q4-l0",
+              "rightId": "ve-l05-cuts-transitions-continuity-q4-r2"
+            },
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-q4-l1",
+              "rightId": "ve-l05-cuts-transitions-continuity-q4-r1"
+            },
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-q4-l2",
+              "rightId": "ve-l05-cuts-transitions-continuity-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l05-cuts-transitions-continuity-q5",
@@ -1085,7 +1331,7 @@
           "lessonId": "ve-l06-pacing-music-audio",
           "topicId": "t-video-editing",
           "learningObjective": "Balance music against speech.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Your promo has spoken words over background music. How should the two levels relate?",
           "explanation": "Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath.",
@@ -1108,7 +1354,14 @@
               "text": "No music at all whenever there is speech"
             }
           ],
-          "correctAnswerId": "ve-l06-pacing-music-audio-q3-a1"
+          "correctAnswerId": "ve-l06-pacing-music-audio-q3-a1",
+          "scenario": "Your promo has spoken words over background music. How should the two levels relate? Take a moment and commit to the choice that best answers it — this is the Pacing, Music, and Audio lesson.",
+          "consequences": {
+            "ve-l06-pacing-music-audio-q3-a0": "Choosing \"Music and speech at exactly the same volume\" sends you the wrong way. Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath.",
+            "ve-l06-pacing-music-audio-q3-a1": "Right on — Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath.",
+            "ve-l06-pacing-music-audio-q3-a2": "Choosing \"Music louder, so the video feels full\" sends you the wrong way. Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath.",
+            "ve-l06-pacing-music-audio-q3-a3": "Choosing \"No music at all whenever there is speech\" sends you the wrong way. Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath."
+          }
         },
         {
           "id": "ve-l06-pacing-music-audio-q4",
@@ -1117,9 +1370,9 @@
           "lessonId": "ve-l06-pacing-music-audio",
           "topicId": "t-video-editing",
           "learningObjective": "Match pacing to the mood of the story.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "A cousin believes a fast edit is always a better edit, so every clip should last one second. When is that belief wrong?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Pacing should match the mood. Constant one-second cuts exhaust viewers and flatten calm moments that need room.",
           "xp": 12,
           "answers": [
@@ -1140,7 +1393,49 @@
               "text": "Calm stories, like a slow pour of sauce, need longer shots to breathe"
             }
           ],
-          "correctAnswerId": "ve-l06-pacing-music-audio-q4-a3"
+          "correctAnswerId": "ve-l06-pacing-music-audio-q4-a3",
+          "left": [
+            {
+              "id": "ve-l06-pacing-music-audio-q4-l0",
+              "text": "In video editing, what does pacing mean?"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-l1",
+              "text": "You are editing a lively promo for an online shop and want it to feel energetic. Which choice…"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-l2",
+              "text": "Your promo has spoken words over background music. How should the two levels relate?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l06-pacing-music-audio-q4-r2",
+              "text": "Music clearly quieter than the speech"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-r1",
+              "text": "Cutting shots on the beat of an upbeat track"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-r0",
+              "text": "How quickly the video moves, set mostly by how long each shot stays on screen"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l06-pacing-music-audio-q4-l0",
+              "rightId": "ve-l06-pacing-music-audio-q4-r2"
+            },
+            {
+              "leftId": "ve-l06-pacing-music-audio-q4-l1",
+              "rightId": "ve-l06-pacing-music-audio-q4-r1"
+            },
+            {
+              "leftId": "ve-l06-pacing-music-audio-q4-l2",
+              "rightId": "ve-l06-pacing-music-audio-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l06-pacing-music-audio-q5",
@@ -1260,7 +1555,7 @@
           "lessonId": "ve-l07-titles-captions-subtitles",
           "topicId": "t-video-editing",
           "learningObjective": "Distinguish titles from captions.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which sentence states the difference between titles and captions correctly?",
           "explanation": "Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names.",
@@ -1283,7 +1578,14 @@
               "text": "Titles are spoken aloud, captions are only for music"
             }
           ],
-          "correctAnswerId": "ve-l07-titles-captions-subtitles-q3-a1"
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q3-a1",
+          "scenario": "Which sentence states the difference between titles and captions correctly? Take a moment and commit to the choice that best answers it — this is the Titles, Captions, and Subtitles lesson.",
+          "consequences": {
+            "ve-l07-titles-captions-subtitles-q3-a0": "Choosing \"Titles and captions mean the same thing in editing\" sends you the wrong way. Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names.",
+            "ve-l07-titles-captions-subtitles-q3-a1": "Right on — Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names.",
+            "ve-l07-titles-captions-subtitles-q3-a2": "Choosing \"Captions appear only at the start, titles run through the whole video\" sends you the wrong way. Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names.",
+            "ve-l07-titles-captions-subtitles-q3-a3": "Choosing \"Titles are spoken aloud, captions are only for music\" sends you the wrong way. Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names."
+          }
         },
         {
           "id": "ve-l07-titles-captions-subtitles-q4",
@@ -1292,9 +1594,9 @@
           "lessonId": "ve-l07-titles-captions-subtitles",
           "topicId": "t-video-editing",
           "learningObjective": "Apply readable text styling.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which caption style is easiest to read on a small phone screen?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Readability comes from size, contrast, safe placement and enough time on screen. Each other option breaks one of those rules.",
           "xp": 10,
           "answers": [
@@ -1315,7 +1617,49 @@
               "text": "A long paragraph covering the whole screen for one second"
             }
           ],
-          "correctAnswerId": "ve-l07-titles-captions-subtitles-q4-a2"
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q4-a2",
+          "left": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-l0",
+              "text": "What is the main job of a title in a video?"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-l1",
+              "text": "Your promo includes a spoken greeting, and many viewers watch with the sound off. What should…"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-l2",
+              "text": "Which sentence states the difference between titles and captions correctly?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-r2",
+              "text": "Titles label or introduce the video, while captions show what is being said"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-r1",
+              "text": "Captions showing the spoken words as text"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-r0",
+              "text": "To introduce the video, such as a stall's name and location"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-q4-l0",
+              "rightId": "ve-l07-titles-captions-subtitles-q4-r2"
+            },
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-q4-l1",
+              "rightId": "ve-l07-titles-captions-subtitles-q4-r1"
+            },
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-q4-l2",
+              "rightId": "ve-l07-titles-captions-subtitles-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l07-titles-captions-subtitles-q5",
@@ -1435,7 +1779,7 @@
           "lessonId": "ve-l08-basic-color-correction",
           "topicId": "t-video-editing",
           "learningObjective": "Separate correction from grading.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Which sentence separates color correction from color grading correctly?",
           "explanation": "Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style.",
@@ -1458,7 +1802,14 @@
               "text": "Correction happens after export, grading happens while filming"
             }
           ],
-          "correctAnswerId": "ve-l08-basic-color-correction-q3-a2"
+          "correctAnswerId": "ve-l08-basic-color-correction-q3-a2",
+          "scenario": "Which sentence separates color correction from color grading correctly? Take a moment and commit to the choice that best answers it — this is the Basic Color Correction lesson.",
+          "consequences": {
+            "ve-l08-basic-color-correction-q3-a0": "Choosing \"Grading fixes technical problems, while correction adds creative moods\" sends you the wrong way. Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style.",
+            "ve-l08-basic-color-correction-q3-a1": "Choosing \"They are identical steps with different names\" sends you the wrong way. Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style.",
+            "ve-l08-basic-color-correction-q3-a2": "Right on — Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style.",
+            "ve-l08-basic-color-correction-q3-a3": "Choosing \"Correction happens after export, grading happens while filming\" sends you the wrong way. Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style."
+          }
         },
         {
           "id": "ve-l08-basic-color-correction-q4",
@@ -1467,9 +1818,9 @@
           "lessonId": "ve-l08-basic-color-correction",
           "topicId": "t-video-editing",
           "learningObjective": "Recognize the risk of extreme adjustments.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A friend cranks every color slider to maximum, believing strong changes always improve footage. What usually happens instead?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "Small, neutral moves keep people looking like people. Extreme adjustments push skin tones off and make footage feel processed.",
           "xp": 10,
           "answers": [
@@ -1490,7 +1841,49 @@
               "text": "All clips match perfectly with no further work"
             }
           ],
-          "correctAnswerId": "ve-l08-basic-color-correction-q4-a0"
+          "correctAnswerId": "ve-l08-basic-color-correction-q4-a0",
+          "left": [
+            {
+              "id": "ve-l08-basic-color-correction-q4-l0",
+              "text": "What does basic color correction aim to do?"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-l1",
+              "text": "Your school event video mixes yellowish indoor clips with bluish outdoor clips. What is the…"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-l2",
+              "text": "Which sentence separates color correction from color grading correctly?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l08-basic-color-correction-q4-r2",
+              "text": "Correction is the neutral cleanup, while grading is the creative pass that pushes a mood"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-r1",
+              "text": "Adjust each clip so whites look white and the clips match"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-r0",
+              "text": "Make footage look natural with small, neutral fixes"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l08-basic-color-correction-q4-l0",
+              "rightId": "ve-l08-basic-color-correction-q4-r2"
+            },
+            {
+              "leftId": "ve-l08-basic-color-correction-q4-l1",
+              "rightId": "ve-l08-basic-color-correction-q4-r1"
+            },
+            {
+              "leftId": "ve-l08-basic-color-correction-q4-l2",
+              "rightId": "ve-l08-basic-color-correction-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l08-basic-color-correction-q5",
@@ -1610,7 +2003,7 @@
           "lessonId": "ve-l09-exporting-videos",
           "topicId": "t-video-editing",
           "learningObjective": "Define resolution and frame rate.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which sentence matches the export terms correctly?",
           "explanation": "Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider.",
@@ -1633,7 +2026,14 @@
               "text": "Resolution only matters for audio clarity"
             }
           ],
-          "correctAnswerId": "ve-l09-exporting-videos-q3-a1"
+          "correctAnswerId": "ve-l09-exporting-videos-q3-a1",
+          "scenario": "Which sentence matches the export terms correctly? Take a moment and commit to the choice that best answers it — this is the Exporting and Preparing Videos lesson.",
+          "consequences": {
+            "ve-l09-exporting-videos-q3-a0": "Choosing \"Frame rate counts pixels, while resolution counts seconds\" sends you the wrong way. Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider.",
+            "ve-l09-exporting-videos-q3-a1": "Right on — Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider.",
+            "ve-l09-exporting-videos-q3-a2": "Choosing \"Resolution and frame rate both measure file weight\" sends you the wrong way. Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider.",
+            "ve-l09-exporting-videos-q3-a3": "Choosing \"Resolution only matters for audio clarity\" sends you the wrong way. Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider."
+          }
         },
         {
           "id": "ve-l09-exporting-videos-q4",
@@ -1642,9 +2042,9 @@
           "lessonId": "ve-l09-exporting-videos",
           "topicId": "t-video-editing",
           "learningObjective": "Value keeping the project file.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "After exporting, a classmate deletes the whole project, then spots a typo in a caption. What lesson does that teach?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "An exported file is final, but the project stays editable. Keeping it turns a typo into a five-minute fix instead of a full rebuild.",
           "xp": 10,
           "answers": [
@@ -1665,7 +2065,49 @@
               "text": "Projects delete themselves automatically after one export"
             }
           ],
-          "correctAnswerId": "ve-l09-exporting-videos-q4-a0"
+          "correctAnswerId": "ve-l09-exporting-videos-q4-a0",
+          "left": [
+            {
+              "id": "ve-l09-exporting-videos-q4-l0",
+              "text": "What does exporting a video do?"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-l1",
+              "text": "You must send a product clip through chat groups where friends use limited mobile data. Which…"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-l2",
+              "text": "Which sentence matches the export terms correctly?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l09-exporting-videos-q4-r2",
+              "text": "Resolution is the number of pixels in the picture, while frame rate is how many pictures…"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-r1",
+              "text": "A sharp standard setting that keeps the file small enough to send comfortably"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-r0",
+              "text": "Turns the timeline into one finished file that can be shared"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l09-exporting-videos-q4-l0",
+              "rightId": "ve-l09-exporting-videos-q4-r2"
+            },
+            {
+              "leftId": "ve-l09-exporting-videos-q4-l1",
+              "rightId": "ve-l09-exporting-videos-q4-r1"
+            },
+            {
+              "leftId": "ve-l09-exporting-videos-q4-l2",
+              "rightId": "ve-l09-exporting-videos-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l09-exporting-videos-q5",
@@ -1827,7 +2269,7 @@
           "lessonId": "ve-l10-first-short-video",
           "topicId": "t-video-editing",
           "learningObjective": "Choose the first polish step for a loose cut.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Your rough cut is done but feels loose and drags. Which polish step fits first?",
           "explanation": "A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm.",
@@ -1850,7 +2292,14 @@
               "text": "Delete the captions so the video feels lighter"
             }
           ],
-          "correctAnswerId": "ve-l10-first-short-video-q3-a0"
+          "correctAnswerId": "ve-l10-first-short-video-q3-a0",
+          "scenario": "Your rough cut is done but feels loose and drags. Which polish step fits first? Take a moment and commit to the choice that best answers it — this is the Your First Short Video Project lesson.",
+          "consequences": {
+            "ve-l10-first-short-video-q3-a0": "Right on — A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm.",
+            "ve-l10-first-short-video-q3-a1": "Choosing \"Export immediately and post it while the mood is fresh\" sends you the wrong way. A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm.",
+            "ve-l10-first-short-video-q3-a2": "Choosing \"Add five spinning transitions to create energy\" sends you the wrong way. A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm.",
+            "ve-l10-first-short-video-q3-a3": "Choosing \"Delete the captions so the video feels lighter\" sends you the wrong way. A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm."
+          }
         },
         {
           "id": "ve-l10-first-short-video-q4",
@@ -1859,9 +2308,9 @@
           "lessonId": "ve-l10-first-short-video",
           "topicId": "t-video-editing",
           "learningObjective": "Weigh the risk of single takes.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "A classmate plans to film exactly one take of each listed shot to save time. What is the realistic risk?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "explanation": "One take leaves no margin for blinks, shaky seconds or a passing jeepney horn. A spare take is seconds of filming that save an entire reshoot.",
           "xp": 10,
           "answers": [
@@ -1882,7 +2331,49 @@
               "text": "If the take fails in a small way, there is nothing to fall back on"
             }
           ],
-          "correctAnswerId": "ve-l10-first-short-video-q4-a3"
+          "correctAnswerId": "ve-l10-first-short-video-q4-a3",
+          "left": [
+            {
+              "id": "ve-l10-first-short-video-q4-l0",
+              "text": "Which order matches the beginner editing loop?"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-l1",
+              "text": "You are shooting the food stall reel tomorrow. Why grab extra close-ups beyond your shot list?"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-l2",
+              "text": "Your rough cut is done but feels loose and drags. Which polish step fits first?"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l10-first-short-video-q4-r2",
+              "text": "Tighten the pacing by trimming slow moments and cutting to the music"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-r1",
+              "text": "Spare coverage gives you options when a shot does not cut well"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-r0",
+              "text": "Story sentence, shot list, organize, rough cut, polish, export"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l10-first-short-video-q4-l0",
+              "rightId": "ve-l10-first-short-video-q4-r2"
+            },
+            {
+              "leftId": "ve-l10-first-short-video-q4-l1",
+              "rightId": "ve-l10-first-short-video-q4-r1"
+            },
+            {
+              "leftId": "ve-l10-first-short-video-q4-l2",
+              "rightId": "ve-l10-first-short-video-q4-r0"
+            }
+          ]
         },
         {
           "id": "ve-l10-first-short-video-q5",

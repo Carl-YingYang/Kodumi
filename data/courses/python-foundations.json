@@ -4,6 +4,7 @@
   "language": "python",
   "description": "Learn Python from zero with short, friendly lessons. Read real code, trace how it runs, build it yourself, fix broken programs, and prove your skills with randomized module and course examinations.",
   "difficulty": "beginner",
+  "difficultyStars": 1,
   "available": true,
   "accent": "blue",
   "objectives": [
@@ -236,7 +237,7 @@
           "lessonId": "l01-what-is-python",
           "topicId": "t-syntax",
           "learningObjective": "Explain what a program is and recognize valid Python syntax.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Why do many beginners start with Python?",
           "answers": [
@@ -259,7 +260,14 @@
           ],
           "correctAnswerId": "l01-q3-a1",
           "explanation": "Python was designed to be readable, so new coders can focus on ideas instead of strange symbols. It runs on many kinds of computers, shows errors like every language, and you still write the code yourself.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Why do many beginners start with Python? Take a moment and commit to the choice that best answers it — this is the What is Python? lesson.",
+          "consequences": {
+            "l01-q3-a0": "Choosing \"It only runs on one special computer\" sends you the wrong way. Python was designed to be readable, so new coders can focus on ideas instead of strange symbols. It runs on many kinds of computers, shows errors like every language, and you still write the code…",
+            "l01-q3-a1": "Right on — Python was designed to be readable, so new coders can focus on ideas instead of strange symbols. It runs on many kinds of computers, shows errors like every language, and you still write the code yourself.",
+            "l01-q3-a2": "Choosing \"It never shows error messages\" sends you the wrong way. Python was designed to be readable, so new coders can focus on ideas instead of strange symbols. It runs on many kinds of computers, shows errors like every language, and you still write the code…",
+            "l01-q3-a3": "Choosing \"It writes whole programs for you\" sends you the wrong way. Python was designed to be readable, so new coders can focus on ideas instead of strange symbols. It runs on many kinds of computers, shows errors like every language, and you still write the code…"
+          }
         },
         {
           "id": "l01-q4",
@@ -268,9 +276,9 @@
           "lessonId": "l01-what-is-python",
           "topicId": "t-syntax",
           "learningObjective": "Explain what a program is and recognize valid Python syntax.",
-          "type": "correct_syntax",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Which of these is a valid tiny Python program?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "answers": [
             {
               "id": "l01-q4-a0",
@@ -291,7 +299,49 @@
           ],
           "correctAnswerId": "l01-q4-a1",
           "explanation": "print(\"Hi\") is the valid one: the function name print, round brackets, and text in quotes. The others are missing brackets or quotes, which Python rejects with a SyntaxError.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l01-q4-l0",
+              "text": "What is Python?"
+            },
+            {
+              "id": "l01-q4-l1",
+              "text": "What is a program?"
+            },
+            {
+              "id": "l01-q4-l2",
+              "text": "Why do many beginners start with Python?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l01-q4-r2",
+              "text": "Its code is short and easy to read"
+            },
+            {
+              "id": "l01-q4-r1",
+              "text": "A list of instructions the computer runs in order"
+            },
+            {
+              "id": "l01-q4-r0",
+              "text": "A popular programming language"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l01-q4-l0",
+              "rightId": "l01-q4-r2"
+            },
+            {
+              "leftId": "l01-q4-l1",
+              "rightId": "l01-q4-r1"
+            },
+            {
+              "leftId": "l01-q4-l2",
+              "rightId": "l01-q4-r0"
+            }
+          ]
         },
         {
           "id": "l01-q5",
@@ -596,7 +646,7 @@
           "lessonId": "l02-using-print",
           "topicId": "t-print",
           "learningObjective": "Use print() with text, numbers and several values.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does an empty print() do?",
           "answers": [
@@ -619,7 +669,14 @@
           ],
           "correctAnswerId": "l02-q3-a2",
           "explanation": "An empty print() prints an empty line, which moves the next output down one row. It still does something useful: it makes a new line.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What does an empty print() do? Take a moment and commit to the choice that best answers it — this is the Using print() lesson.",
+          "consequences": {
+            "l02-q3-a0": "Choosing \"Nothing at all\" sends you the wrong way. An empty print() prints an empty line, which moves the next output down one row. It still does something useful: it makes a new line.",
+            "l02-q3-a1": "Choosing \"Deletes everything on the screen\" sends you the wrong way. An empty print() prints an empty line, which moves the next output down one row. It still does something useful: it makes a new line.",
+            "l02-q3-a2": "Right on — An empty print() prints an empty line, which moves the next output down one row. It still does something useful: it makes a new line.",
+            "l02-q3-a3": "Choosing \"Prints the word empty\" sends you the wrong way. An empty print() prints an empty line, which moves the next output down one row. It still does something useful: it makes a new line."
+          }
         },
         {
           "id": "l02-q4",
@@ -628,9 +685,9 @@
           "lessonId": "l02-using-print",
           "topicId": "t-print",
           "learningObjective": "Use print() with text, numbers and several values.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the program prints Hello World on one line.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "print(\"Hello\", ___)",
           "answers": [
             {
@@ -652,7 +709,49 @@
           ],
           "correctAnswerId": "l02-q4-a1",
           "explanation": "World is text, so it needs quotes: print(\"Hello\", \"World\") prints Hello World. Without quotes Python looks for a variable named World, and the other choices would print extra marks or brackets.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l02-q4-l0",
+              "text": "Which line prints Hi on the screen?"
+            },
+            {
+              "id": "l02-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l02-q4-l2",
+              "text": "What does an empty print() do?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-q4-r2",
+              "text": "Prints a new line"
+            },
+            {
+              "id": "l02-q4-r1",
+              "text": "2 + 3 5"
+            },
+            {
+              "id": "l02-q4-r0",
+              "text": "print(\"Hi\")"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-q4-l0",
+              "rightId": "l02-q4-r2"
+            },
+            {
+              "leftId": "l02-q4-l1",
+              "rightId": "l02-q4-r1"
+            },
+            {
+              "leftId": "l02-q4-l2",
+              "rightId": "l02-q4-r0"
+            }
+          ]
         },
         {
           "id": "l02-q5",
@@ -956,7 +1055,7 @@
           "lessonId": "l03-comments",
           "topicId": "t-comments",
           "learningObjective": "Write and locate comments, and predict what Python ignores.",
-          "type": "find_error",
+          "type": "scenario_choice",
           "difficulty": 3,
           "prompt": "This program should print Hi, but it prints nothing at all. Which answer describes the bug?",
           "code": "# print(\"Hi\")",
@@ -980,7 +1079,14 @@
           ],
           "correctAnswerId": "l03-q3-a3",
           "explanation": "The # at the start turns the whole line into a comment, so Python never runs it. Delete the # and the line will print Hi. The brackets and quotes are actually fine.",
-          "xp": 15
+          "xp": 15,
+          "scenario": "This program should print Hi, but it prints nothing at all. Which answer describes the bug? Take a moment and commit to the choice that best answers it — this is the Comments lesson.",
+          "consequences": {
+            "l03-q3-a0": "Choosing \"print is missing round brackets\" sends you the wrong way. The # at the start turns the whole line into a comment, so Python never runs it. Delete the # and the line will print Hi. The brackets and quotes are actually fine.",
+            "l03-q3-a1": "Choosing \"The quotes are the wrong kind\" sends you the wrong way. The # at the start turns the whole line into a comment, so Python never runs it. Delete the # and the line will print Hi. The brackets and quotes are actually fine.",
+            "l03-q3-a2": "Choosing \"Hi is not allowed as printed text\" sends you the wrong way. The # at the start turns the whole line into a comment, so Python never runs it. Delete the # and the line will print Hi. The brackets and quotes are actually fine.",
+            "l03-q3-a3": "Right on — The # at the start turns the whole line into a comment, so Python never runs it. Delete the # and the line will print Hi. The brackets and quotes are actually fine."
+          }
         },
         {
           "id": "l03-q4",
@@ -989,9 +1095,9 @@
           "lessonId": "l03-comments",
           "topicId": "t-comments",
           "learningObjective": "Write and locate comments, and predict what Python ignores.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Where can a comment be placed?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "answers": [
             {
               "id": "l03-q4-a0",
@@ -1012,7 +1118,49 @@
           ],
           "correctAnswerId": "l03-q4-a1",
           "explanation": "A comment can fill a whole line or follow real code on the same line. In both cases Python ignores everything from # to the end of the line.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l03-q4-l0",
+              "text": "What does Python do with a line that starts with #?"
+            },
+            {
+              "id": "l03-q4-l1",
+              "text": "The program should print Start and End, but not Skip me. What goes in the blank?"
+            },
+            {
+              "id": "l03-q4-l2",
+              "text": "This program should print Hi, but it prints nothing at all. Which answer describes the bug?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-q4-r2",
+              "text": "The print line starts with #, so Python treats it as a comment"
+            },
+            {
+              "id": "l03-q4-r1",
+              "text": "#"
+            },
+            {
+              "id": "l03-q4-r0",
+              "text": "It ignores it completely"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-q4-l0",
+              "rightId": "l03-q4-r2"
+            },
+            {
+              "leftId": "l03-q4-l1",
+              "rightId": "l03-q4-r1"
+            },
+            {
+              "leftId": "l03-q4-l2",
+              "rightId": "l03-q4-r0"
+            }
+          ]
         },
         {
           "id": "l03-q5",
@@ -1273,7 +1421,7 @@
           "lessonId": "l04-variables",
           "topicId": "t-variables",
           "learningObjective": "Create variables with = and predict reassigned values.",
-          "type": "missing_code",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Fill in the blank so the program prints 15.",
           "code": "score = 10\nscore = score + ___\nprint(score)",
@@ -1297,7 +1445,14 @@
           ],
           "correctAnswerId": "l04-q3-a1",
           "explanation": "To add numbers, use the number 5 without quotes: score = score + 5 stores 15. \"5\" is text and cannot be added to a number, five is an unknown name, and adding 10 would print 20.",
-          "xp": 12
+          "xp": 12,
+          "scenario": "Fill in the blank so the program prints 15. Take a moment and commit to the choice that best answers it — this is the Variables lesson.",
+          "consequences": {
+            "l04-q3-a0": "Choosing \"\"5\"\" sends you the wrong way. To add numbers, use the number 5 without quotes: score = score + 5 stores 15. \"5\" is text and cannot be added to a number, five is an unknown name, and adding 10 would print 20.",
+            "l04-q3-a1": "Right on — To add numbers, use the number 5 without quotes: score = score + 5 stores 15. \"5\" is text and cannot be added to a number, five is an unknown name, and adding 10 would print 20.",
+            "l04-q3-a2": "Choosing \"five\" sends you the wrong way. To add numbers, use the number 5 without quotes: score = score + 5 stores 15. \"5\" is text and cannot be added to a number, five is an unknown name, and adding 10 would print 20.",
+            "l04-q3-a3": "Choosing \"10\" sends you the wrong way. To add numbers, use the number 5 without quotes: score = score + 5 stores 15. \"5\" is text and cannot be added to a number, five is an unknown name, and adding 10 would print 20."
+          }
         },
         {
           "id": "l04-q4",
@@ -1306,9 +1461,9 @@
           "lessonId": "l04-variables",
           "topicId": "t-variables",
           "learningObjective": "Create variables with = and predict reassigned values.",
-          "type": "correct_syntax",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which snippet makes a variable and then prints it?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "answers": [
             {
               "id": "l04-q4-a0",
@@ -1329,7 +1484,49 @@
           ],
           "correctAnswerId": "l04-q4-a0",
           "explanation": "The first snippet creates the variable with one equals sign and prints the name. The others have classic syntax errors: print age without brackets, a number on the left of the equals sign, and a quote that never closes.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l04-q4-l0",
+              "text": "Which line correctly stores the number 7 in a variable called points?"
+            },
+            {
+              "id": "l04-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l04-q4-l2",
+              "text": "Fill in the blank so the program prints 15."
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-q4-r2",
+              "text": "5"
+            },
+            {
+              "id": "l04-q4-r1",
+              "text": "1"
+            },
+            {
+              "id": "l04-q4-r0",
+              "text": "points = 7"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-q4-l0",
+              "rightId": "l04-q4-r2"
+            },
+            {
+              "leftId": "l04-q4-l1",
+              "rightId": "l04-q4-r1"
+            },
+            {
+              "leftId": "l04-q4-l2",
+              "rightId": "l04-q4-r0"
+            }
+          ]
         },
         {
           "id": "l04-q5",
@@ -1634,7 +1831,7 @@
           "lessonId": "l05-data-types",
           "topicId": "t-types",
           "learningObjective": "Distinguish int, float, str and bool values.",
-          "type": "missing_code",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Fill in the blank so the program prints <class 'int'>.",
           "code": "print(type(___))",
@@ -1658,7 +1855,14 @@
           ],
           "correctAnswerId": "l05-q3-a3",
           "explanation": "7 with no quotes and no decimal point is an int. \"7\" is a str, 7.0 is a float, and True is a bool.",
-          "xp": 12
+          "xp": 12,
+          "scenario": "Fill in the blank so the program prints <class 'int'>. Take a moment and commit to the choice that best answers it — this is the Basic Data Types lesson.",
+          "consequences": {
+            "l05-q3-a0": "Choosing \"\"7\"\" sends you the wrong way. 7 with no quotes and no decimal point is an int. \"7\" is a str, 7.0 is a float, and True is a bool.",
+            "l05-q3-a1": "Choosing \"7.0\" sends you the wrong way. 7 with no quotes and no decimal point is an int. \"7\" is a str, 7.0 is a float, and True is a bool.",
+            "l05-q3-a2": "Choosing \"True\" sends you the wrong way. 7 with no quotes and no decimal point is an int. \"7\" is a str, 7.0 is a float, and True is a bool.",
+            "l05-q3-a3": "Right on — 7 with no quotes and no decimal point is an int. \"7\" is a str, 7.0 is a float, and True is a bool."
+          }
         },
         {
           "id": "l05-q4",
@@ -1667,9 +1871,9 @@
           "lessonId": "l05-data-types",
           "topicId": "t-types",
           "learningObjective": "Distinguish int, float, str and bool values.",
-          "type": "find_error",
+          "type": "match_pairs",
           "difficulty": 3,
-          "prompt": "This program should print 8, but it crashes. Which answer describes the bug?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "age = \"4\"\nprint(age + 4)",
           "answers": [
             {
@@ -1691,7 +1895,49 @@
           ],
           "correctAnswerId": "l05-q4-a1",
           "explanation": "The quotes make \"4\" a string, so age + 4 tries to add text to a number and raises a TypeError. Remove the quotes so age holds the number 4.",
-          "xp": 15
+          "xp": 15,
+          "left": [
+            {
+              "id": "l05-q4-l0",
+              "text": "Which type is the value 3.5?"
+            },
+            {
+              "id": "l05-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l05-q4-l2",
+              "text": "Fill in the blank so the program prints <class 'int'>."
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-q4-r2",
+              "text": "7"
+            },
+            {
+              "id": "l05-q4-r1",
+              "text": "55"
+            },
+            {
+              "id": "l05-q4-r0",
+              "text": "float"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-q4-l0",
+              "rightId": "l05-q4-r2"
+            },
+            {
+              "leftId": "l05-q4-l1",
+              "rightId": "l05-q4-r1"
+            },
+            {
+              "leftId": "l05-q4-l2",
+              "rightId": "l05-q4-r0"
+            }
+          ]
         },
         {
           "id": "l05-q5",
@@ -2007,7 +2253,7 @@
           "lessonId": "l06-arithmetic",
           "topicId": "t-operators",
           "learningObjective": "Compute results with + - * / // % and **.",
-          "type": "correct_syntax",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which snippet prints 3, the whole-number part of 7 divided by 2?",
           "answers": [
@@ -2030,7 +2276,14 @@
           ],
           "correctAnswerId": "l06-q3-a2",
           "explanation": "print(7 // 2) has balanced brackets and uses // for floor division, so it prints 3. The others have a missing or extra bracket, and Python refuses to run them.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which snippet prints 3, the whole-number part of 7 divided by 2? Take a moment and commit to the choice that best answers it — this is the Arithmetic Operators lesson.",
+          "consequences": {
+            "l06-q3-a0": "Choosing \"print(7 // 2\" sends you the wrong way. print(7 // 2) has balanced brackets and uses // for floor division, so it prints 3. The others have a missing or extra bracket, and Python refuses to run them.",
+            "l06-q3-a1": "Choosing \"print((7 // 2)\" sends you the wrong way. print(7 // 2) has balanced brackets and uses // for floor division, so it prints 3. The others have a missing or extra bracket, and Python refuses to run them.",
+            "l06-q3-a2": "Right on — print(7 // 2) has balanced brackets and uses // for floor division, so it prints 3. The others have a missing or extra bracket, and Python refuses to run them.",
+            "l06-q3-a3": "Choosing \"print(7 // 2))\" sends you the wrong way. print(7 // 2) has balanced brackets and uses // for floor division, so it prints 3. The others have a missing or extra bracket, and Python refuses to run them."
+          }
         },
         {
           "id": "l06-q4",
@@ -2039,9 +2292,9 @@
           "lessonId": "l06-arithmetic",
           "topicId": "t-operators",
           "learningObjective": "Compute results with + - * / // % and **.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the program prints 3.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "print(7 ___ 2)",
           "answers": [
             {
@@ -2063,7 +2316,49 @@
           ],
           "correctAnswerId": "l06-q4-a3",
           "explanation": "// is floor division: 7 // 2 is 3 with the decimal part dropped. 7 / 2 is 3.5, 7 % 2 is the remainder 1, and 7 ** 2 is 49.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l06-q4-l0",
+              "text": "What is the result of 10 / 2 in Python 3?"
+            },
+            {
+              "id": "l06-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l06-q4-l2",
+              "text": "Which snippet prints 3, the whole-number part of 7 divided by 2?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-q4-r2",
+              "text": "print(7 // 2)"
+            },
+            {
+              "id": "l06-q4-r1",
+              "text": "14"
+            },
+            {
+              "id": "l06-q4-r0",
+              "text": "5.0"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-q4-l0",
+              "rightId": "l06-q4-r2"
+            },
+            {
+              "leftId": "l06-q4-l1",
+              "rightId": "l06-q4-r1"
+            },
+            {
+              "leftId": "l06-q4-l2",
+              "rightId": "l06-q4-r0"
+            }
+          ]
         },
         {
           "id": "l06-q5",
@@ -2366,7 +2661,7 @@
           "lessonId": "l07-comparisons",
           "topicId": "t-comparisons",
           "learningObjective": "Evaluate comparison expressions to True or False.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What is the difference between = and ==?",
           "answers": [
@@ -2389,7 +2684,14 @@
           ],
           "correctAnswerId": "l07-q3-a1",
           "explanation": "One equals sign assigns: score = 10 puts 10 in the variable score. Two equals signs compare: score == 10 asks whether score holds 10 and answers True or False.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What is the difference between = and ==? Take a moment and commit to the choice that best answers it — this is the Comparison Operators lesson.",
+          "consequences": {
+            "l07-q3-a0": "Choosing \"They are two ways to write the same thing\" sends you the wrong way. One equals sign assigns: score = 10 puts 10 in the variable score. Two equals signs compare: score == 10 asks whether score holds 10 and answers True or False.",
+            "l07-q3-a1": "Right on — One equals sign assigns: score = 10 puts 10 in the variable score. Two equals signs compare: score == 10 asks whether score holds 10 and answers True or False.",
+            "l07-q3-a2": "Choosing \"= compares values, == stores a value\" sends you the wrong way. One equals sign assigns: score = 10 puts 10 in the variable score. Two equals signs compare: score == 10 asks whether score holds 10 and answers True or False.",
+            "l07-q3-a3": "Choosing \"== works only on numbers\" sends you the wrong way. One equals sign assigns: score = 10 puts 10 in the variable score. Two equals signs compare: score == 10 asks whether score holds 10 and answers True or False."
+          }
         },
         {
           "id": "l07-q4",
@@ -2398,9 +2700,9 @@
           "lessonId": "l07-comparisons",
           "topicId": "t-comparisons",
           "learningObjective": "Evaluate comparison expressions to True or False.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the program prints True.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "age = 12\nprint(age ___ 12)",
           "answers": [
             {
@@ -2422,7 +2724,49 @@
           ],
           "correctAnswerId": "l07-q4-a3",
           "explanation": "age == 12 asks whether age equals 12, which is True here. < and != would print False, and a single = would try to store a value inside the call, which causes an error.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l07-q4-l0",
+              "text": "Which operator checks whether two values are equal?"
+            },
+            {
+              "id": "l07-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l07-q4-l2",
+              "text": "What is the difference between = and ==?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-q4-r2",
+              "text": "= stores a value, == compares two values"
+            },
+            {
+              "id": "l07-q4-r1",
+              "text": "True False"
+            },
+            {
+              "id": "l07-q4-r0",
+              "text": "=="
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-q4-l0",
+              "rightId": "l07-q4-r2"
+            },
+            {
+              "leftId": "l07-q4-l1",
+              "rightId": "l07-q4-r1"
+            },
+            {
+              "leftId": "l07-q4-l2",
+              "rightId": "l07-q4-r0"
+            }
+          ]
         },
         {
           "id": "l07-q5",
@@ -2722,7 +3066,7 @@
           "lessonId": "l08-if-else",
           "topicId": "t-conditions",
           "learningObjective": "Trace and construct if / else branches with correct indentation.",
-          "type": "missing_code",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Fill in the blank so Hot prints only when temp is above 30.",
           "code": "temp = 35\nif temp > 30:\n    ___\nprint(\"Done\")",
@@ -2746,7 +3090,14 @@
           ],
           "correctAnswerId": "l08-q3-a1",
           "explanation": "The indented line print(\"Hot\") belongs to the if block, so it runs only when the condition is True. A bare \"Hot\" does nothing, and print Hot is not valid Python 3.",
-          "xp": 12
+          "xp": 12,
+          "scenario": "Fill in the blank so Hot prints only when temp is above 30. Take a moment and commit to the choice that best answers it — this is the If and Else lesson.",
+          "consequences": {
+            "l08-q3-a0": "Choosing \"\"Hot\"\" sends you the wrong way. The indented line print(\"Hot\") belongs to the if block, so it runs only when the condition is True. A bare \"Hot\" does nothing, and print Hot is not valid Python 3.",
+            "l08-q3-a1": "Right on — The indented line print(\"Hot\") belongs to the if block, so it runs only when the condition is True. A bare \"Hot\" does nothing, and print Hot is not valid Python 3.",
+            "l08-q3-a2": "Choosing \"print Hot\" sends you the wrong way. The indented line print(\"Hot\") belongs to the if block, so it runs only when the condition is True. A bare \"Hot\" does nothing, and print Hot is not valid Python 3.",
+            "l08-q3-a3": "Choosing \"print \"Hot\"\" sends you the wrong way. The indented line print(\"Hot\") belongs to the if block, so it runs only when the condition is True. A bare \"Hot\" does nothing, and print Hot is not valid Python 3."
+          }
         },
         {
           "id": "l08-q4",
@@ -2755,9 +3106,9 @@
           "lessonId": "l08-if-else",
           "topicId": "t-conditions",
           "learningObjective": "Trace and construct if / else branches with correct indentation.",
-          "type": "find_error",
+          "type": "match_pairs",
           "difficulty": 3,
-          "prompt": "This program crashes before printing anything. Which answer describes the bug?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "x = 5\nif x > 3\n    print(\"big\")",
           "answers": [
             {
@@ -2779,7 +3130,49 @@
           ],
           "correctAnswerId": "l08-q4-a0",
           "explanation": "An if line must end with a colon, so line 2 raises a SyntaxError before anything runs. The indentation and the brackets on line 3 are actually fine.",
-          "xp": 15
+          "xp": 15,
+          "left": [
+            {
+              "id": "l08-q4-l0",
+              "text": "When does the else block run?"
+            },
+            {
+              "id": "l08-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l08-q4-l2",
+              "text": "Fill in the blank so Hot prints only when temp is above 30."
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-q4-r2",
+              "text": "print(\"Hot\")"
+            },
+            {
+              "id": "l08-q4-r1",
+              "text": "B"
+            },
+            {
+              "id": "l08-q4-r0",
+              "text": "When the if condition is False"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-q4-l0",
+              "rightId": "l08-q4-r2"
+            },
+            {
+              "leftId": "l08-q4-l1",
+              "rightId": "l08-q4-r1"
+            },
+            {
+              "leftId": "l08-q4-l2",
+              "rightId": "l08-q4-r0"
+            }
+          ]
         },
         {
           "id": "l08-q5",
@@ -3118,7 +3511,7 @@
           "lessonId": "l09-booleans",
           "topicId": "t-booleans",
           "learningObjective": "Combine boolean values with and, or and not.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What does not do to a boolean value?",
           "answers": [
@@ -3141,7 +3534,14 @@
           ],
           "correctAnswerId": "l09-q3-a2",
           "explanation": "not reverses a boolean: not True gives False and not False gives True. The original value itself is not changed or deleted.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What does not do to a boolean value? Take a moment and commit to the choice that best answers it — this is the Boolean Values lesson.",
+          "consequences": {
+            "l09-q3-a0": "Choosing \"It keeps the value the same\" sends you the wrong way. not reverses a boolean: not True gives False and not False gives True. The original value itself is not changed or deleted.",
+            "l09-q3-a1": "Choosing \"It turns the value into text\" sends you the wrong way. not reverses a boolean: not True gives False and not False gives True. The original value itself is not changed or deleted.",
+            "l09-q3-a2": "Right on — not reverses a boolean: not True gives False and not False gives True. The original value itself is not changed or deleted.",
+            "l09-q3-a3": "Choosing \"It deletes the value\" sends you the wrong way. not reverses a boolean: not True gives False and not False gives True. The original value itself is not changed or deleted."
+          }
         },
         {
           "id": "l09-q4",
@@ -3150,9 +3550,9 @@
           "lessonId": "l09-booleans",
           "topicId": "t-booleans",
           "learningObjective": "Combine boolean values with and, or and not.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the program prints True.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "raining = False\nsunny = True\nprint(raining ___ sunny)",
           "answers": [
             {
@@ -3174,7 +3574,49 @@
           ],
           "correctAnswerId": "l09-q4-a3",
           "explanation": "raining is False and sunny is True. or is True when at least one side is True, so it prints True. and would need both sides True, and == would give False because the two values differ.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l09-q4-l0",
+              "text": "When is age >= 10 and age < 20 True?"
+            },
+            {
+              "id": "l09-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l09-q4-l2",
+              "text": "What does not do to a boolean value?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l09-q4-r2",
+              "text": "It flips True to False and False to True"
+            },
+            {
+              "id": "l09-q4-r1",
+              "text": "True False True"
+            },
+            {
+              "id": "l09-q4-r0",
+              "text": "When age is at least 10 and below 20"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l09-q4-l0",
+              "rightId": "l09-q4-r2"
+            },
+            {
+              "leftId": "l09-q4-l1",
+              "rightId": "l09-q4-r1"
+            },
+            {
+              "leftId": "l09-q4-l2",
+              "rightId": "l09-q4-r0"
+            }
+          ]
         },
         {
           "id": "l09-q5",
@@ -3487,7 +3929,7 @@
           "lessonId": "l10-while-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace while loops and predict their full output.",
-          "type": "find_error",
+          "type": "scenario_choice",
           "difficulty": 3,
           "prompt": "This loop never stops. Which answer describes the bug?",
           "code": "count = 1\nwhile count < 4:\n    print(count)",
@@ -3511,7 +3953,14 @@
           ],
           "correctAnswerId": "l10-q3-a1",
           "explanation": "Because count never changes, count < 4 stays True forever and the loop runs without end. Adding count = count + 1 inside the loop fixes it. The colon is fine, and print works inside loops.",
-          "xp": 15
+          "xp": 15,
+          "scenario": "This loop never stops. Which answer describes the bug? Take a moment and commit to the choice that best answers it — this is the Basic While Loops lesson.",
+          "consequences": {
+            "l10-q3-a0": "Choosing \"The loop is missing a colon\" sends you the wrong way. Because count never changes, count < 4 stays True forever and the loop runs without end. Adding count = count + 1 inside the loop fixes it. The colon is fine, and print works inside loops.",
+            "l10-q3-a1": "Right on — Because count never changes, count < 4 stays True forever and the loop runs without end. Adding count = count + 1 inside the loop fixes it. The colon is fine, and print works inside loops.",
+            "l10-q3-a2": "Choosing \"print cannot be used inside a loop\" sends you the wrong way. Because count never changes, count < 4 stays True forever and the loop runs without end. Adding count = count + 1 inside the loop fixes it. The colon is fine, and print works inside loops.",
+            "l10-q3-a3": "Choosing \"The loop needs the word for instead of while\" sends you the wrong way. Because count never changes, count < 4 stays True forever and the loop runs without end. Adding count = count + 1 inside the loop fixes it. The colon is fine, and print works inside loops."
+          }
         },
         {
           "id": "l10-q4",
@@ -3520,9 +3969,9 @@
           "lessonId": "l10-while-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace while loops and predict their full output.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the loop prints the numbers 1 to 5.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "count = 1\nwhile count ___ 5:\n    print(count)\n    count = count + 1",
           "answers": [
             {
@@ -3544,7 +3993,49 @@
           ],
           "correctAnswerId": "l10-q4-a2",
           "explanation": "count <= 5 keeps the loop running while count is 1, 2, 3, 4 or 5. With < the loop would stop after 4, and with > or == the loop would not run at all.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l10-q4-l0",
+              "text": "How long does a while loop keep running?"
+            },
+            {
+              "id": "l10-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l10-q4-l2",
+              "text": "This loop never stops. Which answer describes the bug?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-q4-r2",
+              "text": "Nothing inside the loop changes count, so the condition stays True"
+            },
+            {
+              "id": "l10-q4-r1",
+              "text": "1 2"
+            },
+            {
+              "id": "l10-q4-r0",
+              "text": "As long as its condition is True"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-q4-l0",
+              "rightId": "l10-q4-r2"
+            },
+            {
+              "leftId": "l10-q4-l1",
+              "rightId": "l10-q4-r1"
+            },
+            {
+              "leftId": "l10-q4-l2",
+              "rightId": "l10-q4-r0"
+            }
+          ]
         },
         {
           "id": "l10-q5",
@@ -3894,7 +4385,7 @@
           "lessonId": "l11-for-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace for loops over range() and lists.",
-          "type": "missing_code",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Fill in the blank so the program prints Hi three times.",
           "code": "for i in ___:\n    print(\"Hi\")",
@@ -3918,7 +4409,14 @@
           ],
           "correctAnswerId": "l11-q3-a2",
           "explanation": "range(3) gives three values, so the block runs three times. range(2) runs twice, range(1, 2) runs once, and range(0) runs no times at all.",
-          "xp": 12
+          "xp": 12,
+          "scenario": "Fill in the blank so the program prints Hi three times. Take a moment and commit to the choice that best answers it — this is the For Loops lesson.",
+          "consequences": {
+            "l11-q3-a0": "Choosing \"range(2)\" sends you the wrong way. range(3) gives three values, so the block runs three times. range(2) runs twice, range(1, 2) runs once, and range(0) runs no times at all.",
+            "l11-q3-a1": "Choosing \"range(1, 2)\" sends you the wrong way. range(3) gives three values, so the block runs three times. range(2) runs twice, range(1, 2) runs once, and range(0) runs no times at all.",
+            "l11-q3-a2": "Right on — range(3) gives three values, so the block runs three times. range(2) runs twice, range(1, 2) runs once, and range(0) runs no times at all.",
+            "l11-q3-a3": "Choosing \"range(0)\" sends you the wrong way. range(3) gives three values, so the block runs three times. range(2) runs twice, range(1, 2) runs once, and range(0) runs no times at all."
+          }
         },
         {
           "id": "l11-q4",
@@ -3927,9 +4425,9 @@
           "lessonId": "l11-for-loops",
           "topicId": "t-loops",
           "learningObjective": "Trace for loops over range() and lists.",
-          "type": "correct_syntax",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which snippet prints the numbers 1, 2 and 3 in order?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "answers": [
             {
               "id": "l11-q4-a0",
@@ -3950,7 +4448,49 @@
           ],
           "correctAnswerId": "l11-q4-a0",
           "explanation": "The correct snippet ends the for line with a colon and indents the print line by 4 spaces, so it belongs to the loop. The others miss the colon, miss the indentation, or use the old print without brackets.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l11-q4-l0",
+              "text": "How many times does for i in range(4): run its block?"
+            },
+            {
+              "id": "l11-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l11-q4-l2",
+              "text": "Fill in the blank so the program prints Hi three times."
+            }
+          ],
+          "right": [
+            {
+              "id": "l11-q4-r2",
+              "text": "range(3)"
+            },
+            {
+              "id": "l11-q4-r1",
+              "text": "1 2 3"
+            },
+            {
+              "id": "l11-q4-r0",
+              "text": "4 times, with i = 0, 1, 2, 3"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l11-q4-l0",
+              "rightId": "l11-q4-r2"
+            },
+            {
+              "leftId": "l11-q4-l1",
+              "rightId": "l11-q4-r1"
+            },
+            {
+              "leftId": "l11-q4-l2",
+              "rightId": "l11-q4-r0"
+            }
+          ]
         },
         {
           "id": "l11-q5",
@@ -4271,7 +4811,7 @@
           "lessonId": "l12-lists",
           "topicId": "t-lists",
           "learningObjective": "Create lists, read items by index and grow them with append.",
-          "type": "missing_code",
+          "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "Fill in the blank so the program prints 3, the number of items.",
           "code": "nums = [2, 4, 6]\nprint(___)",
@@ -4295,7 +4835,14 @@
           ],
           "correctAnswerId": "l12-q3-a1",
           "explanation": "len(nums) returns the number of items in the list, here 3. In Python len is a function, so the list goes inside its round brackets; nums.len() is not valid Python.",
-          "xp": 12
+          "xp": 12,
+          "scenario": "Fill in the blank so the program prints 3, the number of items. Take a moment and commit to the choice that best answers it — this is the Lists lesson.",
+          "consequences": {
+            "l12-q3-a0": "Choosing \"nums.len()\" sends you the wrong way. len(nums) returns the number of items in the list, here 3. In Python len is a function, so the list goes inside its round brackets; nums.len() is not valid Python.",
+            "l12-q3-a1": "Right on — len(nums) returns the number of items in the list, here 3. In Python len is a function, so the list goes inside its round brackets; nums.len() is not valid Python.",
+            "l12-q3-a2": "Choosing \"size(nums)\" sends you the wrong way. len(nums) returns the number of items in the list, here 3. In Python len is a function, so the list goes inside its round brackets; nums.len() is not valid Python.",
+            "l12-q3-a3": "Choosing \"count(nums)\" sends you the wrong way. len(nums) returns the number of items in the list, here 3. In Python len is a function, so the list goes inside its round brackets; nums.len() is not valid Python."
+          }
         },
         {
           "id": "l12-q4",
@@ -4304,9 +4851,9 @@
           "lessonId": "l12-lists",
           "topicId": "t-lists",
           "learningObjective": "Create lists, read items by index and grow them with append.",
-          "type": "multiple_choice",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "What does nums.append(8) do to the list nums?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "answers": [
             {
               "id": "l12-q4-a0",
@@ -4327,7 +4874,49 @@
           ],
           "correctAnswerId": "l12-q4-a0",
           "explanation": "append() adds a new item at the end of the list. It does not replace, remove, or sort anything.",
-          "xp": 10
+          "xp": 10,
+          "left": [
+            {
+              "id": "l12-q4-l0",
+              "text": "How do you get the first item of colors = [\"red\", \"green\", \"blue\"]?"
+            },
+            {
+              "id": "l12-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l12-q4-l2",
+              "text": "Fill in the blank so the program prints 3, the number of items."
+            }
+          ],
+          "right": [
+            {
+              "id": "l12-q4-r2",
+              "text": "len(nums)"
+            },
+            {
+              "id": "l12-q4-r1",
+              "text": "30"
+            },
+            {
+              "id": "l12-q4-r0",
+              "text": "colors[0]"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l12-q4-l0",
+              "rightId": "l12-q4-r2"
+            },
+            {
+              "leftId": "l12-q4-l1",
+              "rightId": "l12-q4-r1"
+            },
+            {
+              "leftId": "l12-q4-l2",
+              "rightId": "l12-q4-r0"
+            }
+          ]
         },
         {
           "id": "l12-q5",
@@ -4635,7 +5224,7 @@
           "lessonId": "l13-functions",
           "topicId": "t-functions",
           "learningObjective": "Define functions with def, call them and follow return values.",
-          "type": "correct_syntax",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which snippet correctly defines a function that returns twice a number?",
           "answers": [
@@ -4658,7 +5247,14 @@
           ],
           "correctAnswerId": "l13-q3-a1",
           "explanation": "A definition needs the def keyword, a colon at the end of the first line, and an indented body. The other snippets miss one of those, so Python reports a syntax or indentation error.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which snippet correctly defines a function that returns twice a number? Take a moment and commit to the choice that best answers it — this is the Functions lesson.",
+          "consequences": {
+            "l13-q3-a0": "Choosing \"twice(n): return n * 2 print(twice(4))\" sends you the wrong way. A definition needs the def keyword, a colon at the end of the first line, and an indented body. The other snippets miss one of those, so Python reports a syntax or indentation error.",
+            "l13-q3-a1": "Right on — A definition needs the def keyword, a colon at the end of the first line, and an indented body. The other snippets miss one of those, so Python reports a syntax or indentation error.",
+            "l13-q3-a2": "Choosing \"def twice(n) return n * 2 print(twice(4))\" sends you the wrong way. A definition needs the def keyword, a colon at the end of the first line, and an indented body. The other snippets miss one of those, so Python reports a syntax or indentation error.",
+            "l13-q3-a3": "Choosing \"def twice(n): return n * 2 print(twice(4))\" sends you the wrong way. A definition needs the def keyword, a colon at the end of the first line, and an indented body. The other snippets miss one of those, so Python reports a syntax or indentation error."
+          }
         },
         {
           "id": "l13-q4",
@@ -4667,9 +5263,9 @@
           "lessonId": "l13-functions",
           "topicId": "t-functions",
           "learningObjective": "Define functions with def, call them and follow return values.",
-          "type": "predict_output",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "What does this program print?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "def add_two(a, b):\n    return a + b\n\nresult = add_two(3, 5)\nprint(result)",
           "answers": [
             {
@@ -4691,7 +5287,49 @@
           ],
           "correctAnswerId": "l13-q4-a3",
           "explanation": "The function returns 3 + 5, which is 8, and that value is stored in result and printed. return hands a value back; it does not print by itself.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l13-q4-l0",
+              "text": "Which keyword defines a new function?"
+            },
+            {
+              "id": "l13-q4-l1",
+              "text": "Fill in the blank so the message is actually printed."
+            },
+            {
+              "id": "l13-q4-l2",
+              "text": "Which snippet correctly defines a function that returns twice a number?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l13-q4-r2",
+              "text": "def twice(n): return n * 2 print(twice(4))"
+            },
+            {
+              "id": "l13-q4-r1",
+              "text": "cheer()"
+            },
+            {
+              "id": "l13-q4-r0",
+              "text": "def"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l13-q4-l0",
+              "rightId": "l13-q4-r2"
+            },
+            {
+              "leftId": "l13-q4-l1",
+              "rightId": "l13-q4-r1"
+            },
+            {
+              "leftId": "l13-q4-l2",
+              "rightId": "l13-q4-r0"
+            }
+          ]
         },
         {
           "id": "l13-q5",
@@ -5006,7 +5644,7 @@
           "lessonId": "l14-debugging",
           "topicId": "t-debugging",
           "learningObjective": "Match common Python errors to their causes and fix them.",
-          "type": "multiple_choice",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "What error does the line print(\"Hi\" + 2) cause?",
           "answers": [
@@ -5029,7 +5667,14 @@
           ],
           "correctAnswerId": "l14-q3-a2",
           "explanation": "Adding a str and an int does not fit together, so Python raises a TypeError. The quotes are fine, Hi is inside quotes so it needs no variable, and a plain line needs no indentation.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "What error does the line print(\"Hi\" + 2) cause? Take a moment and commit to the choice that best answers it — this is the Simple Debugging lesson.",
+          "consequences": {
+            "l14-q3-a0": "Choosing \"SyntaxError, because the quotes are wrong\" sends you the wrong way. Adding a str and an int does not fit together, so Python raises a TypeError. The quotes are fine, Hi is inside quotes so it needs no variable, and a plain line needs no indentation.",
+            "l14-q3-a1": "Choosing \"NameError, because Hi is not defined\" sends you the wrong way. Adding a str and an int does not fit together, so Python raises a TypeError. The quotes are fine, Hi is inside quotes so it needs no variable, and a plain line needs no indentation.",
+            "l14-q3-a2": "Right on — Adding a str and an int does not fit together, so Python raises a TypeError. The quotes are fine, Hi is inside quotes so it needs no variable, and a plain line needs no indentation.",
+            "l14-q3-a3": "Choosing \"IndentationError, because the line is not indented\" sends you the wrong way. Adding a str and an int does not fit together, so Python raises a TypeError. The quotes are fine, Hi is inside quotes so it needs no variable, and a plain line needs no indentation."
+          }
         },
         {
           "id": "l14-q4",
@@ -5038,9 +5683,9 @@
           "lessonId": "l14-debugging",
           "topicId": "t-debugging",
           "learningObjective": "Match common Python errors to their causes and fix them.",
-          "type": "find_error",
+          "type": "match_pairs",
           "difficulty": 3,
-          "prompt": "This program crashes with an IndentationError. Which answer describes the bug?",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "n = 4\nif n > 2:\nprint(n)",
           "answers": [
             {
@@ -5062,7 +5707,49 @@
           ],
           "correctAnswerId": "l14-q4-a2",
           "explanation": "After an if line that ends with a colon, the next line must be indented, usually by 4 spaces. Line 3 starts at the left edge, so Python raises an IndentationError.",
-          "xp": 15
+          "xp": 15,
+          "left": [
+            {
+              "id": "l14-q4-l0",
+              "text": "What does a NameError usually mean?"
+            },
+            {
+              "id": "l14-q4-l1",
+              "text": "This program should print 5 but prints 0. Which answer describes the bug?"
+            },
+            {
+              "id": "l14-q4-l2",
+              "text": "What error does the line print(\"Hi\" + 2) cause?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l14-q4-r2",
+              "text": "TypeError, because text and a number cannot be added"
+            },
+            {
+              "id": "l14-q4-r1",
+              "text": "Line 2 misspells total as totl, so a new variable is made"
+            },
+            {
+              "id": "l14-q4-r0",
+              "text": "A name is misspelled or was never created"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l14-q4-l0",
+              "rightId": "l14-q4-r2"
+            },
+            {
+              "leftId": "l14-q4-l1",
+              "rightId": "l14-q4-r1"
+            },
+            {
+              "leftId": "l14-q4-l2",
+              "rightId": "l14-q4-r0"
+            }
+          ]
         },
         {
           "id": "l14-q5",
@@ -5405,7 +6092,7 @@
           "lessonId": "l15-problem-solving",
           "topicId": "t-problem-solving",
           "learningObjective": "Combine loops, conditions and lists to solve small problems.",
-          "type": "correct_syntax",
+          "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "Which snippet prints how many numbers in the list are bigger than 5?",
           "answers": [
@@ -5428,7 +6115,14 @@
           ],
           "correctAnswerId": "l15-q3-a1",
           "explanation": "The correct snippet ends each block line with a colon and indents the counting line under the if, so it counts only items above 5 and prints 1. The others are missing colons or have wrong indentation, and Python refuses to run them.",
-          "xp": 10
+          "xp": 10,
+          "scenario": "Which snippet prints how many numbers in the list are bigger than 5? Take a moment and commit to the choice that best answers it — this is the Basic Problem-Solving lesson.",
+          "consequences": {
+            "l15-q3-a0": "Choosing \"nums = [2, 9, 4] count = 0 for n in nums: if n > 5 count = count + 1…\" sends you the wrong way. The correct snippet ends each block line with a colon and indents the counting line under the if, so it counts only items above 5 and prints 1. The others are missing colons or have wrong…",
+            "l15-q3-a1": "Right on — The correct snippet ends each block line with a colon and indents the counting line under the if, so it counts only items above 5 and prints 1. The others are missing colons or have wrong indentation, and Python refuses to run them.",
+            "l15-q3-a2": "Choosing \"nums = [2, 9, 4] count = 0 for n in nums if n > 5: count = count + 1…\" sends you the wrong way. The correct snippet ends each block line with a colon and indents the counting line under the if, so it counts only items above 5 and prints 1. The others are missing colons or have wrong…",
+            "l15-q3-a3": "Choosing \"nums = [2, 9, 4] count = 0 for n in nums: if n > 5: count = count + 1…\" sends you the wrong way. The correct snippet ends each block line with a colon and indents the counting line under the if, so it counts only items above 5 and prints 1. The others are missing colons or have wrong…"
+          }
         },
         {
           "id": "l15-q4",
@@ -5437,9 +6131,9 @@
           "lessonId": "l15-problem-solving",
           "topicId": "t-problem-solving",
           "learningObjective": "Combine loops, conditions and lists to solve small problems.",
-          "type": "missing_code",
+          "type": "match_pairs",
           "difficulty": 2,
-          "prompt": "Fill in the blank so the program adds up every number in the list.",
+          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
           "code": "nums = [1, 2, 3]\ntotal = 0\nfor n in nums:\n    total = total + ___\nprint(total)",
           "answers": [
             {
@@ -5461,7 +6155,49 @@
           ],
           "correctAnswerId": "l15-q4-a0",
           "explanation": "Inside the loop, n is the current item, so total = total + n adds each number to the running total and prints 6. Using 0 would never change the total, and adding the whole list nums would cause a TypeError.",
-          "xp": 12
+          "xp": 12,
+          "left": [
+            {
+              "id": "l15-q4-l0",
+              "text": "What are good first steps before writing code?"
+            },
+            {
+              "id": "l15-q4-l1",
+              "text": "What does this program print?"
+            },
+            {
+              "id": "l15-q4-l2",
+              "text": "Which snippet prints how many numbers in the list are bigger than 5?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l15-q4-r2",
+              "text": "nums = [2, 9, 4] count = 0 for n in nums: if n > 5: count = count + 1 print(count)"
+            },
+            {
+              "id": "l15-q4-r1",
+              "text": "12"
+            },
+            {
+              "id": "l15-q4-r0",
+              "text": "Understand the problem, then plan the steps"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l15-q4-l0",
+              "rightId": "l15-q4-r2"
+            },
+            {
+              "leftId": "l15-q4-l1",
+              "rightId": "l15-q4-r1"
+            },
+            {
+              "leftId": "l15-q4-l2",
+              "rightId": "l15-q4-r0"
+            }
+          ]
         },
         {
           "id": "l15-q5",
