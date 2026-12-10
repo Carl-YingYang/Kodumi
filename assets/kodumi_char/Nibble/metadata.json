@@ -1,0 +1,127 @@
+{
+  "group_id": "74305264-774e-4850-8bcb-f6914690855e",
+  "states": [
+    {
+      "character": {
+        "id": "7004b8d9-b25f-437f-b91d-9ed6425fe06b",
+        "name": "Idle",
+        "prompt": "\"Chibi baby mouse, tiny round light-gray body with a soft cream-colored belly and muzzle, oversized adorable head, two large round ears with soft pink inner ears, big glossy dark-brown eyes with tiny white sparkles, rosy pink cheek blush, tiny pink nose, two small front teeth peeking out from a cheerful smile, short little paws, thin curved tail shaped like a pixel cursor arrow with a pointed triangular tip, a tiny black semicolon symbol resting on its belly like a favorite snack, a few floating semicolon symbols and small square pixel crumbs around the body, energetic and playful expression, black outline, chunky pixel-art shapes, low top-down perspective\"",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "custom",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T05:51:31.721311+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "EATING_holding_a_tiny_black_semicolon-shaped_snack": {
+            "south": [
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_000.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_001.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_002.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_003.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_004.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_005.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_006.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_007.png",
+              "Idle/animations/EATING_holding_a_tiny_black_semicolon-shaped_snack/south/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ]
+          },
+          "SURPRISED_sitting_upright_with_wide_eyes_and_tiny": {
+            "south": [
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_000.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_001.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_002.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_003.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_004.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_005.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_006.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_007.png",
+              "Idle/animations/SURPRISED_sitting_upright_with_wide_eyes_and_tiny/south/frame_008.png"
+            ]
+          },
+          "SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo": {
+            "south": [
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_000.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_001.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_002.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_003.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_004.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_005.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_006.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_007.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo/south/frame_008.png"
+            ]
+          },
+          "SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e": {
+            "south": [
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_000.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_001.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_002.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_003.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_004.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_005.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_006.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_007.png",
+              "Idle/animations/SLEEPING_curled_up_into_a_tiny_ball_eyes_fully_clo-ce98ec2e/south/frame_008.png"
+            ]
+          },
+          "SAD_sitting_low_with_watery_eyes_ears_drooping_sid": {
+            "south": [
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_000.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_001.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_002.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_003.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_004.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_005.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_006.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_007.png",
+              "Idle/animations/SAD_sitting_low_with_watery_eyes_ears_drooping_sid/south/frame_008.png"
+            ]
+          },
+          "HAPPY_big_open_smile_showing_two_tiny_front_teeth": {
+            "south": [
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_000.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_001.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_002.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_003.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_004.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_005.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_006.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_007.png",
+              "Idle/animations/HAPPY_big_open_smile_showing_two_tiny_front_teeth/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T06:13:27.758357"
+}

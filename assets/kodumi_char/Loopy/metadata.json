@@ -1,0 +1,114 @@
+{
+  "group_id": "ece4fc44-7542-4ae1-bd1a-ab847af2e3c2",
+  "states": [
+    {
+      "character": {
+        "id": "bde8c282-8ce5-43b3-9816-ea3e2d56587a",
+        "name": "Idle",
+        "prompt": "Chibi baby snail, tiny rounded mint-green body, oversized adorable head, two long eye stalks with large glossy brown eyes and white sparkles, soft pink cheek blush, tiny smiling mouth, large caramel-brown spiral shell with a clear creamy beige spiral pattern, small flattened foot, a few floating square pixel particles and tiny 8-bit clock symbols, cute calm expression, black outline, chunky pixel-art shapes, low top-down perspective",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "template_id": "custom",
+        "directions": 8,
+        "view": "low top-down",
+        "created_at": "2026-12-10T05:37:26.566248+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "SURPRISED_body_slightly_lifted_wide_eyes_with_tiny": {
+            "south": [
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_000.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_001.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_002.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_003.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_004.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_005.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_006.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_007.png",
+              "Idle/animations/SURPRISED_body_slightly_lifted_wide_eyes_with_tiny/south/frame_008.png"
+            ]
+          },
+          "SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma": {
+            "south": [
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_000.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_001.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_002.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_003.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_004.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_005.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_006.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_007.png",
+              "Idle/animations/SAD_sitting_low_teary_eyes_drooping_eye_stalks_sma/south/frame_008.png"
+            ]
+          },
+          "SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl": {
+            "south": [
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_000.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_001.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_002.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_003.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_004.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_005.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_006.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_007.png",
+              "Idle/animations/SLEEPING_curled_up_beside_its_spiral_shell_eyes_cl/south/frame_008.png"
+            ]
+          },
+          "Idle": {
+            "south": [
+              "Idle/animations/Idle/south/frame_000.png",
+              "Idle/animations/Idle/south/frame_001.png",
+              "Idle/animations/Idle/south/frame_002.png",
+              "Idle/animations/Idle/south/frame_003.png",
+              "Idle/animations/Idle/south/frame_004.png",
+              "Idle/animations/Idle/south/frame_005.png",
+              "Idle/animations/Idle/south/frame_006.png",
+              "Idle/animations/Idle/south/frame_007.png"
+            ]
+          },
+          "EATING_leaning_forward_to_nibble_a_small_green_lea": {
+            "south": [
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_000.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_001.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_002.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_003.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_004.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_005.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_006.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_007.png",
+              "Idle/animations/EATING_leaning_forward_to_nibble_a_small_green_lea/south/frame_008.png"
+            ]
+          },
+          "HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st": {
+            "south": [
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_000.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_001.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_002.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_003.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_004.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_005.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_006.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_007.png",
+              "Idle/animations/HAPPY_big_open_smile_happy_eyes_rosy_cheeks_eye_st/south/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-10T06:13:29.585514"
+}
