@@ -81,7 +81,25 @@
       "title": "Why Budgeting Matters",
       "subtitle": "A budget is a plan, not a punishment.",
       "intro": {
-        "body": "A budget is a simple plan that decides where your money will go before you spend it. Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares. With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance. A budget is not a punishment that bans all enjoyment; it simply gives wants a fair, planned share. Many people also find budgets lower money stress. In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible."
+        "body": "A budget is a simple plan that decides where your money will go before you spend it. Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares. With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance. A budget is not a punishment that bans all enjoyment; it simply gives wants a fair, planned share. Many people also find budgets lower money stress. In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible.",
+        "cards": [
+          {
+            "text": "A budget is a simple plan that decides where your money will go before you spend it.",
+            "icon": "cash"
+          },
+          {
+            "text": "Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares.",
+            "icon": "map"
+          },
+          {
+            "text": "With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance.",
+            "icon": "wallet"
+          },
+          {
+            "text": "In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Explain how a budget helps before money is spent.",
@@ -305,7 +323,25 @@
       "title": "Tracking Your Expenses",
       "subtitle": "You cannot fix what you cannot see.",
       "intro": {
-        "body": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note. The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent. Many people discover small leaks, purchases so tiny they are forgotten. For example, ₱25 of sari-sari store snacks each school day feels invisible, yet five days of it is ₱125 a week, about ₱500 over a month. A good tracking habit has three parts: write it the same day, note the amount and what it was for, and total it up weekly. Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful."
+        "body": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note. The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent. Many people discover small leaks, purchases so tiny they are forgotten. For example, ₱25 of sari-sari store snacks each school day feels invisible, yet five days of it is ₱125 a week, about ₱500 over a month. A good tracking habit has three parts: write it the same day, note the amount and what it was for, and total it up weekly. Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful.",
+        "cards": [
+          {
+            "text": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note.",
+            "icon": "pulse"
+          },
+          {
+            "text": "The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Many people discover small leaks, purchases so tiny they are forgotten.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Record expenses the same day with amount and purpose.",
@@ -498,7 +534,7 @@
           "learningObjective": "Total a tracked week and find its biggest category.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Jasmine's week of tracking shows fares of ₱60 on four days, snacks of ₱30 on three days, and one ₱50 load purchase. What is her total, and which category is biggest?",
+          "prompt": "Jasmine's week: fares ₱60 on four days, snacks ₱30 on three days, one ₱50 load. What is her total, and which category is biggest?",
           "explanation": "Fares: ₱60 times 4 is ₱240; snacks: ₱30 times 3 is ₱90; plus ₱50 load equals ₱380. Fares, at ₱240, are the biggest share.",
           "xp": 15,
           "answers": [
@@ -529,7 +565,25 @@
       "title": "Creating a Simple Monthly Budget",
       "subtitle": "Money in, money out, balance check.",
       "intro": {
-        "body": "A simple monthly budget has four steps. First, list the money you expect for the month, such as a ₱2,000 allowance if you receive ₱500 weekly. Second, list expected expenses and sort them into needs first. Third, assign amounts, including savings as a line of its own. Fourth, check the balance: money out must not exceed money in. Here is a sample that balances. Needs: fares ₱600 and food ₱800. Load: ₱100. Savings: ₱300. Wants: ₱200. The total is ₱2,000, which exactly matches the allowance. If the assigned amounts exceeded ₱2,000, the fix is to trim wants first and savings last, because needs are commitments and savings protect the future. A monthly budget works best alongside weekly tracking."
+        "body": "A simple monthly budget has four steps. First, list the money you expect for the month, such as a ₱2,000 allowance if you receive ₱500 weekly. Second, list expected expenses and sort them into needs first. Third, assign amounts, including savings as a line of its own. Fourth, check the balance: money out must not exceed money in. Here is a sample that balances. Needs: fares ₱600 and food ₱800. Load: ₱100. Savings: ₱300. Wants: ₱200. The total is ₱2,000, which exactly matches the allowance. If the assigned amounts exceeded ₱2,000, the fix is to trim wants first and savings last, because needs are commitments and savings protect the future. A monthly budget works best alongside weekly tracking.",
+        "cards": [
+          {
+            "text": "A simple monthly budget has four steps.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Third, assign amounts, including savings as a line of its own.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Needs: fares ₱600 and food ₱800.",
+            "icon": "calculator"
+          },
+          {
+            "text": "A monthly budget works best alongside weekly tracking.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Build a monthly budget with the four steps.",
@@ -823,7 +877,25 @@
       "title": "Understanding Fixed and Variable Expenses",
       "subtitle": "Some costs stay fixed; others flex.",
       "intro": {
-        "body": "Fixed expenses cost the same amount every period, while variable expenses change with use. A mobile data plan with a set monthly price is fixed: it is ₱300 whether you use the data fully or barely touch it. Food, snacks and tricycle fares are usually variable: some weeks cost ₱150 and other weeks ₱250 depending on trips and cravings. The difference matters for budgeting. Fixed expenses are commitments, so they get planned amounts first, and taking one on means accepting the same bill repeatedly. Variable expenses are flexible, so they are where trimming usually happens when money is tight. Many budgets list fixed costs first to see what income remains for variable spending and savings."
+        "body": "Fixed expenses cost the same amount every period, while variable expenses change with use. A mobile data plan with a set monthly price is fixed: it is ₱300 whether you use the data fully or barely touch it. Food, snacks and tricycle fares are usually variable: some weeks cost ₱150 and other weeks ₱250 depending on trips and cravings. The difference matters for budgeting. Fixed expenses are commitments, so they get planned amounts first, and taking one on means accepting the same bill repeatedly. Variable expenses are flexible, so they are where trimming usually happens when money is tight. Many budgets list fixed costs first to see what income remains for variable spending and savings.",
+        "cards": [
+          {
+            "text": "Fixed expenses cost the same amount every period, while variable expenses change with use.",
+            "icon": "calculator"
+          },
+          {
+            "text": "A mobile data plan with a set monthly price is fixed: it is ₱300 whether you use the data fully or barely touch it.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "The difference matters for budgeting.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Many budgets list fixed costs first to see what income remains for variable spending and savings.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Classify expenses as fixed or variable.",
@@ -871,7 +943,7 @@
           "learningObjective": "Choose where to trim in a tight month.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Ana's monthly budget has a fixed ₱300 data plan and variable food costs that swing between ₱600 and ₱900. Money is tight this month. Where is the safer place to trim?",
+          "prompt": "Ana's budget has a fixed ₱300 data plan and food that swings ₱600-₱900. Money is tight. Where is the safer place to trim?",
           "explanation": "Fixed commitments are hard to change mid-month, while variable categories flex with behavior. Trimming variable spending is the standard move.",
           "xp": 12,
           "answers": [
@@ -1016,7 +1088,7 @@
           "learningObjective": "Compute income left after fixed costs.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Carla's monthly allowance is ₱2,000. Her fixed costs are a ₱300 data plan and a ₱200 share of home water service. After covering fixed costs, how much remains for variable spending and savings?",
+          "prompt": "Carla's allowance is ₱2,000. Fixed costs: ₱300 data plus ₱200 water share. How much remains for variable spending and savings?",
           "explanation": "Fixed costs total ₱300 plus ₱200, or ₱500, and ₱2,000 minus ₱500 leaves ₱1,500. Listing fixed costs first shows exactly what remains.",
           "xp": 15,
           "answers": [
@@ -1047,7 +1119,25 @@
       "title": "Setting Realistic Savings Goals",
       "subtitle": "Goals you can hit beat heroic ones.",
       "intro": {
-        "body": "A realistic savings goal fits both your income and your calendar. The test is simple arithmetic. Divide the target amount by the weeks until your deadline, then compare that weekly requirement with what you can truly set aside. Say you need ₱900 for a school project in six weeks. That requires ₱150 a week. If your allowance allows only ₱100 of weekly savings, the goal as written does not fit, and the honest fixes are to extend the deadline to nine weeks or trim the target. Goals fail more often from arithmetic than from laziness: a plan demanding more than the income supplies breaks by week two. Realistic does not mean easy; it means survivable."
+        "body": "A realistic savings goal fits both your income and your calendar. The test is simple arithmetic. Divide the target amount by the weeks until your deadline, then compare that weekly requirement with what you can truly set aside. Say you need ₱900 for a school project in six weeks. That requires ₱150 a week. If your allowance allows only ₱100 of weekly savings, the goal as written does not fit, and the honest fixes are to extend the deadline to nine weeks or trim the target. Goals fail more often from arithmetic than from laziness: a plan demanding more than the income supplies breaks by week two. Realistic does not mean easy; it means survivable.",
+        "cards": [
+          {
+            "text": "A realistic savings goal fits both your income and your calendar.",
+            "icon": "wallet"
+          },
+          {
+            "text": "The test is simple arithmetic.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "Say you need ₱900 for a school project in six weeks.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Realistic does not mean easy; it means survivable.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Compute the weekly amount a goal requires.",
@@ -1271,7 +1361,25 @@
       "title": "Paying Yourself First",
       "subtitle": "Save before spending, not after.",
       "intro": {
-        "body": "Paying yourself first means moving your savings out of incoming money immediately, before spending on anything else. When a ₱500 allowance arrives, you set aside your planned savings amount first, then live on the rest. The alternative, saving whatever is left at week's end, usually saves little, because spending quietly absorbs everything. This habit turns saving from a leftover into a commitment with the same rank as fare and food. Keep the money anywhere apart from daily cash, like a labeled envelope or a separate e-wallet sub-account. Many people find the first weeks feel tight, then normal, because spending adjusts to what remains. First priority, not last hope: that is the whole idea."
+        "body": "Paying yourself first means moving your savings out of incoming money immediately, before spending on anything else. When a ₱500 allowance arrives, you set aside your planned savings amount first, then live on the rest. The alternative, saving whatever is left at week's end, usually saves little, because spending quietly absorbs everything. This habit turns saving from a leftover into a commitment with the same rank as fare and food. Keep the money anywhere apart from daily cash, like a labeled envelope or a separate e-wallet sub-account. Many people find the first weeks feel tight, then normal, because spending adjusts to what remains. First priority, not last hope: that is the whole idea.",
+        "cards": [
+          {
+            "text": "Paying yourself first means moving your savings out of incoming money immediately, before spending on anything else.",
+            "icon": "cash"
+          },
+          {
+            "text": "When a ₱500 allowance arrives, you set aside your planned savings amount first, then live on the rest.",
+            "icon": "wallet"
+          },
+          {
+            "text": "This habit turns saving from a leftover into a commitment with the same rank as fare and food.",
+            "icon": "wallet"
+          },
+          {
+            "text": "First priority, not last hope: that is the whole idea.",
+            "icon": "bulb"
+          }
+        ]
       },
       "objectives": [
         "Explain pay-yourself-first and why leftovers rarely save.",
@@ -1495,7 +1603,25 @@
       "title": "Building an Emergency Savings Fund",
       "subtitle": "A cushion for days you did not plan.",
       "intro": {
-        "body": "An emergency savings fund is money reserved for genuine surprises: sudden medicine, an urgent school requirement, or helping when a family crisis hits. Unlike goal savings, which has a known purpose and date, this fund waits for events you cannot schedule. Building it fits any budget as a small line: for example, ₱50 a week becomes about ₱200 a month, as a sample only. Keep it separate, like a dedicated envelope, to resist borrowing it for wants. Deciding in advance what counts as an emergency prevents spending it on sales. After using it, rebuild it with the same weekly line before adding treats. A cushion does not remove surprises; it removes panic."
+        "body": "An emergency savings fund is money reserved for genuine surprises: sudden medicine, an urgent school requirement, or helping when a family crisis hits. Unlike goal savings, which has a known purpose and date, this fund waits for events you cannot schedule. Building it fits any budget as a small line: for example, ₱50 a week becomes about ₱200 a month, as a sample only. Keep it separate, like a dedicated envelope, to resist borrowing it for wants. Deciding in advance what counts as an emergency prevents spending it on sales. After using it, rebuild it with the same weekly line before adding treats. A cushion does not remove surprises; it removes panic.",
+        "cards": [
+          {
+            "text": "An emergency savings fund is money reserved for genuine surprises: sudden medicine, an urgent school requirement, or helping when a family crisis hits.",
+            "icon": "cash"
+          },
+          {
+            "text": "Unlike goal savings, which has a known purpose and date, this fund waits for events you cannot schedule.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Keep it separate, like a dedicated envelope, to resist borrowing it for wants.",
+            "icon": "cash"
+          },
+          {
+            "text": "A cushion does not remove surprises; it removes panic.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Tell emergency savings apart from goal savings.",
@@ -1732,7 +1858,7 @@
             },
             {
               "id": "bs-l07-emergency-savings-fund-i1-a1",
-              "text": "Withdraw ₱450 for the medicine and the school requirement, leave ₱350 untouched, and restart the ₱50 weekly line to rebuild"
+              "text": "Withdraw ₱450, leave ₱350 untouched, restart the ₱50 weekly rebuild"
             },
             {
               "id": "bs-l07-emergency-savings-fund-i1-a2",
@@ -1754,7 +1880,25 @@
       "title": "Reviewing and Adjusting Your Budget",
       "subtitle": "A budget is a living tool.",
       "intro": {
-        "body": "A budget works like a tool you sharpen, not a poster you frame. Reviewing means comparing planned amounts with tracked actuals, category by category, once a week or once a month. Suppose you planned ₱200 for snacks but tracking shows ₱280. The plan was not wrong forever; it was wrong by ₱80 for that period. Adjusting follows a simple order: if a category runs over regularly, either raise its budget and take the extra from a lower-priority category, or set a firmer cap and stick to it. Needs usually stay protected, while wants flex. A five-minute weekly review over tracking notes catches problems early. Budgets that never get reviewed stop matching reality and get ignored. Adjusting is maintenance, not failure."
+        "body": "A budget works like a tool you sharpen, not a poster you frame. Reviewing means comparing planned amounts with tracked actuals, category by category, once a week or once a month. Suppose you planned ₱200 for snacks but tracking shows ₱280. The plan was not wrong forever; it was wrong by ₱80 for that period. Adjusting follows a simple order: if a category runs over regularly, either raise its budget and take the extra from a lower-priority category, or set a firmer cap and stick to it. Needs usually stay protected, while wants flex. A five-minute weekly review over tracking notes catches problems early. Budgets that never get reviewed stop matching reality and get ignored. Adjusting is maintenance, not failure.",
+        "cards": [
+          {
+            "text": "A budget works like a tool you sharpen, not a poster you frame.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Reviewing means comparing planned amounts with tracked actuals, category by category, once a week or once a month.",
+            "icon": "calendar"
+          },
+          {
+            "text": "The plan was not wrong forever; it was wrong by ₱80 for that period.",
+            "icon": "map"
+          },
+          {
+            "text": "Adjusting is maintenance, not failure.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Compare planned and actual spending by category.",
@@ -1808,7 +1952,7 @@
           "answers": [
             {
               "id": "bs-l08-reviewing-your-budget-q2-a0",
-              "text": "Off by ₱80; raise the snack line using money from a lower-priority category, or hold a firmer cap"
+              "text": "Off by ₱80; raise the snack line from a lower-priority category"
             },
             {
               "id": "bs-l08-reviewing-your-budget-q2-a1",
