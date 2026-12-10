@@ -83,7 +83,25 @@
       "title": "What Is Personal Finance?",
       "subtitle": "Your money, your decisions, your plan.",
       "intro": {
-        "body": "Personal finance is how you manage your own money: what comes in, what goes out, what you keep, and how you protect it. It covers everyday choices like jeepney fare and cellphone load, bigger plans like saving for a laptop, and safety habits like avoiding scams. The skill matters early because habits form with small amounts first. Take a student with a ₱500 weekly allowance. If she plans how much goes to fare, food and savings before the week starts, she controls her money. If she spends without a plan, the money controls her. In general, personal finance means making those choices on purpose instead of by accident."
+        "body": "Personal finance is how you manage your own money: what comes in, what goes out, what you keep, and how you protect it. It covers everyday choices like jeepney fare and cellphone load, bigger plans like saving for a laptop, and safety habits like avoiding scams. The skill matters early because habits form with small amounts first. Take a student with a ₱500 weekly allowance. If she plans how much goes to fare, food and savings before the week starts, she controls her money. If she spends without a plan, the money controls her. In general, personal finance means making those choices on purpose instead of by accident.",
+        "cards": [
+          {
+            "text": "Personal finance is how you manage your own money: what comes in, what goes out, what you keep, and how you protect it.",
+            "icon": "cash"
+          },
+          {
+            "text": "It covers everyday choices like jeepney fare and cellphone load, bigger plans like saving for a laptop, and safety habits like avoiding scams.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Take a student with a ₱500 weekly allowance.",
+            "icon": "calendar"
+          },
+          {
+            "text": "In general, personal finance means making those choices on purpose instead of by accident.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Explain what personal finance covers.",
@@ -307,7 +325,25 @@
       "title": "Setting Financial Goals",
       "subtitle": "A goal with a number beats a wish.",
       "intro": {
-        "body": "A financial goal is a money target you can actually check. A useful goal names three things: what you are saving for, how much, and by when. Compare I will save money with I will save ₱600 in eight weeks for a school project. The second version can be measured: about ₱75 a week, easy to confirm done or not done. Goals also come in time sizes. Short-term goals finish in weeks or a few months, like saving for a gift. Long-term goals take a year or more, like saving toward a laptop. Many people find that writing the goal down and checking progress weekly keeps it alive instead of forgotten."
+        "body": "A financial goal is a money target you can actually check. A useful goal names three things: what you are saving for, how much, and by when. Compare I will save money with I will save ₱600 in eight weeks for a school project. The second version can be measured: about ₱75 a week, easy to confirm done or not done. Goals also come in time sizes. Short-term goals finish in weeks or a few months, like saving for a gift. Long-term goals take a year or more, like saving toward a laptop. Many people find that writing the goal down and checking progress weekly keeps it alive instead of forgotten.",
+        "cards": [
+          {
+            "text": "A financial goal is a money target you can actually check.",
+            "icon": "cash"
+          },
+          {
+            "text": "A useful goal names three things: what you are saving for, how much, and by when.",
+            "icon": "wallet"
+          },
+          {
+            "text": "The second version can be measured: about ₱75 a week, easy to confirm done or not done.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Many people find that writing the goal down and checking progress weekly keeps it alive instead of forgotten.",
+            "icon": "calendar"
+          }
+        ]
       },
       "objectives": [
         "Turn a money wish into a measurable goal.",
@@ -531,7 +567,25 @@
       "title": "Understanding Different Sources of Income",
       "subtitle": "Know where your money actually comes from.",
       "intro": {
-        "body": "Income is any money that comes in. For students and young adults the sources are often mixed. An allowance from family is regular income because it arrives on a schedule. Part-time work, like weekend tutoring or helping at a store, is earned income from effort. Selling snacks or pre-owned items is income from a small side activity, and birthday gifts are occasional income that cannot be counted on. Knowing your sources matters because regular income is the part you can plan around. If ₱500 arrives every week, you can budget with it. A ₱200 gift might arrive this month and not the next, so careful planners treat occasional money as a bonus, not a promise."
+        "body": "Income is any money that comes in. For students and young adults the sources are often mixed. An allowance from family is regular income because it arrives on a schedule. Part-time work, like weekend tutoring or helping at a store, is earned income from effort. Selling snacks or pre-owned items is income from a small side activity, and birthday gifts are occasional income that cannot be counted on. Knowing your sources matters because regular income is the part you can plan around. If ₱500 arrives every week, you can budget with it. A ₱200 gift might arrive this month and not the next, so careful planners treat occasional money as a bonus, not a promise.",
+        "cards": [
+          {
+            "text": "Income is any money that comes in.",
+            "icon": "cash"
+          },
+          {
+            "text": "For students and young adults the sources are often mixed.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Part-time work, like weekend tutoring or helping at a store, is earned income from effort.",
+            "icon": "wallet"
+          },
+          {
+            "text": "A ₱200 gift might arrive this month and not the next, so careful planners treat occasional money as a bonus, not a promise.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Identify common sources of income for students.",
@@ -755,7 +809,25 @@
       "title": "Needs, Wants, and Expenses",
       "subtitle": "Needs keep you going. Wants make it fun.",
       "intro": {
-        "body": "A need is something required for your health, safety or schooling. A want is something nice that is not required. Neither is bad; they just play different roles. If your weekly allowance is ₱500, jeepney fare and simple meals are clearly needs, while milk tea and game skins are wants. Some items sit in between: mobile data for schoolwork leans toward a need, while extra data for videos leans toward a want. An expense is any money that leaves your pocket, whether for needs or wants. Tracking expenses for one week often surprises people, because small wants like ₱25 snacks add up quickly. Knowing your mix helps you decide what to trim when money is tight."
+        "body": "A need is something required for your health, safety or schooling. A want is something nice that is not required. Neither is bad; they just play different roles. If your weekly allowance is ₱500, jeepney fare and simple meals are clearly needs, while milk tea and game skins are wants. Some items sit in between: mobile data for schoolwork leans toward a need, while extra data for videos leans toward a want. An expense is any money that leaves your pocket, whether for needs or wants. Tracking expenses for one week often surprises people, because small wants like ₱25 snacks add up quickly. Knowing your mix helps you decide what to trim when money is tight.",
+        "cards": [
+          {
+            "text": "A need is something required for your health, safety or schooling.",
+            "icon": "wallet"
+          },
+          {
+            "text": "A want is something nice that is not required.",
+            "icon": "wallet"
+          },
+          {
+            "text": "If your weekly allowance is ₱500, jeepney fare and simple meals are clearly needs, while milk tea and game skins are wants.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Knowing your mix helps you decide what to trim when money is tight.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Tell needs and wants apart in real spending.",
@@ -948,7 +1020,7 @@
           "learningObjective": "Compute the wants share of an allowance.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Lito's ₱500 weekly allowance covers ₱200 for fare and food needs and ₱150 for load used on schoolwork. He spends the rest on milk tea and game skins. About how much goes to wants?",
+          "prompt": "Lito's ₱500 allowance covers ₱200 fare and food plus ₱150 load for schoolwork. The rest goes to milk tea and game skins. About how much goes to wants?",
           "explanation": "Needs total ₱200 plus ₱150, which is ₱350, and ₱500 minus ₱350 leaves ₱150 for wants. That is the flexible part he could trim in a tight week.",
           "xp": 15,
           "answers": [
@@ -988,11 +1060,11 @@
           "answers": [
             {
               "id": "pf-l04-needs-wants-expenses-i1-a0",
-              "text": "Buy the ₱180 promo with the most data so schoolwork and shows are both covered with room to spare"
+              "text": "The ₱180 promo covers schoolwork and shows with room to spare"
             },
             {
               "id": "pf-l04-needs-wants-expenses-i1-a1",
-              "text": "Buy the ₱99 study load for tonight’s group meeting, then decide about the show from what is truly left"
+              "text": "Buy the ₱99 study load now; decide the show from what is left"
             },
             {
               "id": "pf-l04-needs-wants-expenses-i1-a2",
@@ -1014,7 +1086,25 @@
       "title": "Understanding Your Net Worth",
       "subtitle": "What you have minus what you owe.",
       "intro": {
-        "body": "Net worth is a simple snapshot: everything you own minus everything you owe. What you own includes cash in your pocket, money saved in a jar or a mobile e-wallet, and items that still have value. What you owe includes borrowed money you still need to return, like a ₱100 loan from a classmate. Suppose you have ₱350 saved and owe ₱100. Your net worth is ₱350 minus ₱100, which is ₱250. The number can be negative, and that is not shameful; it is information. A negative net worth tells you that paying back what you owe deserves attention first. Checking net worth once a month helps you see whether your money picture is slowly improving."
+        "body": "Net worth is a simple snapshot: everything you own minus everything you owe. What you own includes cash in your pocket, money saved in a jar or a mobile e-wallet, and items that still have value. What you owe includes borrowed money you still need to return, like a ₱100 loan from a classmate. Suppose you have ₱350 saved and owe ₱100. Your net worth is ₱350 minus ₱100, which is ₱250. The number can be negative, and that is not shameful; it is information. A negative net worth tells you that paying back what you owe deserves attention first. Checking net worth once a month helps you see whether your money picture is slowly improving.",
+        "cards": [
+          {
+            "text": "Net worth is a simple snapshot: everything you own minus everything you owe.",
+            "icon": "wallet"
+          },
+          {
+            "text": "What you own includes cash in your pocket, money saved in a jar or a mobile e-wallet, and items that still have value.",
+            "icon": "cash"
+          },
+          {
+            "text": "Suppose you have ₱350 saved and owe ₱100.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Checking net worth once a month helps you see whether your money picture is slowly improving.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Compute a simple net worth from what you own and owe.",
@@ -1238,7 +1328,25 @@
       "title": "Developing Responsible Financial Habits",
       "subtitle": "Small routines beat big willpower.",
       "intro": {
-        "body": "Responsible money habits are routines you repeat without forcing yourself every time. Common ones include writing down what you spend, keeping some money unspent each week, paying back borrowed amounts promptly, and reviewing your money every weekend. Many people find that tiny routines stick better than dramatic ones. Writing each expense in a notebook at night takes about a minute, but it builds awareness that a once-a-year resolution never does. Automatic routines also survive stressful weeks better than memory does. A good starting set is simple: record spending daily, keep a savings habit no matter how small, and give every borrowed peso a return date. In general, consistency matters more than the size of the amounts."
+        "body": "Responsible money habits are routines you repeat without forcing yourself every time. Common ones include writing down what you spend, keeping some money unspent each week, paying back borrowed amounts promptly, and reviewing your money every weekend. Many people find that tiny routines stick better than dramatic ones. Writing each expense in a notebook at night takes about a minute, but it builds awareness that a once-a-year resolution never does. Automatic routines also survive stressful weeks better than memory does. A good starting set is simple: record spending daily, keep a savings habit no matter how small, and give every borrowed peso a return date. In general, consistency matters more than the size of the amounts.",
+        "cards": [
+          {
+            "text": "Responsible money habits are routines you repeat without forcing yourself every time.",
+            "icon": "cash"
+          },
+          {
+            "text": "Common ones include writing down what you spend, keeping some money unspent each week, paying back borrowed amounts promptly, and reviewing your money every weekend.",
+            "icon": "cash"
+          },
+          {
+            "text": "Writing each expense in a notebook at night takes about a minute, but it builds awareness that a once-a-year resolution never does.",
+            "icon": "wallet"
+          },
+          {
+            "text": "In general, consistency matters more than the size of the amounts.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "List habits that keep money decisions responsible.",
@@ -1431,7 +1539,7 @@
           "learningObjective": "Compute what a steady routine saves over weeks.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Enzo saves ₱20 every school day, five days a week, as a fixed routine. After four weeks, how much has the routine set aside, and what does it show?",
+          "prompt": "Enzo saves ₱20 every school day, five days a week. After four weeks, how much has the routine set aside, and what does it show?",
           "explanation": "₱20 a day times 5 school days is ₱100 a week, and four weeks makes ₱400. Steady routines turn small amounts into real totals.",
           "xp": 15,
           "answers": [
@@ -1462,7 +1570,25 @@
       "title": "Creating Your First Money Plan",
       "subtitle": "Give every peso a job first.",
       "intro": {
-        "body": "A money plan is a decision, made in advance, about where your money will go. A first plan needs only three steps. First, write the money you expect to receive, like a ₱500 weekly allowance. Second, list your expected expenses and group them: savings, needs like fare and food, and wants like snacks. Third, give each group an amount and check that the totals match your money in. For example, save ₱50, needs ₱350, load ₱50, wants ₱50: together exactly ₱500. If the amounts exceed what comes in, trim a want first, not the savings. Review the plan each weekend and adjust. Early plans are never perfect; adjusting them is part of planning."
+        "body": "A money plan is a decision, made in advance, about where your money will go. A first plan needs only three steps. First, write the money you expect to receive, like a ₱500 weekly allowance. Second, list your expected expenses and group them: savings, needs like fare and food, and wants like snacks. Third, give each group an amount and check that the totals match your money in. For example, save ₱50, needs ₱350, load ₱50, wants ₱50: together exactly ₱500. If the amounts exceed what comes in, trim a want first, not the savings. Review the plan each weekend and adjust. Early plans are never perfect; adjusting them is part of planning.",
+        "cards": [
+          {
+            "text": "A money plan is a decision, made in advance, about where your money will go.",
+            "icon": "cash"
+          },
+          {
+            "text": "First, write the money you expect to receive, like a ₱500 weekly allowance.",
+            "icon": "cash"
+          },
+          {
+            "text": "Third, give each group an amount and check that the totals match your money in.",
+            "icon": "cash"
+          },
+          {
+            "text": "Early plans are never perfect; adjusting them is part of planning.",
+            "icon": "map"
+          }
+        ]
       },
       "objectives": [
         "Build a simple weekly money plan that balances.",
@@ -1746,7 +1872,25 @@
       "title": "Understanding Emergency Funds",
       "subtitle": "Money set aside for real surprises.",
       "intro": {
-        "body": "An emergency fund is money you set aside for genuine surprises: sudden medicine, a family crisis that needs support, or an urgent school requirement. It is not for sales, new game releases, or birthdays you already know about; those are planned expenses, not emergencies. Keeping the fund slightly separate, like a dedicated envelope or a separate e-wallet account, makes it harder to spend by accident. Starting small, for example ₱100 or ₱200 from a weekly allowance, works because the habit matters more than the amount at first. A real emergency is usually urgent, important and unexpected all at once. If you spend the fund, the general practice is to rebuild it slowly, week by week, before treating yourself again."
+        "body": "An emergency fund is money you set aside for genuine surprises: sudden medicine, a family crisis that needs support, or an urgent school requirement. It is not for sales, new game releases, or birthdays you already know about; those are planned expenses, not emergencies. Keeping the fund slightly separate, like a dedicated envelope or a separate e-wallet account, makes it harder to spend by accident. Starting small, for example ₱100 or ₱200 from a weekly allowance, works because the habit matters more than the amount at first. A real emergency is usually urgent, important and unexpected all at once. If you spend the fund, the general practice is to rebuild it slowly, week by week, before treating yourself again.",
+        "cards": [
+          {
+            "text": "An emergency fund is money you set aside for genuine surprises: sudden medicine, a family crisis that needs support, or an urgent school requirement.",
+            "icon": "cash"
+          },
+          {
+            "text": "It is not for sales, new game releases, or birthdays you already know about; those are planned expenses, not emergencies.",
+            "icon": "map"
+          },
+          {
+            "text": "Keeping the fund slightly separate, like a dedicated envelope or a separate e-wallet account, makes it harder to spend by accident.",
+            "icon": "bulb"
+          },
+          {
+            "text": "If you spend the fund, the general practice is to rebuild it slowly, week by week, before treating yourself again.",
+            "icon": "calendar"
+          }
+        ]
       },
       "objectives": [
         "Define what counts as a real emergency.",
@@ -1939,7 +2083,7 @@
           "learningObjective": "Compute weeks needed to rebuild a fund.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Rico's emergency fund reached ₱1,000. He used ₱600 for medicine. If he rebuilds it by adding ₱100 every week, how many weeks until the fund is back to ₱1,000?",
+          "prompt": "Rico's emergency fund hit ₱1,000; medicine used ₱600. Rebuilding at ₱100 a week, how many weeks back to ₱1,000?",
           "explanation": "The fund is ₱600 short, and ₱600 divided by ₱100 a week is 6 weeks. Steady rebuilding restores the safety net before extra treats.",
           "xp": 15,
           "answers": [
@@ -1970,7 +2114,25 @@
       "title": "Recognizing Financial Scams and Risks",
       "subtitle": "If it sounds too good, slow down.",
       "intro": {
-        "body": "Scams follow familiar patterns, and learning the patterns protects your money. Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything. Real saving offers no guaranteed quick profit, so such promises are a big warning. Scammers often pretend to be someone trusted, like a friend whose account was copied or a stranger offering easy online work. Simple defenses work: pause before acting, verify through another channel, never share codes or passwords, and ask a trusted adult before sending money to anyone unknown. If money is lost, reporting it early can protect others too."
+        "body": "Scams follow familiar patterns, and learning the patterns protects your money. Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything. Real saving offers no guaranteed quick profit, so such promises are a big warning. Scammers often pretend to be someone trusted, like a friend whose account was copied or a stranger offering easy online work. Simple defenses work: pause before acting, verify through another channel, never share codes or passwords, and ask a trusted adult before sending money to anyone unknown. If money is lost, reporting it early can protect others too.",
+        "cards": [
+          {
+            "text": "Scams follow familiar patterns, and learning the patterns protects your money.",
+            "icon": "cash"
+          },
+          {
+            "text": "Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything.",
+            "icon": "cash"
+          },
+          {
+            "text": "Real saving offers no guaranteed quick profit, so such promises are a big warning.",
+            "icon": "wallet"
+          },
+          {
+            "text": "If money is lost, reporting it early can protect others too.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Recognize common warning signs of financial scams.",
@@ -2095,7 +2257,7 @@
           "answers": [
             {
               "id": "pf-l09-scams-and-risks-q4-a0",
-              "text": "Real saving and investing involve time and uncertainty, so guaranteed fast profits are the scam's own signature"
+              "text": "Real saving takes time; guaranteed fast profits are the scam signature"
             },
             {
               "id": "pf-l09-scams-and-risks-q4-a1",
@@ -2163,7 +2325,7 @@
           "learningObjective": "Decide how to handle a risky seller.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Liza found an online seller offering a phone far below market price, but payment must be sent fully before delivery and the seller cannot be verified. What is the wise call?",
+          "prompt": "An online seller offers a phone far below market, but payment must be sent fully before delivery and the seller is unverifiable. The wise call?",
           "explanation": "Deeply low prices plus full prepayment with no verification match classic scam patterns. Walking away protects the money; the other options add risk.",
           "xp": 12,
           "answers": [
@@ -2194,7 +2356,25 @@
       "title": "Your Personal Finance Plan",
       "subtitle": "Put the whole course into one page.",
       "intro": {
-        "body": "A personal finance plan gathers this course into one page. It contains money coming in, goals with amounts and dates, a weekly plan for savings, needs and wants, an emergency fund you add to, and a habit of recording expenses. Many people also check net worth monthly to see progress. Sample: Mia receives ₱500 weekly, saves ₱50 toward a ₱600 goal in twelve weeks, plans ₱350 for fare and food needs, keeps ₱50 for wants, and holds ₱200 in her emergency envelope. Math check: ₱50 plus ₱350 plus ₱50 equals ₱450, leaving ₱50 of the ₱500 for her emergency fund. There is no single correct plan; the skill is writing one, following it and adjusting it as life changes."
+        "body": "A personal finance plan gathers this course into one page. It contains money coming in, goals with amounts and dates, a weekly plan for savings, needs and wants, an emergency fund you add to, and a habit of recording expenses. Many people also check net worth monthly to see progress. Sample: Mia receives ₱500 weekly, saves ₱50 toward a ₱600 goal in twelve weeks, plans ₱350 for fare and food needs, keeps ₱50 for wants, and holds ₱200 in her emergency envelope. Math check: ₱50 plus ₱350 plus ₱50 equals ₱450, leaving ₱50 of the ₱500 for her emergency fund. There is no single correct plan; the skill is writing one, following it and adjusting it as life changes.",
+        "cards": [
+          {
+            "text": "A personal finance plan gathers this course into one page.",
+            "icon": "map"
+          },
+          {
+            "text": "Many people also check net worth monthly to see progress.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Math check: ₱50 plus ₱350 plus ₱50 equals ₱450, leaving ₱50 of the ₱500 for her emergency fund.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "There is no single correct plan; the skill is writing one, following it and adjusting it as life changes.",
+            "icon": "map"
+          }
+        ]
       },
       "objectives": [
         "Assemble the parts of a complete personal money plan.",
@@ -2242,7 +2422,7 @@
           "learningObjective": "Compute the leftover a plan assigns.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Mia's weekly plan assigns ₱50 savings, ₱350 needs and ₱50 wants from her ₱500 allowance, and she builds her emergency fund with what is left. How much goes to the emergency fund each week?",
+          "prompt": "Mia's plan: ₱50 savings, ₱350 needs, ₱50 wants from ₱500. Her emergency fund gets whatever is left. How much is that per week?",
           "explanation": "₱50 plus ₱350 plus ₱50 is ₱450, and ₱500 minus ₱450 leaves ₱50. Assigning the leftover on purpose keeps the plan balanced.",
           "xp": 12,
           "answers": [
@@ -2387,7 +2567,7 @@
           "learningObjective": "Build a balanced plan from real numbers.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Ben receives ₱600 weekly. He wants ₱900 running shoes in ten weeks, needs ₱400 weekly for fare and food, and wants ₱100 weekly for snacks. Can his plan balance, and how?",
+          "prompt": "Ben gets ₱600 weekly: ₱900 shoes in ten weeks, ₱400 weekly needs, ₱100 snacks. Can the plan balance, and how?",
           "explanation": "₱400 plus ₱100 is ₱500, leaving ₱100; the shoes need ₱900 divided by ten weeks, or ₱90 weekly, which fits with ₱10 spare. Balanced plans come from checking numbers, not extreme cuts.",
           "xp": 15,
           "answers": [
