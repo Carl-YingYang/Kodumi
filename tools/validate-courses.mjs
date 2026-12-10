@@ -59,6 +59,8 @@ const SUPPORTED_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
   // Interactive coverage phase: tap-first matching / bucketing exercises.
   'match_pairs', 'sort_buckets',
+  // Duolingo-style lesson format: tap-only light types.
+  'true_false', 'word_bank',
 ]);
 
 // Interactive exercise types (anything beyond plain answer-picking). The
@@ -66,7 +68,7 @@ const SUPPORTED_TYPES = new Set([
 const INTERACTIVE_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
   'arrange_code', 'complete_code', 'debug_code', 'write_code', 'mini_challenge',
-  'match_pairs', 'sort_buckets',
+  'match_pairs', 'sort_buckets', 'true_false', 'word_bank',
 ]);
 
 // Answer-picking (choice) types for the "no more than 2 in a row" rule.
@@ -74,13 +76,43 @@ const CHOICE_TYPES = new Set([
   'multiple_choice', 'predict_output', 'missing_code', 'correct_syntax', 'find_error',
 ]);
 
+// Multiple choice only (the "at most 3 multiple_choice" v2 rule).
+const MC_ONLY = new Set(['multiple_choice']);
+
+// The extra interactive set for the v2 mix rule: at least 1 match_pairs AND
+// at least 2 more from this set (allocate_budget only where it truly fits).
+const EXTRA_INTERACTIVE_TYPES = new Set([
+  'true_false', 'word_bank', 'scenario_choice', 'order_steps',
+  'sort_buckets', 'visual_compare', 'allocate_budget', 'mini_challenge',
+]);
+
+// Learn-card icon whitelist, parsed LIVE from src/types/index.ts so a whitelist
+// edit and the validator can never drift apart.
+const ICON_WHITELIST_MATCH = typesSrc.match(/export const LESSON_CARD_ICONS = \[([\s\S]*?)\] as const/);
+const LESSON_CARD_ICON_WHITELIST = new Set(
+  (ICON_WHITELIST_MATCH ? ICON_WHITELIST_MATCH[1].match(/'([a-z0-9-]+)'/g) : [])?.map((s) => s.slice(1, -1)) ?? [],
+);
+
+// Word-count helper (whitespace tokens).
+const wc = (s) => String(s ?? '').trim().split(/\s+/).filter(Boolean).length;
+
+// Authoring limits (Duolingo-style lesson format). TARGET limits warn; HARD
+// limits fail. Enforced for v2 courses (contentVersion 2); learn-card rules
+// are enforced whenever a lesson carries intro.cards, in any course.
+const LIMITS = {
+  promptTarget: 20, promptHard: 28,
+  answerTarget: 10, answerHard: 14,
+  explanationTarget: 30, explanationHard: 40,
+  cardTextHard: 28, cardExampleHard: 14,
+};
+
 // Difficulty-star derivation bands (explicit values must stay in-band).
 const STAR_BANDS = { beginner: [1, 2], intermediate: [3, 3], advanced: [4, 5] };
 
 // Appended interactive questions allowed at the end of new-course lessons.
 const INTERACTIVE_APPEND_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare', 'mini_challenge',
-  'match_pairs', 'sort_buckets',
+  'match_pairs', 'sort_buckets', 'true_false', 'word_bank',
 ]);
 
 // Shared 28-color palette (assets/foods/palette.hex == assets/UI_Kit/palette.hex).
@@ -168,6 +200,10 @@ function checkExamBlueprint(scope, exam, bank, bankLabel, isPreExisting = false)
   if (sum !== questionCount) {
     fail(scope, `blueprint counts sum ${sum} != questionCount ${questionCount} (${bankLabel})`, isPreExisting);
   }
+  // Exam pools may only contain exam-legal types: the engine filters every
+  // interactive type out of randomized exams, so availability counts only
+  // non-interactive questions per topic.
+  const examLegal = bank.filter((q) => !INTERACTIVE_TYPES.has(q.type));
   for (const item of blueprint) {
     if (!REGISTERED_TOPICS.has(item.topicId)) {
       fail(scope, `blueprint topic ${item.topicId} not registered in TopicId (${bankLabel})`, isPreExisting);
@@ -175,13 +211,13 @@ function checkExamBlueprint(scope, exam, bank, bankLabel, isPreExisting = false)
     if (!LABELLED_TOPICS.has(item.topicId)) {
       fail(scope, `blueprint topic ${item.topicId} missing in TOPIC_LABELS (${bankLabel})`, isPreExisting);
     }
-    const available = bank.filter((q) => q.topicId === item.topicId).length;
+    const available = examLegal.filter((q) => q.topicId === item.topicId).length;
     if (item.count > available) {
-      fail(scope, `blueprint wants ${item.count} of ${item.topicId} but bank has ${available} (${bankLabel})`, isPreExisting);
+      fail(scope, `blueprint wants ${item.count} of ${item.topicId} but the exam-legal pool has ${available} (${bankLabel})`, isPreExisting);
     }
   }
-  if (questionCount > bank.length) {
-    fail(scope, `exam wants ${questionCount} questions but ${bankLabel} has only ${bank.length}`, isPreExisting);
+  if (questionCount > examLegal.length) {
+    fail(scope, `exam wants ${questionCount} questions but ${bankLabel} has only ${examLegal.length} exam-legal (non-interactive) ones`, isPreExisting);
   }
 }
 
@@ -230,8 +266,11 @@ function validateCourse(courseId, spec, isPreExisting) {
 
   // Modules.
   if (!Array.isArray(course.modules)) { fail(courseId, `${tag} no modules array`, isPreExisting); return; }
-  if (!isPreExisting) {
-    if (course.modules.length !== 2) fail(courseId, `expected exactly 2 modules, found ${course.modules.length}`);
+  // v2 (Duolingo-style format) adds a THIRD module; v1 keeps exactly 2.
+  const isV2 = course.contentVersion === 2;
+  if (!isPreExisting && !isV2 && course.modules.length !== 2) fail(courseId, `expected exactly 2 modules, found ${course.modules.length}`);
+  if (!isPreExisting && isV2 && course.modules.length !== 3) {
+    fail(courseId, `v2 course must have 3 modules (third module missing), found ${course.modules.length}`);
   }
   const moduleIds = new Set();
   const outline = outlines[courseId];
@@ -266,8 +305,12 @@ function validateCourse(courseId, spec, isPreExisting) {
   // Lessons array.
   if (!Array.isArray(course.lessons)) { fail(courseId, `${tag} no lessons array`, isPreExisting); return; }
 
-  // 5. Lesson count vs spec (new courses).
-  if (spec && course.lessons.length !== spec.lessons) {
+  // 5. Lesson count vs spec (new courses). v2 courses grow with the third
+  //    module, so the spec count is the MINIMUM there.
+  if (spec && isV2 && course.lessons.length < spec.lessons) {
+    fail(courseId, `v2 course has ${course.lessons.length} lessons, expected at least ${spec.lessons}`);
+  }
+  if (spec && !isV2 && course.lessons.length !== spec.lessons) {
     fail(courseId, `expected ${spec.lessons} lessons, found ${course.lessons.length}`);
   }
 
@@ -303,8 +346,34 @@ function validateCourse(courseId, spec, isPreExisting) {
     const words = body.trim().split(/\s+/).filter(Boolean).length;
     if (words === 0) fail(scope, `${tag} empty intro body`, isPreExisting);
     else if (PLACEHOLDER_RE.test(body)) fail(scope, `${tag} placeholder-like intro body`, isPreExisting);
-    else if (!isPreExisting && (words < 55 || words > 140)) {
+    else if (!isPreExisting && !isV2 && (words < 55 || words > 140)) {
       warn(scope, `intro body ${words} words (target 70-120)`);
+    }
+
+    // Learn cards (any course carrying intro.cards): 3-4 cards, one idea per
+    // card, hard word limits, whitelist icons, no placeholders.
+    const cards = lesson.intro?.cards;
+    if (cards !== undefined) {
+      if (!Array.isArray(cards) || cards.length < 3 || cards.length > 4) {
+        fail(scope, `intro.cards must have 3-4 cards, found ${Array.isArray(cards) ? cards.length : 'non-array'}`);
+      } else {
+        cards.forEach((card, ci) => {
+          const tw = wc(card.text);
+          if (!card.text || tw === 0) fail(scope, `card ${ci + 1} empty text`);
+          else {
+            if (tw > LIMITS.cardTextHard) fail(scope, `card ${ci + 1} text ${tw} words (hard max ${LIMITS.cardTextHard})`);
+            if (PLACEHOLDER_RE.test(card.text)) fail(scope, `card ${ci + 1} placeholder-like text`);
+          }
+          if (card.icon !== undefined && !LESSON_CARD_ICON_WHITELIST.has(card.icon)) {
+            fail(scope, `card ${ci + 1} icon "${card.icon}" not in the LESSON_CARD_ICONS whitelist`);
+          }
+          if (card.example !== undefined) {
+            const exw = wc(card.example);
+            if (!card.example || exw === 0) fail(scope, `card ${ci + 1} empty example`);
+            else if (exw > LIMITS.cardExampleHard) fail(scope, `card ${ci + 1} example ${exw} words (hard max ${LIMITS.cardExampleHard})`);
+          }
+        });
+      }
     }
 
     // 9. Exactly five base questions (new courses) plus at most two appended
@@ -334,13 +403,25 @@ function validateCourse(courseId, spec, isPreExisting) {
         fail(scope, `${worst} choice questions in a row (max 2)`, isPreExisting);
       }
     }
-    if (!isPreExisting && questions.length < 5) {
+    if (!isPreExisting && !isV2 && questions.length < 5) {
       fail(scope, `expected exactly 5 base questions plus optional interactive additions, found ${questions.length}`);
     }
-    if (!isPreExisting && questions.length > 7) {
+    if (!isPreExisting && !isV2 && questions.length > 7) {
       fail(scope, `too many questions (${questions.length}); max is 5 base + 2 interactive`);
     }
     if (questions.length === 0) fail(scope, `${tag} no questions`, isPreExisting);
+
+    // v2 mix rules: 8 exercises, at most 3 multiple_choice, no more than 2 in
+    // a row, at least 1 match_pairs, at least 2 more from the extra set.
+    if (isV2 && questions.length > 0) {
+      if (questions.length !== 8) fail(scope, `v2 lesson must have exactly 8 exercises, found ${questions.length}`);
+      const mcCount = questions.filter((q) => MC_ONLY.has(q.type)).length;
+      if (mcCount > 3) fail(scope, `v2 lesson has ${mcCount} multiple_choice (max 3)`);
+      const pairsCount = questions.filter((q) => q.type === 'match_pairs').length;
+      if (pairsCount < 1) fail(scope, `v2 lesson needs at least 1 match_pairs`);
+      const extraCount = questions.filter((q) => EXTRA_INTERACTIVE_TYPES.has(q.type)).length;
+      if (extraCount < 2) fail(scope, `v2 lesson needs at least 2 exercises from the extra interactive set, found ${extraCount}`);
+    }
 
     for (const q of questions) {
       const qscope = `${scope}/${q.id}`;
@@ -357,13 +438,34 @@ function validateCourse(courseId, spec, isPreExisting) {
       // 12. Supported type.
       if (!SUPPORTED_TYPES.has(q.type)) fail(qscope, `${tag} unsupported question type "${q.type}"`, isPreExisting);
 
-      // difficulty + xp bounds.
+      // difficulty + xp bounds (v2 scales per-question XP down to keep the
+      // per-lesson total on target with 8 exercises).
       if (![1, 2, 3].includes(q.difficulty)) fail(qscope, `${tag} invalid difficulty ${q.difficulty}`, isPreExisting);
-      if (!Number.isFinite(q.xp) || q.xp < 10 || q.xp > 20) fail(qscope, `${tag} xp ${q.xp} outside supported range 10-20`, isPreExisting);
+      if (isV2) {
+        if (!Number.isFinite(q.xp) || q.xp < 5 || q.xp > 15) fail(qscope, `${tag} xp ${q.xp} outside v2 range 5-15`);
+      } else {
+        if (!Number.isFinite(q.xp) || q.xp < 10 || q.xp > 20) fail(qscope, `${tag} xp ${q.xp} outside supported range 10-20`, isPreExisting);
+      }
       if (!q.prompt || String(q.prompt).trim().length === 0) fail(qscope, `${tag} empty prompt`, isPreExisting);
       if (!q.explanation || String(q.explanation).trim().length === 0) fail(qscope, `${tag} empty explanation`, isPreExisting);
       if (!q.learningObjective || String(q.learningObjective).trim().length === 0) {
         fail(qscope, `${tag} empty learningObjective`, isPreExisting);
+      }
+
+      // v2 word limits: prompt/answer/explanation (target warns, hard fails).
+      if (isV2) {
+        const pw = wc(q.prompt);
+        if (pw > LIMITS.promptHard) fail(qscope, `prompt ${pw} words (hard max ${LIMITS.promptHard})`);
+        else if (pw > LIMITS.promptTarget) warn(qscope, `prompt ${pw} words (target ${LIMITS.promptTarget})`);
+        const ew = wc(q.explanation);
+        if (ew > LIMITS.explanationHard) fail(qscope, `explanation ${ew} words (hard max ${LIMITS.explanationHard})`);
+        else if (ew > LIMITS.explanationTarget) warn(qscope, `explanation ${ew} words (target ${LIMITS.explanationTarget})`);
+        const answerTexts = q.type === 'true_false' ? [] : q.type === 'word_bank' ? (q.bank ?? []) : (q.answers ?? []);
+        for (const a of answerTexts) {
+          const aw = wc(a.text);
+          if (aw > LIMITS.answerHard) fail(qscope, `answer text ${aw} words (hard max ${LIMITS.answerHard})`);
+          else if (aw > LIMITS.answerTarget) warn(qscope, `answer text ${aw} words (target ${LIMITS.answerTarget})`);
+        }
       }
 
       // 15. Registered topic.
@@ -530,6 +632,33 @@ function validateCourse(courseId, spec, isPreExisting) {
             }
           }
         }
+      } else if (q.type === 'word_bank') {
+        const bank = q.bank ?? [];
+        if (!q.sentence || typeof q.sentence !== 'string' || (q.sentence.match(/___/g) ?? []).length !== 1) {
+          fail(qscope, `word_bank sentence must contain exactly one ___ blank`);
+        }
+        if (!Array.isArray(bank) || bank.length < 4 || bank.length > 6) {
+          fail(qscope, `word_bank expects 4-6 bank chips, found ${Array.isArray(bank) ? bank.length : 'non-array'}`);
+        } else {
+          const bankIds = new Set(bank.map((b) => b.id));
+          if (bankIds.size !== bank.length) fail(qscope, `word_bank duplicate bank chip ids`);
+          for (const b of bank) {
+            if (!b.id || !b.text || String(b.text).trim().length === 0) fail(qscope, `word_bank empty bank chip id/text`);
+          }
+          const correctIds = q.correctWordIds ?? [];
+          if (!Array.isArray(correctIds) || correctIds.length < 1 || correctIds.length > 3) {
+            fail(qscope, `word_bank correctWordIds must list 1-3 bank chip ids in order`);
+          } else {
+            for (const id of correctIds) {
+              if (!bankIds.has(id)) fail(qscope, `word_bank correctWordId "${id}" is not a bank chip`);
+            }
+            if (new Set(correctIds).size !== correctIds.length) fail(qscope, `word_bank correctWordIds contains duplicates`);
+          }
+        }
+      } else if (q.type === 'true_false') {
+        if (typeof q.correctAnswer !== 'boolean') {
+          fail(qscope, `true_false correctAnswer must be a boolean, found ${typeof q.correctAnswer}`);
+        }
       } else if (q.type === 'visual_compare') {
         const opts = q.options ?? [];
         if (opts.length !== 2) {
@@ -566,8 +695,9 @@ function validateCourse(courseId, spec, isPreExisting) {
       }
     }
 
-    // Answer-id convention (new courses): <lessonId>-qN-aK for the base five,
-    // then appended interactive questions use <lessonId>-iN / <lessonId>-xm1.
+    // Answer-id convention: v1 keeps q1..q5 + appended iN/xm1. v2 lessons have
+    // 8 exercises: the first five stay q1..q5, questions 6-8 keep the lesson
+    // prefix and may be qN or iN (uniqueness is checked globally).
     if (spec) {
       const expectedIds = ['q1', 'q2', 'q3', 'q4', 'q5'].map((n) => `${lesson.id}-${n}`);
       const actualIds = questions.map((q) => q.id);
@@ -585,12 +715,20 @@ function validateCourse(courseId, spec, isPreExisting) {
       }
       for (let i = 5; i < questions.length; i += 1) {
         const q = questions[i];
-        if (!INTERACTIVE_APPEND_TYPES.has(q.type)) {
-          fail(`${courseId}/${lesson.id}/${q.id}`, `appended question must be an interactive type, found "${q.type}"`);
-        }
-        const expected = q.type === 'mini_challenge' ? `${lesson.id}-xm1` : `${lesson.id}-i${i - 4}`;
-        if (actualIds[i] !== expected) {
-          fail(`${courseId}/${lesson.id}/${q.id}`, `appended interactive question id should be "${expected}"`);
+        const localId = typeof q.id === 'string' ? q.id.slice(lesson.id.length + 1) : '';
+        if (isV2) {
+          const okId = /^q[6-8]$/.test(localId) || /^i[1-9][0-9]?$/.test(localId) || localId === 'xm1';
+          if (!okId) {
+            fail(`${courseId}/${lesson.id}/${q.id}`, `v2 appended question id should be "${lesson.id}-q6..q8", "${lesson.id}-iN" or "${lesson.id}-xm1"`);
+          }
+        } else {
+          if (!INTERACTIVE_APPEND_TYPES.has(q.type)) {
+            fail(`${courseId}/${lesson.id}/${q.id}`, `appended question must be an interactive type, found "${q.type}"`);
+          }
+          const expected = q.type === 'mini_challenge' ? `${lesson.id}-xm1` : `${lesson.id}-i${i - 4}`;
+          if (actualIds[i] !== expected) {
+            fail(`${courseId}/${lesson.id}/${q.id}`, `appended interactive question id should be "${expected}"`);
+          }
         }
       }
     }
