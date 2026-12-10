@@ -19,6 +19,8 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import { AllocateBudgetExercise } from './AllocateBudgetExercise';
 import { MatchPairsExercise } from './MatchPairsExercise';
 import { SortBucketsExercise } from './SortBucketsExercise';
+import { TrueFalseExercise } from './TrueFalseExercise';
+import { WordBankExercise } from './WordBankExercise';
 import { ArrangeCodeExercise } from './ArrangeCodeExercise';
 import { CompleteCodeExercise } from './CompleteCodeExercise';
 import { DebugCodeExercise } from './DebugCodeExercise';
@@ -217,6 +219,26 @@ export function ExerciseRenderer(props: {
     case 'sort_buckets':
       return (
         <SortBucketsExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'true_false':
+      return (
+        <TrueFalseExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'word_bank':
+      return (
+        <WordBankExercise
           question={question}
           onSubmit={onSubmit}
           result={result}

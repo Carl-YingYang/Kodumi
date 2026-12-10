@@ -12,6 +12,12 @@ import {
 import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import type {
+  MatchPairsQuestion,
+  SortBucketsQuestion,
+  TrueFalseQuestion,
+  WordBankQuestion,
+} from '@/types';
 
 import { CompanionMascot, type MascotState } from '@/components/characters/CompanionMascot';
 import { ExerciseRenderer } from '@/components/exercises';
@@ -204,6 +210,40 @@ function learnerAnswerSummary(question: Question, payload: SubmissionPayload): s
         .map((c) => `${c.label}: ${currency}${allocation[c.id] ?? 0}`)
         .join(' · ');
     }
+    case 'true_false':
+      return payload.booleanAnswer === true
+        ? 'True'
+        : payload.booleanAnswer === false
+          ? 'False'
+          : null;
+    case 'word_bank': {
+      const wb = question as WordBankQuestion;
+      const ids = payload.wordIds ?? [];
+      if (ids.length === 0) return null;
+      const byId = new Map(wb.bank.map((b) => [b.id, b.text]));
+      return wb.sentence.replace('___', ids.map((id) => byId.get(id) ?? id).join(' '));
+    }
+    case 'sort_buckets': {
+      const sb = question as SortBucketsQuestion;
+      const placement = payload.placement ?? {};
+      if (Object.keys(placement).length === 0) return null;
+      const itemById = new Map(sb.items.map((i) => [i.id, i.text]));
+      const bucketById = new Map(sb.buckets.map((b) => [b.id, b.label]));
+      return sb.items
+        .filter((i) => placement[i.id] !== undefined)
+        .map((i) => `${itemById.get(i.id)} -> ${bucketById.get(placement[i.id]) ?? placement[i.id]}`)
+        .join(' · ');
+    }
+    case 'match_pairs': {
+      const mp = question as MatchPairsQuestion;
+      const pairs = payload.pairs ?? [];
+      if (pairs.length === 0) return null;
+      const leftById = new Map(mp.left.map((l) => [l.id, l.text]));
+      const rightById = new Map(mp.right.map((r) => [r.id, r.text]));
+      return pairs
+        .map((p) => `${leftById.get(p.leftId) ?? p.leftId} -> ${rightById.get(p.rightId) ?? p.rightId}`)
+        .join(' · ');
+    }
     default:
       return null;
   }
@@ -263,6 +303,13 @@ export default function LessonScreen() {
   const [resuming, setResuming] = useState(false);
   /** Which "Your answers" row is expanded (results screen). */
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
+  /**
+   * Learn-cards flow position (Phase: Duolingo-style lesson format). Null =
+   * the classic intro renders; 0..cards.length-1 = the big-card flow. The
+   * index persists per lesson so a resumed session restores the card
+   * position; beginLearn clears it.
+   */
+  const [introCardIndex, setIntroCardIndex] = useState<number | null>(null);
 
   // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
   // the economy spec in features/market/economy/README.md.
@@ -356,9 +403,62 @@ export default function LessonScreen() {
     return activeTimerRef.current.elapsedSec(Date.now());
   }, []);
 
+  // --------------------------------------------------------------- learn cards
+  // Restore the persisted card position once the lesson resolves, and persist
+  // every advance so re-entering the lesson lands on the same card.
+  const introCards = lesson?.intro.cards ?? null;
+  useEffect(() => {
+    if (!course || !lesson || !introCards || introCards.length === 0) return;
+    let cancelled = false;
+    const key = `intro:${course.id}:${lesson.id}`;
+    void (async () => {
+      try {
+        const saved = await getActiveSession<{ index: number }>(key);
+        if (cancelled) return;
+        const index =
+          saved && Number.isInteger(saved.index) && saved.index >= 0 && saved.index < introCards.length
+            ? saved.index
+            : 0;
+        setIntroCardIndex(index);
+      } catch {
+        if (!cancelled) setIntroCardIndex(0);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [course, lesson, introCards]);
+
+  const persistCardIndex = useCallback(
+    (index: number) => {
+      if (!course || !lesson) return;
+      setIntroCardIndex(index);
+      void saveActiveSession(`intro:${course.id}:${lesson.id}`, { index });
+    },
+    [course, lesson],
+  );
+
+  const goNextCard = useCallback(() => {
+    if (!introCards) return;
+    playSfx('tap');
+    persistCardIndex(Math.min(introCards.length - 1, (introCardIndex ?? 0) + 1));
+  }, [introCards, introCardIndex, persistCardIndex, playSfx]);
+
+  const goPrevCard = useCallback(() => {
+    if (!introCards) return;
+    playSfx('tap');
+    persistCardIndex(Math.max(0, (introCardIndex ?? 1) - 1));
+  }, [introCards, introCardIndex, persistCardIndex, playSfx]);
+
   // ---------------------------------------------------------------- session bootstrap
   const beginLearn = useCallback(async () => {
     if (!course || !lesson || !state) return;
+    // The intro flow is over: clear its persisted card position.
+    try {
+      await clearActiveSession(`intro:${course.id}:${lesson.id}`);
+    } catch {
+      // Best effort only - the flow works without the cleanup too.
+    }
     setResuming(true);
     try {
       const key = lessonSessionKey(course.id, lesson.id);
@@ -811,6 +911,124 @@ export default function LessonScreen() {
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
+    // ------------------------------------------------ learn cards (new format)
+    // When intro.cards exist the intro renders as a Duolingo-style flow: one
+    // big card per screen, segmented progress, the equipped companion in the
+    // corner, sticky bottom CTA (Back / Continue, last card = Start). The
+    // long "In this lesson" + "Your quest" cards are replaced by the compact
+    // header on the first screen. Old-format lessons fall through unchanged.
+    if (introCards && introCards.length > 0 && introCardIndex !== null && introCardIndex < introCards.length) {
+      const card = introCards[introCardIndex];
+      const isFirst = introCardIndex === 0;
+      const isLast = introCardIndex === introCards.length - 1;
+      return (
+        <View style={styles.root}>
+          {/* Top bar: close + segmented card progress */}
+          <View style={[styles.cardsTopBar, { paddingTop: insets.top + SPACING.md }]}>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Close lesson intro"
+              hitSlop={12}
+            >
+              <Ionicons name="close" size={26} color={C.navy} />
+            </Pressable>
+            <View style={styles.cardSegments} accessibilityLabel={`Card ${introCardIndex + 1} of ${introCards.length}`}>
+              {introCards.map((_, i) => (
+                <View
+                  key={i}
+                  style={[
+                    styles.cardSegment,
+                    { backgroundColor: i <= introCardIndex ? C.primary : C.disabledBg },
+                  ]}
+                />
+              ))}
+            </View>
+            <View style={styles.cardsTopBarSpacer} />
+          </View>
+
+          <ScrollView
+            contentContainerStyle={styles.cardsContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* Compact header (first card only): replaces the two long intro cards */}
+            {isFirst ? (
+              <View style={styles.compactHeader}>
+                <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                <Text style={styles.lessonSubtitle}>{lesson.subtitle}</Text>
+                {(lesson.objectives ?? []).slice(0, 2).map((o) => (
+                  <View key={o} style={[styles.objectivePill, { borderColor: C.outline, backgroundColor: C.surface }]}>
+                    <Ionicons name="sparkles" size={12} color={C.gold} />
+                    <Text style={styles.objectivePillText}>{o}</Text>
+                  </View>
+                ))}
+                <Text style={styles.compactMeta}>
+                  {lesson.questions.length} exercises · up to {totalXpOfLesson + 20} XP
+                </Text>
+              </View>
+            ) : null}
+
+            {/* THE big card: one idea, ~20px text, optional icon + example */}
+            <View style={[styles.learnCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
+              {card.icon ? (
+                <View style={[styles.cardIconWrap, { borderColor: C.outline, backgroundColor: C.secondaryBlue }]}>
+                  <Ionicons name={card.icon as keyof typeof Ionicons.glyphMap} size={30} color={C.primary} />
+                </View>
+              ) : null}
+              <Text style={styles.cardText}>{card.text}</Text>
+              {card.example ? (
+                <View style={[styles.exampleChip, { backgroundColor: C.mint, borderColor: C.outline }]}>
+                  <Ionicons name="bulb" size={13} color={C.navy} />
+                  <Text style={styles.exampleText}>{card.example}</Text>
+                </View>
+              ) : null}
+            </View>
+
+            {/* Equipped companion, idle, decorative corner */}
+            <CompanionMascot size={88} state="idle" animate={false} style={styles.cardMascot} />
+          </ScrollView>
+
+          {/* Sticky bottom: Back (2nd card+) + Continue / Start */}
+          <View style={[styles.cardsFooter, { paddingBottom: insets.bottom + SPACING.md }]}>
+            <View style={styles.cardsFooterRow}>
+              {!isFirst ? (
+                <NeoButton
+                  label="Back"
+                  icon="chevron-back"
+                  variant="secondary"
+                  onPress={goPrevCard}
+                  style={{ flex: 1 }}
+                />
+              ) : (
+                <View style={{ flex: 1 }} />
+              )}
+              <NeoButton
+                label={isLast ? (resuming ? 'Preparing...' : alreadyCompleted ? 'Practice again' : 'Start') : 'Continue'}
+                icon={isLast ? 'book' : 'arrow-forward'}
+                size="lg"
+                disabled={isLast && resuming}
+                onPress={isLast ? beginLearn : goNextCard}
+                style={{ flex: 2 }}
+              />
+            </View>
+            {alreadyCompleted && !isLast ? (
+              <Pressable
+                onPress={beginLearn}
+                accessibilityRole="button"
+                accessibilityLabel="Skip the intro cards"
+                hitSlop={10}
+                style={({ pressed }) => [styles.skipLink, pressed && styles.skipPressed]}
+              >
+                <Text style={[styles.skipLinkText, { color: C.primary }]}>Skip intro</Text>
+              </Pressable>
+            ) : null}
+          </View>
+          <StatusBarScrim />
+        </View>
+      );
+    }
+
+    // ------------------------------------------------ classic intro (old format)
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.md }]}>
@@ -1467,6 +1685,126 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontSize: 12.5,
     color: C.textMuted,
     textAlign: 'center',
+  },
+  // --- learn cards (Duolingo-style intro) ---
+  cardsTopBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    paddingHorizontal: SPACING.lg,
+    paddingBottom: SPACING.md,
+  },
+  cardSegments: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 5,
+  },
+  cardSegment: {
+    flex: 1,
+    height: 10,
+    borderRadius: RADIUS.pill,
+  },
+  cardsTopBarSpacer: {
+    width: 26,
+  },
+  cardsContent: {
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.md,
+    paddingBottom: 40,
+    gap: SPACING.lg,
+    flexGrow: 1,
+  },
+  compactHeader: {
+    gap: 8,
+  },
+  objectivePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 2,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+  },
+  objectivePillText: {
+    fontFamily: FONT.semibold,
+    fontSize: 12.5,
+    lineHeight: 17,
+    color: C.navy,
+    flexShrink: 1,
+  },
+  compactMeta: {
+    fontFamily: FONT.bold,
+    fontSize: 13,
+    color: C.textMuted,
+  },
+  learnCard: {
+    borderWidth: 2.5,
+    borderRadius: RADIUS.xl,
+    padding: SPACING.xl,
+    gap: SPACING.lg,
+    alignItems: 'flex-start',
+  },
+  cardIconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardText: {
+    fontFamily: FONT.bold,
+    fontSize: 20,
+    lineHeight: 30,
+    color: C.navy,
+  },
+  exampleChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 2,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    maxWidth: '100%',
+  },
+  exampleText: {
+    fontFamily: FONT.semibold,
+    fontSize: 13,
+    lineHeight: 18,
+    color: C.navy,
+    flexShrink: 1,
+  },
+  cardMascot: {
+    alignSelf: 'flex-end',
+  },
+  cardsFooter: {
+    paddingHorizontal: SPACING.lg,
+    paddingTop: SPACING.sm,
+    gap: SPACING.xs,
+    backgroundColor: C.background,
+  },
+  cardsFooterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+  },
+  skipLink: {
+    alignSelf: 'center',
+    padding: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  skipPressed: {
+    opacity: 0.7,
+  },
+  skipLinkText: {
+    fontFamily: FONT.bold,
+    fontSize: 13.5,
+    textDecorationLine: 'underline',
   },
   quizHeader: {
     flexDirection: 'row',

@@ -15,7 +15,9 @@ import type {
   OrderStepsQuestion,
   ScenarioChoiceQuestion,
   SortBucketsQuestion,
+  TrueFalseQuestion,
   VisualCompareQuestion,
+  WordBankQuestion,
 } from '@/types';
 import {
   allocationIsCorrect,
@@ -207,6 +209,47 @@ function fixtureSortBuckets(): SortBucketsQuestion {
   };
 }
 
+function fixtureTrueFalse(correct: boolean): TrueFalseQuestion {
+  return {
+    id: 'tf1',
+    courseId: 'demo',
+    moduleId: 'm1',
+    lessonId: 'l1',
+    topicId: 't-personal-finance',
+    learningObjective: 'Judge a money statement.',
+    type: 'true_false',
+    difficulty: 1,
+    prompt: 'A budget is a plan for your money.',
+    explanation: 'A budget plans income and expenses before they happen.',
+    xp: 10,
+    correctAnswer: correct,
+  };
+}
+
+function fixtureWordBank(): WordBankQuestion {
+  return {
+    id: 'wb1',
+    courseId: 'demo',
+    moduleId: 'm1',
+    lessonId: 'l1',
+    topicId: 't-personal-finance',
+    learningObjective: 'Complete the savings sentence.',
+    type: 'word_bank',
+    difficulty: 1,
+    prompt: 'Complete the sentence.',
+    explanation: 'Pay yourself first means saving before spending.',
+    xp: 10,
+    sentence: 'Save ___ before you spend on wants.',
+    bank: [
+      { id: 'w-first', text: 'first' },
+      { id: 'w-some', text: 'some' },
+      { id: 'w-last', text: 'last' },
+      { id: 'w-never', text: 'never' },
+    ],
+    correctWordIds: ['w-first'],
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Tests
 // ---------------------------------------------------------------------------
@@ -329,6 +372,39 @@ export function runAnswerValidationTests(): string[] {
     true,
     'sort_buckets feedback lists bucket contents',
   );
+
+  // --- true_false -----------------------------------------------------------
+  eq(checkAnswer(fixtureTrueFalse(true), { booleanAnswer: true }).correct, true, 'true_false correct True passes');
+  eq(checkAnswer(fixtureTrueFalse(true), { booleanAnswer: false }).correct, false, 'true_false wrong verdict fails');
+  eq(checkAnswer(fixtureTrueFalse(false), { booleanAnswer: false }).correct, true, 'true_false correct False passes');
+  eq(checkAnswer(fixtureTrueFalse(false), { booleanAnswer: true }).correct, false, 'true_false wrong False verdict fails');
+  eq(checkAnswer(fixtureTrueFalse(true), {}).correct, false, 'true_false missing verdict fails (never passes by default)');
+  eq(
+    checkAnswer(fixtureTrueFalse(true), { booleanAnswer: 'true' as unknown as boolean }).correct,
+    false,
+    'true_false non-boolean verdict fails',
+  );
+  eq(checkAnswer(fixtureTrueFalse(false), {}).correctAnswerText, 'False', 'true_false feedback text False');
+  eq(checkAnswer(fixtureTrueFalse(true), {}).correctAnswerText, 'True', 'true_false feedback text True');
+  eq(correctAnswerText(fixtureTrueFalse(true)), 'True', 'true_false correctAnswerText helper');
+
+  // --- word_bank --------------------------------------------------------------
+  eq(checkAnswer(fixtureWordBank(), { wordIds: ['w-first'] }).correct, true, 'word_bank exact word passes');
+  eq(checkAnswer(fixtureWordBank(), { wordIds: ['w-some'] }).correct, false, 'word_bank wrong word fails');
+  eq(checkAnswer(fixtureWordBank(), { wordIds: [] }).correct, false, 'word_bank empty fails');
+  eq(checkAnswer(fixtureWordBank(), {}).correct, false, 'word_bank missing wordIds fails');
+  eq(checkAnswer(fixtureWordBank(), { wordIds: ['w-first', 'w-first'] }).correct, false, 'word_bank duplicate chip fails (length mismatch)');
+  eq(
+    checkAnswer(fixtureWordBank(), { wordIds: ['w-ghost'] }).correct,
+    false,
+    'word_bank unknown chip id fails',
+  );
+  eq(
+    checkAnswer(fixtureWordBank(), { wordIds: ['w-first'] }).correctAnswerText,
+    'Save first before you spend on wants.',
+    'word_bank feedback shows the filled sentence',
+  );
+  eq(correctAnswerText(fixtureWordBank()), 'Save first before you spend on wants.', 'word_bank correctAnswerText helper');
 
   return failures;
 }

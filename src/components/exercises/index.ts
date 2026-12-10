@@ -18,6 +18,8 @@ export { AllocateBudgetExercise } from './AllocateBudgetExercise';
 export { VisualCompareExercise } from './VisualCompareExercise';
 export { MatchPairsExercise } from './MatchPairsExercise';
 export { SortBucketsExercise } from './SortBucketsExercise';
+export { TrueFalseExercise } from './TrueFalseExercise';
+export { WordBankExercise } from './WordBankExercise';
 export { ExerciseRenderer } from './ExerciseRenderer';
 
 export { STEP_LABEL, examCtaLabel, makeExerciseStyles, useExerciseStyles } from './shared';

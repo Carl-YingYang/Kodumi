@@ -33,7 +33,9 @@ export type ExerciseType =
   | 'allocate_budget'
   | 'visual_compare'
   | 'match_pairs'
-  | 'sort_buckets';
+  | 'sort_buckets'
+  | 'true_false'
+  | 'word_bank';
 
 /** Choice-based types are all rendered by MultipleChoiceExercise. */
 export const CHOICE_TYPES: ExerciseType[] = [
@@ -57,6 +59,8 @@ export const INTERACTIVE_LESSON_TYPES: ExerciseType[] = [
   'visual_compare',
   'match_pairs',
   'sort_buckets',
+  'true_false',
+  'word_bank',
 ];
 
 /** True when the exercise type must never appear inside a randomized exam. */
@@ -87,6 +91,8 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
   visual_compare: 'Compare the visuals',
   match_pairs: 'Match the pairs',
   sort_buckets: 'Sort into buckets',
+  true_false: 'True or false',
+  word_bank: 'Complete the sentence',
 };
 
 export interface Answer {
@@ -345,7 +351,6 @@ export interface MatchPair {
   leftId: string;
   rightId: string;
 }
-
 /** Match-pairs exercise: tap a LEFT card, then the matching RIGHT card. */
 export interface MatchPairsQuestion {
   id: string;
@@ -400,7 +405,36 @@ export type Question =
   | AllocateBudgetQuestion
   | VisualCompareQuestion
   | MatchPairsQuestion
-  | SortBucketsQuestion;
+  | SortBucketsQuestion
+  | TrueFalseQuestion
+  | WordBankQuestion;
+
+/**
+ * True/False exercise: a statement card with two big tap targets. The
+ * statement lives in `prompt`; grading compares the submitted boolean against
+ * `correctAnswer`. Tap-only, keyboard-free, exam pools never contain it.
+ */
+export interface TrueFalseQuestion extends BaseQuestion {
+  type: 'true_false';
+  /** The judged statement (True/False). */
+  correctAnswer: boolean;
+}
+
+/**
+ * Word-bank exercise: complete a short sentence by tapping bank chips in
+ * order into ONE blank. `sentence` contains exactly one `___` placeholder;
+ * `bank` holds the correct words plus distractors; the submission lists the
+ * tapped chip ids in order and grading compares against `correctWordIds`.
+ */
+export interface WordBankQuestion extends BaseQuestion {
+  type: 'word_bank';
+  /** Sentence template with exactly one `___` blank. */
+  sentence: string;
+  /** Tap chips (correct words + distractors), 4-6 entries. */
+  bank: Answer[];
+  /** Bank chip ids that correctly fill the blank, in order (1-3 words). */
+  correctWordIds: string[];
+}
 
 /** What an exercise component hands back to the lesson runner on submit. */
 export interface SubmissionPayload {
@@ -420,6 +454,10 @@ export interface SubmissionPayload {
   pairs?: MatchPair[];
   /** itemId -> bucketId placement (sort_buckets). */
   placement?: Record<string, string>;
+  /** True/False verdict (true_false). Undefined = not answered. */
+  booleanAnswer?: boolean;
+  /** Bank chip ids tapped in order, filling the blank (word_bank). */
+  wordIds?: string[];
 }
 
 export interface AnswerCheckResult {
@@ -469,7 +507,47 @@ export interface LessonIntro {
   body: string;
   code?: string;
   output?: string;
+  /**
+   * Duolingo-style learn cards (3-4). ADDITIVE field: when present the lesson
+   * intro renders as a one-card-per-screen flow; when absent the classic
+   * `body` paragraph renders exactly as before. Kept in sync by the course
+   * validator (word limits + icon whitelist).
+   */
+  cards?: LessonIntroCard[];
 }
+
+/** One learn card: one idea, one or two short sentences, optional visual. */
+export interface LessonIntroCard {
+  /** Card text - max 28 words (one or two short sentences). */
+  text: string;
+  /** Ionicons name; must be in the LESSON_CARD_ICONS whitelist. */
+  icon?: LessonCardIcon;
+  /** Optional concrete example, max 14 words. */
+  example?: string;
+}
+
+/**
+ * Whitelist of Ionicons names allowed on learn cards. Validated against the
+ * actual glyph map (tools/validate-courses.mjs + the generated check below)
+ * so a typo can never crash the lesson intro.
+ */
+export const LESSON_CARD_ICONS = [
+  'book', 'school', 'bulb', 'options', 'cash', 'time', 'pulse', 'people',
+  'pricetag', 'cart', 'chatbubbles', 'briefcase', 'calculator', 'pie-chart',
+  'wallet', 'card', 'stats-chart', 'home', 'business', 'create', 'image',
+  'camera', 'videocam', 'document-text', 'megaphone', 'mic', 'layers',
+  'color-palette', 'flash', 'checkmark-circle', 'help-circle',
+  'information-circle', 'star', 'trophy', 'flag', 'map', 'compass', 'key',
+  'lock-open', 'rocket', 'thumbs-up', 'hand-left', 'git-branch', 'repeat',
+  'swap-horizontal', 'funnel', 'list', 'grid', 'cloud', 'globe',
+  'shield-checkmark', 'cube', 'build', 'hardware-chip', 'code-slash',
+  'terminal', 'search', 'speedometer', 'trending-up', 'trending-down',
+  'alert-circle', 'close-circle', 'calendar', 'person', 'ribbon', 'medal',
+  'sparkles', 'gift', 'heart', 'planet', 'scale', 'timer', 'eye',
+  'chatbox', 'clipboard', 'pencil', 'location', 'albums', 'archive',
+] as const;
+
+export type LessonCardIcon = (typeof LESSON_CARD_ICONS)[number];
 
 export interface Lesson {
   id: string;

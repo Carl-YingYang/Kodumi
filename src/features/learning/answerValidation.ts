@@ -9,6 +9,8 @@ import {
   OrderStepsQuestion,
   Question,
   SubmissionPayload,
+  TrueFalseQuestion,
+  WordBankQuestion,
   WriteCodeQuestion,
 } from '@/types';
 
@@ -102,6 +104,27 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
     case 'sort_buckets': {
       const q = question as SortBucketsQuestion;
       return { correct: placementIsCorrect(q, payload.placement ?? {}), correctAnswerText: correctBucketsText(q) };
+    }
+    // True/False: the submission must carry an explicit boolean verdict that
+    // equals the authored one. Missing/undefined verdicts fail (never pass by
+    // default), so an unanswered tap-through can never be graded correct.
+    case 'true_false': {
+      const q = question as TrueFalseQuestion;
+      const chosen = payload.booleanAnswer;
+      const correct = typeof chosen === 'boolean' && chosen === q.correctAnswer;
+      return { correct, correctAnswerText: q.correctAnswer ? 'True' : 'False' };
+    }
+    // Word bank: the tapped chip ids must equal the correct sequence exactly
+    // (same length, same order). Unknown ids fail; duplicates fail (a chip
+    // can only be used once).
+    case 'word_bank': {
+      const q = question as WordBankQuestion;
+      const chosen = payload.wordIds ?? [];
+      const correct =
+        chosen.length === q.correctWordIds.length &&
+        q.correctWordIds.every((id, position) => chosen[position] === id) &&
+        new Set(chosen).size === chosen.length;
+      return { correct, correctAnswerText: correctWordsText(q) };
     }
     case 'write_code':
     case 'mini_challenge': {
@@ -220,6 +243,10 @@ export function correctAnswerText(question: Question): string {
     case 'write_code':
     case 'mini_challenge':
       return question.sampleSolution;
+    case 'true_false':
+      return (question as TrueFalseQuestion).correctAnswer ? 'True' : 'False';
+    case 'word_bank':
+      return correctWordsText(question as WordBankQuestion);
     default:
       return '';
   }
@@ -270,4 +297,11 @@ function correctBucketsText(question: SortBucketsQuestion): string {
     byBucket.set(item.bucketId, list);
   }
   return [...byBucket.entries()].map(([id, texts]) => `${labels.get(id) ?? id}: ${texts.join('; ')}`).join('\n');
+}
+
+/** The filled-in sentence for the word_bank feedback sheet. */
+function correctWordsText(question: WordBankQuestion): string {
+  const byId = new Map(question.bank.map((b) => [b.id, b.text]));
+  const words = question.correctWordIds.map((id) => byId.get(id) ?? id);
+  return question.sentence.replace('___', words.join(' '));
 }
