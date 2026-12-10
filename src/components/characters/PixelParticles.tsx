@@ -9,7 +9,9 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 
-import { STAR_SPARKLE } from '@/assets/sprites';
+// Raw asset kept in assets/icons (never deleted); the module that used to
+// re-export it (src/assets/sprites.ts) is gone with the legacy sprite code.
+const STAR_SPARKLE = require('../../../assets/icons/star_sparkle.png');
 
 interface ParticleSeed {
   angle: number;

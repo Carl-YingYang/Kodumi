@@ -13,7 +13,7 @@ import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { CharacterStage } from '@/components/characters/CharacterStage';
+import { CompanionMascot, type MascotState } from '@/components/characters/CompanionMascot';
 import { ExerciseRenderer } from '@/components/exercises';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -266,7 +266,7 @@ export default function LessonScreen() {
 
   // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
   // the economy spec in features/market/economy/README.md.
-  const { actions: marketActions } = useMarketStore();
+  const { data: marketData, actions: marketActions } = useMarketStore();
 
   // Double-tap guards: continue/fix-continue trigger async persistence and
   // phase transitions; a second tap while one is in flight must be ignored.
@@ -544,7 +544,10 @@ export default function LessonScreen() {
           lessonXp: summary.questionXp,
           streakDays: summary.streakDays,
           firstTryPerfect: learn.submitted > 0 && learn.firstCorrect === learn.submitted,
-          equippedCompanionId: state?.selectedCompanion ?? null,
+          // The perk system reads CATALOG ids: the equipped companion from the
+          // market store (not the legacy selectedCompanion enum, which always
+          // resolved to "no perk").
+          equippedCompanionId: marketData?.equipped ?? null,
           unitJustCompleted: summary.moduleJustCompleted,
           courseJustCompleted: summary.courseCompleted,
         });
@@ -799,7 +802,6 @@ export default function LessonScreen() {
     );
   }
 
-  const companion = state.selectedCompanion;
   const module = getModule(course, lesson.moduleId);
   const totalXpOfLesson = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
   const alreadyCompleted = isLessonCompleted(course, lesson.id, state.courses[course.id] ?? {
@@ -853,7 +855,8 @@ export default function LessonScreen() {
 
           <NeoCard bg={C.secondaryBlue}>
             <View style={styles.questMetaRow}>
-              <CharacterStage companion={companion} size="md" style={styles.questSprite} />
+              {/* Decorative: static idle frame of the equipped companion. */}
+              <CompanionMascot size={72} state="idle" animate={false} style={styles.questSprite} />
               <View style={{ flex: 1, gap: 8 }}>
                 <Text style={styles.questMetaTitle}>Your quest</Text>
                 <View style={styles.questMetaList}>
@@ -905,14 +908,15 @@ export default function LessonScreen() {
           (state.courses[course.id]?.completedLessonIds ?? []).includes(l.id)
         ).length
       : 0;
-    const companionState = accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'confused';
+    const mascotState: MascotState =
+      accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'sad';
     const minutes = formatActiveDuration(finished.durationSec);
 
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>Lesson complete!</Text>
-          <CharacterStage companion={companion} state={companionState} size="hero" burstKey={burst} />
+          <CompanionMascot size={192} state={mascotState} burstKey={burst} />
           <Text style={styles.companionMessage}>{celebrationText}</Text>
 
           <View style={styles.resultChips}>
@@ -1133,7 +1137,7 @@ export default function LessonScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
-          <CharacterStage companion={companion} state="confused" size="hero" />
+          <CompanionMascot size={192} state="surprised" animate={false} />
           <Text style={styles.companionMessage}>
             {repeat ? FIX_INTRO_COPY.repeat : FIX_INTRO_COPY.first}
           </Text>
@@ -1229,7 +1233,6 @@ export default function LessonScreen() {
 
         {fixResult ? (
           <FeedbackFooter
-            companion={companion}
             correct={fixResult.correct}
             correctAnswerText={fixResult.correct ? null : fixResult.correctAnswerText}
             monospaceAnswer={answerIsMonospace(fixQuestion)}
@@ -1332,7 +1335,6 @@ export default function LessonScreen() {
       {/* Feedback footer (normal flex child - never covers the exercise) */}
       {result ? (
         <FeedbackFooter
-          companion={companion}
           correct={result.correct}
           xpLabel={
             result.correct

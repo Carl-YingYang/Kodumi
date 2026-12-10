@@ -5,7 +5,7 @@ import type { ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { CharacterStage } from '@/components/characters/CharacterStage';
+import { CompanionMascot, type MascotState } from '@/components/characters/CompanionMascot';
 import { ExerciseRenderer } from '@/components/exercises';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
@@ -374,7 +374,6 @@ export default function ExamScreen() {
     );
   }
 
-  const companion = state.selectedCompanion;
   const blueprint = getExamBlueprint(course, kind, moduleId);
   const mod = moduleId ? getModule(course, moduleId) : undefined;
 
@@ -502,7 +501,7 @@ export default function ExamScreen() {
 
   // ------------------------------------------------------------------ results
   if (phase === 'results' && result) {
-    const companionState = result.passed ? 'celebrate' : 'confused';
+    const mascotState: MascotState = result.passed ? 'celebrate' : 'sad';
     const message = result.passed
       ? kind === 'diagnostic'
         ? 'Proven! The module is now marked as tested out.'
@@ -517,7 +516,7 @@ export default function ExamScreen() {
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>{result.passed ? 'Exam passed!' : 'Exam submitted'}</Text>
-          <CharacterStage companion={companion} state={companionState} size="hero" burstKey={1} />
+          <CompanionMascot size={192} state={mascotState} burstKey={1} />
           <Text style={styles.companionMessage}>{message}</Text>
 
           <View style={styles.scoreRow}>
@@ -749,7 +748,6 @@ export default function ExamScreen() {
 
         {fixResult ? (
           <FeedbackFooter
-            companion={companion}
             correct={fixResult.correct}
             correctAnswerText={fixResult.correct ? null : fixResult.correctAnswerText}
             monospaceAnswer={answerIsMonospace(question)}
@@ -787,7 +785,7 @@ export default function ExamScreen() {
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>Corrections reviewed!</Text>
-          <CharacterStage companion={companion} state="happy" size="hero" burstKey={1} />
+          <CompanionMascot size={192} state="happy" burstKey={1} />
           <Text style={styles.companionMessage}>
             You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
             stays exactly as it was - retake the exam anytime for a fresh score.

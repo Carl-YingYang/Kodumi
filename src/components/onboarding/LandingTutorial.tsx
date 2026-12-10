@@ -14,13 +14,12 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
-import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
+import { CompanionMascot, type MascotState } from '@/components/characters/CompanionMascot';
 import { Chip } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, accentBg, type Palette } from "@/constants/theme";
 import { useAudio } from '@/features/audio/AudioProvider';
 import { useThemeColors } from '@/state/ThemeProvider';
-import type { CompanionId } from '@/types';
 
 export interface LandingTutorialProps {
   /**
@@ -40,7 +39,8 @@ interface Slide {
   title: string;
   body: string;
   icon?: keyof typeof Ionicons.glyphMap;
-  sprite?: CompanionId;
+  /** Mascot frame to show instead of the icon (Kodumi - nothing is equipped yet). */
+  mascot?: MascotState;
   bullets?: string[];
 }
 
@@ -50,7 +50,7 @@ const SLIDES: Slide[] = [
     accent: 'blue',
     title: 'Welcome to Kodumi!',
     body: 'Learn real Python and C# in tiny, bite-size lessons - right on this device, 100% offline.',
-    sprite: 'nimbus',
+    mascot: 'idle',
   },
   {
     key: 'learn',
@@ -80,7 +80,7 @@ const SLIDES: Slide[] = [
     accent: 'coral',
     title: 'Bring a companion',
     body: 'A pixel friend joins your lessons, exams and celebrations. Unlock four more as you keep learning.',
-    sprite: 'mochi',
+    mascot: 'happy',
   },
   {
     key: 'streak',
@@ -190,8 +190,10 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
               { backgroundColor: accents[slide.accent] ?? C.secondaryBlue, borderColor: C.outline },
             ]}
           >
-            {slide.sprite ? (
-              <AnimatedSprite companion={slide.sprite} size="lg" float />
+            {slide.mascot ? (
+              /* Onboarding runs before any companion is equipped: Kodumi (the
+                 starter) is pinned here via the explicit id. */
+              <CompanionMascot companionId="kodumi" state={slide.mascot} size={128} animate={slide.mascot === 'idle'} />
             ) : (
               <View style={[styles.iconCircle, { backgroundColor: C.surface, borderColor: C.outline }]}>
                 <Ionicons name={slide.icon ?? 'book'} size={38} color={C.navy} />

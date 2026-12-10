@@ -30,21 +30,24 @@ import Animated, {
     withSpring,
 } from "react-native-reanimated";
 
-import { AnimatedSprite } from "@/components/characters/AnimatedSprite";
+import { CompanionMascot, type MascotState } from "@/components/characters/CompanionMascot";
 import { NeoButton } from "@/components/ui/NeoButton";
 import { Chip } from "@/components/ui/primitives";
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from "@/state/ThemeProvider";
-import type { CompanionId, Question, SpriteState } from "@/types";
+import type { Question } from "@/types";
 
 // ---------------------------------------------------------------------------
 // Props
 // ---------------------------------------------------------------------------
 
 export interface FeedbackFooterProps {
-  /** Companion shown as a small sprite next to the verdict. */
-  companion: CompanionId;
-  /** Whether the submission was correct (drives title, sprite and colors). */
+  /**
+   * Explicit companion id override. Omit to render the player's EQUIPPED
+   * companion (the learning mascot) - the default everywhere.
+   */
+  companionId?: string | null;
+  /** Whether the submission was correct (drives title, mascot and colors). */
   correct: boolean;
   /** Verdict title override; defaults to "Nice work!" / "Not quite!". */
   title?: string;
@@ -91,11 +94,15 @@ export function answerIsMonospace(question: Question): boolean {
 // Component
 // ---------------------------------------------------------------------------
 
-const SPRITE_SCALE = 0.55;
-const SPRITE_NEGATIVE_MARGIN = -22;
+/**
+ * How long the reaction frame (happy / sad) holds before settling back to
+ * idle. Reduced-motion users see the same swap (it is a state change, not an
+ * animation) - the mascot never loops in the footer.
+ */
+const REACTION_HOLD_MS = 1400;
 
 export function FeedbackFooter({
-  companion,
+  companionId,
   correct,
   title,
   xpLabel,
@@ -122,7 +129,15 @@ export function FeedbackFooter({
     transform: [{ translateY: enterY.value }],
   }));
 
-  const spriteState: SpriteState = correct ? "happy" : "confused";
+  // Brief reaction (happy on correct, sad on wrong) that settles back to a
+  // calm idle frame after REACTION_HOLD_MS. The reaction frame comes from the
+  // `correct` initial state (the footer unmounts between verdicts, so every
+  // mount starts fresh); the effect only schedules the async settle-back.
+  const [mascotState, setMascotState] = useState<MascotState>(correct ? "happy" : "sad");
+  useEffect(() => {
+    const timer = setTimeout(() => setMascotState("idle"), REACTION_HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [correct]);
   const resolvedTitle = title ?? (correct ? "Nice work!" : "Not quite!");
   const showCorrectAnswer = !correct && Boolean(correctAnswerText);
 
@@ -132,11 +147,13 @@ export function FeedbackFooter({
       accessibilityLiveRegion="polite"
     >
       <View style={styles.statusRow}>
-        <AnimatedSprite
-          companion={companion}
-          state={spriteState}
-          size="md"
-          style={styles.sprite}
+        {/* Static single frame (decoration): no loop, 1.4s reaction then idle. */}
+        <CompanionMascot
+          companionId={companionId}
+          state={mascotState}
+          size={64}
+          animate={false}
+          style={styles.mascot}
         />
         <Text
           style={[styles.title, { color: correct ? C.success : C.danger }]}
@@ -231,10 +248,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
       flexShrink: 0,
     },
-    sprite: {
-      transform: [{ scale: SPRITE_SCALE }],
-      marginHorizontal: SPRITE_NEGATIVE_MARGIN,
-      marginVertical: SPRITE_NEGATIVE_MARGIN,
+    mascot: {
+      // Nudge the small mascot into the row's optical line without transforms.
+      marginLeft: -6,
     },
     title: {
       flex: 1,

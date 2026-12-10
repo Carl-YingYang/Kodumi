@@ -7,7 +7,7 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { CourseSearchBar } from '@/components/courses/CourseSearchBar';
-import { AnimatedSprite } from '@/components/characters/AnimatedSprite';
+import { CompanionMascot } from '@/components/characters/CompanionMascot';
 import { GamesListSkeleton } from '@/components/games/GamesListSkeleton';
 import { PublicGameRow } from '@/components/games/PublicGameRow';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
@@ -329,7 +329,7 @@ export function PublicGamesModal({ visible, onClose, onCreateGame }: PublicGames
       {!user ? (
         // Signed-out state (guests never fetch discovery)
         <View style={styles.stateBox}>
-          <AnimatedSprite companion="nimbus" state="idle" size="md" float />
+          <CompanionMascot size={96} state="idle" />
           <Text style={[styles.stateTitle, { color: C.navy }]}>Sign in to browse games</Text>
           <Text style={[styles.stateBody, { color: C.textMuted }]}>
             Public games and your joined games show up here.
@@ -487,7 +487,7 @@ export function PublicGamesModal({ visible, onClose, onCreateGame }: PublicGames
 
           {listEmpty && !debouncedSearch ? (
             <View style={styles.stateBox}>
-              <AnimatedSprite companion="mochi" state="idle" size="md" float />
+              <CompanionMascot size={96} state="happy" />
               <Text style={[styles.stateTitle, { color: C.navy }]}>No public games yet</Text>
               <Text style={[styles.stateBody, { color: C.textMuted }]}>
                 When Game Masters open games to everyone, they show up here.
