@@ -1,23 +1,30 @@
 /**
- * FoodTray: the Feed flow. A COMPACT horizontal tray of the three foods
- * (icon, name, price with the Inkbits currency icon or "Free", and the
- * Hunger it restores) that slides up above the action dock.
+ * FoodTray: the Feed flow. A COMPACT horizontal tray of the three foods —
+ * each shows its CUSTOM 32px pixel sprite (drawn for exactly these foods by
+ * tools/generate-food-sprites.mjs in the Cozy Food pack's palette + 1px
+ * outline; the pack itself has no rice ball / dumpling / spirit fruit and
+ * mislabeling an unrelated sprite is forbidden), the name, the Inkbits cost
+ * (CurrencyIcon — the app's own ink-drop gem; a generic coin icon would
+ * misrepresent the currency) and the Hunger it restores. Unaffordable foods
+ * gray out with the reason; the free Rice ball stays available no matter
+ * what (exact ids/prices/spending logic unchanged — the store spends
+ * atomically).
  *
  * Layering: the tray renders OVER the stage area (it floats above the
  * companion's feet), so it carries an explicit zIndex: Z.OVERLAY paired
  * with the ladder's Android elevation (see constants/z.ts) — native
  * stacking can no longer depend on sibling order or ambient elevation.
  * The compact one-row layout keeps the companion's face, sprite reaction
- * and thought bubble fully visible while the tray is open; feeding closes
- * the tray so the eating animation and the bounded happy reaction play
- * unobstructed.
+ * and thought bubble fully visible while the tray is open (it never covers
+ * the face/mouth); feeding closes the tray so the eating animation and the
+ * bounded happy reaction play unobstructed.
  *
  * Tap-to-feed is always available (accessibility first); drag-to-mouth is
- * layered on in the interactions phase. Paid foods are disabled with a
- * reason when the balance is short — the free Rice ball stays available no
- * matter what.
+ * layered on: each item is a gesture responder that reports to the room,
+ * which renders the drag ghost and resolves the drop.
  */
 import { useEffect, useMemo, useState } from 'react';
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View, type GestureResponderEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
@@ -35,11 +42,15 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import { FOODS, FOOD_ORDER } from '@/features/care/careConstants';
 import type { FeedId } from '@/features/care/careTypes';
 
-/** Food icons drawn with Ionicons (no new assets). */
-export const FOOD_ICON: Record<FeedId, { icon: keyof typeof Ionicons.glyphMap; bg: keyof Palette }> = {
-  'rice-ball': { icon: 'ellipse', bg: 'surface' },
-  dumpling: { icon: 'ios-pizza' as keyof typeof Ionicons.glyphMap, bg: 'yellow' },
-  'spirit-fruit': { icon: 'nutrition', bg: 'lavender' },
+/**
+ * The custom food sprites (assets/foods/icons/outline/32px/custom/). Static
+ * requires so Metro bundles each file; rendered at 32dp so the 32-texel art
+ * maps to an integer texel-per-dpr ratio on every standard density.
+ */
+export const FOOD_SPRITE: Record<FeedId, number> = {
+  'rice-ball': require('@/assets/foods/icons/outline/32px/custom/rice-ball.png'),
+  dumpling: require('@/assets/foods/icons/outline/32px/custom/dumpling.png'),
+  'spirit-fruit': require('@/assets/foods/icons/outline/32px/custom/spirit-fruit.png'),
 };
 
 export function FoodTray({
@@ -114,7 +125,6 @@ export function FoodTray({
           {FOOD_ORDER.map((id) => {
             const food = FOODS[id];
             const affordable = food.cost === 0 || balance >= food.cost;
-            const meta = FOOD_ICON[id];
             return (
               <View
                 key={id}
@@ -128,8 +138,8 @@ export function FoodTray({
                 onResponderRelease={(e) => onFoodDragEnd?.(id, e)}
                 onResponderTerminate={(e) => onFoodDragEnd?.(id, e)}
               >
-                <View style={[styles.foodIcon, { backgroundColor: C[meta.bg], borderColor: C.outline }]}>
-                  <Ionicons name={meta.icon} size={20} color={C.navy} />
+                <View style={[styles.foodIcon, { borderColor: C.outline }]}>
+                  <Image source={FOOD_SPRITE[id]} style={styles.foodSprite} contentFit="fill" />
                 </View>
                 <Text style={[styles.foodName, { color: affordable ? C.navy : C.textMuted }]} numberOfLines={1}>
                   {food.name}
@@ -221,10 +231,14 @@ const makeStyles = (C: Palette) =>
       width: 40,
       height: 40,
       borderRadius: 999,
-      borderWidth: 2.5,
+      borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
       marginBottom: 2,
+    },
+    foodSprite: {
+      width: 32,
+      height: 32,
     },
     foodName: {
       fontFamily: FONT.bold,

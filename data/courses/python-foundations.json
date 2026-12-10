@@ -1513,6 +1513,41 @@
             }
           ],
           "correctAnswerId": "xq1-a1"
+        },
+        {
+          "id": "l04-variables-i1",
+          "courseId": "python-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-variables",
+          "topicId": "t-variables",
+          "learningObjective": "Explain how variables store and replace values.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your classmate Bea wrote score = 10 for your game project, then later typed Score = 25 hoping to raise the points. The program still prints 10, and she cannot see why.",
+          "role": "You are the debugging buddy sitting beside her.",
+          "explanation": "Python names are case sensitive, so Score is a brand-new box while score still holds 10. Updating the same name fixes the program.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "l04-variables-i1-a0",
+              "text": "Delete the first line so only Score = 25 remains"
+            },
+            {
+              "id": "l04-variables-i1-a1",
+              "text": "Point out that Score and score are two different boxes, and change the second line to score = 25"
+            },
+            {
+              "id": "l04-variables-i1-a2",
+              "text": "Tell her to rename everything to player_points to be safe"
+            }
+          ],
+          "correctAnswerId": "l04-variables-i1-a1",
+          "consequences": {
+            "l04-variables-i1-a0": "Deleting the first line hides the real problem; the program now crashes with a NameError because score was never created.",
+            "l04-variables-i1-a1": "Bea sees that names are case sensitive, so the update now lands in the same box and the program prints 25.",
+            "l04-variables-i1-a2": "Renaming can work, but it skips the lesson: the bug is case sensitivity, not the name choice."
+          }
         }
       ]
     },
@@ -2960,6 +2995,43 @@
             }
           ],
           "correctAnswerId": "xq1-a1"
+        },
+        {
+          "id": "l08-if-else-i1",
+          "courseId": "python-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-if-else",
+          "topicId": "t-conditions",
+          "learningObjective": "Trace if / else branches in order.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Python runs top to bottom: assign the value first, test the condition, run the matching branch, and the else never runs when the if was True.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "l08-if-else-i1-s2",
+              "text": "Run the indented print(\"Hot\") block"
+            },
+            {
+              "id": "l08-if-else-i1-s3",
+              "text": "Skip the else block and finish the program"
+            },
+            {
+              "id": "l08-if-else-i1-s0",
+              "text": "Read the line temp = 33 and store the value"
+            },
+            {
+              "id": "l08-if-else-i1-s1",
+              "text": "Check if temp > 30: the condition is True"
+            }
+          ],
+          "correctOrder": [
+            "l08-if-else-i1-s0",
+            "l08-if-else-i1-s1",
+            "l08-if-else-i1-s2",
+            "l08-if-else-i1-s3"
+          ]
         }
       ]
     },
@@ -5212,6 +5284,41 @@
             }
           ],
           "correctAnswerId": "xq1-a1"
+        },
+        {
+          "id": "l14-debugging-i1",
+          "courseId": "python-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-debugging",
+          "topicId": "t-debugging",
+          "learningObjective": "Fix errors one targeted change at a time.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your program stops with an IndentationError on line 4. Your cousin Leo wants to delete the whole loop and rewrite it from memory. Your demo starts in two minutes.",
+          "role": "You get one clean attempt before the demo.",
+          "explanation": "Error messages point at a specific line and cause. Fix one thing at a time, rerun, and let the program tell you what is next.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "l14-debugging-i1-a0",
+              "text": "Delete the loop and rewrite everything from scratch"
+            },
+            {
+              "id": "l14-debugging-i1-a1",
+              "text": "Open line 4, fix the spacing so the loop body lines up, then run again"
+            },
+            {
+              "id": "l14-debugging-i1-a2",
+              "text": "Wrap the loop in try and except so the error stops showing"
+            }
+          ],
+          "correctAnswerId": "l14-debugging-i1-a1",
+          "consequences": {
+            "l14-debugging-i1-a0": "The rewrite eats your two minutes and can stack brand-new bugs on top of the old one.",
+            "l14-debugging-i1-a1": "One small targeted fix solves the exact error the message pointed at, and the rerun tells you immediately whether it worked.",
+            "l14-debugging-i1-a2": "Hiding the error does not fix the spacing; the program still runs wrongly, just quietly."
+          }
         }
       ]
     },

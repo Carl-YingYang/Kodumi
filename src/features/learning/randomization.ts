@@ -1,4 +1,4 @@
-import { ChoiceQuestion, Question } from '@/types';
+import { Answer, Question } from '@/types';
 
 /**
  * Seeded randomization utilities.
@@ -40,19 +40,24 @@ export function shuffleWithSeed<T>(items: readonly T[], rng: () => number): T[] 
 }
 
 /** Shuffled answer-id order for a choice question (stable ids, not indexes). */
-export function shuffledChoiceOrder(question: ChoiceQuestion, rng: () => number): string[] {
+export function shuffledChoiceOrder(question: { answers: Answer[] }, rng: () => number): string[] {
   return shuffleWithSeed(
     question.answers.map((a) => a.id),
     rng
   );
 }
 
-/** Shuffled display order (block indices) for an arrange question. */
-export function shuffledArrangeOrder(question: { blocks: string[] }, rng: () => number): number[] {
+/** Shuffled display order (indices 0..count-1) used for arrange + order_steps. */
+export function shuffledIndexOrder(count: number, rng: () => number): number[] {
   return shuffleWithSeed(
-    question.blocks.map((_, i) => i),
+    Array.from({ length: count }, (_, i) => i),
     rng
   );
+}
+
+/** Shuffled display order (block indices) for an arrange question. */
+export function shuffledArrangeOrder(question: { blocks: string[] }, rng: () => number): number[] {
+  return shuffledIndexOrder(question.blocks.length, rng);
 }
 
 /**
@@ -62,7 +67,21 @@ export function shuffledArrangeOrder(question: { blocks: string[] }, rng: () => 
 export function buildChoiceOrderMap(questions: Question[], rng: () => number): Record<string, string[]> {
   const map: Record<string, string[]> = {};
   for (const q of questions) {
-    if (q.type === 'multiple_choice' || q.type === 'predict_output' || q.type === 'missing_code' || q.type === 'correct_syntax' || q.type === 'find_error') {
+    // Visual comparison options shuffle like choice answers (ids in `options`).
+    if (q.type === 'visual_compare') {
+      map[q.id] = shuffledChoiceOrder({ answers: q.options.map((o) => ({ id: o.id, text: o.label })) }, rng);
+      continue;
+    }
+    if (
+      q.type === 'multiple_choice' ||
+      q.type === 'predict_output' ||
+      q.type === 'missing_code' ||
+      q.type === 'correct_syntax' ||
+      q.type === 'find_error' ||
+      // Scenario decisions shuffle like ordinary choice questions (stable ids
+      // make any order safe).
+      q.type === 'scenario_choice'
+    ) {
       map[q.id] = shuffledChoiceOrder(q, rng);
     }
   }

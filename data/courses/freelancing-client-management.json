@@ -953,6 +953,43 @@
             }
           ],
           "correctAnswerId": "fl-l05-client-proposals-q5-a0"
+        },
+        {
+          "id": "fl-l05-client-proposals-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "Structure a short proposal around the client’s stated problem.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "A strong proposal proves you read the post, shows fit, states a clear price and makes replying easy — short and specific beats long and generic.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "fl-l05-client-proposals-i1-s2",
+              "text": "Sketch a simple plan with a clear price, like ₱800 per article"
+            },
+            {
+              "id": "fl-l05-client-proposals-i1-s3",
+              "text": "End with an easy next step, such as asking which angle they prefer"
+            },
+            {
+              "id": "fl-l05-client-proposals-i1-s0",
+              "text": "Read the job post and name the client’s exact problem in your first line"
+            },
+            {
+              "id": "fl-l05-client-proposals-i1-s1",
+              "text": "Attach one or two samples that match that kind of work"
+            }
+          ],
+          "correctOrder": [
+            "fl-l05-client-proposals-i1-s0",
+            "fl-l05-client-proposals-i1-s1",
+            "fl-l05-client-proposals-i1-s2",
+            "fl-l05-client-proposals-i1-s3"
+          ]
         }
       ]
     },
@@ -1129,6 +1166,41 @@
             }
           ],
           "correctAnswerId": "fl-l06-pricing-and-scope-q5-a1"
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Recognize when a request falls outside the agreed scope.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "You agreed to edit six articles for ₱4,800. After delivering, the client asks you to also design a cover image and fix their website banner, \"since you are already there.\"",
+          "role": "You want to keep the client and protect your time.",
+          "explanation": "Scope is the list your price covers; requests beyond it are new work, and new work gets a new price.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-i1-a0",
+              "text": "Do everything quietly for free to avoid an awkward conversation"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i1-a1",
+              "text": "Deliver the six articles as agreed, then quote the design and banner as new work with its own price and deadline"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i1-a2",
+              "text": "Refuse both requests and stop replying until the invoice is paid"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-i1-a1",
+          "consequences": {
+            "fl-l06-pricing-and-scope-i1-a0": "Unbilled work becomes expected work; the next project starts with even more free extras.",
+            "fl-l06-pricing-and-scope-i1-a1": "The scope stays honest and the client can decide freely; you stay professional and get paid for the new work.",
+            "fl-l06-pricing-and-scope-i1-a2": "Silence reads as rude; clients rehire freelancers who communicate clearly, not those who go cold."
+          }
         }
       ]
     },
@@ -1833,6 +1905,51 @@
             }
           ],
           "correctAnswerId": "fl-l10-invoices-payments-relationships-q5-a1"
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-xm1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Write a clear invoice with amount, due date, and payment method.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write the invoice for your finished project, plus the polite follow-up line you would send if it goes unpaid past the due date.",
+          "explanation": "An invoice that gets paid states what was delivered, the amount, the due date and how to pay — and late payments get a polite, professional nudge.",
+          "xp": 20,
+          "starter": "Delivered: \nAmount due: \nDue date: \nPayment method: \nFollow-up line: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "The amount due includes a number",
+              "pattern": "^Amount due:.*\\d",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "A due date is written",
+              "pattern": "^Due date:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "A payment method is named",
+              "pattern": "^Payment method:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c4",
+              "label": "The follow-up line is filled in",
+              "pattern": "^Follow-up line:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Delivered: Six edited articles, final versions\nAmount due: ₱4,800\nDue date: March 15\nPayment method: Bank transfer or GCash\nFollow-up line: Hi! Just a friendly note that invoice #12 (₱4,800) was due yesterday — let me know if you need anything from me to process it."
         }
       ]
     }

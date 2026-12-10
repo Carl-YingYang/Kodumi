@@ -55,7 +55,22 @@ const SUPPORTED_TYPES = new Set([
   'multiple_choice', 'predict_output', 'missing_code', 'correct_syntax', 'find_error',
   'understand_code', 'trace_code', 'arrange_code', 'complete_code', 'debug_code',
   'write_code', 'mini_challenge',
+  // Task 4-b interactive types (rendered by the new interactive components).
+  'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
 ]);
+
+// Appended interactive questions allowed at the end of new-course lessons.
+const INTERACTIVE_APPEND_TYPES = new Set([
+  'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare', 'mini_challenge',
+]);
+
+// Shared 28-color palette (assets/foods/palette.hex == assets/UI_Kit/palette.hex).
+const PALETTE = new Set(
+  readFileSync(join(root, 'assets', 'foods', 'palette.hex'), 'utf8')
+    .split(/\r?\n/)
+    .map((line) => line.trim().toLowerCase().replace(/^#/, ''))
+    .filter(Boolean)
+);
 
 let errors = 0;
 let warnings = 0;
@@ -253,10 +268,14 @@ function validateCourse(courseId, spec, isPreExisting) {
       warn(scope, `intro body ${words} words (target 70-120)`);
     }
 
-    // 9. Exactly five questions (new courses).
+    // 9. Exactly five base questions (new courses) plus at most two appended
+    //    interactive questions (validated in the id-convention block below).
     const questions = lesson.questions ?? [];
-    if (!isPreExisting && questions.length !== 5) {
-      fail(scope, `expected exactly 5 questions, found ${questions.length}`);
+    if (!isPreExisting && questions.length < 5) {
+      fail(scope, `expected exactly 5 base questions plus optional interactive additions, found ${questions.length}`);
+    }
+    if (!isPreExisting && questions.length > 7) {
+      fail(scope, `too many questions (${questions.length}); max is 5 base + 2 interactive`);
     }
     if (questions.length === 0) fail(scope, `${tag} no questions`, isPreExisting);
 
@@ -307,23 +326,150 @@ function validateCourse(courseId, spec, isPreExisting) {
           }
         }
       }
+
+      // -----------------------------------------------------------------
+      // Task 4-b interactive types: strict structural checks per type.
+      // -----------------------------------------------------------------
+      if (q.type === 'scenario_choice') {
+        if (!q.scenario || String(q.scenario).trim().length === 0) {
+          fail(qscope, `scenario_choice missing scenario text`);
+        }
+        if (answers.length < 3 || answers.length > 4) {
+          fail(qscope, `scenario_choice expects 3-4 answers, found ${answers.length}`);
+        } else {
+          const ids = answers.map((a) => a.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `scenario_choice duplicate answer ids`);
+          for (const a of answers) {
+            if (!a.id || !a.text || String(a.text).trim().length === 0) fail(qscope, `scenario_choice empty answer id/text`);
+          }
+          if (!answers.some((a) => a.id === q.correctAnswerId)) {
+            fail(qscope, `scenario_choice correctAnswerId "${q.correctAnswerId}" does not match any answer`);
+          }
+          const cons = q.consequences ?? {};
+          for (const id of ids) {
+            if (!cons[id] || String(cons[id]).trim().length === 0) {
+              fail(qscope, `scenario_choice missing consequence for answer "${id}"`);
+            }
+          }
+          for (const key of Object.keys(cons)) {
+            if (!ids.includes(key)) fail(qscope, `scenario_choice consequence key "${key}" does not match any answer`);
+          }
+        }
+      } else if (q.type === 'order_steps') {
+        const steps = q.steps ?? [];
+        if (steps.length < 4 || steps.length > 5) {
+          fail(qscope, `order_steps expects 4-5 steps, found ${steps.length}`);
+        } else {
+          const ids = steps.map((s) => s.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `order_steps duplicate step ids`);
+          for (const s of steps) {
+            if (!s.id || !s.text || String(s.text).trim().length === 0) fail(qscope, `order_steps empty step id/text`);
+          }
+          if (!Array.isArray(q.correctOrder) || q.correctOrder.length !== steps.length) {
+            fail(qscope, `order_steps correctOrder length ${q.correctOrder?.length} != step count ${steps.length}`);
+          } else if ([...q.correctOrder].sort().join('|') !== [...ids].sort().join('|')) {
+            fail(qscope, `order_steps correctOrder is not a permutation of the step ids`);
+          }
+        }
+      } else if (q.type === 'allocate_budget') {
+        const cats = q.categories ?? [];
+        if (!Number.isInteger(q.total) || q.total <= 0) fail(qscope, `allocate_budget total must be a positive integer`);
+        if (!Number.isFinite(q.tolerance) || q.tolerance < 0) fail(qscope, `allocate_budget tolerance must be >= 0`);
+        if (!Array.isArray(cats) || cats.length < 2) {
+          fail(qscope, `allocate_budget expects at least 2 categories, found ${cats.length}`);
+        } else {
+          const ids = cats.map((c) => c.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `allocate_budget duplicate category ids`);
+          let sumLo = 0;
+          let sumHi = 0;
+          let rangesOk = true;
+          for (const c of cats) {
+            if (!c.id || !c.label || String(c.label).trim().length === 0) fail(qscope, `allocate_budget empty category id/label`);
+            if (!Number.isInteger(c.min) || !Number.isInteger(c.max) || c.min < 0 || c.min > c.max) {
+              fail(qscope, `allocate_budget invalid min/max for category "${c.id}"`);
+              rangesOk = false;
+            }
+            const t = (q.target ?? {})[c.id];
+            if (!Array.isArray(t) || t.length !== 2 || !Number.isInteger(t[0]) || !Number.isInteger(t[1]) || t[0] > t[1]) {
+              fail(qscope, `allocate_budget target range missing/invalid for category "${c.id}"`);
+              rangesOk = false;
+            } else {
+              if (Number.isInteger(c.min) && Number.isInteger(c.max) && (t[0] < c.min || t[1] > c.max)) {
+                fail(qscope, `allocate_budget target range [${t[0]}, ${t[1]}] outside min/max [${c.min}, ${c.max}] for "${c.id}"`);
+              }
+              sumLo += t[0];
+              sumHi += t[1];
+            }
+          }
+          if (rangesOk) {
+            const tol = q.tolerance ?? 0;
+            if (sumLo > q.total + tol || sumHi < q.total - tol) {
+              fail(qscope, `allocate_budget infeasible: ranges cover ${sumLo}-${sumHi} +/-${tol} but total is ${q.total}`);
+            }
+          }
+        }
+      } else if (q.type === 'visual_compare') {
+        const opts = q.options ?? [];
+        if (opts.length !== 2) {
+          fail(qscope, `visual_compare expects exactly 2 options, found ${opts.length}`);
+        } else {
+          const ids = opts.map((o) => o.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `visual_compare duplicate option ids`);
+          const LAYOUTS = new Set(['poster', 'slide', 'photo-frame', 'palette']);
+          for (const o of opts) {
+            if (!o.id || !o.label || String(o.label).trim().length === 0) fail(qscope, `visual_compare empty option id/label`);
+            const spec = o.spec ?? {};
+            if (!LAYOUTS.has(spec.layout)) fail(qscope, `visual_compare unknown spec.layout "${spec.layout}"`);
+            for (const key of ['bg', 'fg', 'accent']) {
+              if (spec[key] !== undefined && !PALETTE.has(String(spec[key]).toLowerCase().replace(/^#/, ''))) {
+                fail(qscope, `visual_compare spec.${key} "${spec[key]}" is not in the shared palette`);
+              }
+            }
+            if (spec.contrast !== undefined && !['low', 'medium', 'high'].includes(spec.contrast)) {
+              fail(qscope, `visual_compare unknown spec.contrast "${spec.contrast}"`);
+            }
+            if (spec.crop !== undefined && !['center', 'edge', 'cut', 'tight'].includes(spec.crop)) {
+              fail(qscope, `visual_compare unknown spec.crop "${spec.crop}"`);
+            }
+            for (const key of ['title', 'body']) {
+              if (typeof spec[key] !== 'string' || spec[key].trim().length === 0) {
+                fail(qscope, `visual_compare missing spec.${key}`);
+              }
+            }
+          }
+          if (!opts.some((o) => o.id === q.correctAnswerId)) {
+            fail(qscope, `visual_compare correctAnswerId "${q.correctAnswerId}" does not match any option`);
+          }
+        }
+      }
     }
 
-    // Answer-id convention (new courses): <lessonId>-qN-aK
+    // Answer-id convention (new courses): <lessonId>-qN-aK for the base five,
+    // then appended interactive questions use <lessonId>-iN / <lessonId>-xm1.
     if (spec) {
       const expectedIds = ['q1', 'q2', 'q3', 'q4', 'q5'].map((n) => `${lesson.id}-${n}`);
       const actualIds = questions.map((q) => q.id);
-      for (let i = 0; i < questions.length; i += 1) {
+      for (let i = 0; i < Math.min(5, questions.length); i += 1) {
         if (actualIds[i] !== expectedIds[i]) {
-          fail(qscope, `question id should be "${expectedIds[i]}"`);
+          fail(`${courseId}/${lesson.id}/${actualIds[i] ?? ''}`, `question id should be "${expectedIds[i]}"`);
           break;
         }
         const answers = questions[i].answers ?? [];
         answers.forEach((a, k) => {
           if (a.id !== `${lesson.id}-q${i + 1}-a${k}`) {
-            fail(qscope, `answer id should be "${lesson.id}-q${i + 1}-a${k}"`);
+            fail(`${courseId}/${lesson.id}/${actualIds[i]}`, `answer id should be "${lesson.id}-q${i + 1}-a${k}"`);
           }
         });
+      }
+      for (let i = 5; i < questions.length; i += 1) {
+        const q = questions[i];
+        if (!INTERACTIVE_APPEND_TYPES.has(q.type)) {
+          fail(`${courseId}/${lesson.id}/${q.id}`, `appended question must be an interactive type, found "${q.type}"`);
+        }
+        const expected = q.type === 'mini_challenge' ? `${lesson.id}-xm1` : `${lesson.id}-i${i - 4}`;
+        if (actualIds[i] !== expected) {
+          fail(`${courseId}/${lesson.id}/${q.id}`, `appended interactive question id should be "${expected}"`);
+        }
       }
     }
   }

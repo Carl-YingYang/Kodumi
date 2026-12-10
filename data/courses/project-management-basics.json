@@ -948,6 +948,43 @@
             }
           ],
           "correctAnswerId": "pm-l05-breaking-work-into-tasks-q5-a3"
+        },
+        {
+          "id": "pm-l05-breaking-work-into-tasks-i1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Apply task breakdown to a real deliverable.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Keep dividing until each task is concrete, assignable and verifiable; if nobody knows how to start today, it is still too big.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-i1-s2",
+              "text": "Split each chunk until tasks fit one focused sitting, like list twenty products"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-i1-s3",
+              "text": "Check each task: can one person start it today, and is done easy to verify?"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-i1-s0",
+              "text": "Start with the deliverable: launch the online shop"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-i1-s1",
+              "text": "Split it into chunks: products, photos, descriptions, prices, store page"
+            }
+          ],
+          "correctOrder": [
+            "pm-l05-breaking-work-into-tasks-i1-s0",
+            "pm-l05-breaking-work-into-tasks-i1-s1",
+            "pm-l05-breaking-work-into-tasks-i1-s2",
+            "pm-l05-breaking-work-into-tasks-i1-s3"
+          ]
         }
       ]
     },
@@ -1648,6 +1685,41 @@
             }
           ],
           "correctAnswerId": "pm-l09-managing-risks-q5-a3"
+        },
+        {
+          "id": "pm-l09-managing-risks-i1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Choose a response for a major risk.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the best response?",
+          "scenario": "Your barangay fiesta booth depends on one borrowed tent. The forecast gives a 60 percent chance of afternoon rain on booth day, and the tent’s owner is hard to reach.",
+          "role": "You lead the booth team.",
+          "explanation": "Risks get managed early: judge likelihood and damage, then avoid, reduce or prepare a backup while options are still open.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-i1-a0",
+              "text": "Wait until it actually rains before deciding anything, since the forecast might be wrong"
+            },
+            {
+              "id": "pm-l09-managing-risks-i1-a1",
+              "text": "List it as a likely and damaging risk, then reduce it: reserve a covered backup spot and pack a spare canopy"
+            },
+            {
+              "id": "pm-l09-managing-risks-i1-a2",
+              "text": "Cancel the booth now to be safe"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-i1-a1",
+          "consequences": {
+            "pm-l09-managing-risks-i1-a0": "Doing nothing turns a manageable risk into a day-of problem with no tent and no time left to fix it.",
+            "pm-l09-managing-risks-i1-a1": "You acted while options were open: the backup spot and spare canopy cut the impact even if the rain arrives.",
+            "pm-l09-managing-risks-i1-a2": "Cancelling throws away a good event over a risk that had much cheaper responses."
+          }
         }
       ]
     },
@@ -1823,6 +1895,44 @@
             }
           ],
           "correctAnswerId": "pm-l10-tracking-and-closing-q5-a3"
+        },
+        {
+          "id": "pm-l10-tracking-and-closing-xm1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Assemble a complete closing checklist.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your project’s closing checklist. Fill every line — a project is only done when the last line is settled.",
+          "explanation": "Closing is deliberate: deliverables handed over, tools returned, bills settled, team thanked, and lessons recorded while memories are fresh.",
+          "xp": 20,
+          "starter": "Deliverables handed over: \nBorrowed tools returned: \nBills settled: \nTeam thanked: \nLesson learned: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Every line is filled in",
+              "pattern": "^[A-Z][a-zA-Z\\s]+:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "A lesson is written down",
+              "pattern": "^Lesson learned:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "Money or tools are accounted for",
+              "pattern": "^(Borrowed tools returned|Bills settled):\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Deliverables handed over: Posters given to the SSC office.\nBorrowed tools returned: Hammer and tarp back to Mr. Cruz.\nBills settled: ₱340 printing fee paid in full.\nTeam thanked: Thank-you message sent in the group chat.\nLesson learned: Recruit volunteers two weeks earlier next time."
         }
       ]
     }

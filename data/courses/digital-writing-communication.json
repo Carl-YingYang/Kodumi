@@ -947,6 +947,48 @@
             }
           ],
           "correctAnswerId": "dw-l05-professional-email-q5-a3"
+        },
+        {
+          "id": "dw-l05-professional-email-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Place the request within the email.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Subject, greeting, point, request, sign-off: the skeleton respects the reader and keeps the ask impossible to miss.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "dw-l05-professional-email-i1-s3",
+              "text": "Make the request plain and answerable: may I still receive feedback?"
+            },
+            {
+              "id": "dw-l05-professional-email-i1-s4",
+              "text": "Sign off with your full name and section, then proofread the dates"
+            },
+            {
+              "id": "dw-l05-professional-email-i1-s0",
+              "text": "Write a subject line that sorts itself: Late submission of the science report, Section B"
+            },
+            {
+              "id": "dw-l05-professional-email-i1-s1",
+              "text": "Open with a polite greeting to your teacher"
+            },
+            {
+              "id": "dw-l05-professional-email-i1-s2",
+              "text": "State the main point in the first line: the report is late and submitted today"
+            }
+          ],
+          "correctOrder": [
+            "dw-l05-professional-email-i1-s0",
+            "dw-l05-professional-email-i1-s1",
+            "dw-l05-professional-email-i1-s2",
+            "dw-l05-professional-email-i1-s3",
+            "dw-l05-professional-email-i1-s4"
+          ]
         }
       ]
     },
@@ -1122,6 +1164,41 @@
             }
           ],
           "correctAnswerId": "dw-l06-social-media-captions-q5-a0"
+        },
+        {
+          "id": "dw-l06-social-media-captions-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Diagnose the too-many-requests problem.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your online clothing shop’s new dress post is not converting. The caption currently ends with five asks: like, share, follow, tag three friends, and check the bio link.",
+          "role": "You rewrite the caption tonight.",
+          "explanation": "Captions are signposts: hook first because apps truncate, then the details buyers want, then exactly one call to action.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-i1-a0",
+              "text": "Keep all five asks but add emojis so they stand out"
+            },
+            {
+              "id": "dw-l06-social-media-captions-i1-a1",
+              "text": "Lead with a hook like \"new stock alert\", list size, price and how to order in short lines, and end with one action: message us the word SUN to reserve"
+            },
+            {
+              "id": "dw-l06-social-media-captions-i1-a2",
+              "text": "Delete the caption entirely and let the photo speak"
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-i1-a1",
+          "consequences": {
+            "dw-l06-social-media-captions-i1-a0": "Decoration does not fix structure; five competing requests still scatter the scroller’s one tap.",
+            "dw-l06-social-media-captions-i1-a1": "The caption now matches how people read feeds: hook first, essentials second, exactly one call to action.",
+            "dw-l06-social-media-captions-i1-a2": "Without essentials like price and how to order, interested scrollers have nothing to act on."
+          }
         }
       ]
     },
@@ -1647,6 +1724,51 @@
             }
           ],
           "correctAnswerId": "dw-l09-first-writing-project-q5-a0"
+        },
+        {
+          "id": "dw-l09-first-writing-project-xm1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Apply the full writing workflow to one real message.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: draft the barangay clean-up announcement, then run your review loop in writing.",
+          "explanation": "The loop is reader and purpose, fast draft with action facts first, one clear action, then a slow proofread of names, dates and times.",
+          "xp": 20,
+          "starter": "Reader and purpose: \nFirst line (date, place, what to bring): \nOne action to end with: \nProofread pass: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names reader and purpose",
+              "pattern": "^Reader and purpose:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "First line leads with the action facts (a date or time)",
+              "pattern": "^First line.*\\d",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "Ends with one clear action",
+              "pattern": "^One action to end with:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c4",
+              "label": "A proofread pass is written",
+              "pattern": "^Proofread pass:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Reader and purpose: Youth residents of Barangay Malinis; we want them to show up with gloves.\nFirst line: Clean-up day is this Saturday, 7 a.m. at the covered court — bring gloves and a water bottle.\nOne action to end with: Comment your name to confirm your slot.\nProofread pass: Re-checked the date (Saturday, not Sunday), the 7 a.m. time and the place after a ten-minute break."
         }
       ]
     }

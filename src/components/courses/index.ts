@@ -1,5 +1,7 @@
 export { CategoryTile } from './CategoryTile';
 export { CategoryModal } from './CategoryModal';
+export { CourseCard } from './CourseCard';
+export { ContinueLearningCard } from './ContinueLearningCard';
 export { CourseListRow } from './CourseListRow';
 export { CoursePreview } from './CoursePreview';
 export { PreviewUnitAccordion } from './PreviewUnitAccordion';

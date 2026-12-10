@@ -599,6 +599,41 @@
             }
           ],
           "correctAnswerId": "ps-l03-openings-conclusions-q5-a2"
+        },
+        {
+          "id": "ps-l03-openings-conclusions-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose an attention-earning opening.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your class report on school canteen waste is tomorrow. Version one of your opening says: \"Today I will discuss canteen waste and its many aspects.\" Version two opens with: \"Last month we threw away enough rice to feed 40 students for a week — and here is how we stop it.\"",
+          "role": "You get 60 seconds of opening.",
+          "explanation": "Listeners decide within the first minute whether to lean in: a striking fact or question earns attention, then the main point is stated clearly.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-i1-a0",
+              "text": "Use version one; formal openings are safest for graded reports"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i1-a1",
+              "text": "Open with the striking fact, then state your main point clearly in one sentence"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i1-a2",
+              "text": "Open with a ten-minute aside about your summer vacation before reaching the topic"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-i1-a1",
+          "consequences": {
+            "ps-l03-openings-conclusions-i1-a0": "Listeners decide within the first minute whether to lean in; this opening gives them nothing to lean toward.",
+            "ps-l03-openings-conclusions-i1-a1": "The hook earns attention, and the clear statement tells listeners exactly what they will take away.",
+            "ps-l03-openings-conclusions-i1-a2": "A long detour burns the most attentive minute you will ever have on content nobody came for."
+          }
         }
       ]
     },
@@ -1303,6 +1338,43 @@
             }
           ],
           "correctAnswerId": "ps-l07-managing-anxiety-q5-a1"
+        },
+        {
+          "id": "ps-l07-managing-anxiety-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply calming breath technique.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Preparation first, then the room, then breath: nerves shrink when the opening runs on autopilot and the exhale outlasts the inhale.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ps-l07-managing-anxiety-i1-s2",
+              "text": "Breathe slowly, letting the exhale last longer than the inhale"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i1-s3",
+              "text": "Treat the racing heart as energy and start with your practiced first two sentences"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i1-s0",
+              "text": "Know your opening and closing by heart so the scariest uncertainty is gone"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i1-s1",
+              "text": "Arrive early and test the room where you will stand"
+            }
+          ],
+          "correctOrder": [
+            "ps-l07-managing-anxiety-i1-s0",
+            "ps-l07-managing-anxiety-i1-s1",
+            "ps-l07-managing-anxiety-i1-s2",
+            "ps-l07-managing-anxiety-i1-s3"
+          ]
         }
       ]
     },
@@ -1479,6 +1551,51 @@
             }
           ],
           "correctAnswerId": "ps-l08-first-presentation-challenge-q5-a0"
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-xm1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Plan a short talk from audience analysis to conclusion.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your talk plan. Fill the audience, purpose, hook, three main points and the rehearsal routine.",
+          "explanation": "A real talk plan names the audience and purpose, hooks the room, carries three main points and commits to rehearsal: twice aloud with a timer, once recorded.",
+          "xp": 20,
+          "starter": "Audience: \nPurpose: \nOpening hook: \nPoint 1: \nPoint 2: \nPoint 3: \nRehearsal plan: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names audience and purpose",
+              "pattern": "(?=[\\s\\S]*Audience:\\s*\\S+)(?=[\\s\\S]*Purpose:\\s*\\S+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "Has an opening hook",
+              "pattern": "^Opening hook:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "All three main points are written",
+              "pattern": "(?=[\\s\\S]*Point 1:\\s*\\S+)(?=[\\s\\S]*Point 2:\\s*\\S+)(?=[\\s\\S]*Point 3:\\s*\\S+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c4",
+              "label": "Rehearsal plan includes a timer, a recording or a count",
+              "pattern": "^Rehearsal plan:.*(\\d|[Tt]imer|[Rr]ecord|[Tt]wice|[Aa]loud)",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Audience: My Grade 10 classmates and our adviser.\nPurpose: Convince them to support the recycling station pilot.\nOpening hook: Last month we threw away enough bottles to fill two trash cans a day.\nPoint 1: Where the bottles go now.\nPoint 2: How the station works.\nPoint 3: What one week of results looked like.\nRehearsal plan: Twice aloud with a timer tonight, once recorded tomorrow, deliver to family before class."
         }
       ]
     }

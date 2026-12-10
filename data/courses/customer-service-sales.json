@@ -596,6 +596,41 @@
             }
           ],
           "correctAnswerId": "cs-l03-active-listening-questions-q5-a0"
+        },
+        {
+          "id": "cs-l03-active-listening-questions-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Focus a rambling conversation respectfully.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "A customer messages your online ukay shop: \"the blouse I got is not what I imagined, it looks different on me.\" She stops right there.",
+          "role": "You answer the shop’s inbox.",
+          "explanation": "Let the customer finish, paraphrase what you heard, then ask an open question — that catches the real need before you act on a guess.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-i1-a0",
+              "text": "Send the return policy right away so she knows the rules"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-i1-a1",
+              "text": "Paraphrase first and ask an open question: \"So the fit or color is not what you expected — how were you hoping it would look?\""
+            },
+            {
+              "id": "cs-l03-active-listening-questions-i1-a2",
+              "text": "Offer a free blouse from the new arrivals to end the complaint fast"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-i1-a1",
+          "consequences": {
+            "cs-l03-active-listening-questions-i1-a0": "You answered a feeling with rules; she has not even said what she wants yet, so this feels dismissive.",
+            "cs-l03-active-listening-questions-i1-a1": "She feels heard, and her answer tells you whether this needs a styling tip, an exchange or a return.",
+            "cs-l03-active-listening-questions-i1-a2": "You spent stock before knowing the problem; the real issue may have needed one sentence of styling advice."
+          }
         }
       ]
     },
@@ -1121,6 +1156,43 @@
             }
           ],
           "correctAnswerId": "cs-l06-handling-complaints-q5-a0"
+        },
+        {
+          "id": "cs-l06-handling-complaints-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Describe the first response to a complaint.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "The reliable path is listen, acknowledge, apologize for the experience, then act — customers want to be heard before they want the solution.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "cs-l06-handling-complaints-i1-s2",
+              "text": "Move to the fix you can do now, like remaking the drink right away"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i1-s3",
+              "text": "Follow up briefly to confirm the remade order is right"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i1-s0",
+              "text": "Listen fully without interrupting while the customer explains"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i1-s1",
+              "text": "Acknowledge the feeling: \"I can see you feel ignored, and I am sorry about the wait.\""
+            }
+          ],
+          "correctOrder": [
+            "cs-l06-handling-complaints-i1-s0",
+            "cs-l06-handling-complaints-i1-s1",
+            "cs-l06-handling-complaints-i1-s2",
+            "cs-l06-handling-complaints-i1-s3"
+          ]
         }
       ]
     },
@@ -1471,6 +1543,44 @@
             }
           ],
           "correctAnswerId": "cs-l08-followup-and-loyalty-q5-a3"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-xm1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Write an effective follow-up message.",
+          "type": "mini_challenge",
+          "difficulty": 1,
+          "prompt": "Mini challenge: write the follow-up message for yesterday’s repair customer. Fill the template; keep every line short and real.",
+          "explanation": "A good follow-up is short: a warm greeting, a real check-in question, an offer of help if something is still wrong, and your name.",
+          "xp": 20,
+          "starter": "Greeting: \nCheck-in question: \nOffer of help: \nSign-off: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Every line is filled in",
+              "pattern": "^[A-Z][a-zA-Z\\s-]+:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "The check-in is an actual question",
+              "pattern": "^Check-in question:.*\\?",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "Help is offered if something is still wrong",
+              "pattern": "^Offer of help:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Greeting: Hi Aling Rosa, this is Marco from KV Repair Shop.\nCheck-in question: Is your phone charging properly today?\nOffer of help: If anything still feels off, bring it back this week and we will check it for free.\nSign-off: Thank you for trusting our shop! — Marco"
         }
       ]
     }

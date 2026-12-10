@@ -948,6 +948,43 @@
             }
           ],
           "correctAnswerId": "ent-l05-validating-a-business-idea-q5-a2"
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Sequence a low-cost validation plan.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Validation means cheap evidence first: ask how people handle the problem today, test small, count real purchases, then decide on the big expense.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ent-l05-validating-a-business-idea-i1-s2",
+              "text": "Sell to neighbors for one weekend and count what people actually buy"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-i1-s3",
+              "text": "Use the weekend’s numbers to decide whether to invest in a freezer or adjust the price"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-i1-s0",
+              "text": "Ask neighbors how they buy ice candy today: where, when and at what price"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-i1-s1",
+              "text": "Make one small batch instead of buying a freezer right away"
+            }
+          ],
+          "correctOrder": [
+            "ent-l05-validating-a-business-idea-i1-s0",
+            "ent-l05-validating-a-business-idea-i1-s1",
+            "ent-l05-validating-a-business-idea-i1-s2",
+            "ent-l05-validating-a-business-idea-i1-s3"
+          ]
         }
       ]
     },
@@ -1473,6 +1510,66 @@
             }
           ],
           "correctAnswerId": "ent-l08-startup-costs-and-pricing-q5-a1"
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Separate one-time startup costs from repeating running costs.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "You saved ₱3,000 to launch your ice candy stand this month. Split it so one-time startup costs are covered, the first weeks are stocked, and a slow week cannot stop you.",
+          "currencyLabel": "₱",
+          "total": 3000,
+          "tolerance": 0,
+          "explanation": "Startup costs (freezer deposit, sign and cups) are one-time; ingredients are running costs that repeat. A buffer keeps the stand open when sales dip.",
+          "xp": 20,
+          "categories": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i1-c0",
+              "label": "Freezer deposit (startup)",
+              "min": 0,
+              "max": 3000
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i1-c1",
+              "label": "Ingredients and sticks (first weeks)",
+              "min": 0,
+              "max": 3000
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i1-c2",
+              "label": "Price sign and cups (startup)",
+              "min": 0,
+              "max": 3000
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i1-c3",
+              "label": "Running-cost buffer",
+              "min": 0,
+              "max": 3000
+            }
+          ],
+          "target": {
+            "ent-l08-startup-costs-and-pricing-i1-c0": [
+              1200,
+              1400
+            ],
+            "ent-l08-startup-costs-and-pricing-i1-c1": [
+              900,
+              1100
+            ],
+            "ent-l08-startup-costs-and-pricing-i1-c2": [
+              200,
+              300
+            ],
+            "ent-l08-startup-costs-and-pricing-i1-c3": [
+              350,
+              550
+            ]
+          }
         }
       ]
     },
@@ -1823,6 +1920,51 @@
             }
           ],
           "correctAnswerId": "ent-l10-presenting-a-business-plan-q5-a0"
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-xm1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Present a plan the way listeners understand.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your one-minute plan using the five parts. Fill every line of the template with your own words and concrete numbers.",
+          "explanation": "A plan listeners understand names the problem, the customer, the solution, how it earns and the next step — one plain sentence and one real number per part.",
+          "xp": 20,
+          "starter": "Problem: \nCustomer: \nSolution: \nHow it earns: \nNext step: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names the problem",
+              "pattern": "^Problem:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "Names the customer",
+              "pattern": "^Customer:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "How it earns includes a number",
+              "pattern": "^How it earns:.*\\d",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c4",
+              "label": "Next step is filled in",
+              "pattern": "^Next step:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Problem: Students near campus skip breakfast because canteens open late.\nCustomer: Grade 10 students who arrive before 6:30 a.m.\nSolution: Warm sandwiches sold at the gate starting 6:00 a.m.\nHow it earns: Each sandwich costs ₱15 and sells for ₱30.\nNext step: Save ₱1,000 this month for a cart deposit and initial stock."
         }
       ]
     }

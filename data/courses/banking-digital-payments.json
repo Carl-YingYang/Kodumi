@@ -596,6 +596,41 @@
             }
           ],
           "correctAnswerId": "bp-l03-fees-and-statements-q5-a0"
+        },
+        {
+          "id": "bp-l03-fees-and-statements-i1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Use statements to question and avoid fees.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your monthly statement shows a ₱50 maintenance fee, a ₱20 transfer fee, and one ₱20 charge you cannot remember causing. You send rent money to your landlady every month.",
+          "role": "You want to stop the leaks.",
+          "explanation": "Reading the statement each month turns invisible fees into questions and choices — catch mistakes, question unknown charges, and compare channels before the next transfer.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-i1-a0",
+              "text": "Ignore the small fees since none of them is bigger than ₱50"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-i1-a1",
+              "text": "Note the mystery ₱20 charge to question with the bank, and check whether your monthly transfer is cheaper through a different channel"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-i1-a2",
+              "text": "Close the account immediately so no more fees can appear"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-i1-a1",
+          "consequences": {
+            "bp-l03-fees-and-statements-i1-a0": "Small fees repeat monthly; ₱90 a month quietly becomes more than ₱1,000 a year.",
+            "bp-l03-fees-and-statements-i1-a1": "The statement works for you: the unknown charge gets questioned, and the recurring transfer gets a cheaper route before the next send.",
+            "bp-l03-fees-and-statements-i1-a2": "Closing skips the cheaper fix; some fees can be avoided or waived without losing the account."
+          }
         }
       ]
     },
@@ -1296,6 +1331,43 @@
             }
           ],
           "correctAnswerId": "bp-l07-safe-digital-transactions-q5-a0"
+        },
+        {
+          "id": "bp-l07-safe-digital-transactions-i1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "List the checks made before confirming payments.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "The habit loop is name first, details second, exact amount third, confirm last — small checks before every send, with notifications on to see every movement.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "bp-l07-safe-digital-transactions-i1-s2",
+              "text": "Enter the exact amount: ₱700"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-i1-s3",
+              "text": "Confirm only after all details match, and keep notifications on to see the receipt"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-i1-s0",
+              "text": "Match the receiver’s registered name against the person you intend to pay"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-i1-s1",
+              "text": "Recheck the account number or QR details before typing anything"
+            }
+          ],
+          "correctOrder": [
+            "bp-l07-safe-digital-transactions-i1-s0",
+            "bp-l07-safe-digital-transactions-i1-s1",
+            "bp-l07-safe-digital-transactions-i1-s2",
+            "bp-l07-safe-digital-transactions-i1-s3"
+          ]
         }
       ]
     },
@@ -1471,6 +1543,44 @@
             }
           ],
           "correctAnswerId": "bp-l08-payment-scams-fraud-q5-a3"
+        },
+        {
+          "id": "bp-l08-payment-scams-fraud-xm1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Verify impersonation stories before sending money.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your 3-step pause plan for suspicious payment messages. Fill every line of the template.",
+          "explanation": "The steady defense is to pause, refuse to share codes, and verify through official channels you found yourself — never through the links the message gave you.",
+          "xp": 20,
+          "starter": "What the message demands: \nWhat I will NOT share: \nWhere I verify instead: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names what the scam message demanded",
+              "pattern": "^What the message demands:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "Refuses to share a PIN, OTP, password or code",
+              "pattern": "^What I will NOT share:.*(PIN|OTP|password|code)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "Verifies through an official channel",
+              "pattern": "^Where I verify instead:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "What the message demands: A one-time PIN to unlock my blocked e-wallet within 10 minutes.\nWhat I will NOT share: My OTP, PIN, password or card details — with anyone.\nWhere I verify instead: The official app and the hotline printed on my card."
         }
       ]
     }

@@ -598,6 +598,54 @@
             }
           ],
           "correctAnswerId": "gd-l03-using-contrast-q5-a1"
+        },
+        {
+          "id": "gd-l03-using-contrast-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix low-contrast text on a busy background.",
+          "type": "visual_compare",
+          "difficulty": 1,
+          "prompt": "Which version communicates better?",
+          "explanation": "Version A sets pale tan text on a cream background and squeezes everything in, so the message disappears; Version B uses dark ink on light paper with room to breathe.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l03-using-contrast-i1-o0",
+              "label": "Version A",
+              "spec": {
+                "layout": "poster",
+                "bg": "f2dcb3",
+                "fg": "d6a26b",
+                "accent": "d9534f",
+                "title": "Halo-Halo ₱50",
+                "body": "Special this week — extra ube! Open 10 a.m. to 7 p.m. near the gate.",
+                "alignment": "left",
+                "bodyScale": 0.6,
+                "contrast": "low",
+                "cluttered": true
+              }
+            },
+            {
+              "id": "gd-l03-using-contrast-i1-o1",
+              "label": "Version B",
+              "spec": {
+                "layout": "poster",
+                "bg": "fff6e6",
+                "fg": "2b1d24",
+                "accent": "3f6b3a",
+                "title": "Halo-Halo ₱50",
+                "body": "Special this week — extra ube! Open 10 a.m. to 7 p.m. near the gate.",
+                "alignment": "left",
+                "bodyScale": 1,
+                "contrast": "high",
+                "cluttered": false
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-i1-o1"
         }
       ]
     },
@@ -1648,6 +1696,48 @@
             }
           ],
           "correctAnswerId": "gd-l09-design-workflow-q5-a2"
+        },
+        {
+          "id": "gd-l09-design-workflow-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Place feedback within the workflow.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Brief, content, thumbnails, draft, review, refine, export: feedback sits between the draft and the final check, not after the export.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "gd-l09-design-workflow-i1-s3",
+              "text": "Build the draft, apply hierarchy and spacing, then show it to someone and listen where they stumble"
+            },
+            {
+              "id": "gd-l09-design-workflow-i1-s4",
+              "text": "Refine, run a final typo-and-dates check, and export in the size the platform needs"
+            },
+            {
+              "id": "gd-l09-design-workflow-i1-s0",
+              "text": "Write the brief: the message, the audience and where the flyer will appear"
+            },
+            {
+              "id": "gd-l09-design-workflow-i1-s1",
+              "text": "Gather the exact content: text, prices, dates and photos"
+            },
+            {
+              "id": "gd-l09-design-workflow-i1-s2",
+              "text": "Sketch rough thumbnails on paper and pick the strongest arrangement"
+            }
+          ],
+          "correctOrder": [
+            "gd-l09-design-workflow-i1-s0",
+            "gd-l09-design-workflow-i1-s1",
+            "gd-l09-design-workflow-i1-s2",
+            "gd-l09-design-workflow-i1-s3",
+            "gd-l09-design-workflow-i1-s4"
+          ]
         }
       ]
     },
@@ -1823,6 +1913,51 @@
             }
           ],
           "correctAnswerId": "gd-l10-first-design-project-q5-a3"
+        },
+        {
+          "id": "gd-l10-first-design-project-xm1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Use a final checklist before finishing.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: plan your first design. Fill the brief, then run the finish checklist in writing.",
+          "explanation": "A first project starts from the brief — one action viewers should take — and ends with checks: the 3-second test and the arm’s-length readability test.",
+          "xp": 20,
+          "starter": "What I am designing: \nOne action viewers should take: \nMy exact text: \nCheck 1 (3-second test): \nCheck 2 (arm’s-length test): \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names the design",
+              "pattern": "^What I am designing:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "States the one action",
+              "pattern": "^One action viewers should take:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "Includes the exact text",
+              "pattern": "^My exact text:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c4",
+              "label": "Runs both final checks",
+              "pattern": "^Check [12].*:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "What I am designing: A price poster for Ate Nena’s sari-sari store.\nOne action viewers should take: Check the price board before ordering.\nMy exact text: Softdrinks ₱15 — Cup noodles ₱20 — Load available.\nCheck 1 (3-second test): A neighbor read the three prices in one glance.\nCheck 2 (arm’s-length test): Printed it large; every word readable across the counter."
         }
       ]
     }

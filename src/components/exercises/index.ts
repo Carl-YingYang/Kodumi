@@ -1,6 +1,6 @@
 /**
  * Public exports for the Kodumi exercise component system:
- * the eight exercise components, the central renderer, and the shared
+ * the twelve exercise components, the central renderer, and the shared
  * contract (props type, common styles, helpers).
  */
 
@@ -12,6 +12,10 @@ export { CompleteCodeExercise } from './CompleteCodeExercise';
 export { DebugCodeExercise } from './DebugCodeExercise';
 export { WriteCodeExercise } from './WriteCodeExercise';
 export { MiniChallengeExercise } from './MiniChallengeExercise';
+export { ScenarioDecisionExercise } from './ScenarioDecisionExercise';
+export { OrderStepsExercise } from './OrderStepsExercise';
+export { AllocateBudgetExercise } from './AllocateBudgetExercise';
+export { VisualCompareExercise } from './VisualCompareExercise';
 export { ExerciseRenderer } from './ExerciseRenderer';
 
 export { STEP_LABEL, examCtaLabel, makeExerciseStyles, useExerciseStyles } from './shared';

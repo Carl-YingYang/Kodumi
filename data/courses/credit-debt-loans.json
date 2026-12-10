@@ -772,6 +772,41 @@
             }
           ],
           "correctAnswerId": "cd-l04-comparing-loan-costs-q5-a1"
+        },
+        {
+          "id": "cd-l04-comparing-loan-costs-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l04-comparing-loan-costs",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Compare two offers by total repayment.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the best response?",
+          "scenario": "You need ₱5,000 for a laptop repair. Offer A repays ₱5,500 total over 5 months (₱1,100 monthly). Offer B repays ₱5,300 total over 10 months (₱530 monthly). After essentials, you can spare about ₱600 a month.",
+          "role": "You sign only one paper.",
+          "explanation": "Compare the total repayment and check the monthly amount against your real budget; here Offer B wins on both total cost and affordability.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cd-l04-comparing-loan-costs-i1-a0",
+              "text": "Take Offer A, because finishing in 5 months always means it is cheaper"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-i1-a1",
+              "text": "Take Offer B: its ₱530 monthly payment fits your ₱600 spare cash, and its total of ₱5,300 is lower than A’s ₱5,500"
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-i1-a2",
+              "text": "Take Offer B but pay only whenever money is loose, since the monthly figure is just a suggestion"
+            }
+          ],
+          "correctAnswerId": "cd-l04-comparing-loan-costs-i1-a1",
+          "consequences": {
+            "cd-l04-comparing-loan-costs-i1-a0": "Shorter terms feel safer, but here Offer A costs ₱200 more in total and its ₱1,100 payment exceeds your ₱600 spare cash.",
+            "cd-l04-comparing-loan-costs-i1-a1": "The payment matches your real budget and the total cost is smaller — both checks pass, not just one.",
+            "cd-l04-comparing-loan-costs-i1-a2": "Missed schedules add charges and damage the repayment record that future borrowing depends on."
+          }
         }
       ]
     },
@@ -1297,6 +1332,66 @@
             }
           ],
           "correctAnswerId": "cd-l07-debt-repayment-plan-q5-a2"
+        },
+        {
+          "id": "cd-l07-debt-repayment-plan-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l07-debt-repayment-plan",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Aim extra payments using highest-interest-first.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Your take-home for the month is ₱6,000. Cover essentials, keep the minimum payments on both debts, send the extra to the high-interest debt, and keep a small cushion.",
+          "currencyLabel": "₱",
+          "total": 6000,
+          "tolerance": 0,
+          "explanation": "The lesson’s order: essentials first, minimums on every debt, then the extra peso attacks the highest-interest balance so total charges fall fastest.",
+          "xp": 20,
+          "categories": [
+            {
+              "id": "cd-l07-debt-repayment-plan-i1-c0",
+              "label": "Essentials (food, utilities, transport)",
+              "min": 0,
+              "max": 6000
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i1-c1",
+              "label": "Minimum payments (both debts)",
+              "min": 0,
+              "max": 6000
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i1-c2",
+              "label": "Extra payment to the high-interest debt",
+              "min": 0,
+              "max": 6000
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i1-c3",
+              "label": "Small emergency cushion",
+              "min": 0,
+              "max": 6000
+            }
+          ],
+          "target": {
+            "cd-l07-debt-repayment-plan-i1-c0": [
+              3600,
+              3800
+            ],
+            "cd-l07-debt-repayment-plan-i1-c1": [
+              900,
+              1100
+            ],
+            "cd-l07-debt-repayment-plan-i1-c2": [
+              800,
+              1200
+            ],
+            "cd-l07-debt-repayment-plan-i1-c3": [
+              200,
+              400
+            ]
+          }
         }
       ]
     },
@@ -1647,6 +1742,44 @@
             }
           ],
           "correctAnswerId": "cd-l09-responsible-credit-habits-q5-a1"
+        },
+        {
+          "id": "cd-l09-responsible-credit-habits-xm1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l09-responsible-credit-habits",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Separate responsible habits from risky ones.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your borrowing rules card. Fill every line with the habit, not the intention.",
+          "explanation": "Responsible borrowers borrow rarely and within budget, read every term, treat due dates as appointments, and keep a fund so surprises do not force new debt.",
+          "xp": 20,
+          "starter": "Borrow only when: \nBefore signing I: \nOn due dates I: \nEmergency fund covers: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Every line is filled in",
+              "pattern": "^[A-Z][a-zA-Z\\s]+:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "The borrowing line names a purpose or a limit",
+              "pattern": "^Borrow only when:.*(₱|[0-9]|need|emergency|repair)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "The due-date habit includes a concrete plan",
+              "pattern": "^On due dates I:.*(\\d|early|reminder|appointment)",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Borrow only when: It fits my budget — at most ₱2,000, for genuine needs like a repair.\nBefore signing I: Read every term and compute the total I will repay.\nOn due dates I: Pay 2 days early and treat the date as a fixed appointment.\nEmergency fund covers: Real surprises like medicine, not sales or wants."
         }
       ]
     }

@@ -3,6 +3,7 @@ import {
   FixSessionState,
   Lesson,
   LessonSessionState,
+  OrderStepsQuestion,
   Question,
   SubmissionPayload,
 } from '@/types';
@@ -12,6 +13,7 @@ import {
   createRng,
   newSeed,
   shuffledArrangeOrder,
+  shuffledIndexOrder,
 } from './randomization';
 
 /**
@@ -65,12 +67,21 @@ export interface OrderSource {
 
 /** Display order of answer ids for a choice question inside this session. */
 export function choiceOrderFor(session: OrderSource, question: Question): string[] | null {
+  // Visual comparison options shuffle like choice answers, but the ids live
+  // in `options` instead of `answers`.
+  if (question.type === 'visual_compare') {
+    const storedVisual = session.choiceOrder[question.id];
+    if (storedVisual && storedVisual.length === question.options.length) return storedVisual;
+    return question.options.map((o) => o.id);
+  }
   if (
     question.type !== 'multiple_choice' &&
     question.type !== 'predict_output' &&
     question.type !== 'missing_code' &&
     question.type !== 'correct_syntax' &&
-    question.type !== 'find_error'
+    question.type !== 'find_error' &&
+    // Scenario decisions shuffle exactly like choice questions.
+    question.type !== 'scenario_choice'
   ) {
     return null;
   }
@@ -86,6 +97,25 @@ export function arrangeOrderFor(session: OrderSource, question: Question): numbe
   // across resumes of the same attempt.
   const rng = createRng(session.seed ^ hashString(question.id));
   return shuffledArrangeOrder(question, rng);
+}
+
+/**
+ * Scrambled display order of step indices for an order_steps question
+ * (derived from the session seed, stable across resumes). The learner must
+ * reorder the scrambled rows into the correct sequence, so the initial
+ * display is never the authored (correct) order for multi-step questions.
+ */
+export function stepOrderFor(session: OrderSource, question: Question): number[] | null {
+  if (question.type !== 'order_steps') return null;
+  const rng = createRng(session.seed ^ hashString(`steps:${question.id}`));
+  const order = shuffledIndexOrder((question as OrderStepsQuestion).steps.length, rng);
+  // Guarantee the scramble differs from the correct order when there are at
+  // least two steps (rotate once otherwise) so the answer is never pre-solved.
+  const isIdentity = order.every((value, index) => value === index);
+  if (isIdentity && order.length > 1) {
+    order.push(order.shift()!);
+  }
+  return order;
 }
 
 function hashString(text: string): number {

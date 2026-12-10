@@ -1385,6 +1385,41 @@
             }
           ],
           "correctAnswerId": "l04-training-vs-using-q7-a3"
+        },
+        {
+          "id": "l04-training-vs-using-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your class sells a QR-coded reviewer app. A buyer asks why the app took one whole night to prepare the study deck but now answers every practice question in less than a second.",
+          "role": "You run the app’s help chat.",
+          "explanation": "Training is the slow, compute-heavy study phase that happens once; inference is the fast answering phase that reuses the trained model without changing it.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "l04-training-vs-using-i1-a0",
+              "text": "The app retrains itself before every single question, which is why each answer is fresh"
+            },
+            {
+              "id": "l04-training-vs-using-i1-a1",
+              "text": "Training is the slow study phase that happened once; answering (inference) is the fast part that uses what was learned without changing it"
+            },
+            {
+              "id": "l04-training-vs-using-i1-a2",
+              "text": "The app memorized every possible question and answer pair during the night"
+            }
+          ],
+          "correctAnswerId": "l04-training-vs-using-i1-a1",
+          "consequences": {
+            "l04-training-vs-using-i1-a0": "This teaches the buyer the wrong mental model: retraining per question would be far too slow and is not how the app works.",
+            "l04-training-vs-using-i1-a1": "The buyer gets the correct two-phase picture: train once, then answer quickly many times.",
+            "l04-training-vs-using-i1-a2": "This paints the model as a lookup table and hides the real idea: it learned a pattern it can apply to inputs it has never seen."
+          }
         }
       ],
       "objectives": [
@@ -2951,6 +2986,43 @@
             }
           ],
           "correctAnswerId": "l09-overfitting-q8-a0"
+        },
+        {
+          "id": "l09-overfitting-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l09-overfitting",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain why we test on unseen data.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Overfitting hides inside training scores. Testing on data the model never studied is the only honest check, and a big score drop exposes memorization.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "l09-overfitting-i1-s2",
+              "text": "Score the same model on the untouched test set"
+            },
+            {
+              "id": "l09-overfitting-i1-s3",
+              "text": "Compare the two scores; a big drop means it memorized quirks instead of learning the pattern"
+            },
+            {
+              "id": "l09-overfitting-i1-s0",
+              "text": "Split the data: train the model on one set and keep a separate test set it has never seen"
+            },
+            {
+              "id": "l09-overfitting-i1-s1",
+              "text": "Score the model on its training set, where it looks almost perfect"
+            }
+          ],
+          "correctOrder": [
+            "l09-overfitting-i1-s0",
+            "l09-overfitting-i1-s1",
+            "l09-overfitting-i1-s2",
+            "l09-overfitting-i1-s3"
+          ]
         }
       ],
       "objectives": [
@@ -3257,6 +3329,41 @@
             }
           ],
           "correctAnswerId": "l10-measuring-predictions-q7-a3"
+        },
+        {
+          "id": "l10-measuring-predictions-xm1",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Compute and question accuracy.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write one line that stores an accuracy sentence in a variable named report. Include the word accuracy and a percent figure, like report = \"Accuracy: 9 out of 10 = 90%\".",
+          "explanation": "A good report names its measure and its number: accuracy with the share of correct predictions. Storing it in a variable keeps it ready to reuse.",
+          "xp": 20,
+          "starter": "# your accuracy sentence below\n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "The sentence is stored in a variable named report",
+              "pattern": "report\\s*=\\s*[\"']",
+              "regex": true
+            },
+            {
+              "id": "c2",
+              "label": "It includes the word accuracy",
+              "pattern": "[Aa]ccuracy",
+              "regex": true
+            },
+            {
+              "id": "c3",
+              "label": "It includes a percent figure",
+              "pattern": "\\d+\\s*%",
+              "regex": true
+            }
+          ],
+          "sampleSolution": "report = \"Accuracy: 9 out of 10 correct = 90%\""
         }
       ],
       "objectives": [
@@ -4460,6 +4567,41 @@
             }
           ],
           "correctAnswerId": "l14-human-in-the-loop-q7-a3"
+        },
+        {
+          "id": "l14-human-in-the-loop-i1",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Route high-stakes output through review.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your barangay youth council uses an AI tool to draft posts. One draft announces a change in the Saturday clean-up schedule; another summarizes last month’s fun run. Both are ready to publish.",
+          "role": "You manage the council’s page.",
+          "explanation": "Human in the loop means review scales with consequence: the bigger the effect on people, the more human checking before it goes out.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "l14-human-in-the-loop-i1-a0",
+              "text": "Publish both drafts at once since the AI already writes in the council’s style"
+            },
+            {
+              "id": "l14-human-in-the-loop-i1-a1",
+              "text": "Have a council member verify the schedule change against the official plan before posting, and give the fun-run summary a quick skim"
+            },
+            {
+              "id": "l14-human-in-the-loop-i1-a2",
+              "text": "Publish the fun-run summary now and stop using the AI tool completely"
+            }
+          ],
+          "correctAnswerId": "l14-human-in-the-loop-i1-a1",
+          "consequences": {
+            "l14-human-in-the-loop-i1-a0": "A schedule change affects real people; an unreviewed AI draft can spread a wrong date that is costly to take back.",
+            "l14-human-in-the-loop-i1-a1": "Review matches stakes: the high-impact announcement gets a real check while the low-stakes recap needs only a light pass.",
+            "l14-human-in-the-loop-i1-a2": "Dropping the tool throws away a useful drafter; the lesson is about reviewing output, not banning it."
+          }
         }
       ],
       "objectives": [

@@ -3,13 +3,18 @@
  * companion lives. No hero card, no grid on the main screen.
  *
  * Layout (top to bottom):
- *  1. Slim top overlay: Inkbits pill, care-streak chip, Collection button
- *     (grid icon + "3/20"), profile button. One row, nothing nested.
- *  2. Name + stage badge (+"n/3" while playing), then the need meters.
+ *  1. Slim top overlay: Inkbits pill (CurrencyIcon + balance), care-streak
+ *     chip, Collection button (grid icon + "3/20"), profile button. One row,
+ *     nothing nested; compact so the stage stays the hero.
+ *  2. Name + stage badge (+"n/3" while playing), then the need meters
+ *     (pixel-kit bars + numeric %, Part D3).
  *  3. The stage: the companion at the largest crisp integer scale (pixel-perfect
  *     helper), gentle idle float, crossfade on equip swap, thought bubbles,
- *     the interactive care stage (tap/hold/drag), the play toy, the sleep dim.
- *  4. ActionDock: Feed / Play / Sleep / Daily (with "n/3" badge) + FoodTray.
+ *     the interactive care stage (tap/hold/drag), the play toy with a 1/3
+ *     catch-progress chip row (Part D6), the sleep dim.
+ *  4. ActionDock: Feed / Play / Sleep / Daily (with "n/3" badge) + FoodTray;
+ *     while asleep the Sleep status card floats above it with the live ETA
+ *     and a Wake action (Part D4 — no local countdown, never auto-wakes).
  *
  * Interactions:
  *  - Stage: tap = poke, hold = pet (hearts + one capped care pet), drag =
@@ -18,13 +23,15 @@
  *    animation + crumbs, input locked ~1.5s; full = crossed bubble, no cost.
  *  - Play: a draggable toy ball; the companion looks at it; 3 catches complete
  *    one play session (the store gates the effective ones).
- *  - Sleep: lights-off dim + Zzz; wake via the dock button or tapping.
+ *  - Sleep: lights-off dim + Zzz + SleepCard; wake via the dock button, the
+ *    card's Wake action, or tapping.
  *
  * Performance: the room is static except the sprite (shared ticker, paused
  * when blurred) and short particle bursts; ball position lives on shared
  * values (UI thread); no per-frame React state in parents.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -41,13 +48,15 @@ import Animated, {
 
 import { ProfileButton } from '@/components/games/ProfileButton';
 import { ProfileSheet } from '@/components/games/ProfileSheet';
+import { CurrencyIcon } from '@/components/market/CurrencyIcon';
 import { ActionDock, type DockAction } from './ActionDock';
 import { CareStage, type CareStageHandle } from './CareStage';
 import { CollectionSheet } from './CollectionSheet';
-import { FoodTray, FOOD_ICON } from './FoodTray';
+import { FoodTray, FOOD_SPRITE } from './FoodTray';
 import { NeedMeters } from './NeedMeters';
 import { RoomBackdrop } from './RoomBackdrop';
 import { RoutineSheet } from './RoutineSheet';
+import { SleepCard } from './SleepCard';
 import { ThoughtBubble, type BubbleIcon } from './ThoughtBubble';
 import { FONT, RADIUS, type Palette } from '@/constants/theme';
 import { Z, elevationFor } from '@/constants/z';
@@ -64,7 +73,7 @@ import {
 import { directionFromTouch } from '@/components/characters/PixelCharacter';
 import type { CharacterAnimState, CharacterDirection } from '@/features/companions/characterManifest';
 import { computeMood } from '@/features/care/careEngine';
-import { NEED_LOW_THRESHOLD, STAGE_LABELS } from '@/features/care/careConstants';
+import { NEED_LOW_THRESHOLD, PLAY_SESSION_INTERACTIONS, STAGE_LABELS } from '@/features/care/careConstants';
 import type { CareNeeds, FeedId, MoodResult, NeedKey } from '@/features/care/careTypes';
 
 const NEED_TO_BUBBLE: Record<NeedKey, BubbleIcon> = {
@@ -79,8 +88,9 @@ const FALLBACK_NEEDS: CareNeeds = { hunger: 85, happiness: 85, energy: 85 };
 /** Release movement below this counts as a tap (food tap-to-feed fallback). */
 const TAP_SLOP_PX = 10;
 
-/** Catches needed to complete one play session (light, not a mini-game). */
-const PLAY_CATCHES = 3;
+/** Catches needed to complete one play session — the ENGINE's constant
+ *  (PLAY_SESSION_INTERACTIONS) so the UI can never drift from the rule. */
+const PLAY_CATCHES = PLAY_SESSION_INTERACTIONS;
 
 /** Eating bite duration (input locked, crumbs, then a happy pulse). */
 const EAT_MS = 1500;
@@ -406,6 +416,8 @@ export function CareRoom() {
             catchesRef.current = 0;
             completePlaySession();
           } else {
+            // Clear per-catch feedback: a light tap sound + the dots advance.
+            playSfx('tap');
             // Reset the ball to its start corner for the next catch.
             const r = stageRect.current;
              
@@ -421,7 +433,7 @@ export function CareRoom() {
       ballStart.current = null;
       ballPrev.current = null;
     },
-    [ballX, ballY, completePlaySession, stageBox],
+    [ballX, ballY, completePlaySession, playSfx, stageBox],
   );
 
   const ballStyle = useAnimatedStyle(() => ({
@@ -511,10 +523,10 @@ export function CareRoom() {
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <RoomBackdrop />
 
-      {/* 1 - Slim top overlay */}
+      {/* 1 - Slim top overlay: wallet / streak / collection / profile */}
       <View style={styles.topRow} pointerEvents="box-none">
-        <View style={[styles.walletPill, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name="water" size={13} color={C.inkbit} />
+        <View style={[styles.walletPill, { backgroundColor: C.inkbitSoft, borderColor: C.outline }]}>
+          <CurrencyIcon size={16} />
           <Text style={[styles.walletText, { color: C.navy }]} numberOfLines={1}>
             {market.balance.toLocaleString('en-US')}
           </Text>
@@ -530,6 +542,7 @@ export function CareRoom() {
           onPress={() => setCollectionOpen(true)}
           accessibilityRole="button"
           accessibilityLabel={`Open collection, ${collectedCount} of ${COMPANION_CATALOG.length} collected`}
+          hitSlop={6}
           style={({ pressed }) => [styles.collectionButton, pressed && styles.pressed, { backgroundColor: C.surface, borderColor: C.outline }]}
         >
           <Ionicons name="grid" size={14} color={C.navy} />
@@ -601,6 +614,24 @@ export function CareRoom() {
           {bubble ? <ThoughtBubble key={bubble.seq} icon={bubble.icon} denied={bubble.denied} visible /> : null}
         </View>
 
+        {/* Play catch progress (Part D6): 1/3 -> 2/3 -> 3/3 dots + count. */}
+        {playMode ? (
+          <View pointerEvents="none" style={[styles.playProgress, { backgroundColor: C.surface, borderColor: C.outline }]}>
+            {Array.from({ length: PLAY_CATCHES }).map((_, i) => {
+              const done = i < Math.min(catches, PLAY_CATCHES);
+              return (
+                <View
+                  key={i}
+                  style={[styles.catchDot, done && styles.catchDotDone, { borderColor: C.outline, backgroundColor: done ? C.primary : C.lockedBg }]}
+                />
+              );
+            })}
+            <Text style={[styles.playProgressText, { color: C.navy }]}>
+              {Math.min(catches, PLAY_CATCHES)}/{PLAY_CATCHES}
+            </Text>
+          </View>
+        ) : null}
+
         {/* Toy ball (play mode) */}
         {playMode && ballActive ? (
           <Animated.View
@@ -630,7 +661,7 @@ export function CareRoom() {
           pointerEvents="none"
           style={[styles.ghost, { left: ghost.x - 21, top: ghost.y - 21, backgroundColor: C.surface, borderColor: C.outline }]}
         >
-          <Ionicons name={FOOD_ICON[ghost.foodId].icon} size={18} color={C.navy} />
+          <Image source={FOOD_SPRITE[ghost.foodId]} style={styles.ghostSprite} contentFit="fill" />
         </View>
       ) : null}
 
@@ -643,6 +674,10 @@ export function CareRoom() {
         dailyTotal={3}
         sleeping={sleeping}
       />
+
+      {/* Sleep status card (Part D4): live ETA + wake, derived from care
+          state on every render — no local countdown, never auto-wakes. */}
+      {sleeping ? <SleepCard energy={needs.energy} onWake={onWakeRequest} /> : null}
 
       {/* Sheets + overlays */}
       <FoodTray
@@ -809,5 +844,36 @@ const makeStyles = (C: Palette) =>
       // while it leaves the tray; still below the RN Modal sheets (Z.CONFIRM).
       zIndex: Z.OVERLAY + 2,
       elevation: elevationFor('OVERLAY') + 1,
+    },
+    ghostSprite: {
+      width: 26,
+      height: 26,
+    },
+    playProgress: {
+      position: 'absolute',
+      top: 2,
+      alignSelf: 'center',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      borderWidth: 2,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 8,
+      paddingVertical: 4,
+      zIndex: Z.FLOATING,
+    },
+    catchDot: {
+      width: 10,
+      height: 10,
+      borderRadius: 999,
+      borderWidth: 2,
+    },
+    catchDotDone: {
+      borderColor: C.navy,
+    },
+    playProgressText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 11,
+      marginLeft: 1,
     },
   });

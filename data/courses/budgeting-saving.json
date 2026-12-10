@@ -596,6 +596,76 @@
             }
           ],
           "correctAnswerId": "bs-l03-simple-monthly-budget-q5-a0"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-i1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Build a monthly budget with the four steps.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "You expect ₱2,000 this month. Build the budget: needs covered first, savings on its own line, wants modest — and the total must match the ₱2,000.",
+          "currencyLabel": "₱",
+          "total": 2000,
+          "tolerance": 0,
+          "explanation": "The lesson’s sample — fares ₱600, food ₱800, load ₱100, savings ₱300, wants ₱200 — balances exactly at ₱2,000, with savings protected as its own line.",
+          "xp": 20,
+          "categories": [
+            {
+              "id": "bs-l03-simple-monthly-budget-i1-c0",
+              "label": "Fares (needs)",
+              "min": 0,
+              "max": 2000
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-i1-c1",
+              "label": "Food (needs)",
+              "min": 0,
+              "max": 2000
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-i1-c2",
+              "label": "Load",
+              "min": 0,
+              "max": 2000
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-i1-c3",
+              "label": "Savings",
+              "min": 0,
+              "max": 2000
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-i1-c4",
+              "label": "Wants",
+              "min": 0,
+              "max": 2000
+            }
+          ],
+          "target": {
+            "bs-l03-simple-monthly-budget-i1-c0": [
+              550,
+              650
+            ],
+            "bs-l03-simple-monthly-budget-i1-c1": [
+              750,
+              850
+            ],
+            "bs-l03-simple-monthly-budget-i1-c2": [
+              80,
+              120
+            ],
+            "bs-l03-simple-monthly-budget-i1-c3": [
+              280,
+              320
+            ],
+            "bs-l03-simple-monthly-budget-i1-c4": [
+              150,
+              250
+            ]
+          }
         }
       ]
     },
@@ -1296,6 +1366,41 @@
             }
           ],
           "correctAnswerId": "bs-l07-emergency-savings-fund-q5-a3"
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-i1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Classify withdrawals as emergencies or not.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your envelope holds ₱800 in emergency savings. This week brings a ₱300 urgent medicine purchase, a ₱250 limited-edition hoodie drop, and a ₱150 school requirement due tomorrow.",
+          "role": "You are the only one who decides.",
+          "explanation": "Emergency funds cover genuine surprises — decided in advance — and are rebuilt with the same weekly line after every withdrawal.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-i1-a0",
+              "text": "Take ₱700 for all three since the fund exists to be used"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-i1-a1",
+              "text": "Withdraw ₱450 for the medicine and the school requirement, leave ₱350 untouched, and restart the ₱50 weekly line to rebuild"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-i1-a2",
+              "text": "Withdraw nothing and borrow the ₱450 from a classmate instead"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-i1-a1",
+          "consequences": {
+            "bs-l07-emergency-savings-fund-i1-a0": "The hoodie drains cushion meant for surprises; a real emergency next week would find the envelope nearly empty.",
+            "bs-l07-emergency-savings-fund-i1-a1": "Genuine surprises get covered, the want waits for goal savings, and the rebuild habit keeps the cushion alive.",
+            "bs-l07-emergency-savings-fund-i1-a2": "Avoidable borrowing replaces the very cushion you built; the fund’s whole job is to prevent this debt."
+          }
         }
       ]
     },
@@ -1471,6 +1576,44 @@
             }
           ],
           "correctAnswerId": "bs-l08-reviewing-your-budget-q5-a1"
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-xm1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute an overage and choose a fix.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: run your five-minute monthly review. Compare planned against actual for two categories, then write your one adjustment.",
+          "explanation": "Reviewing means comparing planned with actual, category by category, then adjusting in a sensible order: raise what repeats, trim wants first, protect needs.",
+          "xp": 20,
+          "starter": "Planned snacks: ₱\nActual snacks: ₱\nPlanned fares: ₱\nActual fares: ₱\nMy one adjustment: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Planned and actual amounts are numbers",
+              "pattern": "(?=[\\s\\S]*Planned snacks:\\s*₱?\\s*\\d+)(?=[\\s\\S]*Actual snacks:\\s*₱?\\s*\\d+)(?=[\\s\\S]*Planned fares:\\s*₱?\\s*\\d+)(?=[\\s\\S]*Actual fares:\\s*₱?\\s*\\d+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "An adjustment is written",
+              "pattern": "^My one adjustment:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "The adjustment names an amount or a category",
+              "pattern": "^My one adjustment:.*(₱|[0-9]|snacks|fares|wants|savings|load)",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Planned snacks: ₱200\nActual snacks: ₱280\nPlanned fares: ₱600\nActual fares: ₱590\nMy one adjustment: Raise snacks to ₱240 and take the extra ₱40 from wants, since ₱280 keeps repeating."
         }
       ]
     }

@@ -1003,6 +1003,41 @@
             }
           ],
           "correctAnswerId": "l03-context-and-role-q7-a3"
+        },
+        {
+          "id": "l03-context-and-role-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Use roles and context deliberately.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "You asked an AI to write a birthday message with just \"write a birthday message\", and the reply sounds like a greeting card for a stranger. The real reader is your Lola Nena, who loves plants and corny jokes.",
+          "role": "You get one more try before her party.",
+          "explanation": "Roles and context are one-sentence edits that change word choice, tone and examples more than almost any other fix.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "l03-context-and-role-i1-a0",
+              "text": "Type the same prompt again with more exclamation points"
+            },
+            {
+              "id": "l03-context-and-role-i1-a1",
+              "text": "Add a role and context in one line: you are a family member writing a warm, funny birthday message for Lola Nena, who loves plants and corny jokes"
+            },
+            {
+              "id": "l03-context-and-role-i1-a2",
+              "text": "Ask it to write the longest possible message to cover every topic"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-i1-a1",
+          "consequences": {
+            "l03-context-and-role-i1-a0": "Repeating the vague prompt changes nothing important; the reply stays just as generic.",
+            "l03-context-and-role-i1-a1": "The model now knows who it is and who the message is for, so the tone and examples finally fit your Lola.",
+            "l03-context-and-role-i1-a2": "Length is not the gap; without role and context the extra words are still generic filler."
+          }
         }
       ],
       "objectives": [
@@ -2799,6 +2834,43 @@
             }
           ],
           "correctAnswerId": "l09-fix-a-broken-prompt-q7-a3"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-i1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose and repair broken prompts.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Diagnosis first, edit second: one targeted change per attempt keeps you from stacking random fixes that hide the real problem.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "l09-fix-a-broken-prompt-i1-s2",
+              "text": "Apply exactly one targeted edit to the prompt"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-i1-s3",
+              "text": "Run the prompt again and compare the new answer with your goal"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-i1-s0",
+              "text": "Read the bad answer like a symptom and name the gap: too vague, missing context, no format, or conflicting rules"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-i1-s1",
+              "text": "Match the gap to its one-line cure, such as adding the audience or requesting a shape"
+            }
+          ],
+          "correctOrder": [
+            "l09-fix-a-broken-prompt-i1-s0",
+            "l09-fix-a-broken-prompt-i1-s1",
+            "l09-fix-a-broken-prompt-i1-s2",
+            "l09-fix-a-broken-prompt-i1-s3"
+          ]
         }
       ],
       "objectives": [

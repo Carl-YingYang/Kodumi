@@ -771,6 +771,56 @@
             }
           ],
           "correctAnswerId": "ph-l04-composition-framing-q5-a3"
+        },
+        {
+          "id": "ph-l04-composition-framing-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Fill the frame with the subject.",
+          "type": "visual_compare",
+          "difficulty": 1,
+          "prompt": "Which version communicates better?",
+          "explanation": "Version A cuts the dish at the frame edge and lets background clutter fight it; Version B gets closer than feels natural and fills the frame so the food feels immediate and appetizing.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "ph-l04-composition-framing-i1-o0",
+              "label": "Version A",
+              "spec": {
+                "layout": "photo-frame",
+                "bg": "1f1a2e",
+                "fg": "f2dcb3",
+                "accent": "d9534f",
+                "title": "Adobo Special",
+                "body": "Lola’s best seller — order before noon. Shot: dish pushed to the edge, cut off, laundry line visible behind.",
+                "alignment": "center",
+                "bodyScale": 0.6,
+                "contrast": "low",
+                "cluttered": true,
+                "crop": "cut"
+              }
+            },
+            {
+              "id": "ph-l04-composition-framing-i1-o1",
+              "label": "Version B",
+              "spec": {
+                "layout": "photo-frame",
+                "bg": "1f1a2e",
+                "fg": "fff6e6",
+                "accent": "3f6b3a",
+                "title": "Adobo Special",
+                "body": "Lola’s best seller — order before noon. Shot: the dish fills most of the frame against a simple table.",
+                "alignment": "center",
+                "bodyScale": 1,
+                "contrast": "high",
+                "cluttered": false,
+                "crop": "tight"
+              }
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-i1-o1"
         }
       ]
     },
@@ -1296,6 +1346,43 @@
             }
           ],
           "correctAnswerId": "ph-l07-basic-photo-editing-q5-a1"
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Order the editing steps.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "A sensible order runs crop, exposure, contrast and color; heavy filters wreck skin and food tones, so stop while the photo still looks real.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ph-l07-basic-photo-editing-i1-s2",
+              "text": "Add a little contrast, then correct color if the shot came out too orange or too blue"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i1-s3",
+              "text": "Stop while the photo still looks real, keep the original untouched, and export"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i1-s0",
+              "text": "Crop and straighten so the subject sits well in the frame"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i1-s1",
+              "text": "Adjust brightness or exposure to match what you actually saw"
+            }
+          ],
+          "correctOrder": [
+            "ph-l07-basic-photo-editing-i1-s0",
+            "ph-l07-basic-photo-editing-i1-s1",
+            "ph-l07-basic-photo-editing-i1-s2",
+            "ph-l07-basic-photo-editing-i1-s3"
+          ]
         }
       ]
     },
@@ -1471,6 +1558,44 @@
             }
           ],
           "correctAnswerId": "ph-l08-simple-photo-story-q5-a0"
+        },
+        {
+          "id": "ph-l08-simple-photo-story-xm1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Plan a beginning, middle and end in photos.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: plan your three-shot story. Fill the template with a scoped subject and the three shots.",
+          "explanation": "A photo story is a beginning, a middle and an end: an establishing shot, an action shot and a closing shot, held together by consistent light and framing.",
+          "xp": 20,
+          "starter": "My subject: \nOpening (the place): \nMiddle (the action): \nClosing (the feeling): \nOne consistency rule I will keep: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Names a scoped subject",
+              "pattern": "^My subject:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "All three shots are planned",
+              "pattern": "(?=[\\s\\S]*Opening \\(the place\\):\\s*\\S+)(?=[\\s\\S]*Middle \\(the action\\):\\s*\\S+)(?=[\\s\\S]*Closing \\(the feeling\\):\\s*\\S+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "States a consistency rule",
+              "pattern": "^One consistency rule I will keep:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "My subject: One morning helping Lola at her market stall.\nOpening (the place): The stall at dawn, baskets still full.\nMiddle (the action): Her hands arranging tomatoes as a buyer pays.\nClosing (the feeling): Empty baskets after the morning rush.\nOne consistency rule I will keep: Same warm morning light and horizontal framing for all three."
         }
       ]
     }

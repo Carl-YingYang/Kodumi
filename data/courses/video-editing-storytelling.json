@@ -423,6 +423,56 @@
             }
           ],
           "correctAnswerId": "ve-l02-shot-types-framing-q5-a3"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose an establishing shot for a scene.",
+          "type": "visual_compare",
+          "difficulty": 1,
+          "prompt": "Which version communicates better?",
+          "explanation": "A wide establishing shot shows the whole setting first so viewers know where they are; a cut-off subject with a lost stall sign makes the opening feel accidental.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "ve-l02-shot-types-framing-i1-o0",
+              "label": "Version A",
+              "spec": {
+                "layout": "photo-frame",
+                "bg": "1f1a2e",
+                "fg": "f2dcb3",
+                "accent": "e8833a",
+                "title": "Tita Bev’s Fishball Corner",
+                "body": "Opening shot — the customer’s face cropped at the frame edge, the stall sign cut off, other people’s elbows in view.",
+                "alignment": "left",
+                "bodyScale": 0.6,
+                "contrast": "low",
+                "cluttered": true,
+                "crop": "cut"
+              }
+            },
+            {
+              "id": "ve-l02-shot-types-framing-i1-o1",
+              "label": "Version B",
+              "spec": {
+                "layout": "photo-frame",
+                "bg": "1f1a2e",
+                "fg": "f2dcb3",
+                "accent": "e8833a",
+                "title": "Tita Bev’s Fishball Corner",
+                "body": "Opening shot — the whole stall with its streamers and waiting customers, framed with headroom.",
+                "alignment": "left",
+                "bodyScale": 1,
+                "contrast": "high",
+                "cluttered": false,
+                "crop": "center"
+              }
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-i1-o1"
         }
       ]
     },
@@ -1648,6 +1698,48 @@
             }
           ],
           "correctAnswerId": "ve-l09-exporting-videos-q5-a2"
+        },
+        {
+          "id": "ve-l09-exporting-videos-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Match export quality to the destination.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "Export the highest quality your destination handles comfortably, check the result on the device it will be watched on, and keep the project file for re-exports.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ve-l09-exporting-videos-i1-s3",
+              "text": "Watch the exported result on a phone before sending it"
+            },
+            {
+              "id": "ve-l09-exporting-videos-i1-s4",
+              "text": "Keep the project file so you can re-export later for another purpose"
+            },
+            {
+              "id": "ve-l09-exporting-videos-i1-s0",
+              "text": "Review the whole timeline once before touching export settings"
+            },
+            {
+              "id": "ve-l09-exporting-videos-i1-s1",
+              "text": "Choose the resolution your destination handles comfortably, like a standard sharp setting for chat groups on limited data"
+            },
+            {
+              "id": "ve-l09-exporting-videos-i1-s2",
+              "text": "Export the finished file"
+            }
+          ],
+          "correctOrder": [
+            "ve-l09-exporting-videos-i1-s0",
+            "ve-l09-exporting-videos-i1-s1",
+            "ve-l09-exporting-videos-i1-s2",
+            "ve-l09-exporting-videos-i1-s3",
+            "ve-l09-exporting-videos-i1-s4"
+          ]
         }
       ]
     },
@@ -1823,6 +1915,44 @@
             }
           ],
           "correctAnswerId": "ve-l10-first-short-video-q5-a2"
+        },
+        {
+          "id": "ve-l10-first-short-video-xm1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Recall the editing workflow in order.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: plan your thirty-second food stall reel. Fill the story sentence, the shot list and the first polish step.",
+          "explanation": "The loop runs story sentence, shot list, rough cut, polish, export: spare coverage and one clear polish step keep a first reel on track.",
+          "xp": 20,
+          "starter": "Story sentence: \nShot 1 (wide): \nShot 2 (close-up): \nShot 3 (moment): \nFirst polish step: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "The story sentence is written",
+              "pattern": "^Story sentence:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "All three shots are listed",
+              "pattern": "(?=[\\s\\S]*Shot 1 \\(wide\\):\\s*\\S+)(?=[\\s\\S]*Shot 2 \\(close-up\\):\\s*\\S+)(?=[\\s\\S]*Shot 3 \\(moment\\):\\s*\\S+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "A polish step is named",
+              "pattern": "^First polish step:\\s*\\S+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Story sentence: Students discover Tita Bev’s ₱15 fishball corner beside the gate.\nShot 1 (wide): The stall with streamers and waiting customers.\nShot 2 (close-up): Sauce dripping off a fresh fishball skewer.\nShot 3 (moment): A student grinning after the first bite.\nFirst polish step: Tighten pacing to the music before adding captions."
         }
       ]
     }

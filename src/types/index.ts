@@ -11,6 +11,9 @@
  * Every exercise kind supported by the engine. The first five are the legacy
  * choice-based types (kept for backwards compatibility with migrated content);
  * the rest are interactive coding experiences rendered by dedicated components.
+ * The last four are the interactive life-skills types (scenario decisions,
+ * step ordering, budget allocation and visual comparison) - they render in
+ * lessons only and are never drawn into randomized exams.
  */
 export type ExerciseType =
   | 'multiple_choice'
@@ -24,7 +27,11 @@ export type ExerciseType =
   | 'complete_code'
   | 'debug_code'
   | 'write_code'
-  | 'mini_challenge';
+  | 'mini_challenge'
+  | 'scenario_choice'
+  | 'order_steps'
+  | 'allocate_budget'
+  | 'visual_compare';
 
 /** Choice-based types are all rendered by MultipleChoiceExercise. */
 export const CHOICE_TYPES: ExerciseType[] = [
@@ -34,6 +41,24 @@ export const CHOICE_TYPES: ExerciseType[] = [
   'correct_syntax',
   'find_error',
 ];
+
+/**
+ * Interactive life-skills exercise types. They are valid lesson questions
+ * (validated + scored like every other type) but stay OUT of randomized
+ * exams: exam blueprints only draw choice/code questions, so these types are
+ * filtered from every exam question pool (see examEngine.generateExamForm).
+ */
+export const INTERACTIVE_LESSON_TYPES: ExerciseType[] = [
+  'scenario_choice',
+  'order_steps',
+  'allocate_budget',
+  'visual_compare',
+];
+
+/** True when the exercise type must never appear inside a randomized exam. */
+export function isInteractiveLessonType(type: ExerciseType): boolean {
+  return INTERACTIVE_LESSON_TYPES.includes(type);
+}
 
 export function isChoiceType(type: ExerciseType): boolean {
   return CHOICE_TYPES.includes(type);
@@ -52,6 +77,10 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
   debug_code: 'Debug the code',
   write_code: 'Write your code',
   mini_challenge: 'Mini challenge',
+  scenario_choice: 'Scenario decision',
+  order_steps: 'Order the steps',
+  allocate_budget: 'Allocate the budget',
+  visual_compare: 'Compare the visuals',
 };
 
 export interface Answer {
@@ -245,6 +274,67 @@ export interface MiniChallengeQuestion extends BaseQuestion {
   sampleSolution: string;
 }
 
+/** A realistic decision scenario with a consequence per answer choice. */
+export interface ScenarioChoiceQuestion extends BaseQuestion {
+  type: 'scenario_choice';
+  /** The situation the learner is placed in (rendered in a distinct card). */
+  scenario: string;
+  /** Optional role label, e.g. "You are the treasurer". */
+  role?: string;
+  /** Same shape as ChoiceQuestion.answers ({ id, text }). */
+  answers: Answer[];
+  correctAnswerId: string;
+  /** answerId -> consequence text shown after answering. */
+  consequences: Record<string, string>;
+}
+
+/** Put the steps of a process into the correct order (tap to pick up / drop). */
+export interface OrderStepsQuestion extends BaseQuestion {
+  type: 'order_steps';
+  steps: { id: string; text: string }[];
+  /** Step ids in the correct order. */
+  correctOrder: string[];
+}
+
+/** Distribute a total amount across categories within target ranges. */
+export interface AllocateBudgetQuestion extends BaseQuestion {
+  type: 'allocate_budget';
+  /** Currency symbol shown next to amounts, e.g. "\u20b1". Defaults to "$". */
+  currencyLabel?: string;
+  /** The exact sum the allocation must land on (within tolerance). */
+  total: number;
+  /** Allowed |sum - total| deviation (default 0). */
+  tolerance?: number;
+  categories: { id: string; label: string; min?: number; max?: number }[];
+  /** categoryId -> inclusive acceptable range. */
+  target: Record<string, [number, number]>;
+}
+
+/** Code-drawn visual comparison: pick the better-designed option. */
+export interface VisualCompareQuestion extends BaseQuestion {
+  type: 'visual_compare';
+  /** Exactly two options. */
+  options: { id: string; label: string; spec: VisualSpec }[];
+  correctAnswerId: string;
+}
+
+/** Declarative spec the VisualCompareExercise draws with pure Views (no images). */
+export interface VisualSpec {
+  layout: 'poster' | 'slide' | 'photo-frame' | 'palette';
+  bg: string;
+  fg: string;
+  accent: string;
+  title?: string;
+  body?: string;
+  alignment?: 'left' | 'center' | 'right';
+  /** 1 default; <1 = cramped/small text, >1 = emphasized. */
+  bodyScale?: number;
+  contrast?: 'low' | 'ok' | 'high';
+  /** Simulated image crop quality inside photo-frame layouts. */
+  crop?: 'center' | 'edge' | 'cut' | 'tight';
+  cluttered?: boolean;
+}
+
 export type Question =
   | ChoiceQuestion
   | UnderstandCodeQuestion
@@ -253,11 +343,15 @@ export type Question =
   | CompleteCodeQuestion
   | DebugCodeQuestion
   | WriteCodeQuestion
-  | MiniChallengeQuestion;
+  | MiniChallengeQuestion
+  | ScenarioChoiceQuestion
+  | OrderStepsQuestion
+  | AllocateBudgetQuestion
+  | VisualCompareQuestion;
 
 /** What an exercise component hands back to the lesson runner on submit. */
 export interface SubmissionPayload {
-  /** Chosen answer id (choice questions, debug fixes). */
+  /** Chosen answer id (choice questions, debug fixes, visual_compare). */
   answerId?: string;
   /** 1-based selected line (debug questions). */
   selectedLine?: number;
@@ -265,6 +359,10 @@ export interface SubmissionPayload {
   arranged?: number[];
   /** Typed text (complete_code, write_code, mini_challenge). */
   typed?: string;
+  /** Submitted step ids in order (order_steps). */
+  orderedIds?: string[];
+  /** categoryId -> allocated amount (allocate_budget). */
+  allocation?: Record<string, number>;
 }
 
 export interface AnswerCheckResult {

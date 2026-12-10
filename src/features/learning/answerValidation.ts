@@ -1,8 +1,10 @@
 import {
+  AllocateBudgetQuestion,
   AnswerCheckResult,
   CompleteCodeQuestion,
   DebugCodeQuestion,
   MiniChallengeQuestion,
+  OrderStepsQuestion,
   Question,
   SubmissionPayload,
   WriteCodeQuestion,
@@ -27,10 +29,21 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
     case 'predict_output':
     case 'missing_code':
     case 'correct_syntax':
-    case 'find_error': {
+    case 'find_error':
+    // Scenario decisions follow the exact multiple-choice semantics: stable
+    // answer ids compared against correctAnswerId.
+    case 'scenario_choice': {
       const chosen = question.answers.find((a) => a.id === payload.answerId);
       const correct = Boolean(chosen) && payload.answerId === question.correctAnswerId;
       const correctText = question.answers.find((a) => a.id === question.correctAnswerId)?.text ?? '';
+      return { correct, correctAnswerText: correctText };
+    }
+    // Visual comparison: identical semantics to multiple_choice, but the
+    // option labels live in `options` ({ id, label, spec }).
+    case 'visual_compare': {
+      const chosen = question.options.find((o) => o.id === payload.answerId);
+      const correct = Boolean(chosen) && payload.answerId === question.correctAnswerId;
+      const correctText = question.options.find((o) => o.id === question.correctAnswerId)?.label ?? '';
       return { correct, correctAnswerText: correctText };
     }
     case 'debug_code': {
@@ -66,6 +79,20 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
       const correct = payload.typed === '__traced__';
       return { correct, correctAnswerText: 'Traced the full execution' };
     }
+    case 'order_steps': {
+      const q = question as OrderStepsQuestion;
+      const ordered = payload.orderedIds ?? [];
+      // Deep equality with the authored order: same length AND same sequence
+      // (a correct set in the wrong order is still wrong).
+      const correct =
+        ordered.length === q.correctOrder.length &&
+        ordered.every((stepId, position) => stepId === q.correctOrder[position]);
+      return { correct, correctAnswerText: correctOrderText(q) };
+    }
+    case 'allocate_budget': {
+      const q = question as AllocateBudgetQuestion;
+      return { correct: allocationIsCorrect(q, payload.allocation ?? {}), correctAnswerText: targetRangeText(q) };
+    }
     case 'write_code':
     case 'mini_challenge': {
       const q = question as WriteCodeQuestion | MiniChallengeQuestion;
@@ -77,6 +104,48 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
     default:
       return { correct: false, correctAnswerText: '' };
   }
+}
+
+/**
+ * Budget validation contract: every category needs an explicitly submitted,
+ * finite value inside its inclusive target range AND the whole allocation
+ * must sum to `total` within `tolerance` (default 0 - exact). MISSING category
+ * values are treated as INVALID (they fail): an unallocated category is never
+ * silently read as 0, so learners cannot pass by leaving slots untouched.
+ */
+export function allocationIsCorrect(
+  question: AllocateBudgetQuestion,
+  allocation: Record<string, number>
+): boolean {
+  const tolerance = question.tolerance ?? 0;
+  let sum = 0;
+  for (const category of question.categories) {
+    const value = allocation[category.id];
+    // Missing / non-finite values fail (documented decision: no 0 fallback).
+    if (typeof value !== 'number' || !Number.isFinite(value)) return false;
+    const [low, high] = question.target[category.id] ?? [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+    if (value < low || value > high) return false;
+    sum += value;
+  }
+  return Math.abs(sum - question.total) <= tolerance;
+}
+
+/** Numbered correct-order text for the feedback sheet. */
+function correctOrderText(question: OrderStepsQuestion): string {
+  const byId = new Map(question.steps.map((s) => [s.id, s.text]));
+  return question.correctOrder
+    .map((id, index) => `${index + 1}. ${byId.get(id) ?? id}`)
+    .join('\n');
+}
+
+/** "label: low-high" per category for the allocate_budget feedback sheet. */
+function targetRangeText(question: AllocateBudgetQuestion): string {
+  return question.categories
+    .map((c) => {
+      const [low, high] = question.target[c.id] ?? [0, question.total];
+      return `${c.label}: ${low}-${high}`;
+    })
+    .join('\n');
 }
 
 /**
@@ -118,7 +187,10 @@ export function correctAnswerText(question: Question): string {
     case 'missing_code':
     case 'correct_syntax':
     case 'find_error':
+    case 'scenario_choice':
       return question.answers.find((a) => a.id === question.correctAnswerId)?.text ?? '';
+    case 'visual_compare':
+      return question.options.find((o) => o.id === question.correctAnswerId)?.label ?? '';
     case 'debug_code':
       return (
         question.fixes.find((f) => f.id === question.correctFixId)?.text ?? ''
@@ -127,6 +199,10 @@ export function correctAnswerText(question: Question): string {
       return question.acceptedAnswers[0] ?? '';
     case 'arrange_code':
       return question.blocks.join('  ->  ');
+    case 'order_steps':
+      return correctOrderText(question);
+    case 'allocate_budget':
+      return targetRangeText(question);
     case 'understand_code':
       return 'All code parts explored';
     case 'trace_code':

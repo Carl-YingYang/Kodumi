@@ -5,6 +5,7 @@ import {
   ExamForm,
   ExamKind,
   Question,
+  isInteractiveLessonType,
 } from '@/types';
 import { courseQuestions, getCourse, moduleQuestions } from '@/features/learning/courseRegistry';
 import { buildChoiceOrderMap, createRng, newSeed, shuffleWithSeed, topicSpreadOrder } from '@/features/learning/randomization';
@@ -127,10 +128,14 @@ export function generateExamForm(examId: string, seed?: number, courseOverride?:
   const usedSeed = seed ?? newSeed();
   const rng = createRng(usedSeed);
 
-  const pool =
+  // Exams stay MCQ/code: the interactive life-skills types (scenario_choice,
+  // order_steps, allocate_budget, visual_compare) never enter a randomized
+  // exam form. Coverage gaps only report topics the blueprint asked for.
+  const fullPool =
     parsed.kind === 'module'
       ? moduleQuestions(course, parsed.moduleId ?? '')
       : courseQuestions(course);
+  const pool = fullPool.filter((q) => !isInteractiveLessonType(q.type));
 
   const { questions, gaps } = drawFromBlueprint(pool, blueprint.blueprint, rng);
   const ordered = topicSpreadOrder(questions, rng);
@@ -156,7 +161,9 @@ export const DIAGNOSTIC_QUESTION_COUNT = 8;
 export const DIAGNOSTIC_PASS_SCORE = 80;
 
 function diagnosticBlueprintFor(course: Course, moduleId: string): BlueprintItem[] {
-  const pool = moduleQuestions(course, moduleId);
+  // Same eligibility rule as the draw pool: interactive lesson types never
+  // appear in assessments, so topics holding only those are not sampled.
+  const pool = moduleQuestions(course, moduleId).filter((q) => !isInteractiveLessonType(q.type));
   const byTopic = new Map<string, number>();
   for (const q of pool) {
     byTopic.set(q.topicId, (byTopic.get(q.topicId) ?? 0) + 1);

@@ -772,6 +772,41 @@
             }
           ],
           "correctAnswerId": "mkt-l04-brand-identity-positioning-q5-a0"
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Protect positioning when choosing content.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your milk tea stand wants to be the calm, premium corner for special afternoons. This week you posted a loud midnight-sale meme in neon colors, and a loyal customer asked if the stand changed owners.",
+          "role": "You manage the stand’s page.",
+          "explanation": "Identity should express the chosen position the same way everywhere; consistency is what turns a stand into a brand.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-i1-a0",
+              "text": "Keep posting both styles so the page reaches two kinds of customers"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i1-a1",
+              "text": "Pick one consistent premium look and calm tone, and make future posts, cups and replies match it"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i1-a2",
+              "text": "Switch the position to cheap and playful to match the meme’s success"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-i1-a1",
+          "consequences": {
+            "mkt-l04-brand-identity-positioning-i1-a0": "Alternating styles blurs the position; customers stop knowing what to expect, which is exactly the confusion you just got.",
+            "mkt-l04-brand-identity-positioning-i1-a1": "Every touchpoint repeats the same message, so the calm premium spot in customers’ minds becomes fixed.",
+            "mkt-l04-brand-identity-positioning-i1-a2": "Chasing one loud post flips your positioning on a whim instead of a deliberate choice you can deliver every day."
+          }
         }
       ]
     },
@@ -1472,6 +1507,48 @@
             }
           ],
           "correctAnswerId": "mkt-l08-simple-campaign-q5-a1"
+        },
+        {
+          "id": "mkt-l08-simple-campaign-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Set a campaign goal as a number.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the steps in the correct order.",
+          "explanation": "A campaign is a push with a plan: one goal as a number, one audience, one message, chosen channels, and one number measured after the deadline.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "mkt-l08-simple-campaign-i1-s3",
+              "text": "Choose the channels: dorm group chats and two handouts at the gate"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i1-s4",
+              "text": "After the weekend, compare orders against a normal weekend"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i1-s0",
+              "text": "Set one goal as a number: fifty new orders this weekend"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i1-s1",
+              "text": "Name the audience: nearby dorm students"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i1-s2",
+              "text": "Pick the one message: buy one, get one before nine in the morning"
+            }
+          ],
+          "correctOrder": [
+            "mkt-l08-simple-campaign-i1-s0",
+            "mkt-l08-simple-campaign-i1-s1",
+            "mkt-l08-simple-campaign-i1-s2",
+            "mkt-l08-simple-campaign-i1-s3",
+            "mkt-l08-simple-campaign-i1-s4"
+          ]
         }
       ]
     },
@@ -1647,6 +1724,37 @@
             }
           ],
           "correctAnswerId": "mkt-l09-measuring-results-q5-a2"
+        },
+        {
+          "id": "mkt-l09-measuring-results-xm1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Compare posts by results, not reach.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: fill the weekly tracker with your real numbers, then decide which post deserves more budget next week.",
+          "explanation": "Reach alone is a vanity number; orders per post tell you where the budget should go. Comparing two posts side by side makes the decision obvious.",
+          "xp": 20,
+          "starter": "Post A reach: \nPost A orders: \nPost B reach: \nPost B orders: \nMore budget next week: \n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Both posts have reach and order numbers",
+              "pattern": "(?=[\\s\\S]*Post A reach:\\s*\\d+)(?=[\\s\\S]*Post A orders:\\s*\\d+)(?=[\\s\\S]*Post B reach:\\s*\\d+)(?=[\\s\\S]*Post B orders:\\s*\\d+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "The budget decision names Post A or Post B",
+              "pattern": "^More budget next week:.*(Post A|Post B|post A|post B)",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Post A reach: 2000\nPost A orders: 5\nPost B reach: 300\nPost B orders: 20\nMore budget next week: Post B, because 20 orders from 300 reach beats 5 orders from 2000."
         }
       ]
     }

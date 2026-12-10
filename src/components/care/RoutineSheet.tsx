@@ -1,6 +1,7 @@
 /**
  * RoutineSheet: "Today's care" — the daily routine (Feed once / Play once /
- * Take a nap) with check marks, an idempotent Claim button with the reward,
+ * Take a nap) with check marks, the day's progress on the kit's pixel bar,
+ * an idempotent PixelButton Claim with the reward, the per-day action caps
  * and the care streak with the next milestone. All numbers are REAL from the
  * care store. (The Evolution section is added with the evolution UI phase.)
  */
@@ -10,12 +11,19 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { CurrencyIcon } from '@/components/market/CurrencyIcon';
+import { PixelButton, PixelProgressBar } from '@/components/ui/pixel';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useToast } from '@/components/ui/Toast';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { useMarketStore } from '@/features/market/marketStore';
-import { ROUTINE_REWARD, STAGE_LABELS, STAGE_THRESHOLDS, STREAK_MILESTONE_REWARDS } from '@/features/care/careConstants';
+import {
+  DAILY_ACTION_CAPS,
+  ROUTINE_REWARD,
+  STAGE_LABELS,
+  STAGE_THRESHOLDS,
+  STREAK_MILESTONE_REWARDS,
+} from '@/features/care/careConstants';
 import { canEvolve, stageProgress } from '@/features/care/careEngine';
 import { useCareStore } from '@/features/care/careStore';
 import { getCatalogCompanion } from '@/features/companions/catalog';
@@ -110,8 +118,21 @@ export function RoutineSheet({ visible, onClose, onEvolved }: { visible: boolean
         </Pressable>
       </View>
 
-      {/* Tasks */}
+      {/* Tasks + today's progress on the kit's pixel bar */}
       <View style={[styles.tasks, { borderColor: C.outline, backgroundColor: C.surface }]}>
+        <View style={styles.progressRow} accessibilityLabel={`Daily progress ${doneCount} of ${TASKS.length} tasks`}>
+          <Text style={[styles.progressLabel, { color: C.textMuted }]}>Today&apos;s progress</Text>
+          <PixelProgressBar
+            value={doneCount / TASKS.length}
+            variant="health"
+            scale={2}
+            width={96}
+            accessibilityLabel={`Daily progress ${doneCount} of ${TASKS.length}`}
+          />
+          <Text style={[styles.progressCount, { color: C.navy }]}>
+            {doneCount}/{TASKS.length}
+          </Text>
+        </View>
         {TASKS.map((task) => {
           const complete = done[task.key];
           return (
@@ -129,44 +150,35 @@ export function RoutineSheet({ visible, onClose, onEvolved }: { visible: boolean
             </View>
           );
         })}
+        <Text
+          style={[styles.capsLine, { color: C.textFaint }]}
+          accessibilityLabel={`Per-day caps: ${DAILY_ACTION_CAPS.feeds} feeds, ${DAILY_ACTION_CAPS.plays} plays, ${DAILY_ACTION_CAPS.sleeps} naps`}
+        >
+          Per-day caps: {DAILY_ACTION_CAPS.feeds} feeds · {DAILY_ACTION_CAPS.plays} plays ·{' '}
+          {DAILY_ACTION_CAPS.sleeps} naps
+        </Text>
       </View>
 
-      {/* Claim */}
-      <Pressable
-        onPress={onClaim}
-        disabled={!allDone || data.routine.claimed || claiming}
-        accessibilityRole="button"
-        accessibilityLabel={
-          data.routine.claimed
-            ? 'Reward claimed for today'
-            : allDone
-              ? `Claim ${ROUTINE_REWARD} Inkbits reward`
-              : 'Complete all three tasks to claim'
-        }
-        accessibilityState={{ disabled: !allDone || data.routine.claimed }}
-        style={({ pressed }) => [
-          styles.claim,
-          pressed && styles.pressed,
-          {
-            backgroundColor: allDone && !data.routine.claimed ? C.primary : C.disabledBg,
-            borderColor: C.outline,
-          },
-        ]}
-      >
-        {data.routine.claimed ? (
-          <Ionicons name="checkmark-circle" size={18} color={C.success} />
-        ) : (
-          <CurrencyIcon size={16} />
-        )}
-        <Text
-          style={[
-            styles.claimText,
-            { color: allDone && !data.routine.claimed ? C.onFill : data.routine.claimed ? C.success : C.textMuted },
-          ]}
+      {/* Claim (idempotent — the engine's claimed flag guards double taps) */}
+      {data.routine.claimed ? (
+        <View
+          style={[styles.claimedRow, { borderColor: C.outline, backgroundColor: C.lockedBg }]}
+          accessibilityRole="text"
+          accessibilityLabel="Reward claimed for today"
         >
-          {data.routine.claimed ? 'Claimed today' : allDone ? `Claim +${ROUTINE_REWARD}` : `Claim +${ROUTINE_REWARD} (finish the tasks)`}
-        </Text>
-      </Pressable>
+          <Ionicons name="checkmark-circle" size={18} color={C.success} />
+          <Text style={[styles.claimedText, { color: C.success }]}>Claimed today — come back tomorrow</Text>
+        </View>
+      ) : (
+        <PixelButton
+          label={allDone ? `Claim +${ROUTINE_REWARD} Inkbits` : `Claim +${ROUTINE_REWARD} (finish the tasks)`}
+          onPress={onClaim}
+          disabled={!allDone || claiming}
+          block
+        >
+          <CurrencyIcon size={16} />
+        </PixelButton>
+      )}
 
       {/* Evolution */}
       <View style={[styles.evolutionCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
@@ -275,6 +287,40 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.sm,
       gap: 6,
     },
+    progressRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      minHeight: 24,
+    },
+    progressLabel: {
+      fontFamily: FONT.semibold,
+      fontSize: 11.5,
+      flex: 1,
+    },
+    progressCount: {
+      fontFamily: FONT.extrabold,
+      fontSize: 12,
+    },
+    capsLine: {
+      fontFamily: FONT.semibold,
+      fontSize: 10.5,
+      marginTop: 2,
+    },
+    claimedRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      borderWidth: 2.5,
+      borderRadius: RADIUS.lg,
+      minHeight: 50,
+      marginTop: SPACING.md,
+    },
+    claimedText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 14,
+    },
     taskRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -293,20 +339,6 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.bold,
       fontSize: 14,
       flex: 1,
-    },
-    claim: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 8,
-      borderWidth: 2.5,
-      borderRadius: RADIUS.lg,
-      minHeight: 50,
-      marginTop: SPACING.md,
-    },
-    claimText: {
-      fontFamily: FONT.extrabold,
-      fontSize: 15,
     },
     evolutionCard: {
       borderWidth: 2,

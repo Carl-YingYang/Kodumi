@@ -773,6 +773,41 @@
             }
           ],
           "correctAnswerId": "pf-l04-needs-wants-expenses-q5-a3"
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Judge gray-area expenses by purpose.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best response?",
+          "scenario": "Your allowance is ₱500 this week and ₱180 is left. Tonight your research group meets online, and the new episode of your favorite show also drops tonight. One load budget must cover your phone.",
+          "role": "You decide how the ₱180 is spent.",
+          "explanation": "Judge gray-area spending by purpose: data for schoolwork leans need, data for videos leans want, so cover the school purpose first.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-i1-a0",
+              "text": "Buy the ₱180 promo with the most data so schoolwork and shows are both covered with room to spare"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-i1-a1",
+              "text": "Buy the ₱99 study load for tonight’s group meeting, then decide about the show from what is truly left"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-i1-a2",
+              "text": "Skip load entirely this week since shows are just wants"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-i1-a1",
+          "consequences": {
+            "pf-l04-needs-wants-expenses-i1-a0": "The biggest promo spends your whole leftover allowance in one tap, leaving nothing for fare later in the week.",
+            "pf-l04-needs-wants-expenses-i1-a1": "The school purpose is secured first, and the show becomes a want you can weigh honestly against the remaining ₱81.",
+            "pf-l04-needs-wants-expenses-i1-a2": "Treating all data as a want ignores that tonight’s group meeting is a school need leaning on the same load."
+          }
         }
       ]
     },
@@ -1298,6 +1333,66 @@
             }
           ],
           "correctAnswerId": "pf-l07-first-money-plan-q5-a3"
+        },
+        {
+          "id": "pf-l07-first-money-plan-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Check that a weekly plan balances.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Your weekly allowance is ₱500. Give every peso a job before the week starts: keep savings on its own line, cover needs, and keep wants modest.",
+          "currencyLabel": "₱",
+          "total": 500,
+          "tolerance": 0,
+          "explanation": "The lesson’s sample plan gives every group a fixed amount and trims wants first when money runs short — savings keep their own protected line.",
+          "xp": 20,
+          "categories": [
+            {
+              "id": "pf-l07-first-money-plan-i1-c0",
+              "label": "Savings",
+              "min": 0,
+              "max": 500
+            },
+            {
+              "id": "pf-l07-first-money-plan-i1-c1",
+              "label": "Needs (fare and food)",
+              "min": 0,
+              "max": 500
+            },
+            {
+              "id": "pf-l07-first-money-plan-i1-c2",
+              "label": "Load",
+              "min": 0,
+              "max": 500
+            },
+            {
+              "id": "pf-l07-first-money-plan-i1-c3",
+              "label": "Wants (snacks)",
+              "min": 0,
+              "max": 500
+            }
+          ],
+          "target": {
+            "pf-l07-first-money-plan-i1-c0": [
+              50,
+              70
+            ],
+            "pf-l07-first-money-plan-i1-c1": [
+              320,
+              360
+            ],
+            "pf-l07-first-money-plan-i1-c2": [
+              40,
+              60
+            ],
+            "pf-l07-first-money-plan-i1-c3": [
+              40,
+              60
+            ]
+          }
         }
       ]
     },
@@ -1823,6 +1918,44 @@
             }
           ],
           "correctAnswerId": "pf-l10-your-finance-plan-q5-a1"
+        },
+        {
+          "id": "pf-l10-your-finance-plan-xm1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Assemble the parts of a complete plan.",
+          "type": "mini_challenge",
+          "difficulty": 2,
+          "prompt": "Mini challenge: write your one-page finance plan. Fill the template with your real numbers and check that the plan balances.",
+          "explanation": "A complete plan holds money in, a savings line, needs, wants and an emergency fund — and its numbers must balance before the week starts.",
+          "xp": 20,
+          "starter": "Money in per week: ₱\nSavings line: ₱\nNeeds: ₱\nWants: ₱\nEmergency fund so far: ₱\n",
+          "checks": [
+            {
+              "id": "c1",
+              "label": "Money in is filled with a number",
+              "pattern": "^Money in per week:\\s*₱?\\s*\\d+",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c2",
+              "label": "Savings, needs and wants all have amounts",
+              "pattern": "(?=[\\s\\S]*Savings line:\\s*₱?\\s*\\d+)(?=[\\s\\S]*Needs:\\s*₱?\\s*\\d+)(?=[\\s\\S]*Wants:\\s*₱?\\s*\\d+)",
+              "regex": true,
+              "multiline": true
+            },
+            {
+              "id": "c3",
+              "label": "The emergency fund has a starting amount",
+              "pattern": "^Emergency fund so far:\\s*₱?\\s*\\d+",
+              "regex": true,
+              "multiline": true
+            }
+          ],
+          "sampleSolution": "Money in per week: ₱500\nSavings line: ₱50\nNeeds: ₱350\nWants: ₱50\nEmergency fund so far: ₱200\nCheck: ₱50 + ₱350 + ₱50 = ₱450, leaving ₱50 for the emergency fund."
         }
       ]
     }

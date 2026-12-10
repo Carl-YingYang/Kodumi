@@ -35,6 +35,7 @@ import {
   lessonSessionKey,
   orderedQuestions,
   sessionStats,
+  stepOrderFor,
   submitLessonAnswer,
 } from '@/features/learning/lessonEngine';
 import { checkAnswer } from '@/features/learning/answerValidation';
@@ -154,6 +155,22 @@ const FIX_INTRO_COPY = {
 };
 
 /**
+ * One friendly companion line per milestone (C5): shown only on the
+ * corresponding completion screen - never between activities. Plain text,
+ * so reduced-motion users get the identical experience.
+ */
+const MILESTONE_ENCOURAGEMENT = {
+  module: [
+    'A whole unit behind you - your companion is doing a happy dance!',
+    'Unit cleared! One more step toward the summit.',
+  ],
+  course: [
+    'You finished the whole course! Your companion could not be prouder.',
+    'Course complete! Every lesson, every quest - done!',
+  ],
+};
+
+/**
  * Short summary of the learner's final submission for the results review
  * rows. Code answers and guided-exercise markers have no compact summary;
  * those rows show the verdict chip only.
@@ -162,9 +179,28 @@ function learnerAnswerSummary(question: Question, payload: SubmissionPayload): s
   switch (question.type) {
     case 'multiple_choice':
     case 'predict_output':
+    case 'scenario_choice':
       return question.answers.find((a) => a.id === payload.answerId)?.text ?? null;
+    case 'visual_compare':
+      return question.options.find((o) => o.id === payload.answerId)?.label ?? null;
     case 'complete_code':
       return payload.typed && payload.typed.trim().length > 0 ? payload.typed.trim() : null;
+    case 'order_steps': {
+      const orderedIds = payload.orderedIds ?? [];
+      if (orderedIds.length === 0) return null;
+      const textById = new Map(question.steps.map((s) => [s.id, s.text]));
+      return orderedIds
+        .map((id, index) => `${index + 1}. ${textById.get(id) ?? id}`)
+        .join(' · ');
+    }
+    case 'allocate_budget': {
+      const allocation = payload.allocation ?? {};
+      if (Object.keys(allocation).length === 0) return null;
+      const currency = question.currencyLabel ?? '$';
+      return question.categories
+        .map((c) => `${c.label}: ${currency}${allocation[c.id] ?? 0}`)
+        .join(' · ');
+    }
     default:
       return null;
   }
@@ -863,6 +899,33 @@ export default function LessonScreen() {
             </NeoCard>
           ) : null}
 
+          {/* Milestone celebration: whole unit cleared (module bonus granted) */}
+          {finished.moduleBonus > 0 ? (
+            <NeoCard bg={C.mint} style={styles.resultCard}>
+              <View style={styles.milestoneHeader}>
+                <View style={styles.milestoneDiamond}>
+                  <Ionicons name="medal" size={15} color={C.navy} />
+                </View>
+                <Text style={styles.milestoneTitle}>Unit cleared!</Text>
+              </View>
+              <Text style={styles.milestoneBonus}>Unit bonus: +{finished.moduleBonus} XP</Text>
+              <Text style={styles.milestoneMessage}>{pickMessage(MILESTONE_ENCOURAGEMENT.module)}</Text>
+            </NeoCard>
+          ) : null}
+
+          {/* Milestone celebration: the WHOLE course is finished */}
+          {finished.courseCompleted ? (
+            <NeoCard bg={C.yellow} style={styles.resultCard}>
+              <View style={styles.milestoneHeader}>
+                <View style={styles.milestoneDiamond}>
+                  <Ionicons name="trophy" size={15} color={C.navy} />
+                </View>
+                <Text style={styles.milestoneTitle}>Course complete!</Text>
+              </View>
+              <Text style={styles.milestoneMessage}>{pickMessage(MILESTONE_ENCOURAGEMENT.course)}</Text>
+            </NeoCard>
+          ) : null}
+
           <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
             <Text style={styles.reviewHeading}>Your answers</Text>
             <ScrollView
@@ -1058,8 +1121,10 @@ export default function LessonScreen() {
             result={fixResult}
             answerOrder={fixOrder ?? undefined}
             arrangeOrder={
-              fixQuestion.type === 'arrange_code'
-                ? (arrangeOrderFor(fixAsSessionState(fixSession), fixQuestion) ?? undefined)
+              fixQuestion.type === 'arrange_code' || fixQuestion.type === 'order_steps'
+                ? (fixQuestion.type === 'arrange_code'
+                    ? arrangeOrderFor(fixAsSessionState(fixSession), fixQuestion)
+                    : stepOrderFor(fixAsSessionState(fixSession), fixQuestion)) ?? undefined
                 : undefined
             }
             onSubmit={handleFixSubmit}
@@ -1105,7 +1170,11 @@ export default function LessonScreen() {
 
   const answerOrder = choiceOrderFor(session, currentQuestion) ?? undefined;
   const arrangeOrder =
-    currentQuestion.type === 'arrange_code' ? arrangeOrderFor(session, currentQuestion) ?? undefined : undefined;
+    currentQuestion.type === 'arrange_code'
+      ? arrangeOrderFor(session, currentQuestion) ?? undefined
+      : currentQuestion.type === 'order_steps'
+        ? stepOrderFor(session, currentQuestion) ?? undefined
+        : undefined;
 
   return (
     <View style={styles.root}>
@@ -1372,6 +1441,40 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     color: C.textMuted,
     marginTop: 6,
     textAlign: 'right',
+  },
+  milestoneHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  milestoneDiamond: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    borderWidth: 2,
+    transform: [{ rotate: '45deg' }],
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: C.surface,
+    borderColor: C.outline,
+    marginLeft: 3,
+  },
+  milestoneTitle: {
+    fontFamily: FONT.extrabold,
+    fontSize: 16,
+    color: C.navy,
+  },
+  milestoneBonus: {
+    fontFamily: FONT.bold,
+    fontSize: 13,
+    color: C.navy,
+  },
+  milestoneMessage: {
+    fontFamily: FONT.semibold,
+    fontSize: 13,
+    lineHeight: 18,
+    color: C.navy,
+    opacity: 0.85,
   },
   reviewPanel: {
     maxHeight: 300,
