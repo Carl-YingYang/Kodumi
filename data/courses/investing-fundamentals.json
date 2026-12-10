@@ -83,7 +83,25 @@
       "title": "What Is Investing?",
       "subtitle": "Putting money to work, with eyes open.",
       "intro": {
-        "body": "Investing means committing money today so it has a chance to grow later, usually by buying a share of something productive, such as part of a business through stocks or a loan to a government through bonds. The key idea is a trade: you give up access to your money for a while and accept uncertainty in exchange for possible growth. For example, if you put ₱1,000 into a fund that holds many stocks and the fund's value rises, your money grows with it. But the same fund can fall, and nothing is guaranteed. Investing is not a shortcut to quick riches; it is a patient, informed way to put money to work over years."
+        "body": "Investing means committing money today so it has a chance to grow later, usually by buying a share of something productive, such as part of a business through stocks or a loan to a government through bonds. The key idea is a trade: you give up access to your money for a while and accept uncertainty in exchange for possible growth. For example, if you put ₱1,000 into a fund that holds many stocks and the fund's value rises, your money grows with it. But the same fund can fall, and nothing is guaranteed. Investing is not a shortcut to quick riches; it is a patient, informed way to put money to work over years.",
+        "cards": [
+          {
+            "text": "The key idea is a trade: you give up access to your money for a while and accept uncertainty in exchange for possible growth.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, if you put ₱1,000 into a fund that holds many stocks and the fund's value rises, your money grows with it.",
+            "icon": "cash"
+          },
+          {
+            "text": "But the same fund can fall, and nothing is guaranteed.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "Investing is not a shortcut to quick riches; it is a patient, informed way to put money to work over years.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Define investing as committing money for possible growth",
@@ -308,7 +326,21 @@
       "title": "Saving vs. Investing",
       "subtitle": "Safety first, growth second, both matter.",
       "intro": {
-        "body": "Saving and investing are partners, not rivals. Saving means setting money aside somewhere safe and easy to reach, which makes it right for short-term goals and an emergency fund covering a few months of expenses. Investing means accepting ups and downs in exchange for possible growth, which makes it suitable for money you can leave untouched for years. Imagine Ana keeps her emergency money in savings because she may need it next month, while money meant for retirement far in the future can ride through market swings in investments. Mixing these up causes trouble: money you need soon should not ride market roller coasters, and money for decades ahead may grow too slowly if it only stays in savings."
+        "body": "Saving and investing are partners, not rivals. Saving means setting money aside somewhere safe and easy to reach, which makes it right for short-term goals and an emergency fund covering a few months of expenses. Investing means accepting ups and downs in exchange for possible growth, which makes it suitable for money you can leave untouched for years. Imagine Ana keeps her emergency money in savings because she may need it next month, while money meant for retirement far in the future can ride through market swings in investments. Mixing these up causes trouble: money you need soon should not ride market roller coasters, and money for decades ahead may grow too slowly if it only stays in savings.",
+        "cards": [
+          {
+            "text": "Saving and investing are partners, not rivals.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Saving means setting money aside somewhere safe and easy to reach, which makes it right for short-term goals and an emergency fund covering a few months of expenses.",
+            "icon": "cash"
+          },
+          {
+            "text": "Investing means accepting ups and downs in exchange for possible growth, which makes it suitable for money you can leave untouched for years.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Compare saving and investing by purpose and risk",
@@ -442,7 +474,7 @@
             },
             {
               "id": "iv-l02-saving-vs-investing-q4-a2",
-              "text": "So a sudden expense does not force them to sell investments at a bad time"
+              "text": "So a sudden expense never forces selling investments at a bad time"
             },
             {
               "id": "iv-l02-saving-vs-investing-q4-a3",
@@ -502,7 +534,7 @@
           "learningObjective": "Apply the saving-first framework to a decision.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Liza has a small emergency fund, no high-interest debt, and extra money she will not need for about ten years. What does this lesson suggest she can now consider?",
+          "prompt": "Liza has a small emergency fund, no high-interest debt, and money she will not need for about ten years. What can she now consider?",
           "explanation": "With short-term needs covered, money with a long horizon can take on investment risk for potential growth. Considering is not committing, since she should still learn the options first.",
           "xp": 15,
           "answers": [
@@ -533,7 +565,25 @@
       "title": "Understanding Risk and Return",
       "subtitle": "Bigger potential gains carry bigger possible losses.",
       "intro": {
-        "body": "In investing, risk means the chance that real results differ from what you expect, including losing some or all of your money. Return is what an investment earns or loses over time. The honest rule connecting them is that higher potential returns usually come with a higher chance of loss, while safer options usually grow slowly. For example, a government bond is designed to pay steady, modest interest, while the price of a single company's stock can rise sharply or drop hard in the same year. That is why the phrase high return with no risk should always raise your guard. Return is the reward you accept risk for, never a promise."
+        "body": "In investing, risk means the chance that real results differ from what you expect, including losing some or all of your money. Return is what an investment earns or loses over time. The honest rule connecting them is that higher potential returns usually come with a higher chance of loss, while safer options usually grow slowly. For example, a government bond is designed to pay steady, modest interest, while the price of a single company's stock can rise sharply or drop hard in the same year. That is why the phrase high return with no risk should always raise your guard. Return is the reward you accept risk for, never a promise.",
+        "cards": [
+          {
+            "text": "In investing, risk means the chance that real results differ from what you expect, including losing some or all of your money.",
+            "icon": "cash"
+          },
+          {
+            "text": "Return is what an investment earns or loses over time.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "The honest rule connecting them is that higher potential returns usually come with a higher chance of loss, while safer options usually grow slowly.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "Return is the reward you accept risk for, never a promise.",
+            "icon": "alert-circle"
+          }
+        ]
       },
       "objectives": [
         "Define risk and return in plain terms",
@@ -758,7 +808,25 @@
       "title": "The Power of Compounding",
       "subtitle": "Growth that earns growth, over years.",
       "intro": {
-        "body": "Compounding happens when gains themselves start earning gains. Here is a sample, not a promise: if ₱1,000 grows 10 percent in one year, it becomes ₱1,100. If it grows another 10 percent the next year, the gain is calculated on ₱1,100, so you gain ₱110 and reach ₱1,210. The extra ₱10 came from growth on growth. Stretch that over decades and the snowball gets powerful, which is why time is compounding's main ingredient: starting earlier, even with small amounts, gives gains more rounds to build on. Real returns are never guaranteed and can be negative in some years, so treat every number here as an illustration of the idea, not a forecast."
+        "body": "Compounding happens when gains themselves start earning gains. Here is a sample, not a promise: if ₱1,000 grows 10 percent in one year, it becomes ₱1,100. If it grows another 10 percent the next year, the gain is calculated on ₱1,100, so you gain ₱110 and reach ₱1,210. The extra ₱10 came from growth on growth. Stretch that over decades and the snowball gets powerful, which is why time is compounding's main ingredient: starting earlier, even with small amounts, gives gains more rounds to build on. Real returns are never guaranteed and can be negative in some years, so treat every number here as an illustration of the idea, not a forecast.",
+        "cards": [
+          {
+            "text": "Compounding happens when gains themselves start earning gains.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "Here is a sample, not a promise: if ₱1,000 grows 10 percent in one year, it becomes ₱1,100.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "The extra ₱10 came from growth on growth.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "Real returns are never guaranteed and can be negative in some years, so treat every number here as an illustration of the idea, not a forecast.",
+            "icon": "bulb"
+          }
+        ]
       },
       "objectives": [
         "Explain how compounding makes growth build on growth",
@@ -983,7 +1051,25 @@
       "title": "Understanding Diversification",
       "subtitle": "Never let one basket hold everything.",
       "intro": {
-        "body": "Diversification means spreading your money across different kinds of investments instead of betting everything on one. If all your savings sit in a single company's stock and that company collapses, you can lose nearly everything. If the same money is spread across stocks from different industries, government bonds and other assets, one bad outcome hurts only a slice of your total. Think of vendors at a night market selling rice, fish, fruit and clothes. A rainy day affects everyone a little, but one spoiled shipment ruins only a single stall. Diversification lowers the danger of one disaster wiping you out; it does not remove risk entirely, and a broad downturn can still pull everything down together."
+        "body": "Diversification means spreading your money across different kinds of investments instead of betting everything on one. If all your savings sit in a single company's stock and that company collapses, you can lose nearly everything. If the same money is spread across stocks from different industries, government bonds and other assets, one bad outcome hurts only a slice of your total. Think of vendors at a night market selling rice, fish, fruit and clothes. A rainy day affects everyone a little, but one spoiled shipment ruins only a single stall. Diversification lowers the danger of one disaster wiping you out; it does not remove risk entirely, and a broad downturn can still pull everything down together.",
+        "cards": [
+          {
+            "text": "Diversification means spreading your money across different kinds of investments instead of betting everything on one.",
+            "icon": "cash"
+          },
+          {
+            "text": "If all your savings sit in a single company's stock and that company collapses, you can lose nearly everything.",
+            "icon": "wallet"
+          },
+          {
+            "text": "If the same money is spread across stocks from different industries, government bonds and other assets, one bad outcome hurts only a slice of your total.",
+            "icon": "cash"
+          },
+          {
+            "text": "Diversification lowers the danger of one disaster wiping you out; it does not remove risk entirely, and a broad downturn can still pull everything down together.",
+            "icon": "alert-circle"
+          }
+        ]
       },
       "objectives": [
         "Explain how spreading money reduces single-failure risk",
@@ -1221,7 +1307,7 @@
             },
             {
               "id": "iv-l05-diversification-i1-a1",
-              "text": "Spread the money through the diversified fund so one bad outcome hurts only a slice, and treat the hot tip with suspicion"
+              "text": "Use the diversified fund so one loss hurts only a slice"
             },
             {
               "id": "iv-l05-diversification-i1-a2",
@@ -1243,7 +1329,25 @@
       "title": "Understanding Investment Time Horizons",
       "subtitle": "Match the money's job to its timeline.",
       "intro": {
-        "body": "A time horizon is how long until you actually need the money you are setting aside. It is one of the most practical ideas in investing, because it decides how much bumpiness your money can afford. Money you expect to spend in a few months, like tuition due next semester, belongs somewhere stable even if growth is small, because there is no time to wait out a bad year. Money aimed at a goal ten or twenty years away, like retirement, can consider investments that swing more, since there are years for downturns to potentially recover. Matching horizon to investment protects you from being forced to sell at the worst possible moment just to pay a bill."
+        "body": "A time horizon is how long until you actually need the money you are setting aside. It is one of the most practical ideas in investing, because it decides how much bumpiness your money can afford. Money you expect to spend in a few months, like tuition due next semester, belongs somewhere stable even if growth is small, because there is no time to wait out a bad year. Money aimed at a goal ten or twenty years away, like retirement, can consider investments that swing more, since there are years for downturns to potentially recover. Matching horizon to investment protects you from being forced to sell at the worst possible moment just to pay a bill.",
+        "cards": [
+          {
+            "text": "A time horizon is how long until you actually need the money you are setting aside.",
+            "icon": "cash"
+          },
+          {
+            "text": "It is one of the most practical ideas in investing, because it decides how much bumpiness your money can afford.",
+            "icon": "cash"
+          },
+          {
+            "text": "Money you expect to spend in a few months, like tuition due next semester, belongs somewhere stable even if growth is small.",
+            "icon": "cash"
+          },
+          {
+            "text": "Matching horizon to investment protects you from being forced to sell at the worst possible moment just to pay a bill.",
+            "icon": "trending-up"
+          }
+        ]
       },
       "objectives": [
         "Define time horizon and its role in choosing investments",
@@ -1437,7 +1541,7 @@
           "learningObjective": "Apply horizon thinking to a realistic decision.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Ana is 25, has an emergency fund saved, and is thinking about money meant for retirement decades away. Based on horizons alone, which approach is most consistent with this lesson?",
+          "prompt": "Ana is 25 with an emergency fund, thinking about money for retirement decades away. Based on horizons alone, which approach fits the lesson?",
           "explanation": "A decades-long horizon may allow tolerance for volatility, which is different from promising returns. Chasing guaranteed quick doubles is a scam signal, not a strategy.",
           "xp": 15,
           "answers": [
@@ -1468,7 +1572,25 @@
       "title": "Inflation and Purchasing Power",
       "subtitle": "Prices creep up; money quietly shrinks.",
       "intro": {
-        "body": "Inflation is the general rise in prices over time, and it quietly shrinks what your money can buy. Purchasing power means the real amount of goods and services your pesos can purchase. For example, if a snack costs ₱20 today and prices generally creep upward year after year, the same snack will cost more someday, so an untouched pile of cash buys less even though the number of pesos never changed. This is the quiet reason people invest: they try to grow money faster than prices rise. But growth is never guaranteed, and very safe options that pay tiny interest may still lose purchasing power when inflation runs higher."
+        "body": "Inflation is the general rise in prices over time, and it quietly shrinks what your money can buy. Purchasing power means the real amount of goods and services your pesos can purchase. For example, if a snack costs ₱20 today and prices generally creep upward year after year, the same snack will cost more someday, so an untouched pile of cash buys less even though the number of pesos never changed. This is the quiet reason people invest: they try to grow money faster than prices rise. But growth is never guaranteed, and very safe options that pay tiny interest may still lose purchasing power when inflation runs higher.",
+        "cards": [
+          {
+            "text": "Inflation is the general rise in prices over time, and it quietly shrinks what your money can buy.",
+            "icon": "cash"
+          },
+          {
+            "text": "Purchasing power means the real amount of goods and services your pesos can purchase.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "For example, if a snack costs ₱20 today and prices generally creep upward year after year, the same snack will cost more someday.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "But growth is never guaranteed, and very safe options that pay tiny interest may still lose purchasing power when inflation runs higher.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Define inflation and purchasing power",
@@ -1672,7 +1794,7 @@
             },
             {
               "id": "iv-l07-inflation-purchasing-power-q5-a1",
-              "text": "His money may lose purchasing power, which is why some people invest to try to outpace inflation"
+              "text": "His money may lose purchasing power; some invest to try to outpace it"
             },
             {
               "id": "iv-l07-inflation-purchasing-power-q5-a2",
@@ -1693,7 +1815,25 @@
       "title": "Introduction to Stocks, Bonds, and Funds",
       "subtitle": "Own, lend, or own a slice of many.",
       "intro": {
-        "body": "Three common building blocks cover most beginner investing. A stock is a share of ownership in a company: if the business does well, the share may rise; if it struggles, the share can fall hard, so stocks sit on the riskier, higher-potential end. A bond is a loan you make to a government or company that promises to pay interest; it is generally steadier than stock, yet borrowers can still fail to pay, so it is not risk-free. A fund pools money from many investors and buys a spread of holdings, which gives instant diversification; but a fund inherits the risk of whatever it holds, so a stock fund can still fall. None of these guarantees profit."
+        "body": "Three common building blocks cover most beginner investing. A stock is a share of ownership in a company: if the business does well, the share may rise; if it struggles, the share can fall hard, so stocks sit on the riskier, higher-potential end. A bond is a loan you make to a government or company that promises to pay interest; it is generally steadier than stock, yet borrowers can still fail to pay, so it is not risk-free. A fund pools money from many investors and buys a spread of holdings, which gives instant diversification; but a fund inherits the risk of whatever it holds, so a stock fund can still fall. None of these guarantees profit.",
+        "cards": [
+          {
+            "text": "Three common building blocks cover most beginner investing.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "A stock is a share of ownership in a company: if the business does well, the share may rise; if it struggles, the share can fall hard.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "stocks sit on the riskier, higher-potential end.",
+            "icon": "alert-circle"
+          },
+          {
+            "text": "None of these guarantees profit.",
+            "icon": "trending-up"
+          }
+        ]
       },
       "objectives": [
         "Describe stocks, bonds and funds in plain terms",
@@ -1918,7 +2058,25 @@
       "title": "Understanding Fees and Investment Scams",
       "subtitle": "Small fees bite; scams shout loudest.",
       "intro": {
-        "body": "Two quiet dangers eat investment results: fees and scams. Fees look tiny but compound against you: if a fund earns a sample 6 percent in a year and charges 1 percent in fees, your real gain is closer to 5 percent, and that gap repeats every year for decades. Sales loads, management fees and transaction charges all deserve a check before you commit. Scams are louder: guaranteed huge returns, pressure to decide today, recruiting friends for bonuses, and payments to personal accounts are classic red flags. Honest investing never promises sure profits. Before trusting anyone, verify licenses through your country's official securities regulator, and when an offer sounds too good to be true, treat that as the answer."
+        "body": "Two quiet dangers eat investment results: fees and scams. Fees look tiny but compound against you: if a fund earns a sample 6 percent in a year and charges 1 percent in fees, your real gain is closer to 5 percent, and that gap repeats every year for decades. Sales loads, management fees and transaction charges all deserve a check before you commit. Scams are louder: guaranteed huge returns, pressure to decide today, recruiting friends for bonuses, and payments to personal accounts are classic red flags. Honest investing never promises sure profits. Before trusting anyone, verify licenses through your country's official securities regulator, and when an offer sounds too good to be true, treat that as the answer.",
+        "cards": [
+          {
+            "text": "Two quiet dangers eat investment results: fees and scams.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "Sales loads, management fees and transaction charges all deserve a check before you commit.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "Scams are louder: guaranteed huge returns, pressure to decide today, recruiting friends for bonuses, and payments to personal accounts are classic red flags.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Before trusting anyone, verify licenses through your country's official securities regulator, and when an offer sounds too good to be true, treat that as the answer.",
+            "icon": "trending-up"
+          }
+        ]
       },
       "objectives": [
         "Explain how small annual fees compound against returns",
@@ -2180,7 +2338,25 @@
       "title": "Building a Basic Investment Knowledge Plan",
       "subtitle": "Learn first, then act, then keep learning.",
       "intro": {
-        "body": "This course ends where real investing begins: a plan. First, secure the base: an emergency fund in savings, and clear goals with time horizons attached. Second, keep learning from credible, licensed sources instead of rumor and hype. Third, when money you can leave untouched for years is ready, compare generic options such as funds, bonds or stocks, checking fees and verifying that anyone you deal with is licensed through the official regulator. Fourth, after investing, review occasionally rather than reacting to every daily move, and keep expectations honest: growth is possible, losses are possible, nothing is guaranteed. For decisions about your specific situation, a licensed professional is the right person to ask. Knowledge first, patience always."
+        "body": "This course ends where real investing begins: a plan. First, secure the base: an emergency fund in savings, and clear goals with time horizons attached. Second, keep learning from credible, licensed sources instead of rumor and hype. Third, when money you can leave untouched for years is ready, compare generic options such as funds, bonds or stocks, checking fees and verifying that anyone you deal with is licensed through the official regulator. Fourth, after investing, review occasionally rather than reacting to every daily move, and keep expectations honest: growth is possible, losses are possible, nothing is guaranteed. For decisions about your specific situation, a licensed professional is the right person to ask. Knowledge first, patience always.",
+        "cards": [
+          {
+            "text": "This course ends where real investing begins: a plan.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "First, secure the base: an emergency fund in savings, and clear goals with time horizons attached.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Second, keep learning from credible, licensed sources instead of rumor and hype.",
+            "icon": "school"
+          },
+          {
+            "text": "Knowledge first, patience always.",
+            "icon": "trending-up"
+          }
+        ]
       },
       "objectives": [
         "Assemble the core steps of a personal investment knowledge plan",
