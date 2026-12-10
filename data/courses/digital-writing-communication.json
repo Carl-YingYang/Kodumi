@@ -82,7 +82,25 @@
       "title": "Understanding Your Audience",
       "subtitle": "Write to a person, not a crowd.",
       "intro": {
-        "body": "Every message lands on a reader, and that reader decides what words and details it needs. Announcing a barangay youth basketball clinic to teenagers works with short, energetic lines about what to bring and when to show up. The same event announced to barangay officials needs the date, venue, permits and who is organizing, written respectfully and plainly. Same event, different readers, different writing. Before drafting, picture one real reader: how old are they, what do they already know, and what do they want from this message? Then choose words they use daily and cut details they do not need. Writing for a clear audience feels like talking to a friend instead of shouting into a crowd."
+        "body": "Every message lands on a reader, and that reader decides what words and details it needs. Announcing a barangay youth basketball clinic to teenagers works with short, energetic lines about what to bring and when to show up. The same event announced to barangay officials needs the date, venue, permits and who is organizing, written respectfully and plainly. Same event, different readers, different writing. Before drafting, picture one real reader: how old are they, what do they already know, and what do they want from this message? Then choose words they use daily and cut details they do not need. Writing for a clear audience feels like talking to a friend instead of shouting into a crowd.",
+        "cards": [
+          {
+            "text": "Every message lands on a reader, and that reader decides what words and details it needs.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Announcing a barangay youth basketball clinic to teenagers works with short, energetic lines about what to bring and when to show up.",
+            "icon": "create"
+          },
+          {
+            "text": "Same event, different readers, different writing.",
+            "icon": "create"
+          },
+          {
+            "text": "Writing for a clear audience feels like talking to a friend instead of shouting into a crowd.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Picture one specific reader before drafting.",
@@ -136,7 +154,7 @@
           "answers": [
             {
               "id": "dw-l01-know-your-audience-q2-a0",
-              "text": "The teen version uses short energetic lines about what to bring; the official version includes date, venue and organizing details written respectfully"
+              "text": "Teen version: short, energetic lines about what to bring; official: date, venue, respectful details"
             },
             {
               "id": "dw-l01-know-your-audience-q2-a1",
@@ -176,7 +194,7 @@
             },
             {
               "id": "dw-l01-know-your-audience-q3-a2",
-              "text": "Audience is who reads the message, while purpose is what you want the message to do"
+              "text": "Audience is who reads; purpose is what the message should do"
             },
             {
               "id": "dw-l01-know-your-audience-q3-a3",
@@ -211,7 +229,7 @@
             },
             {
               "id": "dw-l01-know-your-audience-q4-a1",
-              "text": "Burying each reader's needs in extra detail makes the message feel irrelevant and hard to finish"
+              "text": "Burying each reader's needs makes the message feel irrelevant"
             },
             {
               "id": "dw-l01-know-your-audience-q4-a2",
@@ -293,7 +311,7 @@
             },
             {
               "id": "dw-l01-know-your-audience-q5-a3",
-              "text": "A short friendly line acknowledging the tired week, then the time, place and what to bring"
+              "text": "A kind line about the week, then time, place, what to bring"
             }
           ],
           "correctAnswerId": "dw-l01-know-your-audience-q5-a3"
@@ -306,7 +324,25 @@
       "title": "Writing with Purpose and Clarity",
       "subtitle": "One message, one main point.",
       "intro": {
-        "body": "Before writing, answer one question: what should the reader know, feel or do after reading? That answer is your purpose, and the clearest messages state it in the first line. Compare two replies from an online seller whose package was delayed. Vague: Good day, regarding your order, there has been a situation. Clear: Your order ships Thursday; we are sorry for the two-day delay and your tracking number arrives tonight. The second version works because it leads with the news, takes only seconds to understand, and uses plain words instead of tangled ones. Clarity is a habit of choices: short sentences, everyday words, and one main idea per message. If a sentence does not serve the purpose, it goes."
+        "body": "Before writing, answer one question: what should the reader know, feel or do after reading? That answer is your purpose, and the clearest messages state it in the first line. Compare two replies from an online seller whose package was delayed. Vague: Good day, regarding your order, there has been a situation. Clear: Your order ships Thursday; we are sorry for the two-day delay and your tracking number arrives tonight. The second version works because it leads with the news, takes only seconds to understand, and uses plain words instead of tangled ones. Clarity is a habit of choices: short sentences, everyday words, and one main idea per message. If a sentence does not serve the purpose, it goes.",
+        "cards": [
+          {
+            "text": "Before writing, answer one question: what should the reader know, feel or do after reading?",
+            "icon": "create"
+          },
+          {
+            "text": "That answer is your purpose, and the clearest messages state it in the first line.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Vague: Good day, regarding your order, there has been a situation.",
+            "icon": "list"
+          },
+          {
+            "text": "If a sentence does not serve the purpose, it goes.",
+            "icon": "create"
+          }
+        ]
       },
       "objectives": [
         "State a message's purpose as know, feel or do.",
@@ -530,7 +566,25 @@
       "title": "Organizing Ideas and Paragraphs",
       "subtitle": "One paragraph, one idea.",
       "intro": {
-        "body": "A paragraph is a small container for exactly one idea, and strong writing fills each container cleanly. An announcement for a barangay youth sports fest might use three: the first paragraph states the event, date and venue; the second explains what activities and teams to expect; the third tells readers how to register. Each paragraph opens with a topic sentence that sums up its idea, then adds two or three supporting sentences. When every paragraph holds one idea, readers skim fast and still catch everything, because the structure itself carries meaning. If you find a paragraph covering two ideas, split it, and arrange paragraphs so no reader needs information that arrives later."
+        "body": "A paragraph is a small container for exactly one idea, and strong writing fills each container cleanly. An announcement for a barangay youth sports fest might use three: the first paragraph states the event, date and venue; the second explains what activities and teams to expect; the third tells readers how to register. Each paragraph opens with a topic sentence that sums up its idea, then adds two or three supporting sentences. When every paragraph holds one idea, readers skim fast and still catch everything, because the structure itself carries meaning. If you find a paragraph covering two ideas, split it, and arrange paragraphs so no reader needs information that arrives later.",
+        "cards": [
+          {
+            "text": "A paragraph is a small container for exactly one idea, and strong writing fills each container cleanly.",
+            "icon": "bulb"
+          },
+          {
+            "text": "Each paragraph opens with a topic sentence that sums up its idea, then adds two or three supporting sentences.",
+            "icon": "bulb"
+          },
+          {
+            "text": "When every paragraph holds one idea, readers skim fast and still catch everything, because the structure itself carries meaning.",
+            "icon": "bulb"
+          },
+          {
+            "text": "If you find a paragraph covering two ideas, split it, and arrange paragraphs so no reader needs information that arrives later.",
+            "icon": "bulb"
+          }
+        ]
       },
       "objectives": [
         "Keep exactly one idea per paragraph with a topic sentence.",
@@ -616,7 +670,7 @@
           "answers": [
             {
               "id": "dw-l03-ideas-and-paragraphs-q3-a0",
-              "text": "The sports fest happens on the last Saturday of the month at the covered court"
+              "text": "The sports fest is on the last Saturday, at the covered court"
             },
             {
               "id": "dw-l03-ideas-and-paragraphs-q3-a1",
@@ -754,7 +808,25 @@
       "title": "Writing Better Headlines",
       "subtitle": "The headline makes a promise.",
       "intro": {
-        "body": "A headline is a promise, and the body of the post keeps it. Strong headlines are specific and concrete: a line like Free photo editing workshop this Saturday at the city library tells readers exactly what, when and where, while Exciting news you will not believe tells them nothing except to distrust it. Specifics work because readers scan quickly and stop only for words that match something they want. Numbers and concrete nouns help: three tips, one Saturday, two kilos of calamansi. Honesty matters just as much; a headline that overpromises wins one click and loses the reader's trust for good. A quick test: would the first line alone stop your intended reader, and does the post deliver it?"
+        "body": "A headline is a promise, and the body of the post keeps it. Strong headlines are specific and concrete: a line like Free photo editing workshop this Saturday at the city library tells readers exactly what, when and where, while Exciting news you will not believe tells them nothing except to distrust it. Specifics work because readers scan quickly and stop only for words that match something they want. Numbers and concrete nouns help: three tips, one Saturday, two kilos of calamansi. Honesty matters just as much; a headline that overpromises wins one click and loses the reader's trust for good. A quick test: would the first line alone stop your intended reader, and does the post deliver it?",
+        "cards": [
+          {
+            "text": "A headline is a promise, and the body of the post keeps it.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Specifics work because readers scan quickly and stop only for words that match something they want.",
+            "icon": "create"
+          },
+          {
+            "text": "Numbers and concrete nouns help: three tips, one Saturday, two kilos of calamansi.",
+            "icon": "create"
+          },
+          {
+            "text": "A quick test: would the first line alone stop your intended reader, and does the post deliver it?",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Write headlines that are specific, concrete and honest.",
@@ -978,7 +1050,25 @@
       "title": "Professional Email Communication",
       "subtitle": "Subject, greeting, point, request, sign-off.",
       "intro": {
-        "body": "A professional email has a simple skeleton: a clear subject line, a polite greeting, the main point early, any request stated plainly, and a short sign-off with your name. Imagine emailing your teacher about a missed deadline. Subject: Late submission of the science report, Section B. First line: I am sorry my report is late; I am submitting it today. Then one or two sentences of honest reason and a clear ask, such as whether you can still receive feedback. You sign off with your full name and section. This structure respects the reader: the subject lets them sort the message, the first line delivers the news, and the request is impossible to miss. Buried asks cost goodwill."
+        "body": "A professional email has a simple skeleton: a clear subject line, a polite greeting, the main point early, any request stated plainly, and a short sign-off with your name. Imagine emailing your teacher about a missed deadline. Subject: Late submission of the science report, Section B. First line: I am sorry my report is late; I am submitting it today. Then one or two sentences of honest reason and a clear ask, such as whether you can still receive feedback. You sign off with your full name and section. This structure respects the reader: the subject lets them sort the message, the first line delivers the news, and the request is impossible to miss. Buried asks cost goodwill.",
+        "cards": [
+          {
+            "text": "Imagine emailing your teacher about a missed deadline.",
+            "icon": "timer"
+          },
+          {
+            "text": "Subject: Late submission of the science report, Section B.",
+            "icon": "create"
+          },
+          {
+            "text": "Then one or two sentences of honest reason and a clear ask, such as whether you can still receive feedback.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Buried asks cost goodwill.",
+            "icon": "create"
+          }
+        ]
       },
       "objectives": [
         "Structure an email from subject line to sign-off.",
@@ -1244,7 +1334,25 @@
       "title": "Writing Social Media Captions",
       "subtitle": "Hook first, details second.",
       "intro": {
-        "body": "A caption competes for attention against an endless feed, so structure beats length. The first line is the hook, because most apps cut long captions after a line or two: new stock alert works harder than a greeting nobody needed. After the hook come the details a buyer actually wants, like sizes available, price and how to order, written in short scannable lines. End with one clear call to action, such as message us the word SUN to reserve, instead of five competing requests. An online clothing shop that leads with the item, lists the essentials, and asks for exactly one action turns scrollers into customers. Captions are not essays; they are signposts for people moving fast."
+        "body": "A caption competes for attention against an endless feed, so structure beats length. The first line is the hook, because most apps cut long captions after a line or two: new stock alert works harder than a greeting nobody needed. After the hook come the details a buyer actually wants, like sizes available, price and how to order, written in short scannable lines. End with one clear call to action, such as message us the word SUN to reserve, instead of five competing requests. An online clothing shop that leads with the item, lists the essentials, and asks for exactly one action turns scrollers into customers. Captions are not essays; they are signposts for people moving fast.",
+        "cards": [
+          {
+            "text": "A caption competes for attention against an endless feed, so structure beats length.",
+            "icon": "create"
+          },
+          {
+            "text": "The first line is the hook, because most apps cut long captions after a line or two: new stock alert works harder than a greeting nobody needed.",
+            "icon": "create"
+          },
+          {
+            "text": "After the hook come the details a buyer actually wants, like sizes available, price and how to order, written in short scannable lines.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "Captions are not essays; they are signposts for people moving fast.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Open captions with a hook that survives truncation.",
@@ -1298,11 +1406,11 @@
           "answers": [
             {
               "id": "dw-l06-social-media-captions-q2-a0",
-              "text": "New linen dress just landed. Small to XL, 450 pesos, message us the word SUN to reserve"
+              "text": "New linen dress just landed. Small to XL, ₱450. Message SUN to reserve"
             },
             {
               "id": "dw-l06-social-media-captions-q2-a1",
-              "text": "Hello everyone, hope you are well, anyway here is a dress somewhere in this long story about our week"
+              "text": "Hello everyone, hope you are well... anyway, a dress, somewhere below"
             },
             {
               "id": "dw-l06-social-media-captions-q2-a2",
@@ -1443,7 +1551,7 @@
           "answers": [
             {
               "id": "dw-l06-social-media-captions-q5-a0",
-              "text": "Front-load the hook and the essentials in short scannable lines, then end with one action"
+              "text": "Hook and essentials first in short lines, then one clear action"
             },
             {
               "id": "dw-l06-social-media-captions-q5-a1",
@@ -1481,7 +1589,7 @@
             },
             {
               "id": "dw-l06-social-media-captions-i1-a1",
-              "text": "Lead with a hook like \"new stock alert\", list size, price and how to order in short lines, and end with one action: message us the word SUN to reserve"
+              "text": "Hook first, then size, price, and how to order, then one action"
             },
             {
               "id": "dw-l06-social-media-captions-i1-a2",
@@ -1503,7 +1611,25 @@
       "title": "Inclusive and Accessible Digital Writing",
       "subtitle": "Write so everyone can join.",
       "intro": {
-        "body": "Inclusive writing invites every reader in, including those using screen readers, reading quickly, or new to the language. Plain sentences help everyone, not just a few. Describe images in text, because a photo of the event poster means nothing to a blind reader whose screen reader cannot see it; a line like registration opens Monday at the barangay hall carries the same news in words. Avoid relying on color alone, such as writing the fee in red with no label. Choose respectful, general terms for people, and skip local idioms that exclude outsiders. The test is simple: could someone who cannot see the picture, and does not share your background, still understand and act on your message?"
+        "body": "Inclusive writing invites every reader in, including those using screen readers, reading quickly, or new to the language. Plain sentences help everyone, not just a few. Describe images in text, because a photo of the event poster means nothing to a blind reader whose screen reader cannot see it; a line like registration opens Monday at the barangay hall carries the same news in words. Avoid relying on color alone, such as writing the fee in red with no label. Choose respectful, general terms for people, and skip local idioms that exclude outsiders. The test is simple: could someone who cannot see the picture, and does not share your background, still understand and act on your message?",
+        "cards": [
+          {
+            "text": "Inclusive writing invites every reader in, including those using screen readers, reading quickly, or new to the language.",
+            "icon": "create"
+          },
+          {
+            "text": "Plain sentences help everyone, not just a few.",
+            "icon": "create"
+          },
+          {
+            "text": "Avoid relying on color alone, such as writing the fee in red with no label.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "The test is simple: could someone who cannot see the picture, and does not share your background, still understand and act on your message?",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Keep key facts in plain text, not only in images or color.",
@@ -1533,7 +1659,7 @@
             },
             {
               "id": "dw-l07-inclusive-accessible-writing-q1-a2",
-              "text": "Letting every reader understand and act, including those using screen readers or new to the language"
+              "text": "Every reader understands and acts, including screen-reader users"
             },
             {
               "id": "dw-l07-inclusive-accessible-writing-q1-a3",
@@ -1561,7 +1687,7 @@
             },
             {
               "id": "dw-l07-inclusive-accessible-writing-q2-a1",
-              "text": "Screen reader users cannot read text inside an image, so the key details are lost to them"
+              "text": "Screen readers cannot read text inside images, so details are lost"
             },
             {
               "id": "dw-l07-inclusive-accessible-writing-q2-a2",
@@ -1640,7 +1766,7 @@
             },
             {
               "id": "dw-l07-inclusive-accessible-writing-q4-a3",
-              "text": "Plain language and text descriptions also help busy readers, new language learners and anyone on a small screen"
+              "text": "Plain language also helps busy readers and small screens"
             }
           ],
           "correctAnswerId": "dw-l07-inclusive-accessible-writing-q4-a3",
@@ -1727,7 +1853,25 @@
       "title": "Editing and Proofreading",
       "subtitle": "Two passes, two different jobs.",
       "intro": {
-        "body": "Editing and proofreading look similar but catch different problems. Editing is the big-picture pass: does the message lead with the point, does each paragraph hold one idea, is anything missing or out of order? Proofreading is the surface pass: typos, spelling, punctuation and grammar. Imagine your barangay announcement reads smoothly but the date says Saturday instead of Sunday; only proofreading catches that, and only before it posts. A reliable routine separates the two: first edit for structure and clarity, then proofread slowly, ideally after a short break so the text looks unfamiliar. Reading aloud catches words your eyes skip, and double-checking names, dates, amounts and numbers prevents the mistakes readers notice most. Clean writing is mostly careful checking."
+        "body": "Editing and proofreading look similar but catch different problems. Editing is the big-picture pass: does the message lead with the point, does each paragraph hold one idea, is anything missing or out of order? Proofreading is the surface pass: typos, spelling, punctuation and grammar. Imagine your barangay announcement reads smoothly but the date says Saturday instead of Sunday; only proofreading catches that, and only before it posts. A reliable routine separates the two: first edit for structure and clarity, then proofread slowly, ideally after a short break so the text looks unfamiliar. Reading aloud catches words your eyes skip, and double-checking names, dates, amounts and numbers prevents the mistakes readers notice most. Clean writing is mostly careful checking.",
+        "cards": [
+          {
+            "text": "Editing and proofreading look similar but catch different problems.",
+            "icon": "help-circle"
+          },
+          {
+            "text": "Editing is the big-picture pass: does the message lead with the point, does each paragraph hold one idea, is anything missing or out of order?",
+            "icon": "list"
+          },
+          {
+            "text": "Imagine your barangay announcement reads smoothly but the date says Saturday instead of Sunday; only proofreading catches that, and only before it posts.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Clean writing is mostly careful checking.",
+            "icon": "checkmark-circle"
+          }
+        ]
       },
       "objectives": [
         "Separate the structural edit from the surface proofread.",
@@ -1860,7 +2004,7 @@
             },
             {
               "id": "dw-l08-editing-proofreading-q4-a2",
-              "text": "Right after writing, your brain reads what it meant, not what it typed, so a short break helps"
+              "text": "Right after writing, your brain reads what it meant, not what it typed"
             },
             {
               "id": "dw-l08-editing-proofreading-q4-a3",
@@ -1951,7 +2095,25 @@
       "title": "Your First Digital Writing Project",
       "subtitle": "Plan, draft, edit, proofread, publish.",
       "intro": {
-        "body": "A first writing project works best as a repeatable loop, just like any craft. Pick one real message, say an announcement inviting the barangay youth to a Saturday clean-up. First, name the reader and the purpose: young residents, and we want them to show up with gloves. Second, draft fast: lead with the date, place and what to bring, keep one idea per paragraph, and end with one clear action. Third, edit for structure, moving anything out of order. Fourth, proofread names, dates and the meeting time slowly, ideally after a break. Finally, publish and read it back as a stranger would, then note one improvement for next time. The loop matters more than any single perfect post."
+        "body": "A first writing project works best as a repeatable loop, just like any craft. Pick one real message, say an announcement inviting the barangay youth to a Saturday clean-up. First, name the reader and the purpose: young residents, and we want them to show up with gloves. Second, draft fast: lead with the date, place and what to bring, keep one idea per paragraph, and end with one clear action. Third, edit for structure, moving anything out of order. Fourth, proofread names, dates and the meeting time slowly, ideally after a break. Finally, publish and read it back as a stranger would, then note one improvement for next time. The loop matters more than any single perfect post.",
+        "cards": [
+          {
+            "text": "A first writing project works best as a repeatable loop, just like any craft.",
+            "icon": "clipboard"
+          },
+          {
+            "text": "Pick one real message, say an announcement inviting the barangay youth to a Saturday clean-up.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Second, draft fast: lead with the date, place and what to bring, keep one idea per paragraph, and end with one clear action.",
+            "icon": "bulb"
+          },
+          {
+            "text": "The loop matters more than any single perfect post.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Apply the full writing workflow to one real message.",
@@ -2150,7 +2312,7 @@
           "answers": [
             {
               "id": "dw-l09-first-writing-project-q5-a0",
-              "text": "Read the message back as a stranger would and note one improvement, like putting the meeting time first"
+              "text": "Read it back as a stranger; move the meeting time up front"
             },
             {
               "id": "dw-l09-first-writing-project-q5-a1",
