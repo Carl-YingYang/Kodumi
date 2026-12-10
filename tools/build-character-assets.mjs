@@ -373,9 +373,35 @@ function roundUpTo(n, multiple) {
 // ---------------------------------------------------------------------------
 
 function findRotationsDir(charDir) {
+  // Standard layout: <Name>/rotations[/]. Some exports (ByteCat, Loopy,
+  // Nibble) nest everything one level deeper under a state root
+  // (<Name>/Idle/rotations) — accept that too so the character is not
+  // silently skipped.
   for (const name of ['rotations', 'rotation']) {
     const p = path.join(charDir, name);
     if (fs.existsSync(p) && fs.statSync(p).isDirectory()) return p;
+  }
+  for (const entry of fs.readdirSync(charDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    for (const name of ['rotations', 'rotation']) {
+      const p = path.join(charDir, entry.name, name);
+      if (fs.existsSync(p) && fs.statSync(p).isDirectory()) return p;
+    }
+  }
+  return null;
+}
+
+/**
+ * Animations root: <Name>/animations in the standard layout, or the same
+ * one-level-deeper nested root (<Name>/Idle/animations) some exports use.
+ */
+function findAnimationsDir(charDir) {
+  const direct = path.join(charDir, 'animations');
+  if (fs.existsSync(direct) && fs.statSync(direct).isDirectory()) return direct;
+  for (const entry of fs.readdirSync(charDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const nested = path.join(charDir, entry.name, 'animations');
+    if (fs.existsSync(nested) && fs.statSync(nested).isDirectory()) return nested;
   }
   return null;
 }
@@ -403,8 +429,8 @@ function discoverCharacters() {
       warnings.push(`"${name}": no rotations/ or rotation/ folder — skipped`);
       continue;
     }
-    const animDir = path.join(SRC_DIR, name, 'animations');
-    if (!fs.existsSync(animDir)) {
+    const animDir = findAnimationsDir(path.join(SRC_DIR, name));
+    if (!animDir) {
       warnings.push(`"${name}": no animations/ folder — skipped`);
       continue;
     }

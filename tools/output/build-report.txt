@@ -1,9 +1,11 @@
 # build-character-assets report
 mode: BUILD
 
-source folders: 6 mapped, warnings: 0
+source folders: 9 mapped, warnings: 0
 
 ## Per-character plan (normalized canvas, alpha bbox audit)
+  bytecat: canvas 64x68 anchor (32,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
+    bbox h by group — rotations:57-60px, idle:59-59px, eating:59-63px, happy:57-60px, sad:59-59px, sleeping:59-62px, surprised:55-60px
   commit-phoenix: canvas 68x64 anchor (34,62), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
     bbox h by group — rotations:56-59px, idle:57-58px, eating:56-58px, happy:56-60px, sad:56-58px, sleeping:55-58px, surprised:56-58px
   compile-dragon: canvas 64x68 anchor (32,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
@@ -12,22 +14,29 @@ source folders: 6 mapped, warnings: 0
     bbox h by group — rotations:56-59px, idle:58-61px, happy:58-60px, sad:56-62px, sleeping:55-59px, surprised:59-62px
   kodumi: canvas 64x68 anchor (32,66), 8 rotations + 44 animation frames = 52 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.86 MB, missing states: surprised
     bbox h by group — rotations:51-59px, idle:57-58px, eating:57-58px, happy:57-61px, sad:57-58px, sleeping:53-57px
+  loopy: canvas 68x60 anchor (34,58), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
+    bbox h by group — rotations:49-56px, idle:48-54px, eating:50-55px, happy:51-56px, sad:52-55px, sleeping:52-54px, surprised:49-54px
   nebulumi: canvas 60x68 anchor (30,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
     bbox h by group — rotations:52-60px, idle:59-60px, eating:59-62px, happy:59-62px, sad:59-61px, sleeping:58-61px, surprised:59-62px
+  nibble: canvas 64x68 anchor (32,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 1.01 MB, missing states: none
+    bbox h by group — rotations:56-60px, idle:60-62px, eating:60-62px, happy:60-61px, sad:58-61px, sleeping:59-61px, surprised:59-62px
   root-stag: canvas 60x68 anchor (30,66), 8 rotations + 53 animation frames = 61 total, source canvas sizes {64x64, 84x84}, decoded ≈ 0.95 MB, missing states: none
     bbox h by group — rotations:60-61px, idle:60-61px, eating:60-63px, happy:59-61px, sad:57-60px, sleeping:58-61px, surprised:58-61px
 
-## Totals: 348 frames per scale set (base + x4/x6/x8) — decoded memory per set: base ≈ 5.70 MB, x4 set ≈ 91.28 MB,  x6 set ≈ 205.37 MB,  x8 set ≈ 365.10 MB (if every frame of every companion is decoded at that scale)
+## Totals: 531 frames per scale set (base + x4/x6/x8) — decoded memory per set: base ≈ 8.68 MB, x4 set ≈ 138.87 MB,  x6 set ≈ 312.46 MB,  x8 set ≈ 555.49 MB (if every frame of every companion is decoded at that scale)
 
+  wrote bytecat: 8 rotations + 53 frames, disk 1231 KB, sheet tools/output/contact-sheets/bytecat.png
   wrote commit-phoenix: 8 rotations + 53 frames, disk 1300 KB, sheet tools/output/contact-sheets/commit-phoenix.png
   wrote compile-dragon: 8 rotations + 53 frames, disk 1284 KB, sheet tools/output/contact-sheets/compile-dragon.png
   wrote kernel-kitsune: 8 rotations + 44 frames, disk 1245 KB, sheet tools/output/contact-sheets/kernel-kitsune.png
   wrote kodumi: 8 rotations + 44 frames, disk 913 KB, sheet tools/output/contact-sheets/kodumi.png
+  wrote loopy: 8 rotations + 53 frames, disk 1041 KB, sheet tools/output/contact-sheets/loopy.png
   wrote nebulumi: 8 rotations + 53 frames, disk 1214 KB, sheet tools/output/contact-sheets/nebulumi.png
+  wrote nibble: 8 rotations + 53 frames, disk 1175 KB, sheet tools/output/contact-sheets/nibble.png
   wrote root-stag: 8 rotations + 53 frames, disk 1161 KB, sheet tools/output/contact-sheets/root-stag.png
 
 ## Output: assets/characters-v2
-disk total: 7117 KB (base 728 KB, pre-scaled 6348 KB, masks 41 KB)
+disk total: 10565 KB (base 1057 KB, pre-scaled 9447 KB, masks 60 KB)
 manifest: src/features/companions/characterManifest.ts
 
 ## Remaining warnings
