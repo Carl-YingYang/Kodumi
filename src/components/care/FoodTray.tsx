@@ -48,9 +48,9 @@ import type { FeedId } from '@/features/care/careTypes';
  * maps to an integer texel-per-dpr ratio on every standard density.
  */
 export const FOOD_SPRITE: Record<FeedId, number> = {
-  'rice-ball': require('@/assets/foods/icons/outline/32px/custom/rice-ball.png'),
-  dumpling: require('@/assets/foods/icons/outline/32px/custom/dumpling.png'),
-  'spirit-fruit': require('@/assets/foods/icons/outline/32px/custom/spirit-fruit.png'),
+  'rice-ball': require('../../../assets/foods/icons/outline/32px/custom/rice-ball.png'),
+  dumpling: require('../../../assets/foods/icons/outline/32px/custom/dumpling.png'),
+  'spirit-fruit': require('../../../assets/foods/icons/outline/32px/custom/spirit-fruit.png'),
 };
 
 export function FoodTray({

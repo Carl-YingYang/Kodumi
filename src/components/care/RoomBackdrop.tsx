@@ -45,8 +45,8 @@ export function skyBucketForHour(hour: number): SkyBucket {
   return 'night';
 }
 
-const ROOM_DAY = require('@/assets/room/day.png');
-const ROOM_NIGHT = require('@/assets/room/night.png');
+const ROOM_DAY = require('../../../assets/room/day.png');
+const ROOM_NIGHT = require('../../../assets/room/night.png');
 
 export function RoomBackdrop() {
   const C = useThemeColors();
