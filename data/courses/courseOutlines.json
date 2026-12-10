@@ -359,7 +359,7 @@
     ]
   },
   "project-management-basics": {
-    "lessonCount": 10,
+    "lessonCount": 14,
     "modules": [
       {
         "id": "m1",
@@ -379,6 +379,15 @@
           "pm-l08-team-communication",
           "pm-l09-managing-risks",
           "pm-l10-tracking-and-closing"
+        ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "pm-l11-handover-and-turnover",
+          "pm-l12-lessons-learned-review",
+          "pm-l13-wrap-up-documents",
+          "pm-l14-your-next-project"
         ]
       }
     ]

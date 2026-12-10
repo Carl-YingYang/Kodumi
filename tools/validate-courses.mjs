@@ -159,13 +159,15 @@ if (newOnDisk.length !== 15) {
 }
 
 // 2/3. Every new course has a matching catalog entry, available: true.
+//      (lessonCount is verified per-course against the real lesson array;
+//      v2 conversions grow the count, so no spec equality here.)
 for (const id of Object.keys(NEW_COURSE_SPECS)) {
   const entry = catalogById.get(id);
   if (!entry) fail(id, `missing catalog entry`);
   else {
     if (entry.available !== true) fail(id, `catalog entry not available`);
-    if (entry.lessonCount !== undefined && entry.lessonCount !== NEW_COURSE_SPECS[id].lessons) {
-      fail(id, `catalog lessonCount ${entry.lessonCount} != expected ${NEW_COURSE_SPECS[id].lessons}`);
+    if (entry.lessonCount !== undefined && entry.lessonCount < NEW_COURSE_SPECS[id].lessons) {
+      fail(id, `catalog lessonCount ${entry.lessonCount} below the spec base ${NEW_COURSE_SPECS[id].lessons}`);
     }
     if (!entry.icon) fail(id, `catalog entry missing icon`);
     if (!entry.category) fail(id, `catalog entry missing category`);
