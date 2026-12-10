@@ -82,7 +82,25 @@
       "title": "Marketing vs. Selling",
       "subtitle": "Help people buy; do not just push.",
       "intro": {
-        "body": "Selling is pushing the product you already have at whoever walks by. Marketing is understanding who your buyers are and what they need, then shaping your product, price, message and place so buying feels natural to them. Selling starts when the product exists; marketing starts earlier, with listening. Picture two food stalls side by side. One owner shouts discounts at everybody. The other noticed that office workers nearby want quick, affordable lunches, and now offers pre-packed meals at a fair price near the right gate. The first is selling harder; the second is marketing smarter. Both sell food, but the second earns repeat customers because the offer fits the people. Marketing does not replace selling; it makes selling much easier."
+        "body": "Selling is pushing the product you already have at whoever walks by. Marketing is understanding who your buyers are and what they need, then shaping your product, price, message and place so buying feels natural to them. Selling starts when the product exists; marketing starts earlier, with listening. Picture two food stalls side by side. One owner shouts discounts at everybody. The other noticed that office workers nearby want quick, affordable lunches, and now offers pre-packed meals at a fair price near the right gate. The first is selling harder; the second is marketing smarter. Both sell food, but the second earns repeat customers because the offer fits the people. Marketing does not replace selling; it makes selling much easier.",
+        "cards": [
+          {
+            "text": "Selling is pushing the product you already have at whoever walks by.",
+            "icon": "cart"
+          },
+          {
+            "text": "Selling starts when the product exists; marketing starts earlier, with listening.",
+            "icon": "cart"
+          },
+          {
+            "text": "One owner shouts discounts at everybody.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Marketing does not replace selling; it makes selling much easier.",
+            "icon": "cart"
+          }
+        ]
       },
       "objectives": [
         "Explain the difference between marketing and selling",
@@ -112,7 +130,7 @@
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q1-a2",
-              "text": "Selling pushes the product you have; marketing starts earlier by understanding buyers and fitting the offer to them"
+              "text": "Selling pushes what you have; marketing starts by understanding buyers"
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q1-a3",
@@ -130,7 +148,7 @@
           "learningObjective": "Recognize marketing thinking in a scenario.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "You run a food stall. You notice nearby office workers want fast, affordable lunches, so you offer pre-packed meals at a fair price right by their gate. What is this an example of?",
+          "prompt": "You notice nearby office workers want fast, affordable lunches, so you offer pre-packed meals at a fair price by their gate. What is this?",
           "explanation": "You matched the offer, price and place to a specific group's need, which is marketing. Shouting about leftovers would be selling harder instead.",
           "xp": 10,
           "answers": [
@@ -180,7 +198,7 @@
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q3-a3",
-              "text": "Because it matches a message to a specific audience's needs instead of pushing at everyone"
+              "text": "It matches a message to one audience instead of pushing at everyone"
             }
           ],
           "correctAnswerId": "mkt-l01-marketing-vs-selling-q3-a3",
@@ -289,7 +307,7 @@
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q5-a2",
-              "text": "Study who actually needs your items and reshape the offer, price and message for them"
+              "text": "Study who needs your items and reshape offer, price and message"
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q5-a3",
@@ -306,7 +324,25 @@
       "title": "Identifying Your Target Audience",
       "subtitle": "Speak to someone specific, not everyone.",
       "intro": {
-        "body": "A target audience is the specific group of people most likely to buy. Defining it means answering questions: who are they, where do they spend time, what do they buy now, and how much can they spend. A thrift shop that targets everyone ends up talking to no one. The same shop targeting college students on a budget knows to post outfit ideas on the platforms students use, to price per piece, and to keep campus-friendly sizes in stock. The audience shapes the message, the channel and the price. You do not exclude other buyers by choosing a target; you focus your effort where it pays first, then expand later. The clearer the audience, the easier every other decision becomes."
+        "body": "A target audience is the specific group of people most likely to buy. Defining it means answering questions: who are they, where do they spend time, what do they buy now, and how much can they spend. A thrift shop that targets everyone ends up talking to no one. The same shop targeting college students on a budget knows to post outfit ideas on the platforms students use, to price per piece, and to keep campus-friendly sizes in stock. The audience shapes the message, the channel and the price. You do not exclude other buyers by choosing a target; you focus your effort where it pays first, then expand later. The clearer the audience, the easier every other decision becomes.",
+        "cards": [
+          {
+            "text": "A target audience is the specific group of people most likely to buy.",
+            "icon": "people"
+          },
+          {
+            "text": "Defining it means answering questions: who are they, where do they spend time, what do they buy now, and how much can they spend.",
+            "icon": "time"
+          },
+          {
+            "text": "A thrift shop that targets everyone ends up talking to no one.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "The clearer the audience, the easier every other decision becomes.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Define a target audience with useful specifics",
@@ -530,7 +566,25 @@
       "title": "Understanding Customer Needs",
       "subtitle": "Sell the outcome, not the feature.",
       "intro": {
-        "body": "A customer need is the underlying result a person wants, not just the feature on the box. People rarely buy features; they buy outcomes like saving time, saving money, staying comfortable, looking good or feeling safe. A student who buys a bag with a thick strap is not paying for thick straps. She is paying to carry heavy books across campus without her shoulder aching. To find needs, watch what customers do and ask about their situation instead of pitching: what makes this hard, what have you tried, what would make it easier. Their answers reveal the need behind the purchase. When your offer speaks to that need, price and promotion stop feeling like pressure and start feeling like help."
+        "body": "A customer need is the underlying result a person wants, not just the feature on the box. People rarely buy features; they buy outcomes like saving time, saving money, staying comfortable, looking good or feeling safe. A student who buys a bag with a thick strap is not paying for thick straps. She is paying to carry heavy books across campus without her shoulder aching. To find needs, watch what customers do and ask about their situation instead of pitching: what makes this hard, what have you tried, what would make it easier. Their answers reveal the need behind the purchase. When your offer speaks to that need, price and promotion stop feeling like pressure and start feeling like help.",
+        "cards": [
+          {
+            "text": "A customer need is the underlying result a person wants, not just the feature on the box.",
+            "icon": "people"
+          },
+          {
+            "text": "People rarely buy features; they buy outcomes like saving time, saving money, staying comfortable, looking good or feeling safe.",
+            "icon": "cash"
+          },
+          {
+            "text": "She is paying to carry heavy books across campus without her shoulder aching.",
+            "icon": "wallet"
+          },
+          {
+            "text": "When your offer speaks to that need, price and promotion stop feeling like pressure and start feeling like help.",
+            "icon": "pricetag"
+          }
+        ]
       },
       "objectives": [
         "Distinguish customer needs from product features",
@@ -754,7 +808,25 @@
       "title": "Brand Identity and Positioning",
       "subtitle": "Be recognizable; own one clear spot.",
       "intro": {
-        "body": "Brand identity is how your business looks, sounds and feels: the name, colors, tone and style people recognize at a glance. Positioning is the specific spot your business occupies in a customer's mind compared with alternatives, like the affordable one or the fastest one. Two milk tea stands can serve similar drinks, yet one becomes the cheap, quick treat for students with bright cups and playful captions, while the other becomes the calm, premium corner for special afternoons. Each is consistent, so customers know what to expect before they arrive. Choose a position you can deliver, then let your identity express it the same way everywhere: signs, posts, packaging and replies. Consistency is what turns a stand into a brand."
+        "body": "Brand identity is how your business looks, sounds and feels: the name, colors, tone and style people recognize at a glance. Positioning is the specific spot your business occupies in a customer's mind compared with alternatives, like the affordable one or the fastest one. Two milk tea stands can serve similar drinks, yet one becomes the cheap, quick treat for students with bright cups and playful captions, while the other becomes the calm, premium corner for special afternoons. Each is consistent, so customers know what to expect before they arrive. Choose a position you can deliver, then let your identity express it the same way everywhere: signs, posts, packaging and replies. Consistency is what turns a stand into a brand.",
+        "cards": [
+          {
+            "text": "Brand identity is how your business looks, sounds and feels: the name, colors, tone and style people recognize at a glance.",
+            "icon": "star"
+          },
+          {
+            "text": "Positioning is the specific spot your business occupies in a customer's mind compared with alternatives, like the affordable one or the fastest one.",
+            "icon": "people"
+          },
+          {
+            "text": "Each is consistent, so customers know what to expect before they arrive.",
+            "icon": "people"
+          },
+          {
+            "text": "Consistency is what turns a stand into a brand.",
+            "icon": "star"
+          }
+        ]
       },
       "objectives": [
         "Describe brand identity and positioning and how they differ",
@@ -991,7 +1063,7 @@
             },
             {
               "id": "mkt-l04-brand-identity-positioning-i1-a1",
-              "text": "Pick one consistent premium look and calm tone, and make future posts, cups and replies match it"
+              "text": "Pick one premium look and calm tone, then match every post and reply"
             },
             {
               "id": "mkt-l04-brand-identity-positioning-i1-a2",
@@ -1013,7 +1085,25 @@
       "title": "The Customer Journey",
       "subtitle": "From first glance to repeat buyer.",
       "intro": {
-        "body": "The customer journey is the path a person travels from never having heard of you to buying, and hopefully returning. Four stages help: awareness, when they first hear you exist; consideration, when they compare and ask questions; purchase, when they buy; and afterward, when they decide whether to come back. Each stage needs a different push. Someone in awareness needs a clear first impression, like a short helpful post. Someone in consideration needs trust, like honest photos and quick answers. A new buyer needs a smooth order and a friendly follow-up. An online plant seller might post simple care tips for awareness, reply fast with real photos during consideration, and send watering reminders afterward that quietly earn the second purchase."
+        "body": "The customer journey is the path a person travels from never having heard of you to buying, and hopefully returning. Four stages help: awareness, when they first hear you exist; consideration, when they compare and ask questions; purchase, when they buy; and afterward, when they decide whether to come back. Each stage needs a different push. Someone in awareness needs a clear first impression, like a short helpful post. Someone in consideration needs trust, like honest photos and quick answers. A new buyer needs a smooth order and a friendly follow-up. An online plant seller might post simple care tips for awareness, reply fast with real photos during consideration, and send watering reminders afterward that quietly earn the second purchase.",
+        "cards": [
+          {
+            "text": "The customer journey is the path a person travels from never having heard of you to buying, and hopefully returning.",
+            "icon": "people"
+          },
+          {
+            "text": "Each stage needs a different push.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Someone in awareness needs a clear first impression, like a short helpful post.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "A new buyer needs a smooth order and a friendly follow-up.",
+            "icon": "list"
+          }
+        ]
       },
       "objectives": [
         "Name the stages of a simple customer journey",
@@ -1237,7 +1327,25 @@
       "title": "The Marketing Mix: The 4Ps",
       "subtitle": "Product, price, place, promotion together.",
       "intro": {
-        "body": "The marketing mix checks four decisions together, called the 4Ps. Product is what you sell, including quality and packaging. Price is what customers pay. Place is where they can get it. Promotion is how they hear about it. The mix works when the four fit each other and your target audience. A student snack delivery might be: warm, affordable sandwiches as the product; thirty-five pesos as the price; the campus gate at seven in the morning as the place; and posts in class group chats as promotion. Change one P and the others wobble: a premium price clashes with a humble cart, and a great product at the wrong place never gets bought. Check the four Ps as one set."
+        "body": "The marketing mix checks four decisions together, called the 4Ps. Product is what you sell, including quality and packaging. Price is what customers pay. Place is where they can get it. Promotion is how they hear about it. The mix works when the four fit each other and your target audience. A student snack delivery might be: warm, affordable sandwiches as the product; thirty-five pesos as the price; the campus gate at seven in the morning as the place; and posts in class group chats as promotion. Change one P and the others wobble: a premium price clashes with a humble cart, and a great product at the wrong place never gets bought. Check the four Ps as one set.",
+        "cards": [
+          {
+            "text": "The marketing mix checks four decisions together, called the 4Ps.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Product is what you sell, including quality and packaging.",
+            "icon": "cart"
+          },
+          {
+            "text": "Place is where they can get it.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Check the four Ps as one set.",
+            "icon": "checkmark-circle"
+          }
+        ]
       },
       "objectives": [
         "Name the 4Ps and what each one decides",
@@ -1461,7 +1569,25 @@
       "title": "Content and Social Media Marketing",
       "subtitle": "Post things people actually value.",
       "intro": {
-        "body": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them. On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers. The test for every post is simple: would my target audience save, share or enjoy it even without buying? A tutoring service that posts one short math tip each evening builds trust with parents before anyone enrolls; a page that posts only buy now ads gets scrolled past. Consistency beats bursts: three useful posts a week for months outrank twenty posts in a day then silence. Keep captions short, keep the same style, and answer comments quickly, because replies are content too."
+        "body": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them. On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers. The test for every post is simple: would my target audience save, share or enjoy it even without buying? A tutoring service that posts one short math tip each evening builds trust with parents before anyone enrolls; a page that posts only buy now ads gets scrolled past. Consistency beats bursts: three useful posts a week for months outrank twenty posts in a day then silence. Keep captions short, keep the same style, and answer comments quickly, because replies are content too.",
+        "cards": [
+          {
+            "text": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers.",
+            "icon": "people"
+          },
+          {
+            "text": "The test for every post is simple: would my target audience save, share or enjoy it even without buying?",
+            "icon": "wallet"
+          },
+          {
+            "text": "Keep captions short, keep the same style, and answer comments quickly, because replies are content too.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Choose content that your target audience genuinely values",
@@ -1551,7 +1677,7 @@
             },
             {
               "id": "mkt-l07-content-social-media-q3-a1",
-              "text": "Tip posts give value first and build trust, while hard-sell ads push a purchase immediately"
+              "text": "Tips give value first and build trust; ads push a purchase now"
             },
             {
               "id": "mkt-l07-content-social-media-q3-a2",
@@ -1685,7 +1811,25 @@
       "title": "Planning a Simple Marketing Campaign",
       "subtitle": "One goal, one message, one measure.",
       "intro": {
-        "body": "A marketing campaign is a push with a plan, not just posting and hoping. A simple campaign answers five questions: What is the goal, stated as a number? Who is the audience? What is the one message? Which channels carry it? By when does it end, and which number measures success? A food stall, for example, wants fifty new orders this weekend from nearby dorm students. The message is buy one, get one before nine in the morning. The channels are dorm group chats and two handouts at the gate. Measure orders against a normal weekend. One goal, one audience, one message, a deadline and one number: that structure keeps small budgets honest and shows whether the campaign paid off."
+        "body": "A marketing campaign is a push with a plan, not just posting and hoping. A simple campaign answers five questions: What is the goal, stated as a number? Who is the audience? What is the one message? Which channels carry it? By when does it end, and which number measures success? A food stall, for example, wants fifty new orders this weekend from nearby dorm students. The message is buy one, get one before nine in the morning. The channels are dorm group chats and two handouts at the gate. Measure orders against a normal weekend. One goal, one audience, one message, a deadline and one number: that structure keeps small budgets honest and shows whether the campaign paid off.",
+        "cards": [
+          {
+            "text": "A marketing campaign is a push with a plan, not just posting and hoping.",
+            "icon": "map"
+          },
+          {
+            "text": "Who is the audience?",
+            "icon": "people"
+          },
+          {
+            "text": "By when does it end, and which number measures success?",
+            "icon": "speedometer"
+          },
+          {
+            "text": "One goal, one audience, one message, a deadline and one number: that structure keeps small budgets honest and shows whether the campaign paid off.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Structure a campaign with goal, audience, message, channels and deadline",
@@ -1888,7 +2032,7 @@
             },
             {
               "id": "mkt-l08-simple-campaign-q5-a1",
-              "text": "The campaign added about fifteen orders; compare that gain against the promo costs to decide whether it paid off"
+              "text": "The promo added fifteen orders; weigh that gain against its costs"
             },
             {
               "id": "mkt-l08-simple-campaign-q5-a2",
@@ -1951,7 +2095,25 @@
       "title": "Measuring Marketing Results",
       "subtitle": "Track small numbers and learn fast.",
       "intro": {
-        "body": "Measuring results means watching numbers. Reach tells how many people saw a post. Engagement tells how many reacted, commented or saved. The numbers that matter most are inquiries, orders and sales, plus what each result cost you. A number alone says little; compare it with a previous week or a similar post. One post reached two thousand people and brought five orders, while a modest post reached three hundred and brought twenty. The bigger reach looks impressive, but the smaller post did four times more business; learn from what it did differently. Track results in a notebook each week. Once you know which actions produce orders, you can spend your budget on what works and stop feeding vanity numbers."
+        "body": "Measuring results means watching numbers. Reach tells how many people saw a post. Engagement tells how many reacted, commented or saved. The numbers that matter most are inquiries, orders and sales, plus what each result cost you. A number alone says little; compare it with a previous week or a similar post. One post reached two thousand people and brought five orders, while a modest post reached three hundred and brought twenty. The bigger reach looks impressive, but the smaller post did four times more business; learn from what it did differently. Track results in a notebook each week. Once you know which actions produce orders, you can spend your budget on what works and stop feeding vanity numbers.",
+        "cards": [
+          {
+            "text": "Measuring results means watching numbers.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Engagement tells how many reacted, commented or saved.",
+            "icon": "wallet"
+          },
+          {
+            "text": "A number alone says little; compare it with a previous week or a similar post.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Once you know which actions produce orders, you can spend your budget on what works and stop feeding vanity numbers.",
+            "icon": "calculator"
+          }
+        ]
       },
       "objectives": [
         "Track reach, engagement and result numbers for marketing actions",
@@ -2144,7 +2306,7 @@
           "learningObjective": "Spend budget on what produces orders.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Your small budget covers either boosting the funny post with big reach but zero orders, or the plain tips post that quietly brings questions and orders daily. What do you do?",
+          "prompt": "Your budget boosts either the funny post with huge reach but zero orders, or the plain tips post that brings daily questions and orders. What do you do?",
           "explanation": "Budget belongs with what produces orders at low cost, which is the tips post. Boosting the funny post feeds a vanity number.",
           "xp": 15,
           "answers": [
