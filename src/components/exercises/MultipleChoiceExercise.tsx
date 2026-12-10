@@ -20,8 +20,15 @@ import type { Answer, ChoiceQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
 
-/** Choice types whose answers are code snippets (rendered mono + multiline). */
-const MULTILINE_TYPES: ChoiceQuestion['type'][] = ['missing_code', 'correct_syntax', 'find_error'];
+/** Choice types whose answers can run long (code snippets render mono via
+ *  ChoiceOption's mono flag; narrative options need the multiline cap lift). */
+const MULTILINE_TYPES: ChoiceQuestion['type'][] = [
+  'missing_code',
+  'correct_syntax',
+  'find_error',
+  'multiple_choice',
+  'predict_output',
+];
 
 export function MultipleChoiceExercise({
   question,

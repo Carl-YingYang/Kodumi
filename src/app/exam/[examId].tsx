@@ -711,6 +711,7 @@ export default function ExamScreen() {
           ref={scrollRef}
           contentContainerStyle={[styles.content, styles.quizContent]}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.questionMetaRow}>
@@ -805,6 +806,26 @@ export default function ExamScreen() {
   }
 
   // ------------------------------------------------------------------ running
+  // Empty exam (blueprint produced zero questions): an actionable error card
+  // instead of a forever "Loading..." with no way out.
+  if (formQuestions.length === 0) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <NeoCard>
+          <Text style={styles.errorTitle}>Exam unavailable</Text>
+          <Text style={[styles.companionMessage, { marginTop: 6 }]}>
+            This exam has no questions to run. Head back to the course and try again later.
+          </Text>
+          <NeoButton
+            label="Back to course"
+            icon="arrow-back"
+            onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
+            style={{ marginTop: 12 }}
+          />
+        </NeoCard>
+      </View>
+    );
+  }
   if (phase !== 'running' || !session || !currentQuestion) {
     return <LoadingView />;
   }
@@ -845,6 +866,7 @@ export default function ExamScreen() {
           return (
             <Pressable
               key={qid}
+              hitSlop={15}
               onPress={() => persistSession({ ...session, index: i })}
               accessibilityRole="button"
               accessibilityLabel={`Go to question ${i + 1}`}
@@ -862,6 +884,7 @@ export default function ExamScreen() {
       <ScrollView
         contentContainerStyle={[styles.content, styles.quizContent]}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.questionMetaRow}>
@@ -930,6 +953,7 @@ export default function ExamScreen() {
           icon="checkmark-done"
           size="lg"
           fullWidth
+          labelLines={2}
           onPress={() => setSubmitDialog(true)}
         />
       </View>
@@ -990,6 +1014,24 @@ function correctAnswerPreview(q: Question): string {
       return 'Explored the annotated code';
     case 'trace_code':
       return 'Traced the full execution';
+    case 'scenario_choice':
+      return q.answers.find((a) => a.id === q.correctAnswerId)?.text ?? '';
+    case 'order_steps':
+      return q.steps
+        .slice()
+        .sort((a, b) => q.correctOrder.indexOf(a.id) - q.correctOrder.indexOf(b.id))
+        .map((s) => s.text)
+        .join(' -> ');
+    case 'allocate_budget':
+      return q.categories
+        .map((c) => {
+          const range = q.target[c.id];
+          if (!range) return c.label;
+          return range[0] === range[1] ? `${c.label}: ${range[0]}` : `${c.label}: ${range[0]}-${range[1]}`;
+        })
+        .join(', ');
+    case 'visual_compare':
+      return q.options.find((o) => o.id === q.correctAnswerId)?.label ?? '';
     default:
       return '';
   }
@@ -1148,11 +1190,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: SPACING.md,
+    flexWrap: 'wrap',
   },
   questionCount: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
     color: C.navy,
+    flexShrink: 1,
   },
   flagButton: {
     flexDirection: 'row',

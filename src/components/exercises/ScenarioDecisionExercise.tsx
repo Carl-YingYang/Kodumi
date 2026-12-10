@@ -83,6 +83,7 @@ export function ScenarioDecisionExercise({
             status={statusFor(answer.id)}
             onPress={() => setSelectedId(answer.id)}
             disabled={locked}
+            multiline
           />
         ))}
       </View>

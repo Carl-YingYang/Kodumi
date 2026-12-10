@@ -158,6 +158,7 @@ function VisualCard({
             <Text
               style={[cardStyles.posterTitle, { color: spec.fg, opacity: contrastOpacity, textAlign, alignSelf: alignment }]}
               numberOfLines={2}
+              maxFontSizeMultiplier={1}
             >
               {spec.title}
             </Text>
@@ -169,6 +170,7 @@ function VisualCard({
                 { color: spec.fg, opacity: contrastOpacity, textAlign, alignSelf: alignment, fontSize: 10 * bodyScale, lineHeight: 14 * Math.max(bodyScale, 0.8) },
               ]}
               numberOfLines={4}
+              maxFontSizeMultiplier={1}
             >
               {spec.body}
             </Text>
@@ -180,7 +182,7 @@ function VisualCard({
         <View style={cardStyles.slide}>
           <View style={[cardStyles.slideTitleBar, { backgroundColor: spec.accent }]}>
             {spec.title ? (
-              <Text style={[cardStyles.slideTitle, { color: spec.bg, textAlign }]} numberOfLines={1}>
+              <Text style={[cardStyles.slideTitle, { color: spec.bg, textAlign }]} numberOfLines={1} maxFontSizeMultiplier={1}>
                 {spec.title}
               </Text>
             ) : null}
@@ -192,6 +194,7 @@ function VisualCard({
                 { color: spec.fg, opacity: contrastOpacity, textAlign, alignSelf: alignment, fontSize: 10 * bodyScale, lineHeight: 15 * Math.max(bodyScale, 0.8) },
               ]}
               numberOfLines={4}
+              maxFontSizeMultiplier={1}
             >
               {spec.body}
             </Text>
@@ -225,7 +228,7 @@ function VisualCard({
             </View>
           </View>
           {spec.title ? (
-            <Text style={[cardStyles.frameCaption, { color: spec.fg, opacity: contrastOpacity, textAlign }]} numberOfLines={1}>
+            <Text style={[cardStyles.frameCaption, { color: spec.fg, opacity: contrastOpacity, textAlign }]} numberOfLines={1} maxFontSizeMultiplier={1}>
               {spec.title}
             </Text>
           ) : null}
@@ -233,6 +236,7 @@ function VisualCard({
             <Text
               style={[cardStyles.frameCaptionSub, { color: spec.fg, opacity: contrastOpacity, textAlign, fontSize: 9.5 * bodyScale }]}
               numberOfLines={2}
+              maxFontSizeMultiplier={1}
             >
               {spec.body}
             </Text>
@@ -244,7 +248,7 @@ function VisualCard({
         <View style={cardStyles.palette}>
           <View style={[cardStyles.swatchBig, { backgroundColor: spec.bg, borderColor: spec.fg }]}>
             {spec.title ? (
-              <Text style={[cardStyles.swatchTitle, { color: spec.fg, opacity: contrastOpacity, textAlign }]} numberOfLines={1}>
+              <Text style={[cardStyles.swatchTitle, { color: spec.fg, opacity: contrastOpacity, textAlign }]} numberOfLines={1} maxFontSizeMultiplier={1}>
                 {spec.title}
               </Text>
             ) : null}
@@ -258,6 +262,7 @@ function VisualCard({
             <Text
               style={[cardStyles.paletteBody, { color: spec.fg, opacity: contrastOpacity, textAlign, fontSize: 9.5 * bodyScale }]}
               numberOfLines={2}
+              maxFontSizeMultiplier={1}
             >
               {spec.body}
             </Text>

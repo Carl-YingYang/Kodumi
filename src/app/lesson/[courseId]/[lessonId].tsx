@@ -23,6 +23,7 @@ import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primiti
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
+import { useToast } from '@/components/ui/Toast';
 import {
   arrangeOrderFor,
   choiceOrderFor,
@@ -269,6 +270,31 @@ export default function LessonScreen() {
   /** Render mirror of busyRef so the footer CTA can disable itself. */
   const [continueBusy, setContinueBusy] = useState(false);
 
+  // Persistence failures surface as a toast instead of a silent dead CTA.
+  const toast = useToast();
+
+  // Celebration copy is picked ONCE per results tier (pure pickMessage calls
+  // in render would re-randomize on every re-render of the results screen).
+  const resultsAccuracy =
+    finished && finished.submitted > 0
+      ? Math.round((finished.firstCorrect / finished.submitted) * 100)
+      : 0;
+  const celebrationText = useMemo(
+    () =>
+      pickMessage(
+        resultsAccuracy === 100
+          ? CELEBRATION_MESSAGES.perfect
+          : resultsAccuracy >= 90
+            ? CELEBRATION_MESSAGES.great
+            : resultsAccuracy >= 70
+              ? CELEBRATION_MESSAGES.good
+              : CELEBRATION_MESSAGES.needsWork,
+      ),
+    [resultsAccuracy],
+  );
+  const unitMessage = useMemo(() => pickMessage(MILESTONE_ENCOURAGEMENT.module), []);
+  const courseMessage = useMemo(() => pickMessage(MILESTONE_ENCOURAGEMENT.course), []);
+
   // The learn/fix ScrollView. When the feedback footer appears, the screen
   // scrolls so the answered exercise area stays visible above the footer.
   const scrollRef = useRef<ScrollViewInstance | null>(null);
@@ -402,10 +428,12 @@ export default function LessonScreen() {
       setFixedResults({});
       setFinished(null);
       setPhase('learn');
+    } catch {
+      toast.show('Could not start the lesson. Please try again.', 'alert-circle');
     } finally {
       setResuming(false);
     }
-  }, [course, lesson, state, actions]);
+  }, [course, lesson, state, actions, toast]);
 
   const currentQuestion: Question | undefined = useMemo(() => {
     if (!session) return undefined;
@@ -422,26 +450,30 @@ export default function LessonScreen() {
   const handleSubmit = useCallback(
     async (payload: SubmissionPayload) => {
       if (!session || !currentQuestion || !course || !lesson || result) return;
-      const check = submitLessonAnswer(session, currentQuestion, payload, isMastered(currentQuestion.id));
-      const awarded = await actions.answerQuestion(course.id, currentQuestion, check.result.correct);
-      // The engine's session-scoped first-attempt guard wins for DISPLAY too:
-      // a resumed session can re-present an already-recorded question, and its
-      // outcome is never rewritten - so the footer must not advertise an award
-      // the completion sequence will not pay (cross-session anti-farm stays
-      // handled by the read-only answerQuestion check).
-      const effectiveAward = check.result.correct && check.xpAwarded > 0 ? awarded : 0;
-      setLastAward(effectiveAward);
-      setResult(check.result);
-      if (check.result.correct) {
-        setBurst((b) => b + 1);
-        playSfx(effectiveAward > 0 ? 'correct' : 'xp');
-      } else {
-        playSfx('wrong');
+      try {
+        const check = submitLessonAnswer(session, currentQuestion, payload, isMastered(currentQuestion.id));
+        const awarded = await actions.answerQuestion(course.id, currentQuestion, check.result.correct);
+        // The engine's session-scoped first-attempt guard wins for DISPLAY too:
+        // a resumed session can re-present an already-recorded question, and its
+        // outcome is never rewritten - so the footer must not advertise an award
+        // the completion sequence will not pay (cross-session anti-farm stays
+        // handled by the read-only answerQuestion check).
+        const effectiveAward = check.result.correct && check.xpAwarded > 0 ? awarded : 0;
+        setLastAward(effectiveAward);
+        setResult(check.result);
+        if (check.result.correct) {
+          setBurst((b) => b + 1);
+          playSfx(effectiveAward > 0 ? 'correct' : 'xp');
+        } else {
+          playSfx('wrong');
+        }
+        await saveActiveSession(lessonSessionKey(course.id, lesson.id), check.nextSession);
+        setSession(check.nextSession);
+      } catch {
+        toast.show('Could not save your answer. Please try again.', 'alert-circle');
       }
-      await saveActiveSession(lessonSessionKey(course.id, lesson.id), check.nextSession);
-      setSession(check.nextSession);
     },
-    [session, currentQuestion, course, lesson, result, isMastered, actions, playSfx]
+    [session, currentQuestion, course, lesson, result, isMastered, actions, playSfx, toast]
   );
 
   /**
@@ -594,11 +626,13 @@ export default function LessonScreen() {
       }
       // Zero wrongs: this IS completion.
       await runCompletionSequence({ learn, attempt: attemptId, sfx: 'lesson_complete' });
+    } catch {
+      toast.show('Could not continue. Please try again.', 'alert-circle');
     } finally {
       busyRef.current = false;
       setContinueBusy(false);
     }
-  }, [session, course, lesson, questions, attemptId, playSfx, runCompletionSequence]);
+  }, [session, course, lesson, questions, attemptId, playSfx, runCompletionSequence, toast]);
 
   // ------------------------------------------------------------------ fix loop
   /** Continue from the loop interstitial into the pending fix pass. */
@@ -736,6 +770,23 @@ export default function LessonScreen() {
     );
   }
 
+  // Empty lesson (custom/GM course with zero exercises): a clear error card
+  // with a way out instead of a forever "Loading..." soft-lock behind the
+  // leave-confirmation back handler.
+  if (lesson.questions.length === 0) {
+    return (
+      <View style={[styles.root, styles.center]}>
+        <NeoCard>
+          <Text style={styles.errorTitle}>No exercises yet</Text>
+          <Text style={styles.errorBody}>
+            This quest does not have any exercises yet. Pick another quest on the path.
+          </Text>
+          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+        </NeoCard>
+      </View>
+    );
+  }
+
   const companion = state.selectedCompanion;
   const module = getModule(course, lesson.moduleId);
   const totalXpOfLesson = lesson.questions.reduce((sum, q) => sum + q.xp, 0);
@@ -840,14 +891,6 @@ export default function LessonScreen() {
           (state.courses[course.id]?.completedLessonIds ?? []).includes(l.id)
         ).length
       : 0;
-    const messageList =
-      accuracy === 100
-        ? CELEBRATION_MESSAGES.perfect
-        : accuracy >= 90
-          ? CELEBRATION_MESSAGES.great
-          : accuracy >= 70
-            ? CELEBRATION_MESSAGES.good
-            : CELEBRATION_MESSAGES.needsWork;
     const companionState = accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'confused';
     const minutes = Math.max(1, Math.round(finished.durationSec / 60));
 
@@ -856,7 +899,7 @@ export default function LessonScreen() {
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>Lesson complete!</Text>
           <CharacterStage companion={companion} state={companionState} size="hero" burstKey={burst} />
-          <Text style={styles.companionMessage}>{pickMessage(messageList)}</Text>
+          <Text style={styles.companionMessage}>{celebrationText}</Text>
 
           <View style={styles.resultChips}>
             <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={C.yellow} textStyle={{ fontSize: 14 }} />
@@ -909,7 +952,7 @@ export default function LessonScreen() {
                 <Text style={styles.milestoneTitle}>Unit cleared!</Text>
               </View>
               <Text style={styles.milestoneBonus}>Unit bonus: +{finished.moduleBonus} XP</Text>
-              <Text style={styles.milestoneMessage}>{pickMessage(MILESTONE_ENCOURAGEMENT.module)}</Text>
+              <Text style={styles.milestoneMessage}>{unitMessage}</Text>
             </NeoCard>
           ) : null}
 
@@ -922,7 +965,7 @@ export default function LessonScreen() {
                 </View>
                 <Text style={styles.milestoneTitle}>Course complete!</Text>
               </View>
-              <Text style={styles.milestoneMessage}>{pickMessage(MILESTONE_ENCOURAGEMENT.course)}</Text>
+              <Text style={styles.milestoneMessage}>{courseMessage}</Text>
             </NeoCard>
           ) : null}
 
@@ -1107,6 +1150,7 @@ export default function LessonScreen() {
           contentContainerStyle={[styles.content, styles.quizContent]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
         >
           <View style={styles.questionMetaRow}>
             <Text style={styles.questionCount}>
@@ -1346,6 +1390,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   questMetaList: {
     flexDirection: 'row',
     gap: SPACING.lg,
+    flexWrap: 'wrap',
   },
   questMetaItem: {
     flexDirection: 'row',
@@ -1390,11 +1435,14 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: SPACING.md,
+    // Chip + count wrap instead of clipping at 360dp / 130% font scale.
+    flexWrap: 'wrap',
   },
   questionCount: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
     color: C.navy,
+    flexShrink: 1,
   },
   resultsTitle: {
     fontFamily: FONT.extrabold,

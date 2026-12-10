@@ -282,9 +282,9 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.sm,
     },
     stepperButton: {
-      width: 40,
-      height: 32,
-      borderRadius: 9,
+      width: 44,
+      height: 44,
+      borderRadius: 12,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

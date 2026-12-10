@@ -8,7 +8,13 @@
  * previously saved submission payload.
  */
 
+import { StyleSheet, Text, View } from 'react-native';
+
 import type { AnswerCheckResult, Question, SubmissionPayload } from '@/types';
+
+import { NeoButton } from '@/components/ui/NeoButton';
+import { FONT } from '@/constants/theme';
+import { useThemeColors } from '@/state/ThemeProvider';
 
 import { AllocateBudgetExercise } from './AllocateBudgetExercise';
 import { ArrangeCodeExercise } from './ArrangeCodeExercise';
@@ -23,6 +29,45 @@ import { UnderstandCodeExercise } from './UnderstandCodeExercise';
 import { VisualCompareExercise } from './VisualCompareExercise';
 import { WriteCodeExercise } from './WriteCodeExercise';
 import type { ExerciseMode } from './shared';
+
+/**
+ * Fallback for UNKNOWN exercise types (custom/GM courses can carry question
+ * types this build does not render). Rendering null here soft-locked the
+ * lesson: no exercise, no submit, no Continue. The fallback explains, and
+ * its Skip action submits a payload that grades incorrect (never awards XP)
+ * so the lesson flow always has a way forward.
+ */
+function UnsupportedExercise({ type, onSkip }: { type: string; onSkip: () => void }) {
+  const C = useThemeColors();
+  return (
+    <View style={[fallbackStyles.card, { backgroundColor: C.surface, borderColor: C.outline }]}>
+      <Text style={[fallbackStyles.title, { color: C.navy }]}>Unsupported exercise</Text>
+      <Text style={[fallbackStyles.body, { color: C.textMuted }]}>
+        This exercise type (&quot;{type}&quot;) is not supported by this version of the app. Skip it
+        to keep going — it will not award XP.
+      </Text>
+      <NeoButton label="Skip this exercise" icon="play-forward" variant="secondary" onPress={onSkip} />
+    </View>
+  );
+}
+
+const fallbackStyles = StyleSheet.create({
+  card: {
+    borderWidth: 2,
+    borderRadius: 18,
+    padding: 16,
+    gap: 10,
+  },
+  title: {
+    fontFamily: FONT.extrabold,
+    fontSize: 15,
+  },
+  body: {
+    fontFamily: FONT.regular,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+});
 
 export function ExerciseRenderer(props: {
   question: Question;
@@ -168,6 +213,11 @@ export function ExerciseRenderer(props: {
         />
       );
     default:
-      return null;
+      return (
+        <UnsupportedExercise
+          type={String((question as { type?: unknown }).type ?? 'unknown')}
+          onSkip={() => onSubmit({})}
+        />
+      );
   }
 }

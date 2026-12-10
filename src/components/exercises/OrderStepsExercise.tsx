@@ -252,9 +252,9 @@ const makeStyles = (C: Palette) =>
       paddingLeft: SPACING.lg,
     },
     moveButton: {
-      width: 38,
-      height: 32,
-      borderRadius: 9,
+      width: 44,
+      height: 44,
+      borderRadius: 12,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
