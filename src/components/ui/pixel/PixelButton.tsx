@@ -90,5 +90,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     letterSpacing: 0.2,
     textAlign: 'center',
+    // Long labels truncate instead of pushing the button past its parent.
+    flexShrink: 1,
   },
 });

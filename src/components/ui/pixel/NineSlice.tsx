@@ -23,9 +23,16 @@ import { cornerDp, PixelScale, snappedDp } from './pixelKit';
  * number of physical pixels (pixelKit.snappedDp), so nothing in the corner
  * regions is ever bilinear-blurred.
  *
- * Sizing: content participates in normal layout (the inner box pads by the
- * nine-slice insets), and the art bands are drawn absolutely underneath,
- * sized from onLayout — so both explicit and content-driven boxes work.
+ * SIZING LAW (the giant-frame fix — do not regress):
+ *  - Never place a percentage-height child inside an auto-height NineSlice.
+ *    Yoga resolves percentage heights against the inherited "owner height"
+ *    (ultimately the window) when no node in the chain defines a height, so
+ *    such a child becomes window-tall and the auto-height frame wraps it.
+ *    Pass a numeric `height` (e.g. PixelProgressBar's kit-art height) instead.
+ *  - When `height` is numeric, the art bands size from it immediately (no
+ *    measure round-trip, no fallback flash for the vertical axis).
+ *  - `maxWidth` / `maxHeight` exist as defensive clamps for host layouts that
+ *    might otherwise stretch a primitive beyond sanity.
  */
 
 export interface NineSliceArt {
@@ -43,6 +50,9 @@ export interface NineSliceProps {
   scale?: PixelScale;
   width?: number | `${number}%`;
   height?: number;
+  /** Defensive clamp: the rendered box can never exceed these. */
+  maxWidth?: number | `${number}%`;
+  maxHeight?: number;
   /** Fill behind the art while the box is measured (and under transparent art). */
   fallbackColor?: string;
   style?: StyleProp<ViewStyle>;
@@ -58,6 +68,8 @@ export function NineSlice({
   scale = 3,
   width,
   height,
+  maxWidth,
+  maxHeight,
   fallbackColor = 'transparent',
   style,
   contentStyle,
@@ -66,9 +78,23 @@ export function NineSlice({
 }: NineSliceProps) {
   const [measured, setMeasured] = useState<{ w: number; h: number } | null>(null);
 
-  const numeric =
-    typeof width === 'number' && typeof height === 'number' ? { w: width, h: height } : null;
-  const box = numeric ?? measured;
+  const numericW = typeof width === 'number' ? width : null;
+  const numericH = typeof height === 'number' ? height : null;
+  // Numeric axes size immediately; measured axes wait for onLayout. A numeric
+  // axis NEVER reads back from measurement (no feedback loop, no drift).
+  // Memoized so the bands useMemo below gets a stable dependency.
+  const box = useMemo(
+    () =>
+      numericW !== null && numericH !== null
+        ? { w: numericW, h: numericH }
+        : measured
+          ? {
+              w: numericW ?? measured.w,
+              h: numericH ?? measured.h,
+            }
+          : null,
+    [numericW, numericH, measured],
+  );
 
   const cl = cornerDp(art.inset.left, scale);
   const ct = cornerDp(art.inset.top, scale);
@@ -95,11 +121,13 @@ export function NineSlice({
 
   return (
     <View
-      onLayout={numeric ? undefined : onLayout}
+      onLayout={numericW !== null && numericH !== null ? undefined : onLayout}
       style={[
         {
           width,
           height,
+          maxWidth,
+          maxHeight,
           paddingTop: ct + padding,
           paddingBottom: cb + padding,
           paddingLeft: cl + padding,

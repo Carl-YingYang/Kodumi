@@ -519,6 +519,14 @@ export default function SettingsScreen() {
             style={{ marginTop: SPACING.sm }}
           />
           <NeoButton
+            label="UI Kit gallery (pixel primitives)"
+            icon="grid"
+            variant="secondary"
+            fullWidth
+            onPress={() => router.push("/ui-kit-gallery")}
+            style={{ marginTop: SPACING.sm }}
+          />
+          <NeoButton
             label="Care debug (room engine)"
             icon="heart-circle"
             variant="secondary"

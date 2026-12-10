@@ -25,10 +25,11 @@ export {
   pixelSize,
   cornerDp,
   tileCount,
+  barGeometry,
   KIT,
   DEFAULT_PIXEL_SCALE,
 } from './pixelKit';
-export type { PixelScale } from './pixelKit';
+export type { PixelScale, BarGeometry } from './pixelKit';
 export {
   PIXEL_ICONS,
   buttonWoodNormal,

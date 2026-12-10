@@ -44,9 +44,8 @@ import {
   PixelProgressBar,
   barFillHealth,
   barFillMana,
-  cornerDp,
+  barGeometry,
   KIT,
-  snappedDp,
   type PixelBarVariant,
 } from '@/components/ui/pixel';
 import { FONT, type Palette } from '@/constants/theme';
@@ -60,12 +59,15 @@ const NEED_META: Record<NeedKey, { icon: keyof typeof Ionicons.glyphMap; label: 
   energy: { icon: 'moon', label: 'Energy', variant: 'mana' },
 };
 
-// --- Kit bar geometry (mirrors PixelProgressBar's own layout exactly) --------
+// --- Kit bar geometry — the SAME source as PixelProgressBar (barGeometry),
+// so the frame and this fill overlay can never disagree by a pixel --------
 const BAR_SCALE = 2 as const;
 const BAR_WIDTH = 54;
-const BAR_INSET = cornerDp(KIT.barFrame.inset.left, BAR_SCALE);
-const TILE_W = snappedDp(KIT.barFill.w * 3, BAR_SCALE);
-const TILE_H = snappedDp(KIT.barFill.h * 3, BAR_SCALE);
+const BAR_GEO = barGeometry(BAR_SCALE);
+const BAR_INSET = BAR_GEO.inset;
+const BAR_FRAME_H = BAR_GEO.frameH;
+const TILE_W = BAR_GEO.tileW;
+const TILE_H = BAR_GEO.tileH;
 const TILES = Math.ceil(BAR_WIDTH / TILE_W) + 2;
 
 /**
@@ -93,6 +95,7 @@ const fillStyles = StyleSheet.create({
   track: {
     height: '100%',
     flexDirection: 'row',
+    alignItems: 'center',
     overflow: 'hidden',
   },
 });
@@ -217,7 +220,11 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       gap: 4,
     },
-    barBox: {},
+    // Fixed height from the shared kit geometry: the box that hosts the
+    // PixelProgressBar frame + the MeterFill overlay can never drift.
+    barBox: {
+      height: BAR_FRAME_H,
+    },
     readout: {
       flexDirection: 'row',
       alignItems: 'center',

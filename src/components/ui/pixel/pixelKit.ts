@@ -1,64 +1,62 @@
 import { PixelRatio } from 'react-native';
 
+import {
+  barGeometryForDpr,
+  cornerDpForDpr,
+  DEFAULT_PIXEL_SCALE,
+  pixelSizeForDpr,
+  snappedDpForDpr,
+  type BarGeometry,
+  type PixelScale,
+} from './pixelKitCore';
+
 /**
- * Pixel-perfect sizing for Cozy UI Kit sprites.
+ * Pixel-perfect sizing for Cozy UI Kit sprites (React Native bindings).
  *
- * The kit exports every sprite at 3x (one art pixel = 3 texels). To keep the
- * art crisp we render each texel to an INTEGER number of physical screen
- * pixels (k), exactly like the character pipeline's integer-ladder approach:
- * a bilinear sampler shown an exact integer texel:pixel ratio produces uniform
- * texel blocks, i.e. visually identical to nearest-neighbor.
+ * The PURE math lives in pixelKitCore.ts (no react-native import) so the repo
+ * can test it standalone with `bun run pixelKitCore.test.ts`. This file binds
+ * that math to the device's PixelRatio and re-exports the shared constants.
  *
- * k = 2 -> compact (slots, inline icons)
+ * k = 2 -> compact (slots, inline icons, care meters)
  * k = 3 -> default (buttons, bars, panels) 1 art px = 9 physical px
  * k = 4 -> hero elements
  *
  * `snappedDp` converts a 3x-asset texel count into dp snapped onto the
  * physical pixel grid (PixelRatio.roundToNearestPixel), so a view is exactly
  * `texels * k` physical pixels wide — never a fractional texel scale.
+ *
+ * IMPORTANT LAYOUT LAW (the giant-frame fix): percentage sizes inside
+ * AUTO-height parents resolve against Yoga's inherited "owner height" (the
+ * window) on device, NOT the parent — a percent-height child of an
+ * auto-height box becomes window-tall. Kit components therefore never place
+ * percentage sizes inside auto-height parents: bars use fixed dp from
+ * barGeometry(), and every other kit primitive uses numeric sizes or parents
+ * with definite sizes only.
  */
 
-export type PixelScale = 2 | 3 | 4;
-
-/** Default texel:physical-pixel ratio for UI kit elements. */
-export const DEFAULT_PIXEL_SCALE: PixelScale = 3;
+export { DEFAULT_PIXEL_SCALE, KIT, tileCount } from './pixelKitCore';
+export type { PixelScale, BarGeometry } from './pixelKitCore';
 
 /** Convert a 3x-asset texel count to dp snapped to whole physical pixels. */
 export function snappedDp(texels3x: number, k: PixelScale = DEFAULT_PIXEL_SCALE): number {
-  const dpr = PixelRatio.get();
-  return PixelRatio.roundToNearestPixel((texels3x * k) / dpr);
+  return snappedDpForDpr(texels3x, k, PixelRatio.get());
 }
 
 /** Size of a full sprite given its 1x dimensions (w1x, h1x). */
 export function pixelSize(w1x: number, h1x: number, k: PixelScale = DEFAULT_PIXEL_SCALE) {
-  return { width: snappedDp(w1x * 3, k), height: snappedDp(h1x * 3, k) };
+  return pixelSizeForDpr(w1x, h1x, k, PixelRatio.get());
 }
 
 /** Corner thickness dp for a nine-slice with 1x insets (l/t/r/b). */
 export function cornerDp(inset1x: number, k: PixelScale = DEFAULT_PIXEL_SCALE): number {
-  return snappedDp(inset1x * 3, k);
+  return cornerDpForDpr(inset1x, k, PixelRatio.get());
 }
 
 /**
- * How many whole tiles of `tileDp` fit into `edgeDp`, always at least 1 so
- * short edges still show one full tile (clipped by the overflow container).
+ * Complete kit progress-bar geometry on this device (frame height, insets,
+ * fill tile size). PixelProgressBar and any fill overlay (care room's
+ * MeterFill) must both derive from this so they can never disagree.
  */
-export function tileCount(edgeDp: number, tileDp: number): number {
-  if (tileDp <= 0) return 1;
-  return Math.max(1, Math.ceil(edgeDp / tileDp));
+export function barGeometry(k: PixelScale = DEFAULT_PIXEL_SCALE): BarGeometry {
+  return barGeometryForDpr(k, PixelRatio.get());
 }
-
-// --- Kit art metadata (from assets/UI_Kit/ui_kit.json) ----------------------
-
-/** One-signal source-of-truth for the art grid, in 1x pixels. */
-export const KIT = {
-  button: { w: 32, h: 16, inset: { left: 4, top: 4, right: 4, bottom: 5 } },
-  barFrame: { w: 32, h: 10, inset: { left: 3, top: 3, right: 3, bottom: 3 } },
-  barFill: { w: 8, h: 5, inset: { left: 1, top: 1, right: 1, bottom: 1 } },
-  slot: { w: 18, h: 18, inset: { left: 4, top: 4, right: 4, bottom: 4 } },
-  tab: { w: 24, h: 12, inset: { left: 4, top: 4, right: 4, bottom: 2 } },
-  panelTile: { w: 24, h: 24, inset: { left: 6, top: 6, right: 6, bottom: 6 } },
-  dialog: { w: 32, h: 24, inset: { left: 5, top: 5, right: 5, bottom: 5 } },
-  checkbox: { w: 10, h: 10 },
-  icon: { w: 16, h: 16 },
-} as const;

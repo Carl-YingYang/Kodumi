@@ -25,7 +25,17 @@ import { cornerDp, KIT, PixelScale, snappedDp, tileCount } from './pixelKit';
  * Content participates in normal layout (padded by the nine-slice insets),
  * and the tile mosaic is drawn absolutely underneath from onLayout sizes —
  * so panels can size themselves to their content or take explicit dims.
+ *
+ * SIZING LAW: no percentage sizes are used inside auto-height parents (the
+ * Yoga owner-height trap — see NineSlice's doc). For very large panels the
+ * center/edge mosaics fall back to single stretch bands instead of spawning
+ * unbounded Image copies (defensive perf cap; stretch grain tolerance is the
+ * kit's own recommended_mode for panels larger than the tile budget).
  */
+
+/** Max Image copies before a mosaic axis falls back to one stretched band. */
+const CENTER_TILE_CAP = 96;
+const EDGE_TILE_CAP = 32;
 
 export interface PixelPanelProps {
   width?: number | `${number}%`;
@@ -69,11 +79,18 @@ export function PixelPanel({
     if (!box) return null;
     const innerW = Math.max(0, box.w - cl - cr);
     const innerH = Math.max(0, box.h - ct - cb);
+    const nx = tileCount(innerW, edgeTileDp);
+    const ny = tileCount(innerH, edgeTileDp);
     return {
       innerW,
       innerH,
-      nx: tileCount(innerW, edgeTileDp),
-      ny: tileCount(innerH, edgeTileDp),
+      nx,
+      ny,
+      // Defensive perf caps: giant panels stretch one band instead of
+      // spawning unbounded tile copies (never a sizing bug — art only).
+      tileCenter: nx * ny <= CENTER_TILE_CAP,
+      tileEdgesH: nx <= EDGE_TILE_CAP,
+      tileEdgesV: ny <= EDGE_TILE_CAP,
     };
   }, [box, cl, ct, cr, cb, edgeTileDp]);
 
@@ -111,57 +128,78 @@ export function PixelPanel({
             <Image source={tilePanelCornerBl} style={{ position: 'absolute', left: 0, bottom: 0, width: cl, height: cb }} contentFit="fill" />
             <Image source={tilePanelCornerBr} style={{ position: 'absolute', right: 0, bottom: 0, width: cr, height: cb }} contentFit="fill" />
             {/* Top / bottom edges — whole-tile copies clipped by the band. */}
-            {Array.from({ length: geo.nx }).map((_, i) => (
-              <View
-                key={`t${i}`}
-                style={{ position: 'absolute', left: cl + i * edgeTileDp, top: 0, width: edgeTileDp, height: ct, overflow: 'hidden' }}
-              >
-                <Image source={tilePanelEdgeTop} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
-              </View>
-            ))}
-            {Array.from({ length: geo.nx }).map((_, i) => (
-              <View
-                key={`b${i}`}
-                style={{ position: 'absolute', left: cl + i * edgeTileDp, bottom: 0, width: edgeTileDp, height: cb, overflow: 'hidden' }}
-              >
-                <Image source={tilePanelEdgeBottom} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
-              </View>
-            ))}
+            {geo.tileEdgesH ? (
+              Array.from({ length: geo.nx }).map((_, i) => (
+                <View
+                  key={`t${i}`}
+                  style={{ position: 'absolute', left: cl + i * edgeTileDp, top: 0, width: edgeTileDp, height: ct, overflow: 'hidden' }}
+                >
+                  <Image source={tilePanelEdgeTop} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
+                </View>
+              ))
+            ) : (
+              <Image source={tilePanelEdgeTop} style={{ position: 'absolute', left: cl, top: 0, width: geo.innerW, height: ct }} contentFit="fill" />
+            )}
+            {geo.tileEdgesH ? (
+              Array.from({ length: geo.nx }).map((_, i) => (
+                <View
+                  key={`b${i}`}
+                  style={{ position: 'absolute', left: cl + i * edgeTileDp, bottom: 0, width: edgeTileDp, height: cb, overflow: 'hidden' }}
+                >
+                  <Image source={tilePanelEdgeBottom} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
+                </View>
+              ))
+            ) : (
+              <Image source={tilePanelEdgeBottom} style={{ position: 'absolute', left: cl, bottom: 0, width: geo.innerW, height: cb }} contentFit="fill" />
+            )}
             {/* Left / right edges. */}
-            {Array.from({ length: geo.ny }).map((_, i) => (
-              <View
-                key={`l${i}`}
-                style={{ position: 'absolute', left: 0, top: ct + i * edgeTileDp, width: cl, height: edgeTileDp, overflow: 'hidden' }}
-              >
-                <Image source={tilePanelEdgeLeft} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
-              </View>
-            ))}
-            {Array.from({ length: geo.ny }).map((_, i) => (
-              <View
-                key={`r${i}`}
-                style={{ position: 'absolute', right: 0, top: ct + i * edgeTileDp, width: cr, height: edgeTileDp, overflow: 'hidden' }}
-              >
-                <Image source={tilePanelEdgeRight} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
-              </View>
-            ))}
+            {geo.tileEdgesV ? (
+              Array.from({ length: geo.ny }).map((_, i) => (
+                <View
+                  key={`l${i}`}
+                  style={{ position: 'absolute', left: 0, top: ct + i * edgeTileDp, width: cl, height: edgeTileDp, overflow: 'hidden' }}
+                >
+                  <Image source={tilePanelEdgeLeft} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
+                </View>
+              ))
+            ) : (
+              <Image source={tilePanelEdgeLeft} style={{ position: 'absolute', left: 0, top: ct, width: cl, height: geo.innerH }} contentFit="fill" />
+            )}
+            {geo.tileEdgesV ? (
+              Array.from({ length: geo.ny }).map((_, i) => (
+                <View
+                  key={`r${i}`}
+                  style={{ position: 'absolute', right: 0, top: ct + i * edgeTileDp, width: cr, height: edgeTileDp, overflow: 'hidden' }}
+                >
+                  <Image source={tilePanelEdgeRight} style={{ width: edgeTileDp, height: edgeTileDp }} contentFit="fill" />
+                </View>
+              ))
+            ) : (
+              <Image source={tilePanelEdgeRight} style={{ position: 'absolute', right: 0, top: ct, width: cr, height: geo.innerH }} contentFit="fill" />
+            )}
             {/* Center — full tile grid, clipped to the inner box. */}
             {geo.innerW > 0 && geo.innerH > 0 ? (
-              <View style={{ position: 'absolute', left: cl, top: ct, width: geo.innerW, height: geo.innerH, overflow: 'hidden' }}>
-                {Array.from({ length: geo.nx * geo.ny }).map((_, i) => (
-                  <Image
-                    key={`c${i}`}
-                    source={tilePanelCenter}
-                    style={{
-                      position: 'absolute',
-                      left: (i % geo.nx) * edgeTileDp,
-                      top: Math.floor(i / geo.nx) * edgeTileDp,
-                      width: edgeTileDp,
-                      height: edgeTileDp,
-                    }}
-                    contentFit="fill"
-                  />
-                ))}
-              </View>
+              geo.tileCenter ? (
+                <View style={{ position: 'absolute', left: cl, top: ct, width: geo.innerW, height: geo.innerH, overflow: 'hidden' }}>
+                  {Array.from({ length: geo.nx * geo.ny }).map((_, i) => (
+                    <Image
+                      key={`c${i}`}
+                      source={tilePanelCenter}
+                      style={{
+                        position: 'absolute',
+                        left: (i % geo.nx) * edgeTileDp,
+                        top: Math.floor(i / geo.nx) * edgeTileDp,
+                        width: edgeTileDp,
+                        height: edgeTileDp,
+                      }}
+                      contentFit="fill"
+                    />
+                  ))}
+                </View>
+              ) : (
+                // Beyond the tile budget: one stretched band (kit stretch mode).
+                <Image source={tilePanelCenter} style={{ position: 'absolute', left: cl, top: ct, width: geo.innerW, height: geo.innerH }} contentFit="fill" />
+              )
             ) : null}
           </>
         ) : null}
