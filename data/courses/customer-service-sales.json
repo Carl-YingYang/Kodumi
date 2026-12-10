@@ -81,7 +81,21 @@
       "title": "What Good Customer Service Looks Like",
       "subtitle": "Service is how you make people feel.",
       "intro": {
-        "body": "Good customer service is meeting the customer's need while making them feel respected and welcome. Two sari-sari stores may sell the same soft drinks, yet customers return to the one where the owner greets them, listens patiently and admits quickly when an item is out of stock. That is because service quality lives in small, consistent behaviors: acknowledging people promptly, paying attention while they speak, following through on what you promise and treating the hundredth customer of the day as importantly as the first. Products can be copied easily, but the feeling a customer walks away with is your real difference. Service is not an extra task; it is the way every task is done."
+        "body": "Good customer service is meeting the customer's need while making them feel respected and welcome. Two sari-sari stores may sell the same soft drinks, yet customers return to the one where the owner greets them, listens patiently and admits quickly when an item is out of stock. That is because service quality lives in small, consistent behaviors: acknowledging people promptly, paying attention while they speak, following through on what you promise and treating the hundredth customer of the day as importantly as the first. Products can be copied easily, but the feeling a customer walks away with is your real difference. Service is not an extra task; it is the way every task is done.",
+        "cards": [
+          {
+            "text": "Good customer service is meeting the customer's need while making them feel respected and welcome.",
+            "icon": "people"
+          },
+          {
+            "text": "Products can be copied easily, but the feeling a customer walks away with is your real difference.",
+            "icon": "people"
+          },
+          {
+            "text": "Service is not an extra task; it is the way every task is done.",
+            "icon": "list"
+          }
+        ]
       },
       "objectives": [
         "Describe the behaviors that define good service",
@@ -135,7 +149,7 @@
           "answers": [
             {
               "id": "cs-l01-good-customer-service-q2-a0",
-              "text": "Apologize, say when it will be restocked and offer a similar item you do carry"
+              "text": "Apologize, give a restock date, offer a similar item in stock"
             },
             {
               "id": "cs-l01-good-customer-service-q2-a1",
@@ -210,7 +224,7 @@
             },
             {
               "id": "cs-l01-good-customer-service-q4-a1",
-              "text": "Service quality also depends on how customers feel, and speed alone ignores respect and attention"
+              "text": "Service also depends on how customers feel, not just speed"
             },
             {
               "id": "cs-l01-good-customer-service-q4-a2",
@@ -274,7 +288,7 @@
           "learningObjective": "Prioritize attention when many customers arrive at once.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "It is a hot afternoon and you are the only crew on duty. Three customers arrive at once: one wants to order, one asks about a wrong receipt and one is waiting to be greeted. How do you handle them?",
+          "prompt": "Hot afternoon, you are the only crew. Three customers at once: one to order, one with a wrong receipt, one waiting to be greeted. What now?",
           "explanation": "Acknowledging everyone immediately keeps all three feeling seen, then orderly turn-taking resolves each need. Ignoring or dismissing people damages trust even if their needs are met later.",
           "xp": 15,
           "answers": [
@@ -288,7 +302,7 @@
             },
             {
               "id": "cs-l01-good-customer-service-q5-a2",
-              "text": "Acknowledge all three right away, work through the orders and the receipt question in turn, and tell the waiting customer you will be right with them"
+              "text": "Greet all three, then take the order and receipt in turn"
             },
             {
               "id": "cs-l01-good-customer-service-q5-a3",
@@ -305,7 +319,25 @@
       "title": "Understanding Customer Needs",
       "subtitle": "Find the need behind the request.",
       "intro": {
-        "body": "Customers state requests, but what they buy is really a need. A man walks into a phone repair shop announcing he needs a new phone. Asking a few questions reveals the actual problem: the battery dies by noon. A replacement battery at a small cost solves his real need, while a new phone solves a need he does not have. Understanding needs means digging into purpose, budget and situation before recommending anything. It protects the customer from overspending and protects your reputation from selling the wrong thing. When you match the solution to the underlying need instead of the first words spoken, customers notice, and that is how trust and repeat business begin."
+        "body": "Customers state requests, but what they buy is really a need. A man walks into a phone repair shop announcing he needs a new phone. Asking a few questions reveals the actual problem: the battery dies by noon. A replacement battery at a small cost solves his real need, while a new phone solves a need he does not have. Understanding needs means digging into purpose, budget and situation before recommending anything. It protects the customer from overspending and protects your reputation from selling the wrong thing. When you match the solution to the underlying need instead of the first words spoken, customers notice, and that is how trust and repeat business begin.",
+        "cards": [
+          {
+            "text": "Customers state requests, but what they buy is really a need.",
+            "icon": "people"
+          },
+          {
+            "text": "A man walks into a phone repair shop announcing he needs a new phone.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "A replacement battery at a small cost solves his real need, while a new phone solves a need he does not have.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "When you match the solution to the underlying need instead of the first words spoken, customers notice, and that is how trust and repeat business begin.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Distinguish a stated request from the underlying need",
@@ -331,7 +363,7 @@
             },
             {
               "id": "cs-l02-understanding-customer-needs-q1-a1",
-              "text": "The request is what they ask for; the need is the underlying problem or goal behind it"
+              "text": "The request is what they ask; the need is the problem behind it"
             },
             {
               "id": "cs-l02-understanding-customer-needs-q1-a2",
@@ -391,7 +423,7 @@
           "answers": [
             {
               "id": "cs-l02-understanding-customer-needs-q3-a0",
-              "text": "Ask how often and where they run, then suggest options that fit that use and budget"
+              "text": "Ask how often and where they run, then suggest matching options"
             },
             {
               "id": "cs-l02-understanding-customer-needs-q3-a1",
@@ -498,7 +530,7 @@
           "learningObjective": "Recommend based on the customer's history.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "An online seller receives a chat asking for the cheapest courier option. The message history shows this buyer once complained about an item arriving broken. What is the wisest recommendation?",
+          "prompt": "A buyer chats asking for the cheapest courier. History shows they once received a broken item. What is the wisest recommendation?",
           "explanation": "The purchase history reveals the true need, safe arrival. Recommending protected shipping serves the customer better than the literal request.",
           "xp": 12,
           "answers": [
@@ -512,7 +544,7 @@
             },
             {
               "id": "cs-l02-understanding-customer-needs-q5-a2",
-              "text": "Suggest sturdier packing with tracking, since the history shows the real need is safe delivery"
+              "text": "Sturdier packing with tracking; the real need is safe delivery"
             },
             {
               "id": "cs-l02-understanding-customer-needs-q5-a3",
@@ -529,7 +561,25 @@
       "title": "Active Listening and Asking Better Questions",
       "subtitle": "Hear fully, then ask openly.",
       "intro": {
-        "body": "Active listening means giving your full attention, letting the customer finish and proving you heard them before you respond. A salon receptionist who types while a client talks will miss the key detail that the client's scalp is sensitive. Listening actively also means asking good questions: open questions like what look are you going for invite the customer to explain, while closed questions like do you prefer morning or afternoon pin down specifics. After listening, paraphrase it back, such as so you want a gentle treatment for sensitive hair. That single sentence catches misunderstandings before they become wrong services. Customers relax when they feel heard, and you avoid redoing work for free."
+        "body": "Active listening means giving your full attention, letting the customer finish and proving you heard them before you respond. A salon receptionist who types while a client talks will miss the key detail that the client's scalp is sensitive. Listening actively also means asking good questions: open questions like what look are you going for invite the customer to explain, while closed questions like do you prefer morning or afternoon pin down specifics. After listening, paraphrase it back, such as so you want a gentle treatment for sensitive hair. That single sentence catches misunderstandings before they become wrong services. Customers relax when they feel heard, and you avoid redoing work for free.",
+        "cards": [
+          {
+            "text": "Active listening means giving your full attention, letting the customer finish and proving you heard them before you respond.",
+            "icon": "people"
+          },
+          {
+            "text": "A salon receptionist who types while a client talks will miss the key detail that the client's scalp is sensitive.",
+            "icon": "person"
+          },
+          {
+            "text": "After listening, paraphrase it back, such as so you want a gentle treatment for sensitive hair.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Customers relax when they feel heard, and you avoid redoing work for free.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Use attention and paraphrasing to show you heard",
@@ -666,7 +716,7 @@
             },
             {
               "id": "cs-l03-active-listening-questions-q4-a3",
-              "text": "Ask a focused question like when did it stop charging, then paraphrase their answer back"
+              "text": "Ask when it stopped charging, then paraphrase their answer back"
             }
           ],
           "correctAnswerId": "cs-l03-active-listening-questions-q4-a3",
@@ -728,7 +778,7 @@
           "answers": [
             {
               "id": "cs-l03-active-listening-questions-q5-a0",
-              "text": "Ask what they were expecting, paraphrase their answer and offer to remake the drink to match"
+              "text": "Ask what they expected, paraphrase, offer to remake the drink"
             },
             {
               "id": "cs-l03-active-listening-questions-q5-a1",
@@ -766,7 +816,7 @@
             },
             {
               "id": "cs-l03-active-listening-questions-i1-a1",
-              "text": "Paraphrase first and ask an open question: \"So the fit or color is not what you expected — how were you hoping it would look?\""
+              "text": "Paraphrase, then ask: how were you hoping it would look or fit?"
             },
             {
               "id": "cs-l03-active-listening-questions-i1-a2",
@@ -788,7 +838,25 @@
       "title": "Communicating Professionally",
       "subtitle": "Clear, polite, honest in every channel.",
       "intro": {
-        "body": "Professional communication is clear, polite and honest, whatever channel you use. Face to face, your tone and posture speak with your words. In chat, your writing is your tone: greet the customer, use simple complete sentences and answer in one organized message instead of ten fragments. Compare a blunt reply like sorry, those are the rules with a fuller one: I apologize, but our return window is seven days from delivery, and here is what I can do instead. Both mention the rule, yet only the second keeps the customer on your side. Never vent frustration into a message you would not say aloud, and never over-promise. Professional language costs nothing and protects every relationship you build."
+        "body": "Professional communication is clear, polite and honest, whatever channel you use. Face to face, your tone and posture speak with your words. In chat, your writing is your tone: greet the customer, use simple complete sentences and answer in one organized message instead of ten fragments. Compare a blunt reply like sorry, those are the rules with a fuller one: I apologize, but our return window is seven days from delivery, and here is what I can do instead. Both mention the rule, yet only the second keeps the customer on your side. Never vent frustration into a message you would not say aloud, and never over-promise. Professional language costs nothing and protects every relationship you build.",
+        "cards": [
+          {
+            "text": "Professional communication is clear, polite and honest, whatever channel you use.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Face to face, your tone and posture speak with your words.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "In chat, your writing is your tone: greet the customer, use simple complete sentences and answer in one organized message instead of ten fragments.",
+            "icon": "people"
+          },
+          {
+            "text": "Professional language costs nothing and protects every relationship you build.",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Adapt tone and structure to each communication channel",
@@ -850,7 +918,7 @@
             },
             {
               "id": "cs-l04-communicating-professionally-q2-a2",
-              "text": "Hi, thank you for reaching out. Your parcel left our hub yesterday, and here is the tracking link. I will check again today and update you."
+              "text": "Hi! Thanks for reaching out. Your parcel left our hub yesterday."
             },
             {
               "id": "cs-l04-communicating-professionally-q2-a3",
@@ -917,7 +985,7 @@
             },
             {
               "id": "cs-l04-communicating-professionally-q4-a1",
-              "text": "I am sorry, but used items are outside our refund policy. What I can offer is a discount on your next purchase."
+              "text": "Sorry, used items are outside our refund policy."
             },
             {
               "id": "cs-l04-communicating-professionally-q4-a2",
@@ -981,7 +1049,7 @@
           "learningObjective": "Reply professionally beyond your authority.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "A customer messages your salon page late at night asking for an appointment tomorrow. You are not the owner, and tomorrow's schedule is already full. What is the best professional reply?",
+          "prompt": "A customer messages your salon page at midnight for a slot tomorrow. You are not the owner and tomorrow is full. What is the best professional reply?",
           "explanation": "The professional reply is honest about the limitation, still helpful with options and clear about the next step. Ignoring or over-promising both damage trust.",
           "xp": 15,
           "answers": [
@@ -995,7 +1063,7 @@
             },
             {
               "id": "cs-l04-communicating-professionally-q5-a2",
-              "text": "Apologize that tomorrow is fully booked, offer the next visible open slots and promise to confirm with the owner first thing in the morning"
+              "text": "Apologize for the full day, offer open slots, confirm with the owner"
             },
             {
               "id": "cs-l04-communicating-professionally-q5-a3",
@@ -1012,7 +1080,21 @@
       "title": "Explaining Products and Services Honestly",
       "subtitle": "Describe truthfully; recommend what fits.",
       "intro": {
-        "body": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need. If a phone repair shop can install a cheaper refurbished screen or a pricier original one, honesty means explaining the trade-off clearly instead of quietly pushing whichever earns more. It also means admitting limits: a sari-sari owner who says an item expires next month, or a repairman who warns that a water-damaged phone may fail again, loses one quick sale but gains years of trust. Exaggerated promises create refunds, bad reviews and shame at the next encounter. Customers forgive an honest limitation far faster than they forgive a pleasant lie that costs them money."
+        "body": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need. If a phone repair shop can install a cheaper refurbished screen or a pricier original one, honesty means explaining the trade-off clearly instead of quietly pushing whichever earns more. It also means admitting limits: a sari-sari owner who says an item expires next month, or a repairman who warns that a water-damaged phone may fail again, loses one quick sale but gains years of trust. Exaggerated promises create refunds, bad reviews and shame at the next encounter. Customers forgive an honest limitation far faster than they forgive a pleasant lie that costs them money.",
+        "cards": [
+          {
+            "text": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need.",
+            "icon": "people"
+          },
+          {
+            "text": "Exaggerated promises create refunds, bad reviews and shame at the next encounter.",
+            "icon": "eye"
+          },
+          {
+            "text": "Customers forgive an honest limitation far faster than they forgive a pleasant lie that costs them money.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Present strengths and limits of products truthfully",
@@ -1078,7 +1160,7 @@
             },
             {
               "id": "cs-l05-explaining-products-honestly-q2-a3",
-              "text": "Explain the trade-off between price and durability, then let the customer choose with full information"
+              "text": "Explain the price-versus-durability trade-off, then let them choose"
             }
           ],
           "correctAnswerId": "cs-l05-explaining-products-honestly-q2-a3"
@@ -1098,7 +1180,7 @@
           "answers": [
             {
               "id": "cs-l05-explaining-products-honestly-q3-a0",
-              "text": "Customers usually reward honest limits with trust and repeat business, while overselling leads to refunds and bad reviews"
+              "text": "Honest limits earn trust and repeat business; overselling earns refunds"
             },
             {
               "id": "cs-l05-explaining-products-honestly-q3-a1",
@@ -1223,7 +1305,7 @@
             },
             {
               "id": "cs-l05-explaining-products-honestly-q5-a3",
-              "text": "Explain that the repair works tomorrow but carries a real risk of another failure, and let the customer decide with that truth"
+              "text": "Say the repair may fail again, then let the customer decide with that truth"
             }
           ],
           "correctAnswerId": "cs-l05-explaining-products-honestly-q5-a3"
@@ -1236,7 +1318,21 @@
       "title": "Handling Complaints and Difficult Conversations",
       "subtitle": "Stay calm, acknowledge, then act.",
       "intro": {
-        "body": "An angry complaint is hard to hear, but it follows a reliable path: listen fully, acknowledge the feeling, apologize for the experience and move quickly to fixing the problem. When a cafe customer slams the wrong order on the counter, acknowledging that the customer feels ignored is not the same as agreeing with every claim; it simply shows you take them seriously. Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution. Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away. Taken personally, every complaint becomes a fight; taken professionally, it becomes a chance to prove your service."
+        "body": "An angry complaint is hard to hear, but it follows a reliable path: listen fully, acknowledge the feeling, apologize for the experience and move quickly to fixing the problem. When a cafe customer slams the wrong order on the counter, acknowledging that the customer feels ignored is not the same as agreeing with every claim; it simply shows you take them seriously. Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution. Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away. Taken personally, every complaint becomes a fight; taken professionally, it becomes a chance to prove your service.",
+        "cards": [
+          {
+            "text": "Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution.",
+            "icon": "people"
+          },
+          {
+            "text": "Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Taken personally, every complaint becomes a fight; taken professionally, it becomes a chance to prove your service.",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Respond to complaints with listening and acknowledgment first",
@@ -1290,7 +1386,7 @@
           "answers": [
             {
               "id": "cs-l06-handling-complaints-q2-a0",
-              "text": "Apologize for the delay, acknowledge the frustration and ask for the order details so you can check it"
+              "text": "Apologize, acknowledge the frustration, ask for the order details"
             },
             {
               "id": "cs-l06-handling-complaints-q2-a1",
@@ -1369,7 +1465,7 @@
             },
             {
               "id": "cs-l06-handling-complaints-q4-a2",
-              "text": "Acknowledgment shows you take them seriously, which calms the conversation, while the facts are checked separately"
+              "text": "Acknowledgment calms the talk while the facts are checked separately"
             },
             {
               "id": "cs-l06-handling-complaints-q4-a3",
@@ -1429,13 +1525,13 @@
           "learningObjective": "Resolve complaint threats with concrete action.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "An online buyer threatens to flood your shop with angry reviews because the parcel arrived damaged. You have confirmed the courier mishandled it. What is the strongest professional move?",
+          "prompt": "A buyer threatens angry reviews over a parcel the courier damaged - already confirmed. What is the strongest professional move?",
           "explanation": "Owning the experience, fixing it quickly and fixing the cause answers both the customer and the risk. Retaliation or blame-shifting turns one bad parcel into a public feud.",
           "xp": 15,
           "answers": [
             {
               "id": "cs-l06-handling-complaints-q5-a0",
-              "text": "Apologize sincerely, offer a replacement or refund under your policy, act fast, then review the packaging setup with the courier"
+              "text": "Apologize, replace or refund per policy, act fast, review packaging"
             },
             {
               "id": "cs-l06-handling-complaints-q5-a1",
@@ -1497,7 +1593,25 @@
       "title": "Resolving Customer Problems Fairly",
       "subtitle": "Fix it fairly for both sides.",
       "intro": {
-        "body": "Fair resolution means investigating before deciding and giving the customer real options within your policy. When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears. Jumping straight to no refunds because the ticket says fixed is not resolution, and neither is promising anything the shop cannot deliver. A fair fix states what you can do, such as a free recheck, a repair redo or a partial refund, then lets the customer choose among real options. Fairness protects both sides: the customer gets a working phone or honest limits, and the shop keeps its reputation and its rules."
+        "body": "Fair resolution means investigating before deciding and giving the customer real options within your policy. When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears. Jumping straight to no refunds because the ticket says fixed is not resolution, and neither is promising anything the shop cannot deliver. A fair fix states what you can do, such as a free recheck, a repair redo or a partial refund, then lets the customer choose among real options. Fairness protects both sides: the customer gets a working phone or honest limits, and the shop keeps its reputation and its rules.",
+        "cards": [
+          {
+            "text": "Fair resolution means investigating before deciding and giving the customer real options within your policy.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears.",
+            "icon": "people"
+          },
+          {
+            "text": "Jumping straight to no refunds because the ticket says fixed is not resolution, and neither is promising anything the shop cannot deliver.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Fairness protects both sides: the customer gets a working phone or honest limits, and the shop keeps its reputation and its rules.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Investigate facts before deciding on a resolution",
@@ -1555,7 +1669,7 @@
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q2-a1",
-              "text": "Ask how the hair has been washed and check which products were used, then review the service record"
+              "text": "Ask how the hair was washed, check products, then review the record"
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q2-a2",
@@ -1577,7 +1691,7 @@
           "learningObjective": "Resolve fairly within posted policy.",
           "type": "scenario_choice",
           "difficulty": 1,
-          "prompt": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair…",
+          "prompt": "A repair shop posts: no full refunds after seven days. A customer returns on day nine, unit still glitching. What is fair?",
           "explanation": "Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
           "xp": 10,
           "answers": [
@@ -1591,7 +1705,7 @@
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q3-a2",
-              "text": "Offer what is possible, such as a free recheck or a discounted repair redo, and explain the policy politely"
+              "text": "Offer what is possible, like a free recheck, and explain the policy"
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q3-a3",
@@ -1690,7 +1804,7 @@
           "learningObjective": "Choose practical fair remedies.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Your online shop shipped the wrong item size. The buyer lives far away, and shipping it back would cost nearly as much as the item itself. Which resolution is fairest and most practical?",
+          "prompt": "Your shop shipped the wrong size; return shipping costs nearly the item price. Which resolution is fairest and most practical?",
           "explanation": "Offering options that fit the situation solves the problem without forcing an expensive return on the buyer. Fairness means weighing the cost to both sides.",
           "xp": 12,
           "answers": [
@@ -1704,7 +1818,7 @@
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q5-a2",
-              "text": "Let the buyer keep the wrong item at a discount, or ship the correct size free, whichever they prefer"
+              "text": "Discount to keep it, or ship the right size free - their pick"
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q5-a3",
@@ -1721,7 +1835,25 @@
       "title": "Following Up and Building Customer Loyalty",
       "subtitle": "The sale ends; the relationship continues.",
       "intro": {
-        "body": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it. Following up is the simplest loyalty habit: a repair shop that texts the next day to ask if the phone is working well catches problems early and shows care. Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken. Loyalty also grows from honest updates when things go wrong, because customers forgive delays they hear about first. None of these habits require big spending, only attention and consistency. A customer who feels remembered does not shop around, and one loyal customer quietly brings the next one."
+        "body": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it. Following up is the simplest loyalty habit: a repair shop that texts the next day to ask if the phone is working well catches problems early and shows care. Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken. Loyalty also grows from honest updates when things go wrong, because customers forgive delays they hear about first. None of these habits require big spending, only attention and consistency. A customer who feels remembered does not shop around, and one loyal customer quietly brings the next one.",
+        "cards": [
+          {
+            "text": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it.",
+            "icon": "people"
+          },
+          {
+            "text": "Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken.",
+            "icon": "list"
+          },
+          {
+            "text": "Loyalty also grows from honest updates when things go wrong, because customers forgive delays they hear about first.",
+            "icon": "people"
+          },
+          {
+            "text": "A customer who feels remembered does not shop around, and one loyal customer quietly brings the next one.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Use simple follow-ups to show care after the sale",
@@ -1743,7 +1875,7 @@
           "answers": [
             {
               "id": "cs-l08-followup-and-loyalty-q1-a0",
-              "text": "A message or check-in after the sale to see how the product or service worked out"
+              "text": "A check-in after the sale to see how it all worked out"
             },
             {
               "id": "cs-l08-followup-and-loyalty-q1-a1",
@@ -1854,7 +1986,7 @@
             },
             {
               "id": "cs-l08-followup-and-loyalty-q4-a2",
-              "text": "Send a short message today asking if the phone is charging well and offering help if anything seems off"
+              "text": "Message today: is the phone charging well? Offer help if anything seems off"
             },
             {
               "id": "cs-l08-followup-and-loyalty-q4-a3",
@@ -1932,7 +2064,7 @@
             },
             {
               "id": "cs-l08-followup-and-loyalty-q5-a3",
-              "text": "Message the buyer before they notice, apologize, give the new honest date and offer a small goodwill gesture"
+              "text": "Message before they notice, apologize, give the honest date, add a small gesture"
             }
           ],
           "correctAnswerId": "cs-l08-followup-and-loyalty-q5-a3"
