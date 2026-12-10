@@ -21,6 +21,8 @@ import {
   DAILY_ACTION_CAPS,
   DECAY_PER_HOUR,
   DEFAULT_NEEDS,
+  FEED_ENERGY_THRESHOLD,
+  FEED_HAPPINESS_THRESHOLD,
   FEED_HUNGER_THRESHOLD,
   FOODS,
   GP_DAILY_CAP,
@@ -45,6 +47,7 @@ import {
   STAGE_THRESHOLDS,
   STREAK_MILESTONE_REWARDS,
 } from './careConstants';
+import type { FoodDef } from './careConstants';
 import type {
   CareData,
   CareNeeds,
@@ -345,10 +348,31 @@ export function computeMood(needs: CareNeeds, sleeping: boolean): MoodResult {
 // ---------------------------------------------------------------------------
 
 /**
- * Resolves a feed WITHOUT mutating state: thresholds, the per-day feed cap
- * (GP eligibility is applied in applyFeed), the balance check and the cost.
- * The store spends the cost through the market store's atomic spend and only
- * then applies the feed.
+ * The need a food's CATEGORY gates on (the spec's thresholds: meals and the
+ * premium food need Hunger below the threshold, snacks need Happiness below
+ * theirs, drinks need Energy below theirs). Bonus effects ride along but do
+ * NOT open the gate — a macaron's +5 hunger cannot make it "needed" while
+ * the companion is happy.
+ */
+function gatingNeedOk(food: FoodDef, needs: CareNeeds): boolean {
+  switch (food.category) {
+    case 'snack':
+      return needs.happiness < FEED_HAPPINESS_THRESHOLD;
+    case 'drink':
+      return needs.energy < FEED_ENERGY_THRESHOLD;
+    case 'meal':
+    case 'premium':
+    default:
+      return needs.hunger < FEED_HUNGER_THRESHOLD;
+  }
+}
+
+/**
+ * Resolves a feed WITHOUT mutating state: the category's gating threshold,
+ * the per-day feed cap (GP eligibility is applied in applyFeed), the
+ * balance check and the cost. The store spends the cost through the market
+ * store's atomic spend and only then applies the feed — the balance can
+ * never go negative and a "not needed" feed costs nothing.
  */
 export function resolveFeed(
   data: CareData,
@@ -357,20 +381,21 @@ export function resolveFeed(
   balance: number,
 ): FeedResult {
   const food = FOODS[foodId];
-  const base: FeedResult = { effective: false, cost: food.cost, hunger: food.hunger, gpGranted: 0 };
+  const base: FeedResult = { effective: false, cost: food.cost, effects: { ...food.effects }, gpGranted: 0 };
   if (!equippedId) return { ...base, reason: 'no_equipped' };
   const care = data.companions[equippedId];
   if (care && care.sleeping) return { ...base, reason: 'sleeping' };
-  const hungerNow = care ? care.needs.hunger : DEFAULT_NEEDS.hunger;
-  if (hungerNow >= FEED_HUNGER_THRESHOLD) return { ...base, reason: 'not_hungry' };
+  const needs = care ? care.needs : DEFAULT_NEEDS;
+  if (!gatingNeedOk(food, needs)) return { ...base, reason: 'not_needed' };
   if (food.cost > 0 && balance < food.cost) return { ...base, reason: 'insufficient_inkbits' };
   return { ...base, effective: true };
 }
 
 /**
  * Applies an ALREADY-VALIDATED effective feed (the caller must have spent the
- * cost first). Hunger rises; the first DAILY_ACTION_CAPS.feeds feeds of the
- * day grant GP; the first effective feed ticks the routine's Feed task.
+ * cost first). Every need the food targets rises (clamped at 100); the first
+ * DAILY_ACTION_CAPS.feeds feeds of the day grant GP; the first effective feed
+ * ticks the routine's Feed task.
  */
 export function applyFeed(data: CareData, equippedId: string, foodId: FeedId, now: number): CareData {
   const today = localDateKey(now);
@@ -381,7 +406,11 @@ export function applyFeed(data: CareData, equippedId: string, foodId: FeedId, no
   const eligible = feeds <= DAILY_ACTION_CAPS.feeds;
   const granted = eligible ? grantGp(care, food.gp) : 0;
   void granted;
-  care.needs = { ...care.needs, hunger: round1(clampNeed(care.needs.hunger + food.hunger)) };
+  care.needs = {
+    hunger: food.effects.hunger !== undefined ? round1(clampNeed(care.needs.hunger + food.effects.hunger)) : care.needs.hunger,
+    happiness: food.effects.happiness !== undefined ? round1(clampNeed(care.needs.happiness + food.effects.happiness)) : care.needs.happiness,
+    energy: food.effects.energy !== undefined ? round1(clampNeed(care.needs.energy + food.effects.energy)) : care.needs.energy,
+  };
   care.today = { ...care.today, feeds };
   markCareDay(care, today);
   const routine = { ...data.routine, done: { ...data.routine.done, feed: true } };

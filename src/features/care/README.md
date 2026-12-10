@@ -88,7 +88,7 @@ needs ≥ 75 read `happy` → else `idle`. Drives expressions and thought bubble
 
 | Action | Gate | Effect | GP |
 | --- | --- | --- | --- |
-| Feed | hunger < 90, awake | +hunger per food; cost paid atomically (full → `not_hungry`, no cost; short on Inkbits → `insufficient_inkbits`, rice ball always free) | first 3 feeds/day: rice 4, dumpling 7, fruit 10 |
+| Feed | category-gated (meals: hunger < 90; snacks: happiness < 90; drinks: energy < 90), awake | per-food effects (see economy/README.md "Food"); cost paid atomically, only for effective feeds ("not needed" costs nothing; short on Inkbits → `insufficient_inkbits`); NO free food | first 3 feeds/day: rice 3, dumpling 4, curry 6, pizza 8, snacks 2-5, drinks 2-3, fruit 10 |
 | Play session | energy ≥ 15, happiness < 90, awake | +22 happiness, −10 energy, −8 hunger | first 3 sessions/day: 6 |
 | Sleep (toggle) | always; nap counts after ≥ 20 s | energy rises in real time (10/min, 0→100 in 10 min); AUTO-wakes at 100 | first 2 counted naps/day: 5 |
 | Pet (touch) | awake, ≤ 6/min | +2 happiness per pet | **0** (never) |

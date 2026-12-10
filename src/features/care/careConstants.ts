@@ -57,16 +57,29 @@ export const NEED_HAPPY_THRESHOLD = 75;
 
 // --- Feeding ------------------------------------------------------------------
 
-/** A feed is only effective (and only costs) when Hunger is below this. */
+/** A hunger-restoring feed is only effective when Hunger is below this. */
 export const FEED_HUNGER_THRESHOLD = 90;
+/** A happiness-restoring feed is only effective when Happiness is below this. */
+export const FEED_HAPPINESS_THRESHOLD = 90;
+/** An energy-restoring feed is only effective when Energy is below this. */
+export const FEED_ENERGY_THRESHOLD = 90;
+
+export type FoodCategory = 'meal' | 'snack' | 'drink' | 'premium';
+
+export interface FoodEffects {
+  hunger?: number;
+  happiness?: number;
+  energy?: number;
+}
 
 export interface FoodDef {
   id: FeedId;
   name: string;
-  /** Inkbits per use. 0 = free and always available. */
+  category: FoodCategory;
+  /** Inkbits per use. EVERY food costs Inkbits (no free food). */
   cost: number;
-  /** Hunger restored per effective feed. */
-  hunger: number;
+  /** Needs restored per effective feed (clamped at the bar tops). */
+  effects: FoodEffects;
   /** Growth Points per effective feed (subject to the daily feed cap). */
   gp: number;
   /** One-line tray description. */
@@ -75,37 +88,120 @@ export interface FoodDef {
 
 /**
  * Foods. Pay-per-use through the market store's atomic spend; no inventory.
- * Prices vs. economy: a casual player earns ~55-70 Ink/day, so Dumpling (20)
- * is an everyday treat and Spirit fruit (60) is the premium growth food.
+ * Every id maps 1:1 to existing art in assets/foods (FoodTray.FOOD_SPRITE).
+ * Economy anchors (see features/market/economy/README.md, "Food"):
+ *  - a casual player earns ~55-70 Ink/day (a regular one ~90-100);
+ *  - the cheapest food (Rice ball, 6) is always affordable after ONE lesson
+ *    (~16-22 Ink) and after the daily routine reward (20);
+ *  - a cheap feeding day (3 rice balls = 18) is ~26-30% of a casual day's
+ *    earnings; the premium path is a deliberate splurge.
  */
 export const FOODS: Record<FeedId, FoodDef> = {
   'rice-ball': {
     id: 'rice-ball',
     name: 'Rice ball',
-    cost: 0,
-    hunger: 25,
-    gp: 4,
-    blurb: 'Free, always available',
+    category: 'meal',
+    cost: 6,
+    effects: { hunger: 18 },
+    gp: 3,
+    blurb: 'A humble, honest bite',
   },
   dumpling: {
     id: 'dumpling',
     name: 'Dumpling',
-    cost: 20,
-    hunger: 40,
-    gp: 7,
+    category: 'meal',
+    cost: 10,
+    effects: { hunger: 26 },
+    gp: 4,
     blurb: 'A tasty everyday treat',
+  },
+  'curry-rice': {
+    id: 'curry-rice',
+    name: 'Curry rice',
+    category: 'meal',
+    cost: 18,
+    effects: { hunger: 38 },
+    gp: 6,
+    blurb: 'A proper warm meal',
+  },
+  'pizza-party': {
+    id: 'pizza-party',
+    name: 'Pizza party',
+    category: 'meal',
+    cost: 30,
+    effects: { hunger: 55 },
+    gp: 8,
+    blurb: 'The whole pie, just for them',
+  },
+  macarons: {
+    id: 'macarons',
+    name: 'Macarons',
+    category: 'snack',
+    cost: 8,
+    effects: { happiness: 15, hunger: 5 },
+    gp: 2,
+    blurb: 'Sweet little pick-me-up',
+  },
+  waffle: {
+    id: 'waffle',
+    name: 'Waffle',
+    category: 'snack',
+    cost: 14,
+    effects: { happiness: 22, hunger: 7 },
+    gp: 3,
+    blurb: 'Golden, crunchy comfort',
+  },
+  'cinnamon-roll': {
+    id: 'cinnamon-roll',
+    name: 'Cinnamon roll',
+    category: 'snack',
+    cost: 20,
+    effects: { happiness: 30, hunger: 10 },
+    gp: 5,
+    blurb: 'Warm, sticky happiness',
+  },
+  'hot-cocoa': {
+    id: 'hot-cocoa',
+    name: 'Hot cocoa',
+    category: 'drink',
+    cost: 10,
+    effects: { energy: 15 },
+    gp: 2,
+    blurb: 'A cozy warm sip',
+  },
+  lemonade: {
+    id: 'lemonade',
+    name: 'Lemonade',
+    category: 'drink',
+    cost: 14,
+    effects: { energy: 22 },
+    gp: 3,
+    blurb: 'Fresh, zingy refreshment',
   },
   'spirit-fruit': {
     id: 'spirit-fruit',
     name: 'Spirit fruit',
-    cost: 60,
-    hunger: 70,
+    category: 'premium',
+    cost: 45,
+    effects: { hunger: 60, happiness: 15 },
     gp: 10,
     blurb: 'The finest growth food',
   },
 };
 
-export const FOOD_ORDER: FeedId[] = ['rice-ball', 'dumpling', 'spirit-fruit'];
+/** Tray display order: meals, snacks, drinks, premium. */
+export const FOOD_ORDER: FeedId[] = [
+  'rice-ball',
+  'dumpling',
+  'curry-rice',
+  'pizza-party',
+  'macarons',
+  'waffle',
+  'cinnamon-roll',
+  'hot-cocoa',
+  'lemonade',
+  'spirit-fruit',
+];
 
 // --- Playing / petting ---------------------------------------------------------
 

@@ -195,41 +195,73 @@ export function runCareEngineTests(): string[] {
     eq(careOf(none.data, 'kodumi').needs, { hunger: 80, happiness: 80, energy: 80 }, 'no equip -> nobody decays');
   }
 
-  // --- Feed when full / balance ----------------------------------------------------
+  // --- Feed when full / balance / no free food --------------------------------------
   {
     const data: CareData = {
       ...defaultCareData(NOON),
       companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 95, happiness: 85, energy: 85 } }) },
     };
     const fullResult = resolveFeed(data, 'kodumi', 'rice-ball', 500);
-    ok(!fullResult.effective && fullResult.reason === 'not_hungry', 'feed when full returns not_hungry');
-    eq(fullResult.cost, 0, 'not-hungry feed has no cost');
+    ok(!fullResult.effective && fullResult.reason === 'not_needed', 'meal when full returns not_needed');
+    eq(fullResult.cost, FOODS['rice-ball'].cost, 'not-needed feed reports its price but costs nothing');
 
     const hungry = resolveFeed(defaultCareData(NOON), 'kodumi', 'dumpling', 25);
-    ok(hungry.effective && hungry.cost === 20, 'hungry feed is effective with cost');
-    const broke = resolveFeed(defaultCareData(NOON), 'kodumi', 'dumpling', 10);
+    ok(hungry.effective && hungry.cost === 10, 'hungry feed is effective with its price');
+    const broke = resolveFeed(defaultCareData(NOON), 'kodumi', 'dumpling', 9);
     ok(!broke.effective && broke.reason === 'insufficient_inkbits', 'insufficient Inkbits blocks paid food');
-    const free = resolveFeed(defaultCareData(NOON), 'kodumi', 'rice-ball', 0);
-    ok(free.effective, 'rice ball is always affordable');
+    // NO FREE FOOD: even the rice ball costs 6 and is blocked at 0 balance.
+    const brokeCheapest = resolveFeed(defaultCareData(NOON), 'kodumi', 'rice-ball', 5);
+    ok(!brokeCheapest.effective && brokeCheapest.reason === 'insufficient_inkbits', 'no free food: rice ball blocked when broke');
+    const affordableCheapest = resolveFeed(defaultCareData(NOON), 'kodumi', 'rice-ball', 6);
+    ok(affordableCheapest.effective, 'rice ball affordable at exactly its price');
     const asleep: CareData = {
       ...defaultCareData(NOON),
       companions: { kodumi: fixtureCare(NOON, { sleeping: true }) },
     };
     ok(resolveFeed(asleep, 'kodumi', 'rice-ball', 100).reason === 'sleeping', 'feeding blocked while asleep');
+
+    // Category thresholds: a snack is not-needed while Happiness is high,
+    // effective when Happiness dips; a drink targets Energy the same way.
+    const happyFull: CareData = {
+      ...defaultCareData(NOON),
+      companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 60, happiness: 95, energy: 85 } }) },
+    };
+    ok(resolveFeed(happyFull, 'kodumi', 'macarons', 100).reason === 'not_needed', 'snack not needed while happy');
+    const meh: CareData = {
+      ...defaultCareData(NOON),
+      companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 60, happiness: 70, energy: 95 } }) },
+    };
+    ok(resolveFeed(meh, 'kodumi', 'macarons', 100).effective, 'snack effective when Happiness below threshold');
+    const rested: CareData = {
+      ...defaultCareData(NOON),
+      companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 60, happiness: 85, energy: 95 } }) },
+    };
+    ok(resolveFeed(rested, 'kodumi', 'hot-cocoa', 100).reason === 'not_needed', 'drink not needed while rested');
   }
   {
-    // Feed applies hunger + GP and ticks the routine Feed task (no clamp noise:
-    // start hunger at 60 so +25 stays inside the bar).
+    // Feed applies ALL targeted effects + GP and ticks the routine Feed task
+    // (start hunger at 60 so +18 stays inside the bar).
     const data: CareData = {
       ...defaultCareData(NOON),
       companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 60, happiness: 85, energy: 85 } }) },
     };
     const next = applyFeed(data, 'kodumi', 'rice-ball', NOON);
-    approx(careOf(next, 'kodumi').needs.hunger, 60 + FOODS['rice-ball'].hunger, 'feed restores hunger');
+    approx(careOf(next, 'kodumi').needs.hunger, 60 + (FOODS['rice-ball'].effects.hunger ?? 0), 'feed restores hunger');
+    eq(careOf(next, 'kodumi').needs.happiness, 85, 'meal does not touch happiness');
     eq(careOf(next, 'kodumi').growthPoints, FOODS['rice-ball'].gp, 'feed grants GP');
     eq(careOf(next, 'kodumi').today.feeds, 1, 'feed counter incremented');
     ok(next.routine.done.feed, 'routine Feed task ticks');
     eq(careOf(next, 'kodumi').careDays, 1, 'first care action starts a care day');
+    // Snack applies happiness (+ a little hunger) and drink applies energy.
+    const snackData: CareData = {
+      ...defaultCareData(NOON),
+      companions: { kodumi: fixtureCare(NOON, { needs: { hunger: 60, happiness: 60, energy: 50 } }) },
+    };
+    const snacked = applyFeed(snackData, 'kodumi', 'macarons', NOON + 1);
+    approx(careOf(snacked, 'kodumi').needs.happiness, 60 + (FOODS['macarons'].effects.happiness ?? 0), 'snack restores happiness');
+    approx(careOf(snacked, 'kodumi').needs.hunger, 60 + (FOODS['macarons'].effects.hunger ?? 0), 'snack tops a little hunger');
+    const drunk = applyFeed(snackData, 'kodumi', 'lemonade', NOON + 1);
+    approx(careOf(drunk, 'kodumi').needs.energy, 50 + (FOODS['lemonade'].effects.energy ?? 0), 'drink restores energy');
     // Overflow clamps at the bar top.
     const next2 = applyFeed(next, 'kodumi', 'spirit-fruit', NOON + 1);
     eq(careOf(next2, 'kodumi').needs.hunger, 100, 'hunger clamps at 100');

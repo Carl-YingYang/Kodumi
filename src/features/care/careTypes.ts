@@ -79,15 +79,30 @@ export interface CareData {
 // Action results (pure engine outcomes, consumed by the store and the UI)
 // ---------------------------------------------------------------------------
 
-export type FeedId = 'rice-ball' | 'dumpling' | 'spirit-fruit';
+/**
+ * Feedable foods. Every food costs Inkbits (no free food); the ids map 1:1
+ * to the art files in assets/foods (see FoodTray's FOOD_SPRITE manifest).
+ * Extending this union requires art + a FOODS entry + a sprite mapping.
+ */
+export type FeedId =
+  | 'rice-ball'
+  | 'dumpling'
+  | 'curry-rice'
+  | 'pizza-party'
+  | 'macarons'
+  | 'waffle'
+  | 'cinnamon-roll'
+  | 'hot-cocoa'
+  | 'lemonade'
+  | 'spirit-fruit';
 
 export interface FeedResult {
   effective: boolean;
-  reason?: 'not_hungry' | 'sleeping' | 'no_equipped' | 'insufficient_inkbits';
-  /** Inkbits this feed costs (0 for the free rice ball). */
+  reason?: 'not_needed' | 'sleeping' | 'no_equipped' | 'insufficient_inkbits';
+  /** Inkbits this feed costs (every food costs something; never negative). */
   cost: number;
-  /** Hunger the food would restore (informational for the tray). */
-  hunger: number;
+  /** Needs the food targets (informational for the tray + feedback). */
+  effects: { hunger?: number; happiness?: number; energy?: number };
   /** Growth Points actually granted (after daily caps). */
   gpGranted: number;
 }

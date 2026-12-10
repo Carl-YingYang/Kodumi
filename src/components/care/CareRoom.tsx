@@ -235,7 +235,9 @@ export function CareRoom() {
         playSfx('correct');
         setTrayOpen(false);
         startEating();
-      } else if (result.reason === 'not_hungry') {
+      } else if (result.reason === 'not_needed') {
+        // A feed whose needs are all above their thresholds: crossed bubble,
+        // nothing spent, nothing restored (the friendly "not needed" case).
         setTrayOpen(false);
         showBubble('hunger', true, 2600);
         playSfx('wrong');
@@ -685,6 +687,7 @@ export function CareRoom() {
       <FoodTray
         visible={trayOpen}
         balance={market.balance}
+        needs={needs}
         onClose={() => setTrayOpen(false)}
         onFeed={feedNow}
         busy={feeding}

@@ -196,7 +196,7 @@ export function CareProvider({ children }: { children: React.ReactNode }) {
           }
           commit(applyFeed(current, equipped as string, foodId, now));
           return outcome;
-        }) ?? { effective: false, cost: 0, hunger: 0, gpGranted: 0 }
+        }) ?? { effective: false, cost: 0, effects: {}, gpGranted: 0 }
       );
     },
     [commit, withGuard],

@@ -280,11 +280,60 @@ The care room spends and earns Inkbits through the market store's atomic
 routine pays 20/day (~30% of casual income) but ONLY when all three care tasks
 are done, so it rewards returning without dominating lesson income. The food
 sink counterbalances it: buying only Spirit fruit at the 3-feed cap costs
-180/day against the 20 routine refund (net -160/day, a deliberate voluntary
-sink); the free rice ball keeps the whole loop playable at zero cost. Streak
-milestones (30/100/200/500 every 3/7/14/30 days) average ~28/day across a
-perfect month - under half a casual day's lesson income, paid only on actual
-milestone days. Growth pacing: 70 GP/day cap with stage gates of 120/500/1500
-GP AND 3/10/30 care days means full evolution takes ~6 weeks of daily care -
-the loop is a retention hook, not an Inkbits faucet: max routine income is
-20 + milestone amortization (< 50/day), always below the food sink ceiling.
+135/day against the 20 routine refund (net -115/day, a deliberate voluntary
+sink). Streak milestones (30/100/200/500 every 3/7/14/30 days) average ~28/day
+across a perfect month - under half a casual day's lesson income, paid only on
+actual milestone days. Growth pacing: 70 GP/day cap with stage gates of
+120/500/1500 GP AND 3/10/30 care days means full evolution takes ~6 weeks of
+daily care - the loop is a retention hook, not an Inkbits faucet: max routine
+income is 20 + milestone amortization (< 50/day), always below the food sink
+ceiling.
+
+## Food (companion feeding — care/companion constants only)
+
+Implemented in `features/care/careConstants.ts` (FOODS) + the care engine's
+category-gated `resolveFeed`; the tray lives in `components/care/FoodTray.tsx`.
+**No free food**: every food costs Inkbits, spent ATOMICALLY through the
+market store's `spend` only for an EFFECTIVE feed (a feed whose gating need is
+already satisfied costs nothing and shows the crossed "not needed" bubble;
+short funds block the feed; the balance can never go negative). All ids map
+1:1 to existing art in `assets/foods`.
+
+| Category | Food | Price | Effects | GP |
+| --- | --- | --- | --- | --- |
+| Meal | Rice ball | 6 | +18 Hunger | 3 |
+| Meal | Dumpling | 10 | +26 Hunger | 4 |
+| Meal | Curry rice | 18 | +38 Hunger | 6 |
+| Meal | Pizza party | 30 | +55 Hunger | 8 |
+| Snack | Macarons | 8 | +15 Happiness, +5 Hunger | 2 |
+| Snack | Waffle | 14 | +22 Happiness, +7 Hunger | 3 |
+| Snack | Cinnamon roll | 20 | +30 Happiness, +10 Hunger | 5 |
+| Drink | Hot cocoa | 10 | +15 Energy | 2 |
+| Drink | Lemonade | 14 | +22 Energy | 3 |
+| Premium | Spirit fruit | 45 | +60 Hunger, +15 Happiness | 10 |
+
+**Gating (one rule, one place):** meals + premium gate on `hunger < 90`,
+snacks on `happiness < 90`, drinks on `energy < 90` (the `FEED_*_THRESHOLD`
+constants; a snack's +5 hunger bonus can NEVER make it "needed" while the
+companion is happy). Feeds beyond the first 3/day still restore needs but
+grant 0 GP (per-day caps unchanged); GP_DAILY_CAP 70 still equals one perfect
+day (3 premium feeds 30 + 3 plays 18 + 2 naps 10 + routine 12).
+
+**Economy check (the spec's three assertions):**
+
+1. **Feeding costs ~20-30% of an average day.** A cheap day = 3 Rice balls
+   = 18 Ink against a casual 55-70/day = **26-33%** (against the ~70 Ink
+   blended average = 26%). A comfortable dumpling mix (dumpling + rice ball
+   + rice ball = 22) lands at 31-40% of casual income; the premium 135/day
+   splurge is a deliberate choice, never a requirement.
+2. **The cheapest food is always affordable after one lesson.** Rice ball 6
+   vs. a lesson at ~16-22 Ink (base 12-18 + streak share): 3x headroom even
+   at the lesson floor.
+3. **The routine reward never becomes a trap.** Routine pays 20/day >
+   cheapest daily feed (6) AND > the cheapest full feeding day (18), so a
+   player who only does the routine can feed their companion and keep the
+   remainder — the loop always nets positive at the budget tier.
+
+Broke state (balance < 6): the tray shows a friendly note + a "Finish a
+lesson to earn Inkbits" button to Home. No penalty; the companion stays
+hungry/sad until fed.
