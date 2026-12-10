@@ -83,7 +83,25 @@
       "title": "What Is Entrepreneurship?",
       "subtitle": "Seeing problems as chances to build.",
       "intro": {
-        "body": "Entrepreneurship is the practice of noticing a problem people have and building a solution they are willing to pay for. It is not only about big companies or rich founders; it starts small, with one person acting on an everyday annoyance. A student who notices classmates wasting money on overpriced snacks and starts selling affordable homemade sandwiches between classes is already an entrepreneur. What makes her one is not the sandwich itself but the chain of steps behind it: she spotted a real need, created an answer, offered it to others and took responsibility for the result. Entrepreneurship is therefore a way of thinking and acting, not a job title."
+        "body": "Entrepreneurship is the practice of noticing a problem people have and building a solution they are willing to pay for. It is not only about big companies or rich founders; it starts small, with one person acting on an everyday annoyance. A student who notices classmates wasting money on overpriced snacks and starts selling affordable homemade sandwiches between classes is already an entrepreneur. What makes her one is not the sandwich itself but the chain of steps behind it: she spotted a real need, created an answer, offered it to others and took responsibility for the result. Entrepreneurship is therefore a way of thinking and acting, not a job title.",
+        "cards": [
+          {
+            "text": "Entrepreneurship is the practice of noticing a problem people have and building a solution they are willing to pay for.",
+            "icon": "wallet"
+          },
+          {
+            "text": "It is not only about big companies or rich founders; it starts small, with one person acting on an everyday annoyance.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "A student who notices classmates wasting money on overpriced snacks and starts selling affordable homemade sandwiches between classes is already an entrepreneur.",
+            "icon": "cash"
+          },
+          {
+            "text": "Entrepreneurship is therefore a way of thinking and acting, not a job title.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Define entrepreneurship as solving problems people will pay for",
@@ -131,7 +149,7 @@
           "learningObjective": "Recognize entrepreneurship in an everyday situation.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "You notice students at your school arrive hungry because breakfast is rushed and expensive, so you start selling affordable banana cue packs at the gate each morning. Which part of your actions already shows entrepreneurship?",
+          "prompt": "You start selling affordable banana cue packs at the school gate because classmates arrive hungry every morning. Which part already shows entrepreneurship?",
           "explanation": "You spotted a real need, created an affordable answer and offered it for payment. No invention or big money is required; the problem-solving chain is what counts.",
           "xp": 10,
           "answers": [
@@ -212,7 +230,7 @@
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q4-a1",
-              "text": "Entrepreneurship requires a huge amount of money and a fancy office before it can start"
+              "text": "It needs huge money and a fancy office before it can start"
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q4-a2",
@@ -276,7 +294,7 @@
           "learningObjective": "Defend a small start against a common objection.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "You want to start a small snack stand, but your family says entrepreneurship is only for people with capital and offices. Using the lesson, what is your strongest response?",
+          "prompt": "Your family says entrepreneurship is only for people with capital and offices. Using the lesson, what is your strongest response?",
           "explanation": "Entrepreneurship is defined by spotting a need, solving it and taking responsibility, not by office size. Pointing to real customers who already pay is the strongest possible evidence.",
           "xp": 15,
           "answers": [
@@ -290,7 +308,7 @@
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q5-a2",
-              "text": "Point out that you are already solving a paid problem: classmates buy your affordable snacks every day"
+              "text": "You already solve a paid problem: classmates buy your snacks daily"
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q5-a3",
@@ -307,7 +325,25 @@
       "title": "Problems, Ideas, and Opportunities",
       "subtitle": "Turn complaints into chances worth chasing.",
       "intro": {
-        "body": "A problem is a difficulty people actually experience, an idea is a possible solution you imagine, and an opportunity is the moment the two meet people who are willing and able to pay. Mixing the three up wastes effort. Complaints about long lines to pay utility bills are a problem. Suggesting a bill payment pickup service is an idea. It becomes a genuine opportunity only when busy workers nearby confirm they would pay a small fee to skip the queue. Before building anything, ask three questions: is there a real problem, does my idea solve it, and will these specific people pay for the fix? Three yes answers in a row mean you may be looking at an opportunity."
+        "body": "A problem is a difficulty people actually experience, an idea is a possible solution you imagine, and an opportunity is the moment the two meet people who are willing and able to pay. Mixing the three up wastes effort. Complaints about long lines to pay utility bills are a problem. Suggesting a bill payment pickup service is an idea. It becomes a genuine opportunity only when busy workers nearby confirm they would pay a small fee to skip the queue. Before building anything, ask three questions: is there a real problem, does my idea solve it, and will these specific people pay for the fix? Three yes answers in a row mean you may be looking at an opportunity.",
+        "cards": [
+          {
+            "text": "Mixing the three up wastes effort.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Complaints about long lines to pay utility bills are a problem.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Suggesting a bill payment pickup service is an idea.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Three yes answers in a row mean you may be looking at an opportunity.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Distinguish between problems, ideas and opportunities",
@@ -333,7 +369,7 @@
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q1-a1",
-              "text": "A problem is a difficulty people experience; an idea is a possible solution you imagine"
+              "text": "A problem is a difficulty people feel; an idea is a possible fix"
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q1-a2",
@@ -355,7 +391,7 @@
           "learningObjective": "Identify what is still missing to call an idea an opportunity.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Your neighbors keep complaining that they queue for an hour to pay utility bills, and you imagine a pickup-and-pay service. What is still missing before you can call this a real opportunity?",
+          "prompt": "Neighbors queue an hour to pay utility bills and you imagine a pickup-and-pay service. What is still missing before this is a real opportunity?",
           "explanation": "A complaint and a solution sketch are not enough. An opportunity requires people who are both willing and able to pay for the fix.",
           "xp": 12,
           "answers": [
@@ -393,7 +429,7 @@
           "answers": [
             {
               "id": "ent-l02-problems-ideas-opportunities-q3-a0",
-              "text": "Busy office workers in one building say they would pay a fee for lunch delivery to their desks"
+              "text": "Office workers in one building would pay for desk lunch delivery"
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q3-a1",
@@ -440,7 +476,7 @@
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q4-a2",
-              "text": "They fall in love with an idea without checking whether anyone will pay for it"
+              "text": "They love an idea without checking whether anyone will pay"
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q4-a3",
@@ -500,7 +536,7 @@
           "learningObjective": "Choose which problem to work on first.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "You have three complaints to choose from: classmates losing umbrellas in sudden rain, market vendors running out of small change, and families running out of cooking gas mid-week. Following the lesson, what do you do first?",
+          "prompt": "You can study three complaints: lost umbrellas, vendors short on change, families out of cooking gas. Following the lesson, what do you do first?",
           "explanation": "Frequency, intensity and willingness to pay decide priority. Building everything at once spreads you too thin, and popularity with friends is not demand.",
           "xp": 10,
           "answers": [
@@ -510,7 +546,7 @@
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q5-a1",
-              "text": "Pick the one where people feel the problem most often and can pay for a fix"
+              "text": "Pick the one felt most often, by people who can pay for a fix"
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q5-a2",
@@ -531,7 +567,25 @@
       "title": "Finding Problems Worth Solving",
       "subtitle": "Not every annoyance deserves your effort.",
       "intro": {
-        "body": "Not every annoyance deserves a business. A problem is worth solving when it passes simple tests. It is frequent, meaning it happens again and again, not once a year. It is intense, meaning people feel enough pain to complain, waste money or lose time over it. Someone is willing to pay for a fix, or the fix clearly saves them money. And the people affected are reachable, meaning you can find and talk to them. Wet market vendors who struggle to give exact change and track daily sales pass all four tests: the struggle happens every day, it costs them sales, they would pay for a simple way to fix it, and they gather in one place every morning."
+        "body": "Not every annoyance deserves a business. A problem is worth solving when it passes simple tests. It is frequent, meaning it happens again and again, not once a year. It is intense, meaning people feel enough pain to complain, waste money or lose time over it. Someone is willing to pay for a fix, or the fix clearly saves them money. And the people affected are reachable, meaning you can find and talk to them. Wet market vendors who struggle to give exact change and track daily sales pass all four tests: the struggle happens every day, it costs them sales, they would pay for a simple way to fix it, and they gather in one place every morning.",
+        "cards": [
+          {
+            "text": "Not every annoyance deserves a business.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "A problem is worth solving when it passes simple tests.",
+            "icon": "help-circle"
+          },
+          {
+            "text": "It is frequent, meaning it happens again and again, not once a year.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "And the people affected are reachable, meaning you can find and talk to them.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Apply simple tests to judge whether a problem is worth solving",
@@ -579,7 +633,7 @@
           "learningObjective": "Apply the tests to a real situation.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "You run a small printing shop near a university. Students come in daily asking for last-minute binding, and many walk away when the wait is too long. Why is this problem worth solving?",
+          "prompt": "Your print shop sits near a university. Students ask daily for last-minute binding and many walk away from the long wait. Why is this problem worth solving?",
           "explanation": "The need is frequent, the pain costs the shop real sales, and the affected students are right there and willing to pay. That passes all the tests at once.",
           "xp": 10,
           "answers": [
@@ -589,7 +643,7 @@
             },
             {
               "id": "ent-l03-problems-worth-solving-q2-a1",
-              "text": "It is frequent, painful for the business, and the students are nearby and willing to pay"
+              "text": "It is frequent, painful, and students nearby will pay"
             },
             {
               "id": "ent-l03-problems-worth-solving-q2-a2",
@@ -724,7 +778,7 @@
           "learningObjective": "Choose between problems using frequency and demand.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "You could solve a once-a-year problem for a barangay fiesta, or a daily problem for market vendors you see every morning. Both groups would pay about the same per sale. Which do you choose?",
+          "prompt": "Solve a once-a-year barangay fiesta problem, or a daily market vendor problem? Both pay the same per sale. Which do you choose?",
           "explanation": "A daily problem gives steady demand, constant practice and faster learning. A yearly event offers one sale and then silence for months.",
           "xp": 15,
           "answers": [
@@ -755,7 +809,25 @@
       "title": "Understanding Your Target Customers",
       "subtitle": "Serve a specific someone, not everyone.",
       "intro": {
-        "body": "A target customer is the specific group of people you design your product for. Trying to serve everyone means serving no one well. The clearer your picture, the better your decisions become. Instead of saying students, say college students who commute, buy lunch near campus between classes, and carry a hundred pesos a day for food. That detail tells you the price you can charge, the serving size, and the corner where you should sell. You learn these details by watching what people do and by talking to them about their routine, not by guessing from your own habits. Your target customer is a description of real people, and it can grow wider later, once the first group is served."
+        "body": "A target customer is the specific group of people you design your product for. Trying to serve everyone means serving no one well. The clearer your picture, the better your decisions become. Instead of saying students, say college students who commute, buy lunch near campus between classes, and carry a hundred pesos a day for food. That detail tells you the price you can charge, the serving size, and the corner where you should sell. You learn these details by watching what people do and by talking to them about their routine, not by guessing from your own habits. Your target customer is a description of real people, and it can grow wider later, once the first group is served.",
+        "cards": [
+          {
+            "text": "A target customer is the specific group of people you design your product for.",
+            "icon": "people"
+          },
+          {
+            "text": "Trying to serve everyone means serving no one well.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Instead of saying students, say college students who commute, buy lunch near campus between classes, and carry a hundred pesos a day for food.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Your target customer is a description of real people, and it can grow wider later, once the first group is served.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Describe a target customer with specific, useful detail",
@@ -817,7 +889,7 @@
             },
             {
               "id": "ent-l04-target-customers-q2-a2",
-              "text": "It tells you exactly what price, cup size and selling spot fit your real buyers"
+              "text": "It shows the exact price, cup size and spot your buyers fit"
             },
             {
               "id": "ent-l04-target-customers-q2-a3",
@@ -948,13 +1020,13 @@
           "learningObjective": "Choose the first customer group to serve.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "You want to sell affordable school supplies. Two groups are possible: senior high students near your house, and office workers across town. You can only start with one. What is the smartest first move?",
+          "prompt": "Selling affordable school supplies: senior high students near your house, or office workers across town? You can start with one. What is the smartest first move?",
           "explanation": "Start with the group you can observe, reach and learn from quickly. Serving both at once, or waiting for everyone, defeats the purpose of a target.",
           "xp": 10,
           "answers": [
             {
               "id": "ent-l04-target-customers-q5-a0",
-              "text": "Start with the group you can observe and reach easily, and learn their exact needs"
+              "text": "Start with the group you can reach and observe easily"
             },
             {
               "id": "ent-l04-target-customers-q5-a1",
@@ -979,7 +1051,25 @@
       "title": "Validating a Business Idea",
       "subtitle": "Test small before you spend big.",
       "intro": {
-        "body": "Validation means testing your business idea with real people before you invest in it. The goal is evidence, not encouragement. Friends saying it is a nice idea is not evidence; strangers paying a small amount is. Simple ways to validate include talking to potential customers about how they handle the problem today, collecting pre-orders or deposits, running a tiny pilot for a weekend, or selling a small first version. Suppose you dream of selling ice candy. Instead of buying a freezer immediately, you could make one batch, offer it to neighbors for one weekend, and count what people buy. If nobody purchases at your price, you learned that lesson for the cost of ingredients, not the cost of a freezer."
+        "body": "Validation means testing your business idea with real people before you invest in it. The goal is evidence, not encouragement. Friends saying it is a nice idea is not evidence; strangers paying a small amount is. Simple ways to validate include talking to potential customers about how they handle the problem today, collecting pre-orders or deposits, running a tiny pilot for a weekend, or selling a small first version. Suppose you dream of selling ice candy. Instead of buying a freezer immediately, you could make one batch, offer it to neighbors for one weekend, and count what people buy. If nobody purchases at your price, you learned that lesson for the cost of ingredients, not the cost of a freezer.",
+        "cards": [
+          {
+            "text": "Validation means testing your business idea with real people before you invest in it.",
+            "icon": "trending-up"
+          },
+          {
+            "text": "The goal is evidence, not encouragement.",
+            "icon": "flag"
+          },
+          {
+            "text": "Friends saying it is a nice idea is not evidence; strangers paying a small amount is.",
+            "icon": "wallet"
+          },
+          {
+            "text": "If nobody purchases at your price, you learned that lesson for the cost of ingredients, not the cost of a freezer.",
+            "icon": "pricetag"
+          }
+        ]
       },
       "objectives": [
         "Explain what validation is and why paying evidence beats opinions",
@@ -1240,7 +1330,25 @@
       "title": "Writing a Clear Value Proposition",
       "subtitle": "Say who you help and how.",
       "intro": {
-        "body": "A value proposition is one clear sentence that says who you help, what problem you solve, and why customers should choose you. A simple pattern: for a specific customer who has a specific problem, we offer a solution that gives a specific benefit. For busy commuters who skip breakfast, we deliver warm, affordable rice meals to the terminal before seven in the morning. Notice what it does: it names the customer, the pain, the offer and the advantage in one breath. If your sentence could describe any business in town, it is too vague. If it needs three paragraphs to finish, it is too complicated. Aim for the sentence a satisfied customer could repeat to a friend without help."
+        "body": "A value proposition is one clear sentence that says who you help, what problem you solve, and why customers should choose you. A simple pattern: for a specific customer who has a specific problem, we offer a solution that gives a specific benefit. For busy commuters who skip breakfast, we deliver warm, affordable rice meals to the terminal before seven in the morning. Notice what it does: it names the customer, the pain, the offer and the advantage in one breath. If your sentence could describe any business in town, it is too vague. If it needs three paragraphs to finish, it is too complicated. Aim for the sentence a satisfied customer could repeat to a friend without help.",
+        "cards": [
+          {
+            "text": "A value proposition is one clear sentence that says who you help, what problem you solve, and why customers should choose you.",
+            "icon": "people"
+          },
+          {
+            "text": "A simple pattern: for a specific customer who has a specific problem, we offer a solution that gives a specific benefit.",
+            "icon": "people"
+          },
+          {
+            "text": "Notice what it does: it names the customer, the pain, the offer and the advantage in one breath.",
+            "icon": "people"
+          },
+          {
+            "text": "Aim for the sentence a satisfied customer could repeat to a friend without help.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Write a value proposition that names the customer, problem and benefit",
@@ -1294,7 +1402,7 @@
           "answers": [
             {
               "id": "ent-l06-value-proposition-q2-a0",
-              "text": "For busy office workers who cannot leave the office, we deliver warm packed lunches to your desk before noon"
+              "text": "For office workers stuck at desks, warm lunches delivered before noon"
             },
             {
               "id": "ent-l06-value-proposition-q2-a1",
@@ -1443,7 +1551,7 @@
             },
             {
               "id": "ent-l06-value-proposition-q5-a1",
-              "text": "Rewrite it as: for dorm students with no time, we wash, dry and fold within one day at a student-friendly price"
+              "text": "For dorm students with no time: washed, dried and folded in one day"
             },
             {
               "id": "ent-l06-value-proposition-q5-a2",
@@ -1464,7 +1572,25 @@
       "title": "Understanding Simple Business Models",
       "subtitle": "How your business earns, simply stated.",
       "intro": {
-        "body": "A business model is the answer to how this business earns money. It describes what you sell, to whom, and how cash comes in. Common simple models include one-time sales, repeat purchases, services charged per job, subscriptions paid monthly, and commissions on other people's sales. A sari-sari store earns through many small repeat purchases of daily essentials. A carinderia earns per meal, several times a week from each regular customer. An online seller might earn through bundle deals that raise the average order size. None of these is automatically better; the right model matches your product and your customers' buying habits. If you cannot explain your model in one or two sentences, you do not understand your own business yet."
+        "body": "A business model is the answer to how this business earns money. It describes what you sell, to whom, and how cash comes in. Common simple models include one-time sales, repeat purchases, services charged per job, subscriptions paid monthly, and commissions on other people's sales. A sari-sari store earns through many small repeat purchases of daily essentials. A carinderia earns per meal, several times a week from each regular customer. An online seller might earn through bundle deals that raise the average order size. None of these is automatically better; the right model matches your product and your customers' buying habits. If you cannot explain your model in one or two sentences, you do not understand your own business yet.",
+        "cards": [
+          {
+            "text": "A business model is the answer to how this business earns money.",
+            "icon": "cash"
+          },
+          {
+            "text": "It describes what you sell, to whom, and how cash comes in.",
+            "icon": "cart"
+          },
+          {
+            "text": "A sari-sari store earns through many small repeat purchases of daily essentials.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "If you cannot explain your model in one or two sentences, you do not understand your own business yet.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Describe how simple business models earn money",
@@ -1688,7 +1814,25 @@
       "title": "Startup Costs and Basic Pricing",
       "subtitle": "Know your costs before setting prices.",
       "intro": {
-        "body": "Startup costs are the one-time expenses of getting started: equipment, a deposit, initial stock, permits. Running costs repeat every week or month: ingredients, packaging, transport, mobile data. Separating the two keeps planning honest. Pricing starts from cost per unit. If one cup of halo-halo costs twenty-five pesos in ingredients, cup and spoon, selling it at fifty pesos leaves twenty-five pesos per cup before other costs; selling it at thirty leaves almost nothing once a few sales fall through. A starting point is cost plus a margin for your effort and risk, checked against what your customers already pay for alternatives. Never set a price by guessing what sounds nice; a price below cost turns every sale into a small loss."
+        "body": "Startup costs are the one-time expenses of getting started: equipment, a deposit, initial stock, permits. Running costs repeat every week or month: ingredients, packaging, transport, mobile data. Separating the two keeps planning honest. Pricing starts from cost per unit. If one cup of halo-halo costs twenty-five pesos in ingredients, cup and spoon, selling it at fifty pesos leaves twenty-five pesos per cup before other costs; selling it at thirty leaves almost nothing once a few sales fall through. A starting point is cost plus a margin for your effort and risk, checked against what your customers already pay for alternatives. Never set a price by guessing what sounds nice; a price below cost turns every sale into a small loss.",
+        "cards": [
+          {
+            "text": "Startup costs are the one-time expenses of getting started: equipment, a deposit, initial stock, permits.",
+            "icon": "time"
+          },
+          {
+            "text": "Running costs repeat every week or month: ingredients, packaging, transport, mobile data.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Separating the two keeps planning honest.",
+            "icon": "map"
+          },
+          {
+            "text": "Never set a price by guessing what sounds nice; a price below cost turns every sale into a small loss.",
+            "icon": "pricetag"
+          }
+        ]
       },
       "objectives": [
         "Separate one-time startup costs from repeating running costs",
@@ -1736,7 +1880,7 @@
           "learningObjective": "Diagnose a thin margin problem.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Your halo-halo costs ₱25 per cup to make and you sell it at ₱30. Sales are booming, yet you end most days with almost nothing. What is the problem?",
+          "prompt": "Your halo-halo costs ₱25 a cup and sells at ₱30. Sales are booming, yet most days end with almost nothing. What is the problem?",
           "explanation": "A ₱5 margin is too thin: waste, spoilage or one small mistake erases it, and booming sales at a bad price just multiply the problem.",
           "xp": 12,
           "answers": [
@@ -1891,7 +2035,7 @@
             },
             {
               "id": "ent-l08-startup-costs-and-pricing-q5-a1",
-              "text": "Between ₱18 and ₱22, covering cost with a small margin near what buyers already pay"
+              "text": "Between ₱18 and ₱22: cost covered with a small margin"
             },
             {
               "id": "ent-l08-startup-costs-and-pricing-q5-a2",
@@ -1913,7 +2057,7 @@
           "learningObjective": "Separate one-time startup costs from repeating running costs.",
           "type": "allocate_budget",
           "difficulty": 2,
-          "prompt": "You saved ₱3,000 to launch your ice candy stand this month. Split it so one-time startup costs are covered, the first weeks are stocked, and a slow week cannot stop you.",
+          "prompt": "You saved ₱3,000 for an ice candy stand. Split it so startup costs, first-week stock and one slow week are all covered.",
           "currencyLabel": "₱",
           "total": 3000,
           "tolerance": 0,
@@ -1972,7 +2116,25 @@
       "title": "Planning Operations and Finding First Customers",
       "subtitle": "Plan the daily grind, find early buyers.",
       "intro": {
-        "body": "Operations is the plan for how work happens day to day: where you prepare, when you prepare, what supplies you need, the steps in order, and how you check quality before anything reaches a customer. First customers rarely arrive by magic; they come from people you can already reach. For a weekend snack delivery service, your operations might be: shop for supplies on Friday night, cook and pack on Saturday morning, then deliver before lunch. Your first customers might be classmates, neighbors and a local group chat. After each delivery, ask whether they enjoyed it and whether they know one more person who would order. Early feedback and referrals are how a tiny operation finds its footing and grows."
+        "body": "Operations is the plan for how work happens day to day: where you prepare, when you prepare, what supplies you need, the steps in order, and how you check quality before anything reaches a customer. First customers rarely arrive by magic; they come from people you can already reach. For a weekend snack delivery service, your operations might be: shop for supplies on Friday night, cook and pack on Saturday morning, then deliver before lunch. Your first customers might be classmates, neighbors and a local group chat. After each delivery, ask whether they enjoyed it and whether they know one more person who would order. Early feedback and referrals are how a tiny operation finds its footing and grows.",
+        "cards": [
+          {
+            "text": "First customers rarely arrive by magic; they come from people you can already reach.",
+            "icon": "people"
+          },
+          {
+            "text": "For a weekend snack delivery service, your operations might be: shop for supplies on Friday night, cook and pack on Saturday morning, then deliver before lunch.",
+            "icon": "calendar"
+          },
+          {
+            "text": "Your first customers might be classmates, neighbors and a local group chat.",
+            "icon": "people"
+          },
+          {
+            "text": "Early feedback and referrals are how a tiny operation finds its footing and grows.",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Write a simple daily operations routine with supplies, steps and quality checks",
@@ -2026,7 +2188,7 @@
           "answers": [
             {
               "id": "ent-l09-operations-and-first-customers-q2-a0",
-              "text": "Write a simple routine: shop Friday night, cook and pack Saturday morning, deliver before lunch, and check supplies against orders"
+              "text": "Shop Friday, cook Saturday morning, deliver before lunch, check supplies"
             },
             {
               "id": "ent-l09-operations-and-first-customers-q2-a1",
@@ -2196,7 +2358,25 @@
       "title": "Presenting a Simple Business Plan",
       "subtitle": "Tell the story in five short parts.",
       "intro": {
-        "body": "A simple business plan is a short story with five parts: the problem you noticed, the customer who feels it, your solution and value proposition, how the business earns, and your next steps. Presenting it well takes practice. Use plain words, a few concrete numbers, and one sentence per part. For example: students near campus skip breakfast because canteens open late; I sell warm sandwiches at the gate from six thirty; each sandwich costs fifteen pesos and sells for thirty; next month I need one thousand pesos for a cart deposit and initial stock. Practice out loud before presenting to a family member, teacher or lender. People support plans they understand, so clarity is not decoration; it is the point."
+        "body": "A simple business plan is a short story with five parts: the problem you noticed, the customer who feels it, your solution and value proposition, how the business earns, and your next steps. Presenting it well takes practice. Use plain words, a few concrete numbers, and one sentence per part. For example: students near campus skip breakfast because canteens open late; I sell warm sandwiches at the gate from six thirty; each sandwich costs fifteen pesos and sells for thirty; next month I need one thousand pesos for a cart deposit and initial stock. Practice out loud before presenting to a family member, teacher or lender. People support plans they understand, so clarity is not decoration; it is the point.",
+        "cards": [
+          {
+            "text": "Presenting it well takes practice.",
+            "icon": "mic"
+          },
+          {
+            "text": "Use plain words, a few concrete numbers, and one sentence per part.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Practice out loud before presenting to a family member, teacher or lender.",
+            "icon": "mic"
+          },
+          {
+            "text": "People support plans they understand, so clarity is not decoration; it is the point.",
+            "icon": "map"
+          }
+        ]
       },
       "objectives": [
         "Present a business plan in five clear parts",
@@ -2395,7 +2575,7 @@
           "answers": [
             {
               "id": "ent-l10-presenting-a-business-plan-q5-a0",
-              "text": "Each cup costs twenty pesos and sells for forty, and I sell about thirty cups a day at the terminal"
+              "text": "Each cup costs twenty and sells for forty; about thirty cups a day"
             },
             {
               "id": "ent-l10-presenting-a-business-plan-q5-a1",
