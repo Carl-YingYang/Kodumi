@@ -83,7 +83,21 @@
       "title": "Understanding Video Storytelling",
       "subtitle": "Every video is a story with a shape.",
       "intro": {
-        "body": "Video storytelling means arranging shots so a viewer feels a beginning, a middle and an end, even without words. A short promo for a street food stall might open with a close-up of sizzling skewers to hook attention, then show the vendor smiling while serving customers, and end with the stall's name and location as the payoff. The shots themselves are simple; the order and purpose give them meaning. Before you record or edit anything, try saying the story in one sentence: who it is about, what happens, and what the viewer should feel or do at the end. That sentence becomes your map for every editing choice that follows."
+        "body": "Video storytelling means arranging shots so a viewer feels a beginning, a middle and an end, even without words. A short promo for a street food stall might open with a close-up of sizzling skewers to hook attention, then show the vendor smiling while serving customers, and end with the stall's name and location as the payoff. The shots themselves are simple; the order and purpose give them meaning. Before you record or edit anything, try saying the story in one sentence: who it is about, what happens, and what the viewer should feel or do at the end. That sentence becomes your map for every editing choice that follows.",
+        "cards": [
+          {
+            "text": "Video storytelling means arranging shots so a viewer feels a beginning, a middle and an end, even without words.",
+            "icon": "videocam"
+          },
+          {
+            "text": "The shots themselves are simple; the order and purpose give them meaning.",
+            "icon": "list"
+          },
+          {
+            "text": "That sentence becomes your map for every editing choice that follows.",
+            "icon": "videocam"
+          }
+        ]
       },
       "objectives": [
         "Describe how a beginning, middle and end shape a short video.",
@@ -149,7 +163,7 @@
             },
             {
               "id": "ve-l01-video-storytelling-q2-a3",
-              "text": "One sentence saying who the video is about, what happens, and what viewers should feel or do"
+              "text": "One sentence: who it is about, what happens, what viewers should feel"
             }
           ],
           "correctAnswerId": "ve-l01-video-storytelling-q2-a3"
@@ -307,7 +321,25 @@
       "title": "Shot Types and Camera Framing",
       "subtitle": "Different shots do different jobs.",
       "intro": {
-        "body": "A shot type is how much of the scene the camera shows, and each type does a different job. A wide shot shows the whole setting, like the entire food stall with its streamers and waiting customers, so viewers know where they are. A medium shot frames a person from about the waist up and is good for actions like chopping vegetables or shaking hands. A close-up fills the frame with one detail, such as steam rising from a bowl or a grandmother's smile, so viewers can feel it. Editors think in these types before filming: a simple sequence often moves from wide to medium to close-up, which walks the viewer from the scene into the moment."
+        "body": "A shot type is how much of the scene the camera shows, and each type does a different job. A wide shot shows the whole setting, like the entire food stall with its streamers and waiting customers, so viewers know where they are. A medium shot frames a person from about the waist up and is good for actions like chopping vegetables or shaking hands. A close-up fills the frame with one detail, such as steam rising from a bowl or a grandmother's smile, so viewers can feel it. Editors think in these types before filming: a simple sequence often moves from wide to medium to close-up, which walks the viewer from the scene into the moment.",
+        "cards": [
+          {
+            "text": "A shot type is how much of the scene the camera shows, and each type does a different job.",
+            "icon": "videocam"
+          },
+          {
+            "text": "A wide shot shows the whole setting, like the entire food stall with its streamers and waiting customers, so viewers know where they are.",
+            "icon": "people"
+          },
+          {
+            "text": "A medium shot frames a person from about the waist up and is good for actions like chopping vegetables or shaking hands.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Editors think in these types before filming: a simple sequence often moves from wide to medium to close-up, which walks the viewer from the scene into the moment.",
+            "icon": "list"
+          }
+        ]
       },
       "objectives": [
         "Name the common shot types and the job each one does.",
@@ -518,7 +550,7 @@
             },
             {
               "id": "ve-l02-shot-types-framing-q5-a3",
-              "text": "Wide shot of the path, medium shot of the walk, close-up of her face at the falls"
+              "text": "Wide of the path, medium of the walk, close-up at the falls"
             }
           ],
           "correctAnswerId": "ve-l02-shot-types-framing-q5-a3"
@@ -581,7 +613,25 @@
       "title": "Organizing Video Footage",
       "subtitle": "Find any clip in seconds.",
       "intro": {
-        "body": "Editing goes smoothly when every clip has a home. After a family birthday, you might receive videos from three phones: candles, games, greetings and a smashed cake. Instead of hunting through one messy camera roll, copy everything into one project folder and sort it with clear names, such as birthday-candles, birthday-games and birthday-greetings. Inside a free editing app, mark your favorite takes as you watch them, so the best moments surface first. This small habit of naming, sorting and marking saves real time: when you need the perfect laugh for your ending, you already know which folder holds it, and you never rebuild the project because a file went missing."
+        "body": "Editing goes smoothly when every clip has a home. After a family birthday, you might receive videos from three phones: candles, games, greetings and a smashed cake. Instead of hunting through one messy camera roll, copy everything into one project folder and sort it with clear names, such as birthday-candles, birthday-games and birthday-greetings. Inside a free editing app, mark your favorite takes as you watch them, so the best moments surface first. This small habit of naming, sorting and marking saves real time: when you need the perfect laugh for your ending, you already know which folder holds it, and you never rebuild the project because a file went missing.",
+        "cards": [
+          {
+            "text": "Editing goes smoothly when every clip has a home.",
+            "icon": "videocam"
+          },
+          {
+            "text": "After a family birthday, you might receive videos from three phones: candles, games, greetings and a smashed cake.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Instead of hunting through one messy camera roll, copy everything into one project folder and sort it with clear names, such as birthday-candles, birthday-games and birthday-greetings.",
+            "icon": "clipboard"
+          },
+          {
+            "text": "Inside a free editing app, mark your favorite takes as you watch them, so the best moments surface first.",
+            "icon": "videocam"
+          }
+        ]
       },
       "objectives": [
         "Sort clips into clearly named folders by event part.",
@@ -780,7 +830,7 @@
           "answers": [
             {
               "id": "ve-l03-organizing-footage-q5-a0",
-              "text": "Copy every clip into one project folder, sort into folders like greetings and games, then mark favorites as you watch"
+              "text": "One project folder, sorted folders, favorites marked as you watch"
             },
             {
               "id": "ve-l03-organizing-footage-q5-a1",
@@ -805,7 +855,21 @@
       "title": "Understanding the Editing Timeline",
       "subtitle": "The timeline is your workbench.",
       "intro": {
-        "body": "The timeline is where a video actually gets built. It shows your clips laid out from left to right in the order they will play, often on two stacked rows: a video track on top and an audio track below it. Say you are cutting a product clip for your online shop: you drag the shot of the bag onto the video track, trim its edges so it starts right as the bag turns, then drop a music file on the audio track underneath. Sliding a clip left or right changes the story order; trimming its ends shortens it without deleting the original file. Reading the timeline, top for pictures and bottom for sound, is the core skill of editing."
+        "body": "The timeline is where a video actually gets built. It shows your clips laid out from left to right in the order they will play, often on two stacked rows: a video track on top and an audio track below it. Say you are cutting a product clip for your online shop: you drag the shot of the bag onto the video track, trim its edges so it starts right as the bag turns, then drop a music file on the audio track underneath. Sliding a clip left or right changes the story order; trimming its ends shortens it without deleting the original file. Reading the timeline, top for pictures and bottom for sound, is the core skill of editing.",
+        "cards": [
+          {
+            "text": "The timeline is where a video actually gets built.",
+            "icon": "time"
+          },
+          {
+            "text": "Sliding a clip left or right changes the story order; trimming its ends shortens it without deleting the original file.",
+            "icon": "list"
+          },
+          {
+            "text": "Reading the timeline, top for pictures and bottom for sound, is the core skill of editing.",
+            "icon": "time"
+          }
+        ]
       },
       "objectives": [
         "Read the timeline as clips in play order on video and audio tracks.",
@@ -930,7 +994,7 @@
           "answers": [
             {
               "id": "ve-l04-editing-timeline-q4-a0",
-              "text": "Removing a clip from the timeline does not delete the original file from the project"
+              "text": "Removing a clip from the timeline never deletes the original file"
             },
             {
               "id": "ve-l04-editing-timeline-q4-a1",
@@ -1029,7 +1093,25 @@
       "title": "Cuts, Transitions, and Continuity",
       "subtitle": "Good cuts stay invisible.",
       "intro": {
-        "body": "A cut is the instant switch from one shot to another, and it is the most common join in editing. Continuity means the details agree from shot to shot, so the switch feels natural: if a student raises a banner with the left hand and the next shot shows the right hand, viewers sense something broke. Cuts usually work best when something changes between shots, such as a new angle or a new distance, because the change hides the join. Transitions like a slow dissolve between two scenes are seasonings, not staples; a highlights video of a school fair cuts hard and clean between booths, while a dissolve might soften the move from afternoon games to the evening program."
+        "body": "A cut is the instant switch from one shot to another, and it is the most common join in editing. Continuity means the details agree from shot to shot, so the switch feels natural: if a student raises a banner with the left hand and the next shot shows the right hand, viewers sense something broke. Cuts usually work best when something changes between shots, such as a new angle or a new distance, because the change hides the join. Transitions like a slow dissolve between two scenes are seasonings, not staples; a highlights video of a school fair cuts hard and clean between booths, while a dissolve might soften the move from afternoon games to the evening program.",
+        "cards": [
+          {
+            "text": "A cut is the instant switch from one shot to another, and it is the most common join in editing.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Continuity means the details agree from shot to shot.",
+            "icon": "videocam"
+          },
+          {
+            "text": "the switch feels natural: if a student raises a banner with the left hand and the next shot shows the right hand, viewers sense something broke.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Cuts usually work best when something changes between shots, such as a new angle or a new distance, because the change hides the join.",
+            "icon": "videocam"
+          }
+        ]
       },
       "objectives": [
         "Cut between shots while keeping details continuous.",
@@ -1115,7 +1197,7 @@
           "answers": [
             {
               "id": "ve-l05-cuts-transitions-continuity-q3-a0",
-              "text": "A cut is an instant switch, while a transition like a dissolve gradually blends two shots"
+              "text": "A cut switches instantly; a dissolve gradually blends two shots"
             },
             {
               "id": "ve-l05-cuts-transitions-continuity-q3-a1",
@@ -1253,7 +1335,25 @@
       "title": "Pacing, Music, and Audio",
       "subtitle": "Rhythm and sound set the mood.",
       "intro": {
-        "body": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen. Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium. Music is the easiest pacing tool: cutting shots to the beat makes a promo feel tight and deliberate, while a soft track invites longer, slower shots. Underneath all of it, spoken audio must be clear, because viewers forgive average pictures but not words they cannot hear. Record voice where noise is low, keep music quieter than speech, and let the mood of your story decide whether the edit races or breathes."
+        "body": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen. Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium. Music is the easiest pacing tool: cutting shots to the beat makes a promo feel tight and deliberate, while a soft track invites longer, slower shots. Underneath all of it, spoken audio must be clear, because viewers forgive average pictures but not words they cannot hear. Record voice where noise is low, keep music quieter than speech, and let the mood of your story decide whether the edit races or breathes.",
+        "cards": [
+          {
+            "text": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium.",
+            "icon": "list"
+          },
+          {
+            "text": "Music is the easiest pacing tool: cutting shots to the beat makes a promo feel tight and deliberate, while a soft track invites longer, slower shots.",
+            "icon": "pulse"
+          },
+          {
+            "text": "Record voice where noise is low, keep music quieter than speech, and let the mood of your story decide whether the edit races or breathes.",
+            "icon": "chatbox"
+          }
+        ]
       },
       "objectives": [
         "Control pacing through shot length and music.",
@@ -1283,7 +1383,7 @@
             },
             {
               "id": "ve-l06-pacing-music-audio-q1-a2",
-              "text": "How quickly the video moves, set mostly by how long each shot stays on screen"
+              "text": "How fast the video moves, set by how long each shot stays up"
             },
             {
               "id": "ve-l06-pacing-music-audio-q1-a3",
@@ -1477,7 +1577,25 @@
       "title": "Titles, Captions, and Subtitles",
       "subtitle": "Text on screen does heavy lifting.",
       "intro": {
-        "body": "Text on screen does quiet heavy lifting. A title introduces the video, like the stall's name and location in the first seconds of a promo. Captions and subtitles show spoken words as text, which matters because many people watch with the sound off in waiting lines and commutes. The difference is simple: titles label the video, while captions carry what is being said. Either way, text must be easy to read: keep it large, choose a color that stands out from the background, place it away from the frame edges, and hold each line long enough to finish reading. A caption that flashes past in half a second might as well not exist."
+        "body": "Text on screen does quiet heavy lifting. A title introduces the video, like the stall's name and location in the first seconds of a promo. Captions and subtitles show spoken words as text, which matters because many people watch with the sound off in waiting lines and commutes. The difference is simple: titles label the video, while captions carry what is being said. Either way, text must be easy to read: keep it large, choose a color that stands out from the background, place it away from the frame edges, and hold each line long enough to finish reading. A caption that flashes past in half a second might as well not exist.",
+        "cards": [
+          {
+            "text": "Text on screen does quiet heavy lifting.",
+            "icon": "videocam"
+          },
+          {
+            "text": "A title introduces the video, like the stall's name and location in the first seconds of a promo.",
+            "icon": "videocam"
+          },
+          {
+            "text": "Captions and subtitles show spoken words as text, which matters because many people watch with the sound off in waiting lines and commutes.",
+            "icon": "videocam"
+          },
+          {
+            "text": "A caption that flashes past in half a second might as well not exist.",
+            "icon": "videocam"
+          }
+        ]
       },
       "objectives": [
         "Tell titles apart from captions and subtitles.",
@@ -1701,7 +1819,25 @@
       "title": "Basic Color Correction",
       "subtitle": "Fix color before styling it.",
       "intro": {
-        "body": "Color correction is the cleanup step that makes footage look natural before any styling. Indoor clips often come out yellowish while outdoor clips look bluish, so a school highlights video cut from both feels uneven until you fix it. Correction means small, neutral adjustments: nudging brightness so dark corners show detail, balancing whites so paper and shirts look white, and matching clips from the same scene so one does not jump orange against the next. It is different from color grading, which is the creative pass that pushes a mood, like a warm golden look for a sunset travel vlog. The habit is correction first, grading second, and only small moves, because a heavy hand makes skin tones look strange."
+        "body": "Color correction is the cleanup step that makes footage look natural before any styling. Indoor clips often come out yellowish while outdoor clips look bluish, so a school highlights video cut from both feels uneven until you fix it. Correction means small, neutral adjustments: nudging brightness so dark corners show detail, balancing whites so paper and shirts look white, and matching clips from the same scene so one does not jump orange against the next. It is different from color grading, which is the creative pass that pushes a mood, like a warm golden look for a sunset travel vlog. The habit is correction first, grading second, and only small moves, because a heavy hand makes skin tones look strange.",
+        "cards": [
+          {
+            "text": "Color correction is the cleanup step that makes footage look natural before any styling.",
+            "icon": "list"
+          },
+          {
+            "text": "Indoor clips often come out yellowish while outdoor clips look bluish, so a school highlights video cut from both feels uneven until you fix it.",
+            "icon": "bulb"
+          },
+          {
+            "text": "It is different from color grading, which is the creative pass that pushes a mood, like a warm golden look for a sunset travel vlog.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "The habit is correction first, grading second, and only small moves, because a heavy hand makes skin tones look strange.",
+            "icon": "videocam"
+          }
+        ]
       },
       "objectives": [
         "Correct brightness and color so mixed clips look natural.",
@@ -1795,7 +1931,7 @@
             },
             {
               "id": "ve-l08-basic-color-correction-q3-a2",
-              "text": "Correction is the neutral cleanup, while grading is the creative pass that pushes a mood"
+              "text": "Correction cleans up neutrally; grading pushes a mood creatively"
             },
             {
               "id": "ve-l08-basic-color-correction-q3-a3",
@@ -1925,7 +2061,25 @@
       "title": "Exporting and Preparing Videos",
       "subtitle": "The export decides where it plays.",
       "intro": {
-        "body": "Exporting turns your timeline into one finished file that can travel on its own. The main settings are resolution, the number of pixels in the picture, and frame rate, how many pictures flash each second. Higher resolution looks sharper but creates a bigger file, which matters when you share a product clip through chat groups on limited data: a sharp standard setting usually beats a giant file that stalls mid-send. The practical rule is to export the highest quality your destination handles comfortably, then keep your project file so you can re-export later for a different purpose, such as a square version for a social post or a cleaner version once you fix an audio slip."
+        "body": "Exporting turns your timeline into one finished file that can travel on its own. The main settings are resolution, the number of pixels in the picture, and frame rate, how many pictures flash each second. Higher resolution looks sharper but creates a bigger file, which matters when you share a product clip through chat groups on limited data: a sharp standard setting usually beats a giant file that stalls mid-send. The practical rule is to export the highest quality your destination handles comfortably, then keep your project file so you can re-export later for a different purpose, such as a square version for a social post or a cleaner version once you fix an audio slip.",
+        "cards": [
+          {
+            "text": "Exporting turns your timeline into one finished file that can travel on its own.",
+            "icon": "time"
+          },
+          {
+            "text": "The main settings are resolution, the number of pixels in the picture, and frame rate, how many pictures flash each second.",
+            "icon": "cash"
+          },
+          {
+            "text": "Higher resolution looks sharper but creates a bigger file.",
+            "icon": "videocam"
+          },
+          {
+            "text": "matters when you share a product clip through chat groups on limited data: a sharp standard setting usually beats a giant file that stalls mid-send.",
+            "icon": "stats-chart"
+          }
+        ]
       },
       "objectives": [
         "Choose export settings that fit where the video will be watched.",
@@ -2015,7 +2169,7 @@
             },
             {
               "id": "ve-l09-exporting-videos-q3-a1",
-              "text": "Resolution is the number of pixels in the picture, while frame rate is how many pictures appear each second"
+              "text": "Resolution is pixel count; frame rate is pictures per second"
             },
             {
               "id": "ve-l09-exporting-videos-q3-a2",
@@ -2191,7 +2345,21 @@
       "title": "Your First Short Video Project",
       "subtitle": "Plan, shoot, cut, polish, share.",
       "intro": {
-        "body": "A first project works best as a repeatable loop. Start with the one-sentence story, then list the shots that prove it: for a thirty-second reel about a food stall, that might be a wide of the stall, a close-up of the best seller, a customer smiling, and a title with the location. Shoot each shot a few times and grab extra close-ups, because spare coverage saves edits later. Organize and mark favorites, build a rough cut that follows the story sentence, then polish: tighten pacing to the music, clean the spoken audio, add captions and correct color. Export for your destination, watch the result on a phone, and note one thing to improve next time."
+        "body": "A first project works best as a repeatable loop. Start with the one-sentence story, then list the shots that prove it: for a thirty-second reel about a food stall, that might be a wide of the stall, a close-up of the best seller, a customer smiling, and a title with the location. Shoot each shot a few times and grab extra close-ups, because spare coverage saves edits later. Organize and mark favorites, build a rough cut that follows the story sentence, then polish: tighten pacing to the music, clean the spoken audio, add captions and correct color. Export for your destination, watch the result on a phone, and note one thing to improve next time.",
+        "cards": [
+          {
+            "text": "A first project works best as a repeatable loop.",
+            "icon": "clipboard"
+          },
+          {
+            "text": "Shoot each shot a few times and grab extra close-ups, because spare coverage saves edits later.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Export for your destination, watch the result on a phone, and note one thing to improve next time.",
+            "icon": "time"
+          }
+        ]
       },
       "objectives": [
         "Follow the full workflow from story sentence to export.",
@@ -2328,7 +2496,7 @@
             },
             {
               "id": "ve-l10-first-short-video-q4-a3",
-              "text": "If the take fails in a small way, there is nothing to fall back on"
+              "text": "If the take fails a little, there is nothing to fall back on"
             }
           ],
           "correctAnswerId": "ve-l10-first-short-video-q4-a3",
