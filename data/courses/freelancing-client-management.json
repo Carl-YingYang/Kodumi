@@ -83,7 +83,25 @@
       "title": "How Freelancing Works",
       "subtitle": "You are the business now.",
       "intro": {
-        "body": "Freelancing means working for yourself, taking on projects for different clients instead of holding one permanent job. You agree on what to deliver and for how much, do the work, send an invoice, and get paid. A college student who designs a bakery logo on weekends for ₱1,500 is freelancing, even without an office or a business card. Because there is no employer above you, simple tasks become your job: finding clients, agreeing on terms, tracking what you are owed, and delivering on time. That freedom and responsibility is the whole deal."
+        "body": "Freelancing means working for yourself, taking on projects for different clients instead of holding one permanent job. You agree on what to deliver and for how much, do the work, send an invoice, and get paid. A college student who designs a bakery logo on weekends for ₱1,500 is freelancing, even without an office or a business card. Because there is no employer above you, simple tasks become your job: finding clients, agreeing on terms, tracking what you are owed, and delivering on time. That freedom and responsibility is the whole deal.",
+        "cards": [
+          {
+            "text": "Freelancing means working for yourself, taking on projects for different clients instead of holding one permanent job.",
+            "icon": "person"
+          },
+          {
+            "text": "You agree on what to deliver and for how much, do the work, send an invoice, and get paid.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "A college student who designs a bakery logo on weekends for ₱1,500 is freelancing, even without an office or a business card.",
+            "icon": "calendar"
+          },
+          {
+            "text": "That freedom and responsibility is the whole deal.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Describe what freelancing means and how it differs from a regular job",
@@ -132,7 +150,7 @@
           "learningObjective": "Trace the basic cycle from client agreement to payment.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "Marco, a college student, agreed to design a bakery logo for ₱1,500 and has just delivered the finished file. What is the final step of the basic freelancing cycle?",
+          "prompt": "Marco, a student, designed a bakery logo for ₱1,500 and just delivered the file. What is the final step of the basic freelancing cycle?",
           "explanation": "The cycle ends with billing: an invoice states what was delivered, the amount, and how to pay. Doing extra free work before payment only adds unpaid hours.",
           "xp": 10,
           "answers": [
@@ -213,7 +231,7 @@
             },
             {
               "id": "fl-l01-how-freelancing-works-q4-a1",
-              "text": "Clients still set requirements and deadlines, so she answers to clients even with a flexible schedule"
+              "text": "Clients still set requirements and deadlines; flexible is not boss-free"
             },
             {
               "id": "fl-l01-how-freelancing-works-q4-a2",
@@ -283,7 +301,7 @@
           "answers": [
             {
               "id": "fl-l01-how-freelancing-works-q5-a0",
-              "text": "Send an invoice with the agreed amount and payment instructions, then follow up politely if payment is late"
+              "text": "Invoice with the agreed amount, then follow up politely if late"
             },
             {
               "id": "fl-l01-how-freelancing-works-q5-a1",
@@ -308,7 +326,25 @@
       "title": "Choosing a Service and Niche",
       "subtitle": "Specific beats generic, every time.",
       "intro": {
-        "body": "A service is what you do, such as designing social media posts or managing inboxes. A niche is who you do it for, such as online food sellers or real estate agents. Keeping both specific makes everything easier: you learn one type of client's problems, reuse your strongest work, and your offers sound like a perfect fit instead of a generic ad. A stay-at-home parent who is great with email and spreadsheets can offer virtual assistance specifically to online sellers, handling orders and customer chats. Narrow does not mean small; it means recognizable."
+        "body": "A service is what you do, such as designing social media posts or managing inboxes. A niche is who you do it for, such as online food sellers or real estate agents. Keeping both specific makes everything easier: you learn one type of client's problems, reuse your strongest work, and your offers sound like a perfect fit instead of a generic ad. A stay-at-home parent who is great with email and spreadsheets can offer virtual assistance specifically to online sellers, handling orders and customer chats. Narrow does not mean small; it means recognizable.",
+        "cards": [
+          {
+            "text": "A service is what you do, such as designing social media posts or managing inboxes.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "A niche is who you do it for, such as online food sellers or real estate agents.",
+            "icon": "cart"
+          },
+          {
+            "text": "A stay-at-home parent who is great with email and spreadsheets can offer virtual assistance specifically to online sellers, handling orders and customer chats.",
+            "icon": "people"
+          },
+          {
+            "text": "Narrow does not mean small; it means recognizable.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Tell the difference between a service and a niche",
@@ -446,7 +482,7 @@
             },
             {
               "id": "fl-l02-service-and-niche-q4-a3",
-              "text": "A niche helps you understand one type of client deeply, which makes your offers and samples feel like a perfect fit"
+              "text": "A niche makes your offers and samples fit one client type deeply"
             }
           ],
           "correctAnswerId": "fl-l02-service-and-niche-q4-a3",
@@ -502,7 +538,7 @@
           "learningObjective": "Choose a starting service that matches your real skills.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Ella enjoys writing food blog posts and restaurant reviews. Two potential clients appear: an online shoe store needing product descriptions, and a food startup needing blog posts. Which choice best applies niche thinking?",
+          "prompt": "Ella writes food blog posts and reviews. Clients: a shoe store needing product descriptions, or a food startup needing blog posts. Which choice applies niche thinking?",
           "explanation": "Niche thinking starts where your existing proof is strongest. Ella's food samples make the food startup pitch credible, while the shoe store pitch would start from zero.",
           "xp": 12,
           "answers": [
@@ -512,7 +548,7 @@
             },
             {
               "id": "fl-l02-service-and-niche-q5-a1",
-              "text": "Start with the food startup, since her food writing experience makes her proposal and samples stronger"
+              "text": "Start with the food startup; her samples are strongest there"
             },
             {
               "id": "fl-l02-service-and-niche-q5-a2",
@@ -533,7 +569,25 @@
       "title": "Building a Simple Portfolio",
       "subtitle": "Show proof, not promises.",
       "intro": {
-        "body": "A portfolio is a small, deliberate collection of work samples that proves you can do what you claim. Clients rarely hire words alone; they want to see three to five pieces that look like the work they need. No clients yet? Make practice samples: a student designer can create logo concepts for imaginary brands or redesign the menu of a local eatery as an exercise. For each sample, add one line about the problem and what you did. Strong and relevant beats long and random, every time."
+        "body": "A portfolio is a small, deliberate collection of work samples that proves you can do what you claim. Clients rarely hire words alone; they want to see three to five pieces that look like the work they need. No clients yet? Make practice samples: a student designer can create logo concepts for imaginary brands or redesign the menu of a local eatery as an exercise. For each sample, add one line about the problem and what you did. Strong and relevant beats long and random, every time.",
+        "cards": [
+          {
+            "text": "A portfolio is a small, deliberate collection of work samples that proves you can do what you claim.",
+            "icon": "cash"
+          },
+          {
+            "text": "Clients rarely hire words alone; they want to see three to five pieces that look like the work they need.",
+            "icon": "person"
+          },
+          {
+            "text": "No clients yet?",
+            "icon": "person"
+          },
+          {
+            "text": "Strong and relevant beats long and random, every time.",
+            "icon": "time"
+          }
+        ]
       },
       "objectives": [
         "Explain what a portfolio is and why clients ask for it",
@@ -600,7 +654,7 @@
             },
             {
               "id": "fl-l03-simple-portfolio-q2-a3",
-              "text": "Create practice logos for imaginary brands or redesign a real local menu as a sample"
+              "text": "Practice logos for imaginary brands, or redesign a real local menu"
             }
           ],
           "correctAnswerId": "fl-l03-simple-portfolio-q2-a3"
@@ -624,7 +678,7 @@
             },
             {
               "id": "fl-l03-simple-portfolio-q3-a1",
-              "text": "A portfolio shows samples of your work, while a resume lists your experience and background"
+              "text": "A portfolio shows work samples; a resume lists experience"
             },
             {
               "id": "fl-l03-simple-portfolio-q3-a2",
@@ -659,7 +713,7 @@
           "answers": [
             {
               "id": "fl-l03-simple-portfolio-q4-a0",
-              "text": "Feature her four strongest logo designs prominently and label the rest clearly as other work"
+              "text": "Feature the four strongest logos; label the rest as other work"
             },
             {
               "id": "fl-l03-simple-portfolio-q4-a1",
@@ -741,7 +795,7 @@
             },
             {
               "id": "fl-l03-simple-portfolio-q5-a2",
-              "text": "Show the sample, say it was a class project, and explain how she would approach the client's product"
+              "text": "Show the sample, call it a class project, explain her approach"
             },
             {
               "id": "fl-l03-simple-portfolio-q5-a3",
@@ -758,7 +812,25 @@
       "title": "Creating a Professional Freelancer Profile",
       "subtitle": "Your profile is your storefront.",
       "intro": {
-        "body": "Your profile is your storefront: it works while you sleep, so clients can decide in seconds whether you fit their job. The core parts are a clear photo, a specific headline, a short summary naming who you help and how, honestly listed skills, and a link to your portfolio. Specifics win. Compare 'hardworking freelancer' with 'Virtual assistant for online sellers: inbox, orders, and customer chat.' The second tells a client with an overflowing inbox that they found the right person. Generic claims attract nobody; clear ones attract the right ones."
+        "body": "Your profile is your storefront: it works while you sleep, so clients can decide in seconds whether you fit their job. The core parts are a clear photo, a specific headline, a short summary naming who you help and how, honestly listed skills, and a link to your portfolio. Specifics win. Compare 'hardworking freelancer' with 'Virtual assistant for online sellers: inbox, orders, and customer chat.' The second tells a client with an overflowing inbox that they found the right person. Generic claims attract nobody; clear ones attract the right ones.",
+        "cards": [
+          {
+            "text": "Your profile is your storefront: it works while you sleep, so clients can decide in seconds whether you fit their job.",
+            "icon": "person"
+          },
+          {
+            "text": "The core parts are a clear photo, a specific headline, a short summary naming who you help and how, honestly listed skills, and a link to your portfolio.",
+            "icon": "camera"
+          },
+          {
+            "text": "Specifics win.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Generic claims attract nobody; clear ones attract the right ones.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "List the parts of a strong freelancer profile",
@@ -853,7 +925,7 @@
             },
             {
               "id": "fl-l04-freelancer-profile-q3-a2",
-              "text": "A profile stays public and represents you to all clients, while a proposal answers one specific job post"
+              "text": "A profile speaks to all clients; a proposal answers one job post"
             },
             {
               "id": "fl-l04-freelancer-profile-q3-a3",
@@ -888,7 +960,7 @@
             },
             {
               "id": "fl-l04-freelancer-profile-q4-a1",
-              "text": "A long unfocused list makes it hard for clients to see what he actually does best"
+              "text": "A long unfocused list hides what he actually does best"
             },
             {
               "id": "fl-l04-freelancer-profile-q4-a2",
@@ -970,7 +1042,7 @@
             },
             {
               "id": "fl-l04-freelancer-profile-q5-a3",
-              "text": "Rewrite the summary to name her service, the clients she helps, and the results she delivers"
+              "text": "Rewrite the summary: her service, her clients, her results"
             }
           ],
           "correctAnswerId": "fl-l04-freelancer-profile-q5-a3"
@@ -983,7 +1055,21 @@
       "title": "Writing Effective Client Proposals",
       "subtitle": "Answer the client's problem first.",
       "intro": {
-        "body": "A proposal is the short message that answers one job post. A strong one does four things quickly: proves you read the post by naming the client's problem, shows one or two relevant samples, sketches a simple plan with a clear price, and ends with an easy next step. A writer replying to a blog post job might mention the client's topic, link one similar article, offer ₱800 per article, and ask which angle they prefer. Short and specific beats long and generic, because clients are reading many proposals, not just yours."
+        "body": "A proposal is the short message that answers one job post. A strong one does four things quickly: proves you read the post by naming the client's problem, shows one or two relevant samples, sketches a simple plan with a clear price, and ends with an easy next step. A writer replying to a blog post job might mention the client's topic, link one similar article, offer ₱800 per article, and ask which angle they prefer. Short and specific beats long and generic, because clients are reading many proposals, not just yours.",
+        "cards": [
+          {
+            "text": "A proposal is the short message that answers one job post.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "A writer replying to a blog post job might mention the client's topic, link one similar article, offer ₱800 per article, and ask which angle they prefer.",
+            "icon": "person"
+          },
+          {
+            "text": "Short and specific beats long and generic, because clients are reading many proposals, not just yours.",
+            "icon": "person"
+          }
+        ]
       },
       "objectives": [
         "Structure a short proposal around the client's stated problem",
@@ -1006,7 +1092,7 @@
           "answers": [
             {
               "id": "fl-l05-client-proposals-q1-a0",
-              "text": "A short message offering your service for one specific job, with proof, a plan, and a price"
+              "text": "A short offer for one job: proof, a plan, and a price"
             },
             {
               "id": "fl-l05-client-proposals-q1-a1",
@@ -1032,7 +1118,7 @@
           "learningObjective": "Match your samples and plan to the specific job post.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "A job post asks for a menu redesign for a small carinderia, with the current menu attached. Which opening line shows the client that you actually read the post?",
+          "prompt": "A post asks for a carinderia menu redesign, current menu attached. Which opening line shows you actually read the post?",
           "explanation": "Referencing the actual menu proves real attention and starts a plan. Generic praise like 'many skills' could have been sent to any job and convinces no one.",
           "xp": 10,
           "answers": [
@@ -1042,7 +1128,7 @@
             },
             {
               "id": "fl-l05-client-proposals-q2-a1",
-              "text": "Your posted menu looks text-heavy, so I would reorganize it into clear sections with prices that stand out"
+              "text": "The menu reads text-heavy; I would group sections with bold prices"
             },
             {
               "id": "fl-l05-client-proposals-q2-a2",
@@ -1050,7 +1136,7 @@
             },
             {
               "id": "fl-l05-client-proposals-q2-a3",
-              "text": "I did not open the attachment, but I am confident I can do the job"
+              "text": "I did not open the attachment, but I am confident I can do it"
             }
           ],
           "correctAnswerId": "fl-l05-client-proposals-q2-a1"
@@ -1177,13 +1263,13 @@
           "learningObjective": "State a clear price and next step instead of vague promises.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "A client posts a job: ten product descriptions for an online shoe store, budget around ₱4,000. The writer's usual rate is ₱800 per article. What is the most professional response?",
+          "prompt": "A job post: ten product descriptions, budget about ₱4,000. Her usual rate is ₱800 per article. What is the most professional response?",
           "explanation": "Stating the rate openly shows the mismatch and invites a workable fix: fewer articles, a smaller scope, or a bigger budget. Quietly accepting guarantees resentment later.",
           "xp": 15,
           "answers": [
             {
               "id": "fl-l05-client-proposals-q5-a0",
-              "text": "Say her rate is ₱800 per article, note that ten articles would be ₱8,000, and ask whether they can adjust the count, scope, or budget"
+              "text": "State her rate, note ten articles cost ₱8,000, discuss count or budget"
             },
             {
               "id": "fl-l05-client-proposals-q5-a1",
@@ -1245,7 +1331,25 @@
       "title": "Estimating Prices and Project Scope",
       "subtitle": "Price the scope, nothing more.",
       "intro": {
-        "body": "Scope is the list of exactly what your price includes: how many pages, articles, or drafts, and what counts as done. Price follows scope. An editor charging ₱800 per article can price a six-article package at ₱4,800 without stress, because the math is visible. Before quoting, estimate the hours the work realistically needs, add a little buffer for back-and-forth, then write the scope down so both sides share the same picture. When the client later asks for items outside that list, those are new work, and new work gets a new price."
+        "body": "Scope is the list of exactly what your price includes: how many pages, articles, or drafts, and what counts as done. Price follows scope. An editor charging ₱800 per article can price a six-article package at ₱4,800 without stress, because the math is visible. Before quoting, estimate the hours the work realistically needs, add a little buffer for back-and-forth, then write the scope down so both sides share the same picture. When the client later asks for items outside that list, those are new work, and new work gets a new price.",
+        "cards": [
+          {
+            "text": "Scope is the list of exactly what your price includes: how many pages, articles, or drafts, and what counts as done.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "Price follows scope.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "An editor charging ₱800 per article can price a six-article package at ₱4,800 without stress, because the math is visible.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "When the client later asks for items outside that list, those are new work, and new work gets a new price.",
+            "icon": "pricetag"
+          }
+        ]
       },
       "objectives": [
         "Define project scope with clear, countable deliverables",
@@ -1449,7 +1553,7 @@
             },
             {
               "id": "fl-l06-pricing-and-scope-q5-a1",
-              "text": "Politely explain that extra pages are new work and offer an updated price before starting"
+              "text": "Explain that extra pages are new work; offer an updated price"
             },
             {
               "id": "fl-l06-pricing-and-scope-q5-a2",
@@ -1483,7 +1587,7 @@
             },
             {
               "id": "fl-l06-pricing-and-scope-i1-a1",
-              "text": "Deliver the six articles as agreed, then quote the design and banner as new work with its own price and deadline"
+              "text": "Deliver the six agreed articles; quote the banner as new work"
             },
             {
               "id": "fl-l06-pricing-and-scope-i1-a2",
@@ -1505,7 +1609,25 @@
       "title": "Understanding Client Briefs and Requirements",
       "subtitle": "Read the brief before the work.",
       "intro": {
-        "body": "A brief is the client's written instructions: the goal, the audience, the deliverables, the deadline, and the style they want. Treat it like a map and read it twice before touching the work. The habit that saves the most time is restating the task in your own words. A virtual assistant might reply: 'So I will update 30 product listings and answer chat inquiries each morning, correct?' If that summary is wrong, the client corrects you in one message instead of you redoing thirty listings in a week. Ask questions early; guessing is expensive."
+        "body": "A brief is the client's written instructions: the goal, the audience, the deliverables, the deadline, and the style they want. Treat it like a map and read it twice before touching the work. The habit that saves the most time is restating the task in your own words. A virtual assistant might reply: 'So I will update 30 product listings and answer chat inquiries each morning, correct?' If that summary is wrong, the client corrects you in one message instead of you redoing thirty listings in a week. Ask questions early; guessing is expensive.",
+        "cards": [
+          {
+            "text": "A brief is the client's written instructions: the goal, the audience, the deliverables, the deadline, and the style they want.",
+            "icon": "timer"
+          },
+          {
+            "text": "Treat it like a map and read it twice before touching the work.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "The habit that saves the most time is restating the task in your own words.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Ask questions early; guessing is expensive.",
+            "icon": "briefcase"
+          }
+        ]
       },
       "objectives": [
         "Identify the key parts of a client brief",
@@ -1554,13 +1676,13 @@
           "learningObjective": "Ask clarifying questions early instead of guessing.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "A brief says: 'Clean up our customer chat replies and make them friendlier.' The virtual assistant is unsure what friendlier means for this brand. What is the smartest move?",
+          "prompt": "A brief says: make our customer chat replies friendlier. The assistant is unsure what friendlier means for this brand. Smartest move?",
           "explanation": "Showing short examples turns a vague word into a concrete choice, in one message. Guessing risks redoing the whole set later.",
           "xp": 10,
           "answers": [
             {
               "id": "fl-l07-client-briefs-requirements-q2-a0",
-              "text": "Reply with one or two sample rewrites in different tones and ask which style matches"
+              "text": "Send two sample rewrites in different tones and ask which fits"
             },
             {
               "id": "fl-l07-client-briefs-requirements-q2-a1",
@@ -1699,7 +1821,7 @@
           "learningObjective": "Restate requirements in your own words to confirm understanding.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "A client's brief mixes two jobs: redesign the shop banner and rewrite twenty product descriptions, but it mentions only one price and one deadline. What is the wise response before starting?",
+          "prompt": "A brief mixes two jobs - banner redesign plus twenty product rewrites - with one price and deadline. What is wise before starting?",
           "explanation": "Two jobs in one brief often hide a scope and price mismatch. Restating both tasks and confirming the terms turns confusion into a clear agreement without losing the client.",
           "xp": 15,
           "answers": [
@@ -1713,7 +1835,7 @@
             },
             {
               "id": "fl-l07-client-briefs-requirements-q5-a2",
-              "text": "Confirm both tasks in writing, check that the price and deadline truly cover both, and agree before starting"
+              "text": "Confirm both tasks in writing; agree the price covers both"
             },
             {
               "id": "fl-l07-client-briefs-requirements-q5-a3",
@@ -1730,7 +1852,25 @@
       "title": "Managing Client Communication",
       "subtitle": "Small updates build big trust.",
       "intro": {
-        "body": "Clients trust freelancers they hear from. Good communication is not constant chatter; it is short, regular updates in one agreed channel, plus quick, honest answers. Say what is done, what comes next, and when. The moment you spot a delay, send it early with a realistic new date, because a client who hears bad news early can still plan. A designer who messages 'Logo drafts arrive Wednesday, two options to review' sounds reliable; one who disappears for a week does not, even if the work turns out great."
+        "body": "Clients trust freelancers they hear from. Good communication is not constant chatter; it is short, regular updates in one agreed channel, plus quick, honest answers. Say what is done, what comes next, and when. The moment you spot a delay, send it early with a realistic new date, because a client who hears bad news early can still plan. A designer who messages 'Logo drafts arrive Wednesday, two options to review' sounds reliable; one who disappears for a week does not, even if the work turns out great.",
+        "cards": [
+          {
+            "text": "Clients trust freelancers they hear from.",
+            "icon": "person"
+          },
+          {
+            "text": "Good communication is not constant chatter; it is short, regular updates in one agreed channel, plus quick, honest answers.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Say what is done, what comes next, and when.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "The moment you spot a delay, send it early with a realistic new date, because a client who hears bad news early can still plan.",
+            "icon": "person"
+          }
+        ]
       },
       "objectives": [
         "Send short progress updates that build client trust",
@@ -1942,7 +2082,7 @@
             },
             {
               "id": "fl-l08-client-communication-q5-a3",
-              "text": "Confirm each change in writing, note how it affects timeline or price, and agree before redoing the pages"
+              "text": "Confirm each change in writing, note the timeline or price effect, agree first"
             }
           ],
           "correctAnswerId": "fl-l08-client-communication-q5-a3"
@@ -1955,7 +2095,25 @@
       "title": "Delivering Work and Handling Revisions",
       "subtitle": "Revisions are part of the deal.",
       "intro": {
-        "body": "Delivery is more than attaching a file. Send clearly named files, a short list of what is included, and the agreed next step. Revisions are the fixes that fall inside the scope you both agreed on, usually limited to one or two rounds set in advance; handle them calmly and factually, because clients remember how you handled feedback more than the feedback itself. The line to watch: fixing the tone of a delivered article is a revision, but asking for three new sections is new work, and new work gets priced before it starts."
+        "body": "Delivery is more than attaching a file. Send clearly named files, a short list of what is included, and the agreed next step. Revisions are the fixes that fall inside the scope you both agreed on, usually limited to one or two rounds set in advance; handle them calmly and factually, because clients remember how you handled feedback more than the feedback itself. The line to watch: fixing the tone of a delivered article is a revision, but asking for three new sections is new work, and new work gets priced before it starts.",
+        "cards": [
+          {
+            "text": "Delivery is more than attaching a file.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Send clearly named files, a short list of what is included, and the agreed next step.",
+            "icon": "list"
+          },
+          {
+            "text": "Revisions are the fixes that fall inside the scope you both agreed on, usually limited to one or two rounds set in advance; handle them calmly and factually.",
+            "icon": "funnel"
+          },
+          {
+            "text": "clients remember how you handled feedback more than the feedback itself.",
+            "icon": "person"
+          }
+        ]
       },
       "objectives": [
         "Deliver work in an organized, professional way",
@@ -2022,7 +2180,7 @@
             },
             {
               "id": "fl-l09-delivering-and-revisions-q2-a3",
-              "text": "Explain politely that a new article is separate work and offer a price for it"
+              "text": "A new article is separate work; offer a price for it politely"
             }
           ],
           "correctAnswerId": "fl-l09-delivering-and-revisions-q2-a3"
@@ -2046,7 +2204,7 @@
             },
             {
               "id": "fl-l09-delivering-and-revisions-q3-a1",
-              "text": "Clearly named files, a short list of what is included, and a note on the agreed next step"
+              "text": "Clearly named files, a short inclusion list, the agreed next step"
             },
             {
               "id": "fl-l09-delivering-and-revisions-q3-a2",
@@ -2155,7 +2313,7 @@
           "answers": [
             {
               "id": "fl-l09-delivering-and-revisions-q5-a0",
-              "text": "Agree to fix the intro tone within the revision round, and quote the three new sections as added work"
+              "text": "Fix the intro tone in the revision round; quote the new sections"
             },
             {
               "id": "fl-l09-delivering-and-revisions-q5-a1",
@@ -2180,7 +2338,25 @@
       "title": "Invoices, Payments, and Long-Term Client Relationships",
       "subtitle": "Get paid, then get rehired.",
       "intro": {
-        "body": "An invoice is a simple document that gets you paid: what you delivered, the amount due, the date payment is due, and how to pay. Send it promptly when work is accepted, and follow up politely if it stalls. Then think longer term. A writer who delivered six articles at ₱800 each sends one invoice for ₱4,800, thanks the client, and checks in later with a useful idea for next month. Repeat clients are the easiest income a freelancer has, because trust already exists; reliability, not one lucky project, is what keeps them coming back."
+        "body": "An invoice is a simple document that gets you paid: what you delivered, the amount due, the date payment is due, and how to pay. Send it promptly when work is accepted, and follow up politely if it stalls. Then think longer term. A writer who delivered six articles at ₱800 each sends one invoice for ₱4,800, thanks the client, and checks in later with a useful idea for next month. Repeat clients are the easiest income a freelancer has, because trust already exists; reliability, not one lucky project, is what keeps them coming back.",
+        "cards": [
+          {
+            "text": "An invoice is a simple document that gets you paid: what you delivered, the amount due, the date payment is due, and how to pay.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Send it promptly when work is accepted, and follow up politely if it stalls.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Then think longer term.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Repeat clients are the easiest income a freelancer has, because trust already exists; reliability, not one lucky project, is what keeps them coming back.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Write a clear invoice with amount, due date, and payment method",
@@ -2279,7 +2455,7 @@
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q3-a3",
-              "text": "A short, polite message restating the invoice amount and asking if anything is needed to release payment"
+              "text": "A short polite note restating the amount and asking what is needed"
             }
           ],
           "correctAnswerId": "fl-l10-invoices-payments-relationships-q3-a3",
@@ -2314,7 +2490,7 @@
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q4-a2",
-              "text": "Repeat clients stay because of consistent reliability, and one slip can end the easiest income she has"
+              "text": "Repeat clients stay for consistent reliability; one slip ends it"
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q4-a3",
@@ -2384,7 +2560,7 @@
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q5-a1",
-              "text": "Confirm the monthly scope, agree on a simple schedule and price, then deliver consistently every cycle"
+              "text": "Confirm scope and schedule, then deliver consistently every cycle"
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q5-a2",
