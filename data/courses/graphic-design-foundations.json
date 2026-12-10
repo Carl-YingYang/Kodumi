@@ -83,7 +83,25 @@
       "title": "What Is Graphic Design?",
       "subtitle": "Design is communication with a purpose.",
       "intro": {
-        "body": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly. It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication. Imagine a sari-sari store poster listing this week's prices. If the items and numbers are the same size, a customer must read everything to find the price of rice. If the prices are bold and the labels small, the customer gets the point in two seconds. Same information, different design. That difference is the job: making decisions on purpose so people understand, remember and act."
+        "body": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly. It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication. Imagine a sari-sari store poster listing this week's prices. If the items and numbers are the same size, a customer must read everything to find the price of rice. If the prices are bold and the labels small, the customer gets the point in two seconds. Same information, different design. That difference is the job: making decisions on purpose so people understand, remember and act.",
+        "cards": [
+          {
+            "text": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "If the items and numbers are the same size, a customer must read everything to find the price of rice.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "That difference is the job: making decisions on purpose so people understand, remember and act.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Define graphic design as purposeful communication",
@@ -286,7 +304,7 @@
             },
             {
               "id": "gd-l01-what-is-graphic-design-q5-a1",
-              "text": "Make the date and place bold and large, then keep supporting details smaller and grouped"
+              "text": "Make the date and place bold and large; group smaller details"
             },
             {
               "id": "gd-l01-what-is-graphic-design-q5-a2",
@@ -307,7 +325,25 @@
       "title": "Understanding Visual Hierarchy",
       "subtitle": "Guide the eye: first, second, third.",
       "intro": {
-        "body": "Visual hierarchy is the order in which a viewer's eye travels across a design. You create it by deciding what must be seen first, second and last, then making each level look progressively quieter. Size, weight, color and placement all signal importance. Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last. When hierarchy is clear, people absorb the message even from across the street and at a glance. When everything shouts at the same volume, the eye does not know where to begin, and viewers simply give up and look away. Hierarchy is not about making things big; it is about making the right things big."
+        "body": "Visual hierarchy is the order in which a viewer's eye travels across a design. You create it by deciding what must be seen first, second and last, then making each level look progressively quieter. Size, weight, color and placement all signal importance. Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last. When hierarchy is clear, people absorb the message even from across the street and at a glance. When everything shouts at the same volume, the eye does not know where to begin, and viewers simply give up and look away. Hierarchy is not about making things big; it is about making the right things big.",
+        "cards": [
+          {
+            "text": "Visual hierarchy is the order in which a viewer's eye travels across a design.",
+            "icon": "list"
+          },
+          {
+            "text": "You create it by deciding what must be seen first, second and last, then making each level look progressively quieter.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Hierarchy is not about making things big; it is about making the right things big.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Order information by importance using size and weight",
@@ -531,7 +567,25 @@
       "title": "Using Contrast Effectively",
       "subtitle": "Difference that makes the message pop.",
       "intro": {
-        "body": "Contrast happens when two elements next to each other are clearly different: light against dark, large against small, thick against thin, or a warm color against a cool one. It works like a spotlight. In a product graphic for an online shop, white text placed over a busy photo may disappear, but the same text on a dark strip behind the photo becomes instantly readable. Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin. The key rule is to make differences obvious. Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message."
+        "body": "Contrast happens when two elements next to each other are clearly different: light against dark, large against small, thick against thin, or a warm color against a cool one. It works like a spotlight. In a product graphic for an online shop, white text placed over a busy photo may disappear, but the same text on a dark strip behind the photo becomes instantly readable. Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin. The key rule is to make differences obvious. Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message.",
+        "cards": [
+          {
+            "text": "It works like a spotlight.",
+            "icon": "bulb"
+          },
+          {
+            "text": "Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin.",
+            "icon": "cash"
+          },
+          {
+            "text": "The key rule is to make differences obvious.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message.",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Apply strong contrast so key elements stand out",
@@ -730,11 +784,11 @@
           "answers": [
             {
               "id": "gd-l03-using-contrast-q5-a0",
-              "text": "Prices in the same weight as the item names, only set on a shorter line"
+              "text": "Prices the same weight as the names, on a shorter line"
             },
             {
               "id": "gd-l03-using-contrast-q5-a1",
-              "text": "Prices in large bold type on a deep red band, with item names smaller on white"
+              "text": "Prices in large bold type on a deep red band; names smaller"
             },
             {
               "id": "gd-l03-using-contrast-q5-a2",
@@ -803,7 +857,25 @@
       "title": "Understanding Color Theory",
       "subtitle": "Color is a message, not just mood.",
       "intro": {
-        "body": "Color theory is a set of simple ideas for choosing colors on purpose. Primary colors, red, yellow and blue, mix into secondaries like green, orange and purple, and each sits warm or cool. Warm colors such as red and orange feel energetic and appetizing, so a food seller might use them for a burger promo. Cool colors like blue and green feel calm and fresh. Complementary colors sit opposite each other on the color wheel, like red and green, and they pop hard when paired, which makes them useful for emphasis rather than long text. Meaning matters too: red signals urgency or a sale, while green suggests health. Two or three colors used consistently usually beat a random rainbow."
+        "body": "Color theory is a set of simple ideas for choosing colors on purpose. Primary colors, red, yellow and blue, mix into secondaries like green, orange and purple, and each sits warm or cool. Warm colors such as red and orange feel energetic and appetizing, so a food seller might use them for a burger promo. Cool colors like blue and green feel calm and fresh. Complementary colors sit opposite each other on the color wheel, like red and green, and they pop hard when paired, which makes them useful for emphasis rather than long text. Meaning matters too: red signals urgency or a sale, while green suggests health. Two or three colors used consistently usually beat a random rainbow.",
+        "cards": [
+          {
+            "text": "Color theory is a set of simple ideas for choosing colors on purpose.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Primary colors, red, yellow and blue, mix into secondaries like green, orange and purple, and each sits warm or cool.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Cool colors like blue and green feel calm and fresh.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Two or three colors used consistently usually beat a random rainbow.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Describe warm, cool and complementary colors",
@@ -1027,7 +1099,25 @@
       "title": "Typography and Font Pairing",
       "subtitle": "Two fonts, one clear voice.",
       "intro": {
-        "body": "Typography is the style of your text: the typeface, its size, weight and spacing. Fonts fall into broad families. Serifs are tiny feet on letter strokes; faces with them often feel traditional, while clean faces without serifs feel modern and simple. Pairing means choosing fonts that work together. The common recipe is contrast plus restraint: use one strong font for headlines and one calm, readable font for body text, and stop at two or three fonts for a whole project. A resume, for example, gains polish when the name and section titles use a confident bold face while the details stay in a quiet, easy-to-read one. Two similar fonts mixed randomly look like an accident rather than a choice."
+        "body": "Typography is the style of your text: the typeface, its size, weight and spacing. Fonts fall into broad families. Serifs are tiny feet on letter strokes; faces with them often feel traditional, while clean faces without serifs feel modern and simple. Pairing means choosing fonts that work together. The common recipe is contrast plus restraint: use one strong font for headlines and one calm, readable font for body text, and stop at two or three fonts for a whole project. A resume, for example, gains polish when the name and section titles use a confident bold face while the details stay in a quiet, easy-to-read one. Two similar fonts mixed randomly look like an accident rather than a choice.",
+        "cards": [
+          {
+            "text": "Typography is the style of your text: the typeface, its size, weight and spacing.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Fonts fall into broad families.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Serifs are tiny feet on letter strokes; faces with them often feel traditional, while clean faces without serifs feel modern and simple.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Two similar fonts mixed randomly look like an accident rather than a choice.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Explain the personalities of different font families",
@@ -1160,7 +1250,7 @@
             },
             {
               "id": "gd-l05-typography-pairing-q4-a2",
-              "text": "One bold display font for the headline and one calm readable font for the details"
+              "text": "One bold display font for headlines, one calm readable font for details"
             },
             {
               "id": "gd-l05-typography-pairing-q4-a3",
@@ -1251,7 +1341,25 @@
       "title": "Alignment and Spacing",
       "subtitle": "Tidy layouts come from invisible lines.",
       "intro": {
-        "body": "Alignment means placing elements so their edges line up along invisible shared lines. When the left edges of a menu's items and prices sit on the same line, the layout feels tidy before anyone even reads it, because the brain enjoys order. Spacing is the breathing room between elements. Crowded layouts feel cheap and stressful; generous margins and gaps make content feel organized and worth trusting. These two work together: a strong column with consistent gaps between sections looks far more professional than decorative extras. In a phone layout tool, snapping elements to the same edge or spacing them at equal steps takes seconds, yet it is the fastest way to make an amateur design look considered."
+        "body": "Alignment means placing elements so their edges line up along invisible shared lines. When the left edges of a menu's items and prices sit on the same line, the layout feels tidy before anyone even reads it, because the brain enjoys order. Spacing is the breathing room between elements. Crowded layouts feel cheap and stressful; generous margins and gaps make content feel organized and worth trusting. These two work together: a strong column with consistent gaps between sections looks far more professional than decorative extras. In a phone layout tool, snapping elements to the same edge or spacing them at equal steps takes seconds, yet it is the fastest way to make an amateur design look considered.",
+        "cards": [
+          {
+            "text": "Alignment means placing elements so their edges line up along invisible shared lines.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "When the left edges of a menu's items and prices sit on the same line, the layout feels tidy before anyone even reads it.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "the brain enjoys order.",
+            "icon": "list"
+          },
+          {
+            "text": "These two work together: a strong column with consistent gaps between sections looks far more professional than decorative extras.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Align elements to shared edges",
@@ -1475,7 +1583,25 @@
       "title": "Composition and Balance",
       "subtitle": "Arrange the stage so nothing tips over.",
       "intro": {
-        "body": "Composition is the overall arrangement of everything, and balance is how visual weight spreads across the page. Every element carries weight: a big dark block feels heavy, a small light line feels light. A layout is balanced when that weight feels settled, not tipping sideways. Symmetrical balance mirrors elements around a center and feels formal, which suits a certificate. Asymmetrical balance pits different weights against each other, like a bold photo on one side answered by grouped text on the other, and feels lively. Composition needs a focal point where the eye lands first. On a barangay fiesta tarpaulin, a large photo on one side balanced by a clear title block on the other keeps the layout steady."
+        "body": "Composition is the overall arrangement of everything, and balance is how visual weight spreads across the page. Every element carries weight: a big dark block feels heavy, a small light line feels light. A layout is balanced when that weight feels settled, not tipping sideways. Symmetrical balance mirrors elements around a center and feels formal, which suits a certificate. Asymmetrical balance pits different weights against each other, like a bold photo on one side answered by grouped text on the other, and feels lively. Composition needs a focal point where the eye lands first. On a barangay fiesta tarpaulin, a large photo on one side balanced by a clear title block on the other keeps the layout steady.",
+        "cards": [
+          {
+            "text": "Composition is the overall arrangement of everything, and balance is how visual weight spreads across the page.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Every element carries weight: a big dark block feels heavy, a small light line feels light.",
+            "icon": "bulb"
+          },
+          {
+            "text": "Symmetrical balance mirrors elements around a center and feels formal, which suits a certificate.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "On a barangay fiesta tarpaulin, a large photo on one side balanced by a clear title block on the other keeps the layout steady.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Recognize symmetrical and asymmetrical balance",
@@ -1686,7 +1812,7 @@
             },
             {
               "id": "gd-l07-composition-balance-q5-a3",
-              "text": "Place the photo on one side and answer it with a clear title block on the other"
+              "text": "Photo on one side, answered by a clear title block on the other"
             }
           ],
           "correctAnswerId": "gd-l07-composition-balance-q5-a3"
@@ -1699,7 +1825,25 @@
       "title": "Designing for Readability and Accessibility",
       "subtitle": "If people cannot read it, it fails.",
       "intro": {
-        "body": "A design that cannot be read easily has failed, no matter how stylish it looks. Readability covers how comfortably people absorb your text: enough size, strong contrast between text and background, and comfortable spacing between lines. Accessibility goes further, it asks whether people of different abilities can still use it. Two habits cover most of it. First, keep text big and high-contrast, since many will view it on a small, dim phone screen. Second, never rely on color alone to carry meaning; red text that says sold out is invisible to colorblind viewers unless the words say it too. A buyer glancing at an online seller's product graphic in bright daylight should read the price in two seconds without squinting."
+        "body": "A design that cannot be read easily has failed, no matter how stylish it looks. Readability covers how comfortably people absorb your text: enough size, strong contrast between text and background, and comfortable spacing between lines. Accessibility goes further, it asks whether people of different abilities can still use it. Two habits cover most of it. First, keep text big and high-contrast, since many will view it on a small, dim phone screen. Second, never rely on color alone to carry meaning; red text that says sold out is invisible to colorblind viewers unless the words say it too. A buyer glancing at an online seller's product graphic in bright daylight should read the price in two seconds without squinting.",
+        "cards": [
+          {
+            "text": "A design that cannot be read easily has failed, no matter how stylish it looks.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Readability covers how comfortably people absorb your text: enough size, strong contrast between text and background, and comfortable spacing between lines.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "Two habits cover most of it.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "A buyer glancing at an online seller's product graphic in bright daylight should read the price in two seconds without squinting.",
+            "icon": "pricetag"
+          }
+        ]
       },
       "objectives": [
         "Check text size and contrast for easy reading",
@@ -1923,7 +2067,25 @@
       "title": "Understanding a Basic Design Workflow",
       "subtitle": "Brief, sketch, build, refine, ship.",
       "intro": {
-        "body": "Good designs come from a repeatable process, not a lucky first attempt. A basic workflow starts with a brief: what is the message, who is the audience and where will the design appear. Next, gather the content, the exact text, prices, dates and photos, so you never design blind. Then sketch rough thumbnails on paper, testing several arrangements before committing to one. Build the draft in your layout tool, apply hierarchy, contrast and spacing, then step away and review with fresh eyes. Show it to someone else and listen for where they stumble. Refine, run a final check for typos and dates, and export in the size the platform needs. A club flyer made this way stays on message."
+        "body": "Good designs come from a repeatable process, not a lucky first attempt. A basic workflow starts with a brief: what is the message, who is the audience and where will the design appear. Next, gather the content, the exact text, prices, dates and photos, so you never design blind. Then sketch rough thumbnails on paper, testing several arrangements before committing to one. Build the draft in your layout tool, apply hierarchy, contrast and spacing, then step away and review with fresh eyes. Show it to someone else and listen for where they stumble. Refine, run a final check for typos and dates, and export in the size the platform needs. A club flyer made this way stays on message.",
+        "cards": [
+          {
+            "text": "Good designs come from a repeatable process, not a lucky first attempt.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "A basic workflow starts with a brief: what is the message, who is the audience and where will the design appear.",
+            "icon": "chatbubbles"
+          },
+          {
+            "text": "Then sketch rough thumbnails on paper, testing several arrangements before committing to one.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "A club flyer made this way stays on message.",
+            "icon": "chatbubbles"
+          }
+        ]
       },
       "objectives": [
         "Order the steps of a basic design workflow",
@@ -2189,7 +2351,25 @@
       "title": "Your First Design Project",
       "subtitle": "One brief, one design, done properly.",
       "intro": {
-        "body": "Your first project should be small, real and needed by someone. A price poster for a sari-sari store, a flyer for a school club or a product graphic for an online seller all work well. Start from the brief: name the one action viewers should take. Collect your exact text and photos first. Sketch two or three thumbnails, then build the strongest one, applying the course ideas: a clear focal point, hierarchy, contrast, two fonts at most, aligned edges and spacing. Before calling it finished, run a checklist: can a stranger get the message in three seconds, is every word readable at arm's length, are the details correct? Then export, share it and note one improvement for next time."
+        "body": "Your first project should be small, real and needed by someone. A price poster for a sari-sari store, a flyer for a school club or a product graphic for an online seller all work well. Start from the brief: name the one action viewers should take. Collect your exact text and photos first. Sketch two or three thumbnails, then build the strongest one, applying the course ideas: a clear focal point, hierarchy, contrast, two fonts at most, aligned edges and spacing. Before calling it finished, run a checklist: can a stranger get the message in three seconds, is every word readable at arm's length, are the details correct? Then export, share it and note one improvement for next time.",
+        "cards": [
+          {
+            "text": "Your first project should be small, real and needed by someone.",
+            "icon": "clipboard"
+          },
+          {
+            "text": "A price poster for a sari-sari store, a flyer for a school club or a product graphic for an online seller all work well.",
+            "icon": "pricetag"
+          },
+          {
+            "text": "Collect your exact text and photos first.",
+            "icon": "camera"
+          },
+          {
+            "text": "Then export, share it and note one improvement for next time.",
+            "icon": "time"
+          }
+        ]
       },
       "objectives": [
         "Plan a small real design from brief to export",
