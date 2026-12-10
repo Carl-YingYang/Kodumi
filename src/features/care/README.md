@@ -13,7 +13,9 @@ catalog data, perks, power math, lesson logic or existing persistence formats.
 | File | Role |
 | --- | --- |
 | `careConstants.ts` | Every rate, threshold, cap and reward (tune here). |
-| `careEngine.ts` | Pure state functions (`tickCareData`, `computeMood`, `resolveFeed`/`applyFeed`, `resolvePlay`/`applyPlay`, `toggleSleep`, `resolvePet`/`applyPet`, `claimRoutine`, `canEvolve`/`applyEvolve`). No React/RN/storage. |
+| `careEngine.ts` | Pure state functions (`tickCareData` with auto-wake, `wakeIfRested`, `computeMood`, `resolveFeed`/`applyFeed`, `resolvePlay`/`applyPlay`, `toggleSleep`, `resolvePet`/`applyPet`, `claimRoutine`, `canEvolve`/`applyEvolve`). No React/RN/storage. |
+| `visualState.ts` | Pure display-state derivation: sleeping frames ONLY when `care.sleeping` — low energy/idle time surface as idle + a brief yawn reaction, never the sleeping loop. |
+| `dayNight.ts` | Pure day/night sky factor from local time (smoothstep dawn/dusk; day 07:00–17:30, night 19:00–05:30) + the dev-only time override singleton. |
 | `careTypes.ts` | State shapes and action results. |
 | `persistence.ts` | `care_state` table (migration v6), scope-keyed like `market_state`, debounced trailing writes (300 ms), flush on scope switch/background, `sanitizeCareData` fallbacks. |
 | `careStore.tsx` | `CareProvider`/`useCareStore` React context; coordinates Inkbits with the market store's atomic `spend`/`earn`. |
@@ -57,11 +59,18 @@ Ticks run when the app loads, when it returns to the foreground, and on a light
 | --- | --- | --- | --- |
 | Hunger | 70/12 ≈ 5.83 | ×0.4 | full bar → ~30 in 12 h |
 | Happiness | 60/12 = 5 | ×0.4 | |
-| Energy | 50/12 ≈ 4.17 | **+14/h** | sleeping restores faster than it decays |
+| Energy | 50/12 ≈ 4.17 | **+600/h (10/min)** | a 0→100 sleep takes exactly **10 minutes**; auto-wakes at 100 on the next tick/foreground |
 
 - **Absence cap**: decay can never pull a need below **20** (no matter how long
   the app was closed). Values already below 20 (e.g. Energy spent by playing)
   are never *raised* by decay.
+- **Sleep math is timestamp-based** (`sleepStartedAt` → `now`), so sleep that
+  completes while the app is CLOSED resolves correctly on the next tick or
+  foreground. The companion **auto-wakes at full Energy** through the same pure
+  wake path as a manual wake (`wakeIfRested` / the tick): nap counting, per-day
+  nap caps + GP, and the routine's Nap task all apply. Sleeping frames on the
+  stage play ONLY while `care.sleeping` is true (see `visualState.ts`) — low
+  energy shows a brief yawn reaction, never the sleeping loop.
 - **Clock safety**: `now < lastTickAt` → the tick is a no-op (clock moved back).
 - **Day rollover**: on a new local date the routine and per-day counters reset;
   the streak breaks to 0 when the day before today was not completed (best kept).
@@ -81,7 +90,7 @@ needs ≥ 75 read `happy` → else `idle`. Drives expressions and thought bubble
 | --- | --- | --- | --- |
 | Feed | hunger < 90, awake | +hunger per food; cost paid atomically (full → `not_hungry`, no cost; short on Inkbits → `insufficient_inkbits`, rice ball always free) | first 3 feeds/day: rice 4, dumpling 7, fruit 10 |
 | Play session | energy ≥ 15, happiness < 90, awake | +22 happiness, −10 energy, −8 hunger | first 3 sessions/day: 6 |
-| Sleep (toggle) | always; nap counts after ≥ 20 s | energy rises in real time while asleep | first 2 counted naps/day: 5 |
+| Sleep (toggle) | always; nap counts after ≥ 20 s | energy rises in real time (10/min, 0→100 in 10 min); AUTO-wakes at 100 | first 2 counted naps/day: 5 |
 | Pet (touch) | awake, ≤ 6/min | +2 happiness per pet | **0** (never) |
 | Routine claim | all 3 tasks done, unclaimed | Inkbits reward + streak | +12 |
 

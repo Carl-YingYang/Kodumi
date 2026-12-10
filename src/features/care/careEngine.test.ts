@@ -34,6 +34,7 @@ import {
   stageProgress,
   tickCareData,
   toggleSleep,
+  wakeIfRested,
 } from './careEngine';
 import type { CareData, CompanionCare } from './careTypes';
 
@@ -144,9 +145,12 @@ export function runCareEngineTests(): string[] {
   {
     // Sleeping: energy GROWS faster than it decays; hunger decays slower.
     const out = decayNeeds({ hunger: 100, happiness: 100, energy: 50 }, NOON - HOUR, NOON, true);
-    approx(out.needs.energy, 64, 'sleeping restores energy (+14/h)');
+    eq(out.needs.energy, 100, 'sleeping restores energy (10/min: 50 + 60 clamps to 100)');
     approx(out.needs.hunger, 100 - (70 / 12) * 0.4, 'sleeping hunger decays at 40%');
     ok(out.needs.energy > 50, 'sleeping energy rises');
+    // Rate check: 3 minutes at 10 Energy/min restores exactly 30 (40 -> 70).
+    const partial = decayNeeds({ hunger: 100, happiness: 100, energy: 40 }, NOON - 3 * 60_000, NOON, true);
+    approx(partial.needs.energy, 70, 'sleeping restores exactly 10 Energy per minute');
   }
   {
     // Full energy while asleep clamps at 100.
@@ -317,6 +321,47 @@ export function runCareEngineTests(): string[] {
     const third = toggleSleep(asleep3, 'kodumi', NOON + 80_000);
     ok(!third.result.napCounted, 'third nap of the day grants no GP');
     eq(careOf(third.data, 'kodumi').growthPoints, 5, 'sleep GP capped at 2/day (one counted nap so far)');
+  }
+
+  // --- Auto-wake at full Energy (10-minute sleep) ---------------------------------
+  {
+    // Energy 0 companion falls asleep; SLEEP_ENERGY_PER_HOUR = 60 (10/min)
+    // means 0 -> 100 takes exactly 10 minutes. The tick wakes it, counts the
+    // nap (>= 20s), and ticks the routine Nap task.
+    const start = defaultCareData(NOON);
+    const seeded: CareData = {
+      ...start,
+      companions: { kodumi: { ...fixtureCare(NOON), needs: { hunger: 60, happiness: 60, energy: 0 }, sleeping: true, sleepStartedAt: NOON } },
+    };
+    const tenMin = tickCareData(seeded, 'kodumi', NOON + 10 * 60_000);
+    const woken = careOf(tenMin.data, 'kodumi');
+    ok(!woken.sleeping, 'tick auto-wakes at full Energy');
+    eq(woken.needs.energy, 100, 'auto-wake leaves Energy at 100');
+    eq(woken.sleepStartedAt, null, 'auto-wake clears sleepStartedAt');
+    ok(tenMin.data.routine.done.sleep, 'auto-wake counts the nap for the routine');
+    eq(woken.growthPoints, 5, 'auto-wake grants the nap GP (>= min nap, under daily cap)');
+
+    // Timestamp-based: sleep completed while the app was CLOSED resolves on
+    // the first tick after reopening (same call, one big time jump).
+    const closed = defaultCareData(NOON);
+    const seededClosed: CareData = {
+      ...closed,
+      companions: { kodumi: { ...fixtureCare(NOON), needs: { hunger: 60, happiness: 60, energy: 5 }, sleeping: true, sleepStartedAt: NOON } },
+    };
+    const reopened = tickCareData(seededClosed, 'kodumi', NOON + 9.5 * 60_000);
+    const r = careOf(reopened.data, 'kodumi');
+    approx(r.needs.energy, 100, 'app-closed sleep restores to 100 on reopen (timestamp math)');
+    ok(!r.sleeping, 'companion auto-wakes on the reopen tick');
+
+    // Not-full Energy: stays asleep.
+    const mid = tickCareData(seeded, 'kodumi', NOON + 5 * 60_000);
+    ok(careOf(mid.data, 'kodumi').sleeping, 'Energy 50 after 5 min -> still sleeping');
+    approx(careOf(mid.data, 'kodumi').needs.energy, 50, '5 minutes of sleep restores 50 Energy');
+
+    // wakeIfRested direct: awake companion untouched.
+    const awake = defaultCareData(NOON);
+    eq(wakeIfRested(awake, 'kodumi', NOON).woke, false, 'wakeIfRested ignores awake companions');
+    eq(wakeIfRested(seeded, null, NOON).woke, false, 'wakeIfRested without equipped is a no-op');
   }
 
   // --- Pet cap ------------------------------------------------------------------

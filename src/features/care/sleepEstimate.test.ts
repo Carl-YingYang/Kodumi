@@ -43,26 +43,25 @@ export function runSleepEstimateTests(): string[] {
   passed = 0;
 
   // --- Contract anchor: the rate comes from careConstants (never duplicated) --
-  eq(SLEEP_ENERGY_PER_HOUR, 14, 'SLEEP_ENERGY_PER_HOUR stays 14 in careConstants');
+  // 600/h = 10 Energy per MINUTE: 0 -> 100 in exactly 10 minutes.
+  eq(SLEEP_ENERGY_PER_HOUR, 600, 'SLEEP_ENERGY_PER_HOUR stays 600 (10-min full sleep) in careConstants');
 
   // --- sleepRemainingMinutes ---------------------------------------------------
-  // 100/14 h = 7.142857h -> *60 = 428.571... -> ceil 429.
-  eq(sleepRemainingMinutes(0, SLEEP_ENERGY_PER_HOUR), 429, 'energy 0 -> 429 minutes');
-  // 50/14 h -> 214.285... -> ceil 215.
-  eq(sleepRemainingMinutes(50, SLEEP_ENERGY_PER_HOUR), 215, 'energy 50 -> 215 minutes');
-  // 25/14 h -> 107.142... -> ceil 108.
-  eq(sleepRemainingMinutes(75, SLEEP_ENERGY_PER_HOUR), 108, 'energy 75 -> 108 minutes');
-  // 10/14 h -> 42.857... -> ceil 43.
-  eq(sleepRemainingMinutes(90, SLEEP_ENERGY_PER_HOUR), 43, 'energy 90 -> 43 minutes');
+  // 100/600 h * 60 = 10 minutes.
+  eq(sleepRemainingMinutes(0, SLEEP_ENERGY_PER_HOUR), 10, 'energy 0 -> 10 minutes (the 10-minute sleep)');
+  eq(sleepRemainingMinutes(50, SLEEP_ENERGY_PER_HOUR), 5, 'energy 50 -> 5 minutes');
+  eq(sleepRemainingMinutes(75, SLEEP_ENERGY_PER_HOUR), 3, 'energy 75 -> 3 minutes');
+  eq(sleepRemainingMinutes(90, SLEEP_ENERGY_PER_HOUR), 1, 'energy 90 -> 1 minute');
+  eq(sleepRemainingMinutes(95, SLEEP_ENERGY_PER_HOUR), 1, 'energy 95 -> ceil to 1 minute');
   eq(sleepRemainingMinutes(100, SLEEP_ENERGY_PER_HOUR), 0, 'energy 100 -> 0 minutes');
-  eq(sleepRemainingMinutes(68, SLEEP_ENERGY_PER_HOUR), 138, 'energy 68 -> 138 minutes (2h 18m)');
+  eq(sleepRemainingMinutes(68, SLEEP_ENERGY_PER_HOUR), 4, 'energy 68 -> 4 minutes');
 
   // Degenerate / out-of-range inputs.
   eq(sleepRemainingMinutes(100, 0), 0, 'rate 0 -> 0 minutes');
   eq(sleepRemainingMinutes(50, -14), 0, 'negative rate -> 0 minutes');
   eq(sleepRemainingMinutes(-20, SLEEP_ENERGY_PER_HOUR), 0, 'negative energy clamps to 100 -> 0 minutes');
   eq(sleepRemainingMinutes(140, SLEEP_ENERGY_PER_HOUR), 0, 'energy above 100 clamps to 100 -> 0 minutes');
-  eq(sleepRemainingMinutes(0, 60), 100, 'rate 60/h -> 100 minutes for a full bar');
+  eq(sleepRemainingMinutes(0, 14), 429, 'rate 14/h -> 429 minutes for a full bar (legacy rate math stays exact)');
   ok(sleepRemainingMinutes(10, SLEEP_ENERGY_PER_HOUR) > 0, 'estimate is strictly positive below full');
 
   // --- formatSleepEta ------------------------------------------------------------
@@ -82,10 +81,11 @@ export function runSleepEstimateTests(): string[] {
   eq(sleepStatusMessage(429), 'Zzz... Resting', '429 minutes -> resting message');
 
   // --- Convenience bundle (the UI's single call) -----------------------------------
-  eq(sleepEtaFromEnergy(0).minutes, 429, 'sleepEtaFromEnergy(0) -> 429 minutes');
-  eq(sleepEtaFromEnergy(0).label, '7h 9m', 'sleepEtaFromEnergy(0) label');
+  eq(sleepEtaFromEnergy(0).minutes, 10, 'sleepEtaFromEnergy(0) -> 10 minutes');
+  eq(sleepEtaFromEnergy(0).label, '10m', 'sleepEtaFromEnergy(0) label');
   eq(sleepEtaFromEnergy(100).status, 'Fully rested! Your companion is ready to wake up.', 'sleepEtaFromEnergy(100) status');
-  eq(sleepEtaFromEnergy(90).label, '43m', 'sleepEtaFromEnergy(90) label');
+  eq(sleepEtaFromEnergy(90).label, '1m', 'sleepEtaFromEnergy(90) label');
+  eq(sleepEtaFromEnergy(97).label, '1m', 'sleepEtaFromEnergy(97) label ("Almost ready" band in the card)');
 
   return failures;
 }

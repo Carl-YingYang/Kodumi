@@ -234,7 +234,10 @@ export interface TickOutcome {
 
 /**
  * One care tick: day rollover (routine/counters/streak) + needs decay for the
- * EQUIPPED companion only. Safe to call freely (idempotent for the same `now`).
+ * EQUIPPED companion only + AUTO-WAKE when a sleeping companion's Energy
+ * reaches 100 (timestamp-based, so sleep that completed while the app was
+ * closed resolves on the next tick/foreground). Safe to call freely
+ * (idempotent for the same `now`).
  */
 export function tickCareData(data: CareData, equippedId: string | null, now: number): TickOutcome {
   // 1) Local-day rollover (routine reset, streak break check, counter reset).
@@ -246,14 +249,22 @@ export function tickCareData(data: CareData, equippedId: string | null, now: num
   if (equippedId) {
     const entry = companions[equippedId] ?? defaultCompanionCare(now);
     const decayed = decayNeeds(entry.needs, entry.lastTickAt, now, entry.sleeping);
+    const needs = decayed.changed ? decayed.needs : entry.needs;
+
+    // 3) Auto-wake at full Energy (same pure wake path as a manual wake:
+    //    nap counting, GP cap, routine task). SLEEP_ENERGY_PER_HOUR = 10
+    //    Energy/min means a 0->100 sleep takes 10 minutes. Checked BEFORE
+    //    the commit condition: a full bar ends the sleep even when the
+    //    decay produced no numeric delta.
+    if (entry.sleeping && needs.energy >= 100) {
+      const wake = applyWake(rolled.data, equippedId, { ...entry, needs, lastTickAt: now }, now);
+      return { data: wake.data, changed: true };
+    }
+
     if (decayed.changed || entry.lastTickAt !== now) {
       companions = {
         ...companions,
-        [equippedId]: {
-          ...entry,
-          needs: decayed.changed ? decayed.needs : entry.needs,
-          lastTickAt: now,
-        },
+        [equippedId]: { ...entry, needs, lastTickAt: now },
       };
       changed = true;
     }
@@ -445,18 +456,54 @@ export function toggleSleep(data: CareData, equippedId: string | null, now: numb
     };
   }
 
-  const napMs = Math.max(0, now - (care.sleepStartedAt ?? now));
-  const sleeps = care.today.sleeps + 1;
+  const wake = applyWake(data, equippedId, care, now);
+  return {
+    data: wake.data,
+    result: { sleeping: false, napCounted: wake.counted, napMs: wake.napMs, gpGranted: wake.gpGranted },
+  };
+}
+
+/**
+ * AUTO-WAKE: a sleeping companion whose Energy reached 100 wakes up on the
+ * next tick/foreground through the SAME pure wake path as a manual wake
+ * (nap counting after SLEEP_MIN_NAP_MS, per-day nap caps + GP, the routine's
+ * Nap task). Timestamp-based via sleepStartedAt, so sleep that finished
+ * while the app was closed resolves correctly. Never called for awake
+ * companions; returns the input data untouched when there is nothing to do.
+ */
+export function wakeIfRested(data: CareData, equippedId: string | null, now: number): { data: CareData; woke: boolean; napCounted: boolean; gpGranted: number } {
+  if (!equippedId) return { data, woke: false, napCounted: false, gpGranted: 0 };
+  const care = data.companions[equippedId];
+  if (!care || !care.sleeping) return { data, woke: false, napCounted: false, gpGranted: 0 };
+  if (care.needs.energy < 100) return { data, woke: false, napCounted: false, gpGranted: 0 };
+  const wake = applyWake(data, equippedId, care, now);
+  return { data: wake.data, woke: true, napCounted: wake.counted, gpGranted: wake.gpGranted };
+}
+
+/**
+ * Shared wake path for BOTH the manual toggle and the auto-wake: counts the
+ * nap after SLEEP_MIN_NAP_MS (first DAILY_ACTION_CAPS.sleeps naps/day grant
+ * GP), ticks the routine's Nap task when counted, marks the care day, and
+ * clears the sleeping flags. Operates on a withToday clone; never mutates
+ * the caller's entry.
+ */
+function applyWake(data: CareData, equippedId: string, care: CompanionCare, now: number): { data: CareData; counted: boolean; napMs: number; gpGranted: number } {
+  const today = localDateKey(now);
+  const withDay = withToday(care, today);
+  const napMs = Math.max(0, now - (withDay.sleepStartedAt ?? now));
+  const sleeps = withDay.today.sleeps + 1;
   const counted = napMs >= SLEEP_MIN_NAP_MS && sleeps <= DAILY_ACTION_CAPS.sleeps;
-  const granted = counted ? grantGp(care, GP_SLEEP) : 0;
-  care.sleeping = false;
-  care.sleepStartedAt = null;
-  care.today = { ...care.today, sleeps };
-  if (counted) markCareDay(care, today);
+  const granted = counted ? grantGp(withDay, GP_SLEEP) : 0;
+  withDay.sleeping = false;
+  withDay.sleepStartedAt = null;
+  withDay.today = { ...withDay.today, sleeps };
+  if (counted) markCareDay(withDay, today);
   const routine = counted ? { ...data.routine, done: { ...data.routine.done, sleep: true } } : data.routine;
   return {
-    data: commitCompanion(data, equippedId, care, routine),
-    result: { sleeping: false, napCounted: counted, napMs, gpGranted: granted },
+    data: commitCompanion(data, equippedId, withDay, routine),
+    counted,
+    napMs,
+    gpGranted: granted,
   };
 }
 

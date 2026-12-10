@@ -31,8 +31,15 @@ export const DECAY_PER_HOUR: Record<'hunger' | 'happiness' | 'energy', number> =
 /** While asleep, hunger/happiness decay at this fraction of their awake rate. */
 export const SLEEP_DECAY_FACTOR = 0.4;
 
-/** Energy restored per hour while asleep (faster than it decays awake). */
-export const SLEEP_ENERGY_PER_HOUR = 14;
+/**
+ * Energy restored per hour while asleep.
+ * 10 Energy per MINUTE = 600 per hour, so a sleep from 0 to 100 takes
+ * exactly 10 MINUTES (the tuned nap length: meaningful rest, still
+ * snackable). The restore is timestamp-based (sleepStartedAt -> now), so it
+ * keeps working while the app is closed; the companion auto-wakes at 100 on
+ * the next tick or foreground (pure wakeIfRested in careEngine).
+ */
+export const SLEEP_ENERGY_PER_HOUR = 600;
 
 /**
  * Absence cap: needs decay can never pull a value below this floor, no matter

@@ -8,9 +8,10 @@
  *    idle. ONE effective care pet per qualifying hold (engine caps it).
  *  - Drag: 8-way look-around via the static rotation frames
  *    (`directionFromTouch`), snapping back to south on release.
- *  - ~15s without input + low Energy: yawns into a sleepy pose (cosmetic —
- *    NOT the care sleep; same two-phase sleeping playback: intro once, then
- *    the restricted resting frames 05-08); any touch snaps it out.
+ *  - ~15s without input + low Energy: a BRIEF YAWN (the surprised pose, two
+ *    cycles) — NEVER the sleeping loop. Low energy otherwise speaks through
+ *    the room's moon thought bubble; idle time can never show sleep frames
+ *    (features/care/visualState.ts: sleeping ONLY from care.sleeping).
  *  - Cheer (accessibility action): happy (two cycles) + hearts + sparkles.
  *
  * ANIMATION CONTRACT (see features/companions/characterPlayback.ts):
@@ -20,14 +21,17 @@
  *  - Sleep plays TWO explicit phases inside the PNG renderer (frame-counted
  *    on the shared ticker, never a timeout): a one-pass falling-asleep
  *    introduction (sleeping 00-08) on a GENUINE awake -> sleeping transition
- *    — care sleep toggled on, or the cosmetic low-energy yawn — then the
+ *    (care sleep toggled on — nothing else), then the
  *    resting 05-08 loop until wake. A mount with the companion ALREADY
  *    persisted as sleeping starts directly in the resting loop (a remount,
  *    app restart or tab refocus never replays the falling-asleep pass).
  *    Pause/resume preserves the phase and frame position; waking settles to
  *    idle from its first frame.
- *  - Display-state priority: care sleep > eating > pet hold > finite
- *    reaction > cosmetic sleepy > idle.
+ *  - Display-state priority (features/care/visualState.ts): care sleep >
+ *    eating > pet hold > finite reaction > idle. THE sleeping frames play
+ *    ONLY when care.sleeping is true — waking (button, tap or auto-wake)
+ *    immediately shows surprised then idle and the sleep playback state is
+ *    torn down with the state change (PixelCharacter).
  *  - Pause/unmount cancels transient reactions (they never resume stale);
  *    persistent care states re-derive from props on resume. Latest
  *    interaction wins — a new reaction restarts from its first frame and
@@ -58,6 +62,7 @@ import { CareParticles, type CareParticlesHandle } from './CareParticles';
 import { CompanionArt } from '@/components/companions/CompanionArt';
 import { directionFromTouch } from '@/components/characters/PixelCharacter';
 import type { CareStage as GrowthStage } from '@/features/care/careTypes';
+import { deriveVisualState } from '@/features/care/visualState';
 import { CODED_REACTION_MS, SLEEPING_INTRO_WINDOW, SLEEPING_LOOP_WINDOW, type SleepPlayback } from '@/features/companions/characterPlayback';
 import { hasCharacterArt } from '@/features/companions/characterManifest';
 import { resolveStageArtId } from '@/features/companions/stageArt';
@@ -115,7 +120,8 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   /** Playback generation — bumping it restarts the reaction from frame 0 and
    *  invalidates the previous run's completion (latest interaction wins). */
   const [playbackId, setPlaybackId] = useState(0);
-  const [cosmeticSleepy, setCosmeticSleepy] = useState(false);
+  // Cosmetic-sleep REMOVED: idle time / low energy must never show sleeping
+  // frames. The low-energy idle beat is now a brief yawn REACTION below.
 
   const particlesRef = useRef<CareParticlesHandle>(null);
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -128,6 +134,8 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   const movedRef = useRef(false);
   const sleepingRef = useRef(sleeping);
   sleepingRef.current = sleeping;
+  /** Stable access to startReaction for timer callbacks defined before it. */
+  const startReactionRef = useRef<(next: CharacterAnimState) => void>(() => {});
   const lockedRef = useRef(inputLocked);
   lockedRef.current = inputLocked;
 
@@ -150,40 +158,46 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     reactTimer.current = null;
   }, []);
 
-  /** Cancel any transient reaction (and its static fallback timer). */
+  /** Cancel any transient reaction (its fallback timer dies with the
+   *  reaction state via the static-fallback effect's cleanup). */
   const cancelReaction = useCallback(() => {
-    if (reactTimer.current) {
-      clearTimeout(reactTimer.current);
-      reactTimer.current = null;
-    }
     setReaction(null);
   }, []);
 
   /**
-   * Start a temporary reaction. Frame-counted two-loop playback for the PNG
-   * path (completion via PixelCharacter); a bounded static two-beat duration
-   * for the code-drawn path and for reduced motion (the ticker never runs
-   * there, so completion must come from a timer). Latest call wins: the new
-   * run starts from its first frame and the old run can never resolve it.
+   * Start a temporary reaction (STATE ONLY — timers live in the
+   * static-fallback effect below). Frame-counted two-loop playback for the
+   * PNG path (completion via PixelCharacter); a bounded static two-beat
+   * duration for the code-drawn path and for reduced motion. Latest call
+   * wins: the new run starts from its first frame and the old run can never
+   * resolve it.
    */
-  const startReaction = useCallback(
-    (next: CharacterAnimState) => {
-      if (reactTimer.current) {
-        clearTimeout(reactTimer.current);
-        reactTimer.current = null;
-      }
-      reactionGen.current += 1;
-      setReaction(next);
-      setPlaybackId(reactionGen.current);
-      if (!usesPng || reducedMotion) {
-        reactTimer.current = setTimeout(() => {
-          reactTimer.current = null;
-          setReaction(null);
-        }, CODED_REACTION_MS);
-      }
-    },
-    [reducedMotion, usesPng],
-  );
+  const startReaction = useCallback((next: CharacterAnimState) => {
+    reactionGen.current += 1;
+    setReaction(next);
+    setPlaybackId(reactionGen.current);
+  }, []);
+  startReactionRef.current = startReaction;
+
+  /**
+   * Static-fallback completion: when the run cannot be frame-counted (the
+   * code-drawn path, or reduced motion where the ticker never runs), the
+   * bounded CODED_REACTION_MS timer clears the reaction. Re-armed per
+   * playbackId so the LATEST run always wins, and torn down automatically
+   * on reaction change/unmount (no leaked timers across state changes).
+   */
+  useEffect(() => {
+    if (!reaction || petting) return undefined;
+    if (usesPng && !reducedMotion) return undefined;
+    const timer = setTimeout(() => {
+      reactTimer.current = null;
+      setReaction(null);
+    }, CODED_REACTION_MS);
+    reactTimer.current = timer;
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [reaction, playbackId, petting, usesPng, reducedMotion]);
 
   /** Finite-run completion from the PNG renderer (fires exactly once per run;
    *  a newer run has already torn this run's subscription down). */
@@ -194,8 +208,13 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   const resetIdle = useCallback(() => {
     if (idleTimer.current) clearTimeout(idleTimer.current);
     idleTimer.current = setTimeout(() => {
-      // Cosmetic sleepy (never the care sleep): only when energy is low.
-      setCosmeticSleepy(true);
+      // Low-energy idle beat: a BRIEF yawn reaction (two cycles of the
+      // surprised pose). NEVER the sleeping loop — sleeping frames are
+      // reserved for care.sleeping (visualState.ts). Sleeping companions
+      // simply keep resting; awake low-energy ones yawn once.
+      if (!sleepingRef.current) {
+        startReactionRef.current('surprised');
+      }
     }, IDLE_MS);
   }, []);
 
@@ -223,10 +242,17 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
       setReaction(null);
       setPetting(false);
     } else {
-      // Waking settles to idle: clear the cosmetic sleepy pose so the
-      // companion does not keep showing sleep frames after the care sleep
-      // ends. A fresh wake reaction (set in the same batch) survives.
-      setCosmeticSleepy(false);
+      // WAKING (dock button, card button, tap, or auto-wake): immediately
+      // surprised-then-idle. The render-phase adjustment makes the FIRST
+      // awake frame already show the wake reaction; the sprite's sleep
+      // playback tears down with the sleeping prop flip (PixelCharacter),
+      // so sleep frames can never linger. A tap-wake's own reaction
+      // (startReaction in the touch handlers) supersedes this one —
+      // latest wins — and no hold can survive the transition.
+      setPetting(false);
+      reactionGen.current += 1;
+      setReaction('surprised');
+      setPlaybackId(reactionGen.current);
     }
   }
 
@@ -242,7 +268,16 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   // Entering care sleep while the cosmetic sleep is already showing is NOT
   // a new flip (the companion never visually woke), so no second intro
   // plays; waking flips it back off and the next genuine sleep re-arms it.
-  const sleepDisplay = sleeping || cosmeticSleepy;
+  // Sleep display IS the care flag (one source of truth). `sleepFromAwake`
+  // marks the CURRENT sleeping period as having begun with a GENUINE
+  // awake -> sleeping flip (care sleep toggled on): only then does the
+  // renderer play the one-pass falling-asleep introduction (00-08) before
+  // the resting 05-08 loop. A mount with the companion ALREADY persisted as
+  // sleeping initializes prevSleepDisplay to true and never flips, so
+  // playback begins directly in the resting loop — a remount or app
+  // restart never replays the introduction. Entering care sleep always IS
+  // a genuine flip; waking flips it back off and the next sleep re-arms it.
+  const sleepDisplay = sleeping;
   const [prevSleepDisplay, setPrevSleepDisplay] = useState(sleepDisplay);
   const [sleepFromAwake, setSleepFromAwake] = useState(false);
   if (sleepDisplay !== prevSleepDisplay) {
@@ -258,7 +293,8 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   const [prevEnergyLow, setPrevEnergyLow] = useState(energyLow);
   if (energyLow !== prevEnergyLow) {
     setPrevEnergyLow(energyLow);
-    if (!energyLow) setCosmeticSleepy(false);
+    // No cosmetic state to clear any more: recovery just stops future yawns
+    // (the idle timer checks the ref when it fires).
   }
 
   // Timers and refs are cleared in effects (never during render): a cleared
@@ -287,7 +323,6 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     if (paused) return;
     onInteract?.();
     resetIdle();
-    setCosmeticSleepy(false);
     if (sleepingRef.current) {
       onWakeRequest?.();
       startReaction('surprised');
@@ -306,7 +341,6 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     if (paused) return;
     onInteract?.();
     resetIdle();
-    setCosmeticSleepy(false);
     startReaction('happy');
     particlesRef.current?.burst('sparkle', 6);
   }, [onInteract, paused, startReaction, resetIdle]);
@@ -333,7 +367,6 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
       heldRef.current = false;
       movedRef.current = false;
       resetIdle();
-      setCosmeticSleepy(false);
       if (sleepingRef.current) {
         // The first touch wakes; the room handles the care-sleep toggle.
         onWakeRequest?.();
@@ -390,16 +423,13 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
   }, [direction, paused, petting, poke, startReaction, resetIdle]);
 
   // --- Visual state resolution ----------------------------------------------
-  // Display-state priority (one state wins, never two at once):
-  // care sleep > eating > pet hold > finite reaction > cosmetic sleepy > idle.
-  const displayState: CharacterAnimState = (() => {
-    if (sleeping) return 'sleeping';
-    if (baseState === 'eating') return 'eating';
-    if (petting) return 'happy';
-    if (reaction) return reaction;
-    if (cosmeticSleepy) return 'sleeping';
-    return baseState;
-  })();
+  // ONE pure source of truth (features/care/visualState.ts): the sleeping
+  // frames play ONLY when care.sleeping is true; low energy / idle time
+  // surface as idle + the room's moon bubble or the brief yawn reaction.
+  const displayState: CharacterAnimState = deriveVisualState(
+    { sleeping },
+    { eating: baseState === 'eating', petting, reaction },
+  );
   /** A reaction is frame-counted only on the PNG path with full motion. */
   const finite = Boolean(reaction) && !petting && !reducedMotion && usesPng;
   const activeDirection = lookDirection ?? direction;
@@ -420,7 +450,7 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     [poke, petPulse, cheer],
   );
 
-  const floating = !cosmeticSleepy && !sleeping && !activeDirection && displayState === 'idle' && !reducedMotion && !paused;
+  const floating = !sleeping && !activeDirection && displayState === 'idle' && !reducedMotion && !paused;
 
   return (
     <View
