@@ -81,7 +81,21 @@
       "title": "What Is a Bank and How Does It Work?",
       "subtitle": "Where your money lives and moves.",
       "intro": {
-        "body": "A bank is a licensed business that keeps money safe and moves it where it needs to go. When you deposit money, the bank holds it in an account under your name and returns it whenever you ask, and it uses the pooled deposits to lend to other people who need funds. Banks also let you send and receive money, pay bills, and withdraw cash at machines. For example, when a student deposits a ₱500 allowance at a local bank, the amount is recorded, kept secure, and available for withdrawal or transfer later."
+        "body": "A bank is a licensed business that keeps money safe and moves it where it needs to go. When you deposit money, the bank holds it in an account under your name and returns it whenever you ask, and it uses the pooled deposits to lend to other people who need funds. Banks also let you send and receive money, pay bills, and withdraw cash at machines. For example, when a student deposits a ₱500 allowance at a local bank, the amount is recorded, kept secure, and available for withdrawal or transfer later.",
+        "cards": [
+          {
+            "text": "A bank is a licensed business that keeps money safe and moves it where it needs to go.",
+            "icon": "cash"
+          },
+          {
+            "text": "Banks also let you send and receive money, pay bills, and withdraw cash at machines.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, when a student deposits a ₱500 allowance at a local bank, the amount is recorded, kept secure, and available for withdrawal or transfer later.",
+            "icon": "card"
+          }
+        ]
       },
       "objectives": [
         "Explain the main services a bank provides",
@@ -274,7 +288,7 @@
           "learningObjective": "Choose a bank service that matches two needs.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "Ana wants a safe place for ₱2,000 she earned selling cookies, and she wants to send part of it to her mother in another province. Which option fits both needs?",
+          "prompt": "Ana wants a safe place for ₱2,000 from cookie sales and a way to send part to her mother in another province. Which option fits both?",
           "explanation": "A savings account keeps her money safe and lets her transfer funds, which matches both of her needs at once.",
           "xp": 12,
           "answers": [
@@ -305,7 +319,25 @@
       "title": "Understanding Basic Bank Accounts",
       "subtitle": "Pick the account that fits your day.",
       "intro": {
-        "body": "Bank accounts come in basic types designed for different uses. A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund. A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries. Some banks offer student or basic accounts with low requirements, so it is worth asking about options. For example, a student saving for a graduation trip would keep the fund in a savings account, while a sari-sari store owner collecting daily payments might prefer a checking account."
+        "body": "Bank accounts come in basic types designed for different uses. A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund. A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries. Some banks offer student or basic accounts with low requirements, so it is worth asking about options. For example, a student saving for a graduation trip would keep the fund in a savings account, while a sari-sari store owner collecting daily payments might prefer a checking account.",
+        "cards": [
+          {
+            "text": "Bank accounts come in basic types designed for different uses.",
+            "icon": "card"
+          },
+          {
+            "text": "A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund.",
+            "icon": "cash"
+          },
+          {
+            "text": "A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries.",
+            "icon": "briefcase"
+          },
+          {
+            "text": "Some banks offer student or basic accounts with low requirements, so it is worth asking about options.",
+            "icon": "card"
+          }
+        ]
       },
       "objectives": [
         "Compare savings and checking accounts",
@@ -529,7 +561,25 @@
       "title": "Understanding Banking Fees and Statements",
       "subtitle": "Know what you pay and what it says.",
       "intro": {
-        "body": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period. Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer. A statement lists deposits, withdrawals, fees and the running balance, usually with dates. Reading it each month helps you catch mistakes or charges you did not expect. For example, if an account shows a ₱50 maintenance fee and a ₱20 transfer fee in one month, the statement makes both visible so you can question or avoid them."
+        "body": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period. Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer. A statement lists deposits, withdrawals, fees and the running balance, usually with dates. Reading it each month helps you catch mistakes or charges you did not expect. For example, if an account shows a ₱50 maintenance fee and a ₱20 transfer fee in one month, the statement makes both visible so you can question or avoid them.",
+        "cards": [
+          {
+            "text": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period.",
+            "icon": "card"
+          },
+          {
+            "text": "Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer.",
+            "icon": "card"
+          },
+          {
+            "text": "A statement lists deposits, withdrawals, fees and the running balance, usually with dates.",
+            "icon": "card"
+          },
+          {
+            "text": "Reading it each month helps you catch mistakes or charges you did not expect.",
+            "icon": "calendar"
+          }
+        ]
       },
       "objectives": [
         "Identify common banking fees",
@@ -662,7 +712,7 @@
             },
             {
               "id": "bp-l03-fees-and-statements-q4-a2",
-              "text": "It shows each fee with its date and amount, so he can question or avoid them"
+              "text": "Each fee with its date and amount, so he can question or avoid them"
             },
             {
               "id": "bp-l03-fees-and-statements-q4-a3",
@@ -722,7 +772,7 @@
           "learningObjective": "Compare fee and transport costs to decide.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "You need ₱1,000 cash today. A nearby machine charges a ₱15 fee, while a free machine across town costs ₱30 in transport to reach. Which choice costs less overall?",
+          "prompt": "You need ₱1,000 cash today. A machine nearby charges ₱15; a free machine across town costs ₱30 transport. Which costs less overall?",
           "explanation": "Compare totals: paying ₱15 costs less than spending ₱30 in transport to avoid a ₱15 fee, so the nearby machine is cheaper overall.",
           "xp": 12,
           "answers": [
@@ -766,7 +816,7 @@
             },
             {
               "id": "bp-l03-fees-and-statements-i1-a1",
-              "text": "Note the mystery ₱20 charge to question with the bank, and check whether your monthly transfer is cheaper through a different channel"
+              "text": "Question the mystery ₱20 charge; compare transfer channels monthly"
             },
             {
               "id": "bp-l03-fees-and-statements-i1-a2",
@@ -788,7 +838,25 @@
       "title": "Debit Cards and Everyday Banking",
       "subtitle": "Spend straight from your own balance.",
       "intro": {
-        "body": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have. Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away. This makes a debit card useful for market trips, groceries and cash machine withdrawals, but it also means you must track your balance so payments do not get declined. A debit card is different from a credit card, which lets you spend borrowed money you repay later. For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately."
+        "body": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have. Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away. This makes a debit card useful for market trips, groceries and cash machine withdrawals, but it also means you must track your balance so payments do not get declined. A debit card is different from a credit card, which lets you spend borrowed money you repay later. For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately.",
+        "cards": [
+          {
+            "text": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have.",
+            "icon": "cash"
+          },
+          {
+            "text": "Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away.",
+            "icon": "card"
+          },
+          {
+            "text": "A debit card is different from a credit card, which lets you spend borrowed money you repay later.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately.",
+            "icon": "card"
+          }
+        ]
       },
       "objectives": [
         "Explain how a debit card uses your own funds",
@@ -1012,7 +1080,25 @@
       "title": "E-Wallets and Digital Payments",
       "subtitle": "A wallet that lives on your phone.",
       "intro": {
-        "body": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone. To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines. Common uses include sending allowance to family, buying mobile load, paying bills and paying stalls that accept digital payment. Because the money is digital, the app's transaction history becomes your receipt. For example, a student can receive a ₱500 remittance in an e-wallet, spend ₱150 on load, and see both movements recorded in the app's history."
+        "body": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone. To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines. Common uses include sending allowance to family, buying mobile load, paying bills and paying stalls that accept digital payment. Because the money is digital, the app's transaction history becomes your receipt. For example, a student can receive a ₱500 remittance in an e-wallet, spend ₱150 on load, and see both movements recorded in the app's history.",
+        "cards": [
+          {
+            "text": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone.",
+            "icon": "cash"
+          },
+          {
+            "text": "To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines.",
+            "icon": "cash"
+          },
+          {
+            "text": "Common uses include sending allowance to family, buying mobile load, paying bills and paying stalls that accept digital payment.",
+            "icon": "wallet"
+          },
+          {
+            "text": "For example, a student can receive a ₱500 remittance in an e-wallet, spend ₱150 on load, and see both movements recorded in the app's history.",
+            "icon": "chatbox"
+          }
+        ]
       },
       "objectives": [
         "Describe what an e-wallet does",
@@ -1102,7 +1188,7 @@
             },
             {
               "id": "bp-l05-ewallets-digital-payments-q3-a1",
-              "text": "Cashing in adds money to the wallet while cashing out turns balance into physical cash"
+              "text": "Cashing in adds money; cashing out turns balance into cash"
             },
             {
               "id": "bp-l05-ewallets-digital-payments-q3-a2",
@@ -1236,7 +1322,25 @@
       "title": "QR Payments and Electronic Transfers",
       "subtitle": "Scan, send, confirm, done.",
       "intro": {
-        "body": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money. Instead of typing numbers, you scan, check the receiver's name and amount, then confirm. An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments. Both methods depend on one habit: verifying details before confirming, because digital transfers can be hard to reverse. For example, scanning a stall's QR code showing the stall owner's name for ₱85 lets you confirm only after matching the name and amount."
+        "body": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money. Instead of typing numbers, you scan, check the receiver's name and amount, then confirm. An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments. Both methods depend on one habit: verifying details before confirming, because digital transfers can be hard to reverse. For example, scanning a stall's QR code showing the stall owner's name for ₱85 lets you confirm only after matching the name and amount.",
+        "cards": [
+          {
+            "text": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money.",
+            "icon": "cash"
+          },
+          {
+            "text": "Instead of typing numbers, you scan, check the receiver's name and amount, then confirm.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, scanning a stall's QR code showing the stall owner's name for ₱85 lets you confirm only after matching the name and amount.",
+            "icon": "card"
+          }
+        ]
       },
       "objectives": [
         "Use QR codes to pay correctly",
@@ -1460,7 +1564,25 @@
       "title": "Making Safe Digital Transactions",
       "subtitle": "Small checks before every send.",
       "intro": {
-        "body": "Safe digital transactions come from a short habit loop you run before every confirmation. Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources. Keep your PIN and passwords private, never type them for anyone who contacts you, and let transaction notifications stay on so you notice every movement. Avoid doing payments on shared or public devices, and log out after using them. For example, before sending ₱700 for a class project, a careful user matches the receiver's name, rechecks the ₱700 amount, and only then presses confirm."
+        "body": "Safe digital transactions come from a short habit loop you run before every confirmation. Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources. Keep your PIN and passwords private, never type them for anyone who contacts you, and let transaction notifications stay on so you notice every movement. Avoid doing payments on shared or public devices, and log out after using them. For example, before sending ₱700 for a class project, a careful user matches the receiver's name, rechecks the ₱700 amount, and only then presses confirm.",
+        "cards": [
+          {
+            "text": "Safe digital transactions come from a short habit loop you run before every confirmation.",
+            "icon": "card"
+          },
+          {
+            "text": "Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources.",
+            "icon": "checkmark-circle"
+          },
+          {
+            "text": "Keep your PIN and passwords private, never type them for anyone who contacts you, and let transaction notifications stay on so you notice every movement.",
+            "icon": "card"
+          },
+          {
+            "text": "For example, before sending ₱700 for a class project, a careful user matches the receiver's name, rechecks the ₱700 amount, and only then presses confirm.",
+            "icon": "clipboard"
+          }
+        ]
       },
       "objectives": [
         "Apply verification steps before confirming payments",
@@ -1721,7 +1843,25 @@
       "title": "Recognizing Payment Scams and Fraud",
       "subtitle": "If it rushes you, pause.",
       "intro": {
-        "body": "Payment scams follow recognizable patterns rather than looking unique. Common signs include prizes or refunds you never joined, offers that sound too good to be true, pressure to act within minutes, and requests for your one-time PIN, password or card details. Scammers may pose as relatives in sudden trouble or send links that open fake login pages. The steady defense is to pause, refuse to share codes, and verify by contacting the company or person through official channels you find yourself. For example, a text saying you won a raffle you never joined but must pay a small fee first matches a classic scam pattern."
+        "body": "Payment scams follow recognizable patterns rather than looking unique. Common signs include prizes or refunds you never joined, offers that sound too good to be true, pressure to act within minutes, and requests for your one-time PIN, password or card details. Scammers may pose as relatives in sudden trouble or send links that open fake login pages. The steady defense is to pause, refuse to share codes, and verify by contacting the company or person through official channels you find yourself. For example, a text saying you won a raffle you never joined but must pay a small fee first matches a classic scam pattern.",
+        "cards": [
+          {
+            "text": "Payment scams follow recognizable patterns rather than looking unique.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Scammers may pose as relatives in sudden trouble or send links that open fake login pages.",
+            "icon": "card"
+          },
+          {
+            "text": "The steady defense is to pause, refuse to share codes, and verify by contacting the company or person through official channels you find yourself.",
+            "icon": "card"
+          },
+          {
+            "text": "For example, a text saying you won a raffle you never joined but must pay a small fee first matches a classic scam pattern.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Recognize common scam patterns",
@@ -1914,7 +2054,7 @@
           "learningObjective": "Verify impersonation stories before sending money.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "A message from a new number claims to be your aunt: her phone was lost, she needs ₱2,000 sent right now, and you must tell no one. What is the safest next step?",
+          "prompt": "A new number claims to be your aunt: phone lost, send ₱2,000 now, tell no one. What is the safest next step?",
           "explanation": "Urgency plus secrecy plus a new number is a classic impersonation pattern, so verify through her saved official number before sending anything.",
           "xp": 15,
           "answers": [
