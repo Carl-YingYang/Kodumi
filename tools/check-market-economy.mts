@@ -3,7 +3,7 @@
  *
  * 1. CHEST EV SIMULATION: 10,000 simulated players open each chest type until
  *    their collection of that chest's obtainable pool is complete. Reports the
- *    average NET Ink per open (duplicate refunds + reference x 0.9 for new,
+ *    average NET Ink per open (duplicate refunds + 90% of base value for new
  *    sellable pulls; account-bound pulls count 0) vs the chest price. The
  *    "no money printer" target: average net per open <= 100% of the price for
  *    every chest. Also reports the fresh-collection (all-new) EV so early-game
@@ -13,16 +13,14 @@
  *    runs are deterministic.
  *
  * 2. ANTI-EXPLOIT INVARIANTS (all must pass, exit 1 on any failure):
- *    - quick sell rate < floor-sale net rate (0.55 < 0.75 x 0.9 = 0.675)
- *    - per companion: quickSellPayout < cheapest listing buy net (floor x 0.9)
- *    - per companion: duplicateRefund < quickSellPayout
- *    - per companion: below-floor listing rejected, above-ceiling capped
- *    - all 15 generated listings: price inside [floor, ceiling] and a
- *      buy -> instant quick sell is a strict net loss at static demand
- *    - listing at the floor nets >= quick sell (listing beats quick sell)
- *    - Mythic: quickSellPayout = 0, listing rejected, bound guard in the store
- *    - balance guards: spend/openChest/buyListing refuse overdrafts (source
- *      level check - marketStore is a React module and not importable here)
+ *    - duplicate refund stays strictly below any new pull's realizable value
+ *    - Mythic: account-bound (bound flag), refund math defined, not in any
+ *      pool once owned
+ *    - balance guards: spend/openChest refuse overdrafts (source level check
+ *      - marketStore is a React module and not importable here)
+ *
+ * The Companion Market / listing / quick-sell sections were removed together
+ * with the market itself (phase: market cleanup).
  *
  * Run: bun tools/check-market-economy.mts
  */
@@ -35,17 +33,8 @@ import {
   rollChest,
 } from '../src/features/market/mock/chests';
 import { COMPANION_CATALOG, companionsOfRarity, getCatalogCompanion } from '../src/features/companions/catalog';
-import { COMPANION_BASE_VALUE, MARKET_TAX_RATE, QUICK_SELL_RATE, LISTING_FLOOR_RATE } from '../src/features/market/economy/constants';
-import {
-  demandMultiplier,
-  listingCeiling,
-  listingFloor,
-  marketStats,
-  referencePrice,
-  suggestedListingPrice,
-} from '../src/features/market/economy/pricing';
-import { duplicateRefund, listingBreakdown, quickSellPayout, validateListingPrice } from '../src/features/market/economy/trade';
-import { MARKET_LISTINGS } from '../src/features/market/mock/listings';
+import { COMPANION_BASE_VALUE } from '../src/features/market/economy/constants';
+import { duplicateRefund } from '../src/features/market/economy/trade';
 import { readFileSync } from 'node:fs';
 
 let failures = 0;
@@ -77,13 +66,13 @@ function seedFor(chestId: string, player: number): number {
   return h >>> 0;
 }
 
-/** Realizable value of one pull: duplicates refund, new sellable pulls can be
- * listed at the reference price and net 90% (tax); bound pulls realize 0. */
+/** Realizable value of one pull: duplicates refund; new sellable pulls
+ * realize 90% of the base value (the old listing net rate); bound = 0. */
 function pullValue(companionId: string, isDuplicate: boolean): number {
   if (isDuplicate) return duplicateRefund(companionId);
   const companion = getCatalogCompanion(companionId);
-  if (!companion || companion.bound) return 0; // Mythic: account-bound, never sellable
-  return Math.round(referencePrice(companionId) * (1 - MARKET_TAX_RATE));
+  if (!companion || companion.bound) return 0; // Mythic: account-bound
+  return Math.round(COMPANION_BASE_VALUE[companion.rarity] * 0.9);
 }
 
 interface ChestSimResult {
@@ -171,7 +160,7 @@ function simulateChest(chestId: string): ChestSimResult {
 // ---------------------------------------------------------------------------
 
 console.log('=== CHEST EV SIMULATION (10,000 players per chest, until collection complete) ===');
-console.log('Net per open = duplicate refunds + reference x 0.9 of new sellable pulls (bound = 0).');
+console.log('Net per open = duplicate refunds + 0.9 x base value of new sellable pulls (bound = 0).');
 const simResults: ChestSimResult[] = [];
 for (const chest of CHESTS) {
   const result = simulateChest(chest.id);
@@ -202,77 +191,21 @@ console.log(
 
 console.log('\n=== ANTI-EXPLOIT INVARIANTS ===');
 
-// (a) The rate invariant behind everything: quick sell must lose to a floor sale.
-check(
-  'QUICK_SELL_RATE < floor x (1 - tax)  [0.55 < 0.75 x 0.9 = 0.675]',
-  QUICK_SELL_RATE < LISTING_FLOOR_RATE * (1 - MARKET_TAX_RATE),
-);
-
-const sellable = COMPANION_CATALOG.filter((c) => !c.bound);
 const mythic = COMPANION_CATALOG.find((c) => c.bound)!;
 
-// (b) Per companion: quick sell < cheapest possible listing buy (floor x 0.9 net).
-let quickSellBeatenByFloor = true;
-let listingBeatsQuickSell = true;
-let dupeBelowQuickSell = true;
-let floorRejectWorks = true;
-let ceilingCapWorks = true;
-for (const companion of sellable) {
-  const id = companion.id;
-  const payout = quickSellPayout(id);
-  const floor = listingFloor(id);
-  const floorNet = listingBreakdown(floor).youReceive;
-  if (payout >= floorNet) quickSellBeatenByFloor = false;
-  if (floorNet < payout) listingBeatsQuickSell = false;
-  if (duplicateRefund(id) >= payout) dupeBelowQuickSell = false;
-  const below = validateListingPrice(id, floor - 1);
-  if (below.ok || !/Too low/.test(below.reason) || below.clamped !== floor) floorRejectWorks = false;
-  const atFloor = validateListingPrice(id, floor);
-  if (!atFloor.ok || atFloor.clamped !== floor) floorRejectWorks = false;
-  const ceiling = listingCeiling(id);
-  const above = validateListingPrice(id, ceiling + 12345);
-  if (!above.ok || !above.capped || above.clamped !== ceiling) ceilingCapWorks = false;
+// (a) Duplicate refund stays strictly below a new pull's realizable value
+//     (a duplicate must never be worth more than the pull itself).
+let dupeSane = true;
+for (const companion of COMPANION_CATALOG.filter((c) => !c.bound)) {
+  if (duplicateRefund(companion.id) >= pullValue(companion.id, false)) dupeSane = false;
 }
-check('every sellable companion: quickSellPayout < floor x 0.9 (buy-cheap/sell-quick exploit closed)', quickSellBeatenByFloor);
-check('every sellable companion: floor sale nets >= quickSellPayout (listing beats quick sell)', listingBeatsQuickSell);
-check('every sellable companion: duplicateRefund < quickSellPayout', dupeBelowQuickSell);
-check('every sellable companion: below-floor rejected ("Too low"), at-floor ok, above-ceiling capped', floorRejectWorks && ceilingCapWorks);
+check('every sellable companion: duplicateRefund < realizable value of a new pull', dupeSane);
 
-// (c) Pricing module sanity: bounds + determinism + reference formula.
-let dmSane = true;
-let referenceFormula = true;
-for (const companion of COMPANION_CATALOG) {
-  const dm = demandMultiplier(companion.id);
-  if (dm < 0.85 || dm > 1.5) dmSane = false;
-  if (dm !== demandMultiplier(companion.id) || dm !== marketStats(companion.id).demandMultiplier) dmSane = false;
-  if (referencePrice(companion.id) !== Math.round(COMPANION_BASE_VALUE[companion.rarity] * dm)) referenceFormula = false;
-}
-check('demandMultiplier within [0.85, 1.5] and deterministic across calls', dmSane);
-check('referencePrice = round(baseValue x demandMultiplier) for all 20 companions', referenceFormula);
-check(
-  'suggestedListingPrice === referencePrice (sell panel quick-fill fills the reference)',
-  COMPANION_CATALOG.every((c) => suggestedListingPrice(c.id) === referencePrice(c.id)),
-);
-
-// (d) Generated listings: inside the guard rails and buy -> quick sell is a net loss.
-let listingsInsideRails = true;
-let buyQuickSellLoss = true;
-for (const listing of MARKET_LISTINGS) {
-  const floor = listingFloor(listing.companionId);
-  const ceiling = listingCeiling(listing.companionId);
-  if (listing.price < floor || listing.price > ceiling) listingsInsideRails = false;
-  if (quickSellPayout(listing.companionId) >= listing.price) buyQuickSellLoss = false;
-}
-check('all 15 generated listing prices inside [floor, ceiling]', listingsInsideRails && MARKET_LISTINGS.length === 15);
-check('buy at any listing price -> instant quick sell yields strictly less (net loss at static demand)', buyQuickSellLoss);
-
-// (e) Mythic: bound, never sellable, never listable; refund math still defined.
-check('mythic quickSellPayout = 0', quickSellPayout(mythic.id) === 0);
+// (b) Mythic: bound; refund math defined; never realizable as a pull.
 check('mythic duplicateRefund = 30% of 9000 = 2700 (refund math only)', duplicateRefund(mythic.id) === 2700);
-check('mythic listing rejected at any price', validateListingPrice(mythic.id, 99999).ok === false);
 check('mythic bound flag set in the catalog', mythic.bound === true && mythic.rarity === 'mythic');
 
-// (f) Store-level guards (marketStore is a React module; verify at source level).
+// (c) Store-level guards (marketStore is a React module; verify at source level).
 const storeSource = readFileSync(new URL('../src/features/market/marketStore.tsx', import.meta.url), 'utf8');
 check(
   'store: spend guard refuses overdraft (balance < amount -> false, atomic mutatingRef)',
@@ -283,16 +216,9 @@ check(
   storeSource.includes('const price = chestDiscountedPrice(chest.price, current.equipped);') &&
     storeSource.includes('if (current.balance < price) return null;'),
 );
-check('store: buyListing guard refuses overdraft', storeSource.includes('if (current.balance < safe) return false;'));
 check(
-  'store: quickSell refuses bound + equipped companions',
-  storeSource.includes('if (getCatalogCompanion(companionId)?.bound) return 0;') &&
-    storeSource.includes('if (current.equipped === companionId) return 0;'),
-);
-check(
-  'store: listCompanion refuses bound + equipped companions and validates the price',
-  storeSource.includes('if (!companion || companion.bound) return false;') &&
-    storeSource.includes('const validation = validateListingPrice(companionId, price);'),
+  'store: no trading actions remain (Companion Market removed)',
+  !storeSource.includes('buyListing') && !storeSource.includes('quickSell') && !storeSource.includes('listCompanion'),
 );
 check(
   'store: no balance assignment can go negative (spend paths subtract guarded amounts only)',
@@ -305,13 +231,13 @@ check(
     chestsModalSource.includes('data.balance >= price'),
 );
 
-// (g) Single source of base values (catalog re-exports the constants map).
+// (d) Single source of base values (catalog re-exports the constants map).
 console.log('\n=== BASE VALUES ===');
 for (const [rarity, value] of Object.entries(COMPANION_BASE_VALUE)) {
   console.log(`${rarity.padEnd(10)} ${value}`);
 }
 check(
-  'duplicate refund = 30% of the new base values (12/42/135/450/1500/2700)',
+  'duplicate refund = 30% of the base values (12/42/135/450/1500/2700)',
   JSON.stringify(COMPANION_CATALOG.filter((c) => c.rarity === 'common').map((c) => duplicateRefund(c.id)).slice(0, 1)) === '[12]' &&
     duplicateRefund('nebulumi') === 2700,
 );

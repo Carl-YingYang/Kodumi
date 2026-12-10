@@ -16,11 +16,7 @@ import {
   STREAK_BONUS_CAP,
   STREAK_BONUS_PER_DAY,
   UNIT_COMPLETED_BONUS,
-  MARKET_TAX_RATE,
   COMPANION_BASE_VALUE,
-  LISTING_FLOOR_RATE,
-  LISTING_CEILING_RATE,
-  QUICK_SELL_RATE,
 } from '@/features/market/economy/constants';
 import { RARITY_ORDER, type Rarity } from '@/features/companions/catalog';
 import { RANK_SKILL_SUMMARY, rankPerkSummary } from '@/features/companions/power';
@@ -30,10 +26,13 @@ export interface SheetChromeProps {
   title: string;
   subtitle?: string;
   onClose: () => void;
+  /** When set, an info button is rendered next to close (e.g. Rarity guide). */
+  onInfo?: () => void;
+  infoLabel?: string;
 }
 
 /** Shared modal header for the market info sheets (icon + title + close). */
-export function SheetHeader({ icon, title, subtitle, onClose }: SheetChromeProps) {
+export function SheetHeader({ icon, title, subtitle, onClose, onInfo, infoLabel }: SheetChromeProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   return (
@@ -51,6 +50,17 @@ export function SheetHeader({ icon, title, subtitle, onClose }: SheetChromeProps
           </Text>
         ) : null}
       </View>
+      {onInfo ? (
+        <Pressable
+          onPress={onInfo}
+          accessibilityRole="button"
+          accessibilityLabel={infoLabel ?? 'Information'}
+          hitSlop={10}
+          style={({ pressed }) => [styles.close, pressed && styles.closePressed]}
+        >
+          <Ionicons name="information-circle" size={20} color={C.navy} />
+        </Pressable>
+      ) : null}
       <Pressable
         onPress={onClose}
         accessibilityRole="button"
@@ -106,8 +116,7 @@ export function HowToEarnSheet({ visible, onClose }: { visible: boolean; onClose
         <View style={styles.rows}>
           <InfoRow label="Chests" value={`Wooden ${CHEST_PRICES.wooden} / Silver ${CHEST_PRICES.silver} / Golden ${CHEST_PRICES.golden} / Legendary ${CHEST_PRICES.legendary}`} />
           <InfoRow label="Course unlocks" value="Advanced courses" />
-          <InfoRow label="Companion Market" value="Buy companions" />
-          <InfoRow label="Cosmetics" value="Coming later" />
+          <InfoRow label="Care room treats" value="Feed and play with your companion" />
         </View>
       </ScrollView>
     </BottomSheet>
@@ -170,35 +179,11 @@ function RarityGuideRow({ rarity }: { rarity: Rarity }) {
   );
 }
 
-/** Selling rules: quick sell vs market tax. */
-export function HowSellingWorksSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const C = useThemeColors();
-  const styles = useMemo(() => makeStyles(C), [C]);
-  return (
-    <BottomSheet visible={visible} onClose={onClose} accessibilityLabel="How selling works" nativeId="how-selling-sheet">
-      <SheetHeader icon="swap-horizontal" title="How selling works" onClose={onClose} />
-      <ScrollView style={styles.fill} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.rows}>
-          <InfoRow label="Quick Sell" value={`Instant, no tax, pays ${Math.round(QUICK_SELL_RATE * 100)}% of base value`} />
-          <InfoRow label="List on Market" value={`You set the price, ${Math.round(MARKET_TAX_RATE * 100)}% market tax`} />
-          <InfoRow
-            label="Listing range"
-            value={`Floor ${Math.round(LISTING_FLOOR_RATE * 100)}% of base to ${LISTING_CEILING_RATE}x the reference price`}
-          />
-        </View>
-        <View style={[styles.note, { backgroundColor: C.inkbitSoft, borderColor: C.outline }]}>
-          <Ionicons name="information-circle" size={16} color={C.navy} />
-          <Text style={[styles.noteText, { color: C.navy }]}>
-            The buyer pays your listed price; the {Math.round(MARKET_TAX_RATE * 100)}% tax is destroyed
-            (it leaves the economy for good). Below the floor is rejected, above the ceiling your
-            price is capped. Chest-obtained companions sell like any other - ONLY the Mythic is
-            account-bound.
-          </Text>
-        </View>
-      </ScrollView>
-    </BottomSheet>
-  );
-}
+/**
+ * Selling rules sheet REMOVED together with the Companion Market: there is no
+ * quick sell or player listing anymore. Companions are obtained via learning
+ * milestones and chests (duplicates convert into Inkbits automatically).
+ */
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({

@@ -2,14 +2,17 @@
 
 Inkbits are Kodumi's in-app currency: the squid mascot's ink + coding bits.
 This document is the design source of truth; the implementation lives in
-`economy/constants.ts`, `economy/pricing.ts`, `economy/rewards.ts` and
-`economy/trade.ts` (pure constants/functions; lesson completion is wired in the
-lesson screen). The market price model (reference prices, demand, listing
-guard rails) lives in `economy/pricing.ts`; the dev check
-`tools/check-market-economy.mts` asserts the chest EV and every anti-exploit
-invariant in this document. Companion power budgets, per-companion perks and
-the global caps live in `src/features/companions/power.ts` (validated at dev
-time).
+`economy/constants.ts`, `economy/currency.ts` and `economy/rewards.ts`
+(pure constants/functions; lesson completion is wired in the lesson screen).
+Companion power budgets, per-companion perks and the global caps live in
+`src/features/companions/power.ts` (validated at dev time). The chest EV
+simulation lives in `tools/check-market-economy.mts`.
+
+**Where companions come from (updated with the market cleanup):** companions
+are obtained via learning MILESTONES and CHESTS. There is no player-to-player
+market, no listings and no quick sell anymore - the Companion Market and My
+Collection screens were removed. Duplicate chest pulls convert into Inkbits
+automatically (30% of base value) via `duplicateRefund`.
 
 ## Earning (implemented as `calculateLessonReward(...)`, wired at lesson completion)
 
@@ -40,118 +43,41 @@ perk counts - perks never stack, and perks NEVER apply in Games/Duels scoring
   (guaranteed Epic or better; the ONLY source of the Mythic). Prices are
   simulation-tuned (see "Chest EV simulation" below).
 - Advanced course unlocks (see `mock/coursePrices.ts`).
-- Companions on the Companion Market.
-- Cosmetic items (future).
+- Care room food and treats (see the care economy section below).
 
 ## Companion base values (single source)
 
 `COMPANION_BASE_VALUE` in `economy/constants.ts` (re-exported by
-`features/companions/catalog.ts` as `COMPANION_BASE_VALUE_BY_RARITY`):
+`features/companions/catalog.ts` as `COMPANION_BASE_VALUE_BY_RARITY`).
+Base values now drive the DUPLICATE REFUND only (chests):
 
-| Rarity | Base value | Quick sell (55%) | Duplicate refund (30%) | Listing floor (75%) |
-| --- | --- | --- | --- | --- |
-| Common | 40 | 22 | 12 | 30 |
-| Uncommon | 140 | 77 | 42 | 105 |
-| Rare | 450 | 248 | 135 | 338 |
-| Epic | 1,500 | 825 | 450 | 1,125 |
-| Legendary | 5,000 | 2,750 | 1,500 | 3,750 |
-| Mythic | 9,000 | **0 (bound)** | 2,700 (refund math only) | n/a |
+| Rarity | Base value | Duplicate refund (30%) |
+| --- | --- | --- |
+| Common | 40 | 12 |
+| Uncommon | 140 | 42 |
+| Rare | 450 | 135 |
+| Epic | 1,500 | 450 |
+| Legendary | 5,000 | 1,500 |
+| Mythic | 9,000 | 2,700 (refund math only) |
 
 The Mythic value exists ONLY for duplicate-refund math: the Mythic is
-account-bound and never sellable (`quickSellPayout` returns 0, listings are
-rejected, and `marketStore.quickSell`/`listCompanion` refuse bound companions).
-
-## Pricing model (economy/pricing.ts)
-
-Price chain: **base value -> demand multiplier [Simulated] -> reference ->
-guard rails**.
-
-```
-demandMultiplier(id)  = clamp(0.85, 1.5,
-        1 + (mood - 0.5) x 0.2        // FNV-1a("demand:v1:<id>"), +/-10%, stable across sessions
-          + interest x 0.25           // FNV-1a("interest:v1:<id>") -> simulated recent-interest "buzz"
-          + supplyAdjustment)         // -6 pts per ACTIVE listing beyond the first, +5 pts if unlisted
-referencePrice(id)    = round(baseValue(rarity) x demandMultiplier(id))
-listingFloor(id)      = ceil(baseValue x 0.75)            // below -> rejected
-listingCeiling(id)    = round(referencePrice x 2.5)       // above -> capped to the ceiling
-suggestedListingPrice = referencePrice                    // the Sell panel quick-fill
-```
-
-- All inputs are deterministic local data: the companion id (stable across
-  sessions) seeds the hash channels and the "supply" input is the count of
-  active mock listings of that companion (`mock/listingSeeds.ts`). No network,
-  no clock - the same market every session until the data changes.
-- **"Simulated" labeling**: demand, supply and every figure derived from them
-  are model output, not real player activity. Every screen that shows them
-  (market listing rows, buy detail, sell panel) carries a small **Simulated**
-  chip. When a real backend arrives, supply/interest become real data and the
-  labels go away.
-- The 15 mock listings are generated, not hard-coded: each listing prices at a
-  deterministic `0.9-1.2x` variation of the reference price, seeded by its
-  stable listing id (`sellerListingPrice`), so the market looks organic but
-  never reshuffles. Generated price sheet (current demand):
-
-| Listing | Rarity | Reference | Floor | Listing price |
-| --- | --- | --- | --- | --- |
-| Bytecat | Common | 44 | 30 | 45 |
-| Nibble | Common | 45 | 30 | 49 |
-| Pip | Common | 37 | 30 | 35 |
-| Syntax Fox | Uncommon | 160 | 105 | 187 |
-| Stack Turtle | Uncommon | 160 | 105 | 165 |
-| Boolean Bat | Uncommon | 166 | 105 | 159 |
-| Cache Hedgehog | Uncommon | 140 | 105 | 137 |
-| Debug Panda | Rare | 486 | 338 | 516 |
-| Cloud Whale | Rare | 500 | 338 | 578 |
-| Recursion Owl | Rare | 443 | 338 | 406 |
-| Regex Raccoon | Rare | 433 | 338 | 466 |
-| Compile Dragon | Epic | 1,789 | 1,125 | 1,850 |
-| Kernel Kitsune | Epic | 1,762 | 1,125 | 1,701 |
-| Commit Phoenix | Legendary | 5,189 | 3,750 | 4,694 |
-| Root Stag | Legendary | 6,121 | 3,750 | 6,965 |
-
-- Buying at a listing price and quick-selling is ALWAYS a net loss (invariant:
-  `0.55 x base < floor x 0.9 = 0.675 x base <= any listing x 0.9`). Listing at
-  the reference price nets 90% back, so a buy-at-reference -> sell-at-reference
-  round trip loses only the 10% tax.
-
-## Selling and tax
-
-- **Quick Sell** (to the shop): instant, **no tax**, pays **55%** of the
-  companion's base value (`QUICK_SELL_RATE`). 55% (up from the first draft's
-  40%) so quick sell is always dominated by listing at the floor - the shop
-  buys convenience, not profit.
-- **List on Market** (to other players): seller picks any price; **below the
-  floor is rejected** ("Too low - minimum is N") and **above the ceiling is
-  capped** to the ceiling on submit. A **10% market tax** is deducted from the
-  sale, so the seller receives 90%; **the tax is destroyed** (a sink). The
-  exact breakdown (Price / Tax / You receive) is shown BEFORE confirming. The
-  equipped companion can reduce the tax (Epic -2 pts, Mythic -4 pts), floored
-  at 6% (`PERK_CAPS.taxFloorRate`).
-- Guard rails are derived per companion from the pricing model (see above) -
-  the old fixed `PRICE_BANDS` per rarity were removed.
-- The Sell panel shows Reference, the market range (floor-ceiling), Supply and
-  Demand (each labeled "Simulated" where model-derived), a **"Suggested: N"**
-  quick-fill button (fills the reference price) and the exact "You receive"
-  breakdown before confirming.
-- Duplicates from chests convert into Inkbits (**30% of base value**) and the
-  reveal says so.
-- ONLY the Mythic is **account-bound**: it can never be listed or quick-sold.
-  Chest-obtained companions of every other rank sell like any other.
+account-bound and can never be sold (and once owned it leaves every drop pool,
+so a refund never actually fires for it).
 
 ## Chest EV simulation (tools/check-market-economy.mts)
 
 10,000 simulated players open each chest type until their collection of that
 chest's obtainable pool is complete (real roll logic incl. both pities and the
 Mythic redistribution, seeded PRNG). Net value per open = duplicate refunds +
-reference x 0.9 for new sellable pulls (bound Mythic counts 0). The no-money-
-printer target: **average net per open <= 100% of the chest price**.
+0.9 x base value for new sellable pulls (bound Mythic counts 0). The
+no-money-printer target: **average net per open <= 100% of the chest price**.
 
 | Chest | Price | Avg opens to complete pool | Avg net/open | % of price | Fresh EV/open (all-new) |
 | --- | --- | --- | --- | --- | --- |
-| Wooden | 95 | ~56 | 89.6 | **94%** | 82.7 (87%) |
-| Silver | 300 | ~72 | 130.4 | **43%** | 233.0 (78%) |
-| Golden | 900 | ~148 | 323.2 | **36%** | 836.3 (93%) |
-| Legendary | 1,600 | ~12 | 1,466.1 | **92%** | 2,231.2 (139%) |
+| Wooden | 95 | ~56 | ~89 | ~94% | ~82 (87%) |
+| Silver | 300 | ~72 | ~130 | ~43% | ~233 (78%) |
+| Golden | 900 | ~148 | ~323 | ~36% | ~836 (93%) |
+| Legendary | 1,600 | ~12 | ~1,466 | ~92% | ~2,231 (139%) |
 
 - The wooden fresh-collection EV (~83 vs 95) is close to the price by design:
   a fresh collection is the most generous point of the curve and self-limits
@@ -200,38 +126,22 @@ Assumptions for a REGULAR player (documented so future tuning can re-run it):
 - A unit every 2-3 days (+50 + Wooden Chest) -> ~+20/day amortized.
 - **Total: ~90-100 Ink/day** regular; **~55-70/day** casual (2-3 lessons).
 
-### Payback table
+With the market removed, companions land at these cadences:
 
-| Companion | Typical cost | Daily value | Payback |
-| --- | --- | --- | --- |
-| Uncommon (+3-4%) | ~140-190 (market) | +2-3/day | ~2-3 months |
-| Epic (+10-13% or +8% + tax -2 pts) | ~1,700-1,850 (market) | +9-16/day | ~4-6 weeks casual, ~2-3 weeks regular |
-| Legendary (+15-18%, chest -5%) | ~4,700-7,000 (market) | +18 + ~14 chest = ~32/day | **~10-12 weeks casual (~2 months regular)** |
-| Mythic (+25%, tax -4 pts, chest -10%) | expected ~7,800 (E[min(Geom(15%), 8)] = 4.85 Legendary Chest opens x 1,600; pity at 8 caps it at 12,800) | +25 + ~28 chest + ~4 tax = ~57/day | **~4-6 months casual cadence** |
-
-Arithmetic (casual ~60/day, regular ~95/day):
-
-- Epic 1,500-1,900 base cost -> 1,700 / 60 ~= 28 days ~= **3-4 weeks** (1,700 /
-  95 ~= 18 days for a regular player). Base value 1,500 / 60 = 25 days.
-- Legendary 5,000 -> 5,000 / 60 ~= 83 days ~= **10-12 weeks** casual
-  (1-3 months, as targeted); 5,000 / 95 ~= 53 days ~= 7-8 weeks regular.
-- Mythic: expected Legendary Chest spend 4.85 x 1,600 ~= 7,760 ->
-  7,760 / 60 ~= 130 days ~= **4.3 months** casual (7,760 / 95 ~= 82 days ~= 2.7
-  months regular) - inside the 4-6 month cadence the Mythic's power justifies.
-
-Targets held: Epic pays back in roughly 2-4 weeks of casual play, Legendary in
-1-3 months, and the Mythic (including expected cost with pity) in roughly 4-6
-months.
+- Milestone companions (Common-Epic): claimed along the natural learning
+  milestones - no Inkbits involved.
+- Chest companions: a casual player (~60/day) opens the Wooden Chest roughly
+  every second day and the Silver/Golden chests across the first weeks; the
+  Legendary Chest (~1,600) lands at **~4 weeks casual / ~2.5 weeks regular**
+  of dedicated saving, keeping the Mythic chase a long-term goal.
 
 **Constants changed vs the first economy draft to hit these targets** (market
 constants only, never lesson logic):
 
 | Constant | Before | After | Why |
 | --- | --- | --- | --- |
-| Base values (C/U/R/E/L/M) | 40 / 120 / 350 / 750 / 3,000 / 9,000 | **40 / 140 / 450 / 1,500 / 5,000 / 9,000** | Realistic rarity ladder; Epic/Legendary market costs now match the 1-3 month payback targets |
-| `QUICK_SELL_RATE` | 0.4 | **0.55** | Quick sell stays strictly worse than listing at the floor (0.55 < 0.675) while feeling less punitive |
-| `PRICE_BANDS` (fixed per rarity) | 20-80 ... 2,000-9,000 | **removed** | Replaced by derived per-companion floor (75% of base) + ceiling (2.5x reference) from `pricing.ts` |
-| Mock listing prices | hard-coded 40-4,500 literals | **generated** 0.9-1.2x reference per listing | Buy side always tracks the pricing model; no stray literals |
+| Base values (C/U/R/E/L/M) | 40 / 120 / 350 / 750 / 3,000 / 9,000 | **40 / 140 / 450 / 1,500 / 5,000 / 9,000** | Realistic rarity ladder; refunds keep meaningful value |
+| `QUICK_SELL_RATE` / `MARKET_TAX_RATE` / listing rails | 0.55 / 0.1 / floor 0.75, ceiling 2.5x | **removed** | The Companion Market (listings, quick sell, tax) was removed; only the duplicate refund remains |
 | `CHEST_PRICES.wooden` | 75 | **95** | Simulated printer (168% -> 94%) |
 | `CHEST_PRICES.legendary` | 1,100 | **1,600** | Simulated printer (133% -> 92%) |
 | `PITY_RATES` | Rare 60 / Epic 30 / Legendary 10 | **Rare 70 / Epic 30** | Legendary pity branch printed legendaries from cheap chests (see simulation findings) |
@@ -247,13 +157,20 @@ integrating real gating with the Courses tab is a follow-up.
 ## Prototype status
 
 Everything in `src/features/market/mock/` is PROTOTYPE DATA to be replaced by
-a backend later (the listing seeds' "supply" input is the first thing that
-becomes real). Wallet, inventory and purchases persist locally per account
-scope (signed-in user id or `guest`) in the separate `market_state` table; no
-backend, no real-money purchases, no player-to-player trading yet. The ONE
+a backend later. Wallet and purchases persist locally per account scope
+(signed-in user id or `guest`) in the separate `market_state` table; no
+backend, no real-money purchases, no player-to-player trading. The ONE
 equipped companion's Inkbits perk IS wired into lesson completion (via
-`calculateLessonReward`) and the chest discount into chest opens; the other
-perk effects remain descriptive.
+`calculateLessonReward`, reading the equipped catalog id) and the chest
+discount into chest opens; the other perk effects remain descriptive.
+
+**Migration note (market cleanup):** stored market payloads written before the
+Companion Market removal may contain `listings` and `purchasedListingIds`.
+On load, `marketData.sanitizeMarketData` silently migrates them: every listed
+companion RETURNS TO OWNED (stamped into `collectedAt` when missing), the
+listing data itself is dropped, and new payloads never contain those fields.
+Nothing is lost, nothing crashes (unit-tested in
+`src/features/market/marketData.test.ts`).
 
 ## Companion care economy (features/care)
 

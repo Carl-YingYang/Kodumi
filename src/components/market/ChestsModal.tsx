@@ -22,7 +22,7 @@ import { CurrencyIcon } from './CurrencyIcon';
 import { CompanionArt } from './CompanionArt';
 import { raritySoftColor, rarityColor } from './rarityTokens';
 import { RarityBadge } from './RarityBadge';
-import { SheetHeader } from './MarketInfoSheets';
+import { SheetHeader, RarityGuideSheet } from './MarketInfoSheets';
 import { useMarketStore, type OpenChestResult } from '@/features/market/marketStore';
 import { CHESTS, MYTHIC_PITY_HINT, PITY_HINT, type ChestDef } from '@/features/market/mock/chests';
 import { MYTHIC_PITY_OPENS } from '@/features/market/economy/constants';
@@ -82,6 +82,9 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
   const styles = useMemo(() => makeStyles(C), [C]);
   const [expandedId, setExpandedId] = useState<ChestDef['id'] | null>(null);
   const [opening, setOpening] = useState<OpenChestResult | null>(null);
+  // Rarity guide relocated here after the Companion Market removal: reachable
+  // from the header info button (and from the companion detail view).
+  const [guideOpen, setGuideOpen] = useState(false);
 
   // The equipped companion's chest discount (5%/10%): the DISPLAYED price, the
   // affordability check and the actual spend (marketStore.openChest) all use
@@ -103,7 +106,14 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
 
   return (
     <BottomSheet visible={visible} onClose={onClose} accessibilityLabel="Chests" nativeId="chests-modal">
-      <SheetHeader icon="gift" title="Chests" subtitle="Open chests for companions" onClose={onClose} />
+      <SheetHeader
+        icon="gift"
+        title="Chests"
+        subtitle="Open chests for companions"
+        onClose={onClose}
+        onInfo={() => setGuideOpen(true)}
+        infoLabel="Open the rarity guide"
+      />
       <ScrollView style={styles.fill} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={[styles.pityLine, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
           <Ionicons name="shield-checkmark" size={15} color={C.navy} />
@@ -213,6 +223,9 @@ export function ChestsModal({ visible, onClose }: { visible: boolean; onClose: (
       </ScrollView>
 
       {opening ? <ChestOpenSequence result={opening} onDone={closeReveal} /> : null}
+
+      {/* Rarity guide: reachable from the header info button. */}
+      <RarityGuideSheet visible={guideOpen} onClose={() => setGuideOpen(false)} />
     </BottomSheet>
   );
 }

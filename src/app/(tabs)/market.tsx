@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -7,8 +7,6 @@ import { GamesActionTile } from '@/components/games/GamesActionTile';
 import { ProfileSheet } from '@/components/games/ProfileSheet';
 import { AvatarButton } from '@/components/market/AvatarButton';
 import { ChestsModal } from '@/components/market/ChestsModal';
-import { CollectionModal } from '@/components/market/CollectionModal';
-import { CompanionMarketModal } from '@/components/market/CompanionMarketModal';
 import { CourseUnlocksModal } from '@/components/market/CourseUnlocksModal';
 import { HowToEarnSheet } from '@/components/market/MarketInfoSheets';
 import { InkbitsAmount } from '@/components/market/InkbitsAmount';
@@ -25,10 +23,11 @@ const CONTENT_MAX_WIDTH = 560;
 
 /**
  * Market tab hub: title row (Prototype pill, wallet pill, profile avatar),
- * one compact wallet card and four uniform action tiles (Chests, Companion
- * Market, Course Unlocks, My Collection). Everything else lives in modals on
- * the shared BottomSheet shell. PROTOTYPE: wallet, inventory and purchases
- * are local-only demo state (see src/features/market/).
+ * one compact wallet card and two uniform action tiles (Chests, Course
+ * Unlocks). Companions are obtained via milestones and chests - the old
+ * Companion Market and My Collection screens were removed. Everything else
+ * lives in modals on the shared BottomSheet shell. PROTOTYPE: wallet and
+ * purchases are local-only demo state (see src/features/market/).
  */
 export default function MarketScreen() {
   const insets = useSafeAreaInsets();
@@ -39,24 +38,11 @@ export default function MarketScreen() {
 
   // --- Modals -----------------------------------------------------------
   const [chestsOpen, setChestsOpen] = useState(false);
-  const [marketOpen, setMarketOpen] = useState(false);
   const [unlocksOpen, setUnlocksOpen] = useState(false);
-  const [collectionOpen, setCollectionOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [earnOpen, setEarnOpen] = useState(false);
 
   const displayName = profile?.display_name ?? 'Guest';
-
-  // Cross-modal CTA from Collection/Sell empty states: switch to Chests.
-  const openChests = useCallback(() => {
-    setCollectionOpen(false);
-    setMarketOpen(false);
-    setChestsOpen(true);
-  }, []);
-
-  const closeMarket = useCallback(() => {
-    setMarketOpen(false);
-  }, []);
 
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
@@ -78,7 +64,7 @@ export default function MarketScreen() {
                 </View>
               </View>
               <Text style={[styles.screenSubtitle, { color: C.textMuted }]}>
-                Spend Inkbits on companions and courses.
+                Spend Inkbits on chests and courses.
               </Text>
             </View>
             {ready ? (
@@ -110,7 +96,7 @@ export default function MarketScreen() {
           )}
         </View>
 
-        {/* 2 - Action tiles */}
+        {/* 2 - Action tiles: Chests + Course Unlocks (two stacked tiles) */}
         <View style={styles.tiles}>
           {ready ? (
             <>
@@ -122,32 +108,15 @@ export default function MarketScreen() {
                 onPress={() => setChestsOpen(true)}
               />
               <GamesActionTile
-                label="Companion Market"
-                description="Buy and sell companions."
-                icon="paw"
-                tint={C.lavender}
-                onPress={() => setMarketOpen(true)}
-              />
-              <GamesActionTile
                 label="Course Unlocks"
                 description="Unlock advanced courses."
                 icon="school"
                 tint={C.mint}
                 onPress={() => setUnlocksOpen(true)}
               />
-              <GamesActionTile
-                label="My Collection"
-                description="Your companions and items."
-                icon="heart"
-                tint={C.coral}
-                countPill={`${data.owned.length} owned`}
-                onPress={() => setCollectionOpen(true)}
-              />
             </>
           ) : (
             <>
-              <SkeletonTile />
-              <SkeletonTile />
               <SkeletonTile />
               <SkeletonTile />
             </>
@@ -169,13 +138,7 @@ export default function MarketScreen() {
 
       {/* Modals (shared BottomSheet shell, above the bottom nav) */}
       <ChestsModal visible={chestsOpen} onClose={() => setChestsOpen(false)} />
-      <CompanionMarketModal
-        visible={marketOpen}
-        onClose={closeMarket}
-        onGoToChests={openChests}
-      />
       <CourseUnlocksModal visible={unlocksOpen} onClose={() => setUnlocksOpen(false)} />
-      <CollectionModal visible={collectionOpen} onClose={() => setCollectionOpen(false)} onGoToChests={openChests} />
       <ProfileSheet visible={profileOpen} onClose={() => setProfileOpen(false)} />
       <HowToEarnSheet visible={earnOpen} onClose={() => setEarnOpen(false)} />
     </View>

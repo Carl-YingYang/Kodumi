@@ -3,8 +3,9 @@
  * Android-back / backdrop all close one level (back to the list). Interactive
  * stage for owned companions (silhouette when locked), expression previews,
  * capabilities, the fair-play line, "How to get" with REAL milestone progress
- * and claim, chest drop rates, and Equip/Unequip + a sell shortcut that
- * navigates to the Market (no duplicated sell UI).
+ * and claim, chest drop rates, and Equip/Unequip. (The "Sell in Market"
+ * shortcut was removed with the Companion Market; "How to get" still links
+ * to Chests, and the rarity guide lives on the info button.)
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -12,6 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { NeoButton } from '@/components/ui/NeoButton';
+import { RarityGuideSheet } from '@/components/market/MarketInfoSheets';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
@@ -65,7 +67,7 @@ export function CompanionDetailModal({
   companionId: string | null;
   visible: boolean;
   onClose: () => void;
-  /** "Go to Chests" / "Sell in Market": navigate to the Market tab. */
+  /** "Go to Chests" (HowToGet): navigate to the Market tab. */
   onGoToChests: () => void;
 }) {
   const { data, actions } = useMarketStore();
@@ -76,6 +78,8 @@ export function CompanionDetailModal({
   const pngStageRef = useRef<PngCompanionStageHandle>(null);
   const [claiming, setClaiming] = useState(false);
   const [claimNote, setClaimNote] = useState<string | null>(null);
+  // Rarity guide relocated here after the Companion Market removal.
+  const [guideOpen, setGuideOpen] = useState(false);
 
   // Equip double-tap guard + "Hear voice" flick bookkeeping (phase 6b).
   const lastEquipAt = useRef(0);
@@ -171,7 +175,6 @@ export function CompanionDetailModal({
   }
 
   const rank = RARITY_ORDER.indexOf(companion.rarity) + 1;
-  const canSell = owned && !companion.bound;
 
   return (
     <BottomSheet
@@ -192,6 +195,15 @@ export function CompanionDetailModal({
             {companion.species}
           </Text>
         </View>
+        <Pressable
+          onPress={() => setGuideOpen(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Open the rarity guide"
+          hitSlop={10}
+          style={({ pressed }) => [styles.close, pressed && styles.pressed, { borderColor: C.outline, backgroundColor: C.surface }]}
+        >
+          <Ionicons name="information-circle" size={18} color={C.navy} />
+        </Pressable>
         <Pressable
           onPress={stepBack}
           accessibilityRole="button"
@@ -400,17 +412,11 @@ export function CompanionDetailModal({
               onPress={handleHearVoice}
             />
           ) : null}
-          {canSell ? (
-            <NeoButton
-              label="Sell in Market"
-              icon="pricetag"
-              variant="secondary"
-              fullWidth
-              onPress={onGoToChests}
-            />
-          ) : null}
         </View>
       </ScrollView>
+
+      {/* Rarity guide: reachable from the header info button. */}
+      <RarityGuideSheet visible={guideOpen} onClose={() => setGuideOpen(false)} />
     </BottomSheet>
   );
 }

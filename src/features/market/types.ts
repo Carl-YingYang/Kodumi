@@ -1,6 +1,11 @@
 /** Shared market prototype types. */
 import type { Rarity } from '@/features/companions/catalog';
 
+/**
+ * LEGACY shape kept ONLY so the stored-data migration can read old payloads
+ * (a listed companion returns to owned on load; see marketData.ts). The app
+ * never creates listings anymore - the Companion Market was removed.
+ */
 export interface MarketListingEntry {
   id: string;
   companionId: string;
@@ -28,10 +33,14 @@ export interface MarketData {
   owned: string[];
   /** Equipped companion (its ONE perk applies). */
   equipped: string | null;
-  /** The user's own listings (prototype: no buyers, stays active). */
-  listings: MarketListingEntry[];
-  /** Mock listing ids already bought so they disappear from the Buy tab. */
-  purchasedListingIds: string[];
+  /**
+   * Removed with the Companion Market (phase: market cleanup). Old payloads
+   * carrying this field are migrated on load (listings return to owned) and
+   * new payloads never contain it.
+   */
+  listings?: MarketListingEntry[];
+  /** Removed with the Companion Market; old values are ignored on load. */
+  purchasedListingIds?: string[];
   /** Course ids unlocked with Inkbits (local only, prototype). */
   unlockedCourses: string[];
   /** Chest opens since the last Rare-or-better drop (global pity). */

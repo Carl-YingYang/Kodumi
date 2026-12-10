@@ -14,18 +14,18 @@ import { useAuth } from '@/state/AuthProvider';
 import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 import { chestDiscountedPrice } from '@/features/companions/power';
 import { PITY_RESET_RARITIES, getChest, rollChest } from './mock/chests';
-import { duplicateRefund, quickSellPayout, validateListingPrice } from './economy/trade';
+import { duplicateRefund } from './economy/trade';
 import type { ChestId } from './economy/constants';
 import {
   GUEST_SCOPE,
   cancelPendingMarketSave,
-  defaultMarketData,
   deleteMarketData,
   flushPendingMarketSave,
   loadMarketData,
   saveMarketDataDebounced,
   scopeForUser,
 } from './persistence';
+import { defaultMarketData } from './marketData';
 import type {
   ChestOpenResult,
   CompanionFilter,
@@ -64,14 +64,6 @@ interface MarketActions {
   /** Spends the chest price (AFTER the equipped companion's chest discount),
    *  rolls a companion and commits the result atomically. */
   openChest(chestId: ChestId): OpenChestResult | null;
-  /** Buys a mock listing. Fails when short on funds, already owned or sold out. */
-  buyListing(listingId: string, companionId: string, price: number): boolean;
-  /** Instant, no-tax sale to the shop. Bound (Mythic) and EQUIPPED companions cannot be sold. */
-  quickSell(companionId: string): number;
-  /** Lists an owned companion at a price inside its floor/ceiling range. Bound companions cannot be listed. */
-  listCompanion(companionId: string, price: number): boolean;
-  /** Cancels an own listing; the companion returns to the inventory. */
-  cancelListing(listingId: string): boolean;
   /** Equips a companion. Exactly ONE is equipped at all times: passing null
    *  (legacy "unequip") resolves to the starter companion instead, so the
    *  equipped slot is never empty. ONE perk applies at a time. */
@@ -244,120 +236,6 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
     [commit],
   );
 
-  const buyListing = useCallback<MarketActions['buyListing']>(
-    (listingId, companionId, price) => {
-      if (mutatingRef.current) return false;
-      const safe = Math.round(price);
-      if (!Number.isFinite(safe) || safe <= 0) return false;
-      const current = dataRef.current;
-      if (current.balance < safe) return false;
-      if (current.owned.includes(companionId)) return false;
-      if (current.purchasedListingIds.includes(listingId)) return false;
-      if (!getCatalogCompanion(companionId)) return false;
-      mutatingRef.current = true;
-      try {
-        commit({
-          ...current,
-          balance: current.balance - safe,
-          owned: [...current.owned, companionId],
-          collectedAt: { ...current.collectedAt, [companionId]: new Date().toISOString() },
-          purchasedListingIds: [...current.purchasedListingIds, listingId],
-        });
-        return true;
-      } finally {
-        mutatingRef.current = false;
-      }
-    },
-    [commit],
-  );
-
-  const quickSell = useCallback<MarketActions['quickSell']>(
-    (companionId) => {
-      if (mutatingRef.current) return 0;
-      const current = dataRef.current;
-      if (!current.owned.includes(companionId)) return 0;
-      // The equipped companion cannot be sold (same guard as listCompanion):
-      // unequip it first (which switches back to the starter companion).
-      if (current.equipped === companionId) return 0;
-      // The Mythic is account-bound: it can never be sold.
-      if (getCatalogCompanion(companionId)?.bound) return 0;
-      const payout = quickSellPayout(companionId);
-      mutatingRef.current = true;
-      try {
-        commit({
-          ...current,
-          balance: current.balance + payout,
-          owned: current.owned.filter((id) => id !== companionId),
-        });
-        assertEquipInvariantsDev(dataRef.current, 'quickSell');
-        return payout;
-      } finally {
-        mutatingRef.current = false;
-      }
-    },
-    [commit],
-  );
-
-  const listCompanion = useCallback<MarketActions['listCompanion']>(
-    (companionId, price) => {
-      if (mutatingRef.current) return false;
-      const current = dataRef.current;
-      if (!current.owned.includes(companionId)) return false;
-      if (current.equipped === companionId) return false;
-      const companion = getCatalogCompanion(companionId);
-      // The Mythic is account-bound: it can never be listed.
-      if (!companion || companion.bound) return false;
-      // Guard rails come from the pricing module (floor/ceiling per companion).
-      const validation = validateListingPrice(companionId, price);
-      if (!validation.ok) return false;
-      mutatingRef.current = true;
-      try {
-        commit({
-          ...current,
-          owned: current.owned.filter((id) => id !== companionId),
-          listings: [
-            ...current.listings,
-            {
-              id: `own-${companionId}-${Date.now()}`,
-              companionId,
-              price: validation.clamped,
-              status: 'active',
-              listedAt: new Date().toISOString(),
-            },
-          ],
-        });
-        assertEquipInvariantsDev(dataRef.current, 'listCompanion');
-        return true;
-      } finally {
-        mutatingRef.current = false;
-      }
-    },
-    [commit],
-  );
-
-  const cancelListing = useCallback<MarketActions['cancelListing']>(
-    (listingId) => {
-      if (mutatingRef.current) return false;
-      const current = dataRef.current;
-      const listing = current.listings.find((l) => l.id === listingId);
-      if (!listing) return false;
-      mutatingRef.current = true;
-      try {
-        commit({
-          ...current,
-          listings: current.listings.filter((l) => l.id !== listingId),
-          owned: current.owned.includes(listing.companionId)
-            ? current.owned
-            : [...current.owned, listing.companionId],
-        });
-        return true;
-      } finally {
-        mutatingRef.current = false;
-      }
-    },
-    [commit],
-  );
-
   const equip = useCallback<MarketActions['equip']>(
     (companionId) => {
       // Same re-entrancy guard as the financial actions: rapid double-taps
@@ -456,10 +334,6 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       spend,
       earn,
       openChest,
-      buyListing,
-      quickSell,
-      listCompanion,
-      cancelListing,
       equip,
       claimMilestone,
       setCompanionPrefs,
@@ -467,7 +341,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       devGrant,
       resetDemo,
     }),
-    [spend, earn, openChest, buyListing, quickSell, listCompanion, cancelListing, equip, claimMilestone, setCompanionPrefs, unlockCourse, devGrant, resetDemo],
+    [spend, earn, openChest, equip, claimMilestone, setCompanionPrefs, unlockCourse, devGrant, resetDemo],
   );
 
   const value = useMemo<MarketContextValue>(
