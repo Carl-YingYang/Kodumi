@@ -1,0 +1,1490 @@
+{
+  "id": "budgeting-saving",
+  "title": "Budgeting & Saving",
+  "language": "budgeting",
+  "description": "Build a budget that actually works: track expenses, separate fixed and variable costs, set savings goals and pay yourself first.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Explain how a budget improves money decisions",
+    "Track daily expenses accurately",
+    "Build a simple monthly budget that balances",
+    "Separate fixed and variable expenses",
+    "Set realistic savings goals and pay yourself first"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Building a Budget",
+      "description": "Why budgets help, how to track what you really spend, and how to build a simple monthly budget that separates fixed from variable costs.",
+      "accent": "blue",
+      "lessons": [
+        "bs-l01-why-budgeting-matters",
+        "bs-l02-tracking-expenses",
+        "bs-l03-simple-monthly-budget",
+        "bs-l04-fixed-variable-expenses"
+      ],
+      "objectives": [
+        "State why a budget helps",
+        "Track expenses for a week",
+        "Build a balanced budget and sort fixed from variable costs"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-budgeting",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Building Savings",
+      "description": "Set savings goals you can reach, pay yourself first, build an emergency cushion, and review your budget so it keeps working.",
+      "accent": "lavender",
+      "lessons": [
+        "bs-l05-realistic-savings-goals",
+        "bs-l06-paying-yourself-first",
+        "bs-l07-emergency-savings-fund",
+        "bs-l08-reviewing-your-budget"
+      ],
+      "objectives": [
+        "Set realistic savings goals",
+        "Pay yourself first consistently",
+        "Keep an emergency fund and review the budget"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-budgeting",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "bs-l01-why-budgeting-matters",
+      "moduleId": "m1",
+      "title": "Why Budgeting Matters",
+      "subtitle": "A budget is a plan, not a punishment.",
+      "intro": {
+        "body": "A budget is a simple plan that decides where your money will go before you spend it. Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares. With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance. A budget is not a punishment that bans all enjoyment; it simply gives wants a fair, planned share. Many people also find budgets lower money stress. In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible."
+      },
+      "objectives": [
+        "Explain how a budget helps before money is spent.",
+        "Dispel the idea that budgets ban enjoyment."
+      ],
+      "questions": [
+        {
+          "id": "bs-l01-why-budgeting-matters-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Define what a budget is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a budget?",
+          "explanation": "A budget works forward: it gives money jobs in advance. Recording past spending is tracking, which feeds the budget.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q1-a0",
+              "text": "A record of everything you already spent"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q1-a1",
+              "text": "A plan that assigns money to expenses and savings before spending starts"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q1-a2",
+              "text": "A rule that forbids all spending"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q1-a3",
+              "text": "A loan you repay every month"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q1-a1"
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Apply budgeting to a weekly allowance problem.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Miko's ₱500 allowance usually disappears by Wednesday, and he borrows for Friday fares. How does a budget directly help him?",
+          "explanation": "A budget pre-assigns the ₱500 across the whole week, so Friday fare has money waiting. It cannot raise income or remove wants, but it organizes them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q2-a0",
+              "text": "It gives him a bigger allowance automatically"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q2-a1",
+              "text": "It hides his spending from friends"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q2-a2",
+              "text": "It guarantees he will never want anything"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q2-a3",
+              "text": "It assigns amounts to fare, food, wants and savings before the week starts"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q2-a3"
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why budgets are not punishments.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why is calling a budget a punishment misleading?",
+          "explanation": "A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q3-a0",
+              "text": "A budget gives wants a planned share instead of banning them"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q3-a1",
+              "text": "Because budgets are only for adults with salaries"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q3-a2",
+              "text": "Because punishments always work better than plans"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q3-a3",
+              "text": "Because budgets forbid tracking expenses"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q3-a0"
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Describe the visibility a budget provides.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a budget change about I wonder where my money went?",
+          "explanation": "Because every peso is assigned in advance, you can trace exactly where money went. Visibility is the budget's core benefit.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-a0",
+              "text": "It makes spending invisible"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-a1",
+              "text": "It increases income immediately"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-a2",
+              "text": "It turns the mystery into a known list of where money went"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-a3",
+              "text": "It deletes past records"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q4-a2"
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Check that a weekly plan balances.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ana plans her ₱500 allowance as ₱150 fare, ₱200 food, ₱100 savings and ₱50 wants. Which statement follows?",
+          "explanation": "The parts add to ₱500, so the plan balances with each category deliberate. Having wants in the plan is a feature, not a flaw.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q5-a0",
+              "text": "Ana must cancel all snack spending forever"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q5-a1",
+              "text": "Every peso has a planned job, and savings get money before random spending does"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q5-a2",
+              "text": "Ana's plan fails because wants exist"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q5-a3",
+              "text": "Ana will certainly earn more next week"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "bs-l02-tracking-expenses",
+      "moduleId": "m1",
+      "title": "Tracking Your Expenses",
+      "subtitle": "You cannot fix what you cannot see.",
+      "intro": {
+        "body": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note. The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent. Many people discover small leaks, purchases so tiny they are forgotten. For example, ₱25 of sari-sari store snacks each school day feels invisible, yet five days of it is ₱125 a week, about ₱500 over a month. A good tracking habit has three parts: write it the same day, note the amount and what it was for, and total it up weekly. Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful."
+      },
+      "objectives": [
+        "Record expenses the same day with amount and purpose.",
+        "Spot small leaks and weekly patterns from tracking."
+      ],
+      "questions": [
+        {
+          "id": "bs-l02-tracking-expenses-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Describe what expense tracking involves.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does tracking your expenses involve?",
+          "explanation": "Tracking captures every purchase, especially small ones, while memory is fresh. Guessing skips the exact numbers that reveal patterns.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q1-a0",
+              "text": "Guessing your spending at the end of the month"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q1-a1",
+              "text": "Deleting small purchases from the record"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q1-a2",
+              "text": "Writing down each purchase with its amount soon after it happens"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q1-a3",
+              "text": "Recording only purchases above ₱500"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q1-a2"
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute the monthly cost of a small daily habit.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Rex buys ₱25 of sari-sari store snacks every school day, five days a week. About how much does that habit cost in four weeks?",
+          "explanation": "₱25 times 5 days is ₱125 a week, and four weeks makes about ₱500. Small daily leaks become large monthly totals.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q2-a0",
+              "text": "₱500"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q2-a1",
+              "text": "₱125"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q2-a2",
+              "text": "₱100"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q2-a3",
+              "text": "₱250"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q2-a0"
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Contrast tracking with budgeting.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How do tracking and budgeting differ?",
+          "explanation": "Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q3-a0",
+              "text": "Tracking replaces budgeting entirely"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q3-a1",
+              "text": "Budgeting happens daily; tracking happens once a year"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q3-a2",
+              "text": "Both are only for adults with jobs"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q3-a3",
+              "text": "Tracking shows what you really spent; budgeting plans what you intend to spend"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q3-a3"
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Identify habits that make tracking reliable.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which habit makes tracking most reliable?",
+          "explanation": "Same-day notes with amounts and purposes capture details memory drops. Reconstructing later invites forgotten purchases and wrong totals.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q4-a0",
+              "text": "Reconstructing the week from memory every Sunday"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-a1",
+              "text": "Writing each purchase the same day, with amount and purpose"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-a2",
+              "text": "Tracking only the expensive days"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q4-a3",
+              "text": "Rounding everything to ₱100"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q4-a1"
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Total a tracked week and find its biggest category.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Jasmine's week of tracking shows fares of ₱60 on four days, snacks of ₱30 on three days, and one ₱50 load purchase. What is her total, and which category is biggest?",
+          "explanation": "Fares: ₱60 times 4 is ₱240; snacks: ₱30 times 3 is ₱90; plus ₱50 load equals ₱380. Fares, at ₱240, are the biggest share.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q5-a0",
+              "text": "₱380 total, with snacks the biggest category"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q5-a1",
+              "text": "₱340 total, with fares the biggest category"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q5-a2",
+              "text": "₱420 total, with load the biggest category"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q5-a3",
+              "text": "₱380 total, with fares the biggest category"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "bs-l03-simple-monthly-budget",
+      "moduleId": "m1",
+      "title": "Creating a Simple Monthly Budget",
+      "subtitle": "Money in, money out, balance check.",
+      "intro": {
+        "body": "A simple monthly budget has four steps. First, list the money you expect for the month, such as a ₱2,000 allowance if you receive ₱500 weekly. Second, list expected expenses and sort them into needs first. Third, assign amounts, including savings as a line of its own. Fourth, check the balance: money out must not exceed money in. Here is a sample that balances. Needs: fares ₱600 and food ₱800. Load: ₱100. Savings: ₱300. Wants: ₱200. The total is ₱2,000, which exactly matches the allowance. If the assigned amounts exceeded ₱2,000, the fix is to trim wants first and savings last, because needs are commitments and savings protect the future. A monthly budget works best alongside weekly tracking."
+      },
+      "objectives": [
+        "Build a monthly budget with the four steps.",
+        "Balance a budget and know what to trim first."
+      ],
+      "questions": [
+        {
+          "id": "bs-l03-simple-monthly-budget-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Order the steps of building a monthly budget.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the correct order for building a simple monthly budget?",
+          "explanation": "A budget starts from expected income, assigns expenses and savings, and ends with the balance check. Spending first defeats the plan.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q1-a0",
+              "text": "List money in, list and sort expenses, assign amounts, check the balance"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q1-a1",
+              "text": "Assign random amounts, then guess the income"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q1-a2",
+              "text": "Spend the month first, then write the plan"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q1-a3",
+              "text": "Check the balance before listing anything"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q1-a0"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Verify that a sample budget balances.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A monthly budget shows fares ₱600, food ₱800, load ₱100, savings ₱300 and wants ₱200 against a ₱2,000 allowance. Does it balance?",
+          "explanation": "₱600 plus ₱800 plus ₱100 plus ₱300 plus ₱200 equals ₱2,000, matching income exactly. The plan is balanced.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q2-a0",
+              "text": "No, because savings are too high"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q2-a1",
+              "text": "Yes, because expenses and savings total exactly ₱2,000"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q2-a2",
+              "text": "Yes, but only because wants are zero"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q2-a3",
+              "text": "No, because needs exceed the allowance"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q2-a1"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Fix an over-budget month sensibly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings ₱300, wants ₱300. What is the standard fix?",
+          "explanation": "The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q3-a0",
+              "text": "Cut ₱100 from needs even if fares suffer"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q3-a1",
+              "text": "Drop savings entirely for good"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q3-a2",
+              "text": "Cut ₱100 from wants so money out matches money in"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q3-a3",
+              "text": "Ignore the gap and hope income rises"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q3-a2"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why savings need their own line.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why should savings be its own line in a budget?",
+          "explanation": "A savings line makes setting money aside a decision rather than an accident. Waiting for leftovers usually means saving almost nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-a0",
+              "text": "Because savings lines are required in any notebook"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-a1",
+              "text": "Because savings always double overnight"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-a2",
+              "text": "Because leftover money is always huge"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q4-a3",
+              "text": "So money is deliberately set aside instead of saved only if leftovers remain"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q4-a3"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Convert weekly income into a monthly figure.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Liza receives ₱500 each week. About how much allowance should her monthly budget expect across four weeks?",
+          "explanation": "₱500 times four weeks is about ₱2,000 a month. Budgeting monthly on weekly income means multiplying, not guessing.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-a0",
+              "text": "₱2,000"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-a1",
+              "text": "₱1,500"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-a2",
+              "text": "₱2,500"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-a3",
+              "text": "₱500"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "bs-l04-fixed-variable-expenses",
+      "moduleId": "m1",
+      "title": "Understanding Fixed and Variable Expenses",
+      "subtitle": "Some costs stay fixed; others flex.",
+      "intro": {
+        "body": "Fixed expenses cost the same amount every period, while variable expenses change with use. A mobile data plan with a set monthly price is fixed: it is ₱300 whether you use the data fully or barely touch it. Food, snacks and tricycle fares are usually variable: some weeks cost ₱150 and other weeks ₱250 depending on trips and cravings. The difference matters for budgeting. Fixed expenses are commitments, so they get planned amounts first, and taking one on means accepting the same bill repeatedly. Variable expenses are flexible, so they are where trimming usually happens when money is tight. Many budgets list fixed costs first to see what income remains for variable spending and savings."
+      },
+      "objectives": [
+        "Classify expenses as fixed or variable.",
+        "Explain why fixed costs are commitments and variable costs flex."
+      ],
+      "questions": [
+        {
+          "id": "bs-l04-fixed-variable-expenses-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Classify expenses as fixed or variable.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which expense is most likely fixed?",
+          "explanation": "The same ₱300 each month makes the data plan fixed. Snacks, fares and food move with behavior, so they are variable.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q1-a0",
+              "text": "Weekly snack spending at the sari-sari store"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q1-a1",
+              "text": "A data plan that bills the same ₱300 every month"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q1-a2",
+              "text": "Tricycle fares that change with trips"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q1-a3",
+              "text": "Food costs that rise during exam weeks"
+            }
+          ],
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q1-a1"
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Choose where to trim in a tight month.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ana's monthly budget has a fixed ₱300 data plan and variable food costs that swing between ₱600 and ₱900. Money is tight this month. Where is the safer place to trim?",
+          "explanation": "Fixed commitments are hard to change mid-month, while variable categories flex with behavior. Trimming variable spending is the standard move.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q2-a0",
+              "text": "The fixed data plan, because fixed costs never matter"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q2-a1",
+              "text": "Both equally, since all costs behave the same"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q2-a2",
+              "text": "Neither, since trimming is never possible"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q2-a3",
+              "text": "The variable food budget, since fixed costs are commitments already made"
+            }
+          ],
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q2-a3"
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why fixed costs come first.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do many budgets assign fixed expenses first?",
+          "explanation": "Fixed amounts are known in advance and recur, so covering them first prevents shortfalls. They are commitments, not optional extras.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q3-a0",
+              "text": "They repeat at known amounts, so they are commitments the plan must cover"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q3-a1",
+              "text": "Because fixed costs are always the largest"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q3-a2",
+              "text": "Because fixed costs can be skipped when convenient"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q3-a3",
+              "text": "Because fixed costs change every single week"
+            }
+          ],
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q3-a0"
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Respond to the idea that variable costs cannot be budgeted.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Renz says variable expenses are impossible to budget because they change. What is the better view?",
+          "explanation": "Variable does not mean unknowable; tracking reveals a typical range to budget. Adjustments come from comparing plan to reality.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-a0",
+              "text": "Skip variable expenses in the plan entirely"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-a1",
+              "text": "Budget a typical amount for variable costs, then adjust using tracking"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-a2",
+              "text": "Convert all variable costs into fixed bills"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q4-a3",
+              "text": "Give up budgeting altogether"
+            }
+          ],
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q4-a1"
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute income left after fixed costs.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Carla's monthly allowance is ₱2,000. Her fixed costs are a ₱300 data plan and a ₱200 share of home water service. After covering fixed costs, how much remains for variable spending and savings?",
+          "explanation": "Fixed costs total ₱300 plus ₱200, or ₱500, and ₱2,000 minus ₱500 leaves ₱1,500. Listing fixed costs first shows exactly what remains.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-q5-a0",
+              "text": "₱1,700"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q5-a1",
+              "text": "₱1,300"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q5-a2",
+              "text": "₱1,500"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-q5-a3",
+              "text": "₱500"
+            }
+          ],
+          "correctAnswerId": "bs-l04-fixed-variable-expenses-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "bs-l05-realistic-savings-goals",
+      "moduleId": "m2",
+      "title": "Setting Realistic Savings Goals",
+      "subtitle": "Goals you can hit beat heroic ones.",
+      "intro": {
+        "body": "A realistic savings goal fits both your income and your calendar. The test is simple arithmetic. Divide the target amount by the weeks until your deadline, then compare that weekly requirement with what you can truly set aside. Say you need ₱900 for a school project in six weeks. That requires ₱150 a week. If your allowance allows only ₱100 of weekly savings, the goal as written does not fit, and the honest fixes are to extend the deadline to nine weeks or trim the target. Goals fail more often from arithmetic than from laziness: a plan demanding more than the income supplies breaks by week two. Realistic does not mean easy; it means survivable."
+      },
+      "objectives": [
+        "Compute the weekly amount a goal requires.",
+        "Adjust deadlines or targets so goals fit real income."
+      ],
+      "questions": [
+        {
+          "id": "bs-l05-realistic-savings-goals-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Define what makes a savings goal realistic.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a savings goal realistic?",
+          "explanation": "Realistic goals pass an arithmetic check: target divided by weeks must match what you can save. Flashy numbers that ignore income break early.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q1-a0",
+              "text": "It impresses your classmates the most"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q1-a1",
+              "text": "It has the shortest possible deadline"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q1-a2",
+              "text": "It uses the biggest number you can imagine"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q1-a3",
+              "text": "Its weekly requirement fits the income you actually have"
+            }
+          ],
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q1-a3"
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute a goal's weekly requirement.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Nadine needs ₱900 for a school project in six weeks. How much must she save weekly?",
+          "explanation": "₱900 divided by six weeks is ₱150 a week. ₱100 a week would need nine weeks, and ₱90 would need ten.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q2-a0",
+              "text": "₱150"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q2-a1",
+              "text": "₱100"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q2-a2",
+              "text": "₱300"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q2-a3",
+              "text": "₱90"
+            }
+          ],
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q2-a0"
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Adjust a goal to fit real savings capacity.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Dino can save only ₱100 a week but wants ₱900 for a school project in six weeks. Which response is realistic?",
+          "explanation": "₱900 divided by ₱100 a week takes nine weeks, so moving the deadline makes the goal survivable. Hoping or borrowing without a plan avoids the arithmetic instead of fixing it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q3-a0",
+              "text": "Keep six weeks and hope for a miracle"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q3-a1",
+              "text": "Cut the project budget to zero"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q3-a2",
+              "text": "Extend the deadline to nine weeks at ₱100 a week"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q3-a3",
+              "text": "Borrow the whole ₱900 now with no repayment plan"
+            }
+          ],
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q3-a2"
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why ambitious goals fail.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do overly ambitious savings goals often fail?",
+          "explanation": "The weekly requirement decides success, not enthusiasm. When required savings exceed income, the plan collapses by week two.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-a0",
+              "text": "Because ambitious people are always lazy"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-a1",
+              "text": "Because goals only work when tiny"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-a2",
+              "text": "Because deadlines have no effect on saving"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q4-a3",
+              "text": "They demand more weekly money than the income supplies, so they break early"
+            }
+          ],
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q4-a3"
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compare paces for two savings goals.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Mira saves ₱80 weekly for shoes costing ₱400 and ₱40 weekly for a gift costing ₱200. At these paces, roughly when does each goal finish?",
+          "explanation": "₱400 divided by ₱80 is five weeks, and ₱200 divided by ₱40 is also five weeks. Matching pace to each target keeps both goals honest.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l05-realistic-savings-goals-q5-a0",
+              "text": "Shoes in five weeks, gift in ten"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q5-a1",
+              "text": "Both finish in about five weeks"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q5-a2",
+              "text": "Shoes in ten weeks, gift in five"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-q5-a3",
+              "text": "Both finish in about ten weeks"
+            }
+          ],
+          "correctAnswerId": "bs-l05-realistic-savings-goals-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "bs-l06-paying-yourself-first",
+      "moduleId": "m2",
+      "title": "Paying Yourself First",
+      "subtitle": "Save before spending, not after.",
+      "intro": {
+        "body": "Paying yourself first means moving your savings out of incoming money immediately, before spending on anything else. When a ₱500 allowance arrives, you set aside your planned savings amount first, then live on the rest. The alternative, saving whatever is left at week's end, usually saves little, because spending quietly absorbs everything. This habit turns saving from a leftover into a commitment with the same rank as fare and food. Keep the money anywhere apart from daily cash, like a labeled envelope or a separate e-wallet sub-account. Many people find the first weeks feel tight, then normal, because spending adjusts to what remains. First priority, not last hope: that is the whole idea."
+      },
+      "objectives": [
+        "Explain pay-yourself-first and why leftovers rarely save.",
+        "Apply the habit to a weekly allowance."
+      ],
+      "questions": [
+        {
+          "id": "bs-l06-paying-yourself-first-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Define paying yourself first.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does paying yourself first mean?",
+          "explanation": "The savings move happens first, right when money arrives. Saving leftovers is the opposite approach and usually saves little.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l06-paying-yourself-first-q1-a0",
+              "text": "Setting aside savings as soon as money arrives, before other spending"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q1-a1",
+              "text": "Buying yourself a reward at every store"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q1-a2",
+              "text": "Paying bills only after they become overdue"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q1-a3",
+              "text": "Saving whatever happens to remain at week's end"
+            }
+          ],
+          "correctAnswerId": "bs-l06-paying-yourself-first-q1-a0"
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why the leftover method fails.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Toto receives ₱500 on Monday, spends freely, and plans to save what remains on Saturday. Most weeks he saves ₱0. Why does this keep happening?",
+          "explanation": "The leftover method leaves saving last, and daily spending consumes the supply first. Setting money aside on Monday protects it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l06-paying-yourself-first-q2-a0",
+              "text": "Because Saturdays are unlucky for saving"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q2-a1",
+              "text": "Because ₱500 allowances are always too small"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q2-a2",
+              "text": "Spending quietly absorbs the money before savings get a chance"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q2-a3",
+              "text": "Because savings require a bank account he lacks"
+            }
+          ],
+          "correctAnswerId": "bs-l06-paying-yourself-first-q2-a2"
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Choose suitable storage for savings.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which storage choice fits the pay-yourself-first habit?",
+          "explanation": "Separation adds a small barrier between savings and daily spending. Mixing them into daily cash makes the first move pointless.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l06-paying-yourself-first-q3-a0",
+              "text": "The same pocket used for fares and snacks"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q3-a1",
+              "text": "Lending it to whoever asks during the week"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q3-a2",
+              "text": "Hiding it so well even you cannot find it"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q3-a3",
+              "text": "Any separate spot away from daily cash, like a labeled envelope"
+            }
+          ],
+          "correctAnswerId": "bs-l06-paying-yourself-first-q3-a3"
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Describe how the habit feels over time.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The first weeks of paying yourself first feel tight. What usually happens afterward?",
+          "explanation": "People adapt spending to what remains, so the pinch fades. The tight start is temporary, not a sign the method fails.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l06-paying-yourself-first-q4-a0",
+              "text": "Spending adjusts to the reduced amount, and the habit feels normal"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-a1",
+              "text": "Tightness grows until the plan collapses"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-a2",
+              "text": "Savings must be reduced to zero"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q4-a3",
+              "text": "The allowance automatically increases"
+            }
+          ],
+          "correctAnswerId": "bs-l06-paying-yourself-first-q4-a0"
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute savings and spending under the habit.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Every Monday, Kai pays himself first: ₱120 from his ₱600 allowance. After ten weeks, how much has he saved, and how much did he live on weekly?",
+          "explanation": "₱120 a week times ten weeks is ₱1,200, and ₱600 minus ₱120 leaves ₱480 for living. Both numbers show the plan working.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l06-paying-yourself-first-q5-a0",
+              "text": "₱1,200 saved, living on ₱600 each week"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q5-a1",
+              "text": "₱480 saved, living on ₱120 each week"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q5-a2",
+              "text": "₱1,200 saved, living on ₱480 each week"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-q5-a3",
+              "text": "₱600 saved, living on ₱540 each week"
+            }
+          ],
+          "correctAnswerId": "bs-l06-paying-yourself-first-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "bs-l07-emergency-savings-fund",
+      "moduleId": "m2",
+      "title": "Building an Emergency Savings Fund",
+      "subtitle": "A cushion for days you did not plan.",
+      "intro": {
+        "body": "An emergency savings fund is money reserved for genuine surprises: sudden medicine, an urgent school requirement, or helping when a family crisis hits. Unlike goal savings, which has a known purpose and date, this fund waits for events you cannot schedule. Building it fits any budget as a small line: for example, ₱50 a week becomes about ₱200 a month, as a sample only. Keep it separate, like a dedicated envelope, to resist borrowing it for wants. Deciding in advance what counts as an emergency prevents spending it on sales. After using it, rebuild it with the same weekly line before adding treats. A cushion does not remove surprises; it removes panic."
+      },
+      "objectives": [
+        "Tell emergency savings apart from goal savings.",
+        "Start and rebuild a fund with a small weekly line."
+      ],
+      "questions": [
+        {
+          "id": "bs-l07-emergency-savings-fund-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Classify withdrawals as emergencies or not.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which withdrawal fits an emergency savings fund?",
+          "explanation": "The fund covers urgent, unexpected needs, like sudden medicine. Gifts, sales and party items are planned or optional.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q1-a0",
+              "text": "A birthday gift planned since last month"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q1-a1",
+              "text": "A game on sale this weekend only"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q1-a2",
+              "text": "New earrings for a party next week"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q1-a3",
+              "text": "Medicine bought suddenly when a sibling gets sick at night"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q1-a3"
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Contrast emergency funds with goal savings.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "How is an emergency fund different from goal savings?",
+          "explanation": "Goal savings targets a known expense by a known date, while the emergency fund covers unscheduled events. Blending them erases both protections.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q2-a0",
+              "text": "Emergency funds are only for adults with jobs"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q2-a1",
+              "text": "Goal savings has a known purpose and date; the emergency fund waits for surprises"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q2-a2",
+              "text": "Emergency money must never be touched for any reason"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q2-a3",
+              "text": "There is no difference; both are the same money"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q2-a1"
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Choose a sensible starting fund size.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a sensible starting size for a student's emergency fund?",
+          "explanation": "Small, consistent weekly lines build the fund without breaking the budget. Emptying the allowance or following strangers' advice are not plans.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q3-a0",
+              "text": "One giant deposit that empties the whole allowance"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q3-a1",
+              "text": "Nothing, until after graduation"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q3-a2",
+              "text": "A small weekly line, like ₱50, added consistently"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q3-a3",
+              "text": "Whatever a stranger online recommends"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q3-a2"
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Describe the practice of rebuilding a fund.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "After spending ₱300 from the emergency fund, what is the general practice?",
+          "explanation": "Rebuilding restores the cushion for the next surprise. Skipping meals harms health, and waiting for others leaves you unprotected.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-a0",
+              "text": "Rebuild the fund with the same weekly line before adding treats"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-a1",
+              "text": "Forget the fund; it already served its purpose"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-a2",
+              "text": "Refill it instantly by skipping all meals"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q4-a3",
+              "text": "Wait for someone else to refill it"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q4-a0"
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute fund growth and its monthly pace.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Nel adds ₱60 every week to his emergency envelope. After sixteen weeks, how much has the fund grown, and how much is that per month on average?",
+          "explanation": "₱60 times sixteen weeks is ₱960, and sixteen weeks is about four months, so ₱960 divided by 4 is about ₱240 monthly. Steady small lines add up faster than people expect.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l07-emergency-savings-fund-q5-a0",
+              "text": "₱960, about ₱960 a month"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q5-a1",
+              "text": "₱640, about ₱160 a month"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q5-a2",
+              "text": "₱1,200, about ₱300 a month"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-q5-a3",
+              "text": "₱960, about ₱240 a month"
+            }
+          ],
+          "correctAnswerId": "bs-l07-emergency-savings-fund-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "bs-l08-reviewing-your-budget",
+      "moduleId": "m2",
+      "title": "Reviewing and Adjusting Your Budget",
+      "subtitle": "A budget is a living tool.",
+      "intro": {
+        "body": "A budget works like a tool you sharpen, not a poster you frame. Reviewing means comparing planned amounts with tracked actuals, category by category, once a week or once a month. Suppose you planned ₱200 for snacks but tracking shows ₱280. The plan was not wrong forever; it was wrong by ₱80 for that period. Adjusting follows a simple order: if a category runs over regularly, either raise its budget and take the extra from a lower-priority category, or set a firmer cap and stick to it. Needs usually stay protected, while wants flex. A five-minute weekly review over tracking notes catches problems early. Budgets that never get reviewed stop matching reality and get ignored. Adjusting is maintenance, not failure."
+      },
+      "objectives": [
+        "Compare planned and actual spending by category.",
+        "Adjust a budget sensibly without calling it failure."
+      ],
+      "questions": [
+        {
+          "id": "bs-l08-reviewing-your-budget-q1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Describe what a budget review involves.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does reviewing a budget involve?",
+          "explanation": "Review compares plan versus actual for each category. That comparison is what tells you which numbers to adjust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q1-a0",
+              "text": "Rewriting the budget from zero every single day"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q1-a1",
+              "text": "Deleting categories that went over budget"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q1-a2",
+              "text": "Comparing planned amounts with actual tracked spending, category by category"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q1-a3",
+              "text": "Comparing your budget with a classmate's income"
+            }
+          ],
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q1-a2"
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-q2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute an overage and choose a fix.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ika planned ₱200 for snacks but spent ₱280 this month. By how much was the plan off, and what is a sensible next step?",
+          "explanation": "₱280 minus ₱200 is an ₱80 overage. The standard fix moves money between categories or tightens the cap; pretending keeps the leak.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q2-a0",
+              "text": "Off by ₱80; raise the snack line using money from a lower-priority category, or hold a firmer cap"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q2-a1",
+              "text": "Off by ₱280; abandon the snack category forever"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q2-a2",
+              "text": "Off by ₱80; pretend nothing happened and change nothing"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q2-a3",
+              "text": "Off by ₱480; cut all food spending immediately"
+            }
+          ],
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q2-a0"
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-q3",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Choose a sensible review rhythm.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How often do many people review a personal budget, and why?",
+          "explanation": "Frequent but short reviews catch overruns early, when small fixes still work. Waiting a year or never reviewing lets small leaks become big gaps.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q3-a0",
+              "text": "Only at year's end, when the damage is total"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q3-a1",
+              "text": "Weekly or monthly, so problems are caught while still small"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q3-a2",
+              "text": "Never, because budgets run themselves"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q3-a3",
+              "text": "Hourly, since money changes every minute"
+            }
+          ],
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q3-a1"
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-q4",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Identify which categories flex and which stay protected.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which category is usually the safest to trim when a budget must adjust?",
+          "explanation": "Wants are flexible by nature, while needs like fares and medicine are commitments. Cutting savings first removes future protection.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-a0",
+              "text": "Fare for getting to school"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-a1",
+              "text": "Medicine for a sick family member"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-a2",
+              "text": "Savings, always and first"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q4-a3",
+              "text": "Wants, while needs stay protected"
+            }
+          ],
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q4-a3"
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-q5",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Compute a net overage and adjust the plan.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Rita's ₱2,000 monthly budget runs ₱150 over in wants and ₱50 under in load. What is the net position, and the cleanest fix?",
+          "explanation": "Wants added ₱150 while load saved ₱50, leaving a net overage of ₱100. Adjusting the wants line restores balance without touching needs or savings.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bs-l08-reviewing-your-budget-q5-a0",
+              "text": "Net over by ₱200; drop savings for good"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q5-a1",
+              "text": "Net over by ₱100; trim next month's wants line by ₱100"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q5-a2",
+              "text": "Net under by ₱100; raise wants by ₱200"
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-q5-a3",
+              "text": "Exactly balanced; change nothing"
+            }
+          ],
+          "correctAnswerId": "bs-l08-reviewing-your-budget-q5-a1"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-budgeting",
+        "count": 15
+      }
+    ]
+  }
+}

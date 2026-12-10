@@ -1,0 +1,1498 @@
+{
+  "id": "public-speaking-presentations",
+  "title": "Public Speaking & Presentation Skills",
+  "language": "public-speaking",
+  "description": "Speak with confidence: structure a talk, open and close strong, design clean slides and manage nerves in front of any audience.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "blue",
+  "objectives": [
+    "Analyze your audience and define the purpose of your talk",
+    "Structure a presentation with clear points, openings and conclusions",
+    "Design clean slides that support your message",
+    "Deliver with controlled voice, purposeful body language and steady eye contact",
+    "Manage speaking anxiety and complete a full presentation challenge"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Building a Presentation",
+      "description": "Build the talk before you stand up: analyze your audience and purpose, structure your points, craft openings and conclusions, and design slides that support rather than replace you.",
+      "accent": "lavender",
+      "lessons": [
+        "ps-l01-audience-and-purpose",
+        "ps-l02-clear-structure",
+        "ps-l03-openings-conclusions",
+        "ps-l04-effective-slides"
+      ],
+      "objectives": [
+        "Identify your audience and state your purpose",
+        "Organize a talk with clear structure and signposts",
+        "Craft strong openings, conclusions and clean slides"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-public-speaking",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Delivering with Confidence",
+      "description": "Deliver it live: control voice and pace, use body language and eye contact, manage nerves with steady habits, and finish with your first complete presentation challenge.",
+      "accent": "mint",
+      "lessons": [
+        "ps-l05-voice-pace-clarity",
+        "ps-l06-body-language-eye-contact",
+        "ps-l07-managing-anxiety",
+        "ps-l08-first-presentation-challenge"
+      ],
+      "objectives": [
+        "Control voice, pace and clarity while speaking",
+        "Use body language and eye contact deliberately",
+        "Manage anxiety and deliver a complete talk"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-public-speaking",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ps-l01-audience-and-purpose",
+      "moduleId": "m1",
+      "title": "Understanding Your Audience and Purpose",
+      "subtitle": "Know who is listening, and why.",
+      "intro": {
+        "body": "Every strong presentation starts before any slide is made, with two questions: who is listening, and why am I speaking? Your audience decides the vocabulary, examples and depth you use. Explaining a science project to classmates allows casual language; presenting the same project to judges demands precise terms and evidence. Your purpose is the job your talk must do: to inform, to persuade, or to inspire. A student proposing a fundraiser to the student council is persuading, so every section should supply reasons, costs and benefits the council cares about. When you can state your audience and your purpose in one sentence each, the rest of your presentation builds itself around them."
+      },
+      "objectives": [
+        "Identify your audience's needs before preparing content",
+        "Define the purpose of a talk as inform, persuade or inspire",
+        "Adapt examples and vocabulary to the listeners"
+      ],
+      "questions": [
+        {
+          "id": "ps-l01-audience-and-purpose-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Identify the two questions that shape a presentation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which two questions should you answer before preparing any presentation?",
+          "explanation": "Audience and purpose drive every later choice, from vocabulary to examples. Slide details come far after these two answers.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l01-audience-and-purpose-q1-a0",
+              "text": "Who is listening, and why am I speaking?"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q1-a1",
+              "text": "How many slides, and which font looks best?"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q1-a2",
+              "text": "Where is the venue, and how long is the break?"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q1-a3",
+              "text": "Who speaks before me, and what is the wifi password?"
+            }
+          ],
+          "correctAnswerId": "ps-l01-audience-and-purpose-q1-a0"
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Name the three common purposes of a talk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which list names the three common purposes of a talk?",
+          "explanation": "Informing, persuading and inspiring are jobs a talk can do. Opening, body and conclusion are structure, not purpose.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l01-audience-and-purpose-q2-a0",
+              "text": "Reading, writing, arithmetic"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q2-a1",
+              "text": "Planning, drafting, editing"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q2-a2",
+              "text": "To inform, to persuade, to inspire"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q2-a3",
+              "text": "Opening, body, conclusion"
+            }
+          ],
+          "correctAnswerId": "ps-l01-audience-and-purpose-q2-a2"
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Adapt content to a real audience.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students present. What should guide her choice of examples?",
+          "explanation": "Audiences differ in knowledge and concerns, so examples must meet them where they are. Officials may care about community impact, while students care about how to join in.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l01-audience-and-purpose-q3-a0",
+              "text": "Whatever is easiest for her to memorize"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q3-a1",
+              "text": "What this audience cares about and understands"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q3-a2",
+              "text": "Only technical jargon, to sound expert"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q3-a3",
+              "text": "Jokes unrelated to the topic"
+            }
+          ],
+          "correctAnswerId": "ps-l01-audience-and-purpose-q3-a1"
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Match content to a persuasive purpose.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A student must persuade the student council to fund a film-showing fundraiser. Which content best serves that purpose?",
+          "explanation": "Persuasion means giving decision-makers the reasons they weigh: money in, money out, and value gained. Personal taste does not move a budget vote.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l01-audience-and-purpose-q4-a0",
+              "text": "A long history of world cinema"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-a1",
+              "text": "Her personal favorite movie scenes"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-a2",
+              "text": "A list of films she dislikes"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q4-a3",
+              "text": "Expected costs, ticket income and benefits to the school"
+            }
+          ],
+          "correctAnswerId": "ps-l01-audience-and-purpose-q4-a3"
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Correct the generic-talk mistake.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What is a common mistake speakers make about their audience?",
+          "explanation": "Skipping the audience analysis produces a talk aimed at nobody. Ironically, the other options describe the correct habits.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l01-audience-and-purpose-q5-a0",
+              "text": "Researching what the listeners already know"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q5-a1",
+              "text": "Preparing one generic talk that fits no specific audience"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q5-a2",
+              "text": "Matching examples to the listeners' experience"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-q5-a3",
+              "text": "Stating the purpose in one clear sentence"
+            }
+          ],
+          "correctAnswerId": "ps-l01-audience-and-purpose-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ps-l02-clear-structure",
+      "moduleId": "m1",
+      "title": "Structuring a Clear Presentation",
+      "subtitle": "Give listeners a map they can follow.",
+      "intro": {
+        "body": "A presentation needs a visible shape, or listeners get lost. The classic structure has three parts: an opening that tells the audience where you are going, a body that develops a few main points one at a time, and a conclusion that pulls everything together. A common guideline is to keep the body to about three main points, because listeners remember a clear skeleton far better than a flood of details. Signposts such as first, next and finally act like street signs, telling the audience where they are. A report on waste segregation, for example, might open with why segregation matters, cover biodegradable, recyclable and hazardous waste as its three points, and close with one simple call to action."
+      },
+      "objectives": [
+        "Apply the opening-body-conclusion structure",
+        "Limit main points so the audience can follow",
+        "Use signposting to guide listeners"
+      ],
+      "questions": [
+        {
+          "id": "ps-l02-clear-structure-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Name the three classic parts of a presentation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What are the three classic parts of a presentation?",
+          "explanation": "Nearly every effective talk follows this shape: tell them where you are going, develop the points, then pull it all together.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l02-clear-structure-q1-a0",
+              "text": "Title, footer, references"
+            },
+            {
+              "id": "ps-l02-clear-structure-q1-a1",
+              "text": "Slides, notes, remote"
+            },
+            {
+              "id": "ps-l02-clear-structure-q1-a2",
+              "text": "Drafting, editing, publishing"
+            },
+            {
+              "id": "ps-l02-clear-structure-q1-a3",
+              "text": "Opening, body, conclusion"
+            }
+          ],
+          "correctAnswerId": "ps-l02-clear-structure-q1-a3"
+        },
+        {
+          "id": "ps-l02-clear-structure-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Recall the common guideline for number of main points.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A common guideline suggests keeping the body of a short talk to about how many main points?",
+          "explanation": "Listeners remember a small, clear set of points far better than a long list. It is a guideline rather than a law, but a strong default.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l02-clear-structure-q2-a0",
+              "text": "Ten or more"
+            },
+            {
+              "id": "ps-l02-clear-structure-q2-a1",
+              "text": "Around three"
+            },
+            {
+              "id": "ps-l02-clear-structure-q2-a2",
+              "text": "Exactly zero"
+            },
+            {
+              "id": "ps-l02-clear-structure-q2-a3",
+              "text": "As many as you have slides"
+            }
+          ],
+          "correctAnswerId": "ps-l02-clear-structure-q2-a1"
+        },
+        {
+          "id": "ps-l02-clear-structure-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Recognize signposting language.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which phrase is an example of a signpost?",
+          "explanation": "Signposts like first, next and finally tell listeners where they are in the talk. Without them, the audience loses the map.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l02-clear-structure-q3-a0",
+              "text": "Next, let's look at the results"
+            },
+            {
+              "id": "ps-l02-clear-structure-q3-a1",
+              "text": "I forgot my notes at home"
+            },
+            {
+              "id": "ps-l02-clear-structure-q3-a2",
+              "text": "This slide has too much text"
+            },
+            {
+              "id": "ps-l02-clear-structure-q3-a3",
+              "text": "What time is lunch?"
+            }
+          ],
+          "correctAnswerId": "ps-l02-clear-structure-q3-a0"
+        },
+        {
+          "id": "ps-l02-clear-structure-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply structure to a class report.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Miguel reports on waste segregation in class. Which body plan follows a clear structure best?",
+          "explanation": "A small set of organized points gives the audience a map they can follow and recall. Chaos in the body erases the message.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l02-clear-structure-q4-a0",
+              "text": "Random facts in the order he remembered them"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-a1",
+              "text": "Everything he knows, delivered as one giant block"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-a2",
+              "text": "Three organized points: biodegradable, recyclable, hazardous"
+            },
+            {
+              "id": "ps-l02-clear-structure-q4-a3",
+              "text": "No body at all, just an intro and conclusion"
+            }
+          ],
+          "correctAnswerId": "ps-l02-clear-structure-q4-a2"
+        },
+        {
+          "id": "ps-l02-clear-structure-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Fix a bloated point list in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Nico's first draft has nine main points for a short class report. What is the best fix according to common guidelines?",
+          "explanation": "Merging related ideas into about three points respects the audience's memory. Speeding up delivery just makes the overload faster.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l02-clear-structure-q5-a0",
+              "text": "Say all nine faster"
+            },
+            {
+              "id": "ps-l02-clear-structure-q5-a1",
+              "text": "Add ten more slides to fit them"
+            },
+            {
+              "id": "ps-l02-clear-structure-q5-a2",
+              "text": "Remove the conclusion to save time"
+            },
+            {
+              "id": "ps-l02-clear-structure-q5-a3",
+              "text": "Cut and merge them down to around three clear points"
+            }
+          ],
+          "correctAnswerId": "ps-l02-clear-structure-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ps-l03-openings-conclusions",
+      "moduleId": "m1",
+      "title": "Creating Strong Openings and Conclusions",
+      "subtitle": "Hook them early, land the ending.",
+      "intro": {
+        "body": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention. Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly. Endings are remembered just as well: a good conclusion restates your core message in one sentence, briefly recaps the main points and closes with a call to action or a memorable line. What it should not do is introduce brand-new information, which confuses an audience ready to leave. A student defending a project might open with the problem in one vivid sentence and close by repeating the single recommendation, leaving the panel a clear takeaway."
+      },
+      "objectives": [
+        "Choose an opening that earns attention and previews the point",
+        "Build a conclusion that restates and lands the message",
+        "Avoid adding new information in the conclusion"
+      ],
+      "questions": [
+        {
+          "id": "ps-l03-openings-conclusions-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose an attention-earning opening.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which opening is most likely to earn audience attention?",
+          "explanation": "Openings work by sparking curiosity or connection before the main point. Reading titles and apologizing spend attention instead of earning it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-q1-a0",
+              "text": "Reading the slide title word by word"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q1-a1",
+              "text": "Apologizing for being unprepared for two minutes"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q1-a2",
+              "text": "A short surprising fact connected to the topic"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q1-a3",
+              "text": "Silently scrolling through every slide"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-q1-a2"
+        },
+        {
+          "id": "ps-l03-openings-conclusions-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Handle forgotten content at the conclusion.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Ben is finishing his talk and remembers a new statistic he never mentioned. What should he do?",
+          "explanation": "Conclusions are for landing the message, not adding cargo. New facts at the end confuse listeners who are ready to leave.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-q2-a0",
+              "text": "Squeeze it into the conclusion for extra weight"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q2-a1",
+              "text": "End mid-sentence to create suspense"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q2-a2",
+              "text": "Skip the recap and just say that is all"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q2-a3",
+              "text": "Leave it out and close by restating his core message"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-q2-a3"
+        },
+        {
+          "id": "ps-l03-openings-conclusions-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Explain why new information belongs in the body.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why does introducing brand-new information in the conclusion confuse an audience?",
+          "explanation": "Listeners file information into the structure you built, and a final surprise has nowhere to go. Save new material for the body.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-q3-a0",
+              "text": "New facts are always too long to say aloud"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q3-a1",
+              "text": "The audience is ready to wrap up, so the new item has no context to stick to"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q3-a2",
+              "text": "It makes the slides load more slowly"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q3-a3",
+              "text": "It is against every school's rules"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-q3-a1"
+        },
+        {
+          "id": "ps-l03-openings-conclusions-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose a landing closing line.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Lara defends a school project tomorrow. Which closing line lands best?",
+          "explanation": "A strong close restates the core message in one crisp sentence. Trailing off or adding leftovers weakens everything built before it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-q4-a0",
+              "text": "To sum up: our single recommendation is to pilot the tutorial program this semester"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-a1",
+              "text": "So yeah, that's it, I guess we're done"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-a2",
+              "text": "One more thing I forgot to mention earlier"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q4-a3",
+              "text": "I hope someone was listening, anyway, next slide"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-q4-a0"
+        },
+        {
+          "id": "ps-l03-openings-conclusions-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Justify effort on the first and last minutes.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Why do the first and last minutes of a talk deserve the most preparation?",
+          "explanation": "Openings decide whether people lean in, and conclusions decide what they remember. The middle matters too, but those minutes frame everything.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ps-l03-openings-conclusions-q5-a0",
+              "text": "They are the only parts judges ever grade"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q5-a1",
+              "text": "Because the middle does not matter at all"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q5-a2",
+              "text": "Because attention and memory are highest at the start and end, shaping what listeners take away"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-q5-a3",
+              "text": "Because slides always fail during those parts"
+            }
+          ],
+          "correctAnswerId": "ps-l03-openings-conclusions-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ps-l04-effective-slides",
+      "moduleId": "m1",
+      "title": "Designing Effective Presentation Slides",
+      "subtitle": "Slides support you; they never replace you.",
+      "intro": {
+        "body": "Slides exist to support the speaker, not to replace them, and audiences cannot read a wall of text while listening. Common design guidelines keep slides clean: put one main idea on each slide, use large readable text, and limit bullets to a few short phrases or single keywords that you expand aloud. Choose images and charts that clarify your point rather than decorate it, keep fonts and colors consistent throughout, and make sure text stands out clearly against its background. For example, instead of pasting a paragraph about survey results, show one simple bar chart and say the takeaway out loud. When slides stay lean, eyes return to the speaker, which is exactly where a presentation lives."
+      },
+      "objectives": [
+        "Apply one-idea-per-slide and minimal-text guidelines",
+        "Choose visuals that clarify rather than decorate",
+        "Keep design consistent and readable"
+      ],
+      "questions": [
+        {
+          "id": "ps-l04-effective-slides-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Define the role of slides.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main job of presentation slides?",
+          "explanation": "Slides are visual support, while the presentation lives in the speaker. A script on screen splits the audience's attention.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l04-effective-slides-q1-a0",
+              "text": "To contain your entire script word for word"
+            },
+            {
+              "id": "ps-l04-effective-slides-q1-a1",
+              "text": "To support and highlight what you say"
+            },
+            {
+              "id": "ps-l04-effective-slides-q1-a2",
+              "text": "To entertain the audience with animations"
+            },
+            {
+              "id": "ps-l04-effective-slides-q1-a3",
+              "text": "To replace the need for a speaker"
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-q1-a1"
+        },
+        {
+          "id": "ps-l04-effective-slides-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply the one-idea guideline.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which matches a common guideline for slide text?",
+          "explanation": "Lean slides keep eyes on the speaker and minds on the point. Walls of text compete with your voice.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l04-effective-slides-q2-a0",
+              "text": "One main idea per slide, in short phrases"
+            },
+            {
+              "id": "ps-l04-effective-slides-q2-a1",
+              "text": "Full paragraphs in a tiny font"
+            },
+            {
+              "id": "ps-l04-effective-slides-q2-a2",
+              "text": "Every sentence you plan to say"
+            },
+            {
+              "id": "ps-l04-effective-slides-q2-a3",
+              "text": "At least ten bullets per slide"
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-q2-a0"
+        },
+        {
+          "id": "ps-l04-effective-slides-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose a clarifying visual for data.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Dennis must present survey results about study habits. Which slide design helps most?",
+          "explanation": "One clear chart with a spoken conclusion shows the pattern without burying the audience in data. Raw numbers belong in a handout, not a slide.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l04-effective-slides-q3-a0",
+              "text": "A paragraph explaining every respondent's answer"
+            },
+            {
+              "id": "ps-l04-effective-slides-q3-a1",
+              "text": "Twenty pie charts crowded onto one slide"
+            },
+            {
+              "id": "ps-l04-effective-slides-q3-a2",
+              "text": "A screenshot of the raw spreadsheet"
+            },
+            {
+              "id": "ps-l04-effective-slides-q3-a3",
+              "text": "One simple chart, with the takeaway spoken aloud"
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-q3-a3"
+        },
+        {
+          "id": "ps-l04-effective-slides-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Explain why consistent design matters.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why should fonts and colors stay consistent across slides?",
+          "explanation": "Every redesign forces the audience to readjust, stealing attention from content. Consistency makes the message, not the styling, the star.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l04-effective-slides-q4-a0",
+              "text": "All presentation apps require it"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-a1",
+              "text": "Constant variety always impresses judges"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-a2",
+              "text": "A consistent look keeps attention on the message, not on the changes"
+            },
+            {
+              "id": "ps-l04-effective-slides-q4-a3",
+              "text": "Different fonts make each slide feel fresh"
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-q4-a2"
+        },
+        {
+          "id": "ps-l04-effective-slides-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Diagnose the script-on-slides mistake.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Clara pasted her full script onto every slide. What most likely happens during her talk?",
+          "explanation": "People read faster than you speak, so they finish reading and stop listening. A script belongs on note cards, not slides.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l04-effective-slides-q5-a0",
+              "text": "The audience reads instead of listening, and attention splits"
+            },
+            {
+              "id": "ps-l04-effective-slides-q5-a1",
+              "text": "The slides become too short to read"
+            },
+            {
+              "id": "ps-l04-effective-slides-q5-a2",
+              "text": "The speaker runs out of pictures"
+            },
+            {
+              "id": "ps-l04-effective-slides-q5-a3",
+              "text": "The projector deletes the extra bullets"
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ps-l05-voice-pace-clarity",
+      "moduleId": "m2",
+      "title": "Voice, Pace, and Clarity",
+      "subtitle": "Slow down, project, and let pauses work.",
+      "intro": {
+        "body": "Nerves push speakers to rush and mumble, so deliberate voice control is a beginner's best tool. Project your voice so the back row hears every word without straining, finish the endings of words, and slow down; a common guideline is to speak a bit slower than feels natural, because your own sense of speed is distorted by adrenaline. Pauses are secret weapons: after an important point, two seconds of silence lets it sink in and reads as confidence, not awkwardness. Vary your tone so key lines stand out from a monotone. Before a barangay meeting, practice your opening sentence slowly and loudly; recording yourself on a phone reveals habits, like racing through sentences, that you cannot hear while speaking."
+      },
+      "objectives": [
+        "Project and articulate so every listener hears you",
+        "Use pace and pauses deliberately",
+        "Use recordings to spot voice habits"
+      ],
+      "questions": [
+        {
+          "id": "ps-l05-voice-pace-clarity-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Diagnose the nervous rush.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Jonah's classmates in the back row keep asking him to repeat his words during his report. What is Jonah most likely doing?",
+          "explanation": "Nerves push speakers to speed up and trail off, which makes words blur. Slowing down and projecting fixes most of it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q1-a0",
+              "text": "Speaking too slowly to follow"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q1-a1",
+              "text": "Pausing too long between points"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q1-a2",
+              "text": "Rushing and mumbling through his material"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q1-a3",
+              "text": "Projecting his voice too loudly"
+            }
+          ],
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q1-a2"
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Recall the pace guideline.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What is a common guideline for speaking pace during a presentation?",
+          "explanation": "Adrenaline distorts your sense of speed, so what feels normal to you sounds rushed to the room. Slower than natural is the safe default.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q2-a0",
+              "text": "Speak a bit slower than feels natural"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q2-a1",
+              "text": "Speak as fast as possible to save time"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q2-a2",
+              "text": "Rush only through the important parts"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q2-a3",
+              "text": "Match the speed of your racing heartbeat"
+            }
+          ],
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q2-a0"
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Explain the purpose of pauses.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a short pause after a key point achieve?",
+          "explanation": "Two seconds of silence after a big point gives listeners time to absorb it. Calm pauses look like control, not hesitation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q3-a0",
+              "text": "It signals that the speaker forgot the script"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q3-a1",
+              "text": "It lets the point sink in and reads as confidence"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q3-a2",
+              "text": "It forces the audience to clap"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q3-a3",
+              "text": "It makes the talk worse by wasting time"
+            }
+          ],
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q3-a1"
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Plan a voice rehearsal routine.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Riza will report in a large classroom tomorrow. Which practice best prepares her voice?",
+          "explanation": "Voice skills only develop out loud. Projecting during rehearsal builds the habit, and a recording reveals habits she cannot hear mid-speech.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-a0",
+              "text": "Whispering her lines to save her throat"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-a1",
+              "text": "Reading silently without speaking aloud"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-a2",
+              "text": "Rehearsing only in her head at full speed"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q4-a3",
+              "text": "Rehearsing aloud while projecting to the back row, and recording herself"
+            }
+          ],
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q4-a3"
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Justify recording yourself.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Why is recording yourself before a talk so useful?",
+          "explanation": "While speaking, your brain filters out your own habits, and a recording plays them back plainly. It is the cheapest coach available.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ps-l05-voice-pace-clarity-q5-a0",
+              "text": "It guarantees a perfect performance on stage"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q5-a1",
+              "text": "It replaces the need to prepare content"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q5-a2",
+              "text": "It reveals habits like rushing or fading volume that you cannot hear while speaking"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-q5-a3",
+              "text": "It lets you skip practicing your opening"
+            }
+          ],
+          "correctAnswerId": "ps-l05-voice-pace-clarity-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ps-l06-body-language-eye-contact",
+      "moduleId": "m2",
+      "title": "Body Language and Eye Contact",
+      "subtitle": "Your posture speaks before you do.",
+      "intro": {
+        "body": "Your body speaks before your first word, so posture and eyes carry real weight. Stand balanced with feet planted instead of pacing or swaying, keep your hands visible, and use a few purposeful gestures to emphasize key points rather than fidgeting with a pen or hiding in your pockets. For eye contact, a common guideline is to hold each person's gaze for a few seconds, then move to someone else, covering different areas of the room; in a large audience, look at whole sections rather than individuals. Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them, so every listener briefly feels the talk is for them."
+      },
+      "objectives": [
+        "Use stable posture and purposeful gestures",
+        "Apply eye contact across the whole audience",
+        "Rehearse body language deliberately, not just words"
+      ],
+      "questions": [
+        {
+          "id": "ps-l06-body-language-eye-contact-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Fix distracting posture in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In a video of her practice run, Bea sees herself pacing in circles and playing with a pen. What should she fix first?",
+          "explanation": "Pacing and fidgeting pull attention away from the message. A planted stance and visible, purposeful hands read as calm control.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q1-a0",
+              "text": "Stand balanced with feet planted and hands purposeful"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q1-a1",
+              "text": "Pace faster to burn nervous energy"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q1-a2",
+              "text": "Slouch deeper behind the lectern"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q1-a3",
+              "text": "Keep swaying, since it looks relaxed"
+            }
+          ],
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q1-a0"
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Recall the eye contact guideline.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a common guideline for eye contact with a small audience?",
+          "explanation": "A few seconds per person, covering the whole room, makes many listeners feel seen. Locking onto one person excludes everyone else.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q2-a0",
+              "text": "Staring at one friendly face the whole time"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q2-a1",
+              "text": "Looking only at your notes"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q2-a2",
+              "text": "Closing your eyes while speaking"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q2-a3",
+              "text": "Holding each person's gaze for a few seconds, then moving on"
+            }
+          ],
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q2-a3"
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Use gestures deliberately.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How should hand gestures be used during a talk?",
+          "explanation": "A few well-placed gestures underline important ideas. Constant motion or total stiffness both distract from the words.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q3-a0",
+              "text": "Constantly, to fill every silence"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q3-a1",
+              "text": "Never, hands must stay frozen"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q3-a2",
+              "text": "Purposefully, to emphasize key points"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q3-a3",
+              "text": "Only to click a pen nervously"
+            }
+          ],
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q3-a2"
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply body language to a real setting.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Marco presents a family business proposal to relatives around a dining table. Which body language choice fits best?",
+          "explanation": "Small settings allow personal eye contact, and tying each point to the right listener makes it land. Avoiding eyes or reading from a screen kills the connection.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-a0",
+              "text": "Reading everything from his phone screen"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-a1",
+              "text": "Looking at each family member while covering the point that matters to them"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-a2",
+              "text": "Facing only the wall clock"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q4-a3",
+              "text": "Keeping both hands in his pockets while mumbling"
+            }
+          ],
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q4-a1"
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Adapt eye contact to large audiences.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "For a large audience, how does the eye contact guideline usually adapt?",
+          "explanation": "With hundreds of faces, sweeping sections creates the same feeling of connection. Trying to meet every individual gaze is impossible.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l06-body-language-eye-contact-q5-a0",
+              "text": "It becomes impossible, so skip it entirely"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q5-a1",
+              "text": "It applies only to the front row"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q5-a2",
+              "text": "It requires memorizing every name"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-q5-a3",
+              "text": "Look at whole sections of the room rather than individuals"
+            }
+          ],
+          "correctAnswerId": "ps-l06-body-language-eye-contact-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ps-l07-managing-anxiety",
+      "moduleId": "m2",
+      "title": "Managing Speaking Anxiety",
+      "subtitle": "Nerves shrink with preparation and breath.",
+      "intro": {
+        "body": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them. Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty. Slow, deep breaths before you stand calm the body, especially when the exhale lasts longer than the inhale. Arrive early to test the room, treat racing adrenaline as energy rather than danger, and focus on helping the audience instead of on being judged; listeners cannot see the storm inside you, they only see what you do. Like a student rehearsing the first two sentences of a class report until they run on autopilot, small exposures build real confidence over time."
+      },
+      "objectives": [
+        "Recognize speaking anxiety as normal and manageable",
+        "Apply breathing and preparation techniques",
+        "Shift focus from self-judgment to helping the audience"
+      ],
+      "questions": [
+        {
+          "id": "ps-l07-managing-anxiety-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Normalize speaking anxiety in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Before his first talk at a barangay meeting, Rico admits his hands are shaking. What is true about his nervousness?",
+          "explanation": "Anxiety before speaking is a near-universal response, not a defect. The goal is managing it, not eliminating it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l07-managing-anxiety-q1-a0",
+              "text": "Only beginners ever feel it"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q1-a1",
+              "text": "It is normal, even for experienced speakers"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q1-a2",
+              "text": "It means he should cancel the talk"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q1-a3",
+              "text": "It disappears permanently after one speech"
+            }
+          ],
+          "correctAnswerId": "ps-l07-managing-anxiety-q1-a1"
+        },
+        {
+          "id": "ps-l07-managing-anxiety-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Identify the strongest anxiety reducer.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is the strongest anxiety reducer mentioned in this lesson?",
+          "explanation": "Uncertainty feeds fear, and preparation removes the scariest unknowns like how to start. Gimmicks manage symptoms; preparation removes causes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l07-managing-anxiety-q2-a0",
+              "text": "Drinking cold water on stage"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q2-a1",
+              "text": "Avoiding all practice to stay spontaneous"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q2-a2",
+              "text": "Thorough preparation, especially of the opening and closing"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q2-a3",
+              "text": "Imagining the audience in funny costumes"
+            }
+          ],
+          "correctAnswerId": "ps-l07-managing-anxiety-q2-a2"
+        },
+        {
+          "id": "ps-l07-managing-anxiety-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply calming breath technique.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "How should you breathe to calm nerves right before speaking?",
+          "explanation": "A longer exhale signals the body to settle. Fast, shallow or held breath does the opposite.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l07-managing-anxiety-q3-a0",
+              "text": "Slowly and deeply, with the exhale longer than the inhale"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q3-a1",
+              "text": "As fast and shallow as possible"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q3-a2",
+              "text": "Holding your breath until the speech ends"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q3-a3",
+              "text": "Breathing only when you feel dizzy"
+            }
+          ],
+          "correctAnswerId": "ps-l07-managing-anxiety-q3-a0"
+        },
+        {
+          "id": "ps-l07-managing-anxiety-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose a helpful speaking mindset.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Ivy feels her heart pounding right before her class report and worries everyone can see it. Which mindset helps most?",
+          "explanation": "Shifting attention outward, to the message and the listeners' needs, leaves less room for self-monitoring. The audience sees actions, not the internal storm.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l07-managing-anxiety-q4-a0",
+              "text": "Assuming everyone is waiting for her to fail"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-a1",
+              "text": "Focusing on how nervous she looks"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-a2",
+              "text": "Trying to memorize every word mid-speech"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q4-a3",
+              "text": "Focusing on helping the audience rather than on being judged"
+            }
+          ],
+          "correctAnswerId": "ps-l07-managing-anxiety-q4-a3"
+        },
+        {
+          "id": "ps-l07-managing-anxiety-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Explain why rehearsing the opening helps.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Why does rehearsing the first two sentences of a talk until they run on autopilot work so well?",
+          "explanation": "Anxiety peaks at the start, and words that launch themselves buy calm seconds to settle in. It complements, not replaces, full preparation.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ps-l07-managing-anxiety-q5-a0",
+              "text": "It proves the whole speech needs no practice"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q5-a1",
+              "text": "The opening is usually the most nervous moment, and automatic words carry you through it"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q5-a2",
+              "text": "It tricks the audience into clapping early"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-q5-a3",
+              "text": "It removes the need to know your conclusion"
+            }
+          ],
+          "correctAnswerId": "ps-l07-managing-anxiety-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ps-l08-first-presentation-challenge",
+      "moduleId": "m2",
+      "title": "Your First Presentation Challenge",
+      "subtitle": "Put it all together in one real talk.",
+      "intro": {
+        "body": "Now assemble everything into one real, short talk. Choose a topic you genuinely know, like a school project or a small family business idea, then write one sentence naming your audience and one naming your purpose. Build the classic structure: a hooking opening, around three main points, and a landing conclusion. Make a few clean slides or none at all, rehearse aloud at least twice with a timer, and record yourself once to catch pace and filler habits. Deliver it to real people such as classmates or family. Afterwards, review honestly: name one thing that worked and one to change next time. That loop of practice, delivery and review is how speakers actually improve."
+      },
+      "objectives": [
+        "Plan a short talk from audience analysis to conclusion",
+        "Rehearse deliberately with a timer and a recording",
+        "Review your own delivery to plan improvements"
+      ],
+      "questions": [
+        {
+          "id": "ps-l08-first-presentation-challenge-q1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Order the first steps of building a talk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the sensible first step of the presentation challenge?",
+          "explanation": "Audience and purpose come before any slide or script. They are the filter every later choice passes through.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q1-a0",
+              "text": "Making twenty detailed slides"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q1-a1",
+              "text": "Memorizing the entire script word for word"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q1-a2",
+              "text": "Delivering before any preparation"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q1-a3",
+              "text": "Choosing a known topic and naming audience and purpose"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q1-a3"
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-q2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Recall the recommended rehearsal routine.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which rehearsal routine does the lesson recommend?",
+          "explanation": "Aloud rehearsal with a timer tests real pace and length, and one recording exposes delivery habits. Silent practice hides problems until showtime.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q2-a0",
+              "text": "Rehearse aloud at least twice with a timer, and record yourself once"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q2-a1",
+              "text": "Rehearse silently in your head only"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q2-a2",
+              "text": "Read the slides once the night before"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q2-a3",
+              "text": "Practice only the conclusion, repeatedly"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q2-a0"
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-q3",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Apply the structure guideline to a real talk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A student prepares a four-minute talk on a school recycling project. Which body fits the common guideline?",
+          "explanation": "Three developed points fit a short talk and stick in memory. Twelve points leave no time to explain anything well.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q3-a0",
+              "text": "Twelve detailed points, one every twenty seconds"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q3-a1",
+              "text": "One point stretched with repeated filler"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q3-a2",
+              "text": "About three main points, developed one by one"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q3-a3",
+              "text": "No points, only weekend stories"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q3-a2"
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-q4",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Choose a productive post-talk review.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "After delivering the talk, what should you do?",
+          "explanation": "A specific, balanced review turns each talk into training for the next. Total avoidance or total harshness both block improvement.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-a0",
+              "text": "Never think about the talk again"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-a1",
+              "text": "Name one thing that worked and one to change next time"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-a2",
+              "text": "Assume the audience hated every part"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q4-a3",
+              "text": "Declare the first attempt perfect forever"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q4-a1"
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-q5",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "learningObjective": "Plan a two-day preparation in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ella has two days before presenting at a barangay youth meeting. Which plan follows the challenge best?",
+          "explanation": "The challenge is a loop: choose, structure, rehearse aloud, deliver, review. Animations and last-minute memorizing skip the parts that build real skill.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-q5-a0",
+              "text": "Pick her strongest topic, build the structure, rehearse aloud with a timer, then deliver and review"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q5-a1",
+              "text": "Spend both days designing fancy animations"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q5-a2",
+              "text": "Memorize a full script the night before and skip rehearsals"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-q5-a3",
+              "text": "Cancel and let someone else talk"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-q5-a0"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-public-speaking",
+        "count": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,1842 @@
+{
+  "id": "video-editing-storytelling",
+  "title": "Video Editing & Storytelling",
+  "language": "video-editing",
+  "description": "Tell stories with video: shots, footage organization, timelines, cuts and continuity, pacing, audio, captions and clean exports.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Tell simple video stories with a clear beginning, middle and end",
+    "Choose shot types and framing on purpose",
+    "Organize footage and edit confidently on a timeline",
+    "Keep cuts continuous and pacing deliberate",
+    "Finish videos with clear audio, captions and clean exports"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Video",
+      "description": "Start here. Learn how ordered shots tell stories, how framing choices guide attention, and how organized footage and continuous cuts keep viewers oriented.",
+      "accent": "blue",
+      "lessons": [
+        "ve-l01-video-storytelling",
+        "ve-l02-shot-types-framing",
+        "ve-l03-organizing-footage",
+        "ve-l04-editing-timeline",
+        "ve-l05-cuts-transitions-continuity"
+      ],
+      "objectives": [
+        "Explain how shots and order create a story",
+        "Choose shot types and framing on purpose",
+        "Organize footage and keep cuts continuous"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-video-editing",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Editing Better Videos",
+      "description": "Level up. Shape pacing with music and clean sound, add readable titles and captions, correct color, export for the destination, and complete your first short video.",
+      "accent": "lavender",
+      "lessons": [
+        "ve-l06-pacing-music-audio",
+        "ve-l07-titles-captions-subtitles",
+        "ve-l08-basic-color-correction",
+        "ve-l09-exporting-videos",
+        "ve-l10-first-short-video"
+      ],
+      "objectives": [
+        "Control pacing with music and clear audio",
+        "Add readable titles, captions and subtitles",
+        "Correct color and export videos that fit their destination"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-video-editing",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ve-l01-video-storytelling",
+      "moduleId": "m1",
+      "title": "Understanding Video Storytelling",
+      "subtitle": "Every video is a story with a shape.",
+      "intro": {
+        "body": "Video storytelling means arranging shots so a viewer feels a beginning, a middle and an end, even without words. A short promo for a street food stall might open with a close-up of sizzling skewers to hook attention, then show the vendor smiling while serving customers, and end with the stall's name and location as the payoff. The shots themselves are simple; the order and purpose give them meaning. Before you record or edit anything, try saying the story in one sentence: who it is about, what happens, and what the viewer should feel or do at the end. That sentence becomes your map for every editing choice that follows."
+      },
+      "objectives": [
+        "Describe how a beginning, middle and end shape a short video.",
+        "Turn a video idea into a one-sentence story before editing."
+      ],
+      "questions": [
+        {
+          "id": "ve-l01-video-storytelling-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Identify the job of an opening shot.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In a short promo video, what is the job of the first few seconds?",
+          "explanation": "The opening is the hook: one striking moment that earns the next few seconds of attention. Details like prices work better later, once viewers are already interested.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-q1-a0",
+              "text": "To show the full price list"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q1-a1",
+              "text": "To grab attention so viewers keep watching"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q1-a2",
+              "text": "To play the longest clip you have"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q1-a3",
+              "text": "To list every product you sell"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-q1-a1"
+        },
+        {
+          "id": "ve-l01-video-storytelling-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Plan a short video with a one-sentence story.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are planning a short video for your classmate's milk tea stall. What should you write down before filming anything?",
+          "explanation": "The one-sentence story is the plan every shot and cut must serve. Length, hashtags and equipment can all be decided after the story is clear.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-q2-a0",
+              "text": "The exact video length in seconds"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q2-a1",
+              "text": "A list of tags to use when posting"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q2-a2",
+              "text": "The model of camera you will borrow"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q2-a3",
+              "text": "One sentence saying who the video is about, what happens, and what viewers should feel or do"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-q2-a3"
+        },
+        {
+          "id": "ve-l01-video-storytelling-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Explain what turns raw clips into a story.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile, the other feels like a story. What made the difference?",
+          "explanation": "Footage becomes a story through arrangement: what viewers see first, what it sets up, and how it ends. The same clips can support many different stories.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-q3-a0",
+              "text": "The order and purpose given to the clips during editing"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q3-a1",
+              "text": "The total number of clips used"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q3-a2",
+              "text": "The length of each individual clip"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q3-a3",
+              "text": "The day the clips were filmed"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-q3-a0"
+        },
+        {
+          "id": "ve-l01-video-storytelling-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Reject the myth that stories need narration.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate claims a video cannot tell a story unless someone talks over the footage the whole time. What is the flaw in that claim?",
+          "explanation": "Story comes from arrangement, not narration. A silent reel showing sizzling food, a happy customer and a closing shot of the stall still has a beginning, middle and end.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-q4-a0",
+              "text": "Narration is only allowed in documentaries"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-a1",
+              "text": "Videos longer than five minutes never tell stories"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-a2",
+              "text": "A story can be told silently through shot choice and order"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q4-a3",
+              "text": "Narration makes videos harder to understand"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-q4-a2"
+        },
+        {
+          "id": "ve-l01-video-storytelling-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose an ending that delivers the story's payoff.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your school event highlights video should make students feel excited and encourage them to join next year. Which ending best serves that story?",
+          "explanation": "The ending is the payoff, so it should deliver the feeling you want plus something to do next. Cheering carries excitement, and the date turns viewers into participants.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-q5-a0",
+              "text": "A slow shot of the empty venue after everyone has left"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q5-a1",
+              "text": "Students cheering together, followed by the date of next year's event"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q5-a2",
+              "text": "The entire closing speech played without any cuts"
+            },
+            {
+              "id": "ve-l01-video-storytelling-q5-a3",
+              "text": "A black screen held for five seconds with no text or sound"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ve-l02-shot-types-framing",
+      "moduleId": "m1",
+      "title": "Shot Types and Camera Framing",
+      "subtitle": "Different shots do different jobs.",
+      "intro": {
+        "body": "A shot type is how much of the scene the camera shows, and each type does a different job. A wide shot shows the whole setting, like the entire food stall with its streamers and waiting customers, so viewers know where they are. A medium shot frames a person from about the waist up and is good for actions like chopping vegetables or shaking hands. A close-up fills the frame with one detail, such as steam rising from a bowl or a grandmother's smile, so viewers can feel it. Editors think in these types before filming: a simple sequence often moves from wide to medium to close-up, which walks the viewer from the scene into the moment."
+      },
+      "objectives": [
+        "Name the common shot types and the job each one does.",
+        "Pick the shot type that matches the moment you want to show."
+      ],
+      "questions": [
+        {
+          "id": "ve-l02-shot-types-framing-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Identify shot types by what they show.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which shot type usually frames a person from about the waist up and works well for actions like cooking or waving?",
+          "explanation": "A medium shot keeps faces and hands both visible, which is why it suits actions like cooking. Wide shots show settings and close-ups isolate details.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l02-shot-types-framing-q1-a0",
+              "text": "Wide shot"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q1-a1",
+              "text": "Close-up"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q1-a2",
+              "text": "Medium shot"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q1-a3",
+              "text": "Aerial shot"
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-q1-a2"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose an establishing shot for a scene.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You want viewers to see the whole night market street before following your cousin to her stall. Which shot opens the video best?",
+          "explanation": "Wide shots establish place. Showing the whole street first tells viewers where the story happens before the camera moves closer.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l02-shot-types-framing-q2-a0",
+              "text": "A wide shot of the full street"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q2-a1",
+              "text": "A close-up of one barbecue stick"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q2-a2",
+              "text": "A medium shot of your cousin already cooking"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q2-a3",
+              "text": "A blurry shot filmed while running"
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-q2-a0"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Match emotion moments to close-ups.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You want viewers to feel your grandmother's happiness during a family reunion video. Which shot type fits that moment?",
+          "explanation": "Close-ups fill the frame with one detail, which makes emotion easy to read. Wider shots pull attention back to the whole scene.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l02-shot-types-framing-q3-a0",
+              "text": "A wide shot of the whole yard"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q3-a1",
+              "text": "A medium shot of the dining table"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q3-a2",
+              "text": "A shot of the ceiling fan"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q3-a3",
+              "text": "A close-up of her smiling face"
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-q3-a3"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Explain why varied shot types work together.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A beginner plans to film everything as close-ups because details look impressive. What is the main problem with that plan?",
+          "explanation": "Shot types work as a team: wide shots give context while close-ups give feeling. All close-ups means no orientation, so viewers lose the sense of place.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l02-shot-types-framing-q4-a0",
+              "text": "Close-ups are not allowed to appear more than once"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-a1",
+              "text": "With only close-ups, viewers never learn where the scene happens or how people relate"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-a2",
+              "text": "Close-ups always turn out blurry on phones"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q4-a3",
+              "text": "Close-ups take longer to edit than other shots"
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-q4-a1"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Sequence shot types to walk viewers into a moment.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your travel vlog shows the long walk to a waterfall and your cousin's reaction on arrival. Which sequence uses shot types on purpose?",
+          "explanation": "Moving from wide to medium to close-up walks viewers from the place into the moment. The other options mix types randomly or repeat one type with no purpose.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ve-l02-shot-types-framing-q5-a0",
+              "text": "Close-up of the path, wide of the reaction, medium of the waterfall"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q5-a1",
+              "text": "Three close-ups of your cousin's shoes"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q5-a2",
+              "text": "Wide of the face, then close-up of the whole valley"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-q5-a3",
+              "text": "Wide shot of the path, medium shot of the walk, close-up of her face at the falls"
+            }
+          ],
+          "correctAnswerId": "ve-l02-shot-types-framing-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ve-l03-organizing-footage",
+      "moduleId": "m1",
+      "title": "Organizing Video Footage",
+      "subtitle": "Find any clip in seconds.",
+      "intro": {
+        "body": "Editing goes smoothly when every clip has a home. After a family birthday, you might receive videos from three phones: candles, games, greetings and a smashed cake. Instead of hunting through one messy camera roll, copy everything into one project folder and sort it with clear names, such as birthday-candles, birthday-games and birthday-greetings. Inside a free editing app, mark your favorite takes as you watch them, so the best moments surface first. This small habit of naming, sorting and marking saves real time: when you need the perfect laugh for your ending, you already know which folder holds it, and you never rebuild the project because a file went missing."
+      },
+      "objectives": [
+        "Sort clips into clearly named folders by event part.",
+        "Mark favorite takes so the best material surfaces first."
+      ],
+      "questions": [
+        {
+          "id": "ve-l03-organizing-footage-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define what organizing footage means.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does organizing footage mean in practice?",
+          "explanation": "Organizing means giving every clip a home with clear names and marking favorites. It prepares material so editing can move fast.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l03-organizing-footage-q1-a0",
+              "text": "Sorting clips into clearly named folders and marking the best takes"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q1-a1",
+              "text": "Deleting every clip you might not use right away"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q1-a2",
+              "text": "Renaming clips with random numbers to hide them"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q1-a3",
+              "text": "Uploading all clips to a paid storage service"
+            }
+          ],
+          "correctAnswerId": "ve-l03-organizing-footage-q1-a0"
+        },
+        {
+          "id": "ve-l03-organizing-footage-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Apply folder sorting to a messy camera roll.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your camera roll holds school fair clips from three different days, all named like 20240315_093012. What is the fastest useful improvement?",
+          "explanation": "Sorting by event part makes any clip findable in seconds. Timestamps and mass deletion cost time and can destroy good material.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l03-organizing-footage-q2-a0",
+              "text": "Watch every clip from the start each time you edit"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q2-a1",
+              "text": "Rename each clip with its full date, time and file size"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q2-a2",
+              "text": "Move clips into folders such as fair-setup, fair-games and fair-awards"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q2-a3",
+              "text": "Delete all clips shorter than ten seconds"
+            }
+          ],
+          "correctAnswerId": "ve-l03-organizing-footage-q2-a2"
+        },
+        {
+          "id": "ve-l03-organizing-footage-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Separate organizing tasks from editing tasks.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which task belongs to organizing footage rather than editing it?",
+          "explanation": "Organizing happens before editing: it labels and prepares material. Cutting, sequencing and music are editing decisions made later on the timeline.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l03-organizing-footage-q3-a0",
+              "text": "Cutting a clip so it starts at the right word"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q3-a1",
+              "text": "Grouping clips into folders and marking favorites"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q3-a2",
+              "text": "Adding background music under a montage"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q3-a3",
+              "text": "Placing two clips side by side on the timeline"
+            }
+          ],
+          "correctAnswerId": "ve-l03-organizing-footage-q3-a1"
+        },
+        {
+          "id": "ve-l03-organizing-footage-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Recognize the real cost of skipping organization.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend says organizing is a waste of time because a good editor can find anything in a messy camera roll. What is the realistic downside?",
+          "explanation": "Organization costs a few minutes up front and saves hours later. In a messy library, great moments get overlooked exactly when you need them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l03-organizing-footage-q4-a0",
+              "text": "Editing apps refuse to open messy folders"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-a1",
+              "text": "Messy footage lowers the resolution of the video"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-a2",
+              "text": "Organized footage edits itself automatically"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q4-a3",
+              "text": "You waste time searching and may miss your best takes"
+            }
+          ],
+          "correctAnswerId": "ve-l03-organizing-footage-q4-a3"
+        },
+        {
+          "id": "ve-l03-organizing-footage-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose a safe workflow for shared footage.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are making a family birthday montage from clips sent by four relatives. Which workflow keeps the project safe and fast?",
+          "explanation": "One project folder with clear sorting and marked favorites means nothing is lost and everything is findable. Editing from chat threads risks losing files mid-project.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l03-organizing-footage-q5-a0",
+              "text": "Copy every clip into one project folder, sort into folders like greetings and games, then mark favorites as you watch"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q5-a1",
+              "text": "Edit directly from each relative's chat thread without saving anything"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q5-a2",
+              "text": "Rename all files with today's date so they look new"
+            },
+            {
+              "id": "ve-l03-organizing-footage-q5-a3",
+              "text": "Wait until the montage is finished before deciding where clips live"
+            }
+          ],
+          "correctAnswerId": "ve-l03-organizing-footage-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ve-l04-editing-timeline",
+      "moduleId": "m1",
+      "title": "Understanding the Editing Timeline",
+      "subtitle": "The timeline is your workbench.",
+      "intro": {
+        "body": "The timeline is where a video actually gets built. It shows your clips laid out from left to right in the order they will play, often on two stacked rows: a video track on top and an audio track below it. Say you are cutting a product clip for your online shop: you drag the shot of the bag onto the video track, trim its edges so it starts right as the bag turns, then drop a music file on the audio track underneath. Sliding a clip left or right changes the story order; trimming its ends shortens it without deleting the original file. Reading the timeline, top for pictures and bottom for sound, is the core skill of editing."
+      },
+      "objectives": [
+        "Read the timeline as clips in play order on video and audio tracks.",
+        "Trim clip edges and slide clips without deleting originals."
+      ],
+      "questions": [
+        {
+          "id": "ve-l04-editing-timeline-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Describe what the timeline shows.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does the timeline in an editing app show?",
+          "explanation": "The timeline is the build area: clip positions left to right equal play order, usually with a video track on top and audio below.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l04-editing-timeline-q1-a0",
+              "text": "A list of apps that can open the file"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q1-a1",
+              "text": "The number of views the video will get"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q1-a2",
+              "text": "A map of where each clip was filmed"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q1-a3",
+              "text": "Clips laid out left to right in the order they will play"
+            }
+          ],
+          "correctAnswerId": "ve-l04-editing-timeline-q1-a3"
+        },
+        {
+          "id": "ve-l04-editing-timeline-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Place audio files on the correct track.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your editing app shows a video track on top and an audio track below. Where should a music file go?",
+          "explanation": "Sound lives on audio tracks. Keeping music below the video track separates picture from sound so each can be adjusted on its own.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l04-editing-timeline-q2-a0",
+              "text": "On the video track, above the clips"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q2-a1",
+              "text": "On the audio track, below the clips"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q2-a2",
+              "text": "In a folder outside the project"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q2-a3",
+              "text": "On either track, since the result is identical"
+            }
+          ],
+          "correctAnswerId": "ve-l04-editing-timeline-q2-a1"
+        },
+        {
+          "id": "ve-l04-editing-timeline-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Tell trimming apart from repositioning.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which timeline action changes when a clip appears in the story without changing its length?",
+          "explanation": "Sliding repositions a clip within the play order; trimming shortens it. Position and length are separate decisions on the timeline.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l04-editing-timeline-q3-a0",
+              "text": "Trimming its ends"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q3-a1",
+              "text": "Lowering its volume"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q3-a2",
+              "text": "Sliding it to a new position"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q3-a3",
+              "text": "Adding text over it"
+            }
+          ],
+          "correctAnswerId": "ve-l04-editing-timeline-q3-a2"
+        },
+        {
+          "id": "ve-l04-editing-timeline-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Correct the belief that timeline edits destroy files.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A beginner deletes a clip from the timeline and panics, worried the original file is gone. What is actually true in most editing apps?",
+          "explanation": "The timeline holds references to media, not the files themselves. Removed or trimmed clips stay in your project library until you truly delete them.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l04-editing-timeline-q4-a0",
+              "text": "Removing a clip from the timeline does not delete the original file from the project"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-a1",
+              "text": "The app permanently erases the file the moment you remove it"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-a2",
+              "text": "Timelines can only hold one clip at a time"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q4-a3",
+              "text": "The file disappears unless you edit a copy each time"
+            }
+          ],
+          "correctAnswerId": "ve-l04-editing-timeline-q4-a0"
+        },
+        {
+          "id": "ve-l04-editing-timeline-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Pick the cleanest fix for a late-starting clip.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your product clip should start exactly as the bag turns toward the camera, but the raw recording begins two seconds too early. What is the cleanest fix?",
+          "explanation": "Trimming the start removes exactly the wasted seconds without new footage or padding. It is faster than reshooting and kinder than making viewers wait.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l04-editing-timeline-q5-a0",
+              "text": "Film the whole product video again from zero"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q5-a1",
+              "text": "Leave the dead seconds and hope viewers wait"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q5-a2",
+              "text": "Trim the start of the clip so it begins at the turn"
+            },
+            {
+              "id": "ve-l04-editing-timeline-q5-a3",
+              "text": "Add three more clips before it to fill the time"
+            }
+          ],
+          "correctAnswerId": "ve-l04-editing-timeline-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ve-l05-cuts-transitions-continuity",
+      "moduleId": "m1",
+      "title": "Cuts, Transitions, and Continuity",
+      "subtitle": "Good cuts stay invisible.",
+      "intro": {
+        "body": "A cut is the instant switch from one shot to another, and it is the most common join in editing. Continuity means the details agree from shot to shot, so the switch feels natural: if a student raises a banner with the left hand and the next shot shows the right hand, viewers sense something broke. Cuts usually work best when something changes between shots, such as a new angle or a new distance, because the change hides the join. Transitions like a slow dissolve between two scenes are seasonings, not staples; a highlights video of a school fair cuts hard and clean between booths, while a dissolve might soften the move from afternoon games to the evening program."
+      },
+      "objectives": [
+        "Cut between shots while keeping details continuous.",
+        "Use transitions sparingly and on purpose."
+      ],
+      "questions": [
+        {
+          "id": "ve-l05-cuts-transitions-continuity-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define a cut.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a cut in video editing?",
+          "explanation": "A cut is the instant join between two shots, the most common connection in editing. Effects, filters and formats are separate things.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q1-a0",
+              "text": "A loud sound effect placed over footage"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q1-a1",
+              "text": "An instant switch from one shot to another"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q1-a2",
+              "text": "A filter that changes clip colors"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q1-a3",
+              "text": "The file format of the finished video"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q1-a1"
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Keep action continuous across a cut.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "In your school event highlights video, a dancer spins clockwise in one shot. Which next shot keeps continuity?",
+          "explanation": "Continuity keeps direction and motion consistent across the cut. Reversing the spin or skipping ahead mid-motion makes the join feel broken.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q2-a0",
+              "text": "The same dance shot again with two seconds skipped"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q2-a1",
+              "text": "The dancer spinning the opposite way from a new angle"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q2-a2",
+              "text": "A shot of the empty stage the next morning"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q2-a3",
+              "text": "The same spin continuing in the same direction from a closer angle"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q2-a3"
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Tell cuts and transitions apart.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement separates cuts from transitions correctly?",
+          "explanation": "Cuts are instant; transitions such as dissolves blend shots over time. They are different tools with different jobs.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q3-a0",
+              "text": "A cut is an instant switch, while a transition like a dissolve gradually blends two shots"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q3-a1",
+              "text": "A cut takes several seconds to complete, while a transition is instant"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q3-a2",
+              "text": "Cuts and transitions are two names for the same effect"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q3-a3",
+              "text": "Transitions are only used at the start of videos"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q3-a0"
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Identify the cost of overusing transitions.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate adds a spinning transition between every pair of shots because it looks fun. What is the realistic result?",
+          "explanation": "Transitions are seasonings, not staples. Constant effects steal attention from the story and make an edit feel amateur.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-a0",
+              "text": "The video becomes easier to follow"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-a1",
+              "text": "Transitions protect viewers from motion sickness"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-a2",
+              "text": "The joins draw attention to themselves and tire the viewer"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q4-a3",
+              "text": "The app exports faster when transitions are used"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q4-a2"
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose the right join for a scene change.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your food stall promo moves from a quiet morning cooking scene to the busy lunchtime rush. Which join fits best?",
+          "explanation": "A hard cut to a fresh angle reads as time moving forward and keeps energy high. Repeating the identical angle feels like a mistake, and stacked effects add noise.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q5-a0",
+              "text": "A spinning transition placed between every shot"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q5-a1",
+              "text": "A cut back to the same pan from the identical angle"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q5-a2",
+              "text": "A slow dissolve placed between each pair of cooking shots"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-q5-a3",
+              "text": "A clean cut to a new angle of the busy stall"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ve-l06-pacing-music-audio",
+      "moduleId": "m2",
+      "title": "Pacing, Music, and Audio",
+      "subtitle": "Rhythm and sound set the mood.",
+      "intro": {
+        "body": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen. Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium. Music is the easiest pacing tool: cutting shots to the beat makes a promo feel tight and deliberate, while a soft track invites longer, slower shots. Underneath all of it, spoken audio must be clear, because viewers forgive average pictures but not words they cannot hear. Record voice where noise is low, keep music quieter than speech, and let the mood of your story decide whether the edit races or breathes."
+      },
+      "objectives": [
+        "Control pacing through shot length and music.",
+        "Keep spoken audio clear above background music."
+      ],
+      "questions": [
+        {
+          "id": "ve-l06-pacing-music-audio-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define pacing in editing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In video editing, what does pacing mean?",
+          "explanation": "Pacing is rhythm: short shots feel fast and energetic, long holds feel calm. It is decided on the timeline, not by effects or upload speed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l06-pacing-music-audio-q1-a0",
+              "text": "The number of effects used per minute"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q1-a1",
+              "text": "The speed of your internet during upload"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q1-a2",
+              "text": "How quickly the video moves, set mostly by how long each shot stays on screen"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q1-a3",
+              "text": "The order of folders in your project"
+            }
+          ],
+          "correctAnswerId": "ve-l06-pacing-music-audio-q1-a2"
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Use music to create energy.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are editing a lively promo for an online shop and want it to feel energetic. Which choice supports that feeling?",
+          "explanation": "Cutting to the beat tightens rhythm and reads as energy. Long holds and buried speech work against a lively promo.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l06-pacing-music-audio-q2-a0",
+              "text": "Cutting shots on the beat of an upbeat track"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q2-a1",
+              "text": "Holding each shot for ten seconds"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q2-a2",
+              "text": "Playing the music louder than the spoken words"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q2-a3",
+              "text": "Using one long unbroken take of the whole shop"
+            }
+          ],
+          "correctAnswerId": "ve-l06-pacing-music-audio-q2-a0"
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Balance music against speech.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your promo has spoken words over background music. How should the two levels relate?",
+          "explanation": "Speech must sit on top because viewers forgive average pictures but not words they cannot hear. Music supports from underneath.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l06-pacing-music-audio-q3-a0",
+              "text": "Music and speech at exactly the same volume"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q3-a1",
+              "text": "Music clearly quieter than the speech"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q3-a2",
+              "text": "Music louder, so the video feels full"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q3-a3",
+              "text": "No music at all whenever there is speech"
+            }
+          ],
+          "correctAnswerId": "ve-l06-pacing-music-audio-q3-a1"
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Match pacing to the mood of the story.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A cousin believes a fast edit is always a better edit, so every clip should last one second. When is that belief wrong?",
+          "explanation": "Pacing should match the mood. Constant one-second cuts exhaust viewers and flatten calm moments that need room.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l06-pacing-music-audio-q4-a0",
+              "text": "Fast pacing is never wrong for any video"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-a1",
+              "text": "Short shots are not allowed in the first ten seconds"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-a2",
+              "text": "Only music videos may use fast pacing"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q4-a3",
+              "text": "Calm stories, like a slow pour of sauce, need longer shots to breathe"
+            }
+          ],
+          "correctAnswerId": "ve-l06-pacing-music-audio-q4-a3"
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Fix unclear voice recording at the source.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You record a voiceover for your travel vlog beside a busy road and the traffic noise drowns your words. What is the best move?",
+          "explanation": "Unclear speech is the flaw viewers rarely forgive. Re-recording in a quiet spot fixes the problem at the source instead of masking it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l06-pacing-music-audio-q5-a0",
+              "text": "Raise the music volume to hide the traffic"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q5-a1",
+              "text": "Re-record the voiceover somewhere quieter before editing"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q5-a2",
+              "text": "Leave it, since viewers can guess the missing words"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-q5-a3",
+              "text": "Speed up the audio clip until the noise blends in"
+            }
+          ],
+          "correctAnswerId": "ve-l06-pacing-music-audio-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ve-l07-titles-captions-subtitles",
+      "moduleId": "m2",
+      "title": "Titles, Captions, and Subtitles",
+      "subtitle": "Text on screen does heavy lifting.",
+      "intro": {
+        "body": "Text on screen does quiet heavy lifting. A title introduces the video, like the stall's name and location in the first seconds of a promo. Captions and subtitles show spoken words as text, which matters because many people watch with the sound off in waiting lines and commutes. The difference is simple: titles label the video, while captions carry what is being said. Either way, text must be easy to read: keep it large, choose a color that stands out from the background, place it away from the frame edges, and hold each line long enough to finish reading. A caption that flashes past in half a second might as well not exist."
+      },
+      "objectives": [
+        "Tell titles apart from captions and subtitles.",
+        "Style on-screen text so it stays readable on phones."
+      ],
+      "questions": [
+        {
+          "id": "ve-l07-titles-captions-subtitles-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define the job of a title.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main job of a title in a video?",
+          "explanation": "A title labels or introduces the video, like a stall's name and location in the first seconds. That is different from carrying spoken words.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q1-a0",
+              "text": "To introduce the video, such as a stall's name and location"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q1-a1",
+              "text": "To translate every background sound into text"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q1-a2",
+              "text": "To replace the need for footage"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q1-a3",
+              "text": "To fill empty space at the end"
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q1-a0"
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Add captions for soundless viewing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your promo includes a spoken greeting, and many viewers watch with the sound off. What should you add?",
+          "explanation": "Captions put spoken words on screen, so soundless viewers still receive the message. This matches how many people actually watch.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q2-a0",
+              "text": "A spinning transition over the greeting"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q2-a1",
+              "text": "Louder background music to replace the words"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q2-a2",
+              "text": "A second copy of the video at half speed"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q2-a3",
+              "text": "Captions showing the spoken words as text"
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q2-a3"
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Distinguish titles from captions.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which sentence states the difference between titles and captions correctly?",
+          "explanation": "Titles introduce; captions carry speech as text. Confusing them leads to labeling videos with dialogue or captioning them with names.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q3-a0",
+              "text": "Titles and captions mean the same thing in editing"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q3-a1",
+              "text": "Titles label or introduce the video, while captions show what is being said"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q3-a2",
+              "text": "Captions appear only at the start, titles run through the whole video"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q3-a3",
+              "text": "Titles are spoken aloud, captions are only for music"
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q3-a1"
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Apply readable text styling.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which caption style is easiest to read on a small phone screen?",
+          "explanation": "Readability comes from size, contrast, safe placement and enough time on screen. Each other option breaks one of those rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-a0",
+              "text": "Thin white letters over a bright white wall"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-a1",
+              "text": "Small text placed at the very edge of the frame"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-a2",
+              "text": "Large text in a contrasting color, held long enough to read"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q4-a3",
+              "text": "A long paragraph covering the whole screen for one second"
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q4-a2"
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Preserve key details that are spoken quickly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your travel vlog has one key line naming the exact fare and travel time, and it is spoken quickly. What is the smartest handling?",
+          "explanation": "Key details must survive fast speech, so hold the caption until it can be read. A split-second flash or burying the fact elsewhere loses it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-q5-a0",
+              "text": "Show it as a caption held on screen long enough to read fully"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q5-a1",
+              "text": "Flash the text for a split second to keep the pace fast"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q5-a2",
+              "text": "Put the information only in the post's description"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-q5-a3",
+              "text": "Whisper the line so viewers lean in closer"
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ve-l08-basic-color-correction",
+      "moduleId": "m2",
+      "title": "Basic Color Correction",
+      "subtitle": "Fix color before styling it.",
+      "intro": {
+        "body": "Color correction is the cleanup step that makes footage look natural before any styling. Indoor clips often come out yellowish while outdoor clips look bluish, so a school highlights video cut from both feels uneven until you fix it. Correction means small, neutral adjustments: nudging brightness so dark corners show detail, balancing whites so paper and shirts look white, and matching clips from the same scene so one does not jump orange against the next. It is different from color grading, which is the creative pass that pushes a mood, like a warm golden look for a sunset travel vlog. The habit is correction first, grading second, and only small moves, because a heavy hand makes skin tones look strange."
+      },
+      "objectives": [
+        "Correct brightness and color so mixed clips look natural.",
+        "Tell correction apart from creative grading."
+      ],
+      "questions": [
+        {
+          "id": "ve-l08-basic-color-correction-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define basic color correction.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does basic color correction aim to do?",
+          "explanation": "Correction is the cleanup step: balanced whites, visible detail in shadows, clips matching each other. Mood styling is a different pass.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l08-basic-color-correction-q1-a0",
+              "text": "Add dramatic moods to every scene"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q1-a1",
+              "text": "Make all footage black and white"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q1-a2",
+              "text": "Change the story order of clips"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q1-a3",
+              "text": "Make footage look natural with small, neutral fixes"
+            }
+          ],
+          "correctAnswerId": "ve-l08-basic-color-correction-q1-a3"
+        },
+        {
+          "id": "ve-l08-basic-color-correction-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Correct mixed indoor and outdoor footage.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your school event video mixes yellowish indoor clips with bluish outdoor clips. What is the correction step?",
+          "explanation": "Correction balances color and brightness so cuts stop feeling uneven. Neutral whites are the anchor that makes mixed footage feel like one video.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l08-basic-color-correction-q2-a0",
+              "text": "Leave them alone; viewers enjoy the variety"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q2-a1",
+              "text": "Adjust each clip so whites look white and the clips match"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q2-a2",
+              "text": "Make every indoor clip brighter than every outdoor clip"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q2-a3",
+              "text": "Apply the strongest filter available to hide the difference"
+            }
+          ],
+          "correctAnswerId": "ve-l08-basic-color-correction-q2-a1"
+        },
+        {
+          "id": "ve-l08-basic-color-correction-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Separate correction from grading.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which sentence separates color correction from color grading correctly?",
+          "explanation": "Correction makes footage technically clean; grading is the artistic layer on top. Doing grading first bakes mistakes into the style.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l08-basic-color-correction-q3-a0",
+              "text": "Grading fixes technical problems, while correction adds creative moods"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q3-a1",
+              "text": "They are identical steps with different names"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q3-a2",
+              "text": "Correction is the neutral cleanup, while grading is the creative pass that pushes a mood"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q3-a3",
+              "text": "Correction happens after export, grading happens while filming"
+            }
+          ],
+          "correctAnswerId": "ve-l08-basic-color-correction-q3-a2"
+        },
+        {
+          "id": "ve-l08-basic-color-correction-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Recognize the risk of extreme adjustments.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend cranks every color slider to maximum, believing strong changes always improve footage. What usually happens instead?",
+          "explanation": "Small, neutral moves keep people looking like people. Extreme adjustments push skin tones off and make footage feel processed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l08-basic-color-correction-q4-a0",
+              "text": "Skin tones look strange and the video feels artificial"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-a1",
+              "text": "The footage automatically gains higher resolution"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-a2",
+              "text": "The app replaces the need for good lighting"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q4-a3",
+              "text": "All clips match perfectly with no further work"
+            }
+          ],
+          "correctAnswerId": "ve-l08-basic-color-correction-q4-a0"
+        },
+        {
+          "id": "ve-l08-basic-color-correction-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Place grading in the workflow.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your sunset travel vlog clips look flat but true to life. After correcting them, what is grading for?",
+          "explanation": "Once clips are technically clean, grading is the creative layer. A consistent warm look supports the sunset feeling without breaking realism.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l08-basic-color-correction-q5-a0",
+              "text": "Nothing, since correction and grading cannot be combined"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q5-a1",
+              "text": "Sharpening the audio track of the same clips"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q5-a2",
+              "text": "Deleting clips that still look slightly dark"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-q5-a3",
+              "text": "Adding a warm golden mood that fits the sunset story"
+            }
+          ],
+          "correctAnswerId": "ve-l08-basic-color-correction-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ve-l09-exporting-videos",
+      "moduleId": "m2",
+      "title": "Exporting and Preparing Videos",
+      "subtitle": "The export decides where it plays.",
+      "intro": {
+        "body": "Exporting turns your timeline into one finished file that can travel on its own. The main settings are resolution, the number of pixels in the picture, and frame rate, how many pictures flash each second. Higher resolution looks sharper but creates a bigger file, which matters when you share a product clip through chat groups on limited data: a sharp standard setting usually beats a giant file that stalls mid-send. The practical rule is to export the highest quality your destination handles comfortably, then keep your project file so you can re-export later for a different purpose, such as a square version for a social post or a cleaner version once you fix an audio slip."
+      },
+      "objectives": [
+        "Choose export settings that fit where the video will be watched.",
+        "Keep project files so you can re-export later."
+      ],
+      "questions": [
+        {
+          "id": "ve-l09-exporting-videos-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define what exporting does.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does exporting a video do?",
+          "explanation": "Exporting bakes your editable timeline into a single finished file. That file travels on its own; the project stays editable behind it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l09-exporting-videos-q1-a0",
+              "text": "Uploads the project automatically to every website"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q1-a1",
+              "text": "Deletes the timeline to free up space"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q1-a2",
+              "text": "Turns the timeline into one finished file that can be shared"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q1-a3",
+              "text": "Adds music to the video for the first time"
+            }
+          ],
+          "correctAnswerId": "ve-l09-exporting-videos-q1-a2"
+        },
+        {
+          "id": "ve-l09-exporting-videos-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Match export quality to the destination.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You must send a product clip through chat groups where friends use limited mobile data. Which export choice makes sense?",
+          "explanation": "Match the export to the destination. Chat sharing rewards a file that sends smoothly while staying sharp enough to read.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l09-exporting-videos-q2-a0",
+              "text": "The largest resolution available, whatever the file size"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q2-a1",
+              "text": "Quality so low that captions become unreadable"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q2-a2",
+              "text": "Exporting nothing and sharing the editing project file itself"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q2-a3",
+              "text": "A sharp standard setting that keeps the file small enough to send comfortably"
+            }
+          ],
+          "correctAnswerId": "ve-l09-exporting-videos-q2-a3"
+        },
+        {
+          "id": "ve-l09-exporting-videos-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Define resolution and frame rate.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence matches the export terms correctly?",
+          "explanation": "Resolution is picture detail in pixels; frame rate is smoothness in pictures per second. Mixing them up leads to setting the wrong slider.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l09-exporting-videos-q3-a0",
+              "text": "Frame rate counts pixels, while resolution counts seconds"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q3-a1",
+              "text": "Resolution is the number of pixels in the picture, while frame rate is how many pictures appear each second"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q3-a2",
+              "text": "Resolution and frame rate both measure file weight"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q3-a3",
+              "text": "Resolution only matters for audio clarity"
+            }
+          ],
+          "correctAnswerId": "ve-l09-exporting-videos-q3-a1"
+        },
+        {
+          "id": "ve-l09-exporting-videos-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Value keeping the project file.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "After exporting, a classmate deletes the whole project, then spots a typo in a caption. What lesson does that teach?",
+          "explanation": "An exported file is final, but the project stays editable. Keeping it turns a typo into a five-minute fix instead of a full rebuild.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l09-exporting-videos-q4-a0",
+              "text": "Keeping the project lets you fix mistakes and re-export without rebuilding"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-a1",
+              "text": "Exported files can be reopened and edited like projects"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-a2",
+              "text": "Typos in captions cannot be fixed after publishing"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q4-a3",
+              "text": "Projects delete themselves automatically after one export"
+            }
+          ],
+          "correctAnswerId": "ve-l09-exporting-videos-q4-a0"
+        },
+        {
+          "id": "ve-l09-exporting-videos-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Plan multiple exports from one project.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your food stall promo is finished in widescreen but must also appear as a square post on a social page. What is the sensible workflow?",
+          "explanation": "One project can feed many exports. Re-exporting a sized version takes minutes, while rebuilding or refusing wastes the edit you already made.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l09-exporting-videos-q5-a0",
+              "text": "Export once and hope every platform reshapes it kindly"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q5-a1",
+              "text": "Rebuild the entire edit from scratch for each shape"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q5-a2",
+              "text": "Keep the project and export a second version sized for the square post"
+            },
+            {
+              "id": "ve-l09-exporting-videos-q5-a3",
+              "text": "Refuse to post anywhere that needs a different shape"
+            }
+          ],
+          "correctAnswerId": "ve-l09-exporting-videos-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ve-l10-first-short-video",
+      "moduleId": "m2",
+      "title": "Your First Short Video Project",
+      "subtitle": "Plan, shoot, cut, polish, share.",
+      "intro": {
+        "body": "A first project works best as a repeatable loop. Start with the one-sentence story, then list the shots that prove it: for a thirty-second reel about a food stall, that might be a wide of the stall, a close-up of the best seller, a customer smiling, and a title with the location. Shoot each shot a few times and grab extra close-ups, because spare coverage saves edits later. Organize and mark favorites, build a rough cut that follows the story sentence, then polish: tighten pacing to the music, clean the spoken audio, add captions and correct color. Export for your destination, watch the result on a phone, and note one thing to improve next time."
+      },
+      "objectives": [
+        "Follow the full workflow from story sentence to export.",
+        "Review a finished video and plan one improvement."
+      ],
+      "questions": [
+        {
+          "id": "ve-l10-first-short-video-q1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Recall the editing workflow in order.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which order matches the beginner editing loop?",
+          "explanation": "The loop starts with the story and ends with export, with polish last before delivery. Starting at export or polishing before a rough cut breaks the sequence.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ve-l10-first-short-video-q1-a0",
+              "text": "Polish, export, then write the story sentence"
+            },
+            {
+              "id": "ve-l10-first-short-video-q1-a1",
+              "text": "Story sentence, shot list, organize, rough cut, polish, export"
+            },
+            {
+              "id": "ve-l10-first-short-video-q1-a2",
+              "text": "Export first, then decide what the video is about"
+            },
+            {
+              "id": "ve-l10-first-short-video-q1-a3",
+              "text": "Rough cut, story sentence, export, organize"
+            }
+          ],
+          "correctAnswerId": "ve-l10-first-short-video-q1-a1"
+        },
+        {
+          "id": "ve-l10-first-short-video-q2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Explain why spare coverage helps.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are shooting the food stall reel tomorrow. Why grab extra close-ups beyond your shot list?",
+          "explanation": "Spare coverage is cheap insurance at shoot time. When a shot wobbles or a moment gets blocked, an extra angle saves the edit.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l10-first-short-video-q2-a0",
+              "text": "Close-ups make the project folder look full"
+            },
+            {
+              "id": "ve-l10-first-short-video-q2-a1",
+              "text": "Editing apps require at least ten close-ups per video"
+            },
+            {
+              "id": "ve-l10-first-short-video-q2-a2",
+              "text": "Spare coverage gives you options when a shot does not cut well"
+            },
+            {
+              "id": "ve-l10-first-short-video-q2-a3",
+              "text": "Extra shots lower the export file size"
+            }
+          ],
+          "correctAnswerId": "ve-l10-first-short-video-q2-a2"
+        },
+        {
+          "id": "ve-l10-first-short-video-q3",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Choose the first polish step for a loose cut.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your rough cut is done but feels loose and drags. Which polish step fits first?",
+          "explanation": "A dragging cut is a pacing problem, so trims come first. Exporting early posts a known flaw, and effects cannot fix rhythm.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l10-first-short-video-q3-a0",
+              "text": "Tighten the pacing by trimming slow moments and cutting to the music"
+            },
+            {
+              "id": "ve-l10-first-short-video-q3-a1",
+              "text": "Export immediately and post it while the mood is fresh"
+            },
+            {
+              "id": "ve-l10-first-short-video-q3-a2",
+              "text": "Add five spinning transitions to create energy"
+            },
+            {
+              "id": "ve-l10-first-short-video-q3-a3",
+              "text": "Delete the captions so the video feels lighter"
+            }
+          ],
+          "correctAnswerId": "ve-l10-first-short-video-q3-a0"
+        },
+        {
+          "id": "ve-l10-first-short-video-q4",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Weigh the risk of single takes.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate plans to film exactly one take of each listed shot to save time. What is the realistic risk?",
+          "explanation": "One take leaves no margin for blinks, shaky seconds or a passing jeepney horn. A spare take is seconds of filming that save an entire reshoot.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ve-l10-first-short-video-q4-a0",
+              "text": "One take is always enough for beginners"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-a1",
+              "text": "Editing apps cannot hold single takes"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-a2",
+              "text": "Single takes export at lower resolution"
+            },
+            {
+              "id": "ve-l10-first-short-video-q4-a3",
+              "text": "If the take fails in a small way, there is nothing to fall back on"
+            }
+          ],
+          "correctAnswerId": "ve-l10-first-short-video-q4-a3"
+        },
+        {
+          "id": "ve-l10-first-short-video-q5",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Repair a flaw using the saved project.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You exported the stall reel and watched it on your phone. The music drowns your one spoken line. What is the right next move?",
+          "explanation": "The saved project exists exactly for this: a small balance fix and a fresh export. Posting a known flaw or abandoning the edit both waste working material.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ve-l10-first-short-video-q5-a0",
+              "text": "Post it anyway and explain the flaw in a comment"
+            },
+            {
+              "id": "ve-l10-first-short-video-q5-a1",
+              "text": "Start a completely different video about another stall"
+            },
+            {
+              "id": "ve-l10-first-short-video-q5-a2",
+              "text": "Open the project, lower the music under the line, and re-export"
+            },
+            {
+              "id": "ve-l10-first-short-video-q5-a3",
+              "text": "Delete the spoken line and the caption that goes with it"
+            }
+          ],
+          "correctAnswerId": "ve-l10-first-short-video-q5-a2"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-video-editing",
+        "count": 15
+      }
+    ]
+  }
+}

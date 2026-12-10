@@ -79,7 +79,22 @@ export type TopicId =
   | 't-ai-concepts'
   | 't-ai-learning'
   | 't-ai-responsibility'
-  | 't-prompting';
+  | 't-prompting'
+  | 't-entrepreneurship'
+  | 't-marketing'
+  | 't-project-management'
+  | 't-customer-service'
+  | 't-freelancing'
+  | 't-personal-finance'
+  | 't-budgeting'
+  | 't-banking'
+  | 't-credit-debt'
+  | 't-investing'
+  | 't-graphic-design'
+  | 't-photography'
+  | 't-video-editing'
+  | 't-digital-writing'
+  | 't-public-speaking';
 
 export const TOPIC_LABELS: Record<TopicId, string> = {
   't-syntax': 'Program structure',
@@ -100,6 +115,21 @@ export const TOPIC_LABELS: Record<TopicId, string> = {
   't-ai-learning': 'How models learn',
   't-ai-responsibility': 'Using AI responsibly',
   't-prompting': 'Prompting skills',
+  't-entrepreneurship': 'Entrepreneurship',
+  't-marketing': 'Marketing',
+  't-project-management': 'Project management',
+  't-customer-service': 'Customer service and sales',
+  't-freelancing': 'Freelancing',
+  't-personal-finance': 'Personal finance',
+  't-budgeting': 'Budgeting and saving',
+  't-banking': 'Banking and digital payments',
+  't-credit-debt': 'Credit, debt and loans',
+  't-investing': 'Investing',
+  't-graphic-design': 'Graphic design',
+  't-photography': 'Photography',
+  't-video-editing': 'Video editing and storytelling',
+  't-digital-writing': 'Digital writing',
+  't-public-speaking': 'Public speaking',
 };
 
 export type Difficulty = 1 | 2 | 3;
@@ -344,6 +374,13 @@ export interface CatalogEntry {
   icon: string;
   /** Browse category used to group the Courses catalog (e.g. "Programming"). */
   category?: string;
+  /**
+   * Lightweight lesson-count metadata for the optimized catalog view. Lets
+   * category tiles, course cards and progress summaries render accurate
+   * totals WITHOUT instantiating the full course (lazy loader architecture).
+   * Kept in sync with the bundled course JSON by tools/validate-courses.mjs.
+   */
+  lessonCount?: number;
   /** Short label for the planned release, e.g. "In development". */
   statusNote?: string;
   /** Planned unit outline for coming-soon previews (metadata only). */

@@ -1,0 +1,1490 @@
+{
+  "id": "banking-digital-payments",
+  "title": "Banking & Digital Payments",
+  "language": "banking",
+  "description": "Everyday money, explained: bank accounts, fees, statements, debit cards, e-wallets, QR payments and staying safe from scams.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "lavender",
+  "objectives": [
+    "Explain what banks do and how accounts protect everyday money",
+    "Compare basic account types and match them to real needs",
+    "Read statements and identify common banking fees",
+    "Use debit cards, e-wallets and QR payments with confidence",
+    "Recognize scam patterns and keep every digital transaction safe"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Banking",
+      "description": "Start from zero: what banks actually do all day, which account type fits your life, what fees and statements reveal, and how a debit card turns your balance into daily spending power.",
+      "accent": "blue",
+      "lessons": [
+        "bp-l01-what-is-a-bank",
+        "bp-l02-basic-bank-accounts",
+        "bp-l03-fees-and-statements",
+        "bp-l04-debit-cards-everyday"
+      ],
+      "objectives": [
+        "Explain the core jobs of a bank",
+        "Compare savings and checking accounts for everyday use",
+        "Read a bank statement and identify common fees"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-banking",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Digital Money",
+      "description": "Bring banking to your phone: how e-wallets hold and move money, how QR codes and transfers work, the habit loop that keeps payments safe, and the scam patterns to refuse on sight.",
+      "accent": "mint",
+      "lessons": [
+        "bp-l05-ewallets-digital-payments",
+        "bp-l06-qr-payments-transfers",
+        "bp-l07-safe-digital-transactions",
+        "bp-l08-payment-scams-fraud"
+      ],
+      "objectives": [
+        "Use e-wallets for everyday payments",
+        "Complete QR payments and electronic transfers carefully",
+        "Spot common payment scams before money leaves your account"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-banking",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "bp-l01-what-is-a-bank",
+      "moduleId": "m1",
+      "title": "What Is a Bank and How Does It Work?",
+      "subtitle": "Where your money lives and moves.",
+      "intro": {
+        "body": "A bank is a licensed business that keeps money safe and moves it where it needs to go. When you deposit money, the bank holds it in an account under your name and returns it whenever you ask, and it uses the pooled deposits to lend to other people who need funds. Banks also let you send and receive money, pay bills, and withdraw cash at machines. For example, when a student deposits a ₱500 allowance at a local bank, the amount is recorded, kept secure, and available for withdrawal or transfer later."
+      },
+      "objectives": [
+        "Explain the main services a bank provides",
+        "Describe how deposits are recorded and protected"
+      ],
+      "questions": [
+        {
+          "id": "bp-l01-what-is-a-bank-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l01-what-is-a-bank",
+          "topicId": "t-banking",
+          "learningObjective": "Explain the main services a bank provides.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main job of a bank?",
+          "explanation": "A bank keeps deposited money safe under your name and moves it through deposits, withdrawals, transfers and payments.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l01-what-is-a-bank-q1-a0",
+              "text": "Keep deposits safe and help move money"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q1-a1",
+              "text": "Give free phones to new savers"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q1-a2",
+              "text": "Decide which clothes stores should sell"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q1-a3",
+              "text": "Teach classes about budgeting"
+            }
+          ],
+          "correctAnswerId": "bp-l01-what-is-a-bank-q1-a0"
+        },
+        {
+          "id": "bp-l01-what-is-a-bank-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l01-what-is-a-bank",
+          "topicId": "t-banking",
+          "learningObjective": "Describe how deposits are recorded in an account.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Mika deposits her ₱300 school allowance at a local bank on Monday morning. What does the bank record?",
+          "explanation": "A deposit is recorded as money credited to your account, so Mika can withdraw or spend that ₱300 later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l01-what-is-a-bank-q2-a0",
+              "text": "A loan she must repay"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q2-a1",
+              "text": "The amount credited to her account"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q2-a2",
+              "text": "The balance of another customer"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q2-a3",
+              "text": "A fee charged by the school"
+            }
+          ],
+          "correctAnswerId": "bp-l01-what-is-a-bank-q2-a1"
+        },
+        {
+          "id": "bp-l01-what-is-a-bank-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l01-what-is-a-bank",
+          "topicId": "t-banking",
+          "learningObjective": "Identify which actions move money in or out.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which action moves money OUT of a bank account?",
+          "explanation": "A withdrawal takes money out. Deposits, incoming transfers and balance checks only add or display funds.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l01-what-is-a-bank-q3-a0",
+              "text": "Receiving a salary deposit"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q3-a1",
+              "text": "Receiving a transfer from a relative"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q3-a2",
+              "text": "Withdrawing cash for market money"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q3-a3",
+              "text": "Checking the balance on an app"
+            }
+          ],
+          "correctAnswerId": "bp-l01-what-is-a-bank-q3-a2"
+        },
+        {
+          "id": "bp-l01-what-is-a-bank-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l01-what-is-a-bank",
+          "topicId": "t-banking",
+          "learningObjective": "Explain how banks use deposits while honoring withdrawals.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Some people think deposited money just sits untouched in a vault forever. Why is that view incomplete?",
+          "explanation": "Banks pool deposits and lend much of the money out, but they keep enough on hand so customers can still withdraw anytime.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l01-what-is-a-bank-q4-a0",
+              "text": "Banks return deposits only after several years"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-a1",
+              "text": "Deposits are instantly converted into e-wallet credit"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-a2",
+              "text": "Vaults hold only coins, never bills"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q4-a3",
+              "text": "Banks use deposits to fund loans while keeping withdrawals available"
+            }
+          ],
+          "correctAnswerId": "bp-l01-what-is-a-bank-q4-a3"
+        },
+        {
+          "id": "bp-l01-what-is-a-bank-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l01-what-is-a-bank",
+          "topicId": "t-banking",
+          "learningObjective": "Choose a bank service that matches two needs.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ana wants a safe place for ₱2,000 she earned selling cookies, and she wants to send part of it to her mother in another province. Which option fits both needs?",
+          "explanation": "A savings account keeps her money safe and lets her transfer funds, which matches both of her needs at once.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l01-what-is-a-bank-q5-a0",
+              "text": "A lending app that adds borrowed money"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q5-a1",
+              "text": "A savings account at a bank that allows transfers"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q5-a2",
+              "text": "A canteen meal plan"
+            },
+            {
+              "id": "bp-l01-what-is-a-bank-q5-a3",
+              "text": "A store loyalty card"
+            }
+          ],
+          "correctAnswerId": "bp-l01-what-is-a-bank-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "bp-l02-basic-bank-accounts",
+      "moduleId": "m1",
+      "title": "Understanding Basic Bank Accounts",
+      "subtitle": "Pick the account that fits your day.",
+      "intro": {
+        "body": "Bank accounts come in basic types designed for different uses. A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund. A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries. Some banks offer student or basic accounts with low requirements, so it is worth asking about options. For example, a student saving for a graduation trip would keep the fund in a savings account, while a sari-sari store owner collecting daily payments might prefer a checking account."
+      },
+      "objectives": [
+        "Compare savings and checking accounts",
+        "Match an account type to a person's needs"
+      ],
+      "questions": [
+        {
+          "id": "bp-l02-basic-bank-accounts-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l02-basic-bank-accounts",
+          "topicId": "t-banking",
+          "learningObjective": "Identify the account type designed for saving.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which account type is mainly designed for setting money aside and saving it?",
+          "explanation": "A savings account is built for holding money over time and often earns a small amount of interest.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q1-a0",
+              "text": "A checking account"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q1-a1",
+              "text": "A store loyalty card"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q1-a2",
+              "text": "A prepaid phone load card"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q1-a3",
+              "text": "A savings account"
+            }
+          ],
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q1-a3"
+        },
+        {
+          "id": "bp-l02-basic-bank-accounts-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l02-basic-bank-accounts",
+          "topicId": "t-banking",
+          "learningObjective": "Match an account type to frequent business use.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Lito owns a sari-sari store, receives many payments daily, and occasionally writes checks to suppliers. Which account type fits him best?",
+          "explanation": "Checking accounts are designed for frequent deposits, withdrawals and checks, which matches a store owner's daily cash flow.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q2-a0",
+              "text": "A savings-only account meant for long-term goals"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q2-a1",
+              "text": "An account that accepts no deposits"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q2-a2",
+              "text": "A checking account built for frequent transactions"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q2-a3",
+              "text": "An account that does not allow withdrawals"
+            }
+          ],
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q2-a2"
+        },
+        {
+          "id": "bp-l02-basic-bank-accounts-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l02-basic-bank-accounts",
+          "topicId": "t-banking",
+          "learningObjective": "Contrast savings and checking accounts.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A classmate claims savings and checking accounts are exactly the same. What is the clearest difference?",
+          "explanation": "Savings accounts are meant for storing money over time, while checking accounts are meant for frequent payments, deposits and checks.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q3-a0",
+              "text": "They differ only in the color of the card"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q3-a1",
+              "text": "Savings accounts focus on keeping money while checking accounts handle frequent transactions"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q3-a2",
+              "text": "Checking accounts always earn more interest than savings accounts"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q3-a3",
+              "text": "Savings accounts can never be closed once opened"
+            }
+          ],
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q3-a1"
+        },
+        {
+          "id": "bp-l02-basic-bank-accounts-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l02-basic-bank-accounts",
+          "topicId": "t-banking",
+          "learningObjective": "Pair accounts with salary flow and a savings goal.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Bea just started her first job and wants her salary deposited somewhere easy to withdraw, plus a separate emergency fund. What is a sensible setup?",
+          "explanation": "Pairing a transaction-friendly account for salary with a separate savings account keeps everyday money and emergency money apart.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-a0",
+              "text": "A basic account for salary flow plus a savings account for the fund"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-a1",
+              "text": "Keeping the whole salary as cash in a drawer"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-a2",
+              "text": "A checking account reserved only for long-term savings"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q4-a3",
+              "text": "A lending account that automatically borrows every month"
+            }
+          ],
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q4-a0"
+        },
+        {
+          "id": "bp-l02-basic-bank-accounts-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l02-basic-bank-accounts",
+          "topicId": "t-banking",
+          "learningObjective": "Match an account type to a saving pattern.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Nena is a student who deposits small amounts weekly and rarely withdraws while saving for a phone. Which account is the better starting point?",
+          "explanation": "Her pattern is small, regular saving with few withdrawals, which is exactly what a savings account is designed for.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l02-basic-bank-accounts-q5-a0",
+              "text": "A checking account designed for business checks"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q5-a1",
+              "text": "An account reserved for business owners"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q5-a2",
+              "text": "A savings account that fits small, regular deposits"
+            },
+            {
+              "id": "bp-l02-basic-bank-accounts-q5-a3",
+              "text": "A lending account that adds borrowed money automatically"
+            }
+          ],
+          "correctAnswerId": "bp-l02-basic-bank-accounts-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "bp-l03-fees-and-statements",
+      "moduleId": "m1",
+      "title": "Understanding Banking Fees and Statements",
+      "subtitle": "Know what you pay and what it says.",
+      "intro": {
+        "body": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period. Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer. A statement lists deposits, withdrawals, fees and the running balance, usually with dates. Reading it each month helps you catch mistakes or charges you did not expect. For example, if an account shows a ₱50 maintenance fee and a ₱20 transfer fee in one month, the statement makes both visible so you can question or avoid them."
+      },
+      "objectives": [
+        "Identify common banking fees",
+        "Read a statement to track account activity"
+      ],
+      "questions": [
+        {
+          "id": "bp-l03-fees-and-statements-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Define what a bank statement shows.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a bank statement?",
+          "explanation": "A statement records deposits, withdrawals, fees and balances for a period, letting you verify the account's history.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-q1-a0",
+              "text": "A receipt given only when opening an account"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q1-a1",
+              "text": "A record of every activity and balance change over a period"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q1-a2",
+              "text": "An advertisement for new bank products"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q1-a3",
+              "text": "The bank's official letterhead template"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-q1-a1"
+        },
+        {
+          "id": "bp-l03-fees-and-statements-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Convert a yearly fee into a monthly average.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "One sample account charges a ₱240 maintenance fee per year. On average, how much is that per month?",
+          "explanation": "Divide the yearly fee by twelve: ₱240 ÷ 12 = ₱20 per month on average.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-q2-a0",
+              "text": "₱2"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q2-a1",
+              "text": "₱24"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q2-a2",
+              "text": "₱200"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q2-a3",
+              "text": "₱20"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-q2-a3"
+        },
+        {
+          "id": "bp-l03-fees-and-statements-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Recognize items that appear on a statement.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which item would most likely appear on a bank statement?",
+          "explanation": "Statements list money movements and charges like transfer fees, not unrelated personal details.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-q3-a0",
+              "text": "A ₱20 electronic transfer fee"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q3-a1",
+              "text": "The weather on withdrawal days"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q3-a2",
+              "text": "Your favorite store's promo schedule"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q3-a3",
+              "text": "The account holder's school grades"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-q3-a0"
+        },
+        {
+          "id": "bp-l03-fees-and-statements-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Use statements to question and avoid fees.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Jonas believes bank fees are always hidden and unavoidable. How does reading a statement actually help him?",
+          "explanation": "Statements make each charge visible with dates and amounts, which lets you question errors and avoid avoidable fees.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-q4-a0",
+              "text": "It deletes all fees once he opens it"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-a1",
+              "text": "It hides fees to reduce his worries"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-a2",
+              "text": "It shows each fee with its date and amount, so he can question or avoid them"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q4-a3",
+              "text": "It converts fees into interest earnings"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-q4-a2"
+        },
+        {
+          "id": "bp-l03-fees-and-statements-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l03-fees-and-statements",
+          "topicId": "t-banking",
+          "learningObjective": "Compare fee and transport costs to decide.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You need ₱1,000 cash today. A nearby machine charges a ₱15 fee, while a free machine across town costs ₱30 in transport to reach. Which choice costs less overall?",
+          "explanation": "Compare totals: paying ₱15 costs less than spending ₱30 in transport to avoid a ₱15 fee, so the nearby machine is cheaper overall.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l03-fees-and-statements-q5-a0",
+              "text": "Using the nearby machine, since ₱15 is cheaper than ₱30"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q5-a1",
+              "text": "Traveling across town, because fees should never be paid"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q5-a2",
+              "text": "Withdrawing ₱2,000 to make the fee feel smaller"
+            },
+            {
+              "id": "bp-l03-fees-and-statements-q5-a3",
+              "text": "Waiting for the machine's fee to be removed"
+            }
+          ],
+          "correctAnswerId": "bp-l03-fees-and-statements-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "bp-l04-debit-cards-everyday",
+      "moduleId": "m1",
+      "title": "Debit Cards and Everyday Banking",
+      "subtitle": "Spend straight from your own balance.",
+      "intro": {
+        "body": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have. Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away. This makes a debit card useful for market trips, groceries and cash machine withdrawals, but it also means you must track your balance so payments do not get declined. A debit card is different from a credit card, which lets you spend borrowed money you repay later. For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately."
+      },
+      "objectives": [
+        "Explain how a debit card uses your own funds",
+        "Tell debit cards apart from credit cards"
+      ],
+      "questions": [
+        {
+          "id": "bp-l04-debit-cards-everyday-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l04-debit-cards-everyday",
+          "topicId": "t-banking",
+          "learningObjective": "Identify the source of debit card payments.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Where does a debit card payment come from?",
+          "explanation": "Debit payments draw directly from your linked account balance, so you spend money you actually have.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q1-a0",
+              "text": "The bank's donation fund"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q1-a1",
+              "text": "A borrowed credit line"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q1-a2",
+              "text": "The money in your own linked account"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q1-a3",
+              "text": "The store's promotions budget"
+            }
+          ],
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q1-a2"
+        },
+        {
+          "id": "bp-l04-debit-cards-everyday-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l04-debit-cards-everyday",
+          "topicId": "t-banking",
+          "learningObjective": "Track a running balance after debit purchases.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Karla has ₱950 in her account. She buys ₱120 of mobile load and then ₱200 of groceries with her debit card. What is her balance after both payments?",
+          "explanation": "Subtract each payment from the balance: ₱950 − ₱120 − ₱200 = ₱630 left in the account.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q2-a0",
+              "text": "₱630"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q2-a1",
+              "text": "₱830"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q2-a2",
+              "text": "₱1,270"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q2-a3",
+              "text": "₱950"
+            }
+          ],
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q2-a0"
+        },
+        {
+          "id": "bp-l04-debit-cards-everyday-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l04-debit-cards-everyday",
+          "topicId": "t-banking",
+          "learningObjective": "Contrast debit and credit cards.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement correctly tells debit cards and credit cards apart?",
+          "explanation": "A debit card pulls from your existing balance, while a credit card uses a borrowed amount you repay later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q3-a0",
+              "text": "A debit card works only in other countries"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q3-a1",
+              "text": "A credit card has no limit on spending at all"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q3-a2",
+              "text": "A debit card always earns higher interest"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q3-a3",
+              "text": "A debit card spends your own money while a credit card spends borrowed money"
+            }
+          ],
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q3-a3"
+        },
+        {
+          "id": "bp-l04-debit-cards-everyday-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l04-debit-cards-everyday",
+          "topicId": "t-banking",
+          "learningObjective": "Predict what happens when funds are insufficient.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Marco thinks a debit card can spend more than his balance if he really needs it to. What usually happens instead?",
+          "explanation": "Debit cards only access available funds, so transactions without enough balance are commonly declined.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-a0",
+              "text": "The bank doubles his balance for the day"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-a1",
+              "text": "The payment may be declined when funds are insufficient"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-a2",
+              "text": "The store covers the difference as a courtesy"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q4-a3",
+              "text": "The card quietly becomes a credit card"
+            }
+          ],
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q4-a1"
+        },
+        {
+          "id": "bp-l04-debit-cards-everyday-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m1",
+          "lessonId": "bp-l04-debit-cards-everyday",
+          "topicId": "t-banking",
+          "learningObjective": "Choose a sensible first step after a decline.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Rina's debit card is suddenly declined at a store she uses often. What is the most sensible first step?",
+          "explanation": "A decline often means the balance is short, so checking the account balance first is the calm, sensible move.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l04-debit-cards-everyday-q5-a0",
+              "text": "Try random PINs until one works"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q5-a1",
+              "text": "Ask a stranger to lend their card"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q5-a2",
+              "text": "Report the card stolen immediately"
+            },
+            {
+              "id": "bp-l04-debit-cards-everyday-q5-a3",
+              "text": "Check her account balance for insufficient funds"
+            }
+          ],
+          "correctAnswerId": "bp-l04-debit-cards-everyday-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "bp-l05-ewallets-digital-payments",
+      "moduleId": "m2",
+      "title": "E-Wallets and Digital Payments",
+      "subtitle": "A wallet that lives on your phone.",
+      "intro": {
+        "body": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone. To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines. Common uses include sending allowance to family, buying mobile load, paying bills and paying stalls that accept digital payment. Because the money is digital, the app's transaction history becomes your receipt. For example, a student can receive a ₱500 remittance in an e-wallet, spend ₱150 on load, and see both movements recorded in the app's history."
+      },
+      "objectives": [
+        "Describe what an e-wallet does",
+        "Match e-wallet features to everyday money tasks"
+      ],
+      "questions": [
+        {
+          "id": "bp-l05-ewallets-digital-payments-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l05-ewallets-digital-payments",
+          "topicId": "t-banking",
+          "learningObjective": "Define what an e-wallet is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is an e-wallet?",
+          "explanation": "An e-wallet is an app-based wallet for storing and moving digital money from your phone.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q1-a0",
+              "text": "A mobile app that stores and moves digital money"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q1-a1",
+              "text": "A physical wallet made of leather"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q1-a2",
+              "text": "A bank branch inside a shopping mall"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q1-a3",
+              "text": "A paper notebook of debts"
+            }
+          ],
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q1-a0"
+        },
+        {
+          "id": "bp-l05-ewallets-digital-payments-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l05-ewallets-digital-payments",
+          "topicId": "t-banking",
+          "learningObjective": "Trace where an e-wallet transfer lands.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Tita Rosa sends ₱400 to her niece through an e-wallet for school supplies. Where does the money arrive?",
+          "explanation": "An e-wallet transfer credits the receiver's wallet balance directly, ready to spend or cash out.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q2-a0",
+              "text": "Back into Rosa's own wallet"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q2-a1",
+              "text": "Inside a bank vault for pickup"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q2-a2",
+              "text": "Into the niece's e-wallet balance"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q2-a3",
+              "text": "Nowhere until the niece visits a branch"
+            }
+          ],
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q2-a2"
+        },
+        {
+          "id": "bp-l05-ewallets-digital-payments-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l05-ewallets-digital-payments",
+          "topicId": "t-banking",
+          "learningObjective": "Contrast cashing in and cashing out.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What is the difference between cashing in and cashing out an e-wallet?",
+          "explanation": "Cash in means loading money into the wallet, while cash out means converting balance back into physical cash.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q3-a0",
+              "text": "They are two names for the same step"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q3-a1",
+              "text": "Cashing in adds money to the wallet while cashing out turns balance into physical cash"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q3-a2",
+              "text": "Cashing out adds money while cashing in deletes it"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q3-a3",
+              "text": "Cashing in works only outside the country"
+            }
+          ],
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q3-a1"
+        },
+        {
+          "id": "bp-l05-ewallets-digital-payments-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l05-ewallets-digital-payments",
+          "topicId": "t-banking",
+          "learningObjective": "Compute a sample cash-out fee.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "For example, a sample e-wallet charges a 2 percent fee on cash outs. If you cash out ₱500 at a partner outlet, how much do you receive?",
+          "explanation": "Two percent of ₱500 is ₱10, so the cash out delivers ₱500 − ₱10 = ₱490.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-a0",
+              "text": "₱510"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-a1",
+              "text": "₱485"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-a2",
+              "text": "₱450"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q4-a3",
+              "text": "₱490"
+            }
+          ],
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q4-a3"
+        },
+        {
+          "id": "bp-l05-ewallets-digital-payments-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l05-ewallets-digital-payments",
+          "topicId": "t-banking",
+          "learningObjective": "Match e-wallet features to a record-keeping need.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Mang Ben runs a small food stall and wants every sale recorded automatically without handling coins. Which approach fits best?",
+          "explanation": "Accepting digital payments records each sale in the transaction history, giving automatic records without coins.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l05-ewallets-digital-payments-q5-a0",
+              "text": "Deleting the app's history at closing time"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q5-a1",
+              "text": "Memorizing sales instead of keeping records"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q5-a2",
+              "text": "Accepting digital payments so each sale appears in the app's record"
+            },
+            {
+              "id": "bp-l05-ewallets-digital-payments-q5-a3",
+              "text": "Turning off all app notifications permanently"
+            }
+          ],
+          "correctAnswerId": "bp-l05-ewallets-digital-payments-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "bp-l06-qr-payments-transfers",
+      "moduleId": "m2",
+      "title": "QR Payments and Electronic Transfers",
+      "subtitle": "Scan, send, confirm, done.",
+      "intro": {
+        "body": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money. Instead of typing numbers, you scan, check the receiver's name and amount, then confirm. An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments. Both methods depend on one habit: verifying details before confirming, because digital transfers can be hard to reverse. For example, scanning a stall's QR code showing the stall owner's name for ₱85 lets you confirm only after matching the name and amount."
+      },
+      "objectives": [
+        "Use QR codes to pay correctly",
+        "Send electronic transfers with verified details"
+      ],
+      "questions": [
+        {
+          "id": "bp-l06-qr-payments-transfers-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l06-qr-payments-transfers",
+          "topicId": "t-banking",
+          "learningObjective": "Describe what scanning a payment QR code does.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does scanning a payment QR code usually do?",
+          "explanation": "A payment QR code carries the receiver's details, so scanning pre-fills them and you confirm only after checking.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q1-a0",
+              "text": "It resets the phone's settings"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q1-a1",
+              "text": "It copies photos into your gallery"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q1-a2",
+              "text": "It turns off mobile data"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q1-a3",
+              "text": "It fills in the receiver's payment details for you to confirm"
+            }
+          ],
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q1-a3"
+        },
+        {
+          "id": "bp-l06-qr-payments-transfers-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l06-qr-payments-transfers",
+          "topicId": "t-banking",
+          "learningObjective": "Verify the receiver shown by a merchant QR code.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Aling Cita displays her own QR code on her fishball cart. When a customer scans it to pay, whose details should appear?",
+          "explanation": "A merchant's QR code encodes their receiving details, so the scan should show the seller's registered name.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q2-a0",
+              "text": "The customer's own details"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q2-a1",
+              "text": "Aling Cita's receiving details"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q2-a2",
+              "text": "The phone maker's details"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q2-a3",
+              "text": "A random stranger's details"
+            }
+          ],
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q2-a1"
+        },
+        {
+          "id": "bp-l06-qr-payments-transfers-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l06-qr-payments-transfers",
+          "topicId": "t-banking",
+          "learningObjective": "React to mismatched QR payment details.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You scan a stall's QR code and it shows a different name and ₱2,500 instead of the ₱85 you owe. What should you do?",
+          "explanation": "Mismatched names or amounts are red flags for a switched or fake code, so cancel and settle with the seller directly.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q3-a0",
+              "text": "Cancel the payment and tell the seller the details look wrong"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q3-a1",
+              "text": "Confirm anyway since QR codes are always safe"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q3-a2",
+              "text": "Enter your PIN and expect the app to fix it later"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q3-a3",
+              "text": "Scan it again repeatedly until the name changes"
+            }
+          ],
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q3-a0"
+        },
+        {
+          "id": "bp-l06-qr-payments-transfers-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l06-qr-payments-transfers",
+          "topicId": "t-banking",
+          "learningObjective": "Compute the total cost of a fee-charging transfer.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You send ₱300 through an electronic transfer that charges a ₱15 fee. How much leaves your wallet in total?",
+          "explanation": "The total leaving your wallet is the amount plus the fee: ₱300 + ₱15 = ₱315.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-a0",
+              "text": "₱285"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-a1",
+              "text": "₱300"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-a2",
+              "text": "₱315"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q4-a3",
+              "text": "₱330"
+            }
+          ],
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q4-a2"
+        },
+        {
+          "id": "bp-l06-qr-payments-transfers-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l06-qr-payments-transfers",
+          "topicId": "t-banking",
+          "learningObjective": "Distinguish transfers from QR payments.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Which task fits an electronic transfer better than a QR scan?",
+          "explanation": "Transfers move money using account or mobile numbers, while QR scanning is built for paying at a displayed code.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bp-l06-qr-payments-transfers-q5-a0",
+              "text": "Paying a stall by scanning its displayed code"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q5-a1",
+              "text": "Sending money to a relative's account number in another province"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q5-a2",
+              "text": "Buying vegetables with coins at the market"
+            },
+            {
+              "id": "bp-l06-qr-payments-transfers-q5-a3",
+              "text": "Receiving change from a tricycle driver"
+            }
+          ],
+          "correctAnswerId": "bp-l06-qr-payments-transfers-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "bp-l07-safe-digital-transactions",
+      "moduleId": "m2",
+      "title": "Making Safe Digital Transactions",
+      "subtitle": "Small checks before every send.",
+      "intro": {
+        "body": "Safe digital transactions come from a short habit loop you run before every confirmation. Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources. Keep your PIN and passwords private, never type them for anyone who contacts you, and let transaction notifications stay on so you notice every movement. Avoid doing payments on shared or public devices, and log out after using them. For example, before sending ₱700 for a class project, a careful user matches the receiver's name, rechecks the ₱700 amount, and only then presses confirm."
+      },
+      "objectives": [
+        "Apply verification steps before confirming payments",
+        "Protect PINs, passwords and devices"
+      ],
+      "questions": [
+        {
+          "id": "bp-l07-safe-digital-transactions-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "List the checks made before confirming payments.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What should you always verify before confirming a digital payment?",
+          "explanation": "Matching the receiver's name or number and rechecking the exact amount prevents sending money to the wrong place.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q1-a0",
+              "text": "The app icon's color"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q1-a1",
+              "text": "The receiver's details and the exact amount"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q1-a2",
+              "text": "Your unread email count"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q1-a3",
+              "text": "The phone's wallpaper"
+            }
+          ],
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q1-a1"
+        },
+        {
+          "id": "bp-l07-safe-digital-transactions-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "Refuse requests for one-time PINs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A message claiming to be your e-wallet provider asks for your one-time PIN to verify your account. What is the safe response?",
+          "explanation": "One-time PINs protect your transactions, and legitimate providers never ask you to reveal them to message senders.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q2-a0",
+              "text": "Never share the PIN and report or ignore the message"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q2-a1",
+              "text": "Share it since the message knew your name"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q2-a2",
+              "text": "Share only the first two digits"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q2-a3",
+              "text": "Share it now and change it tomorrow"
+            }
+          ],
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q2-a0"
+        },
+        {
+          "id": "bp-l07-safe-digital-transactions-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "Identify habits that support safe transactions.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which habit belongs to safe digital transactions?",
+          "explanation": "Official apps, private PINs and active notifications are safety basics; sharing devices or PINs creates risk.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q3-a0",
+              "text": "Entering your PIN on a stranger's phone"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q3-a1",
+              "text": "Turning off all transaction notifications"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q3-a2",
+              "text": "Writing your PIN on the back of your card"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q3-a3",
+              "text": "Using the official app downloaded from a trusted source"
+            }
+          ],
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q3-a3"
+        },
+        {
+          "id": "bp-l07-safe-digital-transactions-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "Correct the belief that scams target only the rich.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Dina thinks scammers only target people with big accounts, so she skips basic precautions. What does that belief get wrong?",
+          "explanation": "Scam messages are blasted to many people at once, so small everyday balances are targeted too; caution matters for everyone.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-a0",
+              "text": "Scammers contact only bank employees"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-a1",
+              "text": "Small balances cannot be touched by anyone"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-a2",
+              "text": "Scam blasts reach anyone, so small everyday users are targeted too"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q4-a3",
+              "text": "Students are automatically excluded from scam lists"
+            }
+          ],
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q4-a2"
+        },
+        {
+          "id": "bp-l07-safe-digital-transactions-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l07-safe-digital-transactions",
+          "topicId": "t-banking",
+          "learningObjective": "Apply safety steps on shared devices.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You must pay a classmate ₱250 using an internet shop's shared computer. What is the safest approach?",
+          "explanation": "On shared devices, pay carefully and log out completely with nothing saved so others cannot reach your account.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l07-safe-digital-transactions-q5-a0",
+              "text": "Pay carefully and log out fully without saving anything"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q5-a1",
+              "text": "Save the password for faster use next time"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q5-a2",
+              "text": "Stay logged in for the whole group to share"
+            },
+            {
+              "id": "bp-l07-safe-digital-transactions-q5-a3",
+              "text": "Let the shop staff type your PIN for you"
+            }
+          ],
+          "correctAnswerId": "bp-l07-safe-digital-transactions-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "bp-l08-payment-scams-fraud",
+      "moduleId": "m2",
+      "title": "Recognizing Payment Scams and Fraud",
+      "subtitle": "If it rushes you, pause.",
+      "intro": {
+        "body": "Payment scams follow recognizable patterns rather than looking unique. Common signs include prizes or refunds you never joined, offers that sound too good to be true, pressure to act within minutes, and requests for your one-time PIN, password or card details. Scammers may pose as relatives in sudden trouble or send links that open fake login pages. The steady defense is to pause, refuse to share codes, and verify by contacting the company or person through official channels you find yourself. For example, a text saying you won a raffle you never joined but must pay a small fee first matches a classic scam pattern."
+      },
+      "objectives": [
+        "Recognize common scam patterns",
+        "Respond safely to suspicious payment messages"
+      ],
+      "questions": [
+        {
+          "id": "bp-l08-payment-scams-fraud-q1",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Recognize urgency as a scam warning sign.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is a common warning sign of a payment scam?",
+          "explanation": "Urgency that rushes you is a classic scam tactic meant to stop you from thinking or verifying.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q1-a0",
+              "text": "A normal receipt after a purchase"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q1-a1",
+              "text": "A monthly statement arriving on schedule"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q1-a2",
+              "text": "Urgent pressure to act within minutes"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q1-a3",
+              "text": "A promo you personally joined last week"
+            }
+          ],
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q1-a2"
+        },
+        {
+          "id": "bp-l08-payment-scams-fraud-q2",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Respond correctly to PIN demands from callers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A caller says your e-wallet is blocked and demands your one-time PIN to unlock it. What is the correct move?",
+          "explanation": "No real provider asks for your PIN by call or text, so hang up and verify using official contact details you find yourself.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q2-a0",
+              "text": "Read the PIN slowly and clearly"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q2-a1",
+              "text": "Send the PIN together with your birthday"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q2-a2",
+              "text": "Follow their link to check the block"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q2-a3",
+              "text": "Hang up and contact the provider through its official channels"
+            }
+          ],
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q2-a3"
+        },
+        {
+          "id": "bp-l08-payment-scams-fraud-q3",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Spot offers that match scam patterns.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which offer matches a classic scam pattern?",
+          "explanation": "Winning something you never entered, especially with a fee to claim it, is a textbook scam pattern.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q3-a0",
+              "text": "A cashier handing over an official printed receipt"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q3-a1",
+              "text": "A message saying you won a raffle you never joined"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q3-a2",
+              "text": "A savings account brochure from a local bank"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q3-a3",
+              "text": "A store promo read on its official page"
+            }
+          ],
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q3-a1"
+        },
+        {
+          "id": "bp-l08-payment-scams-fraud-q4",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Explain why notifications matter for everyone.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Berto believes only careless people get scammed, so he ignores his transaction notifications. Why is that risky?",
+          "explanation": "Scams target anyone, and timely notifications let you catch and report unauthorized movements early.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-a0",
+              "text": "Scam attempts target anyone, so alerts help catch strange movements early"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-a1",
+              "text": "Notifications exist only for entertainment"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-a2",
+              "text": "Reading notifications automatically refunds stolen money"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q4-a3",
+              "text": "Careful people cannot open e-wallet accounts"
+            }
+          ],
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q4-a0"
+        },
+        {
+          "id": "bp-l08-payment-scams-fraud-q5",
+          "courseId": "banking-digital-payments",
+          "moduleId": "m2",
+          "lessonId": "bp-l08-payment-scams-fraud",
+          "topicId": "t-banking",
+          "learningObjective": "Verify impersonation stories before sending money.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A message from a new number claims to be your aunt: her phone was lost, she needs ₱2,000 sent right now, and you must tell no one. What is the safest next step?",
+          "explanation": "Urgency plus secrecy plus a new number is a classic impersonation pattern, so verify through her saved official number before sending anything.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "bp-l08-payment-scams-fraud-q5-a0",
+              "text": "Send the ₱2,000 to the new number immediately"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q5-a1",
+              "text": "Send half now and half later"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q5-a2",
+              "text": "Post the message online and wait"
+            },
+            {
+              "id": "bp-l08-payment-scams-fraud-q5-a3",
+              "text": "Call your aunt's saved number first to verify the story"
+            }
+          ],
+          "correctAnswerId": "bp-l08-payment-scams-fraud-q5-a3"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-banking",
+        "count": 15
+      }
+    ]
+  }
+}

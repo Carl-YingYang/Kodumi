@@ -1,0 +1,1666 @@
+{
+  "id": "digital-writing-communication",
+  "title": "Writing for Digital Communication",
+  "language": "digital-writing",
+  "description": "Write clearly for every screen: purpose, structure, headlines, emails, captions, inclusive language and sharp editing.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "lavender",
+  "objectives": [
+    "Read your audience before you write a word",
+    "State a purpose and lead with the main point",
+    "Organize ideas into focused paragraphs",
+    "Write headlines, captions and emails that get read",
+    "Edit for inclusive language and clean grammar"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Writing Clearly",
+      "description": "Start here. Learn to read your audience, state a clear purpose, build clean paragraphs, write honest headlines and structure a professional email.",
+      "accent": "blue",
+      "lessons": [
+        "dw-l01-know-your-audience",
+        "dw-l02-purpose-and-clarity",
+        "dw-l03-ideas-and-paragraphs",
+        "dw-l04-writing-headlines",
+        "dw-l05-professional-email"
+      ],
+      "objectives": [
+        "Match tone and detail to the reader",
+        "State one purpose and lead with it",
+        "Structure messages and paragraphs clearly"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-digital-writing",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Writing for Digital Platforms",
+      "description": "Level up. Write scroll-stopping captions, make writing inclusive and accessible, edit and proofread with a routine, and finish your first real writing project.",
+      "accent": "mint",
+      "lessons": [
+        "dw-l06-social-media-captions",
+        "dw-l07-inclusive-accessible-writing",
+        "dw-l08-editing-proofreading",
+        "dw-l09-first-writing-project"
+      ],
+      "objectives": [
+        "Write captions that earn attention",
+        "Write inclusively and accessibly",
+        "Edit and proofread before anything goes out"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-digital-writing",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "dw-l01-know-your-audience",
+      "moduleId": "m1",
+      "title": "Understanding Your Audience",
+      "subtitle": "Write to a person, not a crowd.",
+      "intro": {
+        "body": "Every message lands on a reader, and that reader decides what words and details it needs. Announcing a barangay youth basketball clinic to teenagers works with short, energetic lines about what to bring and when to show up. The same event announced to barangay officials needs the date, venue, permits and who is organizing, written respectfully and plainly. Same event, different readers, different writing. Before drafting, picture one real reader: how old are they, what do they already know, and what do they want from this message? Then choose words they use daily and cut details they do not need. Writing for a clear audience feels like talking to a friend instead of shouting into a crowd."
+      },
+      "objectives": [
+        "Picture one specific reader before drafting.",
+        "Adjust words and detail for different readers."
+      ],
+      "questions": [
+        {
+          "id": "dw-l01-know-your-audience-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define knowing your audience.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does it mean to know your audience before writing?",
+          "explanation": "Knowing your audience means picturing a real reader: their age, background and needs. That picture decides your words and details.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l01-know-your-audience-q1-a0",
+              "text": "Counting how many people will see the message"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q1-a1",
+              "text": "Using the most formal words you can find"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q1-a2",
+              "text": "Writing one version that fits nobody in particular"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q1-a3",
+              "text": "Picturing who will read it and what they already know and need"
+            }
+          ],
+          "correctAnswerId": "dw-l01-know-your-audience-q1-a3"
+        },
+        {
+          "id": "dw-l01-know-your-audience-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Adapt one announcement to two audiences.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You must announce a barangay youth clean-up day. Teenagers will join, but officials approve the plan. How should the announcements differ?",
+          "explanation": "Each reader needs different words and details: energy and logistics for teens, dates, venues and accountability for officials. One text cannot serve both well.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l01-know-your-audience-q2-a0",
+              "text": "The teen version uses short energetic lines about what to bring; the official version includes date, venue and organizing details written respectfully"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q2-a1",
+              "text": "Both versions copy the same long formal letter"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q2-a2",
+              "text": "The teen version hides the date to build curiosity"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q2-a3",
+              "text": "The official version uses slang to seem friendly"
+            }
+          ],
+          "correctAnswerId": "dw-l01-know-your-audience-q2-a0"
+        },
+        {
+          "id": "dw-l01-know-your-audience-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Distinguish audience from purpose.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence separates audience from purpose correctly?",
+          "explanation": "Audience answers who; purpose answers why. Mixing them up leads to writing for the wrong reader or aiming at no outcome.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l01-know-your-audience-q3-a0",
+              "text": "Audience is what you want to happen; purpose is who reads it"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q3-a1",
+              "text": "Audience and purpose are the same thing"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q3-a2",
+              "text": "Audience is who reads the message, while purpose is what you want the message to do"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q3-a3",
+              "text": "Purpose depends only on the length of the message"
+            }
+          ],
+          "correctAnswerId": "dw-l01-know-your-audience-q3-a2"
+        },
+        {
+          "id": "dw-l01-know-your-audience-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Reject writing for everyone at once.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate says writing for everyone means packing every possible detail into one message. Why does that usually fail?",
+          "explanation": "Writing for everyone usually serves no one, since each reader must dig for what matters. Targeted messages feel personal and get finished.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l01-know-your-audience-q4-a0",
+              "text": "Long messages are always deleted by apps"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-a1",
+              "text": "Burying each reader's needs in extra detail makes the message feel irrelevant and hard to finish"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-a2",
+              "text": "Messages with many details cost money to send"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q4-a3",
+              "text": "Officials refuse to read anything shorter than one page"
+            }
+          ],
+          "correctAnswerId": "dw-l01-know-your-audience-q4-a1"
+        },
+        {
+          "id": "dw-l01-know-your-audience-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Match tone to reader circumstances.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your class group post invites classmates to a study session right after exam week, when everyone is exhausted. Which opening fits them best?",
+          "explanation": "Exhausted readers need warmth plus the useful facts fast. Formal citations and backstory bury the one thing they want: when and where.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l01-know-your-audience-q5-a0",
+              "text": "A formal memo citing school regulations about study groups"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q5-a1",
+              "text": "A long history of how the study group was founded"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q5-a2",
+              "text": "A list of rules with no time or place"
+            },
+            {
+              "id": "dw-l01-know-your-audience-q5-a3",
+              "text": "A short friendly line acknowledging the tired week, then the time, place and what to bring"
+            }
+          ],
+          "correctAnswerId": "dw-l01-know-your-audience-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "dw-l02-purpose-and-clarity",
+      "moduleId": "m1",
+      "title": "Writing with Purpose and Clarity",
+      "subtitle": "One message, one main point.",
+      "intro": {
+        "body": "Before writing, answer one question: what should the reader know, feel or do after reading? That answer is your purpose, and the clearest messages state it in the first line. Compare two replies from an online seller whose package was delayed. Vague: Good day, regarding your order, there has been a situation. Clear: Your order ships Thursday; we are sorry for the two-day delay and your tracking number arrives tonight. The second version works because it leads with the news, takes only seconds to understand, and uses plain words instead of tangled ones. Clarity is a habit of choices: short sentences, everyday words, and one main idea per message. If a sentence does not serve the purpose, it goes."
+      },
+      "objectives": [
+        "State a message's purpose as know, feel or do.",
+        "Lead with the main point in plain everyday words."
+      ],
+      "questions": [
+        {
+          "id": "dw-l02-purpose-and-clarity-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define the purpose of a message.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the purpose of a message?",
+          "explanation": "Purpose is the outcome: the reader should know something, feel something, or do something. Everything in the message serves that outcome.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q1-a0",
+              "text": "The number of words it contains"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q1-a1",
+              "text": "What you want the reader to know, feel or do after reading"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q1-a2",
+              "text": "The font used when sending it"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q1-a3",
+              "text": "The time of day it was written"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q1-a1"
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Lead with the main point in a reply.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A customer asks where her parcel is. Which reply leads with the main point?",
+          "explanation": "The main point, when the parcel arrives, comes first with the detail she needs. The other replies delay the answer behind politeness or paperwork.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q2-a0",
+              "text": "Good day! There has been a situation with the warehouse and couriers and weather"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q2-a1",
+              "text": "Thank you for your patience, kind customer, as we review many orders daily"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q2-a2",
+              "text": "Your parcel ships today and arrives Friday; here is the tracking number"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q2-a3",
+              "text": "Please read our full shipping policy attached below"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q2-a2"
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Reject fancy words as a proxy for professionalism.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A student believes long, impressive words make writing look professional. What does that habit usually cause?",
+          "explanation": "Plain everyday words transfer meaning fastest. Fancy vocabulary makes readers work on your language instead of your point.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q3-a0",
+              "text": "Readers automatically trust big words more"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q3-a1",
+              "text": "Apps shorten long words without asking"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q3-a2",
+              "text": "Long words always carry more exact meanings"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q3-a3",
+              "text": "Readers spend effort decoding words instead of understanding the message"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q3-a3"
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Recognize a usable purpose statement.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence states a purpose you could actually write toward?",
+          "explanation": "A purpose names a concrete outcome for the reader. Vague goals give you nothing to check the finished message against.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-a0",
+              "text": "Make classmates save the event date and confirm attendance"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-a1",
+              "text": "Talk about assorted school things in general"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-a2",
+              "text": "Use as many adjectives as possible"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q4-a3",
+              "text": "Sound important without asking for anything"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q4-a0"
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Open with what readers must act on.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your group chat announcement tells classmates that a project deadline moved earlier. What belongs in the first sentence?",
+          "explanation": "Lead with what readers must act on. Apologies and background can follow, but the deadline is the reason the message exists.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-q5-a0",
+              "text": "An apology for the previous schedule being printed wrongly"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q5-a1",
+              "text": "The new deadline and what must be submitted by it"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q5-a2",
+              "text": "A story about how the teacher decided the change"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-q5-a3",
+              "text": "A question about everyone's favorite subjects"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "dw-l03-ideas-and-paragraphs",
+      "moduleId": "m1",
+      "title": "Organizing Ideas and Paragraphs",
+      "subtitle": "One paragraph, one idea.",
+      "intro": {
+        "body": "A paragraph is a small container for exactly one idea, and strong writing fills each container cleanly. An announcement for a barangay youth sports fest might use three: the first paragraph states the event, date and venue; the second explains what activities and teams to expect; the third tells readers how to register. Each paragraph opens with a topic sentence that sums up its idea, then adds two or three supporting sentences. When every paragraph holds one idea, readers skim fast and still catch everything, because the structure itself carries meaning. If you find a paragraph covering two ideas, split it, and arrange paragraphs so no reader needs information that arrives later."
+      },
+      "objectives": [
+        "Keep exactly one idea per paragraph with a topic sentence.",
+        "Order paragraphs so nothing is needed before it appears."
+      ],
+      "questions": [
+        {
+          "id": "dw-l03-ideas-and-paragraphs-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define the topic sentence.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the job of a topic sentence?",
+          "explanation": "The topic sentence announces the paragraph's single idea, and the rest of the paragraph supports it. Readers skimming first lines still follow the message.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q1-a0",
+              "text": "To end the paragraph with a joke"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q1-a1",
+              "text": "To repeat the previous paragraph word for word"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q1-a2",
+              "text": "To state the paragraph's main idea up front"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q1-a3",
+              "text": "To add decoration between ideas"
+            }
+          ],
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q1-a2"
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Structure an announcement into paragraphs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your event announcement must cover the schedule, the games, and registration. How should the paragraphs be organized?",
+          "explanation": "Each idea gets its own paragraph, ordered the way a reader needs it: what it is, what happens, then what to do. Mixing ideas forces slow, careful reading.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q2-a0",
+              "text": "One long paragraph mixing all three so nothing gets lost"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q2-a1",
+              "text": "Three paragraphs: event basics, activities, then how to register"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q2-a2",
+              "text": "Registration details first, hidden inside the greetings"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q2-a3",
+              "text": "Random order, since readers will sort it out"
+            }
+          ],
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q2-a1"
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Identify topic sentences among details.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which sentence works as a topic sentence for a paragraph about the sports fest schedule?",
+          "explanation": "A topic sentence announces the paragraph's whole idea. The other lines are supporting details that belong underneath a topic sentence.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q3-a0",
+              "text": "The sports fest happens on the last Saturday of the month at the covered court"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q3-a1",
+              "text": "Team jerseys may be borrowed from the barangay office"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q3-a2",
+              "text": "Water bottles will be sold for a small fee"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q3-a3",
+              "text": "The prizes are grocery packs and medals"
+            }
+          ],
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q3-a0"
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Diagnose the wall-of-text problem.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate writes one giant paragraph containing the event, the rules, the prizes and the contact number. Why is that hard to read?",
+          "explanation": "Packing everything into one block hides the structure. Separate paragraphs act like signposts, letting readers jump straight to what they need.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-a0",
+              "text": "Long paragraphs are automatically flagged as spam"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-a1",
+              "text": "Paragraphs must have a minimum of ten sentences"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-a2",
+              "text": "Readers prefer not knowing where ideas end"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q4-a3",
+              "text": "Readers cannot skim or find specific facts when every idea is packed together"
+            }
+          ],
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q4-a3"
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Fix information that arrives too late.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "In your class group post, the registration steps mention a fee, but the amount only appears in the last paragraph. What is the fix?",
+          "explanation": "Readers should never need information that appears later. Placing the amount beside the fee prevents confused questions and rereading.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q5-a0",
+              "text": "Delete the fee entirely so nobody worries about it"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q5-a1",
+              "text": "Repeat every paragraph twice for safety"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q5-a2",
+              "text": "Move or mention the amount where readers first meet the fee"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-q5-a3",
+              "text": "Keep it as is; readers enjoy hunting for details"
+            }
+          ],
+          "correctAnswerId": "dw-l03-ideas-and-paragraphs-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "dw-l04-writing-headlines",
+      "moduleId": "m1",
+      "title": "Writing Better Headlines",
+      "subtitle": "The headline makes a promise.",
+      "intro": {
+        "body": "A headline is a promise, and the body of the post keeps it. Strong headlines are specific and concrete: a line like Free photo editing workshop this Saturday at the city library tells readers exactly what, when and where, while Exciting news you will not believe tells them nothing except to distrust it. Specifics work because readers scan quickly and stop only for words that match something they want. Numbers and concrete nouns help: three tips, one Saturday, two kilos of calamansi. Honesty matters just as much; a headline that overpromises wins one click and loses the reader's trust for good. A quick test: would the first line alone stop your intended reader, and does the post deliver it?"
+      },
+      "objectives": [
+        "Write headlines that are specific, concrete and honest.",
+        "Check that a headline promises only what the text delivers."
+      ],
+      "questions": [
+        {
+          "id": "dw-l04-writing-headlines-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define what a headline does.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a good headline mainly do?",
+          "explanation": "A headline is a promise and the post is the delivery. Specific, honest headlines earn the click and the trust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l04-writing-headlines-q1-a0",
+              "text": "Makes a specific promise that the post then keeps"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q1-a1",
+              "text": "Hides the topic until the final line"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q1-a2",
+              "text": "Uses as many dramatic words as possible"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q1-a3",
+              "text": "Serves only the writer, never the reader"
+            }
+          ],
+          "correctAnswerId": "dw-l04-writing-headlines-q1-a0"
+        },
+        {
+          "id": "dw-l04-writing-headlines-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Write a headline for a sale post.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your online clothing shop is posting about a weekend sale. Which headline follows the lesson best?",
+          "explanation": "It names the deal, the size and the dates, so scanning readers know instantly what they get. The vague, dramatic options promise nothing checkable.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l04-writing-headlines-q2-a0",
+              "text": "You will not believe what happened next"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q2-a1",
+              "text": "Big news!!!"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q2-a2",
+              "text": "Click here or you will regret it forever"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q2-a3",
+              "text": "Weekend sale: twenty percent off all dresses, Friday to Sunday"
+            }
+          ],
+          "correctAnswerId": "dw-l04-writing-headlines-q2-a3"
+        },
+        {
+          "id": "dw-l04-writing-headlines-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Tell specific headlines from vague ones.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which headline is specific?",
+          "explanation": "Specific means checkable details: what, when, where. The others could mean anything, so busy readers scroll past them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l04-writing-headlines-q3-a0",
+              "text": "Amazing changes coming soon to our menu"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q3-a1",
+              "text": "New buko pie flavor launches Monday at our Laguna stall"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q3-a2",
+              "text": "Something big is happening, stay tuned"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q3-a3",
+              "text": "We have an important announcement"
+            }
+          ],
+          "correctAnswerId": "dw-l04-writing-headlines-q3-a1"
+        },
+        {
+          "id": "dw-l04-writing-headlines-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Weigh the cost of exaggerated headlines.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A seller writes wildly exaggerated headlines to win clicks, even when the posts do not deliver. What is the real cost?",
+          "explanation": "Overpromising buys a single click and spends your credibility. Readers remember the mismatch longer than the headline.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l04-writing-headlines-q4-a0",
+              "text": "None of it, since exaggeration always pays off long term"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-a1",
+              "text": "Apps block all exaggerated words automatically"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-a2",
+              "text": "Clicks arrive once, but readers stop trusting future posts"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q4-a3",
+              "text": "Exaggeration improves the writing inside the post"
+            }
+          ],
+          "correctAnswerId": "dw-l04-writing-headlines-q4-a2"
+        },
+        {
+          "id": "dw-l04-writing-headlines-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Balance pull and honesty in a headline.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You must announce a free video editing workshop for students. Which headline best balances pull and honesty?",
+          "explanation": "It is concrete, honest and still attractive: free, for students, with a time and place. Wild claims invite distrust and disappointment.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "dw-l04-writing-headlines-q5-a0",
+              "text": "Become a famous director overnight with this secret trick"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q5-a1",
+              "text": "Free video editing workshop for students, Saturday at the public library"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q5-a2",
+              "text": "Workshop information inside, maybe"
+            },
+            {
+              "id": "dw-l04-writing-headlines-q5-a3",
+              "text": "The most incredible event in the history of workshops"
+            }
+          ],
+          "correctAnswerId": "dw-l04-writing-headlines-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "dw-l05-professional-email",
+      "moduleId": "m1",
+      "title": "Professional Email Communication",
+      "subtitle": "Subject, greeting, point, request, sign-off.",
+      "intro": {
+        "body": "A professional email has a simple skeleton: a clear subject line, a polite greeting, the main point early, any request stated plainly, and a short sign-off with your name. Imagine emailing your teacher about a missed deadline. Subject: Late submission of the science report, Section B. First line: I am sorry my report is late; I am submitting it today. Then one or two sentences of honest reason and a clear ask, such as whether you can still receive feedback. You sign off with your full name and section. This structure respects the reader: the subject lets them sort the message, the first line delivers the news, and the request is impossible to miss. Buried asks cost goodwill."
+      },
+      "objectives": [
+        "Structure an email from subject line to sign-off.",
+        "State requests clearly so replies are easy."
+      ],
+      "questions": [
+        {
+          "id": "dw-l05-professional-email-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Name the parts of a professional email.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which parts make up the basic skeleton of a professional email?",
+          "explanation": "The skeleton is subject, greeting, point, request, sign-off. Each part saves the reader time, from sorting the message to knowing who wrote it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-q1-a0",
+              "text": "Emoji subject, long story, no closing"
+            },
+            {
+              "id": "dw-l05-professional-email-q1-a1",
+              "text": "Attachment first, greeting last, name hidden"
+            },
+            {
+              "id": "dw-l05-professional-email-q1-a2",
+              "text": "Password, payment method, delivery address"
+            },
+            {
+              "id": "dw-l05-professional-email-q1-a3",
+              "text": "Clear subject, greeting, main point early, plain request, sign-off with name"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-q1-a3"
+        },
+        {
+          "id": "dw-l05-professional-email-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Write a subject line that sorts itself.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You missed a project deadline and must email your teacher. Which subject line works best?",
+          "explanation": "The subject tells the teacher what happened and who is writing before the email even opens. Vague or dramatic subjects make sorting harder.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-q2-a0",
+              "text": "Hello!!!"
+            },
+            {
+              "id": "dw-l05-professional-email-q2-a1",
+              "text": "Late submission of the science report, Section B"
+            },
+            {
+              "id": "dw-l05-professional-email-q2-a2",
+              "text": "Important, with no details"
+            },
+            {
+              "id": "dw-l05-professional-email-q2-a3",
+              "text": "Read immediately or else"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-q2-a1"
+        },
+        {
+          "id": "dw-l05-professional-email-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Place the request within the email.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In your email about the late report, where does the request, such as asking whether feedback is still possible, belong?",
+          "explanation": "Requests belong where they cannot be missed: after the news, before the close. Burying or splitting an ask confuses the reader about what to do.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-q3-a0",
+              "text": "Hidden in the middle of a long apology story"
+            },
+            {
+              "id": "dw-l05-professional-email-q3-a1",
+              "text": "In the subject line only"
+            },
+            {
+              "id": "dw-l05-professional-email-q3-a2",
+              "text": "Stated plainly after the main point, before the sign-off"
+            },
+            {
+              "id": "dw-l05-professional-email-q3-a3",
+              "text": "Sent as a separate message three days later"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-q3-a2"
+        },
+        {
+          "id": "dw-l05-professional-email-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Avoid burying the point in pleasantries.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A classmate fills the email with five paragraphs of greetings and compliments before mentioning the late report. What is the likely result?",
+          "explanation": "Politeness is one or two words, not paragraphs. When the real point arrives late, busy readers skim past what you actually need.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-q4-a0",
+              "text": "The teacher must dig for the point and may miss the request"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-a1",
+              "text": "The teacher praises the excellent manners"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-a2",
+              "text": "Long emails always receive faster replies"
+            },
+            {
+              "id": "dw-l05-professional-email-q4-a3",
+              "text": "Greetings replace the need for a subject line"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-q4-a0"
+        },
+        {
+          "id": "dw-l05-professional-email-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Make requests specific and answerable.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your email says: please check my report when you have time. The teacher never replies. What most likely went wrong with the ask?",
+          "explanation": "Actionable requests name the task and make replying easy, like asking for feedback by Friday. Vague asks push the work of deciding onto the reader.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-q5-a0",
+              "text": "The sign-off was too short"
+            },
+            {
+              "id": "dw-l05-professional-email-q5-a1",
+              "text": "Emails cannot contain requests at all"
+            },
+            {
+              "id": "dw-l05-professional-email-q5-a2",
+              "text": "The subject line was too clear"
+            },
+            {
+              "id": "dw-l05-professional-email-q5-a3",
+              "text": "The request is vague, with no specific action or time frame to answer"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "dw-l06-social-media-captions",
+      "moduleId": "m2",
+      "title": "Writing Social Media Captions",
+      "subtitle": "Hook first, details second.",
+      "intro": {
+        "body": "A caption competes for attention against an endless feed, so structure beats length. The first line is the hook, because most apps cut long captions after a line or two: new stock alert works harder than a greeting nobody needed. After the hook come the details a buyer actually wants, like sizes available, price and how to order, written in short scannable lines. End with one clear call to action, such as message us the word SUN to reserve, instead of five competing requests. An online clothing shop that leads with the item, lists the essentials, and asks for exactly one action turns scrollers into customers. Captions are not essays; they are signposts for people moving fast."
+      },
+      "objectives": [
+        "Open captions with a hook that survives truncation.",
+        "End with one clear call to action."
+      ],
+      "questions": [
+        {
+          "id": "dw-l06-social-media-captions-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define the hook of a caption.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the hook of a caption?",
+          "explanation": "The hook is the opening line, placed first because most apps cut captions after a line or two. If the hook fails, the rest is never seen.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-q1-a0",
+              "text": "The final line where prices are hidden"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q1-a1",
+              "text": "The first line that grabs attention before the text gets cut off"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q1-a2",
+              "text": "The photo attached to the post"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q1-a3",
+              "text": "The list of unrelated tags at the end"
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-q1-a1"
+        },
+        {
+          "id": "dw-l06-social-media-captions-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Assemble a complete caption structure.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your online clothing shop is posting a new dress. Which caption follows the structure taught here?",
+          "explanation": "Hook, essentials, one action: the structure is complete and scannable. The others bury the item, stack competing requests, or hide the details buyers need.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-q2-a0",
+              "text": "New linen dress just landed. Small to XL, 450 pesos, message us the word SUN to reserve"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q2-a1",
+              "text": "Hello everyone, hope you are well, anyway here is a dress somewhere in this long story about our week"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q2-a2",
+              "text": "Buy now buy now buy now plus share plus like plus comment plus follow"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q2-a3",
+              "text": "New dress. Details omitted for mystery."
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-q2-a0"
+        },
+        {
+          "id": "dw-l06-social-media-captions-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Identify calls to action.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which line is a call to action?",
+          "explanation": "A call to action tells readers exactly what to do next. The other lines inform or attract but never request an action.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-q3-a0",
+              "text": "New stock alert for the weekend drop"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q3-a1",
+              "text": "Sizes small to extra large now available"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q3-a2",
+              "text": "Linen dresses are perfect for hot days"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q3-a3",
+              "text": "Message us the word SUN to reserve your size"
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-q3-a3"
+        },
+        {
+          "id": "dw-l06-social-media-captions-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Diagnose the too-many-requests problem.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A seller ends every caption with five requests: like, share, comment, follow and message to buy. Why does that weaken the caption?",
+          "explanation": "One clear action converts better than a list of demands. Splitting attention across five asks usually produces zero actions.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-q4-a0",
+              "text": "Multiple requests are always against the rules"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-a1",
+              "text": "Requests confuse the app's sorting system"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-a2",
+              "text": "Readers facing five competing actions often do none of them"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q4-a3",
+              "text": "Long captions lower the price of the dress"
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-q4-a2"
+        },
+        {
+          "id": "dw-l06-social-media-captions-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Shape captions for fast phone readers.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Most of your customers open posts on phones during a quick commute. How should that shape your caption?",
+          "explanation": "Fast phone readers scan the first lines and act or leave. Short scannable structure with one ask fits their speed and screen.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l06-social-media-captions-q5-a0",
+              "text": "Front-load the hook and the essentials in short scannable lines, then end with one action"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q5-a1",
+              "text": "Write essay-length captions so the commute feels shorter"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q5-a2",
+              "text": "Put the price in the last line after a long story"
+            },
+            {
+              "id": "dw-l06-social-media-captions-q5-a3",
+              "text": "Skip details entirely and rely on the photo alone"
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "dw-l07-inclusive-accessible-writing",
+      "moduleId": "m2",
+      "title": "Inclusive and Accessible Digital Writing",
+      "subtitle": "Write so everyone can join.",
+      "intro": {
+        "body": "Inclusive writing invites every reader in, including those using screen readers, reading quickly, or new to the language. Plain sentences help everyone, not just a few. Describe images in text, because a photo of the event poster means nothing to a blind reader whose screen reader cannot see it; a line like registration opens Monday at the barangay hall carries the same news in words. Avoid relying on color alone, such as writing the fee in red with no label. Choose respectful, general terms for people, and skip local idioms that exclude outsiders. The test is simple: could someone who cannot see the picture, and does not share your background, still understand and act on your message?"
+      },
+      "objectives": [
+        "Keep key facts in plain text, not only in images or color.",
+        "Choose plain, respectful words every reader understands."
+      ],
+      "questions": [
+        {
+          "id": "dw-l07-inclusive-accessible-writing-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define accessible digital writing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the goal of accessible digital writing?",
+          "explanation": "Accessibility means the message works for everyone: screen reader users, hurried skimmers, new language learners. Plain text and plain words are the tools.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q1-a0",
+              "text": "Using complicated words to signal expertise"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q1-a1",
+              "text": "Designing messages for one type of reader only"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q1-a2",
+              "text": "Letting every reader understand and act, including those using screen readers or new to the language"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q1-a3",
+              "text": "Adding more idioms to keep writing colorful"
+            }
+          ],
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q1-a2"
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Explain why image-only announcements exclude readers.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your barangay youth event announcement is only a photo of a handwritten poster. Why does that exclude some readers?",
+          "explanation": "Text trapped in images cannot be read aloud by screen readers. Writing the date, place and fee in real text keeps everyone included.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q2-a0",
+              "text": "Photos of posters always contain wrong information"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q2-a1",
+              "text": "Screen reader users cannot read text inside an image, so the key details are lost to them"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q2-a2",
+              "text": "Handwriting is against posting guidelines"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q2-a3",
+              "text": "Photos make announcements load too slowly for officials"
+            }
+          ],
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q2-a1"
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Spot practices that support accessibility.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which practice supports accessibility?",
+          "explanation": "Plain text beside the image works for screen readers, color-blind readers and hurried ones alike. The other options each block a group of readers.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q3-a0",
+              "text": "Writing the fee as 50 pesos in plain text beside the poster"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q3-a1",
+              "text": "Marking the fee only by printing it in red ink"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q3-a2",
+              "text": "Explaining the fee with a local idiom only insiders use"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q3-a3",
+              "text": "Leaving the fee details inside the image only"
+            }
+          ],
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q3-a0"
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Widen the case for accessible writing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate says accessible writing only matters for readers with disabilities. What is incomplete about that view?",
+          "explanation": "Accessibility measures are designed with disabled readers in mind but serve everyone: skimmers, learners and people in a hurry all gain.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-a0",
+              "text": "Accessibility rules ban all casual writing"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-a1",
+              "text": "Only blind readers ever benefit from plain text"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-a2",
+              "text": "Screens make accessibility automatic these days"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q4-a3",
+              "text": "Plain language and text descriptions also help busy readers, new language learners and anyone on a small screen"
+            }
+          ],
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q4-a3"
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Make an image-based post accessible.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are posting your event announcement with a colorful poster image. What makes the post accessible?",
+          "explanation": "The text description carries the essential facts to readers who cannot see the poster. Color signals and image-only details leave people out.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q5-a0",
+              "text": "Choosing red text on the image to signal urgency"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q5-a1",
+              "text": "Keeping all details inside the image for a cleaner look"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q5-a2",
+              "text": "Adding a text description with the date, venue, fee and how to register"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-q5-a3",
+              "text": "Using a long local idiom as the caption for warmth"
+            }
+          ],
+          "correctAnswerId": "dw-l07-inclusive-accessible-writing-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "dw-l08-editing-proofreading",
+      "moduleId": "m2",
+      "title": "Editing and Proofreading",
+      "subtitle": "Two passes, two different jobs.",
+      "intro": {
+        "body": "Editing and proofreading look similar but catch different problems. Editing is the big-picture pass: does the message lead with the point, does each paragraph hold one idea, is anything missing or out of order? Proofreading is the surface pass: typos, spelling, punctuation and grammar. Imagine your barangay announcement reads smoothly but the date says Saturday instead of Sunday; only proofreading catches that, and only before it posts. A reliable routine separates the two: first edit for structure and clarity, then proofread slowly, ideally after a short break so the text looks unfamiliar. Reading aloud catches words your eyes skip, and double-checking names, dates, amounts and numbers prevents the mistakes readers notice most. Clean writing is mostly careful checking."
+      },
+      "objectives": [
+        "Separate the structural edit from the surface proofread.",
+        "Use breaks, reading aloud and fact checks to catch errors."
+      ],
+      "questions": [
+        {
+          "id": "dw-l08-editing-proofreading-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Define what proofreading targets.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does proofreading mainly target?",
+          "explanation": "Proofreading is the surface pass on language mechanics. Structure and order belong to the earlier editing pass.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l08-editing-proofreading-q1-a0",
+              "text": "Whether the message leads with the main point"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q1-a1",
+              "text": "Whether paragraphs hold one idea each"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q1-a2",
+              "text": "Whether the reader will share the post"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q1-a3",
+              "text": "Typos, spelling, punctuation and grammar"
+            }
+          ],
+          "correctAnswerId": "dw-l08-editing-proofreading-q1-a3"
+        },
+        {
+          "id": "dw-l08-editing-proofreading-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Catch factual errors before posting.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your announcement reads smoothly but says Saturday instead of Sunday for the event. Which pass catches this, and when?",
+          "explanation": "A wrong date is exactly the surface error proofreading exists for, and it must be caught before anyone reads the post.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l08-editing-proofreading-q2-a0",
+              "text": "Editing, after posting, to explain the change"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q2-a1",
+              "text": "Proofreading, before posting, by double-checking dates"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q2-a2",
+              "text": "Neither, since dates cannot be checked"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q2-a3",
+              "text": "Proofreading, three days after the event ends"
+            }
+          ],
+          "correctAnswerId": "dw-l08-editing-proofreading-q2-a1"
+        },
+        {
+          "id": "dw-l08-editing-proofreading-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Sort tasks into editing or proofreading.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which task belongs to editing rather than proofreading?",
+          "explanation": "Editing rearranges and rethinks the message itself. Spelling, commas and names are surface fixes handled in the proofreading pass.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l08-editing-proofreading-q3-a0",
+              "text": "Moving the registration details earlier so the flow makes sense"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q3-a1",
+              "text": "Fixing a misspelled word"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q3-a2",
+              "text": "Adding a missing comma"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q3-a3",
+              "text": "Correcting a misspelled name"
+            }
+          ],
+          "correctAnswerId": "dw-l08-editing-proofreading-q3-a0"
+        },
+        {
+          "id": "dw-l08-editing-proofreading-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Explain why fresh eyes catch more.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A student proofreads immediately after typing and still misses errors. Why does that happen?",
+          "explanation": "Familiarity makes the eye glide over mistakes. A short break or reading aloud breaks the spell of expectation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l08-editing-proofreading-q4-a0",
+              "text": "Proofreading only works on printed paper"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-a1",
+              "text": "Immediate proofreading fixes errors automatically"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-a2",
+              "text": "Right after writing, your brain reads what it meant, not what it typed, so a short break helps"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q4-a3",
+              "text": "Screens hide all spelling mistakes"
+            }
+          ],
+          "correctAnswerId": "dw-l08-editing-proofreading-q4-a2"
+        },
+        {
+          "id": "dw-l08-editing-proofreading-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Run a final check on a customer reply.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You finish a customer chat reply containing a refund amount and dates. Before sending, what is the strongest quick check?",
+          "explanation": "Reading aloud catches skipped words, and amounts plus dates are the errors customers notice first. A checked reply protects trust in a shop.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l08-editing-proofreading-q5-a0",
+              "text": "Send instantly; chat replies are never checked"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q5-a1",
+              "text": "Add playful stickers to distract from possible typos"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q5-a2",
+              "text": "Reread only the greeting for politeness"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-q5-a3",
+              "text": "Reread the whole reply aloud and double-check the refund amount and dates"
+            }
+          ],
+          "correctAnswerId": "dw-l08-editing-proofreading-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "dw-l09-first-writing-project",
+      "moduleId": "m2",
+      "title": "Your First Digital Writing Project",
+      "subtitle": "Plan, draft, edit, proofread, publish.",
+      "intro": {
+        "body": "A first writing project works best as a repeatable loop, just like any craft. Pick one real message, say an announcement inviting the barangay youth to a Saturday clean-up. First, name the reader and the purpose: young residents, and we want them to show up with gloves. Second, draft fast: lead with the date, place and what to bring, keep one idea per paragraph, and end with one clear action. Third, edit for structure, moving anything out of order. Fourth, proofread names, dates and the meeting time slowly, ideally after a break. Finally, publish and read it back as a stranger would, then note one improvement for next time. The loop matters more than any single perfect post."
+      },
+      "objectives": [
+        "Apply the full writing workflow to one real message.",
+        "Review published writing and note one improvement."
+      ],
+      "questions": [
+        {
+          "id": "dw-l09-first-writing-project-q1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Recall the writing workflow in order.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which order matches the writing workflow taught here?",
+          "explanation": "The loop runs reader and purpose, draft, structural edit, proofread, publish, review. Publishing before proofreading or planning after drafting breaks the sequence.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "dw-l09-first-writing-project-q1-a0",
+              "text": "Name the reader and purpose, draft, edit structure, proofread, publish and review"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q1-a1",
+              "text": "Publish, proofread, draft, plan"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q1-a2",
+              "text": "Proofread, publish, then decide the reader"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q1-a3",
+              "text": "Edit first, then choose a purpose last"
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-q1-a0"
+        },
+        {
+          "id": "dw-l09-first-writing-project-q2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Lead an announcement with action facts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are drafting the barangay clean-up announcement. What belongs in the first line?",
+          "explanation": "The first line carries the facts readers act on. Thanks and history can follow, but action details come first.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l09-first-writing-project-q2-a0",
+              "text": "A long welcome thanking every past volunteer by name"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q2-a1",
+              "text": "A question about everyone's favorite hobbies"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q2-a2",
+              "text": "The date, place and what to bring, such as Saturday, covered court, bring gloves"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q2-a3",
+              "text": "The history of previous clean-up drives"
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-q2-a2"
+        },
+        {
+          "id": "dw-l09-first-writing-project-q3",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Order the review steps correctly.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your draft is done. Which review step comes before checking spelling?",
+          "explanation": "Structure is edited before the surface pass, since reordering sentences makes earlier spelling checks pointless. Publishing skips both passes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l09-first-writing-project-q3-a0",
+              "text": "Publishing immediately while the topic feels fresh"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q3-a1",
+              "text": "Editing the structure so the most important facts come first"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q3-a2",
+              "text": "Adding more idioms for personality"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q3-a3",
+              "text": "Doubling every paragraph for emphasis"
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-q3-a1"
+        },
+        {
+          "id": "dw-l09-first-writing-project-q4",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Treat first drafts as raw material.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate treats the first draft as the final draft and posts instantly. What does the workflow say about first drafts?",
+          "explanation": "Every writer produces rough first drafts. The loop exists precisely because checking and fixing are separate, essential steps.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "dw-l09-first-writing-project-q4-a0",
+              "text": "First drafts are always flawless if typed quickly"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-a1",
+              "text": "Drafts should never be changed once written"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-a2",
+              "text": "Only official writers are allowed to revise"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q4-a3",
+              "text": "First drafts are raw material; editing and proofreading turn them into something publishable"
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-q4-a3"
+        },
+        {
+          "id": "dw-l09-first-writing-project-q5",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "learningObjective": "Respond to weak results with a review.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "After publishing the clean-up announcement, only a few students came. What is the workflow's suggested response?",
+          "explanation": "The loop ends with review and one concrete improvement for next time. Quitting, blaming or repeating unchanged messages ignores the feedback the result just gave you.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "dw-l09-first-writing-project-q5-a0",
+              "text": "Read the message back as a stranger would and note one improvement, like putting the meeting time first"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q5-a1",
+              "text": "Stop announcing events entirely"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q5-a2",
+              "text": "Blame the readers for not reading carefully"
+            },
+            {
+              "id": "dw-l09-first-writing-project-q5-a3",
+              "text": "Post the identical message again unchanged"
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-q5-a0"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-digital-writing",
+        "count": 15
+      }
+    ]
+  }
+}

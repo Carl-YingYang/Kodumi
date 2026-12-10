@@ -1,0 +1,1842 @@
+{
+  "id": "personal-finance-foundations",
+  "title": "Personal Finance Foundations",
+  "language": "personal-finance",
+  "description": "Take charge of your money: income, needs vs wants, net worth, money habits, emergency funds and a plan of your own.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "blue",
+  "objectives": [
+    "Explain what personal finance covers and why it starts now",
+    "Set specific, measurable money goals",
+    "Understand income, expenses and net worth",
+    "Build healthy money habits, an emergency fund and a personal plan",
+    "Recognize common scams and money risks"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Your Money",
+      "description": "Start here. Learn what personal finance means, set goals you can measure, map your income and expenses, and compute your net worth.",
+      "accent": "mint",
+      "lessons": [
+        "pf-l01-what-is-personal-finance",
+        "pf-l02-setting-financial-goals",
+        "pf-l03-sources-of-income",
+        "pf-l04-needs-wants-expenses",
+        "pf-l05-understanding-net-worth"
+      ],
+      "objectives": [
+        "Explain what personal finance covers",
+        "Write measurable money goals",
+        "Track income, expenses and net worth"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-personal-finance",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Building Healthy Money Habits",
+      "description": "Level up: build daily money habits, write your first weekly plan, grow an emergency fund, dodge scams, and pull it all into your own plan.",
+      "accent": "lavender",
+      "lessons": [
+        "pf-l06-responsible-financial-habits",
+        "pf-l07-first-money-plan",
+        "pf-l08-emergency-funds",
+        "pf-l09-scams-and-risks",
+        "pf-l10-your-finance-plan"
+      ],
+      "objectives": [
+        "Build habits and a working weekly money plan",
+        "Start and protect an emergency fund",
+        "Spot scams and assemble a full personal plan"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-personal-finance",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "pf-l01-what-is-personal-finance",
+      "moduleId": "m1",
+      "title": "What Is Personal Finance?",
+      "subtitle": "Your money, your decisions, your plan.",
+      "intro": {
+        "body": "Personal finance is how you manage your own money: what comes in, what goes out, what you keep, and how you protect it. It covers everyday choices like jeepney fare and cellphone load, bigger plans like saving for a laptop, and safety habits like avoiding scams. The skill matters early because habits form with small amounts first. Take a student with a ₱500 weekly allowance. If she plans how much goes to fare, food and savings before the week starts, she controls her money. If she spends without a plan, the money controls her. In general, personal finance means making those choices on purpose instead of by accident."
+      },
+      "objectives": [
+        "Explain what personal finance covers.",
+        "See why planned money decisions beat accidental ones."
+      ],
+      "questions": [
+        {
+          "id": "pf-l01-what-is-personal-finance-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain what personal finance covers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is the best description of personal finance?",
+          "explanation": "Personal finance is simply managing your own money: earning, spending, saving and protecting it. It applies to everyone, not only adults or business students.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l01-what-is-personal-finance-q1-a0",
+              "text": "A way to get rich quickly"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q1-a1",
+              "text": "A bank product for adults only"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q1-a2",
+              "text": "How you manage your own money day to day"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q1-a3",
+              "text": "A subject only business students take"
+            }
+          ],
+          "correctAnswerId": "pf-l01-what-is-personal-finance-q1-a2"
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Identify money choices that belong to personal finance.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which pair of choices both belong to personal finance?",
+          "explanation": "Personal finance covers your own money choices, like fares, and safety habits, like spotting scams. Decisions made by government or schools are not personal finance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l01-what-is-personal-finance-q2-a0",
+              "text": "Planning jeepney fare and learning to spot a scam"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q2-a1",
+              "text": "Setting the national budget and school tuition fees"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q2-a2",
+              "text": "Choosing your class schedule and your favorite subject"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q2-a3",
+              "text": "Setting a friend's curfew and grading a classmate's quiz"
+            }
+          ],
+          "correctAnswerId": "pf-l01-what-is-personal-finance-q2-a0"
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Apply planning to a real weekly allowance.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Miguel receives a ₱500 allowance every week. He spends it without planning and often borrows by Thursday. Which habit would most directly help him?",
+          "explanation": "Planning where the allowance goes before spending starts is personal finance in action. A deliberate plan usually beats hoping a bigger allowance arrives.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l01-what-is-personal-finance-q3-a0",
+              "text": "Earning more by working longer hours every day"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q3-a1",
+              "text": "Avoiding all spending until the allowance is gone"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q3-a2",
+              "text": "Asking his family for a bigger allowance"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q3-a3",
+              "text": "Deciding in advance how much goes to fare, food and savings"
+            }
+          ],
+          "correctAnswerId": "pf-l01-what-is-personal-finance-q3-a3"
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why small amounts matter for money habits.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement about personal finance is true?",
+          "explanation": "Habits form with small amounts first, so a ₱500 allowance is real practice. Waiting for a bigger income only delays the learning.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l01-what-is-personal-finance-q4-a0",
+              "text": "It only matters once you have a full-time job"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q4-a1",
+              "text": "Small amounts, like a weekly allowance, are where money habits start"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q4-a2",
+              "text": "It requires a large salary before it can work"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q4-a3",
+              "text": "It is mainly about memorizing banking terms"
+            }
+          ],
+          "correctAnswerId": "pf-l01-what-is-personal-finance-q4-a1"
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Describe the full scope of personal finance.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your classmate says personal finance is only about spending less. What is the fuller view?",
+          "explanation": "Personal finance has several parts: earning, spending wisely, saving, planning and protecting money. Cutting spending is one piece, not the whole picture.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l01-what-is-personal-finance-q5-a0",
+              "text": "It is only about earning as much as possible"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q5-a1",
+              "text": "It has nothing to do with saving"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q5-a2",
+              "text": "It also covers earning, saving, planning and protecting money from risks"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-q5-a3",
+              "text": "It only applies to families with businesses"
+            }
+          ],
+          "correctAnswerId": "pf-l01-what-is-personal-finance-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "pf-l02-setting-financial-goals",
+      "moduleId": "m1",
+      "title": "Setting Financial Goals",
+      "subtitle": "A goal with a number beats a wish.",
+      "intro": {
+        "body": "A financial goal is a money target you can actually check. A useful goal names three things: what you are saving for, how much, and by when. Compare I will save money with I will save ₱600 in eight weeks for a school project. The second version can be measured: about ₱75 a week, easy to confirm done or not done. Goals also come in time sizes. Short-term goals finish in weeks or a few months, like saving for a gift. Long-term goals take a year or more, like saving toward a laptop. Many people find that writing the goal down and checking progress weekly keeps it alive instead of forgotten."
+      },
+      "objectives": [
+        "Turn a money wish into a measurable goal.",
+        "Tell short-term and long-term goals apart."
+      ],
+      "questions": [
+        {
+          "id": "pf-l02-setting-financial-goals-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Recognize a measurable money goal.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which goal is written in a way you can actually measure?",
+          "explanation": "This goal names the amount, the deadline and the purpose, so progress can be checked weekly. The other options give no number or date.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-q1-a0",
+              "text": "Try to be better with money this year"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q1-a1",
+              "text": "Save ₱600 in eight weeks for a school project"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q1-a2",
+              "text": "Save some money soon for something important"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q1-a3",
+              "text": "Spend less whenever possible"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-q1-a1"
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute the weekly amount a goal requires.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ana wants to save ₱600 for a school project in eight weeks. About how much should she set aside each week?",
+          "explanation": "₱600 divided by 8 weeks is ₱75 per week. ₱150 would finish in four weeks, and ₱60 would take ten.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-q2-a0",
+              "text": "₱60 a week"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q2-a1",
+              "text": "₱150 a week"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q2-a2",
+              "text": "₱100 a week"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q2-a3",
+              "text": "₱75 a week"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-q2-a3"
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Tell short-term and long-term goals apart.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is most clearly a long-term goal?",
+          "explanation": "Long-term goals usually take a year or more, like saving toward a laptop. Fares, gifts and projects are short-term because they finish quickly.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-q3-a0",
+              "text": "Saving over a year toward a secondhand laptop"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q3-a1",
+              "text": "Saving for tomorrow's tricycle fare"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q3-a2",
+              "text": "Saving this month for a friend's birthday gift"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q3-a3",
+              "text": "Saving this week for a school project"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-q3-a0"
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why written goals help.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do many people find writing a goal down useful?",
+          "explanation": "A written goal is visible, so you can review progress and stay on track. Writing does not create money, and goals can be adjusted when life changes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-q4-a0",
+              "text": "The written goal earns extra money by itself"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q4-a1",
+              "text": "Writing replaces the need to save"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q4-a2",
+              "text": "It turns a vague wish into a reminder you can check"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q4-a3",
+              "text": "A written goal can never change"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-q4-a2"
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Decide the next step against a savings plan.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Marco saves ₱50 a week toward ₱500 running shoes in ten weeks. After six weeks he has saved ₱300. What is the most useful next step?",
+          "explanation": "Six weeks of ₱50 savings is exactly ₱300, so Marco is on schedule for ₱500 in ten weeks. Continuing the plan is the sensible step; borrowing adds an obligation he never planned for.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-q5-a0",
+              "text": "Stop saving because ten weeks feels too long"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q5-a1",
+              "text": "Keep saving ₱50 a week and check progress against the plan"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q5-a2",
+              "text": "Borrow the remaining ₱200 immediately from a classmate"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-q5-a3",
+              "text": "Change the goal to something cheaper without reviewing anything"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "pf-l03-sources-of-income",
+      "moduleId": "m1",
+      "title": "Understanding Different Sources of Income",
+      "subtitle": "Know where your money actually comes from.",
+      "intro": {
+        "body": "Income is any money that comes in. For students and young adults the sources are often mixed. An allowance from family is regular income because it arrives on a schedule. Part-time work, like weekend tutoring or helping at a store, is earned income from effort. Selling snacks or pre-owned items is income from a small side activity, and birthday gifts are occasional income that cannot be counted on. Knowing your sources matters because regular income is the part you can plan around. If ₱500 arrives every week, you can budget with it. A ₱200 gift might arrive this month and not the next, so careful planners treat occasional money as a bonus, not a promise."
+      },
+      "objectives": [
+        "Identify common sources of income for students.",
+        "Separate regular income from occasional income."
+      ],
+      "questions": [
+        {
+          "id": "pf-l03-sources-of-income-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Identify what counts as income.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these counts as income?",
+          "explanation": "Income is money coming in, and a weekly allowance arrives on a schedule. Fares, debts and snacks are money going out.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l03-sources-of-income-q1-a0",
+              "text": "The allowance you receive every week"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q1-a1",
+              "text": "The fare you pay for a jeepney ride"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q1-a2",
+              "text": "The money you owe a classmate"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q1-a3",
+              "text": "The snack you bought at a sari-sari store"
+            }
+          ],
+          "correctAnswerId": "pf-l03-sources-of-income-q1-a0"
+        },
+        {
+          "id": "pf-l03-sources-of-income-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Separate regular income from occasional income.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Nina receives ₱500 from her family every Friday, plus a ₱150 birthday gift this month. Which is the regular income?",
+          "explanation": "Regular income arrives on a predictable schedule, like the Friday allowance. A birthday gift is occasional, tied to a one-time event.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l03-sources-of-income-q2-a0",
+              "text": "The birthday gift"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q2-a1",
+              "text": "Both, because both are money"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q2-a2",
+              "text": "The ₱500 weekly allowance"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q2-a3",
+              "text": "Neither, because both are small"
+            }
+          ],
+          "correctAnswerId": "pf-l03-sources-of-income-q2-a2"
+        },
+        {
+          "id": "pf-l03-sources-of-income-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Plan spending around irregular income.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Paolo earns ₱300 from weekend tutoring some weekends, but not every weekend. He wants to plan his weekly spending. What is the soundest approach?",
+          "explanation": "Budgeting on steady income avoids shortfalls when tutoring weeks are few. Treating irregular pay as a bonus keeps the plan from breaking.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l03-sources-of-income-q3-a0",
+              "text": "Count the tutoring pay as money he will get every week"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q3-a1",
+              "text": "Budget around his steady allowance and treat tutoring pay as a bonus"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q3-a2",
+              "text": "Spend the tutoring money before it arrives"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q3-a3",
+              "text": "Stop tutoring because the pay is not fixed"
+            }
+          ],
+          "correctAnswerId": "pf-l03-sources-of-income-q3-a1"
+        },
+        {
+          "id": "pf-l03-sources-of-income-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Evaluate small side income realistically.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement about small side income, like selling snacks, is most accurate?",
+          "explanation": "Side income is still income, and honest tracking shows what it really covers. It helps, but it is not automatic wealth and never removes the need for a plan.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l03-sources-of-income-q4-a0",
+              "text": "It does not count as income at all"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q4-a1",
+              "text": "It should replace budgeting entirely"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q4-a2",
+              "text": "It is guaranteed to grow into a big business"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q4-a3",
+              "text": "It can help cover small expenses if tracked honestly"
+            }
+          ],
+          "correctAnswerId": "pf-l03-sources-of-income-q4-a3"
+        },
+        {
+          "id": "pf-l03-sources-of-income-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Add income sources to find a weekly total.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Kim receives a ₱500 weekly allowance and earns about ₱100 a week selling pastillas to classmates. About how much money comes in each week?",
+          "explanation": "Add the two sources: ₱500 plus ₱100 equals ₱600. Counting only the allowance misses her side income.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l03-sources-of-income-q5-a0",
+              "text": "₱600"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q5-a1",
+              "text": "₱400"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q5-a2",
+              "text": "₱500"
+            },
+            {
+              "id": "pf-l03-sources-of-income-q5-a3",
+              "text": "₱610"
+            }
+          ],
+          "correctAnswerId": "pf-l03-sources-of-income-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "pf-l04-needs-wants-expenses",
+      "moduleId": "m1",
+      "title": "Needs, Wants, and Expenses",
+      "subtitle": "Needs keep you going. Wants make it fun.",
+      "intro": {
+        "body": "A need is something required for your health, safety or schooling. A want is something nice that is not required. Neither is bad; they just play different roles. If your weekly allowance is ₱500, jeepney fare and simple meals are clearly needs, while milk tea and game skins are wants. Some items sit in between: mobile data for schoolwork leans toward a need, while extra data for videos leans toward a want. An expense is any money that leaves your pocket, whether for needs or wants. Tracking expenses for one week often surprises people, because small wants like ₱25 snacks add up quickly. Knowing your mix helps you decide what to trim when money is tight."
+      },
+      "objectives": [
+        "Tell needs and wants apart in real spending.",
+        "Explain what counts as an expense."
+      ],
+      "questions": [
+        {
+          "id": "pf-l04-needs-wants-expenses-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Classify a student expense as a need.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which item is most clearly a need for a student?",
+          "explanation": "Getting to school is required for schooling, so the fare is a need. Game skins, milk tea and an extra phone are nice-to-haves.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-q1-a0",
+              "text": "A new game skin"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q1-a1",
+              "text": "Milk tea with extra pearls"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q1-a2",
+              "text": "A second phone just for gaming"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q1-a3",
+              "text": "Jeepney fare to get to school"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-q1-a3"
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Judge gray-area expenses by purpose.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Rhea uses mobile data for research homework and also for watching videos. How should she think about this expense?",
+          "explanation": "The same expense can split by purpose: data for required schoolwork supports schooling, while data for entertainment is optional. Judging by purpose makes the call clearer.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-q2-a0",
+              "text": "All data is always a want"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q2-a1",
+              "text": "The schoolwork data leans toward a need; the video data leans toward a want"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q2-a2",
+              "text": "All data is always a need"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q2-a3",
+              "text": "Data cannot be judged at all"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-q2-a1"
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Define what counts as an expense.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is an expense?",
+          "explanation": "An expense is money going out, big or small. Money arriving is income, and money set aside is savings.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-q3-a0",
+              "text": "Only big monthly payments"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q3-a1",
+              "text": "Money you plan to save"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q3-a2",
+              "text": "Any money that leaves your pocket"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q3-a3",
+              "text": "Any money that arrives from allowance"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-q3-a2"
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why knowing the needs-wants mix helps.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why is it useful to know your mix of needs and wants?",
+          "explanation": "When money is short, wants are usually the safer place to cut first. The mix does not make wants bad or guarantee anything; it guides choices.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-q4-a0",
+              "text": "It shows what you could trim first when money is tight"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q4-a1",
+              "text": "It proves that wants are always bad"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q4-a2",
+              "text": "It lets you skip tracking altogether"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q4-a3",
+              "text": "It guarantees you will never run short"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-q4-a0"
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute the wants share of an allowance.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Lito's ₱500 weekly allowance covers ₱200 for fare and food needs and ₱150 for load used on schoolwork. He spends the rest on milk tea and game skins. About how much goes to wants?",
+          "explanation": "Needs total ₱200 plus ₱150, which is ₱350, and ₱500 minus ₱350 leaves ₱150 for wants. That is the flexible part he could trim in a tight week.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l04-needs-wants-expenses-q5-a0",
+              "text": "₱200"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q5-a1",
+              "text": "₱350"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q5-a2",
+              "text": "₱50"
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-q5-a3",
+              "text": "₱150"
+            }
+          ],
+          "correctAnswerId": "pf-l04-needs-wants-expenses-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pf-l05-understanding-net-worth",
+      "moduleId": "m1",
+      "title": "Understanding Your Net Worth",
+      "subtitle": "What you have minus what you owe.",
+      "intro": {
+        "body": "Net worth is a simple snapshot: everything you own minus everything you owe. What you own includes cash in your pocket, money saved in a jar or a mobile e-wallet, and items that still have value. What you owe includes borrowed money you still need to return, like a ₱100 loan from a classmate. Suppose you have ₱350 saved and owe ₱100. Your net worth is ₱350 minus ₱100, which is ₱250. The number can be negative, and that is not shameful; it is information. A negative net worth tells you that paying back what you owe deserves attention first. Checking net worth once a month helps you see whether your money picture is slowly improving."
+      },
+      "objectives": [
+        "Compute a simple net worth from what you own and owe.",
+        "Read a negative net worth as information, not failure."
+      ],
+      "questions": [
+        {
+          "id": "pf-l05-understanding-net-worth-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Define net worth.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Net worth is best described as...",
+          "explanation": "Net worth compares what you own, like savings, against what you owe, like unpaid debts. Income and spending are separate numbers.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l05-understanding-net-worth-q1-a0",
+              "text": "The total money you earn each week"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q1-a1",
+              "text": "The amount you spend on needs"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q1-a2",
+              "text": "What you own minus what you owe"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q1-a3",
+              "text": "The sum of your allowance and gifts"
+            }
+          ],
+          "correctAnswerId": "pf-l05-understanding-net-worth-q1-a2"
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute net worth from savings and debt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Jade has ₱400 saved in her e-wallet and owes her cousin ₱150. What is her net worth?",
+          "explanation": "₱400 owned minus ₱150 owed leaves ₱250. Adding the numbers instead of subtracting is the common slip.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l05-understanding-net-worth-q2-a0",
+              "text": "₱250"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q2-a1",
+              "text": "₱550"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q2-a2",
+              "text": "₱400"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q2-a3",
+              "text": "₱150"
+            }
+          ],
+          "correctAnswerId": "pf-l05-understanding-net-worth-q2-a0"
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Classify items on the own-versus-owe sides.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which of these belongs on the what-you-own side of a net worth list?",
+          "explanation": "Money already saved is something you own. Unpaid debts belong on the owe side, and money not yet received or already spent is neither.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l05-understanding-net-worth-q3-a0",
+              "text": "The ₱200 you still owe a friend"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q3-a1",
+              "text": "Money set aside in a piggy bank"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q3-a2",
+              "text": "Next week's allowance, which has not arrived yet"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q3-a3",
+              "text": "The fare you already paid for a ride"
+            }
+          ],
+          "correctAnswerId": "pf-l05-understanding-net-worth-q3-a1"
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Interpret a negative net worth.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate's net worth is negative ₱80. What does that number tell him?",
+          "explanation": "A negative net worth means debts are bigger than assets, here by ₱80. It is useful, recoverable information, not a permanent verdict.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l05-understanding-net-worth-q4-a0",
+              "text": "He has failed and should give up on money"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q4-a1",
+              "text": "His allowance is too small to ever recover"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q4-a2",
+              "text": "The number must be a mistake, since negative is impossible"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q4-a3",
+              "text": "He owes ₱80 more than he owns, so repayment deserves attention"
+            }
+          ],
+          "correctAnswerId": "pf-l05-understanding-net-worth-q4-a3"
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Track how net worth changes between months.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Last month Marco owned ₱300 and owed nothing. This month he owns ₱450 but borrowed ₱200 for a school fee. What happened to his net worth?",
+          "explanation": "Last month: ₱300 minus ₱0 is ₱300. This month: ₱450 minus ₱200 is ₱250, so net worth dropped ₱50 even though savings grew.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l05-understanding-net-worth-q5-a0",
+              "text": "It rose to ₱450 because his savings grew"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q5-a1",
+              "text": "It fell from ₱300 to ₱250, a drop of ₱50"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q5-a2",
+              "text": "It rose to ₱650 because savings and the loan both add"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-q5-a3",
+              "text": "It stayed exactly at ₱300"
+            }
+          ],
+          "correctAnswerId": "pf-l05-understanding-net-worth-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "pf-l06-responsible-financial-habits",
+      "moduleId": "m2",
+      "title": "Developing Responsible Financial Habits",
+      "subtitle": "Small routines beat big willpower.",
+      "intro": {
+        "body": "Responsible money habits are routines you repeat without forcing yourself every time. Common ones include writing down what you spend, keeping some money unspent each week, paying back borrowed amounts promptly, and reviewing your money every weekend. Many people find that tiny routines stick better than dramatic ones. Writing each expense in a notebook at night takes about a minute, but it builds awareness that a once-a-year resolution never does. Automatic routines also survive stressful weeks better than memory does. A good starting set is simple: record spending daily, keep a savings habit no matter how small, and give every borrowed peso a return date. In general, consistency matters more than the size of the amounts."
+      },
+      "objectives": [
+        "List habits that keep money decisions responsible.",
+        "Explain why small consistent routines beat rare big efforts."
+      ],
+      "questions": [
+        {
+          "id": "pf-l06-responsible-financial-habits-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Identify responsible money habits.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is a responsible money habit?",
+          "explanation": "Recording expenses builds awareness of where money goes. Spending before planning and borrowing for fun items usually create trouble later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-q1-a0",
+              "text": "Spending first and planning later"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q1-a1",
+              "text": "Borrowing whenever an item looks fun"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q1-a2",
+              "text": "Ignoring small purchases entirely"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q1-a3",
+              "text": "Writing down expenses each evening"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-q1-a3"
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Plan prompt repayment of a small debt.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Bea borrowed ₱100 from a classmate on Monday and receives her ₱500 allowance on Friday. What is the responsible move?",
+          "explanation": "Giving the debt a clear repayment moment, right after the allowance arrives, honors the agreement and protects the friendship. Borrowing more deepens the hole.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-q2-a0",
+              "text": "Wait until she feels like repaying"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q2-a1",
+              "text": "Borrow ₱100 more to cover the rest of the week"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q2-a2",
+              "text": "Set aside ₱100 from Friday's allowance to repay promptly"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q2-a3",
+              "text": "Forget it, since classmates rarely ask"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-q2-a2"
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why small purchases are worth tracking.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do many people recommend tracking even ₱15 snacks?",
+          "explanation": "A ₱15 snack is tiny once, but daily snacking can reach hundreds of pesos in a month. Tracking reveals these patterns.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-q3-a0",
+              "text": "Small repeat purchases add up to meaningful amounts over time"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q3-a1",
+              "text": "Because small purchases are always a waste"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q3-a2",
+              "text": "Because tracking small items earns rewards"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q3-a3",
+              "text": "Because big purchases never matter"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-q3-a0"
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Tell habits apart from one-time goals.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement describes a habit rather than a one-time goal?",
+          "explanation": "A habit repeats on a schedule by itself. One-time targets with an end date are goals, not habits.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-q4-a0",
+              "text": "Saving ₱600 for a school project"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q4-a1",
+              "text": "Buying a gift before a birthday"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q4-a2",
+              "text": "Reviewing spending every Sunday afternoon"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q4-a3",
+              "text": "Paying a single ₱200 debt"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-q4-a2"
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute what a steady routine saves over weeks.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Enzo saves ₱20 every school day, five days a week, as a fixed routine. After four weeks, how much has the routine set aside, and what does it show?",
+          "explanation": "₱20 a day times 5 school days is ₱100 a week, and four weeks makes ₱400. Steady routines turn small amounts into real totals.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-q5-a0",
+              "text": "₱80, because small amounts stay small"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q5-a1",
+              "text": "₱400, showing that small steady routines add up"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q5-a2",
+              "text": "₱200, counting only half the days"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-q5-a3",
+              "text": "₱500, adding his allowance in as well"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "pf-l07-first-money-plan",
+      "moduleId": "m2",
+      "title": "Creating Your First Money Plan",
+      "subtitle": "Give every peso a job first.",
+      "intro": {
+        "body": "A money plan is a decision, made in advance, about where your money will go. A first plan needs only three steps. First, write the money you expect to receive, like a ₱500 weekly allowance. Second, list your expected expenses and group them: savings, needs like fare and food, and wants like snacks. Third, give each group an amount and check that the totals match your money in. For example, save ₱50, needs ₱350, load ₱50, wants ₱50: together exactly ₱500. If the amounts exceed what comes in, trim a want first, not the savings. Review the plan each weekend and adjust. Early plans are never perfect; adjusting them is part of planning."
+      },
+      "objectives": [
+        "Build a simple weekly money plan that balances.",
+        "Adjust a plan when spending exceeds income."
+      ],
+      "questions": [
+        {
+          "id": "pf-l07-first-money-plan-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Define what a money plan does.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a money plan do?",
+          "explanation": "A plan assigns money to savings, needs and wants before spending starts. Recording what you spent is tracking, which supports the plan afterward.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l07-first-money-plan-q1-a0",
+              "text": "It decides in advance where your money will go"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q1-a1",
+              "text": "It records only what you already spent"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q1-a2",
+              "text": "It predicts how much others will earn"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q1-a3",
+              "text": "It replaces the need to track expenses"
+            }
+          ],
+          "correctAnswerId": "pf-l07-first-money-plan-q1-a0"
+        },
+        {
+          "id": "pf-l07-first-money-plan-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Check that a weekly plan balances.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A weekly plan for a ₱500 allowance assigns ₱50 savings, ₱350 needs, ₱50 load and ₱50 wants. Why does this plan work?",
+          "explanation": "₱50 plus ₱350 plus ₱50 plus ₱50 equals ₱500, so every peso has a job. A plan works when its pieces add up to money in.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l07-first-money-plan-q2-a0",
+              "text": "Because it spends everything on wants"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q2-a1",
+              "text": "Because it saves most of the allowance"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q2-a2",
+              "text": "Because the parts total exactly ₱500, matching the money coming in"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q2-a3",
+              "text": "Because it leaves ₱100 unassigned for luck"
+            }
+          ],
+          "correctAnswerId": "pf-l07-first-money-plan-q2-a2"
+        },
+        {
+          "id": "pf-l07-first-money-plan-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Adjust a plan when needs rise.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Rosa planned ₱50 for wants this week, but a classmate's birthday gift pushed her needs up by ₱40. Her income is still ₱500. What is the soundest adjustment?",
+          "explanation": "When needs rise, wants are usually the safest place to trim, so the plan still balances at ₱500. Cutting savings first defeats the plan's main purpose.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l07-first-money-plan-q3-a0",
+              "text": "Cut the savings amount instead of the wants"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q3-a1",
+              "text": "Leave the plan unchanged and hope for the best"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q3-a2",
+              "text": "Pretend her income is ₱540 for this week"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q3-a3",
+              "text": "Cut ₱40 from wants and keep savings unchanged"
+            }
+          ],
+          "correctAnswerId": "pf-l07-first-money-plan-q3-a3"
+        },
+        {
+          "id": "pf-l07-first-money-plan-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Order the steps of building a plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sequence builds a first money plan?",
+          "explanation": "A plan starts from what comes in, then groups and assigns expenses, and ends by checking totals. Starting anywhere else breaks the balance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l07-first-money-plan-q4-a0",
+              "text": "Assign random amounts, then look for income later"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q4-a1",
+              "text": "List money in, group expected expenses, assign amounts, check the total"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q4-a2",
+              "text": "Buy wants first, then list the needs"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q4-a3",
+              "text": "Copy a stranger's plan without checking income"
+            }
+          ],
+          "correctAnswerId": "pf-l07-first-money-plan-q4-a1"
+        },
+        {
+          "id": "pf-l07-first-money-plan-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute a plan's savings total over weeks.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Dan plans to save ₱100 of his ₱500 weekly allowance every week. After six weeks, how much should the plan have set aside?",
+          "explanation": "₱100 a week times six weeks equals ₱600. Checking this total against the jar or e-wallet shows whether the plan is actually followed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l07-first-money-plan-q5-a0",
+              "text": "₱100"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q5-a1",
+              "text": "₱400"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q5-a2",
+              "text": "₱1,000"
+            },
+            {
+              "id": "pf-l07-first-money-plan-q5-a3",
+              "text": "₱600"
+            }
+          ],
+          "correctAnswerId": "pf-l07-first-money-plan-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pf-l08-emergency-funds",
+      "moduleId": "m2",
+      "title": "Understanding Emergency Funds",
+      "subtitle": "Money set aside for real surprises.",
+      "intro": {
+        "body": "An emergency fund is money you set aside for genuine surprises: sudden medicine, a family crisis that needs support, or an urgent school requirement. It is not for sales, new game releases, or birthdays you already know about; those are planned expenses, not emergencies. Keeping the fund slightly separate, like a dedicated envelope or a separate e-wallet account, makes it harder to spend by accident. Starting small, for example ₱100 or ₱200 from a weekly allowance, works because the habit matters more than the amount at first. A real emergency is usually urgent, important and unexpected all at once. If you spend the fund, the general practice is to rebuild it slowly, week by week, before treating yourself again."
+      },
+      "objectives": [
+        "Define what counts as a real emergency.",
+        "Describe how to start and rebuild a small emergency fund."
+      ],
+      "questions": [
+        {
+          "id": "pf-l08-emergency-funds-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Match situations to the purpose of an emergency fund.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which situation best matches the purpose of an emergency fund?",
+          "explanation": "Emergency funds cover needs that are urgent, important and unexpected. Sales, known birthdays and new releases are planned or optional.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l08-emergency-funds-q1-a0",
+              "text": "Buying shoes at a limited-time sale"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q1-a1",
+              "text": "Buying medicine suddenly needed when a family member gets sick"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q1-a2",
+              "text": "Funding a birthday gift known about for weeks"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q1-a3",
+              "text": "Upgrading a phone because a new model launched"
+            }
+          ],
+          "correctAnswerId": "pf-l08-emergency-funds-q1-a1"
+        },
+        {
+          "id": "pf-l08-emergency-funds-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Decide whether a situation is a real emergency.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Trina has ₱800 in her emergency envelope. Her phone screen cracks, but the phone still works fine. Should she use the fund?",
+          "explanation": "A working phone is not an urgent need, so the fund stays. The middle answers treat any damage as urgent, while the last wrongly says the fund can never be used.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l08-emergency-funds-q2-a0",
+              "text": "No, because the phone still works and a cracked screen is not urgent"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q2-a1",
+              "text": "Yes, because any phone damage is an emergency"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q2-a2",
+              "text": "Yes, because emergency money exists to be spent soon"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q2-a3",
+              "text": "No, because emergency funds should never be touched at all"
+            }
+          ],
+          "correctAnswerId": "pf-l08-emergency-funds-q2-a0"
+        },
+        {
+          "id": "pf-l08-emergency-funds-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why funds are kept separate.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why do many people keep an emergency fund slightly separate from daily money?",
+          "explanation": "A dedicated envelope or separate account creates a small barrier before spending, which protects the fund. Separation itself creates no growth or guarantees.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l08-emergency-funds-q3-a0",
+              "text": "Because separate money is guaranteed to grow"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q3-a1",
+              "text": "Because daily cash is unsafe in every form"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q3-a2",
+              "text": "Separation adds a pause that makes accidental spending harder"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q3-a3",
+              "text": "Because separation doubles the amount"
+            }
+          ],
+          "correctAnswerId": "pf-l08-emergency-funds-q3-a2"
+        },
+        {
+          "id": "pf-l08-emergency-funds-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Choose a sensible way to start a fund.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a sensible way for a student to begin an emergency fund?",
+          "explanation": "Small, regular set-asides build both the fund and the habit. Waiting for a windfall or borrowing defeats the purpose.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l08-emergency-funds-q4-a0",
+              "text": "Set aside a small fixed amount, like ₱100, from each allowance"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q4-a1",
+              "text": "Wait for one large amount of money to arrive"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q4-a2",
+              "text": "Borrow money to fill the fund quickly"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q4-a3",
+              "text": "Save nothing until a real emergency happens"
+            }
+          ],
+          "correctAnswerId": "pf-l08-emergency-funds-q4-a0"
+        },
+        {
+          "id": "pf-l08-emergency-funds-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute weeks needed to rebuild a fund.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Rico's emergency fund reached ₱1,000. He used ₱600 for medicine. If he rebuilds it by adding ₱100 every week, how many weeks until the fund is back to ₱1,000?",
+          "explanation": "The fund is ₱600 short, and ₱600 divided by ₱100 a week is 6 weeks. Steady rebuilding restores the safety net before extra treats.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l08-emergency-funds-q5-a0",
+              "text": "4 weeks"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q5-a1",
+              "text": "10 weeks"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q5-a2",
+              "text": "3 weeks"
+            },
+            {
+              "id": "pf-l08-emergency-funds-q5-a3",
+              "text": "6 weeks"
+            }
+          ],
+          "correctAnswerId": "pf-l08-emergency-funds-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pf-l09-scams-and-risks",
+      "moduleId": "m2",
+      "title": "Recognizing Financial Scams and Risks",
+      "subtitle": "If it sounds too good, slow down.",
+      "intro": {
+        "body": "Scams follow familiar patterns, and learning the patterns protects your money. Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything. Real saving offers no guaranteed quick profit, so such promises are a big warning. Scammers often pretend to be someone trusted, like a friend whose account was copied or a stranger offering easy online work. Simple defenses work: pause before acting, verify through another channel, never share codes or passwords, and ask a trusted adult before sending money to anyone unknown. If money is lost, reporting it early can protect others too."
+      },
+      "objectives": [
+        "Recognize common warning signs of financial scams.",
+        "Apply basic defenses like pausing, verifying and keeping codes private."
+      ],
+      "questions": [
+        {
+          "id": "pf-l09-scams-and-risks-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Spot classic scam warning signs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which offer shows a classic scam warning sign?",
+          "explanation": "Guaranteed fast multiplication of money is a hallmark scam promise. The other choices are plain, honest money practices with no exaggerated returns.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-q1-a0",
+              "text": "Save ₱50 weekly toward a school project"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q1-a1",
+              "text": "Record your expenses in a notebook"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q1-a2",
+              "text": "Send ₱500 now and receive ₱5,000 guaranteed next week"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q1-a3",
+              "text": "Compare prices before buying a gift"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-q1-a2"
+        },
+        {
+          "id": "pf-l09-scams-and-risks-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Respond safely to pressure messages.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A message says your e-wallet account will be blocked in one hour unless you share your one-time code now. What is the safest response?",
+          "explanation": "Urgency and pressure are scammer tools, and legitimate services do not demand codes in a panic. Never share codes; verify independently.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-q2-a0",
+              "text": "Share the code quickly to avoid blocking"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q2-a1",
+              "text": "Send the code plus your password to be safe"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q2-a2",
+              "text": "Reply asking them to call your other number"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q2-a3",
+              "text": "Ignore the message and verify through official help channels"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-q2-a3"
+        },
+        {
+          "id": "pf-l09-scams-and-risks-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Verify identity before sending money.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A classmate's copied account messages you, asking you to send ₱300 for an urgent family need. What should you do first?",
+          "explanation": "Copied accounts are a common trick, so verify identity through another channel first. Sending any amount before confirming risks losing it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-q3-a0",
+              "text": "Send the ₱300 immediately because the need sounds urgent"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q3-a1",
+              "text": "Contact your classmate in person or by a verified number to confirm"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q3-a2",
+              "text": "Post the request publicly to shame the sender"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q3-a3",
+              "text": "Send only half the amount as a compromise"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-q3-a1"
+        },
+        {
+          "id": "pf-l09-scams-and-risks-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Explain why guaranteed quick profits are red flags.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why is a guaranteed quick profit a red flag rather than a rare chance?",
+          "explanation": "Genuine growth takes time and carries uncertainty, so a guaranteed fast profit is the scammer's signature. The promise being unrealistic is the warning itself.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-q4-a0",
+              "text": "Real saving and investing involve time and uncertainty, so guaranteed fast profits are the scam's own signature"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q4-a1",
+              "text": "Because quick money always comes from family wealth"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q4-a2",
+              "text": "Because scams only happen to careless people"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q4-a3",
+              "text": "Because every investment of any kind is a scam"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-q4-a0"
+        },
+        {
+          "id": "pf-l09-scams-and-risks-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Decide how to handle a risky seller.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Liza found an online seller offering a phone far below market price, but payment must be sent fully before delivery and the seller cannot be verified. What is the wise call?",
+          "explanation": "Deeply low prices plus full prepayment with no verification match classic scam patterns. Walking away protects the money; the other options add risk.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-q5-a0",
+              "text": "Pay quickly before the price rises"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q5-a1",
+              "text": "Ask a friend to pay so the risk is shared"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q5-a2",
+              "text": "Walk away, since unverified sellers demanding full prepayment show scam patterns"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-q5-a3",
+              "text": "Borrow money to buy two phones at that price"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "pf-l10-your-finance-plan",
+      "moduleId": "m2",
+      "title": "Your Personal Finance Plan",
+      "subtitle": "Put the whole course into one page.",
+      "intro": {
+        "body": "A personal finance plan gathers this course into one page. It contains money coming in, goals with amounts and dates, a weekly plan for savings, needs and wants, an emergency fund you add to, and a habit of recording expenses. Many people also check net worth monthly to see progress. Sample: Mia receives ₱500 weekly, saves ₱50 toward a ₱600 goal in twelve weeks, plans ₱350 for fare and food needs, keeps ₱50 for wants, and holds ₱200 in her emergency envelope. Math check: ₱50 plus ₱350 plus ₱50 equals ₱450, leaving ₱50 of the ₱500 for her emergency fund. There is no single correct plan; the skill is writing one, following it and adjusting it as life changes."
+      },
+      "objectives": [
+        "Assemble the parts of a complete personal money plan.",
+        "Check that a plan's numbers actually balance."
+      ],
+      "questions": [
+        {
+          "id": "pf-l10-your-finance-plan-q1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Assemble the parts of a complete plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which set of parts makes a personal finance plan complete?",
+          "explanation": "A complete plan covers income, goals, weekly assignments, an emergency fund and tracking. Leaving out needs or savings leaves gaps.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l10-your-finance-plan-q1-a0",
+              "text": "A list of lucky numbers and charms"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q1-a1",
+              "text": "Money in, goals, a weekly plan, an emergency fund and expense tracking"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q1-a2",
+              "text": "Only a savings goal with nothing else"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q1-a3",
+              "text": "A budget for wants with no needs or savings"
+            }
+          ],
+          "correctAnswerId": "pf-l10-your-finance-plan-q1-a1"
+        },
+        {
+          "id": "pf-l10-your-finance-plan-q2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Compute the leftover a plan assigns.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Mia's weekly plan assigns ₱50 savings, ₱350 needs and ₱50 wants from her ₱500 allowance, and she builds her emergency fund with what is left. How much goes to the emergency fund each week?",
+          "explanation": "₱50 plus ₱350 plus ₱50 is ₱450, and ₱500 minus ₱450 leaves ₱50. Assigning the leftover on purpose keeps the plan balanced.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pf-l10-your-finance-plan-q2-a0",
+              "text": "₱150"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q2-a1",
+              "text": "₱100"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q2-a2",
+              "text": "₱0"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q2-a3",
+              "text": "₱50"
+            }
+          ],
+          "correctAnswerId": "pf-l10-your-finance-plan-q2-a3"
+        },
+        {
+          "id": "pf-l10-your-finance-plan-q3",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Choose a healthy mindset for plans.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What mindset fits a first personal finance plan?",
+          "explanation": "Plans are tools, not contracts; reviewing and adjusting keeps them useful. Abandoning or freezing the plan usually breaks it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l10-your-finance-plan-q3-a0",
+              "text": "Abandon it after the first mistake"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q3-a1",
+              "text": "Follow it exactly even when needs change"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q3-a2",
+              "text": "Adjust it when reality changes; imperfect plans improve with review"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q3-a3",
+              "text": "Write it once and never look at it again"
+            }
+          ],
+          "correctAnswerId": "pf-l10-your-finance-plan-q3-a2"
+        },
+        {
+          "id": "pf-l10-your-finance-plan-q4",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Connect weekly savings to a goal deadline.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Mia saves ₱50 weekly toward a ₱600 goal. At this pace, how long until she reaches it?",
+          "explanation": "₱600 divided by ₱50 a week is twelve weeks. Goals and plans connect when the weekly amount matches the deadline.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pf-l10-your-finance-plan-q4-a0",
+              "text": "Twelve weeks"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q4-a1",
+              "text": "Six weeks"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q4-a2",
+              "text": "Ten weeks"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q4-a3",
+              "text": "Twenty weeks"
+            }
+          ],
+          "correctAnswerId": "pf-l10-your-finance-plan-q4-a0"
+        },
+        {
+          "id": "pf-l10-your-finance-plan-q5",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Build a balanced plan from real numbers.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Ben receives ₱600 weekly. He wants ₱900 running shoes in ten weeks, needs ₱400 weekly for fare and food, and wants ₱100 weekly for snacks. Can his plan balance, and how?",
+          "explanation": "₱400 plus ₱100 is ₱500, leaving ₱100; the shoes need ₱900 divided by ten weeks, or ₱90 weekly, which fits with ₱10 spare. Balanced plans come from checking numbers, not extreme cuts.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pf-l10-your-finance-plan-q5-a0",
+              "text": "No, because ₱900 in ten weeks is impossible on ₱600"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q5-a1",
+              "text": "Yes: needs ₱400, wants ₱100, shoes savings ₱90, leaving ₱10 spare"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q5-a2",
+              "text": "Yes, if he skips all food for ten weeks"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-q5-a3",
+              "text": "No, because wants must always be cut to zero"
+            }
+          ],
+          "correctAnswerId": "pf-l10-your-finance-plan-q5-a1"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-personal-finance",
+        "count": 15
+      }
+    ]
+  }
+}

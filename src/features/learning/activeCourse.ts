@@ -1,5 +1,5 @@
 import { ensureDbAsync, getDb } from "@/database/database";
-import { getCourse } from "@/features/learning/courseRegistry";
+import { isBundledCourseId } from "@/features/learning/courseRegistry";
 import { isCustomCourseId } from "@/features/learning/customCourses";
 
 /**
@@ -62,9 +62,9 @@ export async function loadActiveCourseId(scope: string): Promise<string | null> 
     if (!raw || typeof raw !== "string") return null;
     const id = raw.trim();
     if (!id || id.length > 200) return null;
-    // Bundled courses must exist in the registry; custom ids are uuid-shaped.
-    const bundled = getCourse(id);
-    if (!bundled && !isCustomCourseId(id)) return null;
+    // Bundled courses must exist in the registry (metadata check - no
+    // content loading); custom ids are uuid-shaped.
+    if (!isBundledCourseId(id) && !isCustomCourseId(id)) return null;
     return id;
   } catch {
     return null;

@@ -7,7 +7,7 @@ import { LoadCourseButton, type LoadButtonState } from '@/components/courses/Loa
 import { CourseStatusBadge } from '@/components/courses/CourseStatusBadge';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
-import { getModuleLessons } from '@/features/learning/courseRegistry';
+import { getModuleLessons, outlineFor } from '@/features/learning/courseRegistry';
 import type { CatalogCardView } from '@/features/learning/coursesCatalog';
 import type { Course } from '@/types';
 
@@ -15,6 +15,8 @@ export interface CoursePreviewProps {
   view: CatalogCardView;
   /** Playable course data; undefined for coming-soon courses. */
   course: Course | undefined;
+  /** True while the bundled course content is being loaded on demand. */
+  loading?: boolean;
   /** Pastel tint for the icon tile (resolved via accentBg). */
   tint: string;
   difficultyLabel: string;
@@ -41,6 +43,7 @@ function courseTotalXp(course: Course): number {
 export function CoursePreview({
   view,
   course,
+  loading = false,
   tint,
   difficultyLabel,
   active,
@@ -53,6 +56,7 @@ export function CoursePreview({
 
   const units = course?.modules ?? [];
   const plannedUnits = entry.plannedUnits ?? [];
+  const outline = entry.available ? outlineFor(entry.id) : undefined;
 
   const stats = useMemo(() => {
     if (course) {
@@ -62,12 +66,21 @@ export function CoursePreview({
         xp: `${courseTotalXp(course)} XP`,
       };
     }
+    // While content loads, metadata keeps the preview honest (no fake "coming").
+    if (loading && outline) {
+      const lessonCount = outline.lessonCount;
+      return {
+        units: `${outline.modules.length} unit${outline.modules.length === 1 ? '' : 's'}`,
+        lessons: `${lessonCount} lesson${lessonCount === 1 ? '' : 's'}`,
+        xp: null,
+      };
+    }
     return {
       units: `${plannedUnits.length} planned unit${plannedUnits.length === 1 ? '' : 's'}`,
       lessons: 'Lessons coming soon',
       xp: null,
     };
-  }, [course, units.length, plannedUnits.length]);
+  }, [course, units.length, plannedUnits.length, loading, outline]);
 
   const actionState: LoadButtonState = !entry.available
     ? 'coming-soon'
@@ -189,7 +202,9 @@ export function CoursePreview({
           {!course && plannedUnits.length === 0 ? (
             <View style={[styles.emptyUnits, { backgroundColor: C.surface, borderColor: C.outline }]}>
               <Text style={[styles.emptyUnitsText, { color: C.textMuted }]}>
-                The unit plan for this course will appear here once it is ready.
+                {loading
+                  ? 'Loading the course preview...'
+                  : 'The unit plan for this course will appear here once it is ready.'}
               </Text>
             </View>
           ) : null}

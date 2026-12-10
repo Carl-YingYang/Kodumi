@@ -1,0 +1,1852 @@
+{
+  "id": "freelancing-client-management",
+  "title": "Freelancing & Client Management",
+  "language": "freelancing",
+  "description": "Start freelancing step by step: choose a niche, build a portfolio, write proposals, price fairly and keep great clients coming back.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Explain how freelancing works from finding a client to getting paid",
+    "Choose a service and niche that fit your skills",
+    "Build a simple portfolio and a professional profile",
+    "Write clear proposals and price your work fairly",
+    "Communicate well and turn good projects into long-term clients"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Starting as a Freelancer",
+      "description": "Start here. Learn how freelancing really works, pick a service and niche that fit you, build a simple portfolio, polish your profile, and write proposals clients actually answer.",
+      "accent": "blue",
+      "lessons": [
+        "fl-l01-how-freelancing-works",
+        "fl-l02-service-and-niche",
+        "fl-l03-simple-portfolio",
+        "fl-l04-freelancer-profile",
+        "fl-l05-client-proposals"
+      ],
+      "objectives": [
+        "Explain the freelancing cycle from client agreement to payment",
+        "Choose a service and niche that match your skills",
+        "Present yourself with a portfolio, profile, and proposal"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-freelancing",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Managing Client Projects",
+      "description": "Run projects like a professional: price and scope the work, understand client briefs, communicate with confidence, handle revisions fairly, and turn invoices and reliability into repeat clients.",
+      "accent": "lavender",
+      "lessons": [
+        "fl-l06-pricing-and-scope",
+        "fl-l07-client-briefs-requirements",
+        "fl-l08-client-communication",
+        "fl-l09-delivering-and-revisions",
+        "fl-l10-invoices-payments-relationships"
+      ],
+      "objectives": [
+        "Estimate prices and define clear project scope",
+        "Understand briefs and manage client communication",
+        "Deliver, revise, invoice, and build long-term client relationships"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-freelancing",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "fl-l01-how-freelancing-works",
+      "moduleId": "m1",
+      "title": "How Freelancing Works",
+      "subtitle": "You are the business now.",
+      "intro": {
+        "body": "Freelancing means working for yourself, taking on projects for different clients instead of holding one permanent job. You agree on what to deliver and for how much, do the work, send an invoice, and get paid. A college student who designs a bakery logo on weekends for ₱1,500 is freelancing, even without an office or a business card. Because there is no employer above you, simple tasks become your job: finding clients, agreeing on terms, tracking what you are owed, and delivering on time. That freedom and responsibility is the whole deal."
+      },
+      "objectives": [
+        "Describe what freelancing means and how it differs from a regular job",
+        "Trace the basic cycle from client agreement to payment",
+        "Recognize the responsibilities that fall on you as your own boss"
+      ],
+      "questions": [
+        {
+          "id": "fl-l01-how-freelancing-works-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "learningObjective": "Describe what freelancing means and how it differs from a regular job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What best describes a freelancer?",
+          "explanation": "A freelancer works for themselves, doing projects for different clients instead of holding one permanent job. The other options describe employment, recruiting, or school volunteering.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l01-how-freelancing-works-q1-a0",
+              "text": "A self-employed person who does project-based work for different clients"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q1-a1",
+              "text": "An employee with one permanent office job"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q1-a2",
+              "text": "A recruiter who hires full-time staff for companies"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q1-a3",
+              "text": "A student who works unpaid to earn school credit"
+            }
+          ],
+          "correctAnswerId": "fl-l01-how-freelancing-works-q1-a0"
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "learningObjective": "Trace the basic cycle from client agreement to payment.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Marco, a college student, agreed to design a bakery logo for ₱1,500 and has just delivered the finished file. What is the final step of the basic freelancing cycle?",
+          "explanation": "The cycle ends with billing: an invoice states what was delivered, the amount, and how to pay. Doing extra free work before payment only adds unpaid hours.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l01-how-freelancing-works-q2-a0",
+              "text": "Ask the bakery to hire him as a full-time designer"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q2-a1",
+              "text": "Post the logo publicly so anyone can download it"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q2-a2",
+              "text": "Send an invoice so the bakery knows the amount and how to pay"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q2-a3",
+              "text": "Design extra logos immediately so the bakery has more choices"
+            }
+          ],
+          "correctAnswerId": "fl-l01-how-freelancing-works-q2-a2"
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "learningObjective": "Recognize the responsibilities that fall on you as your own boss.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which responsibility belongs to a freelancer but not to a regular employee with one employer?",
+          "explanation": "Employees are usually assigned work and paid through payroll. Freelancers must find their own clients and manage their own invoicing, records, and income.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l01-how-freelancing-works-q3-a0",
+              "text": "Doing the work the client agreed to pay for"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q3-a1",
+              "text": "Communicating politely while a project is running"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q3-a2",
+              "text": "Meeting deadlines that other people depend on"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q3-a3",
+              "text": "Finding the next client and keeping records of their own income"
+            }
+          ],
+          "correctAnswerId": "fl-l01-how-freelancing-works-q3-a3"
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "learningObjective": "Describe what freelancing means and how it differs from a regular job.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Mika believes that going freelance means nobody can tell her what to do anymore. What is wrong with that belief?",
+          "explanation": "Freelancing changes who you answer to, not whether you answer. Clients still set requirements and deadlines, while Mika gains control over her schedule and rates.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l01-how-freelancing-works-q4-a0",
+              "text": "Nothing is wrong, since freelancers have no duties at all"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q4-a1",
+              "text": "Clients still set requirements and deadlines, so she answers to clients even with a flexible schedule"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q4-a2",
+              "text": "Freelancers report to one boss who assigns fixed office hours"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q4-a3",
+              "text": "Only agencies may give directions to freelancers, never clients"
+            }
+          ],
+          "correctAnswerId": "fl-l01-how-freelancing-works-q4-a1"
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "learningObjective": "Trace the basic cycle from client agreement to payment.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A client has just received the finished banner design and asks, 'So what happens next?' Which reply reflects the standard cycle from agreement to payment?",
+          "explanation": "After delivery comes invoicing: state the agreed amount, how to pay, and a due date, then follow up politely if needed. Hoping the client pays on their own or reopening the price after delivery invites delays.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l01-how-freelancing-works-q5-a0",
+              "text": "Send an invoice with the agreed amount and payment instructions, then follow up politely if payment is late"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q5-a1",
+              "text": "Wait quietly, because reminding a client about payment is rude"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q5-a2",
+              "text": "Ask the client to name whatever price they feel the work is worth"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-q5-a3",
+              "text": "Start the next project first and talk about payment much later"
+            }
+          ],
+          "correctAnswerId": "fl-l01-how-freelancing-works-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "fl-l02-service-and-niche",
+      "moduleId": "m1",
+      "title": "Choosing a Service and Niche",
+      "subtitle": "Specific beats generic, every time.",
+      "intro": {
+        "body": "A service is what you do, such as designing social media posts or managing inboxes. A niche is who you do it for, such as online food sellers or real estate agents. Keeping both specific makes everything easier: you learn one type of client's problems, reuse your strongest work, and your offers sound like a perfect fit instead of a generic ad. A stay-at-home parent who is great with email and spreadsheets can offer virtual assistance specifically to online sellers, handling orders and customer chats. Narrow does not mean small; it means recognizable."
+      },
+      "objectives": [
+        "Tell the difference between a service and a niche",
+        "Choose a starting service that matches your real skills",
+        "Explain why a clear niche attracts the right clients"
+      ],
+      "questions": [
+        {
+          "id": "fl-l02-service-and-niche-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "learningObjective": "Tell the difference between a service and a niche.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In freelancing, what is a niche?",
+          "explanation": "A niche is who you serve, such as online food sellers or real estate agents. Rates, tools, and contracts are separate decisions, not the niche itself.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l02-service-and-niche-q1-a0",
+              "text": "The price a freelancer charges per hour"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q1-a1",
+              "text": "The specific type of client or field a freelancer focuses on"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q1-a2",
+              "text": "The software a freelancer uses every day"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q1-a3",
+              "text": "The contract a freelancer signs with an agency"
+            }
+          ],
+          "correctAnswerId": "fl-l02-service-and-niche-q1-a1"
+        },
+        {
+          "id": "fl-l02-service-and-niche-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "learningObjective": "Tell the difference between a service and a niche.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A freelancer describes herself as: 'I do social media design for local food businesses.' Which part is the service and which is the niche?",
+          "explanation": "The service is what she does, social media design. The niche is who she does it for, local food businesses.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l02-service-and-niche-q2-a0",
+              "text": "Service: local food businesses; niche: social media design"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q2-a1",
+              "text": "Both are the service, and there is no niche in the sentence"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q2-a2",
+              "text": "Service: social media design; niche: local food businesses"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q2-a3",
+              "text": "Service: the businesses themselves; niche: the color designs"
+            }
+          ],
+          "correctAnswerId": "fl-l02-service-and-niche-q2-a2"
+        },
+        {
+          "id": "fl-l02-service-and-niche-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "learningObjective": "Choose a starting service that matches your real skills.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Bea is a stay-at-home parent who is organized, fast with email, and comfortable with spreadsheets. Which starting service fits her current skills best?",
+          "explanation": "A starting service should match skills you already have today. Bea's organization, email, and spreadsheet strengths point directly to virtual assistance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l02-service-and-niche-q3-a0",
+              "text": "Virtual assistance, such as managing inboxes and organizing schedules"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q3-a1",
+              "text": "Editing travel videos for vloggers"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q3-a2",
+              "text": "Building 3D models of products"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q3-a3",
+              "text": "Recording voice-overs for advertisements"
+            }
+          ],
+          "correctAnswerId": "fl-l02-service-and-niche-q3-a0"
+        },
+        {
+          "id": "fl-l02-service-and-niche-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "learningObjective": "Explain why a clear niche attracts the right clients.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "KC worries that choosing a niche means rejecting most clients and automatically earning less. What is the flaw in that thinking?",
+          "explanation": "Focusing on one type of client builds relevant samples, language, and insight, which makes your offers feel like a perfect fit. That fit wins clients more easily than a generic offer spread across everyone.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l02-service-and-niche-q4-a0",
+              "text": "The worry is correct, so niches should always be avoided"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q4-a1",
+              "text": "A niche actually means accepting every client who messages you"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q4-a2",
+              "text": "A niche requires changing your service every week to follow demand"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q4-a3",
+              "text": "A niche helps you understand one type of client deeply, which makes your offers and samples feel like a perfect fit"
+            }
+          ],
+          "correctAnswerId": "fl-l02-service-and-niche-q4-a3"
+        },
+        {
+          "id": "fl-l02-service-and-niche-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "learningObjective": "Choose a starting service that matches your real skills.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ella enjoys writing food blog posts and restaurant reviews. Two potential clients appear: an online shoe store needing product descriptions, and a food startup needing blog posts. Which choice best applies niche thinking?",
+          "explanation": "Niche thinking starts where your existing proof is strongest. Ella's food samples make the food startup pitch credible, while the shoe store pitch would start from zero.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l02-service-and-niche-q5-a0",
+              "text": "Take the shoe store, because unfamiliar fields always pay more"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q5-a1",
+              "text": "Start with the food startup, since her food writing experience makes her proposal and samples stronger"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q5-a2",
+              "text": "Accept both and advertise herself as a specialist in everything"
+            },
+            {
+              "id": "fl-l02-service-and-niche-q5-a3",
+              "text": "Wait for a client in a completely different field to appear"
+            }
+          ],
+          "correctAnswerId": "fl-l02-service-and-niche-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "fl-l03-simple-portfolio",
+      "moduleId": "m1",
+      "title": "Building a Simple Portfolio",
+      "subtitle": "Show proof, not promises.",
+      "intro": {
+        "body": "A portfolio is a small, deliberate collection of work samples that proves you can do what you claim. Clients rarely hire words alone; they want to see three to five pieces that look like the work they need. No clients yet? Make practice samples: a student designer can create logo concepts for imaginary brands or redesign the menu of a local eatery as an exercise. For each sample, add one line about the problem and what you did. Strong and relevant beats long and random, every time."
+      },
+      "objectives": [
+        "Explain what a portfolio is and why clients ask for it",
+        "Select samples that match the work you want to win",
+        "Create practice samples when you have no paid clients yet"
+      ],
+      "questions": [
+        {
+          "id": "fl-l03-simple-portfolio-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "learningObjective": "Explain what a portfolio is and why clients ask for it.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main purpose of a portfolio?",
+          "explanation": "A portfolio is proof in files and pictures: a small set of samples showing what you can actually deliver. Clients trust visible work more than claims.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-q1-a0",
+              "text": "To list every job the freelancer has ever applied for"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q1-a1",
+              "text": "To store all working files in one messy folder"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q1-a2",
+              "text": "To show real samples that prove the quality of your work"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q1-a3",
+              "text": "To replace the need to ever talk with a client"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-q1-a2"
+        },
+        {
+          "id": "fl-l03-simple-portfolio-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "learningObjective": "Create practice samples when you have no paid clients yet.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A student designer has no paid clients yet but wants to win logo work. What is a sensible portfolio move?",
+          "explanation": "Practice projects count as samples when labeled honestly. They show real ability today, while an empty portfolio shows nothing at all.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-q2-a0",
+              "text": "Leave the portfolio empty until the first client arrives"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q2-a1",
+              "text": "Submit classmates' artwork under her own name"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q2-a2",
+              "text": "Describe her skills in paragraphs without showing any sample"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q2-a3",
+              "text": "Create practice logos for imaginary brands or redesign a real local menu as a sample"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-q2-a3"
+        },
+        {
+          "id": "fl-l03-simple-portfolio-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "learningObjective": "Explain what a portfolio is and why clients ask for it.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How is a portfolio different from a resume?",
+          "explanation": "The resume summarizes where you have been; the portfolio shows what you can do. Clients hiring for skill usually look at samples first.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-q3-a0",
+              "text": "A portfolio lists experience history, while a resume shows samples"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q3-a1",
+              "text": "A portfolio shows samples of your work, while a resume lists your experience and background"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q3-a2",
+              "text": "They are identical documents that just use different names"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q3-a3",
+              "text": "A portfolio is only for writers, while a resume is only for designers"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-q3-a1"
+        },
+        {
+          "id": "fl-l03-simple-portfolio-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "learningObjective": "Select samples that match the work you want to win.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Liza has twenty samples: school essays, doodles, one coding project, and four logo designs. She wants logo clients. What should she do with her portfolio?",
+          "explanation": "Clients should instantly see the kind of work they are buying. Leading with the four strongest logos matches the portfolio to the goal, and the rest can sit in a clearly named section.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-q4-a0",
+              "text": "Feature her four strongest logo designs prominently and label the rest clearly as other work"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q4-a1",
+              "text": "Mix all twenty together so clients see her variety first"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q4-a2",
+              "text": "Hide the logo designs so clients do not think she is limited"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q4-a3",
+              "text": "Delete everything and rebuild only after a paying client arrives"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-q4-a0"
+        },
+        {
+          "id": "fl-l03-simple-portfolio-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "learningObjective": "Select samples that match the work you want to win.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A client asks, 'Have you done packaging design before?' Nikki has one relevant packaging sample, from a class project. What is the most honest and effective reply?",
+          "explanation": "Honest labeling plus a clear plan beats both bluffing and underselling. The client gets real evidence of skill and a serious answer to their actual question.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-q5-a0",
+              "text": "Claim two years of packaging experience and hope nobody checks"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q5-a1",
+              "text": "Say no and end the conversation without showing anything"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q5-a2",
+              "text": "Show the sample, say it was a class project, and explain how she would approach the client's product"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-q5-a3",
+              "text": "Send her unrelated logo samples and let the client guess what they prove"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "fl-l04-freelancer-profile",
+      "moduleId": "m1",
+      "title": "Creating a Professional Freelancer Profile",
+      "subtitle": "Your profile is your storefront.",
+      "intro": {
+        "body": "Your profile is your storefront: it works while you sleep, so clients can decide in seconds whether you fit their job. The core parts are a clear photo, a specific headline, a short summary naming who you help and how, honestly listed skills, and a link to your portfolio. Specifics win. Compare 'hardworking freelancer' with 'Virtual assistant for online sellers: inbox, orders, and customer chat.' The second tells a client with an overflowing inbox that they found the right person. Generic claims attract nobody; clear ones attract the right ones."
+      },
+      "objectives": [
+        "List the parts of a strong freelancer profile",
+        "Write a specific headline and summary that name who you help",
+        "Spot generic profile mistakes that turn clients away"
+      ],
+      "questions": [
+        {
+          "id": "fl-l04-freelancer-profile-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "learningObjective": "List the parts of a strong freelancer profile.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main job of a freelancer profile?",
+          "explanation": "A profile works like a storefront: clients scan it in seconds to decide if you fit their job. Everything on it should point to who you serve and how.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l04-freelancer-profile-q1-a0",
+              "text": "To hide the freelancer's identity from strangers"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q1-a1",
+              "text": "To tell the freelancer's complete life story"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q1-a2",
+              "text": "To entertain visitors with jokes and memes"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q1-a3",
+              "text": "To quickly show the right clients who you help and what you can do"
+            }
+          ],
+          "correctAnswerId": "fl-l04-freelancer-profile-q1-a3"
+        },
+        {
+          "id": "fl-l04-freelancer-profile-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "learningObjective": "Write a specific headline and summary that name who you help.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Paolo is building his first profile as a virtual assistant. Which headline is the most specific and client-focused?",
+          "explanation": "The specific headline names the service, the client, and the tasks. A client with an overflowing inbox instantly knows Paolo might be their person; generic slogans match nobody.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l04-freelancer-profile-q2-a0",
+              "text": "Virtual assistant for online sellers: inbox, orders, and customer chat"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q2-a1",
+              "text": "Hardworking and trustworthy freelancer available now"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q2-a2",
+              "text": "Jack of all trades and master of many"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q2-a3",
+              "text": "Searching for any kind of online work"
+            }
+          ],
+          "correctAnswerId": "fl-l04-freelancer-profile-q2-a0"
+        },
+        {
+          "id": "fl-l04-freelancer-profile-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "learningObjective": "List the parts of a strong freelancer profile.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How does a profile differ from a proposal?",
+          "explanation": "The profile is your standing storefront that every client sees. A proposal is a one-time message aimed at a single job post.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l04-freelancer-profile-q3-a0",
+              "text": "A profile is private, while a proposal is posted publicly"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q3-a1",
+              "text": "A proposal stays permanent, while a profile changes per job"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q3-a2",
+              "text": "A profile stays public and represents you to all clients, while a proposal answers one specific job post"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q3-a3",
+              "text": "They are the same document, just sent at different times"
+            }
+          ],
+          "correctAnswerId": "fl-l04-freelancer-profile-q3-a2"
+        },
+        {
+          "id": "fl-l04-freelancer-profile-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "learningObjective": "Spot generic profile mistakes that turn clients away.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Rex lists every skill he has ever touched on his profile, from baking to bookkeeping to video editing. Why can this backfire?",
+          "explanation": "Clients hire a clear fit, not a directory. When everything is offered, nothing stands out, and clients who needed exactly Rex's best skill scroll past.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l04-freelancer-profile-q4-a0",
+              "text": "It cannot backfire, because more listed skills always mean more clients"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q4-a1",
+              "text": "A long unfocused list makes it hard for clients to see what he actually does best"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q4-a2",
+              "text": "Clients refuse to read any profile longer than ten words"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q4-a3",
+              "text": "Skill lists are never shown to clients on freelance platforms"
+            }
+          ],
+          "correctAnswerId": "fl-l04-freelancer-profile-q4-a1"
+        },
+        {
+          "id": "fl-l04-freelancer-profile-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "learningObjective": "Write a specific headline and summary that name who you help.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Marites applied to many jobs but got no replies. Her profile summary says only: 'I am a dedicated, passionate freelancer.' What is the best fix?",
+          "explanation": "Adjectives do not tell clients what she does or for whom. Naming the service, the audience, and the result lets the right client recognize themselves in one sentence.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l04-freelancer-profile-q5-a0",
+              "text": "Remove her photo so clients judge only her words"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q5-a1",
+              "text": "Resend the identical summary to more job posts each day"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q5-a2",
+              "text": "Stack more adjectives like amazing and world-class onto the summary"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-q5-a3",
+              "text": "Rewrite the summary to name her service, the clients she helps, and the results she delivers"
+            }
+          ],
+          "correctAnswerId": "fl-l04-freelancer-profile-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "fl-l05-client-proposals",
+      "moduleId": "m1",
+      "title": "Writing Effective Client Proposals",
+      "subtitle": "Answer the client's problem first.",
+      "intro": {
+        "body": "A proposal is the short message that answers one job post. A strong one does four things quickly: proves you read the post by naming the client's problem, shows one or two relevant samples, sketches a simple plan with a clear price, and ends with an easy next step. A writer replying to a blog post job might mention the client's topic, link one similar article, offer ₱800 per article, and ask which angle they prefer. Short and specific beats long and generic, because clients are reading many proposals, not just yours."
+      },
+      "objectives": [
+        "Structure a short proposal around the client's stated problem",
+        "Match your samples and plan to the specific job post",
+        "State a clear price and next step instead of vague promises"
+      ],
+      "questions": [
+        {
+          "id": "fl-l05-client-proposals-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "Structure a short proposal around the client's stated problem.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a client proposal in freelancing?",
+          "explanation": "A proposal is a direct reply to one job post: it proves you understood the problem, shows fit, and states price and next steps. Contracts come later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-q1-a0",
+              "text": "A short message offering your service for one specific job, with proof, a plan, and a price"
+            },
+            {
+              "id": "fl-l05-client-proposals-q1-a1",
+              "text": "A legal contract that both sides sign after payment"
+            },
+            {
+              "id": "fl-l05-client-proposals-q1-a2",
+              "text": "A public advertisement shown to many clients at once"
+            },
+            {
+              "id": "fl-l05-client-proposals-q1-a3",
+              "text": "A complaint letter filed against an unfair job post"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-q1-a0"
+        },
+        {
+          "id": "fl-l05-client-proposals-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "Match your samples and plan to the specific job post.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A job post asks for a menu redesign for a small carinderia, with the current menu attached. Which opening line shows the client that you actually read the post?",
+          "explanation": "Referencing the actual menu proves real attention and starts a plan. Generic praise like 'many skills' could have been sent to any job and convinces no one.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-q2-a0",
+              "text": "Dear Sir or Madam, I have many skills and very low rates"
+            },
+            {
+              "id": "fl-l05-client-proposals-q2-a1",
+              "text": "Your posted menu looks text-heavy, so I would reorganize it into clear sections with prices that stand out"
+            },
+            {
+              "id": "fl-l05-client-proposals-q2-a2",
+              "text": "I have worked in many industries, so I can handle anything you need"
+            },
+            {
+              "id": "fl-l05-client-proposals-q2-a3",
+              "text": "I did not open the attachment, but I am confident I can do the job"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-q2-a1"
+        },
+        {
+          "id": "fl-l05-client-proposals-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "Match your samples and plan to the specific job post.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What can a proposal do that a portfolio alone cannot?",
+          "explanation": "A portfolio stores the proof; a proposal aims it. Explaining how a sample solves this client's problem turns a gallery into an argument for hiring you.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-q3-a0",
+              "text": "Display every work sample the freelancer has ever made"
+            },
+            {
+              "id": "fl-l05-client-proposals-q3-a1",
+              "text": "Show the freelancer's friendly profile photo"
+            },
+            {
+              "id": "fl-l05-client-proposals-q3-a2",
+              "text": "List all the freelance platforms the freelancer has joined"
+            },
+            {
+              "id": "fl-l05-client-proposals-q3-a3",
+              "text": "Connect one specific sample directly to this client's exact problem and plan"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-q3-a3"
+        },
+        {
+          "id": "fl-l05-client-proposals-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "Structure a short proposal around the client's stated problem.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Jonas copies one long, detailed proposal and sends the exact same text to every job post. Why does this usually fail?",
+          "explanation": "Clients skim for the sentence that proves you understood their job. A copied template contains no such sentence, so it gets skipped no matter how long it is.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-q4-a0",
+              "text": "It cannot fail, because longer proposals always look more professional"
+            },
+            {
+              "id": "fl-l05-client-proposals-q4-a1",
+              "text": "Copying wastes his internet data, which clients dislike"
+            },
+            {
+              "id": "fl-l05-client-proposals-q4-a2",
+              "text": "Clients can tell it ignores their specific problem, so it reads like spam"
+            },
+            {
+              "id": "fl-l05-client-proposals-q4-a3",
+              "text": "Clients only read proposals that arrive late at night"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-q4-a2"
+        },
+        {
+          "id": "fl-l05-client-proposals-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "learningObjective": "State a clear price and next step instead of vague promises.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A client posts a job: ten product descriptions for an online shoe store, budget around ₱4,000. The writer's usual rate is ₱800 per article. What is the most professional response?",
+          "explanation": "Stating the rate openly shows the mismatch and invites a workable fix: fewer articles, a smaller scope, or a bigger budget. Quietly accepting guarantees resentment later.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-q5-a0",
+              "text": "Say her rate is ₱800 per article, note that ten articles would be ₱8,000, and ask whether they can adjust the count, scope, or budget"
+            },
+            {
+              "id": "fl-l05-client-proposals-q5-a1",
+              "text": "Accept ₱4,000 quietly and write much thinner descriptions to make the math work"
+            },
+            {
+              "id": "fl-l05-client-proposals-q5-a2",
+              "text": "Insist the budget must triple, without explaining anything"
+            },
+            {
+              "id": "fl-l05-client-proposals-q5-a3",
+              "text": "Promise the lowest price ever now and sort out details after being hired"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "fl-l06-pricing-and-scope",
+      "moduleId": "m2",
+      "title": "Estimating Prices and Project Scope",
+      "subtitle": "Price the scope, nothing more.",
+      "intro": {
+        "body": "Scope is the list of exactly what your price includes: how many pages, articles, or drafts, and what counts as done. Price follows scope. An editor charging ₱800 per article can price a six-article package at ₱4,800 without stress, because the math is visible. Before quoting, estimate the hours the work realistically needs, add a little buffer for back-and-forth, then write the scope down so both sides share the same picture. When the client later asks for items outside that list, those are new work, and new work gets a new price."
+      },
+      "objectives": [
+        "Define project scope with clear, countable deliverables",
+        "Estimate a fair price from the time and effort a project needs",
+        "Recognize when a request falls outside the agreed scope"
+      ],
+      "questions": [
+        {
+          "id": "fl-l06-pricing-and-scope-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Define project scope with clear, countable deliverables.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In a freelance project, what does scope mean?",
+          "explanation": "Scope draws the fence around the deal: how many pages, articles, or drafts, and what counts as finished. Everything outside the fence is a separate conversation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-q1-a0",
+              "text": "The total number of clients the freelancer has served"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q1-a1",
+              "text": "The exact work, deliverables, and limits included in the agreed price"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q1-a2",
+              "text": "The deadline, and nothing else"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q1-a3",
+              "text": "The history of the client's company"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-q1-a1"
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Estimate a fair price from the time and effort a project needs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "An editor charges ₱800 per article. A client needs six articles edited. Which project price is consistent with that rate?",
+          "explanation": "A per-article rate times the article count gives ₱4,800. Fees that appear without agreement, like a surprise rush charge, damage trust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-q2-a0",
+              "text": "₱800 total, since editing is one task"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q2-a1",
+              "text": "₱1,600, because editing goes faster than writing"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q2-a2",
+              "text": "₱6,400, after adding an invented rush fee"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q2-a3",
+              "text": "₱4,800, because six articles at ₱800 each is ₱4,800"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-q2-a3"
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Define project scope with clear, countable deliverables.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement describes scope rather than price or deadline?",
+          "explanation": "Scope says what will be delivered and how much of it. The ₱3,000 is price, Friday is the deadline, and the payment app is just the channel.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-q3-a0",
+              "text": "The project costs ₱3,000 in total"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q3-a1",
+              "text": "The project is due Friday afternoon"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q3-a2",
+              "text": "The project covers one 60-second video with two caption drafts"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q3-a3",
+              "text": "The client will pay through a mobile payment app"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-q3-a2"
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Recognize when a request falls outside the agreed scope.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A freelancer says: 'I quoted ₱2,000 for a five-page website, so if they want extra pages, I will just do them as a gift.' Why is that risky?",
+          "explanation": "Each gift page takes real time. One freebie invites the next, and soon the ₱2,000 project quietly becomes double the work at the same price.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-q4-a0",
+              "text": "Extra pages mean extra work, and unpriced extras pile up into unpaid hours"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q4-a1",
+              "text": "Clients always refuse work that is offered for free"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q4-a2",
+              "text": "Websites cannot be counted in pages at all"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q4-a3",
+              "text": "A quote must never be written down anywhere"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-q4-a0"
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "learningObjective": "Recognize when a request falls outside the agreed scope.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A client asks for three extra pages at the same agreed price. What is the fairest next step?",
+          "explanation": "Scope changes are normal; the fix is a calm, updated quote before the new work starts. Silent freebies or hidden payback both poison the relationship.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l06-pricing-and-scope-q5-a0",
+              "text": "Refuse angrily and stop replying to the client"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q5-a1",
+              "text": "Politely explain that extra pages are new work and offer an updated price before starting"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q5-a2",
+              "text": "Do the pages for free now and complain about it in the final invoice"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-q5-a3",
+              "text": "Raise the price of every future project to make up for it"
+            }
+          ],
+          "correctAnswerId": "fl-l06-pricing-and-scope-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "fl-l07-client-briefs-requirements",
+      "moduleId": "m2",
+      "title": "Understanding Client Briefs and Requirements",
+      "subtitle": "Read the brief before the work.",
+      "intro": {
+        "body": "A brief is the client's written instructions: the goal, the audience, the deliverables, the deadline, and the style they want. Treat it like a map and read it twice before touching the work. The habit that saves the most time is restating the task in your own words. A virtual assistant might reply: 'So I will update 30 product listings and answer chat inquiries each morning, correct?' If that summary is wrong, the client corrects you in one message instead of you redoing thirty listings in a week. Ask questions early; guessing is expensive."
+      },
+      "objectives": [
+        "Identify the key parts of a client brief",
+        "Restate requirements in your own words to confirm understanding",
+        "Ask clarifying questions early instead of guessing"
+      ],
+      "questions": [
+        {
+          "id": "fl-l07-client-briefs-requirements-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "learningObjective": "Identify the key parts of a client brief.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a client brief?",
+          "explanation": "A brief is the client's map of the job: what they want, for whom, in what form, and by when. Everything you plan should trace back to it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l07-client-briefs-requirements-q1-a0",
+              "text": "The invoice the freelancer sends after delivery"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q1-a1",
+              "text": "A public rating page about the client"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q1-a2",
+              "text": "The client's written instructions describing the goal, deliverables, and deadline"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q1-a3",
+              "text": "The final file the freelancer hands over"
+            }
+          ],
+          "correctAnswerId": "fl-l07-client-briefs-requirements-q1-a2"
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "learningObjective": "Ask clarifying questions early instead of guessing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A brief says: 'Clean up our customer chat replies and make them friendlier.' The virtual assistant is unsure what friendlier means for this brand. What is the smartest move?",
+          "explanation": "Showing short examples turns a vague word into a concrete choice, in one message. Guessing risks redoing the whole set later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l07-client-briefs-requirements-q2-a0",
+              "text": "Reply with one or two sample rewrites in different tones and ask which style matches"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q2-a1",
+              "text": "Pick a tone alone and redo everything if the client complains"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q2-a2",
+              "text": "Ignore tone, since the exact wording of replies never matters"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q2-a3",
+              "text": "Ask the client to write every reply themselves instead"
+            }
+          ],
+          "correctAnswerId": "fl-l07-client-briefs-requirements-q2-a0"
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "learningObjective": "Identify the key parts of a client brief.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which part of a brief answers the question: 'What exactly will I hand over?'",
+          "explanation": "Deliverables are the concrete outputs you will hand over. Countable deliverables make both pricing and checking simple.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l07-client-briefs-requirements-q3-a0",
+              "text": "The payment method section"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q3-a1",
+              "text": "The client's favorite color"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q3-a2",
+              "text": "The freelancer's past rate history"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q3-a3",
+              "text": "The deliverables, such as ten caption drafts and one posting schedule"
+            }
+          ],
+          "correctAnswerId": "fl-l07-client-briefs-requirements-q3-a3"
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "learningObjective": "Restate requirements in your own words to confirm understanding.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A new freelancer avoids asking questions because he fears looking inexperienced. What is wrong with that view?",
+          "explanation": "One good question before starting costs a minute; a wrong assumption costs days of redoing. Clients generally trust freelancers who confirm the task.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l07-client-briefs-requirements-q4-a0",
+              "text": "It is correct, because questions always annoy clients"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q4-a1",
+              "text": "Clear questions early prevent expensive rework, and clients usually read them as professionalism"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q4-a2",
+              "text": "Only clients are allowed to ask questions in a project"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q4-a3",
+              "text": "Questions should be saved until after final delivery"
+            }
+          ],
+          "correctAnswerId": "fl-l07-client-briefs-requirements-q4-a1"
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "learningObjective": "Restate requirements in your own words to confirm understanding.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A client's brief mixes two jobs: redesign the shop banner and rewrite twenty product descriptions, but it mentions only one price and one deadline. What is the wise response before starting?",
+          "explanation": "Two jobs in one brief often hide a scope and price mismatch. Restating both tasks and confirming the terms turns confusion into a clear agreement without losing the client.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l07-client-briefs-requirements-q5-a0",
+              "text": "Start with the banner only and surprise the client with the descriptions later"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q5-a1",
+              "text": "Do both tasks immediately and bring up price only after delivering"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q5-a2",
+              "text": "Confirm both tasks in writing, check that the price and deadline truly cover both, and agree before starting"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-q5-a3",
+              "text": "Refuse the whole project because the brief is imperfect"
+            }
+          ],
+          "correctAnswerId": "fl-l07-client-briefs-requirements-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "fl-l08-client-communication",
+      "moduleId": "m2",
+      "title": "Managing Client Communication",
+      "subtitle": "Small updates build big trust.",
+      "intro": {
+        "body": "Clients trust freelancers they hear from. Good communication is not constant chatter; it is short, regular updates in one agreed channel, plus quick, honest answers. Say what is done, what comes next, and when. The moment you spot a delay, send it early with a realistic new date, because a client who hears bad news early can still plan. A designer who messages 'Logo drafts arrive Wednesday, two options to review' sounds reliable; one who disappears for a week does not, even if the work turns out great."
+      },
+      "objectives": [
+        "Send short progress updates that build client trust",
+        "Share delays early with a realistic new plan",
+        "Confirm decisions in writing to keep agreements clear"
+      ],
+      "questions": [
+        {
+          "id": "fl-l08-client-communication-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "learningObjective": "Send short progress updates that build client trust.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does good client communication look like in daily practice?",
+          "explanation": "Clients trust freelancers they hear from. Short updates saying what is done, what is next, and when, beat both silence and noise.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-q1-a0",
+              "text": "Long daily essays about the freelancer's personal life"
+            },
+            {
+              "id": "fl-l08-client-communication-q1-a1",
+              "text": "Complete silence until the final deadline"
+            },
+            {
+              "id": "fl-l08-client-communication-q1-a2",
+              "text": "Answers only after the client becomes upset"
+            },
+            {
+              "id": "fl-l08-client-communication-q1-a3",
+              "text": "Short, regular updates and quick, honest answers in one agreed channel"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-q1-a3"
+        },
+        {
+          "id": "fl-l08-client-communication-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "learningObjective": "Share delays early with a realistic new plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A designer realizes she will be two days late with logo drafts because of a family emergency. What is the professional move?",
+          "explanation": "Early notice lets the client adjust plans, and a new date shows control. Silence turns a small delay into a trust problem.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-q2-a0",
+              "text": "Wait until the deadline passes, then apologize"
+            },
+            {
+              "id": "fl-l08-client-communication-q2-a1",
+              "text": "Message the client now, explain briefly, and give a realistic new delivery date"
+            },
+            {
+              "id": "fl-l08-client-communication-q2-a2",
+              "text": "Say nothing and hope the client forgets the agreed date"
+            },
+            {
+              "id": "fl-l08-client-communication-q2-a3",
+              "text": "Blame the client for causing the delay"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-q2-a1"
+        },
+        {
+          "id": "fl-l08-client-communication-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "learningObjective": "Send short progress updates that build client trust.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which mid-project update is most useful to a client?",
+          "explanation": "A useful update states progress, a concrete next step, and a date. Vague or stale messages force the client to guess.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-q3-a0",
+              "text": "Drafts are half done; the first two options arrive Thursday as promised"
+            },
+            {
+              "id": "fl-l08-client-communication-q3-a1",
+              "text": "Working on it"
+            },
+            {
+              "id": "fl-l08-client-communication-q3-a2",
+              "text": "Everything is fine, sent three weeks after the last message"
+            },
+            {
+              "id": "fl-l08-client-communication-q3-a3",
+              "text": "A long list of unrelated problems from this month"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-q3-a0"
+        },
+        {
+          "id": "fl-l08-client-communication-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "learningObjective": "Confirm decisions in writing to keep agreements clear.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Kim believes sending many long messages every day proves she is working hard. Why can that hurt the project?",
+          "explanation": "Volume is not clarity. When every message is long, the client's decisions and dates get lost in the pile, and mistakes follow.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-q4-a0",
+              "text": "It cannot hurt, because more messages always mean more trust"
+            },
+            {
+              "id": "fl-l08-client-communication-q4-a1",
+              "text": "Clients prefer freelancers who never send any messages"
+            },
+            {
+              "id": "fl-l08-client-communication-q4-a2",
+              "text": "A flood of messages buries the key details, so important points get missed"
+            },
+            {
+              "id": "fl-l08-client-communication-q4-a3",
+              "text": "Long messages are automatically treated as signed contracts"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-q4-a2"
+        },
+        {
+          "id": "fl-l08-client-communication-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "learningObjective": "Confirm decisions in writing to keep agreements clear.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "During a website project, the client changes the color scheme twice in one week, and each change affects finished pages. How should the freelancer handle it?",
+          "explanation": "Changes are the client's right, but each one costs time. Confirming effects in writing keeps the project honest instead of quietly absorbing endless free rework.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-q5-a0",
+              "text": "Redo the pages instantly every time, without comment"
+            },
+            {
+              "id": "fl-l08-client-communication-q5-a1",
+              "text": "Refuse all changes because the first choice must be final"
+            },
+            {
+              "id": "fl-l08-client-communication-q5-a2",
+              "text": "Make every change silently and never mention the effects"
+            },
+            {
+              "id": "fl-l08-client-communication-q5-a3",
+              "text": "Confirm each change in writing, note how it affects timeline or price, and agree before redoing the pages"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "fl-l09-delivering-and-revisions",
+      "moduleId": "m2",
+      "title": "Delivering Work and Handling Revisions",
+      "subtitle": "Revisions are part of the deal.",
+      "intro": {
+        "body": "Delivery is more than attaching a file. Send clearly named files, a short list of what is included, and the agreed next step. Revisions are the fixes that fall inside the scope you both agreed on, usually limited to one or two rounds set in advance; handle them calmly and factually, because clients remember how you handled feedback more than the feedback itself. The line to watch: fixing the tone of a delivered article is a revision, but asking for three new sections is new work, and new work gets priced before it starts."
+      },
+      "objectives": [
+        "Deliver work in an organized, professional way",
+        "Handle in-scope revisions calmly and clearly",
+        "Tell the difference between a revision and a new request"
+      ],
+      "questions": [
+        {
+          "id": "fl-l09-delivering-and-revisions-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "learningObjective": "Tell the difference between a revision and a new request.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In a freelance project, what is a revision?",
+          "explanation": "A revision adjusts the work already agreed on, like changing a color or a tone. A new project is a different thing entirely.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l09-delivering-and-revisions-q1-a0",
+              "text": "A fix or adjustment to delivered work that stays inside the agreed scope"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q1-a1",
+              "text": "A brand new project added after delivery"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q1-a2",
+              "text": "The first payment the client sends"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q1-a3",
+              "text": "A penalty the client pays for giving feedback"
+            }
+          ],
+          "correctAnswerId": "fl-l09-delivering-and-revisions-q1-a0"
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "learningObjective": "Handle in-scope revisions calmly and clearly.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The deal included one free revision round. After the freelancer completed that round, the client asked for a completely new article on a different topic. What is fair?",
+          "explanation": "A new topic is new work, not a revision of the old article. Offering a calm, separate price keeps the deal fair and the client respected.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l09-delivering-and-revisions-q2-a0",
+              "text": "Write it for free, since any request after delivery is a revision"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q2-a1",
+              "text": "Refuse and remind the client that feedback is never allowed"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q2-a2",
+              "text": "Demand double payment before even reading the request"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q2-a3",
+              "text": "Explain politely that a new article is separate work and offer a price for it"
+            }
+          ],
+          "correctAnswerId": "fl-l09-delivering-and-revisions-q2-a3"
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "learningObjective": "Deliver work in an organized, professional way.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which delivery is the most professional?",
+          "explanation": "Professional delivery is easy to check: named files, a list of what is included, and the next step. It makes the client feel the project is in safe hands.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l09-delivering-and-revisions-q3-a0",
+              "text": "One unnamed attachment sent at midnight with no message"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q3-a1",
+              "text": "Clearly named files, a short list of what is included, and a note on the agreed next step"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q3-a2",
+              "text": "Files scattered across five different apps with no guide"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q3-a3",
+              "text": "A voice note apologizing that the files could not be organized"
+            }
+          ],
+          "correctAnswerId": "fl-l09-delivering-and-revisions-q3-a1"
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "learningObjective": "Handle in-scope revisions calmly and clearly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A freelancer takes every revision request as a personal insult and argues with clients. Why does this hurt him?",
+          "explanation": "Revisions are normal parts of the work, not attacks. Calm, factual handling of fixes is exactly what makes clients rehire a freelancer.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l09-delivering-and-revisions-q4-a0",
+              "text": "It cannot hurt, because clients respect visible anger"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q4-a1",
+              "text": "Revisions should never involve any conversation at all"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q4-a2",
+              "text": "Arguing turns small fixes into conflict, and clients remember how fixes were handled"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q4-a3",
+              "text": "Arguing is required before any fix can be made"
+            }
+          ],
+          "correctAnswerId": "fl-l09-delivering-and-revisions-q4-a2"
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "learningObjective": "Tell the difference between a revision and a new request.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "An editor delivers a polished article. The client replies: 'Change the intro's tone, and also add three new sections we just thought of.' What is the best response?",
+          "explanation": "Tone fixes fit the agreed revision round; new sections are new scope. Splitting the two shows the client exactly what is included and what costs extra.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "fl-l09-delivering-and-revisions-q5-a0",
+              "text": "Agree to fix the intro tone within the revision round, and quote the three new sections as added work"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q5-a1",
+              "text": "Do everything at once for free to keep the client quiet"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q5-a2",
+              "text": "Fix the tone, but do the sections only if the client says please"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-q5-a3",
+              "text": "Reject the tone fix, since delivery means nothing can ever change"
+            }
+          ],
+          "correctAnswerId": "fl-l09-delivering-and-revisions-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "fl-l10-invoices-payments-relationships",
+      "moduleId": "m2",
+      "title": "Invoices, Payments, and Long-Term Client Relationships",
+      "subtitle": "Get paid, then get rehired.",
+      "intro": {
+        "body": "An invoice is a simple document that gets you paid: what you delivered, the amount due, the date payment is due, and how to pay. Send it promptly when work is accepted, and follow up politely if it stalls. Then think longer term. A writer who delivered six articles at ₱800 each sends one invoice for ₱4,800, thanks the client, and checks in later with a useful idea for next month. Repeat clients are the easiest income a freelancer has, because trust already exists; reliability, not one lucky project, is what keeps them coming back."
+      },
+      "objectives": [
+        "Write a clear invoice with amount, due date, and payment method",
+        "Follow up on late payments politely and professionally",
+        "Keep good clients through reliability and thoughtful follow-ups"
+      ],
+      "questions": [
+        {
+          "id": "fl-l10-invoices-payments-relationships-q1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Write a clear invoice with amount, due date, and payment method.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What should a simple freelance invoice include?",
+          "explanation": "An invoice answers four questions: what, how much, by when, and how to pay. Clear answers get invoices paid faster.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-q1-a0",
+              "text": "Only the freelancer's nickname"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q1-a1",
+              "text": "What was delivered, the amount due, the due date, and how to pay"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q1-a2",
+              "text": "A full copy of every chat message in the project"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q1-a3",
+              "text": "The client's private budget details"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-q1-a1"
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-q2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Write a clear invoice with amount, due date, and payment method.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A writer finished six articles at ₱800 each, and the client accepted all of them. What is the right next step?",
+          "explanation": "Accepted work should be invoiced promptly and accurately: six articles at ₱800 is ₱4,800. Guessing games and surprise discounts both create confusion.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-q2-a0",
+              "text": "Send an invoice for ₱4,800 with the payment details and due date"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q2-a1",
+              "text": "Wait and hope the client guesses the correct total"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q2-a2",
+              "text": "Invoice ₱4,000 as a surprise discount nobody requested"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q2-a3",
+              "text": "Start the next batch of articles before payment is ever discussed"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-q2-a0"
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-q3",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Follow up on late payments politely and professionally.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A payment is five days past its due date. Which follow-up is most professional?",
+          "explanation": "Most late payments come from busy people, not bad intent. A calm reminder with the exact amount and invoice details usually solves it without drama.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-q3-a0",
+              "text": "An angry post on social media about the client"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q3-a1",
+              "text": "A threat to delete every delivered file"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q3-a2",
+              "text": "Silence for several more months"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q3-a3",
+              "text": "A short, polite message restating the invoice amount and asking if anything is needed to release payment"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-q3-a3"
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-q4",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Keep good clients through reliability and thoughtful follow-ups.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Nina thinks that once she has one client, she can relax and stop being reliable. Why is that a trap?",
+          "explanation": "Long-term clients are the cheapest work to win and the easiest to lose. Steady delivery and follow-through are what keep them.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-q4-a0",
+              "text": "It is fine, because signed clients never leave no matter what"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q4-a1",
+              "text": "Reliability only matters to brand-new clients"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q4-a2",
+              "text": "Repeat clients stay because of consistent reliability, and one slip can end the easiest income she has"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q4-a3",
+              "text": "Clients actually prefer freelancers who become less available over time"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-q4-a2"
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-q5",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "learningObjective": "Keep good clients through reliability and thoughtful follow-ups.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A happy client asks, 'Could you handle my captions every month?' The freelancer wants the ongoing work. What builds the long-term relationship best?",
+          "explanation": "Long-term work runs on clear terms plus steady delivery. A simple agreed scope, schedule, and price turns one happy client into reliable monthly income.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-q5-a0",
+              "text": "Say yes to everything now and decide the details later each month"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q5-a1",
+              "text": "Confirm the monthly scope, agree on a simple schedule and price, then deliver consistently every cycle"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q5-a2",
+              "text": "Ask the client to repost the same job publicly every month"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-q5-a3",
+              "text": "Raise the price every month to test the client's loyalty"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-q5-a1"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-freelancing",
+        "count": 15
+      }
+    ]
+  }
+}

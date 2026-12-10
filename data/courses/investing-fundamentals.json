@@ -1,0 +1,1852 @@
+{
+  "id": "investing-fundamentals",
+  "title": "Investing Fundamentals",
+  "language": "investing",
+  "description": "Understand investing before you try it: risk and return, compounding, diversification, inflation, fees and honest expectations.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Explain what investing is and what it is not",
+    "Compare saving and investing and match them to goals and timeframes",
+    "Describe how risk and return, compounding and diversification shape results",
+    "Account for inflation, time horizons, fees and scams before committing money",
+    "Build a basic investment knowledge plan with honest expectations"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Investments",
+      "description": "Start here: what investing really is, how it differs from saving, why risk and return travel together, how compounding builds over time, and why spreading money protects you.",
+      "accent": "blue",
+      "lessons": [
+        "iv-l01-what-is-investing",
+        "iv-l02-saving-vs-investing",
+        "iv-l03-risk-and-return",
+        "iv-l04-power-of-compounding",
+        "iv-l05-diversification"
+      ],
+      "objectives": [
+        "Explain what investing is and accept that nothing is guaranteed",
+        "Choose between saving and investing by goal and timeframe",
+        "Describe how compounding and diversification shape long-term results"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-investing",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Making Informed Decisions",
+      "description": "Go deeper: match money to time horizons, protect purchasing power from inflation, meet stocks, bonds and funds, dodge fees and scams, and build your own knowledge plan.",
+      "accent": "lavender",
+      "lessons": [
+        "iv-l06-time-horizons",
+        "iv-l07-inflation-purchasing-power",
+        "iv-l08-stocks-bonds-funds",
+        "iv-l09-fees-and-scams",
+        "iv-l10-investment-knowledge-plan"
+      ],
+      "objectives": [
+        "Match money to suitable time horizons",
+        "Explain how inflation and fees quietly shrink results",
+        "Recognize scam red flags and plan before acting"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-investing",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "iv-l01-what-is-investing",
+      "moduleId": "m1",
+      "title": "What Is Investing?",
+      "subtitle": "Putting money to work, with eyes open.",
+      "intro": {
+        "body": "Investing means committing money today so it has a chance to grow later, usually by buying a share of something productive, such as part of a business through stocks or a loan to a government through bonds. The key idea is a trade: you give up access to your money for a while and accept uncertainty in exchange for possible growth. For example, if you put ₱1,000 into a fund that holds many stocks and the fund's value rises, your money grows with it. But the same fund can fall, and nothing is guaranteed. Investing is not a shortcut to quick riches; it is a patient, informed way to put money to work over years."
+      },
+      "objectives": [
+        "Define investing as committing money for possible growth",
+        "Recognize that investing always involves uncertainty",
+        "Distinguish investing from spending and quick-profit schemes"
+      ],
+      "questions": [
+        {
+          "id": "iv-l01-what-is-investing-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Define investing as committing money for possible growth.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does it mean to invest money?",
+          "explanation": "Investing commits money with the goal of growth over time, while accepting uncertainty. Spending consumes value now, and parking cash forever earns nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l01-what-is-investing-q1-a0",
+              "text": "To spend it on whatever you enjoy right now"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q1-a1",
+              "text": "To hide it somewhere safe and never touch it again"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q1-a2",
+              "text": "To commit it so it has a chance to grow over time"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q1-a3",
+              "text": "To lend it to a friend with no agreement"
+            }
+          ],
+          "correctAnswerId": "iv-l01-what-is-investing-q1-a2"
+        },
+        {
+          "id": "iv-l01-what-is-investing-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Recognize that investing always involves uncertainty.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why can no honest investment come with a growth guarantee?",
+          "explanation": "Investment results depend on the future performance of businesses, markets and borrowers, which nobody controls, so values can fall as well as rise. Any sure-profit promise is a red flag, not a feature.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l01-what-is-investing-q2-a0",
+              "text": "Because the value of investments can fall as well as rise"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q2-a1",
+              "text": "Because money locked away cannot grow at all"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q2-a2",
+              "text": "Because every investment loses money eventually"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q2-a3",
+              "text": "Because only banks are allowed to promise growth"
+            }
+          ],
+          "correctAnswerId": "iv-l01-what-is-investing-q2-a0"
+        },
+        {
+          "id": "iv-l01-what-is-investing-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Recognize investing in a realistic situation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Mia buys a small share of a neighborhood fruit-stand business so that if it earns profit, she receives part of it. What is Mia doing?",
+          "explanation": "Buying a share means owning part of a productive venture and sharing in its results, which is exactly what investing means.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l01-what-is-investing-q3-a0",
+              "text": "Gambling on a lottery draw"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q3-a1",
+              "text": "Keeping money in a piggy bank"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q3-a2",
+              "text": "Depositing money in a bank account"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q3-a3",
+              "text": "Investing in a business through a share"
+            }
+          ],
+          "correctAnswerId": "iv-l01-what-is-investing-q3-a3"
+        },
+        {
+          "id": "iv-l01-what-is-investing-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Distinguish investing from spending.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which statement best separates investing from spending?",
+          "explanation": "Spending buys something you consume today; investing accepts uncertainty today in exchange for possible growth tomorrow. Neither is wrong, since they serve different purposes.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l01-what-is-investing-q4-a0",
+              "text": "Spending is always wrong and investing is always right"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q4-a1",
+              "text": "Spending trades money for value now, while investing commits money for possible growth later"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q4-a2",
+              "text": "Investing requires more money than any kind of spending"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q4-a3",
+              "text": "Spending carries no cost, while investing is always free"
+            }
+          ],
+          "correctAnswerId": "iv-l01-what-is-investing-q4-a1"
+        },
+        {
+          "id": "iv-l01-what-is-investing-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Correct the misconception that investing means quick riches.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A cousin says investing is basically a fast way to double your money. What is the most accurate response?",
+          "explanation": "Honest investing is long-term and uncertain, growing gradually over years. Promises of fast doubling describe scams, not investing.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l01-what-is-investing-q5-a0",
+              "text": "Correct, because investments always grow quickly"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q5-a1",
+              "text": "Correct, as long as you use the right app"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q5-a2",
+              "text": "Incorrect, because real investing grows gradually and can also lose value"
+            },
+            {
+              "id": "iv-l01-what-is-investing-q5-a3",
+              "text": "Incorrect, because nothing can ever grow money"
+            }
+          ],
+          "correctAnswerId": "iv-l01-what-is-investing-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "iv-l02-saving-vs-investing",
+      "moduleId": "m1",
+      "title": "Saving vs. Investing",
+      "subtitle": "Safety first, growth second, both matter.",
+      "intro": {
+        "body": "Saving and investing are partners, not rivals. Saving means setting money aside somewhere safe and easy to reach, which makes it right for short-term goals and an emergency fund covering a few months of expenses. Investing means accepting ups and downs in exchange for possible growth, which makes it suitable for money you can leave untouched for years. Imagine Ana keeps her emergency money in savings because she may need it next month, while money meant for retirement far in the future can ride through market swings in investments. Mixing these up causes trouble: money you need soon should not ride market roller coasters, and money for decades ahead may grow too slowly if it only stays in savings."
+      },
+      "objectives": [
+        "Compare saving and investing by purpose and risk",
+        "Match goals and timeframes to saving or investing",
+        "Explain why an emergency fund comes first"
+      ],
+      "questions": [
+        {
+          "id": "iv-l02-saving-vs-investing-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Define saving by its purpose and risk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What best describes saving?",
+          "explanation": "Saving prioritizes safety and access, which fits short-term needs and emergencies. Accepting swings in exchange for growth describes investing instead.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-q1-a0",
+              "text": "Buying shares of a fast-growing company"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q1-a1",
+              "text": "Setting money aside somewhere safe and easy to reach"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q1-a2",
+              "text": "Borrowing money to cover daily expenses"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q1-a3",
+              "text": "Accepting big swings in exchange for possible growth"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-q1-a1"
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Match a short-term goal to the right home for money.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Marco needs money for tuition due next month. Where should that money generally be?",
+          "explanation": "Money needed soon belongs somewhere stable and accessible. A market drop right before the deadline could force a loss.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-q2-a0",
+              "text": "In stocks, so it can grow as fast as possible"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q2-a1",
+              "text": "In a long-term investment he cannot touch for years"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q2-a2",
+              "text": "Lent to a classmate who promises double next week"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q2-a3",
+              "text": "In savings, safe and easy to withdraw"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-q2-a3"
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Pair goals and timeframes with saving or investing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which pairing matches correctly?",
+          "explanation": "An emergency fund exists for surprises, so it belongs in safe, accessible savings. Long-horizon money is the candidate for investing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-q3-a0",
+              "text": "Emergency fund and saving"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q3-a1",
+              "text": "Next month's rent and a risky long-term investment"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q3-a2",
+              "text": "Retirement money decades away and an emergency fund"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q3-a3",
+              "text": "Money needed next week and long-term investing"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-q3-a0"
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Explain why an emergency fund comes first.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why do many people build an emergency fund before investing?",
+          "explanation": "A cash cushion keeps long-term investments untouched when life happens. Selling during a downturn just to pay a bill locks in losses.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-q4-a0",
+              "text": "Because emergencies pay higher returns than markets"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q4-a1",
+              "text": "Because investing is always unsafe for everyone"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q4-a2",
+              "text": "So a sudden expense does not force them to sell investments at a bad time"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q4-a3",
+              "text": "Because banks require an emergency fund by rule"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-q4-a2"
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Apply the saving-first framework to a decision.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Liza has a small emergency fund, no high-interest debt, and extra money she will not need for about ten years. What does this lesson suggest she can now consider?",
+          "explanation": "With short-term needs covered, money with a long horizon can take on investment risk for potential growth. Considering is not committing, since she should still learn the options first.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-q5-a0",
+              "text": "Spending all of it immediately on wants"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q5-a1",
+              "text": "Considering long-term investing for that extra money"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q5-a2",
+              "text": "Hiding the cash under her mattress for safety"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-q5-a3",
+              "text": "Keeping every peso in savings forever, no matter the goal"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "iv-l03-risk-and-return",
+      "moduleId": "m1",
+      "title": "Understanding Risk and Return",
+      "subtitle": "Bigger potential gains carry bigger possible losses.",
+      "intro": {
+        "body": "In investing, risk means the chance that real results differ from what you expect, including losing some or all of your money. Return is what an investment earns or loses over time. The honest rule connecting them is that higher potential returns usually come with a higher chance of loss, while safer options usually grow slowly. For example, a government bond is designed to pay steady, modest interest, while the price of a single company's stock can rise sharply or drop hard in the same year. That is why the phrase high return with no risk should always raise your guard. Return is the reward you accept risk for, never a promise."
+      },
+      "objectives": [
+        "Define risk and return in plain terms",
+        "Link higher potential returns to higher possible losses",
+        "Spot the red flag in risk-free high-return claims"
+      ],
+      "questions": [
+        {
+          "id": "iv-l03-risk-and-return-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Define risk in plain investing terms.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does risk mean in investing?",
+          "explanation": "Risk is uncertainty about outcomes, including losing some or all of your money. Fees and interest are separate ideas entirely.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l03-risk-and-return-q1-a0",
+              "text": "The chance that results differ from what you expect, including loss"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q1-a1",
+              "text": "The fee a broker charges every month"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q1-a2",
+              "text": "The interest a bank pays on savings"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q1-a3",
+              "text": "The time it takes to open an account"
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-q1-a0"
+        },
+        {
+          "id": "iv-l03-risk-and-return-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "State the relationship between potential return and risk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "As a general rule, how are potential return and risk related?",
+          "explanation": "Markets price risk: to accept a chance at bigger gains, you accept a bigger chance of losing. Safer options usually grow slowly.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l03-risk-and-return-q2-a0",
+              "text": "Higher potential return usually comes with lower risk"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q2-a1",
+              "text": "They have no connection at all"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q2-a2",
+              "text": "Higher potential return usually comes with a higher chance of loss"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q2-a3",
+              "text": "Every investment carries exactly the same risk"
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-q2-a2"
+        },
+        {
+          "id": "iv-l03-risk-and-return-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Compare risk across two sample options.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Two sample options: one aims for modest, relatively steady growth; the other aims for big gains but could lose half its value in a bad year. Which statement is accurate?",
+          "explanation": "Bigger potential gains pair with bigger possible losses, which is the trade. Neither option is guaranteed, but their risk levels clearly differ.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l03-risk-and-return-q3-a0",
+              "text": "The first one is guaranteed to win every single year"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q3-a1",
+              "text": "The second one carries more risk of loss"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q3-a2",
+              "text": "The second one is automatically a scam"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q3-a3",
+              "text": "Both carry identical risk and identical reward"
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-q3-a1"
+        },
+        {
+          "id": "iv-l03-risk-and-return-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Spot the red flag in risk-free high-return claims.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "An online stranger offers an investment with huge returns, zero risk and guaranteed profit. What should this signal?",
+          "explanation": "Guaranteed high returns with no risk contradict how markets actually work. Honest investing always carries uncertainty.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l03-risk-and-return-q4-a0",
+              "text": "A rare and generous opportunity"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q4-a1",
+              "text": "A normal condition of the market"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q4-a2",
+              "text": "Proof that the offer is licensed"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q4-a3",
+              "text": "A serious warning sign of a likely scam"
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-q4-a3"
+        },
+        {
+          "id": "iv-l03-risk-and-return-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Weigh risk against return in a realistic decision.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why might someone choose a lower potential return from a safer option for money they truly cannot afford to lose?",
+          "explanation": "Risk tolerance depends on what a loss would do to your life, not only on potential gains. Protecting essentials is a legitimate choice.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l03-risk-and-return-q5-a0",
+              "text": "Because avoiding a devastating loss can matter more than maximizing possible gains"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q5-a1",
+              "text": "Because safer options beat risky ones every single year"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q5-a2",
+              "text": "Because low returns are legally protected from loss"
+            },
+            {
+              "id": "iv-l03-risk-and-return-q5-a3",
+              "text": "Because risk only applies to wealthy people"
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "iv-l04-power-of-compounding",
+      "moduleId": "m1",
+      "title": "The Power of Compounding",
+      "subtitle": "Growth that earns growth, over years.",
+      "intro": {
+        "body": "Compounding happens when gains themselves start earning gains. Here is a sample, not a promise: if ₱1,000 grows 10 percent in one year, it becomes ₱1,100. If it grows another 10 percent the next year, the gain is calculated on ₱1,100, so you gain ₱110 and reach ₱1,210. The extra ₱10 came from growth on growth. Stretch that over decades and the snowball gets powerful, which is why time is compounding's main ingredient: starting earlier, even with small amounts, gives gains more rounds to build on. Real returns are never guaranteed and can be negative in some years, so treat every number here as an illustration of the idea, not a forecast."
+      },
+      "objectives": [
+        "Explain how compounding makes growth build on growth",
+        "Compute a simple two-year compounding sample",
+        "Recognize that time amplifies compounding"
+      ],
+      "questions": [
+        {
+          "id": "iv-l04-power-of-compounding-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Define compounding as growth on growth.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is compounding?",
+          "explanation": "Compounding means each period's growth is calculated on a larger base that includes past gains. Growth builds on growth.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l04-power-of-compounding-q1-a0",
+              "text": "Losing a fixed amount of value each year"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q1-a1",
+              "text": "Earning interest one time and never again"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q1-a2",
+              "text": "Doubling your money overnight"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q1-a3",
+              "text": "When gains themselves start earning further gains"
+            }
+          ],
+          "correctAnswerId": "iv-l04-power-of-compounding-q1-a3"
+        },
+        {
+          "id": "iv-l04-power-of-compounding-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Compute a one-year compounding sample.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Sample, not a promise: ₱1,000 grows 10 percent in one year. What is the new amount?",
+          "explanation": "Ten percent of ₱1,000 is ₱100, so ₱1,000 plus ₱100 equals ₱1,100. This is an illustration of the math, not a promised return.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l04-power-of-compounding-q2-a0",
+              "text": "₱900"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q2-a1",
+              "text": "₱1,100"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q2-a2",
+              "text": "₱1,010"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q2-a3",
+              "text": "₱2,000"
+            }
+          ],
+          "correctAnswerId": "iv-l04-power-of-compounding-q2-a1"
+        },
+        {
+          "id": "iv-l04-power-of-compounding-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Compute a second year of compounding.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Continuing the sample: the ₱1,100 grows another 10 percent the next year. What is the new total?",
+          "explanation": "Ten percent of ₱1,100 is ₱110, so the total becomes ₱1,210. The extra ₱10 beyond simple interest came from growth on growth.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l04-power-of-compounding-q3-a0",
+              "text": "₱1,200"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q3-a1",
+              "text": "₱1,100"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q3-a2",
+              "text": "₱1,210"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q3-a3",
+              "text": "₱1,500"
+            }
+          ],
+          "correctAnswerId": "iv-l04-power-of-compounding-q3-a2"
+        },
+        {
+          "id": "iv-l04-power-of-compounding-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Explain why starting earlier helps compounding.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Two friends invest the same small amount every year at the same sample growth rate. One starts at age 20, the other at 35. Why can the earlier starter end up with noticeably more by retirement?",
+          "explanation": "Compounding rewards time: more years means more rounds of growth on growth. Results still vary and are never guaranteed.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "iv-l04-power-of-compounding-q4-a0",
+              "text": "Their gains have more years to compound on each other"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q4-a1",
+              "text": "Starting early removes all investment risk"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q4-a2",
+              "text": "Later starters always pick worse investments"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q4-a3",
+              "text": "Compounding only works before age 30"
+            }
+          ],
+          "correctAnswerId": "iv-l04-power-of-compounding-q4-a0"
+        },
+        {
+          "id": "iv-l04-power-of-compounding-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Set honest expectations about compounding.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Dana plans to leave her money invested for many years. Which statement about what compounding can do for her is most honest?",
+          "explanation": "Compounding needs time to work and never removes risk, since a bad year can shrink the base. Leaving money invested is what gives it the long runway.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l04-power-of-compounding-q5-a0",
+              "text": "It guarantees positive returns every single year"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q5-a1",
+              "text": "It only works with very large amounts of money"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q5-a2",
+              "text": "It works best when she withdraws her gains early"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-q5-a3",
+              "text": "It can amplify growth over long periods, though some years can still be negative"
+            }
+          ],
+          "correctAnswerId": "iv-l04-power-of-compounding-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "iv-l05-diversification",
+      "moduleId": "m1",
+      "title": "Understanding Diversification",
+      "subtitle": "Never let one basket hold everything.",
+      "intro": {
+        "body": "Diversification means spreading your money across different kinds of investments instead of betting everything on one. If all your savings sit in a single company's stock and that company collapses, you can lose nearly everything. If the same money is spread across stocks from different industries, government bonds and other assets, one bad outcome hurts only a slice of your total. Think of vendors at a night market selling rice, fish, fruit and clothes. A rainy day affects everyone a little, but one spoiled shipment ruins only a single stall. Diversification lowers the danger of one disaster wiping you out; it does not remove risk entirely, and a broad downturn can still pull everything down together."
+      },
+      "objectives": [
+        "Explain how spreading money reduces single-failure risk",
+        "Describe how a fund can hold many investments",
+        "State what diversification does not do"
+      ],
+      "questions": [
+        {
+          "id": "iv-l05-diversification-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "Define diversification as spreading risk.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is diversification?",
+          "explanation": "Diversification spreads money so no single failure can sink everything. It is the opposite of betting all on one outcome.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l05-diversification-q1-a0",
+              "text": "Checking prices every hour of the day"
+            },
+            {
+              "id": "iv-l05-diversification-q1-a1",
+              "text": "Putting all your money into one promising stock"
+            },
+            {
+              "id": "iv-l05-diversification-q1-a2",
+              "text": "Spreading money across different kinds of investments"
+            },
+            {
+              "id": "iv-l05-diversification-q1-a3",
+              "text": "Selling everything at the first small drop"
+            }
+          ],
+          "correctAnswerId": "iv-l05-diversification-q1-a2"
+        },
+        {
+          "id": "iv-l05-diversification-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "Recognize concentration risk in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Ben invests everything he has in one small company, and the company fails. What best describes his situation?",
+          "explanation": "Concentration ties the entire amount to one outcome. Spreading the same money across many holdings would have limited the damage to a slice.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l05-diversification-q2-a0",
+              "text": "His whole investment was exposed to a single failure"
+            },
+            {
+              "id": "iv-l05-diversification-q2-a1",
+              "text": "He was well diversified by definition"
+            },
+            {
+              "id": "iv-l05-diversification-q2-a2",
+              "text": "The government will automatically refund him"
+            },
+            {
+              "id": "iv-l05-diversification-q2-a3",
+              "text": "His other investments can absorb the hit"
+            }
+          ],
+          "correctAnswerId": "iv-l05-diversification-q2-a0"
+        },
+        {
+          "id": "iv-l05-diversification-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "Compare portfolios by diversification.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which portfolio is the most diversified?",
+          "explanation": "True diversification mixes different asset types and industries, so trouble in one area does not sink the whole portfolio.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l05-diversification-q3-a0",
+              "text": "All in one company's stock"
+            },
+            {
+              "id": "iv-l05-diversification-q3-a1",
+              "text": "Half in one company and half in its closest competitor"
+            },
+            {
+              "id": "iv-l05-diversification-q3-a2",
+              "text": "All in three companies from the same industry"
+            },
+            {
+              "id": "iv-l05-diversification-q3-a3",
+              "text": "Spread across stocks in several industries, government bonds and a fund"
+            }
+          ],
+          "correctAnswerId": "iv-l05-diversification-q3-a3"
+        },
+        {
+          "id": "iv-l05-diversification-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "Identify how a single purchase can be diversified.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Kim wants to spread her money widely but only wants to make one purchase. Which option fits, described generically?",
+          "explanation": "A fund pools many holdings into one purchase, which is one common way beginners get broad spread. It still carries the risk of what it holds.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l05-diversification-q4-a0",
+              "text": "Buying many tickets in a national lottery"
+            },
+            {
+              "id": "iv-l05-diversification-q4-a1",
+              "text": "Buying a fund that holds many different investments"
+            },
+            {
+              "id": "iv-l05-diversification-q4-a2",
+              "text": "Lending all her savings to one borrower"
+            },
+            {
+              "id": "iv-l05-diversification-q4-a3",
+              "text": "Opening five accounts at one bank"
+            }
+          ],
+          "correctAnswerId": "iv-l05-diversification-q4-a1"
+        },
+        {
+          "id": "iv-l05-diversification-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "State what diversification does not do.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What does diversification NOT do?",
+          "explanation": "Spreading money limits concentration damage, but a broad downturn can still pull everything down together. No technique removes risk entirely.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l05-diversification-q5-a0",
+              "text": "Eliminate all risk or guarantee profit"
+            },
+            {
+              "id": "iv-l05-diversification-q5-a1",
+              "text": "Reduce the impact of one investment failing"
+            },
+            {
+              "id": "iv-l05-diversification-q5-a2",
+              "text": "Limit how badly a single disaster can hurt"
+            },
+            {
+              "id": "iv-l05-diversification-q5-a3",
+              "text": "Mix different asset types in one portfolio"
+            }
+          ],
+          "correctAnswerId": "iv-l05-diversification-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "iv-l06-time-horizons",
+      "moduleId": "m2",
+      "title": "Understanding Investment Time Horizons",
+      "subtitle": "Match the money's job to its timeline.",
+      "intro": {
+        "body": "A time horizon is how long until you actually need the money you are setting aside. It is one of the most practical ideas in investing, because it decides how much bumpiness your money can afford. Money you expect to spend in a few months, like tuition due next semester, belongs somewhere stable even if growth is small, because there is no time to wait out a bad year. Money aimed at a goal ten or twenty years away, like retirement, can consider investments that swing more, since there are years for downturns to potentially recover. Matching horizon to investment protects you from being forced to sell at the worst possible moment just to pay a bill."
+      },
+      "objectives": [
+        "Define time horizon and its role in choosing investments",
+        "Match short and long horizons to suitable options",
+        "Explain why long horizons tolerate more swings"
+      ],
+      "questions": [
+        {
+          "id": "iv-l06-time-horizons-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Define time horizon.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is an investment time horizon?",
+          "explanation": "A time horizon is simply the distance between today and the day you need the money. It drives how much bumpiness your money can afford.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l06-time-horizons-q1-a0",
+              "text": "The hours a stock market stays open"
+            },
+            {
+              "id": "iv-l06-time-horizons-q1-a1",
+              "text": "How long until you need the money you set aside"
+            },
+            {
+              "id": "iv-l06-time-horizons-q1-a2",
+              "text": "The legal age when people must retire"
+            },
+            {
+              "id": "iv-l06-time-horizons-q1-a3",
+              "text": "The time a broker takes to answer messages"
+            }
+          ],
+          "correctAnswerId": "iv-l06-time-horizons-q1-a1"
+        },
+        {
+          "id": "iv-l06-time-horizons-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Match a short horizon to a suitable option.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Rene needs money for tuition in five months. Which option fits this horizon best?",
+          "explanation": "With five months there is no time to wait out a downturn, so stability and access beat potential growth.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l06-time-horizons-q2-a0",
+              "text": "An investment that can drop 30 percent in a bad year"
+            },
+            {
+              "id": "iv-l06-time-horizons-q2-a1",
+              "text": "A new cryptocurrency everyone is posting about"
+            },
+            {
+              "id": "iv-l06-time-horizons-q2-a2",
+              "text": "A stable, easily accessible option even if growth is small"
+            },
+            {
+              "id": "iv-l06-time-horizons-q2-a3",
+              "text": "A locked investment he cannot touch for five years"
+            }
+          ],
+          "correctAnswerId": "iv-l06-time-horizons-q2-a2"
+        },
+        {
+          "id": "iv-l06-time-horizons-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Explain why long horizons tolerate more swings.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why can money with a long horizon consider investments with bigger swings?",
+          "explanation": "Time is the buffer: decades-long goals can ride out bad years that a six-month goal cannot. Potential recovery is never certainty, though.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l06-time-horizons-q3-a0",
+              "text": "Because market swings disappear after one year"
+            },
+            {
+              "id": "iv-l06-time-horizons-q3-a1",
+              "text": "Because long horizons guarantee profits"
+            },
+            {
+              "id": "iv-l06-time-horizons-q3-a2",
+              "text": "Because patience legally removes all risk"
+            },
+            {
+              "id": "iv-l06-time-horizons-q3-a3",
+              "text": "Because there are years for downturns to potentially recover"
+            }
+          ],
+          "correctAnswerId": "iv-l06-time-horizons-q3-a3"
+        },
+        {
+          "id": "iv-l06-time-horizons-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Identify the danger of mismatched horizons.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What danger comes from putting short-term money into volatile investments?",
+          "explanation": "If the market dips right before the due date, you must sell low to pay the bill. Mismatched horizons turn temporary dips into permanent losses.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l06-time-horizons-q4-a0",
+              "text": "Being forced to sell at a loss when the bill arrives"
+            },
+            {
+              "id": "iv-l06-time-horizons-q4-a1",
+              "text": "Earning dangerously high interest"
+            },
+            {
+              "id": "iv-l06-time-horizons-q4-a2",
+              "text": "Getting better diversification automatically"
+            },
+            {
+              "id": "iv-l06-time-horizons-q4-a3",
+              "text": "Paying lower fees forever"
+            }
+          ],
+          "correctAnswerId": "iv-l06-time-horizons-q4-a0"
+        },
+        {
+          "id": "iv-l06-time-horizons-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Apply horizon thinking to a realistic decision.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Ana is 25, has an emergency fund saved, and is thinking about money meant for retirement decades away. Based on horizons alone, which approach is most consistent with this lesson?",
+          "explanation": "A decades-long horizon may allow tolerance for volatility, which is different from promising returns. Chasing guaranteed quick doubles is a scam signal, not a strategy.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "iv-l06-time-horizons-q5-a0",
+              "text": "Keeping retirement money only in cash forever"
+            },
+            {
+              "id": "iv-l06-time-horizons-q5-a1",
+              "text": "Chasing investments that promise a quick double"
+            },
+            {
+              "id": "iv-l06-time-horizons-q5-a2",
+              "text": "Being able to consider growth-oriented investments while accepting long-term ups and downs"
+            },
+            {
+              "id": "iv-l06-time-horizons-q5-a3",
+              "text": "Making no decision at all until retirement day"
+            }
+          ],
+          "correctAnswerId": "iv-l06-time-horizons-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "iv-l07-inflation-purchasing-power",
+      "moduleId": "m2",
+      "title": "Inflation and Purchasing Power",
+      "subtitle": "Prices creep up; money quietly shrinks.",
+      "intro": {
+        "body": "Inflation is the general rise in prices over time, and it quietly shrinks what your money can buy. Purchasing power means the real amount of goods and services your pesos can purchase. For example, if a snack costs ₱20 today and prices generally creep upward year after year, the same snack will cost more someday, so an untouched pile of cash buys less even though the number of pesos never changed. This is the quiet reason people invest: they try to grow money faster than prices rise. But growth is never guaranteed, and very safe options that pay tiny interest may still lose purchasing power when inflation runs higher."
+      },
+      "objectives": [
+        "Define inflation and purchasing power",
+        "Explain how inflation erodes idle cash",
+        "Connect inflation to why investing aims to beat it"
+      ],
+      "questions": [
+        {
+          "id": "iv-l07-inflation-purchasing-power-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Define inflation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is inflation?",
+          "explanation": "Inflation is the slow creep of prices upward across goods and services. Its quiet partner is shrinking purchasing power.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-q1-a0",
+              "text": "A general rise in prices over time"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q1-a1",
+              "text": "A fee charged when you withdraw savings"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q1-a2",
+              "text": "A special type of government bond"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q1-a3",
+              "text": "A sudden increase in everyone's salary"
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-q1-a0"
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Define purchasing power.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is purchasing power?",
+          "explanation": "Purchasing power measures what money actually buys, not how many pesos sit in the account. Inflation is what erodes it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-q2-a0",
+              "text": "The power to borrow unlimited money"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q2-a1",
+              "text": "The total number of pesos in your account"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q2-a2",
+              "text": "The interest rate a bank promises to pay"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q2-a3",
+              "text": "The real amount of goods and services your money can buy"
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-q2-a3"
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Explain how inflation affects idle cash.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Aria keeps ₱10,000 in cash in a drawer for ten years while prices rise. What happens?",
+          "explanation": "The number of pesos is identical, but higher prices mean each peso covers less. That is purchasing power quietly shrinking.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-q3-a0",
+              "text": "The cash automatically grows to match prices"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q3-a1",
+              "text": "The same pesos likely buy less than before"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q3-a2",
+              "text": "The cash earns interest while it sits idle"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q3-a3",
+              "text": "Nothing changes because the amount never changed"
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-q3-a1"
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Correct the misconception that unchanged cash is unharmed.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why do people say idle cash loses money even when no pesos disappear?",
+          "explanation": "The loss is invisible in the peso count but real in the shopping cart. Value depends on what money buys, not just how much there is.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-q4-a0",
+              "text": "Because physical bills decay in drawers"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q4-a1",
+              "text": "Because banks secretly deduct fees from cash at home"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q4-a2",
+              "text": "Because rising prices mean the same pesos buy less over time"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q4-a3",
+              "text": "Because cash is taxed automatically each year"
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-q4-a2"
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Connect inflation to the goal of investing.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Marco's savings account pays very small interest while prices rise faster. What is the honest implication?",
+          "explanation": "Investing aims to grow money faster than prices rise, though results are never guaranteed. Safety that lags inflation still loses ground slowly.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-q5-a0",
+              "text": "His account is guaranteed to beat inflation every year"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q5-a1",
+              "text": "His money may lose purchasing power, which is why some people invest to try to outpace inflation"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q5-a2",
+              "text": "Inflation stops once you open an investment account"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-q5-a3",
+              "text": "Inflation only affects people who invest"
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "iv-l08-stocks-bonds-funds",
+      "moduleId": "m2",
+      "title": "Introduction to Stocks, Bonds, and Funds",
+      "subtitle": "Own, lend, or own a slice of many.",
+      "intro": {
+        "body": "Three common building blocks cover most beginner investing. A stock is a share of ownership in a company: if the business does well, the share may rise; if it struggles, the share can fall hard, so stocks sit on the riskier, higher-potential end. A bond is a loan you make to a government or company that promises to pay interest; it is generally steadier than stock, yet borrowers can still fail to pay, so it is not risk-free. A fund pools money from many investors and buys a spread of holdings, which gives instant diversification; but a fund inherits the risk of whatever it holds, so a stock fund can still fall. None of these guarantees profit."
+      },
+      "objectives": [
+        "Describe stocks, bonds and funds in plain terms",
+        "Compare their general risk and potential return profiles",
+        "Recognize that funds carry the risk of their holdings"
+      ],
+      "questions": [
+        {
+          "id": "iv-l08-stocks-bonds-funds-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Define a stock as ownership.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does owning a stock mean?",
+          "explanation": "A stock is a piece of ownership in a business. Its value rises and falls with the fortunes of that business.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-q1-a0",
+              "text": "Lending money to a government"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q1-a1",
+              "text": "Owning a physical machine in a factory"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q1-a2",
+              "text": "Receiving guaranteed interest forever"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q1-a3",
+              "text": "Owning a small share of a company"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-q1-a3"
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Compare the risk of stocks and bonds.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which statement compares stocks and bonds most accurately?",
+          "explanation": "Stock ownership carries bigger price swings; bonds pay steadier interest but borrowers can still fail to pay. Neither is guaranteed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-q2-a0",
+              "text": "Stocks generally swing more; bonds are generally steadier but not risk-free"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q2-a1",
+              "text": "Bonds always outperform stocks in every year"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q2-a2",
+              "text": "Stocks are loans, while bonds are ownership"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q2-a3",
+              "text": "Both promise fixed returns with zero risk"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-q2-a0"
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Define a fund as a pool.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a fund?",
+          "explanation": "A fund gathers money from many investors and buys a spread of investments with it. That pooling is what creates instant diversification.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-q3-a0",
+              "text": "A savings account at a bank"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q3-a1",
+              "text": "A loan to one single company"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q3-a2",
+              "text": "A pool of money from many investors spread across holdings"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q3-a3",
+              "text": "A government fee charged on investments"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-q3-a2"
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Correct the misconception that funds are automatically safe.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend says buying any fund is automatically safe. What is the accurate reply?",
+          "explanation": "Diversification spreads risk but does not erase it. A fund full of stocks can still fall when markets fall.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-q4-a0",
+              "text": "Yes, because funds cannot lose value"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q4-a1",
+              "text": "No, because a fund carries the risk of whatever it holds"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q4-a2",
+              "text": "Yes, because every fund holds only government cash"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q4-a3",
+              "text": "No, because funds are illegal for beginners"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-q4-a1"
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Apply generic fund knowledge to a decision.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Kai wants broad exposure to many different companies in one purchase rather than picking each stock himself. Which option fits, described generically?",
+          "explanation": "An index fund bundles many holdings into one purchase, giving broad spread without hand-picking. This is a description of a category, not a recommendation.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-q5-a0",
+              "text": "One single company's stock"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q5-a1",
+              "text": "One bond from one company"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q5-a2",
+              "text": "Cash kept in a drawer"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-q5-a3",
+              "text": "An index fund that holds many companies"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "iv-l09-fees-and-scams",
+      "moduleId": "m2",
+      "title": "Understanding Fees and Investment Scams",
+      "subtitle": "Small fees bite; scams shout loudest.",
+      "intro": {
+        "body": "Two quiet dangers eat investment results: fees and scams. Fees look tiny but compound against you: if a fund earns a sample 6 percent in a year and charges 1 percent in fees, your real gain is closer to 5 percent, and that gap repeats every year for decades. Sales loads, management fees and transaction charges all deserve a check before you commit. Scams are louder: guaranteed huge returns, pressure to decide today, recruiting friends for bonuses, and payments to personal accounts are classic red flags. Honest investing never promises sure profits. Before trusting anyone, verify licenses through your country's official securities regulator, and when an offer sounds too good to be true, treat that as the answer."
+      },
+      "objectives": [
+        "Explain how small annual fees compound against returns",
+        "Identify classic red flags of investment scams",
+        "Describe the habit of verifying before trusting"
+      ],
+      "questions": [
+        {
+          "id": "iv-l09-fees-and-scams-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "Identify a classic scam red flag.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is a classic scam red flag?",
+          "explanation": "Guaranteed fast riches contradict how honest markets work. Ironically, the honest warnings in the other options are signs of legitimacy.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l09-fees-and-scams-q1-a0",
+              "text": "An investment that may lose value in bad years"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q1-a1",
+              "text": "A fund that states its management fee openly"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q1-a2",
+              "text": "A guaranteed doubling of your money in one month"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q1-a3",
+              "text": "A written reminder that returns are not guaranteed"
+            }
+          ],
+          "correctAnswerId": "iv-l09-fees-and-scams-q1-a2"
+        },
+        {
+          "id": "iv-l09-fees-and-scams-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "Compute the effect of a fee on a sample return.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Sample: a fund grows 6 percent in a year but charges 1 percent in fees. Roughly what does the investor keep?",
+          "explanation": "Six percent of growth minus one percent of fees leaves roughly five percent. Small annual gaps like this repeat every year for decades.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l09-fees-and-scams-q2-a0",
+              "text": "7 percent"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q2-a1",
+              "text": "About 5 percent"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q2-a2",
+              "text": "Exactly 6 percent"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q2-a3",
+              "text": "Zero, since fees erase everything"
+            }
+          ],
+          "correctAnswerId": "iv-l09-fees-and-scams-q2-a1"
+        },
+        {
+          "id": "iv-l09-fees-and-scams-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "Explain why small fees compound against you.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Why do small yearly fees matter so much over decades?",
+          "explanation": "A yearly percentage taken out compounds just like growth does, but in reverse. Over 30 years, even a 1 percent drag removes a large share of potential gains.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "iv-l09-fees-and-scams-q3-a0",
+              "text": "They compound too, taking a slice of growth every single year"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q3-a1",
+              "text": "Fees are charged only once in a lifetime"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q3-a2",
+              "text": "Small fees become illegal after ten years"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q3-a3",
+              "text": "Fees only matter to professional traders"
+            }
+          ],
+          "correctAnswerId": "iv-l09-fees-and-scams-q3-a0"
+        },
+        {
+          "id": "iv-l09-fees-and-scams-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "React wisely to a scam-style message.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A stranger texts: send ₱5,000 to my personal account today for a guaranteed 40 percent return this month, and slots are limited. What is the wisest reaction?",
+          "explanation": "Guaranteed high returns, urgency, personal-account payments and recruitment pressure are classic scam markers together. Honest investments never demand instant transfers to individuals.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l09-fees-and-scams-q4-a0",
+              "text": "Send quickly before the slots run out"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q4-a1",
+              "text": "Borrow money so you can send more"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q4-a2",
+              "text": "Recruit friends to unlock bigger bonuses"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q4-a3",
+              "text": "Refuse and treat it as a likely scam"
+            }
+          ],
+          "correctAnswerId": "iv-l09-fees-and-scams-q4-a3"
+        },
+        {
+          "id": "iv-l09-fees-and-scams-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "Describe the verify-first habit.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Nena found an investment offer promoted by influencers with glowing testimonials. What does this lesson recommend before she commits any money?",
+          "explanation": "Polished marketing and testimonials cost scammers nothing, so verify through official channels first. Rushing is exactly what pressure tactics are designed to cause.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l09-fees-and-scams-q5-a0",
+              "text": "Trusting it because the website looks polished"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q5-a1",
+              "text": "Skipping verification so she can catch limited slots"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q5-a2",
+              "text": "Verifying licenses through the official securities regulator and never rushing"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-q5-a3",
+              "text": "Relying only on testimonials from group chats"
+            }
+          ],
+          "correctAnswerId": "iv-l09-fees-and-scams-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "iv-l10-investment-knowledge-plan",
+      "moduleId": "m2",
+      "title": "Building a Basic Investment Knowledge Plan",
+      "subtitle": "Learn first, then act, then keep learning.",
+      "intro": {
+        "body": "This course ends where real investing begins: a plan. First, secure the base: an emergency fund in savings, and clear goals with time horizons attached. Second, keep learning from credible, licensed sources instead of rumor and hype. Third, when money you can leave untouched for years is ready, compare generic options such as funds, bonds or stocks, checking fees and verifying that anyone you deal with is licensed through the official regulator. Fourth, after investing, review occasionally rather than reacting to every daily move, and keep expectations honest: growth is possible, losses are possible, nothing is guaranteed. For decisions about your specific situation, a licensed professional is the right person to ask. Knowledge first, patience always."
+      },
+      "objectives": [
+        "Assemble the core steps of a personal investment knowledge plan",
+        "Set honest expectations for long-term results",
+        "Know when to consult a licensed professional"
+      ],
+      "questions": [
+        {
+          "id": "iv-l10-investment-knowledge-plan-q1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Order the steps of a basic plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "According to this lesson, what comes first in a sensible investing plan?",
+          "explanation": "The base comes first: safety net, goals and horizons. Investing decisions make sense only on top of that foundation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-q1-a0",
+              "text": "Buying whichever stock is trending"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q1-a1",
+              "text": "Building an emergency fund and setting clear goals with time horizons"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q1-a2",
+              "text": "Borrowing money to invest immediately"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q1-a3",
+              "text": "Quitting as soon as the first profit appears"
+            }
+          ],
+          "correctAnswerId": "iv-l10-investment-knowledge-plan-q1-a1"
+        },
+        {
+          "id": "iv-l10-investment-knowledge-plan-q2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Apply the verification habit in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A charming salesman offers Lorna a guaranteed investment plan at her doorstep. What should Lorna check first?",
+          "explanation": "Charm and promises cost nothing to fake, so licensure is the first filter. Anything guaranteed should deepen her suspicion, not her trust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-q2-a0",
+              "text": "His number of social media followers"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q2-a1",
+              "text": "The size of his promised profit"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q2-a2",
+              "text": "Which celebrities endorse him"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q2-a3",
+              "text": "Whether he is licensed through the official securities regulator"
+            }
+          ],
+          "correctAnswerId": "iv-l10-investment-knowledge-plan-q2-a3"
+        },
+        {
+          "id": "iv-l10-investment-knowledge-plan-q3",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Set honest expectations for results.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which expectation about long-term investing is the honest one?",
+          "explanation": "Honest expectations hold both possibilities at once. Reacting to daily moves or extrapolating one good year are the classic traps.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-q3-a0",
+              "text": "Growth is possible, losses are possible, and nothing is guaranteed"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q3-a1",
+              "text": "Patient investors cannot lose money"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q3-a2",
+              "text": "Daily price moves reveal the true long-term result"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q3-a3",
+              "text": "One good year proves future certainty"
+            }
+          ],
+          "correctAnswerId": "iv-l10-investment-knowledge-plan-q3-a0"
+        },
+        {
+          "id": "iv-l10-investment-knowledge-plan-q4",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Choose a healthy review habit.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "After investing, how should you review results?",
+          "explanation": "Occasional reviews match long-term goals, while constant monitoring fuels panic. The extremes of obsession and total neglect both cause mistakes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-q4-a0",
+              "text": "Refresh prices every five minutes"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q4-a1",
+              "text": "Sell immediately after any single drop"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q4-a2",
+              "text": "Review occasionally with a long-term view instead of reacting to daily moves"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q4-a3",
+              "text": "Never look at the account again, ever"
+            }
+          ],
+          "correctAnswerId": "iv-l10-investment-knowledge-plan-q4-a2"
+        },
+        {
+          "id": "iv-l10-investment-knowledge-plan-q5",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Know when to consult a professional.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Paolo is facing a complicated decision involving a large sum and his family's situation. What does the lesson suggest?",
+          "explanation": "A course can build knowledge, but specific situations deserve licensed, personalized guidance. Tips and strangers promising results are the opposite of that.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-q5-a0",
+              "text": "Asking a licensed professional about his specific situation"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q5-a1",
+              "text": "Following whichever tip got the most likes"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q5-a2",
+              "text": "Treating a beginner course as professional advice"
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-q5-a3",
+              "text": "Sending money to a stranger who promises quick results"
+            }
+          ],
+          "correctAnswerId": "iv-l10-investment-knowledge-plan-q5-a0"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-investing",
+        "count": 15
+      }
+    ]
+  }
+}

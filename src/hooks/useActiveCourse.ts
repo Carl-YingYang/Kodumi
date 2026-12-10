@@ -8,7 +8,10 @@ import {
   scopeForUser,
 } from '@/features/learning/activeCourse';
 import { isCustomCourseId } from '@/features/learning/customCourses';
-import { availableCourses, getCourse } from '@/features/learning/courseRegistry';
+import {
+  defaultCatalogCourseId,
+  isBundledCourseId,
+} from '@/features/learning/courseRegistry';
 import { useAppState } from '@/state/AppStateProvider';
 import { useAuth } from '@/state/AuthProvider';
 
@@ -63,17 +66,17 @@ export function useActiveCourse() {
   /** Derives a sensible default course from existing progress (pure). */
   const deriveDefault = useCallback((): string | null => {
     if (!state) return null;
-    if (state.lastCourseId && (getCourse(state.lastCourseId) || isCustomCourseId(state.lastCourseId))) {
+    // Metadata-only checks: no course content loading during resolution.
+    if (state.lastCourseId && (isBundledCourseId(state.lastCourseId) || isCustomCourseId(state.lastCourseId))) {
       return state.lastCourseId;
     }
     const started = Object.values(state.courses)
       .slice()
       .sort((a, b) => (b.lastActivityAt ?? '').localeCompare(a.lastActivityAt ?? ''));
     for (const progress of started) {
-      if (getCourse(progress.courseId) || isCustomCourseId(progress.courseId)) return progress.courseId;
+      if (isBundledCourseId(progress.courseId) || isCustomCourseId(progress.courseId)) return progress.courseId;
     }
-    const first = availableCourses()[0];
-    return first ? first.id : null;
+    return defaultCatalogCourseId();
   }, [state]);
 
   // Resolve (or re-resolve on account switch) the active course.

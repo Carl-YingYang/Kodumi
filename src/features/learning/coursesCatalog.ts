@@ -1,4 +1,8 @@
-import { courseCompletionPercent, getCourse } from "@/features/learning/courseRegistry";
+import {
+  completedLessonCountFromProgress,
+  outlineFor,
+  outlineProgressSummary,
+} from "@/features/learning/courseRegistry";
 import type { CatalogEntry, CourseProgressState } from "@/types";
 
 /**
@@ -56,6 +60,9 @@ export const CATEGORY_META: CategoryMeta[] = [
   { id: "cat-programming-languages", label: "Programming Languages", icon: "code-slash", accent: "blue" },
   { id: "cat-databases", label: "Databases", icon: "server", accent: "coral" },
   { id: "cat-ai", label: "AI", icon: "sparkles", accent: "lavender" },
+  { id: "cat-business-&-entrepreneurship", label: "Business & Entrepreneurship", icon: "briefcase", accent: "coral" },
+  { id: "cat-financial-literacy-&-money-skills", label: "Financial Literacy & Money Skills", icon: "wallet", accent: "yellow" },
+  { id: "cat-creative-media-&-communication", label: "Creative Media & Communication", icon: "color-palette", accent: "lavender" },
 ];
 
 const FALLBACK_META: CategoryMeta = {
@@ -77,16 +84,42 @@ export function metaForCategory(label: string): CategoryMeta {
 
 /** Compact course name for the "Current: X" pill (derived from data). */
 export function shortCourseName(entry: CatalogEntry): string {
-  const byLanguage: Record<string, string> = {
-    python: "Python",
-    csharp: "C#",
-    javascript: "JS",
-    sql: "SQL",
-  };
-  if (byLanguage[entry.language]) return byLanguage[entry.language];
-  const first = entry.title.split(" ")[0] ?? entry.title;
-  return first.slice(0, 12);
+  return subjectLabel(entry.language) ?? entry.title.split(" ")[0]?.slice(0, 12) ?? entry.title;
 }
+
+/**
+ * Human subject label for a course's `language`/subject value. Programming
+ * courses keep their language short names; non-programming courses get an
+ * honest subject label instead of a misleading programming-language tag.
+ */
+export function subjectLabel(language: string | undefined): string | null {
+  if (!language) return null;
+  return SUBJECT_LABELS[language] ?? null;
+}
+
+/** Subject slugs used by bundled courses -> display labels. */
+export const SUBJECT_LABELS: Record<string, string> = {
+  python: "Python",
+  csharp: "C#",
+  javascript: "JS",
+  sql: "SQL",
+  ai: "AI",
+  entrepreneurship: "Entrepreneurship",
+  marketing: "Marketing",
+  "project-management": "Project Management",
+  "customer-service": "Customer Service",
+  freelancing: "Freelancing",
+  "personal-finance": "Personal Finance",
+  budgeting: "Budgeting",
+  banking: "Banking",
+  "credit-debt": "Credit & Debt",
+  investing: "Investing",
+  "graphic-design": "Graphic Design",
+  photography: "Photography",
+  "video-editing": "Video Editing",
+  "digital-writing": "Digital Writing",
+  "public-speaking": "Public Speaking",
+};
 
 /** Derives the card status strictly from real data (planned -> statusNote). */
 function deriveStatus(
@@ -118,22 +151,22 @@ export function buildCatalogViews(
   const views: CatalogCardView[] = [];
   for (let index = 0; index < catalog.length; index += 1) {
     const entry = catalog[index];
-    const course = getCourse(entry.id);
     const progress = progressByCourse?.[entry.id];
 
+    // Lightweight totals from catalog metadata + outlines: the catalog
+    // renders WITHOUT instantiating any full course content.
+    const outline = entry.available ? outlineFor(entry.id) : undefined;
     let doneLessons: number | null = null;
-    let totalLessons: number | null = null;
+    let totalLessons: number | null = outline?.lessonCount ?? entry.lessonCount ?? null;
     let percent: number | null = null;
-    if (course) {
-      totalLessons = course.lessons.length;
+    if (outline) {
       if (progress) {
         // Defensive: corrupt progress rows degrade to "not started" instead
         // of crashing the catalog.
         try {
-          percent = courseCompletionPercent(course, progress);
-          doneLessons = Array.isArray(progress.completedLessonIds)
-            ? progress.completedLessonIds.length
-            : 0;
+          const summary = outlineProgressSummary(outline, progress);
+          percent = summary.percent;
+          doneLessons = completedLessonCountFromProgress(progress);
         } catch {
           percent = null;
           doneLessons = null;

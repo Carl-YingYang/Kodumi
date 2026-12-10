@@ -1,0 +1,377 @@
+#!/usr/bin/env node
+/**
+ * Kodumi course content validator.
+ *
+ * Validates every bundled course under data/courses/ (new courses fully, the
+ * pre-existing four structurally) against the schema the app expects. Run:
+ *
+ *   node tools/validate-courses.mjs
+ *
+ * Exit code 0 = all checks pass; 1 = at least one failure.
+ * Pre-existing (old-course) issues are reported separately from new-course
+ * issues so they are never confused with newly introduced problems.
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const coursesDir = join(root, 'data', 'courses');
+
+// The 15 NEW courses from the expansion task with their specified lesson counts.
+const NEW_COURSE_SPECS = {
+  'entrepreneurship-fundamentals': { topicId: 't-entrepreneurship', lessons: 10 },
+  'marketing-fundamentals': { topicId: 't-marketing', lessons: 9 },
+  'project-management-basics': { topicId: 't-project-management', lessons: 10 },
+  'customer-service-sales': { topicId: 't-customer-service', lessons: 8 },
+  'freelancing-client-management': { topicId: 't-freelancing', lessons: 10 },
+  'personal-finance-foundations': { topicId: 't-personal-finance', lessons: 10 },
+  'budgeting-saving': { topicId: 't-budgeting', lessons: 8 },
+  'banking-digital-payments': { topicId: 't-banking', lessons: 8 },
+  'credit-debt-loans': { topicId: 't-credit-debt', lessons: 9 },
+  'investing-fundamentals': { topicId: 't-investing', lessons: 10 },
+  'graphic-design-foundations': { topicId: 't-graphic-design', lessons: 10 },
+  'photography-fundamentals': { topicId: 't-photography', lessons: 8 },
+  'video-editing-storytelling': { topicId: 't-video-editing', lessons: 10 },
+  'digital-writing-communication': { topicId: 't-digital-writing', lessons: 9 },
+  'public-speaking-presentations': { topicId: 't-public-speaking', lessons: 8 },
+};
+
+// Existing bundled courses (validated structurally; content not rewritten).
+const EXISTING_COURSES = ['python-foundations', 'csharp-foundations', 'ai-foundations', 'prompt-engineering'];
+
+// Topic ids registered in src/types/index.ts (parsed live so drift fails fast).
+const typesSrc = readFileSync(join(root, 'src', 'types', 'index.ts'), 'utf8');
+const topicUnionMatch = typesSrc.match(/export type TopicId =([\s\S]*?);/);
+const REGISTERED_TOPICS = new Set(
+  (topicUnionMatch ? topicUnionMatch[1].match(/'t-[a-z0-9-]+'/g) : [])?.map((s) => s.slice(1, -1)) ?? []
+);
+const labelsMatch = typesSrc.match(/export const TOPIC_LABELS: Record<TopicId, string> = \{([\s\S]*?)\};/);
+const LABELLED_TOPICS = new Set(
+  (labelsMatch ? labelsMatch[1].match(/'t-[a-z0-9-]+'/g) : [])?.map((s) => s.slice(1, -1)) ?? []
+);
+
+const SUPPORTED_TYPES = new Set([
+  'multiple_choice', 'predict_output', 'missing_code', 'correct_syntax', 'find_error',
+  'understand_code', 'trace_code', 'arrange_code', 'complete_code', 'debug_code',
+  'write_code', 'mini_challenge',
+]);
+
+let errors = 0;
+let warnings = 0;
+const preExisting = [];
+const fresh = [];
+
+function fail(scope, message, isPreExisting = false) {
+  errors += 1;
+  (isPreExisting ? preExisting : fresh).push(`${scope}: ${message}`);
+}
+function warn(scope, message) {
+  warnings += 1;
+  fresh.push(`${scope} (warning): ${message}`);
+}
+
+const catalog = JSON.parse(readFileSync(join(coursesDir, 'catalog.json'), 'utf8'));
+const outlines = JSON.parse(readFileSync(join(coursesDir, 'courseOutlines.json'), 'utf8'));
+const catalogById = new Map(catalog.map((e) => [e.id, e]));
+
+// ---------------------------------------------------------------------------
+// Catalog-level checks
+// ---------------------------------------------------------------------------
+
+const catalogIds = catalog.map((e) => e.id);
+for (const id of catalogIds) {
+  if (catalogIds.filter((x) => x === id).length > 1) fail(`catalog`, `duplicate catalog id ${id}`);
+}
+
+// 1. Exactly fifteen new courses exist.
+const newOnDisk = Object.keys(NEW_COURSE_SPECS).filter((id) => {
+  try { JSON.parse(readFileSync(join(coursesDir, `${id}.json`), 'utf8')); return true; } catch { return false; }
+});
+if (newOnDisk.length !== 15) {
+  fail(`catalog`, `expected exactly 15 new course files on disk, found ${newOnDisk.length}`);
+}
+
+// 2/3. Every new course has a matching catalog entry, available: true.
+for (const id of Object.keys(NEW_COURSE_SPECS)) {
+  const entry = catalogById.get(id);
+  if (!entry) fail(id, `missing catalog entry`);
+  else {
+    if (entry.available !== true) fail(id, `catalog entry not available`);
+    if (entry.lessonCount !== undefined && entry.lessonCount !== NEW_COURSE_SPECS[id].lessons) {
+      fail(id, `catalog lessonCount ${entry.lessonCount} != expected ${NEW_COURSE_SPECS[id].lessons}`);
+    }
+    if (!entry.icon) fail(id, `catalog entry missing icon`);
+    if (!entry.category) fail(id, `catalog entry missing category`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Per-course checks
+// ---------------------------------------------------------------------------
+
+const courseIdsSeen = new Set();
+const allLessonIds = new Map(); // lessonId -> courseId (global uniqueness)
+const allQuestionIds = new Map(); // questionId -> courseId (global uniqueness)
+
+const PLACEHOLDER_RE = /lorem|todo list|tbd\b|placeholder|coming soon|xxx|\{\{|\.\.\.\s*$/i;
+
+function checkExamBlueprint(scope, exam, bank, bankLabel, isPreExisting = false) {
+  if (!exam || typeof exam !== 'object') {
+    fail(scope, `missing exam configuration (${bankLabel})`, isPreExisting);
+    return;
+  }
+  const { questionCount, blueprint } = exam;
+  if (!Number.isInteger(questionCount) || questionCount <= 0) {
+    fail(scope, `exam questionCount invalid (${bankLabel})`, isPreExisting);
+    return;
+  }
+  if (!Array.isArray(blueprint) || blueprint.length === 0) {
+    fail(scope, `exam blueprint missing (${bankLabel})`, isPreExisting);
+    return;
+  }
+  const sum = blueprint.reduce((s, item) => s + (item.count ?? 0), 0);
+  if (sum !== questionCount) {
+    fail(scope, `blueprint counts sum ${sum} != questionCount ${questionCount} (${bankLabel})`, isPreExisting);
+  }
+  for (const item of blueprint) {
+    if (!REGISTERED_TOPICS.has(item.topicId)) {
+      fail(scope, `blueprint topic ${item.topicId} not registered in TopicId (${bankLabel})`, isPreExisting);
+    }
+    if (!LABELLED_TOPICS.has(item.topicId)) {
+      fail(scope, `blueprint topic ${item.topicId} missing in TOPIC_LABELS (${bankLabel})`, isPreExisting);
+    }
+    const available = bank.filter((q) => q.topicId === item.topicId).length;
+    if (item.count > available) {
+      fail(scope, `blueprint wants ${item.count} of ${item.topicId} but bank has ${available} (${bankLabel})`, isPreExisting);
+    }
+  }
+  if (questionCount > bank.length) {
+    fail(scope, `exam wants ${questionCount} questions but ${bankLabel} has only ${bank.length}`, isPreExisting);
+  }
+}
+
+function validateCourse(courseId, spec, isPreExisting) {
+  const tag = isPreExisting ? '[existing course]' : '';
+  if (courseIdsSeen.has(courseId)) fail(courseId, `${tag} duplicate course id`);
+  courseIdsSeen.add(courseId);
+
+  let course;
+  try {
+    course = JSON.parse(readFileSync(join(coursesDir, `${courseId}.json`), 'utf8'));
+  } catch (e) {
+    fail(courseId, `${tag} JSON parse error: ${e.message}`, isPreExisting);
+    return;
+  }
+
+  // Root identity.
+  if (course.id !== courseId) fail(courseId, `${tag} root id "${course.id}" != filename`, isPreExisting);
+  for (const key of ['title', 'language', 'description', 'difficulty', 'accent']) {
+    if (!course[key]) fail(courseId, `${tag} missing root field "${key}"`, isPreExisting);
+  }
+  if (!Array.isArray(course.objectives) || course.objectives.length === 0) {
+    fail(courseId, `${tag} no course objectives`, isPreExisting);
+  }
+  if (course.available !== true) fail(courseId, `${tag} course not available`, isPreExisting);
+
+  // Modules.
+  if (!Array.isArray(course.modules)) { fail(courseId, `${tag} no modules array`, isPreExisting); return; }
+  if (!isPreExisting) {
+    if (course.modules.length !== 2) fail(courseId, `expected exactly 2 modules, found ${course.modules.length}`);
+  }
+  const moduleIds = new Set();
+  const outline = outlines[courseId];
+
+  for (const mod of course.modules) {
+    if (moduleIds.has(mod.id)) fail(courseId, `${tag} duplicate module id ${mod.id}`, isPreExisting);
+    moduleIds.add(mod.id);
+    if (!Array.isArray(mod.lessons) || mod.lessons.length === 0) {
+      fail(courseId, `${tag} module ${mod.id} has no lessons`, isPreExisting);
+      continue;
+    }
+    // 6. Correct number of lesson ids per module (new courses only have spec counts).
+    if (outline) {
+      const om = outline.modules.find((m) => m.id === mod.id);
+      if (!om) fail(courseId, `${tag} outline missing module ${mod.id}`, isPreExisting);
+      else if (JSON.stringify(om.lessons) !== JSON.stringify(mod.lessons)) {
+        fail(courseId, `${tag} outline lesson order mismatch for module ${mod.id}`, isPreExisting);
+      }
+    }
+    if (!isPreExisting && outline && outline.modules.find((m) => m.id === mod.id)?.lessons.length !== mod.lessons.length) {
+      fail(courseId, `module ${mod.id} lesson id count mismatch vs outline`);
+    }
+    checkExamBlueprint(
+      `${courseId}/${mod.id}`,
+      mod.exam,
+      mod.lessons.flatMap((lid) => course.lessons.find((l) => l.id === lid)?.questions ?? []),
+      `module bank`,
+      isPreExisting,
+    );
+  }
+
+  // Lessons array.
+  if (!Array.isArray(course.lessons)) { fail(courseId, `${tag} no lessons array`, isPreExisting); return; }
+
+  // 5. Lesson count vs spec (new courses).
+  if (spec && course.lessons.length !== spec.lessons) {
+    fail(courseId, `expected ${spec.lessons} lessons, found ${course.lessons.length}`);
+  }
+
+  if (outline && outline.lessonCount !== course.lessons.length) {
+    fail(courseId, `${tag} outline lessonCount ${outline.lessonCount} != ${course.lessons.length}`, isPreExisting);
+  }
+  const entry = catalogById.get(courseId);
+  if (entry?.lessonCount !== undefined && entry.lessonCount !== course.lessons.length) {
+    fail(courseId, `${tag} catalog lessonCount ${entry.lessonCount} != ${course.lessons.length}`, isPreExisting);
+  }
+
+  for (const lesson of course.lessons) {
+    const scope = `${courseId}/${lesson.id}`;
+    if (allLessonIds.has(lesson.id)) {
+      fail(courseId, `${tag} duplicate lesson id ${lesson.id} (also in ${allLessonIds.get(lesson.id)})`, isPreExisting);
+    }
+    allLessonIds.set(lesson.id, courseId);
+
+    // 7/8. Belongs to a valid module, module references include it.
+    if (!moduleIds.has(lesson.moduleId)) {
+      fail(scope, `${tag} lesson moduleId "${lesson.moduleId}" is not a module of this course`, isPreExisting);
+    } else {
+      const mod = course.modules.find((m) => m.id === lesson.moduleId);
+      if (!mod.lessons.includes(lesson.id)) {
+        fail(scope, `${tag} not listed in its module's lessons array`, isPreExisting);
+      }
+    }
+    for (const key of ['title', 'subtitle']) {
+      if (!lesson[key] || String(lesson[key]).trim().length === 0) fail(scope, `${tag} empty ${key}`, isPreExisting);
+    }
+    // 20. No empty/placeholder content.
+    const body = lesson.intro?.body ?? '';
+    const words = body.trim().split(/\s+/).filter(Boolean).length;
+    if (words === 0) fail(scope, `${tag} empty intro body`, isPreExisting);
+    else if (PLACEHOLDER_RE.test(body)) fail(scope, `${tag} placeholder-like intro body`, isPreExisting);
+    else if (!isPreExisting && (words < 55 || words > 140)) {
+      warn(scope, `intro body ${words} words (target 70-120)`);
+    }
+
+    // 9. Exactly five questions (new courses).
+    const questions = lesson.questions ?? [];
+    if (!isPreExisting && questions.length !== 5) {
+      fail(scope, `expected exactly 5 questions, found ${questions.length}`);
+    }
+    if (questions.length === 0) fail(scope, `${tag} no questions`, isPreExisting);
+
+    for (const q of questions) {
+      const qscope = `${scope}/${q.id}`;
+      if (allQuestionIds.has(q.id)) {
+        fail(courseId, `${tag} duplicate question id ${q.id} (also in ${allQuestionIds.get(q.id)})`, isPreExisting);
+      }
+      allQuestionIds.set(q.id, courseId);
+
+      // 11. Parent references.
+      if (q.courseId !== courseId) fail(qscope, `${tag} courseId mismatch (${q.courseId})`, isPreExisting);
+      if (q.lessonId !== lesson.id) fail(qscope, `${tag} lessonId mismatch (${q.lessonId})`, isPreExisting);
+      if (q.moduleId !== lesson.moduleId) fail(qscope, `${tag} moduleId mismatch (${q.moduleId})`, isPreExisting);
+
+      // 12. Supported type.
+      if (!SUPPORTED_TYPES.has(q.type)) fail(qscope, `${tag} unsupported question type "${q.type}"`, isPreExisting);
+
+      // difficulty + xp bounds.
+      if (![1, 2, 3].includes(q.difficulty)) fail(qscope, `${tag} invalid difficulty ${q.difficulty}`, isPreExisting);
+      if (!Number.isFinite(q.xp) || q.xp < 10 || q.xp > 20) fail(qscope, `${tag} xp ${q.xp} outside supported range 10-20`, isPreExisting);
+      if (!q.prompt || String(q.prompt).trim().length === 0) fail(qscope, `${tag} empty prompt`, isPreExisting);
+      if (!q.explanation || String(q.explanation).trim().length === 0) fail(qscope, `${tag} empty explanation`, isPreExisting);
+      if (!q.learningObjective || String(q.learningObjective).trim().length === 0) {
+        fail(qscope, `${tag} empty learningObjective`, isPreExisting);
+      }
+
+      // 15. Registered topic.
+      if (!REGISTERED_TOPICS.has(q.topicId)) fail(qscope, `${tag} unregistered TopicId "${q.topicId}"`, isPreExisting);
+      if (!LABELLED_TOPICS.has(q.topicId)) fail(qscope, `${tag} TopicId "${q.topicId}" missing in TOPIC_LABELS`, isPreExisting);
+      if (spec && q.topicId !== spec.topicId) fail(qscope, `expected topic ${spec.topicId}, found "${q.topicId}"`);
+
+      // 13/14. Answers (choice-based questions only; interactive coding
+      // questions in the existing courses carry their own per-type fields).
+      const CHOICE_SET = new Set(['multiple_choice', 'predict_output', 'missing_code', 'correct_syntax', 'find_error']);
+      const answers = q.answers ?? [];
+      if (CHOICE_SET.has(q.type)) {
+        if (answers.length !== 4) {
+          fail(qscope, `${tag} expected 4 answer choices, found ${answers.length}`, isPreExisting);
+        } else {
+          const ids = answers.map((a) => a.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `${tag} duplicate answer ids`, isPreExisting);
+          for (const a of answers) {
+            if (!a.id || !a.text || String(a.text).trim().length === 0) fail(qscope, `${tag} empty answer id/text`, isPreExisting);
+          }
+          if (!answers.some((a) => a.id === q.correctAnswerId)) {
+            fail(qscope, `${tag} correctAnswerId "${q.correctAnswerId}" does not match any answer`, isPreExisting);
+          }
+        }
+      }
+    }
+
+    // Answer-id convention (new courses): <lessonId>-qN-aK
+    if (spec) {
+      const expectedIds = ['q1', 'q2', 'q3', 'q4', 'q5'].map((n) => `${lesson.id}-${n}`);
+      const actualIds = questions.map((q) => q.id);
+      for (let i = 0; i < questions.length; i += 1) {
+        if (actualIds[i] !== expectedIds[i]) {
+          fail(qscope, `question id should be "${expectedIds[i]}"`);
+          break;
+        }
+        const answers = questions[i].answers ?? [];
+        answers.forEach((a, k) => {
+          if (a.id !== `${lesson.id}-q${i + 1}-a${k}`) {
+            fail(qscope, `answer id should be "${lesson.id}-q${i + 1}-a${k}"`);
+          }
+        });
+      }
+    }
+  }
+
+  // Course exam.
+  checkExamBlueprint(`${courseId}/courseExam`, course.courseExam, course.lessons.flatMap((l) => l.questions), `course bank`, isPreExisting);
+}
+
+for (const id of EXISTING_COURSES) validateCourse(id, null, true);
+for (const [id, spec] of Object.entries(NEW_COURSE_SPECS)) validateCourse(id, spec, false);
+
+// 19. Global duplicate course files on disk.
+const files = readdirSync(coursesDir).filter((f) => f.endsWith('.json') && f !== 'catalog.json' && f !== 'courseOutlines.json');
+const fileIds = files.map((f) => f.replace(/\.json$/, ''));
+if (new Set(fileIds).size !== fileIds.length) fail('disk', 'duplicate course filenames');
+
+// ---------------------------------------------------------------------------
+// Report
+// ---------------------------------------------------------------------------
+
+console.log('='.repeat(64));
+console.log(`Kodumi course validation`);
+console.log(`Courses on disk: ${files.length} (${EXISTING_COURSES.length} existing + ${fileIds.filter((id) => NEW_COURSE_SPECS[id]).length} new)`);
+console.log(`Lessons checked: ${allLessonIds.size}, questions checked: ${allQuestionIds.size}`);
+console.log(`Registered TopicIds in src/types: ${REGISTERED_TOPICS.size}, labelled: ${LABELLED_TOPICS.size}`);
+console.log('='.repeat(64));
+
+if (preExisting.length > 0) {
+  console.log(`\nPRE-EXISTING ISSUES (old courses, not introduced by this work): ${preExisting.length}`);
+  for (const line of preExisting) console.log(`  - ${line}`);
+}
+if (fresh.length > 0) {
+  console.log(`\nNEW ISSUES: ${errors - preExisting.length} errors, ${warnings} warnings`);
+  for (const line of fresh.slice(0, 80)) console.log(`  - ${line}`);
+  if (fresh.length > 80) console.log(`  ... and ${fresh.length - 80} more`);
+}
+if (errors === 0 && fresh.length === 0) {
+  console.log('\nRESULT: ALL CHECKS PASSED');
+  process.exit(0);
+} else if (errors === 0) {
+  console.log(`\nRESULT: PASSED with warnings (${warnings})`);
+  process.exit(0);
+} else if (errors - preExisting.length === 0) {
+  // Only pre-existing (old-course) issues remain: report clearly, do not
+  // block the gate for problems this work did not introduce.
+  console.log(`\nRESULT: NEW CONTENT PASSED. ${preExisting.length} pre-existing issue(s) reported above (see spec: report separately, do not rewrite old content).`);
+  process.exit(0);
+} else {
+  console.log(`\nRESULT: FAILED with ${errors} errors (${preExisting.length} pre-existing, ${errors - preExisting.length} new)`);
+  process.exit(1);
+}

@@ -86,9 +86,9 @@ export default function ExamScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // Bundled catalog courses load on demand; custom Game Master courses
   // hydrate from the offline cache and refresh from Supabase.
-  const { course: resolvedCourse, loading: courseLoading, error: courseError } = useResolvedCourse(parsed?.courseId);
+  const { course: resolvedCourse, loading: courseLoading, error: courseError, retry: retryCourse } = useResolvedCourse(parsed?.courseId);
   const course = parsed ? resolvedCourse : undefined;
   const moduleId = parsed?.moduleId;
   const kind = parsed?.kind ?? 'module';
@@ -368,6 +368,9 @@ export default function ExamScreen() {
       <View style={[styles.root, styles.center]}>
         <NeoCard>
           <Text style={styles.errorTitle}>{courseError ?? 'Exam not found'}</Text>
+          {courseError ? (
+            <NeoButton label="Try again" icon="refresh" onPress={retryCourse} style={{ marginTop: 12 }} />
+          ) : null}
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>

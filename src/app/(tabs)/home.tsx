@@ -28,14 +28,16 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
 import { isCustomCourseId, useResolvedCourse } from '@/features/learning/customCourses';
 import {
-  availableCourses,
+  CATALOG,
   catalogEntry,
-  courseCompletionPercent,
   courseOrder,
-  getCourse,
   getNextLesson,
+  isBundledCourseId,
   isScopeTestedOut,
+  outlineFor,
+  outlineProgressSummary,
 } from '@/features/learning/courseRegistry';
+import { subjectLabel } from '@/features/learning/coursesCatalog';
 import { useActiveCourse } from '@/hooks/useActiveCourse';
 import { useAppState } from '@/state/AppStateProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -56,7 +58,6 @@ const SHORT_NAMES: Record<string, string> = {
   javascript: 'JS',
   sql: 'SQL',
 };
-
 /** Max content width so the path stays centered on wide windows. */
 const CONTENT_MAX_WIDTH = 560;
 
@@ -155,19 +156,23 @@ export default function HomeScreen() {
 
   const metaFor = useCallback(
     (courseId: string): SwitcherCourseMeta | null => {
-      const bundled = getCourse(courseId);
-      if (bundled) {
-        const entry = catalogEntry(courseId);
-        const percent = state?.courses[courseId]
-          ? courseCompletionPercent(bundled, state.courses[courseId])
+      // Bundled courses resolve from CATALOG metadata only - the switcher
+      // never forces full course content into memory.
+      const entry = catalogEntry(courseId);
+      if (entry && isBundledCourseId(courseId)) {
+        const outline = outlineFor(courseId);
+        const percent = outline && state?.courses[courseId]
+          ? outlineProgressSummary(outline, state.courses[courseId]).percent
           : 0;
+        const shortName = SHORT_NAMES[entry.language] ?? subjectLabel(entry.language)
+          ?? entry.title.split(' ')[0]?.slice(0, 12);
         return {
-          id: bundled.id,
-          title: bundled.title,
-          icon: (entry?.icon as SwitcherCourseMeta['icon']) ?? 'school',
-          tint: accents[bundled.accent] ?? C.secondaryBlue,
+          id: entry.id,
+          title: entry.title,
+          icon: (entry.icon as SwitcherCourseMeta['icon']) ?? 'school',
+          tint: accents[entry.accent] ?? C.secondaryBlue,
           percent,
-          shortName: SHORT_NAMES[bundled.language] ?? bundled.title.split(' ')[0]?.slice(0, 12),
+          shortName,
         };
       }
       if (!isCustomCourseId(courseId)) return null;
@@ -190,7 +195,7 @@ export default function HomeScreen() {
     const ids: string[] = [];
     const push = (id?: string | null) => {
       if (!id) return;
-      if (!ids.includes(id) && (getCourse(id) || isCustomCourseId(id))) ids.push(id);
+      if (!ids.includes(id) && (isBundledCourseId(id) || isCustomCourseId(id))) ids.push(id);
     };
     push(activeCourseId);
     for (const id of enrolledIds) push(id);
@@ -201,14 +206,16 @@ export default function HomeScreen() {
 
   const availableList = useMemo(
     () =>
-      availableCourses()
-        .filter((c) => c.available !== false && !myCourses.some((m) => m.id === c.id))
-        .map<SwitcherCourseMeta>((c) => ({
-          id: c.id,
-          title: c.title,
-          icon: (catalogEntry(c.id)?.icon as SwitcherCourseMeta['icon']) ?? 'school',
-          tint: accents[c.accent] ?? C.secondaryBlue,
-        })),
+      CATALOG.filter(
+        (e) => e.available && !myCourses.some((m) => m.id === e.id),
+      ).map<SwitcherCourseMeta>((e) => ({
+        id: e.id,
+        title: e.title,
+        icon: (e.icon as SwitcherCourseMeta['icon']) ?? 'school',
+        tint: accents[e.accent] ?? C.secondaryBlue,
+        shortName: SHORT_NAMES[e.language] ?? subjectLabel(e.language)
+          ?? e.title.split(' ')[0]?.slice(0, 12),
+      })),
     [myCourses, accents, C.secondaryBlue],
   );
 

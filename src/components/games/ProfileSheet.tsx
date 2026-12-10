@@ -15,12 +15,12 @@ import { useAppState } from '@/state/AppStateProvider';
 import { useMarketStore } from '@/features/market/marketStore';
 import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 import {
-  availableCourses,
+  CATALOG,
   catalogEntry,
-  courseOrder,
   getCourse,
   getModule,
 } from '@/features/learning/courseRegistry';
+import { subjectLabel } from '@/features/learning/coursesCatalog';
 import { useActiveCourse } from '@/hooks/useActiveCourse';
 import { InkbitsAmount } from '@/components/market/InkbitsAmount';
 import {
@@ -76,8 +76,9 @@ export function ProfileSheet({
     ? catalogEntry(activeCourseId)?.title ?? null
     : null;
 
-  // "My progress" rows: registry courses first, then joined custom courses.
-  const registryCourses = useMemo(() => availableCourses(), []);
+  // "My progress" rows: bundled catalog courses (metadata only), then joined
+  // custom courses.
+  const registryCourses = useMemo(() => CATALOG.filter((e) => e.available), []);
   const [joinedCustom, setJoinedCustom] = useState<JoinedCourse[]>([]);
   const [showAllCourses, setShowAllCourses] = useState(false);
   const [activity, setActivity] = useState<RecentActivityItem[]>([]);
@@ -109,7 +110,7 @@ export function ProfileSheet({
   if (!state) return null;
 
   const lessonsCompleted = registryCourses.reduce(
-    (n, c) => n + (state.courses[c.id]?.completedLessonIds.length ?? 0),
+    (n, e) => n + (state.courses[e.id]?.completedLessonIds.length ?? 0),
     0,
   );
 
@@ -123,16 +124,17 @@ export function ProfileSheet({
   }
 
   const rows: ProgressRow[] = [
-    ...registryCourses.map<ProgressRow>((course) => {
-      const progress = state.courses[course.id];
+    ...registryCourses.map<ProgressRow>((entry) => {
+      const progress = state.courses[entry.id];
       const done = progress?.completedLessonIds.length ?? 0;
+      const total = entry.lessonCount ?? 0;
       return {
-        key: course.id,
-        icon: catalogEntry(course.id)?.icon ?? 'book',
-        badgeText: course.language,
-        title: course.title,
+        key: entry.id,
+        icon: entry.icon || 'book',
+        badgeText: subjectLabel(entry.language) ?? entry.language,
+        title: entry.title,
         done,
-        total: Math.max(courseOrder(course).length, done),
+        total: Math.max(total, done),
       };
     }),
     ...joinedCustom.map<ProgressRow>((course) => {
@@ -152,18 +154,22 @@ export function ProfileSheet({
   const visibleRows = showAllCourses ? rows : rows.slice(0, COURSE_COLLAPSE_COUNT);
   const hiddenCount = rows.length - COURSE_COLLAPSE_COUNT;
 
-  // Activity titles resolved from real course data (same rules the old
-  // Progress screen used). Reuses the registryCourses list computed above.
+  // Activity titles resolved from real course data when it happens to be
+  // loaded (never forcing content in); otherwise the persisted activity
+  // title / friendly course name is used.
   const activityTitle = (item: RecentActivityItem): string => {
     if (item.kind === 'lesson') {
-      for (const course of registryCourses) {
-        const lesson = course.lessons.find((l) => l.id === item.refId);
+      for (const entry of registryCourses) {
+        const course = getCourse(entry.id);
+        const lesson = course?.lessons.find((l) => l.id === item.refId);
         if (lesson) return lesson.title;
       }
-      return item.refId;
+      return item.title || item.refId;
     }
-    const course = getCourse(item.refId.split(':')[1]);
-    if (!course) return item.title;
+    const courseId = item.refId.split(':')[1] ?? '';
+    const course = getCourse(courseId) ?? undefined;
+    const courseTitle = course?.title ?? catalogEntry(courseId)?.title ?? item.title;
+    if (!course) return courseTitle;
     if (item.kind === 'module_exam') {
       const modId = item.refId.split(':')[2];
       return `${course.title} - ${getModule(course, modId)?.title ?? modId} exam`;

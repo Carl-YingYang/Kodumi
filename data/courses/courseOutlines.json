@@ -1,0 +1,494 @@
+{
+  "ai-foundations": {
+    "lessonCount": 15,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "l01-what-is-ai",
+          "l02-ai-vs-ml",
+          "l03-learning-from-data",
+          "l04-training-vs-using",
+          "l05-ai-everyday"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "l06-data-and-labels",
+          "l07-finding-patterns",
+          "l08-neural-networks",
+          "l09-overfitting",
+          "l10-measuring-predictions"
+        ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "l11-bias-in-data",
+          "l12-hallucinations",
+          "l13-privacy",
+          "l14-human-in-the-loop",
+          "l15-capstone-evaluate"
+        ]
+      }
+    ]
+  },
+  "banking-digital-payments": {
+    "lessonCount": 8,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "bp-l01-what-is-a-bank",
+          "bp-l02-basic-bank-accounts",
+          "bp-l03-fees-and-statements",
+          "bp-l04-debit-cards-everyday"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "bp-l05-ewallets-digital-payments",
+          "bp-l06-qr-payments-transfers",
+          "bp-l07-safe-digital-transactions",
+          "bp-l08-payment-scams-fraud"
+        ]
+      }
+    ]
+  },
+  "budgeting-saving": {
+    "lessonCount": 8,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "bs-l01-why-budgeting-matters",
+          "bs-l02-tracking-expenses",
+          "bs-l03-simple-monthly-budget",
+          "bs-l04-fixed-variable-expenses"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "bs-l05-realistic-savings-goals",
+          "bs-l06-paying-yourself-first",
+          "bs-l07-emergency-savings-fund",
+          "bs-l08-reviewing-your-budget"
+        ]
+      }
+    ]
+  },
+  "credit-debt-loans": {
+    "lessonCount": 9,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "cd-l01-what-is-credit",
+          "cd-l02-how-interest-works",
+          "cd-l03-types-of-loans",
+          "cd-l04-comparing-loan-costs",
+          "cd-l05-borrowing-risks"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "cd-l06-recognizing-overborrowing",
+          "cd-l07-debt-repayment-plan",
+          "cd-l08-predatory-lending-scams",
+          "cd-l09-responsible-credit-habits"
+        ]
+      }
+    ]
+  },
+  "csharp-foundations": {
+    "lessonCount": 15,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "l01-what-is-csharp",
+          "l02-console-output",
+          "l03-comments",
+          "l04-variables",
+          "l05-data-types"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "l06-arithmetic",
+          "l07-comparisons",
+          "l08-if-else",
+          "l09-booleans",
+          "l10-while-loops"
+        ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "l11-for-loops",
+          "l12-lists",
+          "l13-methods",
+          "l14-debugging",
+          "l15-problem-solving"
+        ]
+      }
+    ]
+  },
+  "customer-service-sales": {
+    "lessonCount": 8,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "cs-l01-good-customer-service",
+          "cs-l02-understanding-customer-needs",
+          "cs-l03-active-listening-questions",
+          "cs-l04-communicating-professionally"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "cs-l05-explaining-products-honestly",
+          "cs-l06-handling-complaints",
+          "cs-l07-resolving-problems-fairly",
+          "cs-l08-followup-and-loyalty"
+        ]
+      }
+    ]
+  },
+  "digital-writing-communication": {
+    "lessonCount": 9,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "dw-l01-know-your-audience",
+          "dw-l02-purpose-and-clarity",
+          "dw-l03-ideas-and-paragraphs",
+          "dw-l04-writing-headlines",
+          "dw-l05-professional-email"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "dw-l06-social-media-captions",
+          "dw-l07-inclusive-accessible-writing",
+          "dw-l08-editing-proofreading",
+          "dw-l09-first-writing-project"
+        ]
+      }
+    ]
+  },
+  "entrepreneurship-fundamentals": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "ent-l01-what-is-entrepreneurship",
+          "ent-l02-problems-ideas-opportunities",
+          "ent-l03-problems-worth-solving",
+          "ent-l04-target-customers",
+          "ent-l05-validating-a-business-idea"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "ent-l06-value-proposition",
+          "ent-l07-simple-business-models",
+          "ent-l08-startup-costs-and-pricing",
+          "ent-l09-operations-and-first-customers",
+          "ent-l10-presenting-a-business-plan"
+        ]
+      }
+    ]
+  },
+  "freelancing-client-management": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "fl-l01-how-freelancing-works",
+          "fl-l02-service-and-niche",
+          "fl-l03-simple-portfolio",
+          "fl-l04-freelancer-profile",
+          "fl-l05-client-proposals"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "fl-l06-pricing-and-scope",
+          "fl-l07-client-briefs-requirements",
+          "fl-l08-client-communication",
+          "fl-l09-delivering-and-revisions",
+          "fl-l10-invoices-payments-relationships"
+        ]
+      }
+    ]
+  },
+  "graphic-design-foundations": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "gd-l01-what-is-graphic-design",
+          "gd-l02-visual-hierarchy",
+          "gd-l03-using-contrast",
+          "gd-l04-color-theory",
+          "gd-l05-typography-pairing"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "gd-l06-alignment-spacing",
+          "gd-l07-composition-balance",
+          "gd-l08-readability-accessibility",
+          "gd-l09-design-workflow",
+          "gd-l10-first-design-project"
+        ]
+      }
+    ]
+  },
+  "investing-fundamentals": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "iv-l01-what-is-investing",
+          "iv-l02-saving-vs-investing",
+          "iv-l03-risk-and-return",
+          "iv-l04-power-of-compounding",
+          "iv-l05-diversification"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "iv-l06-time-horizons",
+          "iv-l07-inflation-purchasing-power",
+          "iv-l08-stocks-bonds-funds",
+          "iv-l09-fees-and-scams",
+          "iv-l10-investment-knowledge-plan"
+        ]
+      }
+    ]
+  },
+  "marketing-fundamentals": {
+    "lessonCount": 9,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "mkt-l01-marketing-vs-selling",
+          "mkt-l02-target-audience",
+          "mkt-l03-customer-needs",
+          "mkt-l04-brand-identity-positioning",
+          "mkt-l05-customer-journey"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "mkt-l06-marketing-mix-4ps",
+          "mkt-l07-content-social-media",
+          "mkt-l08-simple-campaign",
+          "mkt-l09-measuring-results"
+        ]
+      }
+    ]
+  },
+  "personal-finance-foundations": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "pf-l01-what-is-personal-finance",
+          "pf-l02-setting-financial-goals",
+          "pf-l03-sources-of-income",
+          "pf-l04-needs-wants-expenses",
+          "pf-l05-understanding-net-worth"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "pf-l06-responsible-financial-habits",
+          "pf-l07-first-money-plan",
+          "pf-l08-emergency-funds",
+          "pf-l09-scams-and-risks",
+          "pf-l10-your-finance-plan"
+        ]
+      }
+    ]
+  },
+  "photography-fundamentals": {
+    "lessonCount": 8,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "ph-l01-how-photography-works",
+          "ph-l02-understanding-exposure",
+          "ph-l03-focus-sharpness",
+          "ph-l04-composition-framing"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "ph-l05-natural-artificial-light",
+          "ph-l06-people-and-products",
+          "ph-l07-basic-photo-editing",
+          "ph-l08-simple-photo-story"
+        ]
+      }
+    ]
+  },
+  "project-management-basics": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "pm-l01-what-is-a-project",
+          "pm-l02-goals-and-success-criteria",
+          "pm-l03-scope-and-deliverables",
+          "pm-l04-stakeholders-responsibilities",
+          "pm-l05-breaking-work-into-tasks"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "pm-l06-milestones-dependencies",
+          "pm-l07-realistic-timeline",
+          "pm-l08-team-communication",
+          "pm-l09-managing-risks",
+          "pm-l10-tracking-and-closing"
+        ]
+      }
+    ]
+  },
+  "prompt-engineering": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "l01-anatomy-of-a-prompt",
+          "l02-be-specific",
+          "l03-context-and-role",
+          "l04-ask-for-a-format",
+          "l05-show-examples"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "l06-step-by-step-thinking",
+          "l07-iterate-and-refine",
+          "l08-constraints-and-tone",
+          "l09-fix-a-broken-prompt",
+          "l10-capstone-prompt-checklist"
+        ]
+      }
+    ]
+  },
+  "public-speaking-presentations": {
+    "lessonCount": 8,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "ps-l01-audience-and-purpose",
+          "ps-l02-clear-structure",
+          "ps-l03-openings-conclusions",
+          "ps-l04-effective-slides"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "ps-l05-voice-pace-clarity",
+          "ps-l06-body-language-eye-contact",
+          "ps-l07-managing-anxiety",
+          "ps-l08-first-presentation-challenge"
+        ]
+      }
+    ]
+  },
+  "python-foundations": {
+    "lessonCount": 15,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "l01-what-is-python",
+          "l02-using-print",
+          "l03-comments",
+          "l04-variables",
+          "l05-data-types"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "l06-arithmetic",
+          "l07-comparisons",
+          "l08-if-else",
+          "l09-booleans",
+          "l10-while-loops"
+        ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "l11-for-loops",
+          "l12-lists",
+          "l13-functions",
+          "l14-debugging",
+          "l15-problem-solving"
+        ]
+      }
+    ]
+  },
+  "video-editing-storytelling": {
+    "lessonCount": 10,
+    "modules": [
+      {
+        "id": "m1",
+        "lessons": [
+          "ve-l01-video-storytelling",
+          "ve-l02-shot-types-framing",
+          "ve-l03-organizing-footage",
+          "ve-l04-editing-timeline",
+          "ve-l05-cuts-transitions-continuity"
+        ]
+      },
+      {
+        "id": "m2",
+        "lessons": [
+          "ve-l06-pacing-music-audio",
+          "ve-l07-titles-captions-subtitles",
+          "ve-l08-basic-color-correction",
+          "ve-l09-exporting-videos",
+          "ve-l10-first-short-video"
+        ]
+      }
+    ]
+  }
+}

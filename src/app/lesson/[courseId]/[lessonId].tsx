@@ -193,9 +193,9 @@ export default function LessonScreen() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
 
-  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // Bundled catalog courses load on demand; custom Game Master courses
   // hydrate from the offline cache and refresh from Supabase.
-  const { course: resolvedCourse, loading: courseLoading, error: courseError } = useResolvedCourse(courseId);
+  const { course: resolvedCourse, loading: courseLoading, error: courseError, retry: retryCourse } = useResolvedCourse(courseId);
   const course = resolvedCourse;
   const lesson = useMemo(
     () => (course ? course.lessons.find((l) => l.id === lessonId) : undefined),
@@ -691,6 +691,9 @@ export default function LessonScreen() {
           <Text style={styles.errorBody}>
             {courseError ?? 'This quest does not exist. Head back to the path.'}
           </Text>
+          {courseError ? (
+            <NeoButton label="Try again" icon="refresh" onPress={retryCourse} style={{ marginTop: 12 }} />
+          ) : null}
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>

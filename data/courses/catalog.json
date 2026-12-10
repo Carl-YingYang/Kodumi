@@ -8,7 +8,8 @@
     "description": "Start coding in Python: read real code, trace it, build it and fix it across 15 lessons and 3 modules.",
     "available": true,
     "accent": "blue",
-    "icon": "logo-python"
+    "icon": "logo-python",
+    "lessonCount": 15
   },
   {
     "id": "csharp-foundations",
@@ -19,7 +20,8 @@
     "description": "Meet the language behind games and apps. Print, trace, variables, conditions, loops and methods - the Kodumi way across 15 lessons and 3 modules.",
     "available": true,
     "accent": "lavender",
-    "icon": "terminal"
+    "icon": "terminal",
+    "lessonCount": 15
   },
   {
     "id": "javascript-basics",
@@ -54,7 +56,8 @@
     "description": "Meet AI from the inside out: what it is, how models learn from data, and how to use AI answers wisely across 15 lessons and 3 modules.",
     "available": true,
     "accent": "blue",
-    "icon": "sparkles"
+    "icon": "sparkles",
+    "lessonCount": 15
   },
   {
     "id": "prompt-engineering",
@@ -65,7 +68,8 @@
     "description": "Learn to talk to AI: write clear prompts, give context and examples, iterate on results and build your own prompt checklist.",
     "available": true,
     "accent": "mint",
-    "icon": "chatbubble-ellipses-outline"
+    "icon": "chatbubble-ellipses-outline",
+    "lessonCount": 10
   },
   {
     "id": "machine-learning-basics",
@@ -111,5 +115,185 @@
         ]
       }
     ]
+  },
+  {
+    "id": "entrepreneurship-fundamentals",
+    "title": "Entrepreneurship Fundamentals",
+    "language": "entrepreneurship",
+    "category": "Business & Entrepreneurship",
+    "difficulty": "beginner",
+    "description": "Turn a problem into a small business: find real opportunities, understand customers, validate ideas and present a simple plan.",
+    "available": true,
+    "accent": "blue",
+    "icon": "rocket-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "marketing-fundamentals",
+    "title": "Marketing Fundamentals",
+    "language": "marketing",
+    "category": "Business & Entrepreneurship",
+    "difficulty": "beginner",
+    "description": "Learn how marketing really works: audiences, needs, brands, the 4Ps, social content and campaigns you can actually measure.",
+    "available": true,
+    "accent": "mint",
+    "icon": "megaphone-outline",
+    "lessonCount": 9
+  },
+  {
+    "id": "project-management-basics",
+    "title": "Project Management Basics",
+    "language": "project-management",
+    "category": "Business & Entrepreneurship",
+    "difficulty": "beginner",
+    "description": "Plan and finish real projects: goals, scope, tasks, milestones, timelines, teamwork, risks and a clean handover.",
+    "available": true,
+    "accent": "lavender",
+    "icon": "layers-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "customer-service-sales",
+    "title": "Customer Service & Sales",
+    "language": "customer-service",
+    "category": "Business & Entrepreneurship",
+    "difficulty": "beginner",
+    "description": "Serve and sell with confidence: listen well, communicate professionally, explain products honestly and turn complaints into loyalty.",
+    "available": true,
+    "accent": "blue",
+    "icon": "people-outline",
+    "lessonCount": 8
+  },
+  {
+    "id": "freelancing-client-management",
+    "title": "Freelancing & Client Management",
+    "language": "freelancing",
+    "category": "Business & Entrepreneurship",
+    "difficulty": "beginner",
+    "description": "Start freelancing step by step: choose a niche, build a portfolio, write proposals, price fairly and keep great clients coming back.",
+    "available": true,
+    "accent": "mint",
+    "icon": "laptop-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "personal-finance-foundations",
+    "title": "Personal Finance Foundations",
+    "language": "personal-finance",
+    "category": "Financial Literacy & Money Skills",
+    "difficulty": "beginner",
+    "description": "Take charge of your money: income, needs vs wants, net worth, money habits, emergency funds and a plan of your own.",
+    "available": true,
+    "accent": "blue",
+    "icon": "calculator-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "budgeting-saving",
+    "title": "Budgeting & Saving",
+    "language": "budgeting",
+    "category": "Financial Literacy & Money Skills",
+    "difficulty": "beginner",
+    "description": "Build a budget that actually works: track expenses, separate fixed and variable costs, set savings goals and pay yourself first.",
+    "available": true,
+    "accent": "mint",
+    "icon": "pie-chart-outline",
+    "lessonCount": 8
+  },
+  {
+    "id": "banking-digital-payments",
+    "title": "Banking & Digital Payments",
+    "language": "banking",
+    "category": "Financial Literacy & Money Skills",
+    "difficulty": "beginner",
+    "description": "Everyday money, explained: bank accounts, fees, statements, debit cards, e-wallets, QR payments and staying safe from scams.",
+    "available": true,
+    "accent": "lavender",
+    "icon": "card-outline",
+    "lessonCount": 8
+  },
+  {
+    "id": "credit-debt-loans",
+    "title": "Credit, Debt & Loans",
+    "language": "credit-debt",
+    "category": "Financial Literacy & Money Skills",
+    "difficulty": "beginner",
+    "description": "Borrow wisely, not blindly: how interest works, loan types, repayment plans, borrowing risks and building healthy credit habits.",
+    "available": true,
+    "accent": "blue",
+    "icon": "trending-down-outline",
+    "lessonCount": 9
+  },
+  {
+    "id": "investing-fundamentals",
+    "title": "Investing Fundamentals",
+    "language": "investing",
+    "category": "Financial Literacy & Money Skills",
+    "difficulty": "beginner",
+    "description": "Understand investing before you try it: risk and return, compounding, diversification, inflation, fees and honest expectations.",
+    "available": true,
+    "accent": "mint",
+    "icon": "trending-up-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "graphic-design-foundations",
+    "title": "Graphic Design Foundations",
+    "language": "graphic-design",
+    "category": "Creative Media & Communication",
+    "difficulty": "beginner",
+    "description": "Design with intention: hierarchy, contrast, color, typography, spacing, balance and your first real design project.",
+    "available": true,
+    "accent": "lavender",
+    "icon": "color-palette-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "photography-fundamentals",
+    "title": "Photography Fundamentals",
+    "language": "photography",
+    "category": "Creative Media & Communication",
+    "difficulty": "beginner",
+    "description": "Take better photos with the camera you already own: exposure, focus, composition, light, editing and simple photo stories.",
+    "available": true,
+    "accent": "blue",
+    "icon": "camera-outline",
+    "lessonCount": 8
+  },
+  {
+    "id": "video-editing-storytelling",
+    "title": "Video Editing & Storytelling",
+    "language": "video-editing",
+    "category": "Creative Media & Communication",
+    "difficulty": "beginner",
+    "description": "Tell stories with video: shots, footage organization, timelines, cuts and continuity, pacing, audio, captions and clean exports.",
+    "available": true,
+    "accent": "mint",
+    "icon": "videocam-outline",
+    "lessonCount": 10
+  },
+  {
+    "id": "digital-writing-communication",
+    "title": "Writing for Digital Communication",
+    "language": "digital-writing",
+    "category": "Creative Media & Communication",
+    "difficulty": "beginner",
+    "description": "Write clearly for every screen: purpose, structure, headlines, emails, captions, inclusive language and sharp editing.",
+    "available": true,
+    "accent": "lavender",
+    "icon": "create-outline",
+    "lessonCount": 9
+  },
+  {
+    "id": "public-speaking-presentations",
+    "title": "Public Speaking & Presentation Skills",
+    "language": "public-speaking",
+    "category": "Creative Media & Communication",
+    "difficulty": "beginner",
+    "description": "Speak with confidence: structure a talk, open and close strong, design clean slides and manage nerves in front of any audience.",
+    "available": true,
+    "accent": "blue",
+    "icon": "mic-outline",
+    "lessonCount": 8
   }
 ]

@@ -1,0 +1,1490 @@
+{
+  "id": "customer-service-sales",
+  "title": "Customer Service & Sales",
+  "language": "customer-service",
+  "description": "Serve and sell with confidence: listen well, communicate professionally, explain products honestly and turn complaints into loyalty.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "blue",
+  "objectives": [
+    "Deliver service that meets needs and makes customers feel valued",
+    "Uncover the real need behind a customer's request",
+    "Listen actively and communicate professionally across channels",
+    "Explain products and sell honestly",
+    "Handle complaints, resolve problems fairly and build loyalty"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Excellent Customer Service",
+      "description": "Set the standard for every transaction: what good service looks like, how to uncover real needs, how to listen and question well and how to communicate professionally.",
+      "accent": "mint",
+      "lessons": [
+        "cs-l01-good-customer-service",
+        "cs-l02-understanding-customer-needs",
+        "cs-l03-active-listening-questions",
+        "cs-l04-communicating-professionally"
+      ],
+      "objectives": [
+        "Describe what excellent service looks like in practice",
+        "Uncover the real need behind a customer's request",
+        "Listen actively and communicate professionally"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-customer-service",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Sales and Customer Relationships",
+      "description": "Build trust that lasts: explain products honestly, handle complaints calmly, resolve problems fairly and follow up so customers keep coming back.",
+      "accent": "lavender",
+      "lessons": [
+        "cs-l05-explaining-products-honestly",
+        "cs-l06-handling-complaints",
+        "cs-l07-resolving-problems-fairly",
+        "cs-l08-followup-and-loyalty"
+      ],
+      "objectives": [
+        "Explain products and services honestly",
+        "Handle complaints and resolve problems fairly",
+        "Follow up to build lasting customer loyalty"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-customer-service",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "cs-l01-good-customer-service",
+      "moduleId": "m1",
+      "title": "What Good Customer Service Looks Like",
+      "subtitle": "Service is how you make people feel.",
+      "intro": {
+        "body": "Good customer service is meeting the customer's need while making them feel respected and welcome. Two sari-sari stores may sell the same soft drinks, yet customers return to the one where the owner greets them, listens patiently and admits quickly when an item is out of stock. That is because service quality lives in small, consistent behaviors: acknowledging people promptly, paying attention while they speak, following through on what you promise and treating the hundredth customer of the day as importantly as the first. Products can be copied easily, but the feeling a customer walks away with is your real difference. Service is not an extra task; it is the way every task is done."
+      },
+      "objectives": [
+        "Describe the behaviors that define good service",
+        "Explain why the customer's feeling matters as much as the product"
+      ],
+      "questions": [
+        {
+          "id": "cs-l01-good-customer-service-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "learningObjective": "Define good customer service.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What best describes good customer service?",
+          "explanation": "Good service has two halves: solving the need and the feeling the customer leaves with. Speed and price alone do not define it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l01-good-customer-service-q1-a0",
+              "text": "Selling the cheapest products in town"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q1-a1",
+              "text": "Talking to customers only when they complain"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q1-a2",
+              "text": "Meeting the customer's need while making them feel respected and welcome"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q1-a3",
+              "text": "Rushing every transaction to finish as fast as possible"
+            }
+          ],
+          "correctAnswerId": "cs-l01-good-customer-service-q1-a2"
+        },
+        {
+          "id": "cs-l01-good-customer-service-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "learningObjective": "Apply good service when an item is unavailable.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A customer asks for phone load, but your sari-sari store is out of stock. Which response shows good service?",
+          "explanation": "Acknowledging the miss, giving information and offering an alternative meets the need while preserving the relationship.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l01-good-customer-service-q2-a0",
+              "text": "Apologize, say when it will be restocked and offer a similar item you do carry"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q2-a1",
+              "text": "Say nothing and keep looking at your phone"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q2-a2",
+              "text": "Blame the customer for coming too late in the day"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q2-a3",
+              "text": "Tell them to try another store, with no suggestion from you"
+            }
+          ],
+          "correctAnswerId": "cs-l01-good-customer-service-q2-a0"
+        },
+        {
+          "id": "cs-l01-good-customer-service-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "learningObjective": "Recognize the behaviors that win repeat customers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Two cafes sell the same coffee at the same price, yet customers keep returning to one crew member's counter. What most likely explains it?",
+          "explanation": "When product and price are equal, the service behaviors create the difference customers come back for.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l01-good-customer-service-q3-a0",
+              "text": "That counter is closer to the exit"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q3-a1",
+              "text": "The other crew members are newer hires"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q3-a2",
+              "text": "The coffee tastes different at each counter"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q3-a3",
+              "text": "That crew member greets customers warmly, listens carefully and follows through on requests"
+            }
+          ],
+          "correctAnswerId": "cs-l01-good-customer-service-q3-a3"
+        },
+        {
+          "id": "cs-l01-good-customer-service-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "learningObjective": "Balance speed with how customers feel.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A new cafe crew believes good service means pushing every order out as fast as possible, even if customers feel brushed off. What is wrong with that view?",
+          "explanation": "Speed is one ingredient, not the whole recipe. A fast transaction that makes a customer feel dismissed still counts as poor service.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l01-good-customer-service-q4-a0",
+              "text": "Speed never matters in customer service at all"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-a1",
+              "text": "Service quality also depends on how customers feel, and speed alone ignores respect and attention"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-a2",
+              "text": "Customers prefer being left alone while they wait"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q4-a3",
+              "text": "Fast service is impossible during busy hours"
+            }
+          ],
+          "correctAnswerId": "cs-l01-good-customer-service-q4-a1"
+        },
+        {
+          "id": "cs-l01-good-customer-service-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "learningObjective": "Prioritize attention when many customers arrive at once.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "It is a hot afternoon and you are the only crew on duty. Three customers arrive at once: one wants to order, one asks about a wrong receipt and one is waiting to be greeted. How do you handle them?",
+          "explanation": "Acknowledging everyone immediately keeps all three feeling seen, then orderly turn-taking resolves each need. Ignoring or dismissing people damages trust even if their needs are met later.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cs-l01-good-customer-service-q5-a0",
+              "text": "Serve whoever shouts the loudest and ignore the rest"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q5-a1",
+              "text": "Take your time with the first customer so the others learn patience"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q5-a2",
+              "text": "Acknowledge all three right away, work through the orders and the receipt question in turn, and tell the waiting customer you will be right with them"
+            },
+            {
+              "id": "cs-l01-good-customer-service-q5-a3",
+              "text": "Ask all three to come back later when it is quieter"
+            }
+          ],
+          "correctAnswerId": "cs-l01-good-customer-service-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "cs-l02-understanding-customer-needs",
+      "moduleId": "m1",
+      "title": "Understanding Customer Needs",
+      "subtitle": "Find the need behind the request.",
+      "intro": {
+        "body": "Customers state requests, but what they buy is really a need. A man walks into a phone repair shop announcing he needs a new phone. Asking a few questions reveals the actual problem: the battery dies by noon. A replacement battery at a small cost solves his real need, while a new phone solves a need he does not have. Understanding needs means digging into purpose, budget and situation before recommending anything. It protects the customer from overspending and protects your reputation from selling the wrong thing. When you match the solution to the underlying need instead of the first words spoken, customers notice, and that is how trust and repeat business begin."
+      },
+      "objectives": [
+        "Distinguish a stated request from the underlying need",
+        "Match solutions to real needs before recommending"
+      ],
+      "questions": [
+        {
+          "id": "cs-l02-understanding-customer-needs-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "learningObjective": "Distinguish a request from an underlying need.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the difference between a customer's request and their need?",
+          "explanation": "Requests are surface statements. The need underneath is what a good solution must actually satisfy.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q1-a0",
+              "text": "They are unrelated to each other"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q1-a1",
+              "text": "The request is what they ask for; the need is the underlying problem or goal behind it"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q1-a2",
+              "text": "The request is always more important than the need"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q1-a3",
+              "text": "The need is simply whichever product costs the most"
+            }
+          ],
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q1-a1"
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "learningObjective": "Ask questions that surface the real need.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A customer walks into a phone repair shop and says her phone is useless. What is the best first step to understand her need?",
+          "explanation": "Open questions about use and symptoms reveal the problem behind the complaint, which is what the fix must serve.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q2-a0",
+              "text": "Quote the price of the newest phone model right away"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q2-a1",
+              "text": "Assume she wants the same repair as the previous customer"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q2-a2",
+              "text": "Tell her that all phones are unreliable anyway"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q2-a3",
+              "text": "Ask what she uses the phone for and what exactly is going wrong"
+            }
+          ],
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q2-a3"
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "learningObjective": "Serve the need behind an expensive request.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A student asks for the most expensive running shoes on the shelf. Which response serves the underlying need best?",
+          "explanation": "Discovery first, then matching options, serves the need behind the request. Grabbing either extreme skips the customer's actual situation.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q3-a0",
+              "text": "Ask how often and where they run, then suggest options that fit that use and budget"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q3-a1",
+              "text": "Get the most expensive pair immediately, since that was the exact request"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q3-a2",
+              "text": "Say all running shoes are basically the same and let them choose alone"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q3-a3",
+              "text": "Steer them toward the cheapest pair without asking anything"
+            }
+          ],
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q3-a0"
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "learningObjective": "Use observation to spot ongoing needs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A regular sari-sari store customer buys a small packet of sugar every single day. What does that observation suggest?",
+          "explanation": "A repeated small purchase often points to a steady need. Offering a bigger pack is service, provided it genuinely fits her budget and use.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-a0",
+              "text": "She is wasting sugar and should be told so"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-a1",
+              "text": "She may have an ongoing need, and a larger pack could serve her better"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-a2",
+              "text": "You should stop selling sugar to her"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q4-a3",
+              "text": "Sugar buyers always hide their real needs"
+            }
+          ],
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q4-a1"
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "learningObjective": "Recommend based on the customer's history.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "An online seller receives a chat asking for the cheapest courier option. The message history shows this buyer once complained about an item arriving broken. What is the wisest recommendation?",
+          "explanation": "The purchase history reveals the true need, safe arrival. Recommending protected shipping serves the customer better than the literal request.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l02-understanding-customer-needs-q5-a0",
+              "text": "Push the cheapest option without comment, since that was the exact request"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q5-a1",
+              "text": "Recommend the most expensive option to enlarge the sale"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q5-a2",
+              "text": "Suggest sturdier packing with tracking, since the history shows the real need is safe delivery"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-q5-a3",
+              "text": "Refuse to ship until the buyer promises never to complain"
+            }
+          ],
+          "correctAnswerId": "cs-l02-understanding-customer-needs-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "cs-l03-active-listening-questions",
+      "moduleId": "m1",
+      "title": "Active Listening and Asking Better Questions",
+      "subtitle": "Hear fully, then ask openly.",
+      "intro": {
+        "body": "Active listening means giving your full attention, letting the customer finish and proving you heard them before you respond. A salon receptionist who types while a client talks will miss the key detail that the client's scalp is sensitive. Listening actively also means asking good questions: open questions like what look are you going for invite the customer to explain, while closed questions like do you prefer morning or afternoon pin down specifics. After listening, paraphrase it back, such as so you want a gentle treatment for sensitive hair. That single sentence catches misunderstandings before they become wrong services. Customers relax when they feel heard, and you avoid redoing work for free."
+      },
+      "objectives": [
+        "Use attention and paraphrasing to show you heard",
+        "Choose open or closed questions to fit the moment"
+      ],
+      "questions": [
+        {
+          "id": "cs-l03-active-listening-questions-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Describe what active listening involves.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does active listening involve?",
+          "explanation": "Active listening is attention plus proof of understanding, usually by paraphrasing back before you respond.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-q1-a0",
+              "text": "Full attention, letting the speaker finish, and confirming what you heard"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q1-a1",
+              "text": "Planning your reply while the customer is still talking"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q1-a2",
+              "text": "Interrupting quickly to save time"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q1-a3",
+              "text": "Nodding along without processing the words"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-q1-a0"
+        },
+        {
+          "id": "cs-l03-active-listening-questions-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Confirm requests before acting on them.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A salon client talks quickly and mentions her scalp is sensitive, but you have already started booking a strong chemical treatment. What should you have done first?",
+          "explanation": "Paraphrasing back, like confirming a gentle treatment for a sensitive scalp, catches the critical detail before it becomes a bad service.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-q2-a0",
+              "text": "Charged extra for the sensitive scalp"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q2-a1",
+              "text": "Skipped the consultation to save time"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q2-a2",
+              "text": "Paraphrased her request and confirmed the treatment details before booking"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q2-a3",
+              "text": "Let another receptionist decide for her"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-q2-a2"
+        },
+        {
+          "id": "cs-l03-active-listening-questions-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Recognize open-ended questions.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which question is open-ended?",
+          "explanation": "Open questions invite the customer to explain in their own words. The others can be answered with a yes or a no.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-q3-a0",
+              "text": "Do you want the small size?"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q3-a1",
+              "text": "What will you mostly use the laptop for?"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q3-a2",
+              "text": "Is this your final decision?"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q3-a3",
+              "text": "Are you paying in cash?"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-q3-a1"
+        },
+        {
+          "id": "cs-l03-active-listening-questions-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Focus a rambling conversation respectfully.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A phone repair customer talks for five minutes about many minor issues, and the queue behind them is growing. You need the key facts fast but respectfully. What is the best move?",
+          "explanation": "A focused question plus a paraphrase gathers the key facts quickly while showing respect, unlike cutting them off or tuning out.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-q4-a0",
+              "text": "Walk away while they are still speaking"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-a1",
+              "text": "Tell them to skip the story and just say the phone is broken"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-a2",
+              "text": "Answer your phone while they talk"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q4-a3",
+              "text": "Ask a focused question like when did it stop charging, then paraphrase their answer back"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-q4-a3"
+        },
+        {
+          "id": "cs-l03-active-listening-questions-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "learningObjective": "Use listening skills to resolve vague complaints.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A cafe customer says the drink does not taste right but cannot explain why. Which response uses active listening best?",
+          "explanation": "Asking, paraphrasing and offering a matched remake treats the complaint as information. The other responses either dismiss the customer or guess instead of listening.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cs-l03-active-listening-questions-q5-a0",
+              "text": "Ask what they were expecting, paraphrase their answer and offer to remake the drink to match"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q5-a1",
+              "text": "Say every drink is made exactly the same way and walk off"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q5-a2",
+              "text": "Assume they are a serial complainer and ignore the remark"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-q5-a3",
+              "text": "Silently replace the drink with whatever is fastest"
+            }
+          ],
+          "correctAnswerId": "cs-l03-active-listening-questions-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "cs-l04-communicating-professionally",
+      "moduleId": "m1",
+      "title": "Communicating Professionally",
+      "subtitle": "Clear, polite, honest in every channel.",
+      "intro": {
+        "body": "Professional communication is clear, polite and honest, whatever channel you use. Face to face, your tone and posture speak with your words. In chat, your writing is your tone: greet the customer, use simple complete sentences and answer in one organized message instead of ten fragments. Compare a blunt reply like sorry, those are the rules with a fuller one: I apologize, but our return window is seven days from delivery, and here is what I can do instead. Both mention the rule, yet only the second keeps the customer on your side. Never vent frustration into a message you would not say aloud, and never over-promise. Professional language costs nothing and protects every relationship you build."
+      },
+      "objectives": [
+        "Adapt tone and structure to each communication channel",
+        "Use polite, honest wording that keeps customers on your side"
+      ],
+      "questions": [
+        {
+          "id": "cs-l04-communicating-professionally-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "learningObjective": "Define professional communication.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does communicating professionally mean in customer service?",
+          "explanation": "Professionalism adapts to the channel but keeps three constants: clarity, courtesy and honesty.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l04-communicating-professionally-q1-a0",
+              "text": "Using complicated words to sound impressive"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q1-a1",
+              "text": "Answering only in rigid formal language at all times"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q1-a2",
+              "text": "Chatting as casually as you would with close friends"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q1-a3",
+              "text": "Being clear, polite and honest in every channel you use"
+            }
+          ],
+          "correctAnswerId": "cs-l04-communicating-professionally-q1-a3"
+        },
+        {
+          "id": "cs-l04-communicating-professionally-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "learningObjective": "Write a professional chat reply.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A buyer chats your online shop asking where the package is. Which reply is most professional?",
+          "explanation": "The third reply greets, informs, gives a next step and sets an expectation, all in one organized message. The others read as careless or dismissive.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l04-communicating-professionally-q2-a0",
+              "text": "idk, the courier is slow lol"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q2-a1",
+              "text": "You should have tracked it yourself."
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q2-a2",
+              "text": "Hi, thank you for reaching out. Your parcel left our hub yesterday, and here is the tracking link. I will check again today and update you."
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q2-a3",
+              "text": "Sorry, packages are not my department."
+            }
+          ],
+          "correctAnswerId": "cs-l04-communicating-professionally-q2-a2"
+        },
+        {
+          "id": "cs-l04-communicating-professionally-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "learningObjective": "Recognize why writing style matters in chat.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A crew member insists that texting shortcuts and abrupt one-word replies are fine with angry customers because speed matters most. What is the flaw?",
+          "explanation": "Customers hear your attitude through your wording. Sloppy or curt replies inflame an already tense conversation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l04-communicating-professionally-q3-a0",
+              "text": "In chat, your writing style is your tone, and careless writing reads as disrespectful"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q3-a1",
+              "text": "Angry customers never read messages anyway"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q3-a2",
+              "text": "Speed has no value in customer service"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q3-a3",
+              "text": "All caps always make messages friendlier"
+            }
+          ],
+          "correctAnswerId": "cs-l04-communicating-professionally-q3-a0"
+        },
+        {
+          "id": "cs-l04-communicating-professionally-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "learningObjective": "Decline requests politely and honestly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You must decline a refund because the item shows clear signs of use. Which message is professional and honest?",
+          "explanation": "The second reply states the reason honestly and pairs the refusal with a genuine alternative, which keeps the relationship intact.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l04-communicating-professionally-q4-a0",
+              "text": "No refunds. Rules are rules."
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-a1",
+              "text": "I am sorry, but used items are outside our refund policy. What I can offer is a discount on your next purchase."
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-a2",
+              "text": "Fine, I will grant the refund, just stop messaging me."
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q4-a3",
+              "text": "Blame the courier for the whole situation."
+            }
+          ],
+          "correctAnswerId": "cs-l04-communicating-professionally-q4-a1"
+        },
+        {
+          "id": "cs-l04-communicating-professionally-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "learningObjective": "Reply professionally beyond your authority.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "A customer messages your salon page late at night asking for an appointment tomorrow. You are not the owner, and tomorrow's schedule is already full. What is the best professional reply?",
+          "explanation": "The professional reply is honest about the limitation, still helpful with options and clear about the next step. Ignoring or over-promising both damage trust.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cs-l04-communicating-professionally-q5-a0",
+              "text": "Ignore the message until the owner wakes up"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q5-a1",
+              "text": "Accept the booking and hope a slot somehow appears"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q5-a2",
+              "text": "Apologize that tomorrow is fully booked, offer the next visible open slots and promise to confirm with the owner first thing in the morning"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-q5-a3",
+              "text": "Tell the customer the owner never answers at night"
+            }
+          ],
+          "correctAnswerId": "cs-l04-communicating-professionally-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "cs-l05-explaining-products-honestly",
+      "moduleId": "m2",
+      "title": "Explaining Products and Services Honestly",
+      "subtitle": "Describe truthfully; recommend what fits.",
+      "intro": {
+        "body": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need. If a phone repair shop can install a cheaper refurbished screen or a pricier original one, honesty means explaining the trade-off clearly instead of quietly pushing whichever earns more. It also means admitting limits: a sari-sari owner who says an item expires next month, or a repairman who warns that a water-damaged phone may fail again, loses one quick sale but gains years of trust. Exaggerated promises create refunds, bad reviews and shame at the next encounter. Customers forgive an honest limitation far faster than they forgive a pleasant lie that costs them money."
+      },
+      "objectives": [
+        "Present strengths and limits of products truthfully",
+        "Recommend the option that fits the customer, not the biggest sale"
+      ],
+      "questions": [
+        {
+          "id": "cs-l05-explaining-products-honestly-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Define honest product explanation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does explaining a product honestly require?",
+          "explanation": "Honest explanation covers both sides of the product and centers the customer's need, not the size of the sale.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q1-a0",
+              "text": "Saying only flattering things about it"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q1-a1",
+              "text": "Hiding any weakness until after payment"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q1-a2",
+              "text": "Describing its strengths and limits truthfully and recommending what fits the customer's need"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q1-a3",
+              "text": "Comparing it to every competing product by name"
+            }
+          ],
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q1-a2"
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Present trade-offs between options honestly.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A customer on a tight budget needs a screen replacement. The shop offers a cheaper refurbished screen and a pricier original one. What is the honest approach?",
+          "explanation": "Honesty means laying out the real trade-off. The customer, not your commission, decides which trade is worth it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q2-a0",
+              "text": "Quote only the original price to raise the sale"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q2-a1",
+              "text": "Push the refurbished part without saying it is refurbished"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q2-a2",
+              "text": "Promise whichever option they pick will last forever"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q2-a3",
+              "text": "Explain the trade-off between price and durability, then let the customer choose with full information"
+            }
+          ],
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q2-a3"
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Explain how honesty affects sales long term.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A seller believes that mentioning a product's weaknesses will scare customers away and hurt sales. When is that belief wrong?",
+          "explanation": "One honest sale builds a repeat customer; one oversold promise builds a refund request and a bad review. The long-term outcome favors honesty.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q3-a0",
+              "text": "Customers usually reward honest limits with trust and repeat business, while overselling leads to refunds and bad reviews"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q3-a1",
+              "text": "Weaknesses only matter for expensive products"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q3-a2",
+              "text": "Honesty is required only when the customer asks directly"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q3-a3",
+              "text": "Mentioning weaknesses makes the product cheaper to make"
+            }
+          ],
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q3-a0"
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Disclose product limits proactively.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A sari-sari owner notices a canned good expires in two weeks. A customer wants it for a family gathering next month. What is the honest move?",
+          "explanation": "Disclosing the limit and steering to a better option costs one sale but protects the customer and the store's name.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-a0",
+              "text": "Sell it silently and wish them luck"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-a1",
+              "text": "Point out the date and suggest an item with a longer shelf life"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-a2",
+              "text": "Peel off the date label before wrapping it"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q4-a3",
+              "text": "Sell it and blame the customer for not checking"
+            }
+          ],
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q4-a1"
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Give honest recommendations under sales pressure.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A repairman knows a water-damaged phone can be revived today but may fail again within months. The customer needs the phone working tomorrow. What is the honest recommendation?",
+          "explanation": "The customer's urgent need and the honest risk can both be stated. A decision made with full information protects the customer and the shop's credibility.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l05-explaining-products-honestly-q5-a0",
+              "text": "Fix it, guarantee nothing, and stay silent about the risk"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q5-a1",
+              "text": "Refuse the repair entirely to avoid any responsibility"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q5-a2",
+              "text": "Promise that the phone will never fail again"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-q5-a3",
+              "text": "Explain that the repair works tomorrow but carries a real risk of another failure, and let the customer decide with that truth"
+            }
+          ],
+          "correctAnswerId": "cs-l05-explaining-products-honestly-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "cs-l06-handling-complaints",
+      "moduleId": "m2",
+      "title": "Handling Complaints and Difficult Conversations",
+      "subtitle": "Stay calm, acknowledge, then act.",
+      "intro": {
+        "body": "An angry complaint is hard to hear, but it follows a reliable path: listen fully, acknowledge the feeling, apologize for the experience and move quickly to fixing the problem. When a cafe customer slams the wrong order on the counter, acknowledging that the customer feels ignored is not the same as agreeing with every claim; it simply shows you take them seriously. Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution. Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away. Taken personally, every complaint becomes a fight; taken professionally, it becomes a chance to prove your service."
+      },
+      "objectives": [
+        "Respond to complaints with listening and acknowledgment first",
+        "Keep difficult conversations calm and solution-focused"
+      ],
+      "questions": [
+        {
+          "id": "cs-l06-handling-complaints-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Describe the first response to a complaint.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the recommended first response when a customer complains angrily?",
+          "explanation": "Customers need to feel heard before they can hear you. Listening, acknowledging and apologizing for the experience opens the door to solutions.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l06-handling-complaints-q1-a0",
+              "text": "Defend the store immediately with facts"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q1-a1",
+              "text": "Listen fully, acknowledge how the customer feels and apologize for the experience"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q1-a2",
+              "text": "Transfer them to someone else as fast as possible"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q1-a3",
+              "text": "Explain why they are mistaken before they finish talking"
+            }
+          ],
+          "correctAnswerId": "cs-l06-handling-complaints-q1-a1"
+        },
+        {
+          "id": "cs-l06-handling-complaints-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Answer angry messages calmly.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A customer messages you angrily about a late delivery, using harsh words. What is the best first response?",
+          "explanation": "Staying calm, owning the experience and moving toward facts de-escalates. Matching anger or stalling makes the complaint worse.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l06-handling-complaints-q2-a0",
+              "text": "Apologize for the delay, acknowledge the frustration and ask for the order details so you can check it"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q2-a1",
+              "text": "Reply with equally harsh words to show you are not intimidated"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q2-a2",
+              "text": "Point out that delays are normal during busy seasons"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q2-a3",
+              "text": "Leave the message unread until they calm down"
+            }
+          ],
+          "correctAnswerId": "cs-l06-handling-complaints-q2-a0"
+        },
+        {
+          "id": "cs-l06-handling-complaints-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Handle public complaints professionally.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A cafe customer shouts about a wrong order while other customers watch. Which behavior is most professional?",
+          "explanation": "A calm voice, a quick apology and an immediate fix protect both the customer and the audience watching. Arguing only extends the scene.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l06-handling-complaints-q3-a0",
+              "text": "Shout back so the queue learns who is right"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q3-a1",
+              "text": "Argue about which crew member took the order"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q3-a2",
+              "text": "Ignore them until they get tired"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q3-a3",
+              "text": "Stay calm, apologize for the mix-up and offer to remake the order right away"
+            }
+          ],
+          "correctAnswerId": "cs-l06-handling-complaints-q3-a3"
+        },
+        {
+          "id": "cs-l06-handling-complaints-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Explain the role of acknowledgment.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why does acknowledging a customer's feeling not mean agreeing with every claim they make?",
+          "explanation": "You can validate that someone feels ignored without conceding every detail. Facts come after feelings have been respected.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l06-handling-complaints-q4-a0",
+              "text": "Feelings have no place in customer service"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-a1",
+              "text": "Acknowledgment automatically admits the store is at fault"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-a2",
+              "text": "Acknowledgment shows you take them seriously, which calms the conversation, while the facts are checked separately"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q4-a3",
+              "text": "Customers always exaggerate, so acknowledgment is never accurate"
+            }
+          ],
+          "correctAnswerId": "cs-l06-handling-complaints-q4-a2"
+        },
+        {
+          "id": "cs-l06-handling-complaints-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "learningObjective": "Resolve complaint threats with concrete action.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "An online buyer threatens to flood your shop with angry reviews because the parcel arrived damaged. You have confirmed the courier mishandled it. What is the strongest professional move?",
+          "explanation": "Owning the experience, fixing it quickly and fixing the cause answers both the customer and the risk. Retaliation or blame-shifting turns one bad parcel into a public feud.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "cs-l06-handling-complaints-q5-a0",
+              "text": "Apologize sincerely, offer a replacement or refund under your policy, act fast, then review the packaging setup with the courier"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q5-a1",
+              "text": "Threaten to report the buyer for the threats"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q5-a2",
+              "text": "Argue that the courier is at fault, not the shop"
+            },
+            {
+              "id": "cs-l06-handling-complaints-q5-a3",
+              "text": "Refuse any remedy until the buyer deletes the threat"
+            }
+          ],
+          "correctAnswerId": "cs-l06-handling-complaints-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "cs-l07-resolving-problems-fairly",
+      "moduleId": "m2",
+      "title": "Resolving Customer Problems Fairly",
+      "subtitle": "Fix it fairly for both sides.",
+      "intro": {
+        "body": "Fair resolution means investigating before deciding and giving the customer real options within your policy. When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears. Jumping straight to no refunds because the ticket says fixed is not resolution, and neither is promising anything the shop cannot deliver. A fair fix states what you can do, such as a free recheck, a repair redo or a partial refund, then lets the customer choose among real options. Fairness protects both sides: the customer gets a working phone or honest limits, and the shop keeps its reputation and its rules."
+      },
+      "objectives": [
+        "Investigate facts before deciding on a resolution",
+        "Offer fair options within policy and confirm satisfaction"
+      ],
+      "questions": [
+        {
+          "id": "cs-l07-resolving-problems-fairly-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Define what makes a resolution fair.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a problem resolution fair?",
+          "explanation": "Fairness sits between surrender and refusal: facts first, then workable options that honor both the customer and the rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q1-a0",
+              "text": "Always siding with the customer to end the argument quickly"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q1-a1",
+              "text": "Always siding with the business to protect profit"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q1-a2",
+              "text": "Deciding immediately without checking any facts"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q1-a3",
+              "text": "Investigating the facts, then offering real options within policy that address the problem"
+            }
+          ],
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q1-a3"
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Investigate before resolving a service dispute.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A salon client returns claiming her new color faded in two days. Before deciding anything, what should the receptionist do first?",
+          "explanation": "Investigation comes before remedy. The washing routine and the service record may point to aftercare advice, a product issue or a redo.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q2-a0",
+              "text": "Grant a refund immediately, since the client is upset"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q2-a1",
+              "text": "Ask how the hair has been washed and check which products were used, then review the service record"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q2-a2",
+              "text": "Say all color fades eventually and close the case"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q2-a3",
+              "text": "Blame the client's shampoo out loud"
+            }
+          ],
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q2-a1"
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Resolve fairly within posted policy.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair response within that policy?",
+          "explanation": "Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q3-a0",
+              "text": "Break the policy quietly and hide it from the owner"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q3-a1",
+              "text": "Refuse any action at all, because day nine is past the limit"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q3-a2",
+              "text": "Offer what is possible, such as a free recheck or a discounted repair redo, and explain the policy politely"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q3-a3",
+              "text": "Tell the customer that policies are unfair anyway"
+            }
+          ],
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q3-a2"
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Spot mistaken beliefs about resolution.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief about problem resolution is a common mistake?",
+          "explanation": "Reflex refusal is not resolution; it just relocates the argument. Options within policy resolve more cases at less cost to reputation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-a0",
+              "text": "The fastest resolution is refusing everything the customer asks for"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-a1",
+              "text": "Facts should be checked before offering solutions"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-a2",
+              "text": "Real options should be offered within policy"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q4-a3",
+              "text": "Confirming satisfaction after the fix is good practice"
+            }
+          ],
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q4-a0"
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "learningObjective": "Choose practical fair remedies.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your online shop shipped the wrong item size. The buyer lives far away, and shipping it back would cost nearly as much as the item itself. Which resolution is fairest and most practical?",
+          "explanation": "Offering options that fit the situation solves the problem without forcing an expensive return on the buyer. Fairness means weighing the cost to both sides.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-q5-a0",
+              "text": "Insist the buyer ship it back at their own cost, since refunds are troublesome"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q5-a1",
+              "text": "Ignore the chat until the buyer gives up"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q5-a2",
+              "text": "Let the buyer keep the wrong item at a discount, or ship the correct size free, whichever they prefer"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-q5-a3",
+              "text": "Cancel the buyer's account to prevent further problems"
+            }
+          ],
+          "correctAnswerId": "cs-l07-resolving-problems-fairly-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "cs-l08-followup-and-loyalty",
+      "moduleId": "m2",
+      "title": "Following Up and Building Customer Loyalty",
+      "subtitle": "The sale ends; the relationship continues.",
+      "intro": {
+        "body": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it. Following up is the simplest loyalty habit: a repair shop that texts the next day to ask if the phone is working well catches problems early and shows care. Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken. Loyalty also grows from honest updates when things go wrong, because customers forgive delays they hear about first. None of these habits require big spending, only attention and consistency. A customer who feels remembered does not shop around, and one loyal customer quietly brings the next one."
+      },
+      "objectives": [
+        "Use simple follow-ups to show care after the sale",
+        "Build loyalty through remembered preferences and honest updates"
+      ],
+      "questions": [
+        {
+          "id": "cs-l08-followup-and-loyalty-q1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Define what a follow-up is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a follow-up in customer service?",
+          "explanation": "A follow-up closes the loop after the sale, catching problems early and showing the customer they were not forgotten.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q1-a0",
+              "text": "A message or check-in after the sale to see how the product or service worked out"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q1-a1",
+              "text": "A discount given only before the first purchase"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q1-a2",
+              "text": "A reminder that the customer still owes money"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q1-a3",
+              "text": "A complaint filed by the business against a customer"
+            }
+          ],
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q1-a0"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-q2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Build loyalty through personal attention.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A regular cafe customer orders the same drink every morning. Which behavior best builds loyalty?",
+          "explanation": "Remembering preferences tells the customer they matter as a person. That feeling, more than any discount, brings them back tomorrow.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q2-a0",
+              "text": "Charge the regular a little extra for the familiarity"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q2-a1",
+              "text": "Pretend not to notice them to stay neutral"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q2-a2",
+              "text": "Refuse to prepare anything until the full order is spoken"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q2-a3",
+              "text": "Greet them warmly and start preparing their usual order"
+            }
+          ],
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q2-a3"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-q3",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Identify stronger loyalty builders than discounts.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A shop owner believes loyalty is bought mainly through constant discounts and giveaways. According to good service practice, what builds loyalty more durably at little cost?",
+          "explanation": "Loyalty grows from being remembered and treated honestly over time. Discounts attract trial, but attention keeps customers.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q3-a0",
+              "text": "Expensive billboards near the store"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q3-a1",
+              "text": "Attention and consistency, such as follow-ups, remembered preferences and honest updates"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q3-a2",
+              "text": "Making returns as difficult as possible"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q3-a3",
+              "text": "Pressuring customers to post five-star ratings"
+            }
+          ],
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q3-a1"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-q4",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Write an effective follow-up message.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A phone repair shop fixed a customer's charging port yesterday. Which follow-up message is best?",
+          "explanation": "A short, caring check-in catches problems early and reinforces trust. Surveys and ad blasts feel like paperwork, not care.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-a0",
+              "text": "Send nothing, since the job is finished"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-a1",
+              "text": "Send a long survey requiring ten answers before anything else"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-a2",
+              "text": "Send a short message today asking if the phone is charging well and offering help if anything seems off"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q4-a3",
+              "text": "Blast an advertisement for unrelated products with no greeting"
+            }
+          ],
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q4-a2"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-q5",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "learningObjective": "Protect loyalty when breaking bad news.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your online shop must delay a shipment by two days because of a supplier problem. Which action best protects long-term loyalty?",
+          "explanation": "Customers forgive delays they hear about first, with a real date and a gesture. Silence or false promises convert a small delay into a lost customer.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "cs-l08-followup-and-loyalty-q5-a0",
+              "text": "Ship nothing and answer only if the buyer complains"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q5-a1",
+              "text": "Blame the supplier at length and end the chat there"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q5-a2",
+              "text": "Promise delivery tomorrow anyway to avoid the conversation"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-q5-a3",
+              "text": "Message the buyer before they notice, apologize, give the new honest date and offer a small goodwill gesture"
+            }
+          ],
+          "correctAnswerId": "cs-l08-followup-and-loyalty-q5-a3"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-customer-service",
+        "count": 15
+      }
+    ]
+  }
+}

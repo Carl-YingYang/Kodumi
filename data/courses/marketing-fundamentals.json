@@ -1,0 +1,1666 @@
+{
+  "id": "marketing-fundamentals",
+  "title": "Marketing Fundamentals",
+  "language": "marketing",
+  "description": "Learn how marketing really works: audiences, needs, brands, the 4Ps, social content and campaigns you can actually measure.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "mint",
+  "objectives": [
+    "Explain how marketing differs from selling",
+    "Define a target audience and uncover the needs behind purchases",
+    "Build a simple brand identity and clear positioning",
+    "Apply the 4Ps of the marketing mix",
+    "Plan simple campaigns and measure whether they worked"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Marketing",
+      "description": "Start here: see how marketing differs from selling, define the audience you serve, uncover the needs behind purchases, shape a simple brand, and walk the customer journey.",
+      "accent": "blue",
+      "lessons": [
+        "mkt-l01-marketing-vs-selling",
+        "mkt-l02-target-audience",
+        "mkt-l03-customer-needs",
+        "mkt-l04-brand-identity-positioning",
+        "mkt-l05-customer-journey"
+      ],
+      "objectives": [
+        "Explain how marketing differs from selling",
+        "Define a target audience and its real needs",
+        "Describe brand identity, positioning and the customer journey"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-marketing",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Practical Marketing",
+      "description": "Get practical: apply the 4Ps, create social content people value, run one simple campaign with a clear goal, and measure whether it actually worked.",
+      "accent": "lavender",
+      "lessons": [
+        "mkt-l06-marketing-mix-4ps",
+        "mkt-l07-content-social-media",
+        "mkt-l08-simple-campaign",
+        "mkt-l09-measuring-results"
+      ],
+      "objectives": [
+        "Apply the 4Ps of the marketing mix",
+        "Create simple content and campaigns for social media",
+        "Measure marketing results with small, honest numbers"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-marketing",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "mkt-l01-marketing-vs-selling",
+      "moduleId": "m1",
+      "title": "Marketing vs. Selling",
+      "subtitle": "Help people buy; do not just push.",
+      "intro": {
+        "body": "Selling is pushing the product you already have at whoever walks by. Marketing is understanding who your buyers are and what they need, then shaping your product, price, message and place so buying feels natural to them. Selling starts when the product exists; marketing starts earlier, with listening. Picture two food stalls side by side. One owner shouts discounts at everybody. The other noticed that office workers nearby want quick, affordable lunches, and now offers pre-packed meals at a fair price near the right gate. The first is selling harder; the second is marketing smarter. Both sell food, but the second earns repeat customers because the offer fits the people. Marketing does not replace selling; it makes selling much easier."
+      },
+      "objectives": [
+        "Explain the difference between marketing and selling",
+        "Recognize marketing thinking in everyday business situations"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l01-marketing-vs-selling-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "learningObjective": "Explain how marketing differs from selling.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main difference between marketing and selling?",
+          "explanation": "Selling pushes the product that already exists; marketing starts earlier by understanding buyers and fitting product, price, message and place to them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q1-a0",
+              "text": "Marketing is free while selling always costs money"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q1-a1",
+              "text": "Selling happens online while marketing happens in stores"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q1-a2",
+              "text": "Selling pushes the product you have; marketing starts earlier by understanding buyers and fitting the offer to them"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q1-a3",
+              "text": "Marketing is only for large companies"
+            }
+          ],
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q1-a2"
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "learningObjective": "Recognize marketing thinking in a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You run a food stall. You notice nearby office workers want fast, affordable lunches, so you offer pre-packed meals at a fair price right by their gate. What is this an example of?",
+          "explanation": "You matched the offer, price and place to a specific group's need, which is marketing. Shouting about leftovers would be selling harder instead.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q2-a0",
+              "text": "Marketing: fitting the offer to what a specific group needs"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q2-a1",
+              "text": "Selling: pushing whatever is left over at closing time"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q2-a2",
+              "text": "Pure luck that has nothing to do with business skill"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q2-a3",
+              "text": "Secret research that must never be shared"
+            }
+          ],
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q2-a0"
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "learningObjective": "Distinguish a marketing message from a pushy one.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other posts outfit ideas for students on a budget. Why does the second approach count as marketing?",
+          "explanation": "The second shop matches its message to a specific audience's needs instead of pushing at everyone. Volume and loudness have nothing to do with it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q3-a0",
+              "text": "Because posting more often is always marketing"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q3-a1",
+              "text": "Because marketing simply means shouting the loudest"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q3-a2",
+              "text": "Because discounts are never part of marketing"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q3-a3",
+              "text": "Because it matches a message to a specific audience's needs instead of pushing at everyone"
+            }
+          ],
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q3-a3"
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "learningObjective": "Identify a misconception about marketing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement is a common misconception about marketing?",
+          "explanation": "Marketing is not just noise about your product; it starts with listening and fits the offer to buyers. The other statements describe real marketing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-a0",
+              "text": "Marketing starts before the sale, with listening"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-a1",
+              "text": "Marketing is just another word for shouting about your product"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-a2",
+              "text": "Good marketing makes selling easier"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q4-a3",
+              "text": "Marketing involves product, price, message and place"
+            }
+          ],
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q4-a1"
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "learningObjective": "Choose the smarter response to weak sales.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your online shop sells useful items, but almost nobody buys. A friend says: post more, shout louder. What is the smarter first move?",
+          "explanation": "Shouting louder does not fix a mismatch. Studying who actually needs the items and reshaping the offer, price and message for them is marketing.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-q5-a0",
+              "text": "Post the same generic advertisement ten more times a day"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q5-a1",
+              "text": "Cut prices to zero until people finally notice"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q5-a2",
+              "text": "Study who actually needs your items and reshape the offer, price and message for them"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-q5-a3",
+              "text": "Rename the shop with fancier words and wait"
+            }
+          ],
+          "correctAnswerId": "mkt-l01-marketing-vs-selling-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l02-target-audience",
+      "moduleId": "m1",
+      "title": "Identifying Your Target Audience",
+      "subtitle": "Speak to someone specific, not everyone.",
+      "intro": {
+        "body": "A target audience is the specific group of people most likely to buy. Defining it means answering questions: who are they, where do they spend time, what do they buy now, and how much can they spend. A thrift shop that targets everyone ends up talking to no one. The same shop targeting college students on a budget knows to post outfit ideas on the platforms students use, to price per piece, and to keep campus-friendly sizes in stock. The audience shapes the message, the channel and the price. You do not exclude other buyers by choosing a target; you focus your effort where it pays first, then expand later. The clearer the audience, the easier every other decision becomes."
+      },
+      "objectives": [
+        "Define a target audience with useful specifics",
+        "Explain how the audience shapes message, channel and price"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l02-target-audience-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "learningObjective": "Define what a target audience is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a target audience?",
+          "explanation": "A target audience is the specific group most likely to buy from you. Friends, followers and passersby only count if they fit that group.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l02-target-audience-q1-a0",
+              "text": "Every person who has ever seen your advertisement"
+            },
+            {
+              "id": "mkt-l02-target-audience-q1-a1",
+              "text": "The specific group of people most likely to buy from you"
+            },
+            {
+              "id": "mkt-l02-target-audience-q1-a2",
+              "text": "Only your friends and relatives"
+            },
+            {
+              "id": "mkt-l02-target-audience-q1-a3",
+              "text": "Whoever happens to walk past your store"
+            }
+          ],
+          "correctAnswerId": "mkt-l02-target-audience-q1-a1"
+        },
+        {
+          "id": "mkt-l02-target-audience-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "learningObjective": "Evaluate audience definitions for usefulness.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You run a thrift shop and must describe your target audience. Which definition is the most useful?",
+          "explanation": "The useful definition says who they are, what they care about and when and where they shop. The others describe literally everyone.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l02-target-audience-q2-a0",
+              "text": "All people who wear clothes"
+            },
+            {
+              "id": "mkt-l02-target-audience-q2-a1",
+              "text": "Anyone who has money"
+            },
+            {
+              "id": "mkt-l02-target-audience-q2-a2",
+              "text": "Human beings aged zero to ninety-nine"
+            },
+            {
+              "id": "mkt-l02-target-audience-q2-a3",
+              "text": "College students on a budget who shop near campus on weekends"
+            }
+          ],
+          "correctAnswerId": "mkt-l02-target-audience-q2-a3"
+        },
+        {
+          "id": "mkt-l02-target-audience-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "learningObjective": "Connect audience knowledge to channel choice.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How does knowing your target audience help you choose where to advertise?",
+          "explanation": "You post where that group already spends time, not wherever is cheapest or most random. Audience location decides the channel.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l02-target-audience-q3-a0",
+              "text": "You post where that specific group already spends time"
+            },
+            {
+              "id": "mkt-l02-target-audience-q3-a1",
+              "text": "You advertise only in the cheapest places available"
+            },
+            {
+              "id": "mkt-l02-target-audience-q3-a2",
+              "text": "You print flyers and scatter them at random"
+            },
+            {
+              "id": "mkt-l02-target-audience-q3-a3",
+              "text": "It makes no difference at all"
+            }
+          ],
+          "correctAnswerId": "mkt-l02-target-audience-q3-a0"
+        },
+        {
+          "id": "mkt-l02-target-audience-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "learningObjective": "Avoid targeting everyone at once.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which mistake do beginners make when defining an audience?",
+          "explanation": "Targeting everyone makes the message so bland that nobody feels spoken to. Asking about habits and starting with one clear group are the correct moves.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l02-target-audience-q4-a0",
+              "text": "Asking who buys now and how much they spend"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-a1",
+              "text": "Focusing on one clear group first"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-a2",
+              "text": "Trying to target everyone, which makes the message too bland to connect"
+            },
+            {
+              "id": "mkt-l02-target-audience-q4-a3",
+              "text": "Expanding the audience later after early success"
+            }
+          ],
+          "correctAnswerId": "mkt-l02-target-audience-q4-a2"
+        },
+        {
+          "id": "mkt-l02-target-audience-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "learningObjective": "Pick a specific audience over a broad one.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You tutor math online. You can describe your audience as students who struggle before exams, or as everyone who uses the internet. Which do you choose and why?",
+          "explanation": "The specific need tells you the message, the timing and the price. A bigger vague audience gives none of that guidance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l02-target-audience-q5-a0",
+              "text": "Everyone, because a bigger audience is always better"
+            },
+            {
+              "id": "mkt-l02-target-audience-q5-a1",
+              "text": "Students before exams, because the specific need tells you the message, timing and price"
+            },
+            {
+              "id": "mkt-l02-target-audience-q5-a2",
+              "text": "Everyone, because it is more polite"
+            },
+            {
+              "id": "mkt-l02-target-audience-q5-a3",
+              "text": "Neither, because audiences cannot be described"
+            }
+          ],
+          "correctAnswerId": "mkt-l02-target-audience-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l03-customer-needs",
+      "moduleId": "m1",
+      "title": "Understanding Customer Needs",
+      "subtitle": "Sell the outcome, not the feature.",
+      "intro": {
+        "body": "A customer need is the underlying result a person wants, not just the feature on the box. People rarely buy features; they buy outcomes like saving time, saving money, staying comfortable, looking good or feeling safe. A student who buys a bag with a thick strap is not paying for thick straps. She is paying to carry heavy books across campus without her shoulder aching. To find needs, watch what customers do and ask about their situation instead of pitching: what makes this hard, what have you tried, what would make it easier. Their answers reveal the need behind the purchase. When your offer speaks to that need, price and promotion stop feeling like pressure and start feeling like help."
+      },
+      "objectives": [
+        "Distinguish customer needs from product features",
+        "Ask questions that uncover the outcome customers really want"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l03-customer-needs-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "learningObjective": "Identify the need behind a purchase.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A student buys a bag mainly because of its thick strap. What is the need behind the purchase?",
+          "explanation": "The strap is the feature; the need is carrying heavy books comfortably. Customers pay for outcomes, not parts.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-q1-a0",
+              "text": "Owning the newest style on campus"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q1-a1",
+              "text": "Collecting as many bags as possible"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q1-a2",
+              "text": "Impressing the store owner"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q1-a3",
+              "text": "Carrying heavy books comfortably every day"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-q1-a3"
+        },
+        {
+          "id": "mkt-l03-customer-needs-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "learningObjective": "Ask questions that uncover real needs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You sell lunch boxes to office workers. Which question best uncovers their real need?",
+          "explanation": "Asking what makes the situation difficult reveals the outcome they want. Questions about colors, promises and ownership counts reveal nothing useful.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-q2-a0",
+              "text": "Do you prefer the color red?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q2-a1",
+              "text": "What makes packing lunch difficult for you on busy mornings?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q2-a2",
+              "text": "Will you promise to buy from me?"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q2-a3",
+              "text": "How many lunch boxes do you already own?"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-q2-a1"
+        },
+        {
+          "id": "mkt-l03-customer-needs-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "learningObjective": "Separate features from needs.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which pair correctly separates a feature from a need?",
+          "explanation": "Waterproof fabric is a feature; keeping schoolwork dry is the outcome the customer wants. The other pairs swap the two or invent nonsense.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-q3-a0",
+              "text": "Feature: saving money; Need: waterproof fabric"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q3-a1",
+              "text": "Feature: convenience; Need: a zipper"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q3-a2",
+              "text": "Feature: waterproof fabric; Need: keeping schoolwork dry on rainy commutes"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q3-a3",
+              "text": "Feature: happiness; Need: cotton stitching"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-q3-a2"
+        },
+        {
+          "id": "mkt-l03-customer-needs-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "learningObjective": "Correct the features-first misconception.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief is a common mistake about customer needs?",
+          "explanation": "Customers buy outcomes, not features for their own sake. Watching behavior and asking about difficulties are the correct discovery habits.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-q4-a0",
+              "text": "Assuming customers buy features for their own sake"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-a1",
+              "text": "Watching what customers actually do"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-a2",
+              "text": "Asking what makes their situation difficult"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q4-a3",
+              "text": "Looking for the outcome behind the purchase"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-q4-a0"
+        },
+        {
+          "id": "mkt-l03-customer-needs-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "learningObjective": "Improve a product around the outcome that sells.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Parents say your review workbooks look plain, yet they keep buying them because their children finally pass their exams. What should guide your next version?",
+          "explanation": "The proven outcome is passing exams, so improve clarity around it rather than chasing looks or cutting content. The need, not the complaint about looks, drives the design.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-q5-a0",
+              "text": "Add more decorations, since appearance must be the true need"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q5-a1",
+              "text": "Remove content to make printing cheaper"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q5-a2",
+              "text": "Ignore buyers and copy a fancier competitor"
+            },
+            {
+              "id": "mkt-l03-customer-needs-q5-a3",
+              "text": "Keep the outcome that works, passing exams, and improve clarity around it"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l04-brand-identity-positioning",
+      "moduleId": "m1",
+      "title": "Brand Identity and Positioning",
+      "subtitle": "Be recognizable; own one clear spot.",
+      "intro": {
+        "body": "Brand identity is how your business looks, sounds and feels: the name, colors, tone and style people recognize at a glance. Positioning is the specific spot your business occupies in a customer's mind compared with alternatives, like the affordable one or the fastest one. Two milk tea stands can serve similar drinks, yet one becomes the cheap, quick treat for students with bright cups and playful captions, while the other becomes the calm, premium corner for special afternoons. Each is consistent, so customers know what to expect before they arrive. Choose a position you can deliver, then let your identity express it the same way everywhere: signs, posts, packaging and replies. Consistency is what turns a stand into a brand."
+      },
+      "objectives": [
+        "Describe brand identity and positioning and how they differ",
+        "Keep identity consistent with the position you choose"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l04-brand-identity-positioning-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Define brand positioning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is brand positioning?",
+          "explanation": "Positioning is the spot you occupy in the customer's mind compared with alternatives. Fonts, legal names and sales numbers are not positioning.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q1-a0",
+              "text": "The specific spot your business occupies in customers' minds compared with alternatives"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q1-a1",
+              "text": "The font used on your price list"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q1-a2",
+              "text": "The legal registration of your business name"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q1-a3",
+              "text": "The number of products you sell per day"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q1-a0"
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Align identity choices with a chosen position.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You want your milk tea stand to be the affordable quick treat for students. Which choice fits that positioning?",
+          "explanation": "Bright cups, fast service and student prices express an affordable, quick position. Luxury themes and premium prices contradict it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q2-a0",
+              "text": "Slow service with long seated tastings"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q2-a1",
+              "text": "Prices far above every competitor nearby"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q2-a2",
+              "text": "Bright simple cups, fast counter service and student-friendly prices"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q2-a3",
+              "text": "A quiet luxury theme with formal language"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q2-a2"
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Separate identity from positioning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which pair correctly separates brand identity from positioning?",
+          "explanation": "Identity is the recognizable look, sound and style; positioning is the place you hold in the customer's mind. They work together but are different.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q3-a0",
+              "text": "Identity: being the cheapest in town; Positioning: your color palette"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q3-a1",
+              "text": "Identity: your colors, tone and style; Positioning: your place in the customer's mind"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q3-a2",
+              "text": "Identity: your daily sales; Positioning: your supplier list"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q3-a3",
+              "text": "They are two names for exactly the same thing"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q3-a1"
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Avoid inconsistency that confuses customers.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which habit causes customers to become confused about a brand?",
+          "explanation": "Switching style and message weekly erases recognition and trust. Consistency across signs, posts, packaging and replies is what builds a brand.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-a0",
+              "text": "Keeping the same tone across posts and replies"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-a1",
+              "text": "Choosing a position you can actually deliver"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-a2",
+              "text": "Matching your signs, posts and packaging"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q4-a3",
+              "text": "Switching your style and message every week to chase trends"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q4-a3"
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "learningObjective": "Protect positioning when choosing content.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your tutoring brand is positioned as patient help for struggling students. A follower suggests posting harsh jokes about slow learners for laughs. What should you do?",
+          "explanation": "The joke contradicts the patient, supportive position and would confuse or hurt the exact audience you serve. Consistency protects the brand.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-q5-a0",
+              "text": "Decline, because it contradicts your positioning and would confuse your audience"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q5-a1",
+              "text": "Post it, since any attention is good attention"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q5-a2",
+              "text": "Post it only on weekends"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-q5-a3",
+              "text": "Change your positioning to match the joke"
+            }
+          ],
+          "correctAnswerId": "mkt-l04-brand-identity-positioning-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l05-customer-journey",
+      "moduleId": "m1",
+      "title": "The Customer Journey",
+      "subtitle": "From first glance to repeat buyer.",
+      "intro": {
+        "body": "The customer journey is the path a person travels from never having heard of you to buying, and hopefully returning. Four stages help: awareness, when they first hear you exist; consideration, when they compare and ask questions; purchase, when they buy; and afterward, when they decide whether to come back. Each stage needs a different push. Someone in awareness needs a clear first impression, like a short helpful post. Someone in consideration needs trust, like honest photos and quick answers. A new buyer needs a smooth order and a friendly follow-up. An online plant seller might post simple care tips for awareness, reply fast with real photos during consideration, and send watering reminders afterward that quietly earn the second purchase."
+      },
+      "objectives": [
+        "Name the stages of a simple customer journey",
+        "Match marketing actions to each stage of the journey"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l05-customer-journey-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "learningObjective": "Recall the stages of the customer journey.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which list shows a simple customer journey in the correct order?",
+          "explanation": "People first become aware, then consider and compare, then purchase, and afterward decide whether to return. Every other order skips a stage.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l05-customer-journey-q1-a0",
+              "text": "Purchase, awareness, consideration, repeat"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q1-a1",
+              "text": "Consideration, purchase, awareness, return"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q1-a2",
+              "text": "Awareness, consideration, purchase, and the after stage"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q1-a3",
+              "text": "Repeat, purchase, consideration, awareness"
+            }
+          ],
+          "correctAnswerId": "mkt-l05-customer-journey-q1-a2"
+        },
+        {
+          "id": "mkt-l05-customer-journey-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "learningObjective": "Match a stage to the right response.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Someone asks on your plant shop's page: does this plant survive indoors with little sunlight? Which journey stage is this, and what response fits it?",
+          "explanation": "A pre-purchase question is consideration, which needs trust: honest, quick answers with real photos. Pushing payment or ignoring the buyer loses the sale.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l05-customer-journey-q2-a0",
+              "text": "Awareness; post a general advertisement instead"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q2-a1",
+              "text": "Purchase; send a payment link immediately"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q2-a2",
+              "text": "The after stage; send watering reminders"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q2-a3",
+              "text": "Consideration; answer honestly and quickly with photos and care details"
+            }
+          ],
+          "correctAnswerId": "mkt-l05-customer-journey-q2-a3"
+        },
+        {
+          "id": "mkt-l05-customer-journey-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "learningObjective": "Diagnose which journey stage needs attention.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which journey stage needs the most attention?",
+          "explanation": "Repeat business is built in the after stage: thank buyers, follow up and give a reason to come back. More hashtags will not fix a missing after stage.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l05-customer-journey-q3-a0",
+              "text": "The after stage: follow up, thank buyers and give a reason to come back"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q3-a1",
+              "text": "Awareness: add ten more hashtags to every post"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q3-a2",
+              "text": "Consideration: hide the prices to create mystery"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q3-a3",
+              "text": "Purchase: make checkout slower and more formal"
+            }
+          ],
+          "correctAnswerId": "mkt-l05-customer-journey-q3-a0"
+        },
+        {
+          "id": "mkt-l05-customer-journey-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "learningObjective": "Correct the misconception that marketing ends at purchase.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief is a common mistake about the customer journey?",
+          "explanation": "The after stage decides whether buyers return, so work continues after purchase. Different stages and trust signals are correct ideas, not mistakes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l05-customer-journey-q4-a0",
+              "text": "Different stages need different messages"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-a1",
+              "text": "Once someone buys, the marketing work is finished"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-a2",
+              "text": "Consideration buyers need trust signals like honest photos"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q4-a3",
+              "text": "Awareness is about making a clear first impression"
+            }
+          ],
+          "correctAnswerId": "mkt-l05-customer-journey-q4-a1"
+        },
+        {
+          "id": "mkt-l05-customer-journey-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "learningObjective": "Fix a weak after-purchase stage.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You sell review workbooks. Sales are fine, but buyers never reorder for the next grading period. Using the journey, what is your best move?",
+          "explanation": "The problem is the after stage, so add follow-up with next-period bundles and study tips. More awareness spending would reach strangers while ignoring proven buyers.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l05-customer-journey-q5-a0",
+              "text": "Spend everything on more awareness posts"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q5-a1",
+              "text": "Lower prices for strangers only"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q5-a2",
+              "text": "Add an after-purchase step: a follow-up message with next-period bundles and study tips"
+            },
+            {
+              "id": "mkt-l05-customer-journey-q5-a3",
+              "text": "Ignore old buyers and hunt only for new ones"
+            }
+          ],
+          "correctAnswerId": "mkt-l05-customer-journey-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l06-marketing-mix-4ps",
+      "moduleId": "m2",
+      "title": "The Marketing Mix: The 4Ps",
+      "subtitle": "Product, price, place, promotion together.",
+      "intro": {
+        "body": "The marketing mix checks four decisions together, called the 4Ps. Product is what you sell, including quality and packaging. Price is what customers pay. Place is where they can get it. Promotion is how they hear about it. The mix works when the four fit each other and your target audience. A student snack delivery might be: warm, affordable sandwiches as the product; thirty-five pesos as the price; the campus gate at seven in the morning as the place; and posts in class group chats as promotion. Change one P and the others wobble: a premium price clashes with a humble cart, and a great product at the wrong place never gets bought. Check the four Ps as one set."
+      },
+      "objectives": [
+        "Name the 4Ps and what each one decides",
+        "Check that product, price, place and promotion fit together"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l06-marketing-mix-4ps-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "learningObjective": "Name the 4Ps of the marketing mix.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What are the 4Ps of the marketing mix?",
+          "explanation": "The 4Ps are product, price, place and promotion. The other lists are made-up sets.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q1-a0",
+              "text": "People, papers, permits, printers"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q1-a1",
+              "text": "Product, price, place, promotion"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q1-a2",
+              "text": "Plan, profit, purpose, pride"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q1-a3",
+              "text": "Past, present, pending, potential"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q1-a1"
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "learningObjective": "Diagnose which P needs fixing.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You sell cold drinks from a cart. Sales are slow because your cart sits two streets away from where students actually pass. Which P needs fixing first?",
+          "explanation": "Where and when customers can get the product is place. The drink, the price and remote posts cannot fix a location problem.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q2-a0",
+              "text": "Place: move the cart closer to student foot traffic"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q2-a1",
+              "text": "Product: change the drink recipe entirely"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q2-a2",
+              "text": "Price: cut prices in half immediately"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q2-a3",
+              "text": "Promotion: post more on distant channels"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q2-a0"
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "learningObjective": "Distinguish promotion from place.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which choice is about promotion rather than place?",
+          "explanation": "Posting the menu is how people hear about the product, which is promotion. Opening stalls, shelves and delivery spots are all place.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q3-a0",
+              "text": "Opening a second stall near the terminal"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q3-a1",
+              "text": "Selling through a classmate's canteen shelf"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q3-a2",
+              "text": "Delivering to dorm gates at lunch hour"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q3-a3",
+              "text": "Posting today's menu in class group chats"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q3-a3"
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "learningObjective": "Correct the one-P-at-a-time misconception.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which belief is a common mistake about the marketing mix?",
+          "explanation": "The Ps interact, so perfecting one alone fails: a premium price clashes with a humble cart. The other statements are correct parts of the mix.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-a0",
+              "text": "The 4Ps should fit your target audience"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-a1",
+              "text": "Changing the price affects the rest of the mix"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-a2",
+              "text": "You can perfect each P separately and ignore how they fit together"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q4-a3",
+              "text": "Place includes where and when customers can buy"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q4-a2"
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "learningObjective": "Rebalance the mix when costs change.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your sandwich sells at ₱35, but you now use imported cheese that triples your cost. According to the lesson, what must you do?",
+          "explanation": "The mix must be rebalanced: return to affordable ingredients or raise the price to match. Ignoring cost or out-shouting it fixes nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q5-a0",
+              "text": "Keep everything the same and hope the costs disappear"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q5-a1",
+              "text": "Adjust the mix: return to affordable ingredients or raise the price to match"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q5-a2",
+              "text": "Stop checking the other Ps entirely"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-q5-a3",
+              "text": "Promote much harder to hide the cost problem"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l07-content-social-media",
+      "moduleId": "m2",
+      "title": "Content and Social Media Marketing",
+      "subtitle": "Post things people actually value.",
+      "intro": {
+        "body": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them. On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers. The test for every post is simple: would my target audience save, share or enjoy it even without buying? A tutoring service that posts one short math tip each evening builds trust with parents before anyone enrolls; a page that posts only buy now ads gets scrolled past. Consistency beats bursts: three useful posts a week for months outrank twenty posts in a day then silence. Keep captions short, keep the same style, and answer comments quickly, because replies are content too."
+      },
+      "objectives": [
+        "Choose content that your target audience genuinely values",
+        "Stay consistent and treat replies as part of the content"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l07-content-social-media-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "learningObjective": "Define content marketing on social media.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is content marketing on social media?",
+          "explanation": "Content marketing shares material the audience values so they find and trust you. It is not ad volume, price lists or copying.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l07-content-social-media-q1-a0",
+              "text": "Paying for as many advertisements as possible"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q1-a1",
+              "text": "Posting only price lists"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q1-a2",
+              "text": "Copying competitors' pages word for word"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q1-a3",
+              "text": "Posting material your audience values so they find and trust you"
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-q1-a3"
+        },
+        {
+          "id": "mkt-l07-content-social-media-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "learningObjective": "Evaluate posts against the value test.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You run a tutoring service and must post something today. Which post best passes the value test?",
+          "explanation": "A short useful tip helps the audience even if they never buy, which is the test. Pure pressure posts and off-topic text fail it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l07-content-social-media-q2-a0",
+              "text": "BUY NOW OR REGRET FOREVER"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q2-a1",
+              "text": "A blurry photo with no caption"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q2-a2",
+              "text": "One short tip: how to check a division answer in five seconds"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q2-a3",
+              "text": "A long post about your childhood dreams"
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-q2-a2"
+        },
+        {
+          "id": "mkt-l07-content-social-media-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "learningObjective": "Contrast value posts with hard-sell posts.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "How is a useful tip post different from a hard-sell advertisement post?",
+          "explanation": "A tip gives value first and builds trust over time; a hard sell asks for the purchase immediately. The difference is the exchange, not the length.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l07-content-social-media-q3-a0",
+              "text": "Tip posts always cost more money to make"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q3-a1",
+              "text": "Tip posts give value first and build trust, while hard-sell ads push a purchase immediately"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q3-a2",
+              "text": "Advertisements are always longer than tips"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q3-a3",
+              "text": "There is no difference; both are identical"
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-q3-a1"
+        },
+        {
+          "id": "mkt-l07-content-social-media-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "learningObjective": "Correct the burst-posting misconception.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief is a common mistake about social content?",
+          "explanation": "Twenty posts in one day followed by silence helps nobody; steady consistency wins. The other statements are the lesson's actual advice.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l07-content-social-media-q4-a0",
+              "text": "Posting twenty times in one day and then going silent is a good strategy"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-a1",
+              "text": "Answering comments quickly is part of your content"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-a2",
+              "text": "Consistency over months beats random bursts"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q4-a3",
+              "text": "Behind-the-scenes posts can interest an audience"
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-q4-a0"
+        },
+        {
+          "id": "mkt-l07-content-social-media-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "learningObjective": "Fix unanswered questions on a growing page.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your thrift page grew from outfit posts, but comments asking about sizes and payment go unanswered for days. What is the best fix?",
+          "explanation": "Quick replies build trust and are content themselves, exactly as the lesson says. Ignoring, deleting or pausing all damage the trust the outfit posts built.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l07-content-social-media-q5-a0",
+              "text": "Post more outfit photos and ignore the comments"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q5-a1",
+              "text": "Delete the questions so the page looks tidy"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q5-a2",
+              "text": "Stop posting until the questions stop coming"
+            },
+            {
+              "id": "mkt-l07-content-social-media-q5-a3",
+              "text": "Reply to every question quickly; replies build trust and are content too"
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l08-simple-campaign",
+      "moduleId": "m2",
+      "title": "Planning a Simple Marketing Campaign",
+      "subtitle": "One goal, one message, one measure.",
+      "intro": {
+        "body": "A marketing campaign is a push with a plan, not just posting and hoping. A simple campaign answers five questions: What is the goal, stated as a number? Who is the audience? What is the one message? Which channels carry it? By when does it end, and which number measures success? A food stall, for example, wants fifty new orders this weekend from nearby dorm students. The message is buy one, get one before nine in the morning. The channels are dorm group chats and two handouts at the gate. Measure orders against a normal weekend. One goal, one audience, one message, a deadline and one number: that structure keeps small budgets honest and shows whether the campaign paid off."
+      },
+      "objectives": [
+        "Structure a campaign with goal, audience, message, channels and deadline",
+        "Set one clear number to judge whether a campaign worked"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l08-simple-campaign-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Define what makes a campaign different.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a marketing campaign different from everyday posting?",
+          "explanation": "A campaign is a planned push: specific goal, audience, message, channels, a deadline and one measuring number. Everyday posting has none of that structure.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l08-simple-campaign-q1-a0",
+              "text": "It has a specific goal, audience, message, channels, timeframe and one number to measure"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q1-a1",
+              "text": "It costs nothing and needs no planning"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q1-a2",
+              "text": "It only runs during holidays"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q1-a3",
+              "text": "It replaces all other marketing forever"
+            }
+          ],
+          "correctAnswerId": "mkt-l08-simple-campaign-q1-a0"
+        },
+        {
+          "id": "mkt-l08-simple-campaign-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Set a campaign goal as a number.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your food stall plans a weekend promo. Which goal follows the lesson best?",
+          "explanation": "A goal must be one clear number from a defined audience. Vague hopes like going viral cannot be measured or judged.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l08-simple-campaign-q2-a0",
+              "text": "Become viral and famous somehow"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q2-a1",
+              "text": "Get fifty new orders this weekend from nearby dorm students"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q2-a2",
+              "text": "Make everyone in the city love us"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q2-a3",
+              "text": "Post as much as possible and see what happens"
+            }
+          ],
+          "correctAnswerId": "mkt-l08-simple-campaign-q2-a1"
+        },
+        {
+          "id": "mkt-l08-simple-campaign-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Match channels to the campaign audience.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your campaign audience is dorm students and your message is buy one, get one before nine in the morning. Which channel choice fits?",
+          "explanation": "Channels must reach the stated audience where they already are: dorm chats and campus gates. Malls, radios and distant billboards miss them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l08-simple-campaign-q3-a0",
+              "text": "Radio jingles broadcast during office hours"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q3-a1",
+              "text": "Posters inside a distant shopping mall"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q3-a2",
+              "text": "Dorm group chats and handouts at the campus gate"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q3-a3",
+              "text": "Billboards spread across the whole province"
+            }
+          ],
+          "correctAnswerId": "mkt-l08-simple-campaign-q3-a2"
+        },
+        {
+          "id": "mkt-l08-simple-campaign-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Recognize why unmeasured campaigns teach nothing.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which mistake makes it impossible to judge a campaign afterwards?",
+          "explanation": "Without recorded numbers there is nothing to compare against, so success stays a guess. Goals, channels and deadlines all support measurement.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l08-simple-campaign-q4-a0",
+              "text": "Setting one clear goal number"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-a1",
+              "text": "Choosing channels where the audience already is"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-a2",
+              "text": "Setting an end date for the campaign"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q4-a3",
+              "text": "Running the promo without recording any numbers to compare against"
+            }
+          ],
+          "correctAnswerId": "mkt-l08-simple-campaign-q4-a3"
+        },
+        {
+          "id": "mkt-l08-simple-campaign-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "learningObjective": "Judge campaign results against costs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A normal weekend brings your stall thirty orders. The promo weekend brought forty-five, after paying for handouts and free items. What is the honest conclusion?",
+          "explanation": "The campaign added about fifteen orders; whether it paid off depends on comparing that gain with the promo costs. Both extreme judgments ignore the comparison.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l08-simple-campaign-q5-a0",
+              "text": "The campaign failed completely and must never be repeated"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q5-a1",
+              "text": "The campaign added about fifteen orders; compare that gain against the promo costs to decide whether it paid off"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q5-a2",
+              "text": "Numbers do not matter; only feelings do"
+            },
+            {
+              "id": "mkt-l08-simple-campaign-q5-a3",
+              "text": "The campaign succeeded wildly beyond all expectations"
+            }
+          ],
+          "correctAnswerId": "mkt-l08-simple-campaign-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "mkt-l09-measuring-results",
+      "moduleId": "m2",
+      "title": "Measuring Marketing Results",
+      "subtitle": "Track small numbers and learn fast.",
+      "intro": {
+        "body": "Measuring results means watching numbers. Reach tells how many people saw a post. Engagement tells how many reacted, commented or saved. The numbers that matter most are inquiries, orders and sales, plus what each result cost you. A number alone says little; compare it with a previous week or a similar post. One post reached two thousand people and brought five orders, while a modest post reached three hundred and brought twenty. The bigger reach looks impressive, but the smaller post did four times more business; learn from what it did differently. Track results in a notebook each week. Once you know which actions produce orders, you can spend your budget on what works and stop feeding vanity numbers."
+      },
+      "objectives": [
+        "Track reach, engagement and result numbers for marketing actions",
+        "Compare numbers over time instead of trusting single impressive figures"
+      ],
+      "questions": [
+        {
+          "id": "mkt-l09-measuring-results-q1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Recall which numbers matter most.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which numbers matter most when judging marketing results?",
+          "explanation": "Inquiries, orders, sales and their costs show whether marketing worked. Likes and hashtags are surface numbers that can hide failure.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l09-measuring-results-q1-a0",
+              "text": "Only likes and follower counts"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q1-a1",
+              "text": "How colorful the posts look"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q1-a2",
+              "text": "Inquiries, orders, sales, and what each result cost you"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q1-a3",
+              "text": "The number of hashtags per post"
+            }
+          ],
+          "correctAnswerId": "mkt-l09-measuring-results-q1-a2"
+        },
+        {
+          "id": "mkt-l09-measuring-results-q2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Compare posts by results, not reach.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Post A reached two thousand people and brought five orders. Post B reached three hundred people and brought twenty orders. What should you conclude?",
+          "explanation": "Post B produced four times more orders from a fraction of the reach, so study and copy what it did. Big reach alone proved nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l09-measuring-results-q2-a0",
+              "text": "Post B performed far better for sales; study what it did differently"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q2-a1",
+              "text": "Post A is better because bigger reach always wins"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q2-a2",
+              "text": "Both posts are identical in value"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q2-a3",
+              "text": "Reach has no meaning at all"
+            }
+          ],
+          "correctAnswerId": "mkt-l09-measuring-results-q2-a0"
+        },
+        {
+          "id": "mkt-l09-measuring-results-q3",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Compare results against a baseline.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You want to know whether this week's campaign worked. What is the most direct comparison?",
+          "explanation": "Compare this week's orders with a normal week before the campaign. Celebrities, lifetime totals and vibes are not baselines.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "mkt-l09-measuring-results-q3-a0",
+              "text": "Compare your follower count with a celebrity's"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q3-a1",
+              "text": "Compare this week's orders with a normal week before the campaign"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q3-a2",
+              "text": "Count the total likes the page has ever received"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q3-a3",
+              "text": "Ask friends whether the campaign felt good"
+            }
+          ],
+          "correctAnswerId": "mkt-l09-measuring-results-q3-a1"
+        },
+        {
+          "id": "mkt-l09-measuring-results-q4",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Recognize vanity metrics.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which behavior is known as chasing vanity numbers?",
+          "explanation": "Celebrating reach while ignoring sales is vanity, because reach does not pay rent. Tracking orders, comparisons and records are the healthy habits.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "mkt-l09-measuring-results-q4-a0",
+              "text": "Tracking orders and what they cost"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-a1",
+              "text": "Comparing results week over week"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-a2",
+              "text": "Recording inquiries in a notebook"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q4-a3",
+              "text": "Celebrating huge reach while ignoring that it produced no sales"
+            }
+          ],
+          "correctAnswerId": "mkt-l09-measuring-results-q4-a3"
+        },
+        {
+          "id": "mkt-l09-measuring-results-q5",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "learningObjective": "Spend budget on what produces orders.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your small budget covers either boosting the funny post with big reach but zero orders, or the plain tips post that quietly brings questions and orders daily. What do you do?",
+          "explanation": "Budget belongs with what produces orders at low cost, which is the tips post. Boosting the funny post feeds a vanity number.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "mkt-l09-measuring-results-q5-a0",
+              "text": "Boost the funny post; reach is the only metric that matters"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q5-a1",
+              "text": "Split the budget evenly, since logic is overrated"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q5-a2",
+              "text": "Support the tips post, because it produces inquiries and orders at a low cost"
+            },
+            {
+              "id": "mkt-l09-measuring-results-q5-a3",
+              "text": "Stop all spending and delete the page"
+            }
+          ],
+          "correctAnswerId": "mkt-l09-measuring-results-q5-a2"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-marketing",
+        "count": 15
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 import { AppState, CompanionId, CompanionInfo } from '@/types';
-import { getCourse, isModuleCompleted } from '@/features/learning/courseRegistry';
+import { getCourse, isModuleCompleted, isModuleCompletedFromOutline } from '@/features/learning/courseRegistry';
 
 /**
  * The five original Kodumi companions. Nimbus is available from the start;
@@ -67,8 +67,12 @@ export function isCompanionUnlocked(id: CompanionId, state: AppState): boolean {
     case 'moss':
       return state.streak >= 3;
     case 'ember': {
-      const course = getCourse('python-foundations');
+      // Metadata-only check: works before the Python course content is loaded.
       const progress = state.courses['python-foundations'];
+      if (progress && isModuleCompletedFromOutline('python-foundations', 'm2', progress)) {
+        return true;
+      }
+      const course = getCourse('python-foundations');
       return Boolean(course && progress && isModuleCompleted(course, 'm2', progress));
     }
     case 'orbit':

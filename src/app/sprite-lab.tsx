@@ -18,7 +18,7 @@ import {
   type CompanionEntry,
 } from '@/features/companions/catalog';
 import { EXPRESSIONS } from '@/features/companions/expressions';
-import { getCourse, courseOrder } from '@/features/learning/courseRegistry';
+import { COURSE_OUTLINES } from '@/features/learning/courseRegistry';
 import { milestoneProgress } from '@/features/companions/milestones';
 import type { AppState } from '@/types';
 
@@ -209,9 +209,10 @@ const SIM_LABELS: Record<SimLevel, string> = {
 /** Builds a synthetic AppState for the simulator (never persisted). */
 function buildSimulatedState(base: AppState | null | undefined, level: SimLevel): AppState | null {
   if (!base || level === 'none') return null;
-  const python = getCourse('python-foundations');
-  if (!python) return base;
-  const order = courseOrder(python).map((l) => l.id);
+  // Metadata-only lesson order from the outlines - no course content needed.
+  const pythonOutline = COURSE_OUTLINES['python-foundations'];
+  if (!pythonOutline) return base;
+  const order = pythonOutline.modules.flatMap((m) => m.lessons);
 
   const lessons = (n: number) => order.slice(0, n);
   const courses: AppState['courses'] = {
@@ -233,8 +234,8 @@ function buildSimulatedState(base: AppState | null | undefined, level: SimLevel)
     // Mark whole modules complete via full lesson lists.
     courses['python-foundations'].completedLessonIds = [...order];
     if (level === 'courses-2') {
-      const ai = getCourse('ai-foundations');
-      if (ai) {
+      const aiOutline = COURSE_OUTLINES['ai-foundations'];
+      if (aiOutline) {
         courses['ai-foundations'] = {
           ...(base.courses['ai-foundations'] ?? {
             courseId: 'ai-foundations',
@@ -242,7 +243,7 @@ function buildSimulatedState(base: AppState | null | undefined, level: SimLevel)
             testedOut: [],
             lastLessonId: null,
           }),
-          completedLessonIds: courseOrder(ai).map((l) => l.id),
+          completedLessonIds: aiOutline.modules.flatMap((m) => m.lessons),
         };
       }
     }

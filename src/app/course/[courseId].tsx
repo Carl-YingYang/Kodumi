@@ -63,7 +63,7 @@ export default function CourseOverviewScreen() {
   const styles = useMemo(() => makeStyles(C), [C]);
   const accents = useMemo(() => accentBg(C), [C]);
 
-  // Bundled catalog courses resolve synchronously; custom Game Master courses
+  // Bundled catalog courses load on demand; custom Game Master courses
   // hydrate from the offline cache and refresh from Supabase.
   const resolved = useResolvedCourse(courseId);
 
@@ -193,6 +193,9 @@ export default function CourseOverviewScreen() {
       <View style={[styles.root, styles.center]}>
         <NeoCard>
           <Text style={styles.errorTitle}>{resolved.error ?? 'Course not found'}</Text>
+          {resolved.error ? (
+            <NeoButton label="Try again" icon="refresh" onPress={resolved.retry} style={{ marginTop: 12 }} />
+          ) : null}
           <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
         </NeoCard>
       </View>

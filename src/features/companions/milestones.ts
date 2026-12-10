@@ -5,7 +5,12 @@
  * touched here. Claiming a milestone writes only to the local market store.
  */
 import { AppState } from '@/types';
-import { getCourse, isCourseCompleted, isModuleCompleted } from '@/features/learning/courseRegistry';
+import {
+  COURSE_OUTLINES,
+  isCourseCompletedFromOutline,
+  isModuleCompletedFromOutline,
+  outlineFor,
+} from '@/features/learning/courseRegistry';
 
 export interface MilestoneProgress {
   /** Human requirement ("Complete 10 lessons"). */
@@ -24,11 +29,12 @@ export function totalLessonsCompleted(state: AppState): number {
 /** Number of units (modules) completed across ALL courses. */
 export function totalUnitsCompleted(state: AppState): number {
   let count = 0;
+  // Metadata-only: outlines mirror each bundled course's module structure.
   for (const [courseId, progress] of Object.entries(state.courses)) {
-    const course = getCourse(courseId);
-    if (!course) continue;
-    for (const mod of course.modules) {
-      if (isModuleCompleted(course, mod.id, progress)) count += 1;
+    const outline = COURSE_OUTLINES[courseId];
+    if (!outline) continue;
+    for (const mod of outline.modules) {
+      if (isModuleCompletedFromOutline(courseId, mod.id, progress)) count += 1;
     }
   }
   return count;
@@ -38,17 +44,16 @@ export function totalUnitsCompleted(state: AppState): number {
 export function totalCoursesCompleted(state: AppState): number {
   let count = 0;
   for (const [courseId, progress] of Object.entries(state.courses)) {
-    const course = getCourse(courseId);
-    if (course && isCourseCompleted(course, progress)) count += 1;
+    if (COURSE_OUTLINES[courseId] && isCourseCompletedFromOutline(courseId, progress)) count += 1;
   }
   return count;
 }
 
 function modulesCompletedIn(courseId: string, state: AppState): number {
-  const course = getCourse(courseId);
+  const outline = outlineFor(courseId);
   const progress = state.courses[courseId];
-  if (!course || !progress) return 0;
-  return course.modules.filter((m) => isModuleCompleted(course, m.id, progress)).length;
+  if (!outline || !progress) return 0;
+  return outline.modules.filter((m) => isModuleCompletedFromOutline(courseId, m.id, progress)).length;
 }
 
 function lessonsIn(courseId: string, state: AppState): number {
@@ -74,11 +79,15 @@ export const MILESTONES: Record<string, (state: AppState) => { current: number; 
     label: 'Finish Python Foundations Unit 2',
   }),
   'python-course': (s) => {
-    const course = getCourse('python-foundations');
     const progress = s.courses['python-foundations'];
-    const pct = course && progress ? Math.min(1, totalLessonsCompleted({ ...s, courses: { [course.id]: progress } }) / course.lessons.length) : 0;
+    const outline = outlineFor('python-foundations');
+    const total = outline?.lessonCount ?? 0;
+    const pct =
+      progress && total > 0
+        ? Math.min(1, totalLessonsCompleted({ ...s, courses: { 'python-foundations': progress } }) / total)
+        : 0;
     return {
-      current: course && progress && isCourseCompleted(course, progress) ? 1 : pct,
+      current: progress && isCourseCompletedFromOutline('python-foundations', progress) ? 1 : pct,
       target: 1,
       label: 'Finish Python Foundations',
     };

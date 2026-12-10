@@ -1,0 +1,1842 @@
+{
+  "id": "project-management-basics",
+  "title": "Project Management Basics",
+  "language": "project-management",
+  "description": "Plan and finish real projects: goals, scope, tasks, milestones, timelines, teamwork, risks and a clean handover.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "lavender",
+  "objectives": [
+    "Define clear goals, scope and success criteria for any project",
+    "Break project work into manageable, assignable tasks",
+    "Build realistic timelines with milestones and dependencies",
+    "Communicate and collaborate effectively with a project team",
+    "Manage risks and close projects cleanly"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Planning a Project",
+      "description": "Before any work starts, get clear on what the project is, who it serves and what done looks like. Learn goals, scope, stakeholders and how to break work into tasks.",
+      "accent": "blue",
+      "lessons": [
+        "pm-l01-what-is-a-project",
+        "pm-l02-goals-and-success-criteria",
+        "pm-l03-scope-and-deliverables",
+        "pm-l04-stakeholders-responsibilities",
+        "pm-l05-breaking-work-into-tasks"
+      ],
+      "objectives": [
+        "Set goals and success criteria that guide decisions",
+        "Draw scope boundaries and list deliverables clearly",
+        "Break big work into tasks a team can actually do"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-project-management",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Managing a Project",
+      "description": "Once work is moving, keep it moving. Sequence tasks into a timeline, communicate with your team, manage risks and close the project with nothing left hanging.",
+      "accent": "mint",
+      "lessons": [
+        "pm-l06-milestones-dependencies",
+        "pm-l07-realistic-timeline",
+        "pm-l08-team-communication",
+        "pm-l09-managing-risks",
+        "pm-l10-tracking-and-closing"
+      ],
+      "objectives": [
+        "Sequence tasks and set meaningful milestones",
+        "Build a timeline the team can realistically follow",
+        "Track progress, manage risks and close projects cleanly"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-project-management",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "pm-l01-what-is-a-project",
+      "moduleId": "m1",
+      "title": "What Is a Project?",
+      "subtitle": "Temporary work with a definite finish line.",
+      "intro": {
+        "body": "A project is temporary work that produces a unique result. It has a clear start, a planned end and a finished outcome you can point to. That separates it from routine operations, which repeat forever. Organizing a barangay cleanup drive is a project: it starts with planning, ends on cleanup day and leaves a cleaner street behind. Sweeping that street every Saturday is operations, because it never really ends. Knowing the difference matters, because projects need planning, a budget and a team assembled for one purpose, while routines need systems that keep running. So when someone hands you a pile of tasks and calls it a project, first ask whether the work actually finishes."
+      },
+      "objectives": [
+        "Recognize what makes work a project rather than routine work",
+        "Identify the start, end and result that define a project"
+      ],
+      "questions": [
+        {
+          "id": "pm-l01-what-is-a-project-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Recognize what makes work a project rather than routine work.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your class organization is preparing a one-day leadership seminar that ends when the seminar day is over. Which statement best describes this work?",
+          "explanation": "The seminar has a start, a planned end and a one-time result, which is exactly what defines a project. Being temporary with a unique outcome matters more than how many people help.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q1-a0",
+              "text": "It is routine work because students hold activities every year"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q1-a1",
+              "text": "It is maintenance work that never ends"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q1-a2",
+              "text": "It is a project, because it is temporary work with a planned end and a unique result"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q1-a3",
+              "text": "It is operations, because many people are involved"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q1-a2"
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify real projects in everyday situations.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of the following is a project?",
+          "explanation": "Repainting has a fixed start and finish and produces a one-time result. The other choices are recurring routines that never conclude.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q2-a0",
+              "text": "Repainting the family carinderia before it reopens next month"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q2-a1",
+              "text": "Cooking adobo every morning for customers"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q2-a2",
+              "text": "Restocking shelf goods in a sari-sari store"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q2-a3",
+              "text": "Watering the school garden every afternoon"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q2-a0"
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Distinguish projects from ongoing operations.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What clearly separates a project from routine operations?",
+          "explanation": "Temporariness and a unique result define a project. Budget size and who does the work do not separate the two.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q3-a0",
+              "text": "A project always needs a bigger budget"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q3-a1",
+              "text": "A project is always done by hired professionals"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q3-a2",
+              "text": "Operations are always less important than projects"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q3-a3",
+              "text": "A project is temporary and ends with a unique result, while operations repeat continuously"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q3-a3"
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Explain why even small projects need management.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A teammate says, 'We do not need project management for our small cleanup drive because it is only one day.' What is the best assessment of this claim?",
+          "explanation": "Length does not remove the need for planning; even a one-day event needs tasks, owners and a schedule. The claim confuses how long a project is with whether it needs managing.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q4-a0",
+              "text": "Correct, because one-day events organize themselves"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q4-a1",
+              "text": "Incorrect, because even short projects need planning, assigned tasks and a defined finish"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q4-a2",
+              "text": "Correct, because planning only matters for year-long work"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q4-a3",
+              "text": "Incorrect, because a cleanup drive is actually routine operations"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q4-a1"
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Choose which work deserves formal project treatment.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your barangay captain asks you to recommend which effort should be run as a formal project with a plan, budget and team. Which choice fits best?",
+          "explanation": "The renovation is temporary, deadline-bound and produces a one-time improvement, so it deserves project treatment. The others are recurring duties better handled as routine operations.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q5-a0",
+              "text": "Continuing the daily garbage collection route"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q5-a1",
+              "text": "Keeping the barangay hall lights on every evening"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q5-a2",
+              "text": "Renovating the covered court over six weekends before the town fiesta"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q5-a3",
+              "text": "Recording the attendance of street sweepers every week"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "pm-l02-goals-and-success-criteria",
+      "moduleId": "m1",
+      "title": "Defining Goals and Success Criteria",
+      "subtitle": "Say what winning looks like first.",
+      "intro": {
+        "body": "A goal describes the outcome your project exists to achieve, and success criteria are the concrete checks that prove you reached it. Vague goals like make the event better cannot guide decisions, because nobody can tell when they are met. Strong criteria are specific and observable: the online shop goes live on the fifth of the month, receives twenty paid orders in the first month and ships every order with zero wrong items. Notice how each check can be answered with a yes or a no. Write criteria with your team before work starts, so disagreements about done get settled early. If you cannot describe how you will verify a goal, the goal is still a wish."
+      },
+      "objectives": [
+        "Turn vague aims into specific, checkable goals",
+        "Write success criteria that prove a goal was met"
+      ],
+      "questions": [
+        {
+          "id": "pm-l02-goals-and-success-criteria-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Distinguish a goal from a success criterion.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the difference between a goal and a success criterion?",
+          "explanation": "The goal names the destination and the criteria are the checks that verify arrival. You need both to know whether a project truly succeeded.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q1-a0",
+              "text": "A goal is written after the work ends"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q1-a1",
+              "text": "A goal states the outcome you want, while a success criterion is the check that proves you reached it"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q1-a2",
+              "text": "A success criterion is the project's budget"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q1-a3",
+              "text": "They are two names for exactly the same thing"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q1-a1"
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Turn a vague aim into a checkable goal.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your student group wants to do better on the next case study. Which rewrite turns that wish into a checkable goal?",
+          "explanation": "The rewrite names a deliverable, a date and an observable standard, so the group can verify whether it was met.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q2-a0",
+              "text": "Study harder than last semester"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q2-a1",
+              "text": "Feel more confident during the final presentation"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q2-a2",
+              "text": "Make a strong impression on the panel"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q2-a3",
+              "text": "Submit the case study by Friday and earn a group grade of at least 90 percent"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q2-a3"
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Match goals with measurable success criteria.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which pair is a goal followed by a matching success criterion?",
+          "explanation": "Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-a0",
+              "text": "Finish the barangay mural; the mural is completed, approved by the barangay council and done by June 15"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-a1",
+              "text": "Paint something nice; the team enjoyed the painting"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-a2",
+              "text": "Hold a great event; many people attended"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-a3",
+              "text": "Improve the shop; the shop still exists"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q3-a0"
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Explain why success criteria must be written down.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A teammate argues that success criteria are unnecessary because the team will know success when they see it. What is the flaw in that thinking?",
+          "explanation": "Unwritten standards live in each person's head, so two members can declare opposite verdicts on the same result. Writing criteria settles the meaning of done in advance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q4-a0",
+              "text": "Criteria are only useful for huge corporate projects"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q4-a1",
+              "text": "Seeing success is always faster than writing it down"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q4-a2",
+              "text": "Without written criteria, team members can judge success differently and argue about it later"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q4-a3",
+              "text": "Criteria replace the need for a project goal"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q4-a2"
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Select strong success criteria for a project.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are launching a small online shop with two classmates. Which set of success criteria is strongest for the first month?",
+          "explanation": "The second set is specific, dated and countable, so progress can be measured honestly. The other sets cannot be verified objectively.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-a0",
+              "text": "Sell a lot and make customers happy"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-a1",
+              "text": "Shop live by the first of the month, thirty paid orders recorded, and every order shipped within two days of payment"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-a2",
+              "text": "Become the most talked-about shop in town"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-a3",
+              "text": "Work hard and see what happens"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "pm-l03-scope-and-deliverables",
+      "moduleId": "m1",
+      "title": "Understanding Scope and Deliverables",
+      "subtitle": "Decide what is in, what is out.",
+      "intro": {
+        "body": "Scope is the agreed boundary of your project: the work you will do and, just as important, the work you will not do. Deliverables are the tangible results that fall inside that boundary, like a repainted storefront, a new counter or a printed menu for a family carinderia renovation. Writing down exclusions protects the project. If the renovation scope says kitchen equipment is excluded, then a cousin's request to also buy a new grill becomes a conscious decision, not a surprise that eats your budget and time. When extra work keeps slipping in without adjusting time, money or people, that is scope creep, and it is the most common way small projects die."
+      },
+      "objectives": [
+        "Define scope by listing included and excluded work",
+        "Name deliverables and recognize scope creep"
+      ],
+      "questions": [
+        {
+          "id": "pm-l03-scope-and-deliverables-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Define what scope means in a project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In project planning, what does scope mean?",
+          "explanation": "Scope defines both what is included and what is excluded. Team size, budget and sequencing are separate planning concerns.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q1-a0",
+              "text": "The agreed boundary of work the project will and will not cover"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q1-a1",
+              "text": "The number of people assigned to the team"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q1-a2",
+              "text": "The total money budgeted for materials"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q1-a3",
+              "text": "The order in which tasks are finished"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q1-a0"
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify deliverables of a project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your organization is running a one-day seminar. Which item is a deliverable?",
+          "explanation": "A deliverable is a tangible result the project hands over. Printed programs and certificates qualify; internal notes and chat threads do not.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-a0",
+              "text": "The weekly meeting schedule of the organization"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-a1",
+              "text": "The personal planning notes of the committee head"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-a2",
+              "text": "The printed programs and certificates handed to attendees"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-a3",
+              "text": "The group chat used during planning"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q2-a2"
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Tell scope statements apart from deliverables.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence states scope rather than a deliverable?",
+          "explanation": "Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q3-a0",
+              "text": "We will produce a two-page event program"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q3-a1",
+              "text": "Door-to-door delivery of materials is excluded from this project"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q3-a2",
+              "text": "We will submit a painted mural of the barangay logo"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q3-a3",
+              "text": "The team will hand over a finished budget sheet"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q3-a1"
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Respond to out-of-scope requests properly.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Midway through repainting your family carinderia, an aunt asks you to also install new lighting, which was never part of the agreed work. What is the best response?",
+          "explanation": "Extra work is acceptable only when the change is discussed openly and the plan is adjusted to match. Silently absorbing requests is how scope creep drains small projects.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q4-a0",
+              "text": "Quietly add the lighting and absorb the extra cost without telling anyone"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q4-a1",
+              "text": "Refuse flatly, because requests outside the plan are never worth hearing"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q4-a2",
+              "text": "Say yes immediately and figure out the details later"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q4-a3",
+              "text": "Explain that lighting is outside the current scope, then discuss what extra time, budget or help it would need before deciding"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q4-a3"
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Recognize what causes scope creep.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which statement about scope creep is true?",
+          "explanation": "Scope creep is uncontrolled growth of the work. It can hit healthy projects whenever additions are accepted without rebalancing the plan.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q5-a0",
+              "text": "Scope creep happens when extra work keeps slipping in without adjusting time, budget or people"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q5-a1",
+              "text": "Scope creep only affects projects that were doomed from the start"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q5-a2",
+              "text": "Scope creep means the team is working faster than planned"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q5-a3",
+              "text": "Scope creep is another name for finishing a project early"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "pm-l04-stakeholders-responsibilities",
+      "moduleId": "m1",
+      "title": "Identifying Stakeholders and Responsibilities",
+      "subtitle": "Know who cares and who does what.",
+      "intro": {
+        "body": "Stakeholders are the people who affect your project or are affected by it: the barangay captain who permits your cleanup drive, the residents whose street is cleaned, the suppliers who lend tools and the volunteers who do the work. List them early, because each one holds information, approval power or expectations you cannot afford to discover late. Responsibility then means giving every task one clear owner. A task assigned to everyone is owned by no one, which is why charts that name the person behind each deliverable prevent the classic problem of two volunteers waiting for the other to buy the paint. Owners can ask for help, but one name stays answerable."
+      },
+      "objectives": [
+        "Identify stakeholders and what each one needs",
+        "Assign one clear owner to every task"
+      ],
+      "questions": [
+        {
+          "id": "pm-l04-stakeholders-responsibilities-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l04-stakeholders-responsibilities",
+          "topicId": "t-project-management",
+          "learningObjective": "Define who counts as a stakeholder.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Who counts as a stakeholder in a project?",
+          "explanation": "Stakeholders include everyone with influence over or a stake in the outcome: approvers, beneficiaries, suppliers and the team doing the work.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q1-a0",
+              "text": "Only the people who are paid to work on it"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q1-a1",
+              "text": "Only the team leader and the funder"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q1-a2",
+              "text": "Only the customers who buy the final product"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q1-a3",
+              "text": "Anyone who affects the project or is affected by its result"
+            }
+          ],
+          "correctAnswerId": "pm-l04-stakeholders-responsibilities-q1-a3"
+        },
+        {
+          "id": "pm-l04-stakeholders-responsibilities-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l04-stakeholders-responsibilities",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify stakeholders in a community project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are planning a barangay cleanup drive. Which of these is a stakeholder?",
+          "explanation": "The captain holds approval power over the event, which makes them a stakeholder. People with no connection to or influence on the drive are not.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q2-a0",
+              "text": "A tourist passing through a neighboring town"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q2-a1",
+              "text": "The barangay captain who must approve the permit"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q2-a2",
+              "text": "The owner of a mall in another city"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q2-a3",
+              "text": "A celebrity living abroad"
+            }
+          ],
+          "correctAnswerId": "pm-l04-stakeholders-responsibilities-q2-a1"
+        },
+        {
+          "id": "pm-l04-stakeholders-responsibilities-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l04-stakeholders-responsibilities",
+          "topicId": "t-project-management",
+          "learningObjective": "Explain why tasks need one named owner.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your cleanup team assigns the task of buying paint and brushes to the supplies committee as a group. Two weeks later nothing has been bought, and each member thought someone else would handle it. What is the lesson?",
+          "explanation": "When a task belongs to everyone, it belongs to no one. Committees can help, but one name must stay answerable for completion.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q3-a0",
+              "text": "Group assignments are always faster than individual ones"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q3-a1",
+              "text": "The task should have been dropped from the plan"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q3-a2",
+              "text": "Every task needs one named owner, even when a whole committee supports the work"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q3-a3",
+              "text": "Supplies should never be handled by a committee"
+            }
+          ],
+          "correctAnswerId": "pm-l04-stakeholders-responsibilities-q3-a2"
+        },
+        {
+          "id": "pm-l04-stakeholders-responsibilities-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l04-stakeholders-responsibilities",
+          "topicId": "t-project-management",
+          "learningObjective": "Match stakeholders to their stakes.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are planning a school fair. Which pair correctly matches a stakeholder with their stake?",
+          "explanation": "The principal's approval is required for the venue, so the fair directly involves them. The other pairings assign stakes to people who do not hold them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q4-a0",
+              "text": "The school principal, who must approve the use of campus grounds"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q4-a1",
+              "text": "A student from another school, who sets your ticket price"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q4-a2",
+              "text": "The food supplier, who controls your organization's grades"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q4-a3",
+              "text": "The class adviser, who cooks all the food for sale"
+            }
+          ],
+          "correctAnswerId": "pm-l04-stakeholders-responsibilities-q4-a0"
+        },
+        {
+          "id": "pm-l04-stakeholders-responsibilities-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l04-stakeholders-responsibilities",
+          "topicId": "t-project-management",
+          "learningObjective": "Fix shared responsibility in a team plan.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your four-member group splits the case study so that everyone works on everything, with no named owners. Days before the deadline, sections are still missing. What is the best first move?",
+          "explanation": "The root problem is ownership, not effort. Naming one owner per missing section restores accountability immediately.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q5-a0",
+              "text": "Wait for the teacher to assign the missing parts"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q5-a1",
+              "text": "Blame whichever member seems least busy"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q5-a2",
+              "text": "Redistribute the remaining work so each missing section has exactly one named owner"
+            },
+            {
+              "id": "pm-l04-stakeholders-responsibilities-q5-a3",
+              "text": "Ask everyone to simply work faster without changing anything"
+            }
+          ],
+          "correctAnswerId": "pm-l04-stakeholders-responsibilities-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "pm-l05-breaking-work-into-tasks",
+      "moduleId": "m1",
+      "title": "Breaking Work into Manageable Tasks",
+      "subtitle": "Big jobs shrink when you split them.",
+      "intro": {
+        "body": "A plan becomes real when you break deliverables into tasks. Keep dividing until each task is small enough for one person to finish in one focused sitting and easy to check as done. Launching an online shop sounds huge, but it splits into listing twenty products, taking clear photos, writing short descriptions, setting prices, building the store page and placing a test order. Each of those is concrete, assignable and verifiable, while launch the shop is none of those things. Tasks that stay too big hide unknown work and cause deadline surprises. A useful habit is to keep splitting any task that makes you unsure how to start today."
+      },
+      "objectives": [
+        "Split deliverables into small, checkable tasks",
+        "Recognize when a task is too big to assign"
+      ],
+      "questions": [
+        {
+          "id": "pm-l05-breaking-work-into-tasks-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Describe what makes a task manageable.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a task manageable in a project plan?",
+          "explanation": "Manageable tasks are concrete enough to start today, small enough for one sitting and verifiable as finished.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q1-a0",
+              "text": "It is written in capital letters on the plan"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q1-a1",
+              "text": "It takes at least a week to complete"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q1-a2",
+              "text": "It is small, clearly described, assignable to one person and easy to check as done"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q1-a3",
+              "text": "It is the most enjoyable part of the project"
+            }
+          ],
+          "correctAnswerId": "pm-l05-breaking-work-into-tasks-q1-a2"
+        },
+        {
+          "id": "pm-l05-breaking-work-into-tasks-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Evaluate whether a task is broken down enough.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is the best example of a well-broken-down task for a barangay cleanup drive?",
+          "explanation": "The fourth option names exact items, a place and a deadline, so one volunteer can do it and everyone can check it done. The others are vague goals, not tasks.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q2-a0",
+              "text": "Make the barangay spotless"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q2-a1",
+              "text": "Handle cleanup logistics"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q2-a2",
+              "text": "Do the cleanup stuff on Saturday"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q2-a3",
+              "text": "Collect trash bags, gloves and rakes from the barangay hall by Thursday noon"
+            }
+          ],
+          "correctAnswerId": "pm-l05-breaking-work-into-tasks-q2-a3"
+        },
+        {
+          "id": "pm-l05-breaking-work-into-tasks-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Spot tasks that need further splitting.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which item should be split further before it is assigned to anyone?",
+          "explanation": "Preparing marketing bundles many unknown steps, so it hides work and invites delays. The other three are concrete actions with clear finishes.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q3-a0",
+              "text": "Prepare the marketing for the shop launch"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q3-a1",
+              "text": "Write a 100-word description for the best-selling product"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q3-a2",
+              "text": "Take photos of the five new mugs"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q3-a3",
+              "text": "Place one test order on the finished store page"
+            }
+          ],
+          "correctAnswerId": "pm-l05-breaking-work-into-tasks-q3-a0"
+        },
+        {
+          "id": "pm-l05-breaking-work-into-tasks-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Apply task breakdown to a real deliverable.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your group lists prepare the presentation as a single task on the plan. What is the most practical next step?",
+          "explanation": "A task too big to start is too big to assign. Splitting it into outline, slides and rehearsal creates pieces that can each be owned and checked.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q4-a0",
+              "text": "Mark it done, since everyone already knows what to do"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q4-a1",
+              "text": "Split it into smaller pieces, such as making the outline, writing the slides and rehearsing"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q4-a2",
+              "text": "Rename it final output so it sounds impressive"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q4-a3",
+              "text": "Assign it to the whole team with no owner"
+            }
+          ],
+          "correctAnswerId": "pm-l05-breaking-work-into-tasks-q4-a1"
+        },
+        {
+          "id": "pm-l05-breaking-work-into-tasks-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l05-breaking-work-into-tasks",
+          "topicId": "t-project-management",
+          "learningObjective": "Diagnose vague tasks from behavior.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A volunteer keeps postponing the task set up the registration booth and admits he does not know where to begin. What does this signal about the task?",
+          "explanation": "Not knowing where to begin is the classic symptom of an unbroken task. Concrete steps like reserving the table, printing the forms and arranging the pens make it startable.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q5-a0",
+              "text": "The volunteer is lazy and should be replaced"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q5-a1",
+              "text": "The task is too small to matter"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q5-a2",
+              "text": "The project should skip the booth"
+            },
+            {
+              "id": "pm-l05-breaking-work-into-tasks-q5-a3",
+              "text": "The task is too big or vague and needs to be broken into concrete steps"
+            }
+          ],
+          "correctAnswerId": "pm-l05-breaking-work-into-tasks-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pm-l06-milestones-dependencies",
+      "moduleId": "m2",
+      "title": "Milestones and Dependencies",
+      "subtitle": "Mark big checkpoints and task order.",
+      "intro": {
+        "body": "A milestone is a significant checkpoint in a project, like venue booked or draft approved. It marks a moment, takes no time by itself and lets the team celebrate or reassess progress. A dependency is a link between tasks where one must finish before another can start. For your seminar, printing the programs depends on the final speaker list, because you cannot print names that keep changing. Dependencies create the order of work, while milestones create the rhythm of checkpoints along it. Confusing the two is common: finishing the flyer is a task that ends in a milestone, while the printing that waits on the flyer is a dependency."
+      },
+      "objectives": [
+        "Recognize milestones as zero-duration checkpoints",
+        "Order tasks by identifying which depend on which"
+      ],
+      "questions": [
+        {
+          "id": "pm-l06-milestones-dependencies-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l06-milestones-dependencies",
+          "topicId": "t-project-management",
+          "learningObjective": "Define what a milestone is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In project planning, what is a milestone?",
+          "explanation": "A milestone is a marker, like venue booked or draft approved, not a piece of work. It exists so the team can see progress at a glance.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l06-milestones-dependencies-q1-a0",
+              "text": "The task that costs the most money"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q1-a1",
+              "text": "A significant checkpoint that marks progress and takes no time by itself"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q1-a2",
+              "text": "A rest day given to volunteers"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q1-a3",
+              "text": "The final task of every project"
+            }
+          ],
+          "correctAnswerId": "pm-l06-milestones-dependencies-q1-a1"
+        },
+        {
+          "id": "pm-l06-milestones-dependencies-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l06-milestones-dependencies",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify dependencies between tasks.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is a dependency?",
+          "explanation": "A dependency is a link where one task must finish before another can start. The tarpaulin printing waits on the title approval; the others are schedules or results.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l06-milestones-dependencies-q2-a0",
+              "text": "The tarpaulin cannot be printed until the event title is approved"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q2-a1",
+              "text": "The treasurer counts the funds every Monday"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q2-a2",
+              "text": "The team meets every Friday afternoon"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q2-a3",
+              "text": "The banner was finished two weeks early"
+            }
+          ],
+          "correctAnswerId": "pm-l06-milestones-dependencies-q2-a0"
+        },
+        {
+          "id": "pm-l06-milestones-dependencies-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l06-milestones-dependencies",
+          "topicId": "t-project-management",
+          "learningObjective": "Tell milestones and dependencies apart.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your event plan lists programs printed, and printing waits for the final speaker list. Which label fits each item?",
+          "explanation": "Programs printed is a moment the project reaches, so it is a milestone. The rule that printing must wait for the speaker list links two pieces of work, so it is a dependency.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l06-milestones-dependencies-q3-a0",
+              "text": "Both are dependencies"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q3-a1",
+              "text": "Both are milestones"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q3-a2",
+              "text": "The printing is a milestone and the waiting is a task"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q3-a3",
+              "text": "Programs printed is a milestone, and the waiting link is a dependency"
+            }
+          ],
+          "correctAnswerId": "pm-l06-milestones-dependencies-q3-a3"
+        },
+        {
+          "id": "pm-l06-milestones-dependencies-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l06-milestones-dependencies",
+          "topicId": "t-project-management",
+          "learningObjective": "Sequence study work with dependencies.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "For a student group case study, which pair shows a sensible dependency?",
+          "explanation": "Editing depends on the sections existing first. The other pairs put the cart before the horse.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l06-milestones-dependencies-q4-a0",
+              "text": "Rehearse the presentation before anyone writes the outline"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q4-a1",
+              "text": "Submit the report before editing it"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q4-a2",
+              "text": "Edit the final draft only after all sections are written"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q4-a3",
+              "text": "Celebrate before the grade is released"
+            }
+          ],
+          "correctAnswerId": "pm-l06-milestones-dependencies-q4-a2"
+        },
+        {
+          "id": "pm-l06-milestones-dependencies-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l06-milestones-dependencies",
+          "topicId": "t-project-management",
+          "learningObjective": "Reschedule work when a dependency slips.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your cleanup drive schedules waiver printing for Monday, but the barangay permit sign-off has slipped to Wednesday. What is the most reasonable adjustment?",
+          "explanation": "When a dependency slips, the tasks waiting on it move with it. Printing with guessed details risks wasting materials and redoing the work.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l06-milestones-dependencies-q5-a0",
+              "text": "Move the waiver printing to after Wednesday, since it depends on the signed permit"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q5-a1",
+              "text": "Print the waivers on Monday anyway, using guessed details"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q5-a2",
+              "text": "Cancel the waivers from the plan entirely"
+            },
+            {
+              "id": "pm-l06-milestones-dependencies-q5-a3",
+              "text": "Ask volunteers to memorize the waiver contents instead"
+            }
+          ],
+          "correctAnswerId": "pm-l06-milestones-dependencies-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "pm-l07-realistic-timeline",
+      "moduleId": "m2",
+      "title": "Building a Realistic Timeline",
+      "subtitle": "Give every task an honest estimate.",
+      "intro": {
+        "body": "A timeline places your ordered tasks onto real calendar dates with an honest duration for each. Building one starts from the task list and its dependencies, then asks how long each step truly takes for the people who will do it. Estimates padded with optimism break timelines, so include buffer time before public deadlines: if the shop must announce its opening on the fifteenth, plan to finish everything by the twelfth. Check estimates against real calendars, because students preparing a fair during exam week have fewer free hours than the plan assumes. A timeline the team actually believes in is worth more than an impressive one nobody follows."
+      },
+      "objectives": [
+        "Turn ordered tasks into a dated schedule with buffer time",
+        "Test estimates against real availability"
+      ],
+      "questions": [
+        {
+          "id": "pm-l07-realistic-timeline-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l07-realistic-timeline",
+          "topicId": "t-project-management",
+          "learningObjective": "Describe what a project timeline shows.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a project timeline show?",
+          "explanation": "A timeline combines sequence and dates: which task follows which, when each starts and ends, and how long each should take.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l07-realistic-timeline-q1-a0",
+              "text": "Only the final deadline of the project"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q1-a1",
+              "text": "The mood of the team across the month"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q1-a2",
+              "text": "A list of stakeholders and their contact numbers"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q1-a3",
+              "text": "Ordered tasks placed on calendar dates, each with an estimated duration"
+            }
+          ],
+          "correctAnswerId": "pm-l07-realistic-timeline-q1-a3"
+        },
+        {
+          "id": "pm-l07-realistic-timeline-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l07-realistic-timeline",
+          "topicId": "t-project-management",
+          "learningObjective": "Apply buffer time to protect a public deadline.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your booth must open to the public on Saturday morning. Which schedule best reflects buffer thinking?",
+          "explanation": "Buffer time sits between the planned finish and the public deadline, giving one day of slack. Finishing by Thursday protects the Saturday opening from ordinary delays.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l07-realistic-timeline-q2-a0",
+              "text": "Schedule the final setup for Saturday itself, an hour before opening"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q2-a1",
+              "text": "Schedule every task to end exactly at Friday midnight"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q2-a2",
+              "text": "Schedule all setup to finish by Thursday, so Friday can absorb any slip"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q2-a3",
+              "text": "Skip scheduling details and rely on the team's memory"
+            }
+          ],
+          "correctAnswerId": "pm-l07-realistic-timeline-q2-a2"
+        },
+        {
+          "id": "pm-l07-realistic-timeline-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l07-realistic-timeline",
+          "topicId": "t-project-management",
+          "learningObjective": "Check estimates against real availability.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A teammate builds the school fair timeline assuming every member can work on it every evening this month. What is the flaw?",
+          "explanation": "Estimates must fit the hours people actually have. Exam week alone can erase whole evenings of planned work.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l07-realistic-timeline-q3-a0",
+              "text": "The plan ignores real availability, such as exam week and family obligations"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q3-a1",
+              "text": "Evening work is always slower than daytime work"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q3-a2",
+              "text": "Timelines should never mention the people doing tasks"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q3-a3",
+              "text": "The plan is flawed only if it lacks a calendar"
+            }
+          ],
+          "correctAnswerId": "pm-l07-realistic-timeline-q3-a0"
+        },
+        {
+          "id": "pm-l07-realistic-timeline-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l07-realistic-timeline",
+          "topicId": "t-project-management",
+          "learningObjective": "Estimate a task realistically.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which estimate is most realistic for a student designing a two-page event poster over a free weekend?",
+          "explanation": "A modest poster fits inside a weekend when feedback time is included. The other estimates are either far too small or larger than the window allows.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l07-realistic-timeline-q4-a0",
+              "text": "Ten minutes in total, including printing copies"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q4-a1",
+              "text": "A few focused hours, plus time for one round of feedback"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q4-a2",
+              "text": "One month of daily evening work"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q4-a3",
+              "text": "One full week of work, with no time left for feedback"
+            }
+          ],
+          "correctAnswerId": "pm-l07-realistic-timeline-q4-a1"
+        },
+        {
+          "id": "pm-l07-realistic-timeline-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l07-realistic-timeline",
+          "topicId": "t-project-management",
+          "learningObjective": "Adjust a schedule in the face of known risks.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your family carinderia must reopen on the first of the month for a planned promo. Painting is estimated at three days, but rain already delayed the exterior work twice last month. What is the wisest schedule change?",
+          "explanation": "A risk that has already struck twice deserves buffer, and doing indoor work first shields the reopening date from rain. Keeping a failing estimate or silently cutting work both endanger the promo.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l07-realistic-timeline-q5-a0",
+              "text": "Keep the three-day estimate and hope the weather cooperates"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q5-a1",
+              "text": "Announce that the promo will simply be canceled if painting runs late"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q5-a2",
+              "text": "Add buffer days to the painting estimate and move interior work ahead of the exterior work"
+            },
+            {
+              "id": "pm-l07-realistic-timeline-q5-a3",
+              "text": "Remove painting from the plan to protect the reopening date"
+            }
+          ],
+          "correctAnswerId": "pm-l07-realistic-timeline-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "pm-l08-team-communication",
+      "moduleId": "m2",
+      "title": "Team Communication and Collaboration",
+      "subtitle": "Say the plan, hear the team.",
+      "intro": {
+        "body": "Projects run on communication that moves the right information to the right people at the right time. In practice this means short regular check-ins, visible task status and honest updates when something slips. A student group that meets for ten minutes each week, reviews who finished what and flags blockers early avoids the painful surprise of two members doing duplicate work. Good communication is two-way: leaders ask before assuming, and members speak up before small problems grow. When a volunteer realizes the paint budget is short, saying so immediately lets the team adjust, while silence turns a fixable issue into a crisis. Close every decision with who does what by when."
+      },
+      "objectives": [
+        "Run short, regular check-ins with visible task status",
+        "Raise blockers early and end discussions with clear commitments"
+      ],
+      "questions": [
+        {
+          "id": "pm-l08-team-communication-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l08-team-communication",
+          "topicId": "t-project-management",
+          "learningObjective": "Explain the purpose of regular check-ins.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main purpose of a short weekly check-in in a project team?",
+          "explanation": "A good check-in is short and factual: what advanced, what is stuck and who does what next. Blame sessions discourage honest updates.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l08-team-communication-q1-a0",
+              "text": "To review progress, surface blockers and agree on next steps"
+            },
+            {
+              "id": "pm-l08-team-communication-q1-a1",
+              "text": "To socialize without discussing the project"
+            },
+            {
+              "id": "pm-l08-team-communication-q1-a2",
+              "text": "To replace all written plans entirely"
+            },
+            {
+              "id": "pm-l08-team-communication-q1-a3",
+              "text": "To assign blame for anything that went late"
+            }
+          ],
+          "correctAnswerId": "pm-l08-team-communication-q1-a0"
+        },
+        {
+          "id": "pm-l08-team-communication-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l08-team-communication",
+          "topicId": "t-project-management",
+          "learningObjective": "Report blockers early and clearly.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A volunteer discovers the tarpaulin supplier cannot start printing until next week. What is the best communication move?",
+          "explanation": "Blockers lose value when reported late or vaguely. Naming the affected tasks lets the team reschedule immediately.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l08-team-communication-q2-a0",
+              "text": "Wait until the next meeting, which is a month away"
+            },
+            {
+              "id": "pm-l08-team-communication-q2-a1",
+              "text": "Post a one-line complaint in the group chat with no details"
+            },
+            {
+              "id": "pm-l08-team-communication-q2-a2",
+              "text": "Solve it quietly and never mention it to anyone"
+            },
+            {
+              "id": "pm-l08-team-communication-q2-a3",
+              "text": "Report it now with the tasks affected, so the team can adjust the plan"
+            }
+          ],
+          "correctAnswerId": "pm-l08-team-communication-q2-a3"
+        },
+        {
+          "id": "pm-l08-team-communication-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l08-team-communication",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify harmful communication habits.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief about team communication is a common mistake?",
+          "explanation": "Silence lets small problems grow into crises that surface on deadline day. Speaking up early is what actually protects the project.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l08-team-communication-q3-a0",
+              "text": "Members should confirm decisions with dates and owners"
+            },
+            {
+              "id": "pm-l08-team-communication-q3-a1",
+              "text": "Staying silent about small problems is professional because it avoids drama"
+            },
+            {
+              "id": "pm-l08-team-communication-q3-a2",
+              "text": "Task status should be visible to the whole team"
+            },
+            {
+              "id": "pm-l08-team-communication-q3-a3",
+              "text": "Leaders should ask questions before assuming what members think"
+            }
+          ],
+          "correctAnswerId": "pm-l08-team-communication-q3-a1"
+        },
+        {
+          "id": "pm-l08-team-communication-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l08-team-communication",
+          "topicId": "t-project-management",
+          "learningObjective": "Close discussions with clear commitments.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your group ends a meeting excited about several ideas, but a week later nothing has happened. Which closing habit was missing?",
+          "explanation": "Excitement fades without commitments. Ending every discussion with owners, actions and dates turns talk into progress.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l08-team-communication-q4-a0",
+              "text": "A longer meeting with more snacks"
+            },
+            {
+              "id": "pm-l08-team-communication-q4-a1",
+              "text": "A group vote to postpone the project"
+            },
+            {
+              "id": "pm-l08-team-communication-q4-a2",
+              "text": "A clear record of who does what by when"
+            },
+            {
+              "id": "pm-l08-team-communication-q4-a3",
+              "text": "A promise that everyone will try harder"
+            }
+          ],
+          "correctAnswerId": "pm-l08-team-communication-q4-a2"
+        },
+        {
+          "id": "pm-l08-team-communication-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l08-team-communication",
+          "topicId": "t-project-management",
+          "learningObjective": "Prevent duplicate work with shared status.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Two members of your barangay cleanup committee both bought the same cleaning supplies because neither knew what the other had already done. What is the best prevention?",
+          "explanation": "Duplicate work happens when status is invisible. A shared list that shows what is done and who did it removes the guesswork that caused the double purchase.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l08-team-communication-q5-a0",
+              "text": "Buy all supplies yourself from now on"
+            },
+            {
+              "id": "pm-l08-team-communication-q5-a1",
+              "text": "Scold both members publicly in the group chat"
+            },
+            {
+              "id": "pm-l08-team-communication-q5-a2",
+              "text": "Stop buying supplies until the next meeting"
+            },
+            {
+              "id": "pm-l08-team-communication-q5-a3",
+              "text": "Keep a shared, visible task list where completed purchases are marked off"
+            }
+          ],
+          "correctAnswerId": "pm-l08-team-communication-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pm-l09-managing-risks",
+      "moduleId": "m2",
+      "title": "Managing Risks and Problems",
+      "subtitle": "Spot trouble early, plan a response.",
+      "intro": {
+        "body": "A risk is an uncertain event that could damage your project if it happens, judged by how likely it is and how badly it would hurt. Rain during an outdoor fiesta booth is a risk; the booth tent that already tore this morning is a problem, because risks have not happened yet while problems have. Managing risk means listing them early, focusing on the likely and damaging ones and choosing a response: avoid the risk by changing the plan, reduce its chance or impact, or prepare a backup if it strikes. Renting a covered tent, checking the forecast and keeping a spare canopy are all responses to the same rain risk."
+      },
+      "objectives": [
+        "Tell risks apart from problems that already happened",
+        "Choose sensible responses for the biggest risks"
+      ],
+      "questions": [
+        {
+          "id": "pm-l09-managing-risks-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Define what a risk is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In project work, what is a risk?",
+          "explanation": "A risk is something that has not happened yet but might, judged by how likely it is and how much damage it would do.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-q1-a0",
+              "text": "A task that was already completed"
+            },
+            {
+              "id": "pm-l09-managing-risks-q1-a1",
+              "text": "A mistake the team made last week"
+            },
+            {
+              "id": "pm-l09-managing-risks-q1-a2",
+              "text": "An uncertain event that could harm the project if it happens"
+            },
+            {
+              "id": "pm-l09-managing-risks-q1-a3",
+              "text": "The total cost of the whole project"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-q1-a2"
+        },
+        {
+          "id": "pm-l09-managing-risks-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Distinguish risks from problems.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement describes a problem rather than a risk?",
+          "explanation": "The broken printer has already happened, making it a problem to fix. The other three are uncertainties that may or may not occur.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-q2-a0",
+              "text": "The supplier might raise prices next month"
+            },
+            {
+              "id": "pm-l09-managing-risks-q2-a1",
+              "text": "The printer broke down this morning"
+            },
+            {
+              "id": "pm-l09-managing-risks-q2-a2",
+              "text": "Rain may postpone the cleanup drive"
+            },
+            {
+              "id": "pm-l09-managing-risks-q2-a3",
+              "text": "A volunteer might get sick on event day"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-q2-a1"
+        },
+        {
+          "id": "pm-l09-managing-risks-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Choose a response for a major risk.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are organizing an outdoor school fair. Which is the strongest response to the risk of heavy rain?",
+          "explanation": "Strong responses act before the risk strikes, either reducing its impact or preparing a backup. Hoping and ignoring leave the fair exposed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-q3-a0",
+              "text": "Ignore it, because rain is nobody's fault"
+            },
+            {
+              "id": "pm-l09-managing-risks-q3-a1",
+              "text": "Hope the event lands on a dry day"
+            },
+            {
+              "id": "pm-l09-managing-risks-q3-a2",
+              "text": "Plan everything as if rain is impossible"
+            },
+            {
+              "id": "pm-l09-managing-risks-q3-a3",
+              "text": "Book a covered venue or secure tents before ticket selling starts"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-q3-a3"
+        },
+        {
+          "id": "pm-l09-managing-risks-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Reduce a dependency risk early.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your shop launch depends on a single supplier for all packaging. Which action best reduces that risk?",
+          "explanation": "A backup source cuts your dependence on one point of failure. Ordering late or assuming safety leaves the launch exposed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-q4-a0",
+              "text": "Find a second packaging source before launch"
+            },
+            {
+              "id": "pm-l09-managing-risks-q4-a1",
+              "text": "Order the packaging only after the launch"
+            },
+            {
+              "id": "pm-l09-managing-risks-q4-a2",
+              "text": "Assume the supplier will never fail you"
+            },
+            {
+              "id": "pm-l09-managing-risks-q4-a3",
+              "text": "Remove packaging from the plan"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-q4-a0"
+        },
+        {
+          "id": "pm-l09-managing-risks-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l09-managing-risks",
+          "topicId": "t-project-management",
+          "learningObjective": "Prioritize which risks get responses first.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You list three risks for the family renovation: rain delaying the exterior paint, paint prices rising, and the painter quitting. You can only prepare responses for one this week. Which deserves attention first?",
+          "explanation": "Risk attention follows likelihood and impact. Preparing for the risk that is both probable and costly protects the project where it is most exposed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l09-managing-risks-q5-a0",
+              "text": "Whichever risk is least likely and least damaging"
+            },
+            {
+              "id": "pm-l09-managing-risks-q5-a1",
+              "text": "Whichever risk is easiest to talk about"
+            },
+            {
+              "id": "pm-l09-managing-risks-q5-a2",
+              "text": "Whichever risk someone mentioned last year"
+            },
+            {
+              "id": "pm-l09-managing-risks-q5-a3",
+              "text": "The risk that is both likely and would hurt the schedule the most"
+            }
+          ],
+          "correctAnswerId": "pm-l09-managing-risks-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "pm-l10-tracking-and-closing",
+      "moduleId": "m2",
+      "title": "Tracking Progress and Closing a Project",
+      "subtitle": "Watch the plan, then wrap it well.",
+      "intro": {
+        "body": "Tracking means comparing what has actually happened against the plan: tasks done, money spent and milestones reached. A simple weekly review is enough for small projects. When tracking shows the cleanup drive is short on volunteers, you still have time to recruit; when you never check, the gap appears on cleanup day. Closing is the deliberate finish: confirm every deliverable is handed over, return borrowed tools, pay remaining bills, thank the team and write down lessons learned while memories are fresh. Projects that just fade out teach nothing and leave loose ends. A project is truly done when its results are delivered, its accounts are settled and its lessons are recorded."
+      },
+      "objectives": [
+        "Compare actual progress against the plan regularly",
+        "Close a project by delivering, settling and recording lessons"
+      ],
+      "questions": [
+        {
+          "id": "pm-l10-tracking-and-closing-q1",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Describe what tracking progress involves.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does tracking progress involve?",
+          "explanation": "Tracking is a regular comparison of reality against the plan, so gaps appear while there is still time to react.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l10-tracking-and-closing-q1-a0",
+              "text": "Starting the project over at the end of each month"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q1-a1",
+              "text": "Comparing actual tasks, spending and milestones against the plan"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q1-a2",
+              "text": "Counting only the happy moments of the team"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q1-a3",
+              "text": "Setting the plan aside once work begins"
+            }
+          ],
+          "correctAnswerId": "pm-l10-tracking-and-closing-q1-a1"
+        },
+        {
+          "id": "pm-l10-tracking-and-closing-q2",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Act on tracking information in time.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Halfway through preparing a school fair, tracking shows the ticket sales preparation is one week behind. What is the right use of that information?",
+          "explanation": "Tracking is only useful when it triggers action. A week of slack found midway can be recovered; the same gap discovered at the gate cannot.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "pm-l10-tracking-and-closing-q2-a0",
+              "text": "Hide the delay from the team to protect morale"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q2-a1",
+              "text": "Declare the whole fair canceled"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q2-a2",
+              "text": "Adjust remaining tasks or add help so the gap cannot reach event day"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q2-a3",
+              "text": "Wait and check again after the fair is over"
+            }
+          ],
+          "correctAnswerId": "pm-l10-tracking-and-closing-q2-a2"
+        },
+        {
+          "id": "pm-l10-tracking-and-closing-q3",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Identify activities that belong to closing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which activity belongs to closing a project?",
+          "explanation": "Closing means finishing the loose ends: deliverables handed over, accounts settled, equipment returned and thanks given.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l10-tracking-and-closing-q3-a0",
+              "text": "Returning borrowed tools and settling remaining bills"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q3-a1",
+              "text": "Adding new deliverables nobody asked for"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q3-a2",
+              "text": "Recruiting volunteers for the next edition before results are handed over"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q3-a3",
+              "text": "Cutting off all communication the moment the event ends"
+            }
+          ],
+          "correctAnswerId": "pm-l10-tracking-and-closing-q3-a0"
+        },
+        {
+          "id": "pm-l10-tracking-and-closing-q4",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Explain why projects need a proper close.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A teammate says a small project can simply fade out quietly once the work feels done. What is the best counterargument?",
+          "explanation": "Projects that fade leave debts, borrowed items and experience nobody captured. A short closing routine prevents all three.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "pm-l10-tracking-and-closing-q4-a0",
+              "text": "Fading out saves more money than closing properly"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q4-a1",
+              "text": "Without proper closing, deliverables may stay incomplete, accounts unsettled and lessons unrecorded"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q4-a2",
+              "text": "Only large companies need to close projects"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q4-a3",
+              "text": "Closing removes the need for earlier planning"
+            }
+          ],
+          "correctAnswerId": "pm-l10-tracking-and-closing-q4-a1"
+        },
+        {
+          "id": "pm-l10-tracking-and-closing-q5",
+          "courseId": "project-management-basics",
+          "moduleId": "m2",
+          "lessonId": "pm-l10-tracking-and-closing",
+          "topicId": "t-project-management",
+          "learningObjective": "Assemble a complete closing checklist.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your barangay cleanup drive has just finished successfully. Which closing checklist is most complete?",
+          "explanation": "A complete close covers results, money, equipment, people and lessons. Each skipped item becomes a loose end someone discovers later.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "pm-l10-tracking-and-closing-q5-a0",
+              "text": "Celebrate, then move on without recording anything"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q5-a1",
+              "text": "Post photos online and consider the project closed"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q5-a2",
+              "text": "Thank the volunteers and stop there"
+            },
+            {
+              "id": "pm-l10-tracking-and-closing-q5-a3",
+              "text": "Hand the report to the barangay, settle expenses, return tools, thank volunteers and record lessons learned"
+            }
+          ],
+          "correctAnswerId": "pm-l10-tracking-and-closing-q5-a3"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-project-management",
+        "count": 15
+      }
+    ]
+  }
+}

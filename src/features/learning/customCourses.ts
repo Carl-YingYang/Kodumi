@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { getSupabaseClient } from '@/service/supabaseClient';
 import {
   cacheCustomCourse,
   getCachedCustomCourse,
   getCachedCustomCourseTitles,
 } from '@/database/repository';
-import { getCourse } from '@/features/learning/courseRegistry';
+import {
+  catalogEntry,
+  getCourse,
+  isBundledCourseId,
+  loadCourse,
+} from '@/features/learning/courseRegistry';
 import {
   type Course,
   type CourseDifficulty,
@@ -288,12 +293,13 @@ export function isCustomCourseId(courseId: string | undefined | null): boolean {
 
 /**
  * Resolves any course id to a Course:
- *   1. bundled catalog (synchronous, always available),
+ *   1. bundled catalog (loaded on demand through the lazy loader cache,
+ *      always available offline),
  *   2. Supabase fetch (fresh copy, re-cached for offline use),
  *   3. SQLite cache (instant, offline-safe fallback).
  */
 export async function resolveCourse(courseId: string): Promise<Course | undefined> {
-  const bundled = getCourse(courseId);
+  const bundled = await loadCourse(courseId);
   if (bundled) return bundled;
   if (!isCustomCourseId(courseId)) return undefined;
 
@@ -347,7 +353,7 @@ export async function preheatCustomCourseTitles(): Promise<void> {
 
 /** "Course or cached custom course" display name for any known course id. */
 export function displayNameForCourse(courseId: string): string | undefined {
-  return getCourse(courseId)?.title ?? titleCache?.get(courseId);
+  return getCourse(courseId)?.title ?? catalogEntry(courseId)?.title ?? titleCache?.get(courseId);
 }
 
 // ---------------------------------------------------------------------------
@@ -358,6 +364,8 @@ export interface ResolvedCourse {
   course: Course | undefined;
   loading: boolean;
   error: string | null;
+  /** Re-runs the resolution after a failure (no-op while ready). */
+  retry: () => void;
 }
 
 interface CustomCourseState {
@@ -370,18 +378,57 @@ interface CustomCourseState {
 
 /**
  * Resolves a route courseId into a Course for the learning screens. Bundled
- * courses resolve synchronously; custom courses hydrate from the SQLite cache
- * first (instant, works offline) and then refresh from Supabase when possible.
+ * courses load on demand through the registry's lazy loader (cached after
+ * the first open - instant on revisit); custom courses hydrate from the
+ * SQLite cache first (instant, works offline) and then refresh from Supabase
+ * when possible.
  */
 export function useResolvedCourse(courseId?: string): ResolvedCourse {
   const [customState, setCustomState] = useState<CustomCourseState>({ status: 'loading' });
+  const [retryKey, setRetryKey] = useState(0);
 
-  const bundled = courseId ? getCourse(courseId) : undefined;
-  const wantsCustom = !bundled && isCustomCourseId(courseId);
+  const bundledCached = courseId ? getCourse(courseId) : undefined;
+  const isBundled = isBundledCourseId(courseId);
+  const wantsCustom = !courseId || isBundled ? false : isCustomCourseId(courseId);
 
   useEffect(() => {
-    if (!wantsCustom || !courseId) return;
+    if (!courseId) return;
+    // Bundled + already cached: nothing to fetch.
+    if (isBundled && getCourse(courseId)) return;
     let cancelled = false;
+
+    if (isBundled) {
+      // Route-keyed reset to loading (same one-shot pattern as CategoryModal).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCustomState({ courseId, status: 'loading' });
+      loadCourse(courseId)
+        .then((course) => {
+          if (cancelled) return;
+          if (course) {
+            setCustomState({ courseId, course, status: 'ready' });
+          } else {
+            setCustomState({ courseId, status: 'error', error: 'Course not found' });
+          }
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setCustomState({
+            courseId,
+            status: 'error',
+            error: 'This course could not be loaded. Try again in a moment.',
+          });
+        });
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (!wantsCustom) {
+      // Unknown id: deterministic error state for this route.
+      setCustomState({ courseId, status: 'error', error: 'Course not found' });
+      return;
+    }
+
     (async () => {
       // Serve the cached copy immediately when present (stale-while-revalidate).
       const cached = await getCachedCustomCourse(courseId);
@@ -425,23 +472,25 @@ export function useResolvedCourse(courseId?: string): ResolvedCourse {
     return () => {
       cancelled = true;
     };
-  }, [courseId, wantsCustom]);
+  }, [courseId, isBundled, wantsCustom, retryKey]);
 
-  if (bundled) {
-    return { course: bundled, loading: false, error: null };
+  const retry = useCallback(() => {
+    setRetryKey((key) => key + 1);
+  }, []);
+
+  if (bundledCached) {
+    return { course: bundledCached, loading: false, error: null, retry };
   }
   if (!courseId) {
-    return { course: undefined, loading: false, error: null };
+    return { course: undefined, loading: false, error: null, retry };
   }
-  if (!isCustomCourseId(courseId)) {
-    return { course: undefined, loading: false, error: 'Course not found' };
-  }
-  // Custom course: only trust state that belongs to the current route id
-  // (stale entries fall back to a clean loading state).
+  // Only trust state that belongs to the current route id (stale entries
+  // fall back to a clean loading state).
   const active = customState.courseId === courseId ? customState : { status: 'loading' as const };
   return {
     course: active.course,
     loading: active.status === 'loading',
     error: active.status === 'error' ? (active.error ?? 'Course not found') : null,
+    retry,
   };
 }

@@ -1,0 +1,1842 @@
+{
+  "id": "graphic-design-foundations",
+  "title": "Graphic Design Foundations",
+  "language": "graphic-design",
+  "description": "Design with intention: hierarchy, contrast, color, typography, spacing, balance and your first real design project.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "lavender",
+  "objectives": [
+    "Explain what graphic design is and make deliberate communication choices",
+    "Build visual hierarchy so viewers know what to read first",
+    "Use contrast, color and typography to organize and emphasize",
+    "Control alignment, spacing, balance and composition in real layouts",
+    "Design for readability and accessibility, then finish a first real project"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Design Fundamentals",
+      "description": "Start here. Learn what graphic design really is, how hierarchy guides the eye, how contrast creates emphasis, and how color and typography carry meaning.",
+      "accent": "blue",
+      "lessons": [
+        "gd-l01-what-is-graphic-design",
+        "gd-l02-visual-hierarchy",
+        "gd-l03-using-contrast",
+        "gd-l04-color-theory",
+        "gd-l05-typography-pairing"
+      ],
+      "objectives": [
+        "Recognize what graphic design does and how hierarchy guides the eye",
+        "Use contrast and color to create emphasis and mood",
+        "Choose and pair type that fits the message"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-graphic-design",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Creating Better Designs",
+      "description": "Level up: align and space elements, compose balanced layouts, design for readability and accessibility, and finish a real first project with a full workflow.",
+      "accent": "mint",
+      "lessons": [
+        "gd-l06-alignment-spacing",
+        "gd-l07-composition-balance",
+        "gd-l08-readability-accessibility",
+        "gd-l09-design-workflow",
+        "gd-l10-first-design-project"
+      ],
+      "objectives": [
+        "Align elements and use spacing for tidy layouts",
+        "Compose balanced, readable and accessible designs",
+        "Follow a full workflow from brief to finished project"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-graphic-design",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "gd-l01-what-is-graphic-design",
+      "moduleId": "m1",
+      "title": "What Is Graphic Design?",
+      "subtitle": "Design is communication with a purpose.",
+      "intro": {
+        "body": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly. It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication. Imagine a sari-sari store poster listing this week's prices. If the items and numbers are the same size, a customer must read everything to find the price of rice. If the prices are bold and the labels small, the customer gets the point in two seconds. Same information, different design. That difference is the job: making decisions on purpose so people understand, remember and act."
+      },
+      "objectives": [
+        "Define graphic design as purposeful communication",
+        "Explain how design choices shape how a message is received"
+      ],
+      "questions": [
+        {
+          "id": "gd-l01-what-is-graphic-design-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define graphic design as purposeful communication.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A neighbor asks what graphic design actually means. Which answer is most accurate?",
+          "explanation": "Graphic design is purposeful communication: arranging elements so a message lands clearly and fast. Looking pretty is only ever a side effect.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q1-a0",
+              "text": "Drawing illustrations by hand"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q1-a1",
+              "text": "Arranging text, images and space so a message is easy to understand"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q1-a2",
+              "text": "Buying the most expensive software and fonts"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q1-a3",
+              "text": "Making things look pretty with no purpose behind it"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q1-a1"
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain how design choices shape how a message is received.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What separates graphic design from mere decoration?",
+          "explanation": "Decoration adds ornament without asking why. Design ties every size, color and spacing decision to the goal of the message.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q2-a0",
+              "text": "Design always uses many colors"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q2-a1",
+              "text": "Decoration uses photos while design does not"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q2-a2",
+              "text": "Design makes deliberate choices that help the message"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q2-a3",
+              "text": "Decoration is always the cheaper option"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q2-a2"
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Apply design thinking to a real communication problem.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your sari-sari store poster lists ten products and every name and price is the same size, so customers keep asking for prices. What is the most design-minded fix?",
+          "explanation": "Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q3-a0",
+              "text": "Make the prices bigger and bolder than the item names"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q3-a1",
+              "text": "Remove the prices so customers must ask"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q3-a2",
+              "text": "Add more colors so the poster looks livelier"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q3-a3",
+              "text": "Print the poster on much larger paper"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q3-a0"
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Identify common misconceptions about graphic design.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement about graphic design is a misconception?",
+          "explanation": "Design looks like talent but runs on learnable decisions about hierarchy, contrast, color and spacing. Anyone can study and practice them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-a0",
+              "text": "Design choices affect how fast people understand a message"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-a1",
+              "text": "Design can guide a viewer's attention"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-a2",
+              "text": "Design is about solving communication problems"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-a3",
+              "text": "Design is pure artistic talent and its decisions cannot be learned"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q4-a3"
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Make deliberate design decisions for a real project.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You are laying out a school club flyer announcing a Saturday clean-up drive. Which set of choices best shows design thinking?",
+          "explanation": "Design thinking asks what the viewer must not miss. The date and place carry the action, so they earn the strongest emphasis while quieter details stay grouped and readable.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q5-a0",
+              "text": "Use seven different fonts and clip-art borders to look busy"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q5-a1",
+              "text": "Make the date and place bold and large, then keep supporting details smaller and grouped"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q5-a2",
+              "text": "Center every paragraph at equal size so nothing gets missed"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q5-a3",
+              "text": "Fill every empty area with stickers so it feels complete"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "gd-l02-visual-hierarchy",
+      "moduleId": "m1",
+      "title": "Understanding Visual Hierarchy",
+      "subtitle": "Guide the eye: first, second, third.",
+      "intro": {
+        "body": "Visual hierarchy is the order in which a viewer's eye travels across a design. You create it by deciding what must be seen first, second and last, then making each level look progressively quieter. Size, weight, color and placement all signal importance. Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last. When hierarchy is clear, people absorb the message even from across the street and at a glance. When everything shouts at the same volume, the eye does not know where to begin, and viewers simply give up and look away. Hierarchy is not about making things big; it is about making the right things big."
+      },
+      "objectives": [
+        "Order information by importance using size and weight",
+        "Spot flat hierarchy in real layouts"
+      ],
+      "questions": [
+        {
+          "id": "gd-l02-visual-hierarchy-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define visual hierarchy as an ordered path for the eye.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does visual hierarchy mean in design?",
+          "explanation": "Hierarchy is the visual path you build so the eye sees the most important thing first, then the details in descending order.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q1-a0",
+              "text": "The number of colors used on the page"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q1-a1",
+              "text": "The alphabetical order of the text"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q1-a2",
+              "text": "The order in which the eye is guided through elements by importance"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q1-a3",
+              "text": "The height of images compared with text"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q1-a2"
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Diagnose flat hierarchy in a real layout.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your school club flyer has every line of text in the same font size. What problem does this create?",
+          "explanation": "Equal sizing flattens hierarchy, leaving no entry point and no reading order. Varying size and weight restores the path.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q2-a0",
+              "text": "Viewers cannot tell what to read first, so the flyer feels confusing"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q2-a1",
+              "text": "The flyer will print at the wrong size"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q2-a2",
+              "text": "The text becomes harder to spell"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q2-a3",
+              "text": "The flyer becomes accessible to more people"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q2-a0"
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Rank elements by importance for a given design.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "On a product graphic for an online seller, which element usually sits at the top of the hierarchy?",
+          "explanation": "The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q3-a0",
+              "text": "The shop's legal disclaimers"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q3-a1",
+              "text": "The seller's full biography"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q3-a2",
+              "text": "The background pattern"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q3-a3",
+              "text": "The product name or its main benefit"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q3-a3"
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain why equal emphasis destroys hierarchy.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A friend says the best way to create hierarchy is to make everything large and bold. Why does that idea fail?",
+          "explanation": "Hierarchy lives on contrast between levels. If every item shares the same weight, the eye has nowhere to start.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q4-a0",
+              "text": "Bold text is against design rules"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q4-a1",
+              "text": "When everything is emphasized, nothing stands out, because hierarchy needs differences"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q4-a2",
+              "text": "Bold fonts are only allowed in logos"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q4-a3",
+              "text": "Large text cannot be read on screens"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q4-a1"
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Arrange information by importance in a real layout.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A barangay fiesta tarpaulin must show the event name, the date, the venue and sponsor names. Which arrangement shows the strongest hierarchy?",
+          "explanation": "The event name is the headline, date and venue are what people need to attend, and sponsors are supporting details. Sizing each by importance builds the reading order.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q5-a0",
+              "text": "Sponsor names largest, event name smallest"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q5-a1",
+              "text": "All text the same size in one long list"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q5-a2",
+              "text": "Event name largest and boldest, then date and venue, sponsors smallest at the bottom"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q5-a3",
+              "text": "The event name hidden inside a decorative photo"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "gd-l03-using-contrast",
+      "moduleId": "m1",
+      "title": "Using Contrast Effectively",
+      "subtitle": "Difference that makes the message pop.",
+      "intro": {
+        "body": "Contrast happens when two elements next to each other are clearly different: light against dark, large against small, thick against thin, or a warm color against a cool one. It works like a spotlight. In a product graphic for an online shop, white text placed over a busy photo may disappear, but the same text on a dark strip behind the photo becomes instantly readable. Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin. The key rule is to make differences obvious. Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message."
+      },
+      "objectives": [
+        "Apply strong contrast so key elements stand out",
+        "Distinguish effective contrast from weak contrast"
+      ],
+      "questions": [
+        {
+          "id": "gd-l03-using-contrast-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define contrast as deliberate difference between elements.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In design, what does contrast refer to?",
+          "explanation": "Contrast is deliberate difference, such as light against dark or large against small, that spotlights what matters most.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q1-a0",
+              "text": "Putting clearly different elements side by side so one stands out"
+            },
+            {
+              "id": "gd-l03-using-contrast-q1-a1",
+              "text": "Using only shades of a single color"
+            },
+            {
+              "id": "gd-l03-using-contrast-q1-a2",
+              "text": "Matching every element so nothing clashes"
+            },
+            {
+              "id": "gd-l03-using-contrast-q1-a3",
+              "text": "Repeating the same photo across the page"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q1-a0"
+        },
+        {
+          "id": "gd-l03-using-contrast-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix low-contrast text on a busy background.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "White text over a bright photo of halo-halo is hard to read in your online shop post. What is the quickest fix?",
+          "explanation": "A dark strip behind white text creates instant light-versus-dark contrast. Shrinking or thinning the text makes legibility worse.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q2-a0",
+              "text": "Shrink the text so it covers less of the photo"
+            },
+            {
+              "id": "gd-l03-using-contrast-q2-a1",
+              "text": "Place a dark strip behind the text"
+            },
+            {
+              "id": "gd-l03-using-contrast-q2-a2",
+              "text": "Add more text around the price"
+            },
+            {
+              "id": "gd-l03-using-contrast-q2-a3",
+              "text": "Choose a much thinner font"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q2-a1"
+        },
+        {
+          "id": "gd-l03-using-contrast-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Distinguish strong contrast from weak contrast.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which pairing shows the weakest, most accidental-looking contrast?",
+          "explanation": "Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q3-a0",
+              "text": "Black text on a white card"
+            },
+            {
+              "id": "gd-l03-using-contrast-q3-a1",
+              "text": "White text on a dark blue banner"
+            },
+            {
+              "id": "gd-l03-using-contrast-q3-a2",
+              "text": "Light gray text on a slightly darker gray background"
+            },
+            {
+              "id": "gd-l03-using-contrast-q3-a3",
+              "text": "A huge headline above small body text"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q3-a2"
+        },
+        {
+          "id": "gd-l03-using-contrast-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recognize contrast beyond black and white.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate thinks contrast only means black versus white. Which example proves otherwise?",
+          "explanation": "Contrast includes size and weight, not just color. A big headline against a small caption is strong contrast even in one color.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q4-a0",
+              "text": "Black text on white paper"
+            },
+            {
+              "id": "gd-l03-using-contrast-q4-a1",
+              "text": "Gray text on off-white paper"
+            },
+            {
+              "id": "gd-l03-using-contrast-q4-a2",
+              "text": "White text on light beige paper"
+            },
+            {
+              "id": "gd-l03-using-contrast-q4-a3",
+              "text": "A very large headline above a very small caption"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q4-a3"
+        },
+        {
+          "id": "gd-l03-using-contrast-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Combine contrast tools to emphasize a key element.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You are designing a price poster and want the discounted prices noticed first. Which combination uses contrast most effectively?",
+          "explanation": "Size, weight and a dark band stack several contrast tools on the prices at once. Matching everything flattens the poster and buries the deals.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q5-a0",
+              "text": "Prices in the same weight as the item names, only set on a shorter line"
+            },
+            {
+              "id": "gd-l03-using-contrast-q5-a1",
+              "text": "Prices in large bold type on a deep red band, with item names smaller on white"
+            },
+            {
+              "id": "gd-l03-using-contrast-q5-a2",
+              "text": "Prices in a font slightly smaller than the item names"
+            },
+            {
+              "id": "gd-l03-using-contrast-q5-a3",
+              "text": "Prices and item names both in italics so they match"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "gd-l04-color-theory",
+      "moduleId": "m1",
+      "title": "Understanding Color Theory",
+      "subtitle": "Color is a message, not just mood.",
+      "intro": {
+        "body": "Color theory is a set of simple ideas for choosing colors on purpose. Primary colors, red, yellow and blue, mix into secondaries like green, orange and purple, and each sits warm or cool. Warm colors such as red and orange feel energetic and appetizing, so a food seller might use them for a burger promo. Cool colors like blue and green feel calm and fresh. Complementary colors sit opposite each other on the color wheel, like red and green, and they pop hard when paired, which makes them useful for emphasis rather than long text. Meaning matters too: red signals urgency or a sale, while green suggests health. Two or three colors used consistently usually beat a random rainbow."
+      },
+      "objectives": [
+        "Describe warm, cool and complementary colors",
+        "Pick colors that fit a message and audience"
+      ],
+      "questions": [
+        {
+          "id": "gd-l04-color-theory-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Name the primary colors.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which group lists the primary colors?",
+          "explanation": "Red, yellow and blue are the primaries. Mixing them produces secondaries such as green, orange and purple.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l04-color-theory-q1-a0",
+              "text": "Green, orange and purple"
+            },
+            {
+              "id": "gd-l04-color-theory-q1-a1",
+              "text": "Pink, teal and beige"
+            },
+            {
+              "id": "gd-l04-color-theory-q1-a2",
+              "text": "Black, white and gray"
+            },
+            {
+              "id": "gd-l04-color-theory-q1-a3",
+              "text": "Red, yellow and blue"
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-q1-a3"
+        },
+        {
+          "id": "gd-l04-color-theory-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Match color temperature to a mood.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are making a poster for a relaxing spa service. Which color family fits the calm mood best?",
+          "explanation": "Cool colors like blue and green read as calm and fresh, which suits a relaxing mood. Warm brights push energy instead.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l04-color-theory-q2-a0",
+              "text": "Bright red and orange"
+            },
+            {
+              "id": "gd-l04-color-theory-q2-a1",
+              "text": "Neon yellow and lime"
+            },
+            {
+              "id": "gd-l04-color-theory-q2-a2",
+              "text": "Soft blues and greens"
+            },
+            {
+              "id": "gd-l04-color-theory-q2-a3",
+              "text": "Flashing multicolor stripes"
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-q2-a2"
+        },
+        {
+          "id": "gd-l04-color-theory-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define complementary colors.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What are complementary colors?",
+          "explanation": "Complementary colors sit across the wheel from each other, like red and green, and pop hardest when paired.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l04-color-theory-q3-a0",
+              "text": "Shades of one color from light to dark"
+            },
+            {
+              "id": "gd-l04-color-theory-q3-a1",
+              "text": "Colors opposite each other on the color wheel"
+            },
+            {
+              "id": "gd-l04-color-theory-q3-a2",
+              "text": "Colors that look identical under sunlight"
+            },
+            {
+              "id": "gd-l04-color-theory-q3-a3",
+              "text": "Colors that everyone in the room agrees on"
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-q3-a1"
+        },
+        {
+          "id": "gd-l04-color-theory-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Choose colors that match a product's message.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "An online seller of iced drinks wants a summer promo graphic that feels cool and fresh. Which color choice makes the most sense?",
+          "explanation": "Icy blues and whites evoke cold refreshment and match the product. Dark warm palettes fight the message, and equal use of every color has no focus.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l04-color-theory-q4-a0",
+              "text": "Icy blues and whites with a splash of green"
+            },
+            {
+              "id": "gd-l04-color-theory-q4-a1",
+              "text": "Deep reds and browns with heavy black bands"
+            },
+            {
+              "id": "gd-l04-color-theory-q4-a2",
+              "text": "Dark grays on a black background only"
+            },
+            {
+              "id": "gd-l04-color-theory-q4-a3",
+              "text": "A rainbow gradient using every color equally"
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-q4-a0"
+        },
+        {
+          "id": "gd-l04-color-theory-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Use a complementary pair for emphasis.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your one-day sale poster needs one element to jump out immediately. Which use of color achieves that?",
+          "explanation": "Red against green is a complementary pair, so the tag pops from the page. Matching or near-matching colors, or equal emphasis everywhere, hide the one thing that must stand out.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l04-color-theory-q5-a0",
+              "text": "A red tag on a red background"
+            },
+            {
+              "id": "gd-l04-color-theory-q5-a1",
+              "text": "Every element in a different bright color"
+            },
+            {
+              "id": "gd-l04-color-theory-q5-a2",
+              "text": "A red price tag on a mostly green layout"
+            },
+            {
+              "id": "gd-l04-color-theory-q5-a3",
+              "text": "A pale yellow tag on a cream background"
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "gd-l05-typography-pairing",
+      "moduleId": "m1",
+      "title": "Typography and Font Pairing",
+      "subtitle": "Two fonts, one clear voice.",
+      "intro": {
+        "body": "Typography is the style of your text: the typeface, its size, weight and spacing. Fonts fall into broad families. Serifs are tiny feet on letter strokes; faces with them often feel traditional, while clean faces without serifs feel modern and simple. Pairing means choosing fonts that work together. The common recipe is contrast plus restraint: use one strong font for headlines and one calm, readable font for body text, and stop at two or three fonts for a whole project. A resume, for example, gains polish when the name and section titles use a confident bold face while the details stay in a quiet, easy-to-read one. Two similar fonts mixed randomly look like an accident rather than a choice."
+      },
+      "objectives": [
+        "Explain the personalities of different font families",
+        "Pair fonts using contrast and restraint"
+      ],
+      "questions": [
+        {
+          "id": "gd-l05-typography-pairing-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define typography in a design project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does typography mean in a design project?",
+          "explanation": "Typography covers how text looks and feels: typeface, size, weight and spacing. It shapes both mood and readability.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l05-typography-pairing-q1-a0",
+              "text": "The photos chosen for the layout"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q1-a1",
+              "text": "The style of the text, including typeface, size and weight"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q1-a2",
+              "text": "The paper used for printing"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q1-a3",
+              "text": "The number of colors on the page"
+            }
+          ],
+          "correctAnswerId": "gd-l05-typography-pairing-q1-a1"
+        },
+        {
+          "id": "gd-l05-typography-pairing-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Match a font personality to a purpose.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are laying out a clean, modern resume. Which font personality usually fits the body text best?",
+          "explanation": "Simple faces without serifs read quietly and feel modern, which suits resume body text. Decorated or playful faces distract from the content.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l05-typography-pairing-q2-a0",
+              "text": "A heavily decorated script face"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q2-a1",
+              "text": "A distressed display face with rough edges"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q2-a2",
+              "text": "A wide, playful face with bouncy letters"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q2-a3",
+              "text": "A clean, simple face without serifs"
+            }
+          ],
+          "correctAnswerId": "gd-l05-typography-pairing-q2-a3"
+        },
+        {
+          "id": "gd-l05-typography-pairing-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Apply the font count rule.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How many fonts should a small project like a flyer typically use?",
+          "explanation": "Two or three fonts keep a project coherent, usually one for headlines and one for body. More fonts quickly look messy and unplanned.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l05-typography-pairing-q3-a0",
+              "text": "Two or three at most"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q3-a1",
+              "text": "As many as possible for variety"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q3-a2",
+              "text": "Exactly ten"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q3-a3",
+              "text": "None, flyers should use only images"
+            }
+          ],
+          "correctAnswerId": "gd-l05-typography-pairing-q3-a0"
+        },
+        {
+          "id": "gd-l05-typography-pairing-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recognize a proper font pairing.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which pairing follows the contrast-plus-restraint recipe for fonts?",
+          "explanation": "The recipe pairs a strong headline face with a quiet body face, giving contrast in role while keeping the total count restrained.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l05-typography-pairing-q4-a0",
+              "text": "Three fonts, all the same weight, alternating every line"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q4-a1",
+              "text": "One font at one size everywhere"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q4-a2",
+              "text": "One bold display font for the headline and one calm readable font for the details"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q4-a3",
+              "text": "Five fonts, one for each section"
+            }
+          ],
+          "correctAnswerId": "gd-l05-typography-pairing-q4-a2"
+        },
+        {
+          "id": "gd-l05-typography-pairing-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain the effect of using too many fonts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A teammate insists more fonts make a school club flyer more creative. What is the real effect of using six fonts?",
+          "explanation": "Too many fonts fight each other and break coherence. Creativity comes from deliberate contrast in one or two voices, not variety for its own sake.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l05-typography-pairing-q5-a0",
+              "text": "The flyer becomes easier to scan"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q5-a1",
+              "text": "The flyer looks chaotic and less professional"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q5-a2",
+              "text": "The flyer prints faster"
+            },
+            {
+              "id": "gd-l05-typography-pairing-q5-a3",
+              "text": "The flyer automatically gains hierarchy"
+            }
+          ],
+          "correctAnswerId": "gd-l05-typography-pairing-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "gd-l06-alignment-spacing",
+      "moduleId": "m2",
+      "title": "Alignment and Spacing",
+      "subtitle": "Tidy layouts come from invisible lines.",
+      "intro": {
+        "body": "Alignment means placing elements so their edges line up along invisible shared lines. When the left edges of a menu's items and prices sit on the same line, the layout feels tidy before anyone even reads it, because the brain enjoys order. Spacing is the breathing room between elements. Crowded layouts feel cheap and stressful; generous margins and gaps make content feel organized and worth trusting. These two work together: a strong column with consistent gaps between sections looks far more professional than decorative extras. In a phone layout tool, snapping elements to the same edge or spacing them at equal steps takes seconds, yet it is the fastest way to make an amateur design look considered."
+      },
+      "objectives": [
+        "Align elements to shared edges",
+        "Use white space to give layouts breathing room"
+      ],
+      "questions": [
+        {
+          "id": "gd-l06-alignment-spacing-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define alignment in layout design.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does alignment mean in layout design?",
+          "explanation": "Alignment places elements on shared invisible lines, left, right, centered or gridded, so the layout feels organized.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l06-alignment-spacing-q1-a0",
+              "text": "Choosing colors that match each other"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q1-a1",
+              "text": "Rotating every element slightly for energy"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q1-a2",
+              "text": "Lining up elements along shared edges or lines"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q1-a3",
+              "text": "Centering all text automatically"
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-q1-a2"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Align a messy list in a real layout.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your sari-sari store price poster has item names starting at different horizontal positions. What is the quickest tidy-up?",
+          "explanation": "One shared left edge creates a strong invisible line that instantly tidies the list. Borders and rotation add noise instead of order.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l06-alignment-spacing-q2-a0",
+              "text": "Shrink all the item names"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q2-a1",
+              "text": "Snap every item name to the same left edge"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q2-a2",
+              "text": "Add a border around each item"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q2-a3",
+              "text": "Rotate the names for visual interest"
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-q2-a1"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define white space correctly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "What is white space in a design?",
+          "explanation": "White space is any intentional emptiness, whatever its color. It separates groups and gives content room to breathe.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l06-alignment-spacing-q3-a0",
+              "text": "A background painted plain white"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q3-a1",
+              "text": "Empty pages left at the end of a document"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q3-a2",
+              "text": "Space reserved for future content"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q3-a3",
+              "text": "The deliberate empty areas between and around elements"
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-q3-a3"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix cramped margins in a real layout.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A school club flyer crams text against all four edges of the page. How should you fix it?",
+          "explanation": "Content touching every edge feels cramped. Margins frame the design and instantly make it look organized and considered.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l06-alignment-spacing-q4-a0",
+              "text": "Add generous margins so the content gets breathing room"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q4-a1",
+              "text": "Make the text bigger to fill the edges"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q4-a2",
+              "text": "Add more decorations in the corners"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q4-a3",
+              "text": "Reduce the paper size instead"
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-q4-a0"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Counter the misconception that empty space is waste.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend says white space is wasted space that should be filled. What does good design say?",
+          "explanation": "White space is a working tool, not waste. It separates sections and rests the eye, which improves focus and perceived quality.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l06-alignment-spacing-q5-a0",
+              "text": "Every gap must hold an image"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q5-a1",
+              "text": "Empty areas help readers focus and make designs feel organized"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q5-a2",
+              "text": "White space only matters on posters"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-q5-a3",
+              "text": "Filling gaps always increases readability"
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "gd-l07-composition-balance",
+      "moduleId": "m2",
+      "title": "Composition and Balance",
+      "subtitle": "Arrange the stage so nothing tips over.",
+      "intro": {
+        "body": "Composition is the overall arrangement of everything, and balance is how visual weight spreads across the page. Every element carries weight: a big dark block feels heavy, a small light line feels light. A layout is balanced when that weight feels settled, not tipping sideways. Symmetrical balance mirrors elements around a center and feels formal, which suits a certificate. Asymmetrical balance pits different weights against each other, like a bold photo on one side answered by grouped text on the other, and feels lively. Composition needs a focal point where the eye lands first. On a barangay fiesta tarpaulin, a large photo on one side balanced by a clear title block on the other keeps the layout steady."
+      },
+      "objectives": [
+        "Recognize symmetrical and asymmetrical balance",
+        "Create layouts with a clear focal point"
+      ],
+      "questions": [
+        {
+          "id": "gd-l07-composition-balance-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define balance in composition.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does balance mean in visual composition?",
+          "explanation": "Balance is how visual weight spreads across the layout. Handled well, the design feels stable instead of tipping to one side.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l07-composition-balance-q1-a0",
+              "text": "Visual weight is distributed so the layout feels settled"
+            },
+            {
+              "id": "gd-l07-composition-balance-q1-a1",
+              "text": "Every element is the same size"
+            },
+            {
+              "id": "gd-l07-composition-balance-q1-a2",
+              "text": "All colors are used evenly"
+            },
+            {
+              "id": "gd-l07-composition-balance-q1-a3",
+              "text": "Text always fills the entire page"
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-q1-a0"
+        },
+        {
+          "id": "gd-l07-composition-balance-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recognize symmetrical balance in context.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A certificate design mirrors the same decorative elements on its left and right edges. Which kind of balance is that?",
+          "explanation": "Mirroring elements around a center is symmetrical balance, which reads as formal and stable. Asymmetrical balance arranges unequal weights carefully instead.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l07-composition-balance-q2-a0",
+              "text": "Asymmetrical balance"
+            },
+            {
+              "id": "gd-l07-composition-balance-q2-a1",
+              "text": "Radial imbalance"
+            },
+            {
+              "id": "gd-l07-composition-balance-q2-a2",
+              "text": "Color balance"
+            },
+            {
+              "id": "gd-l07-composition-balance-q2-a3",
+              "text": "Symmetrical balance"
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-q2-a3"
+        },
+        {
+          "id": "gd-l07-composition-balance-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Diagnose an unbalanced layout.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your tarpaulin has a huge photo crowded on the left and one small line of text on the far right. How does the layout feel?",
+          "explanation": "One heavy block against one tiny element tips the visual weight. Enlarge the text side or shrink the photo to settle it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l07-composition-balance-q3-a0",
+              "text": "Nicely balanced"
+            },
+            {
+              "id": "gd-l07-composition-balance-q3-a1",
+              "text": "Formally symmetric"
+            },
+            {
+              "id": "gd-l07-composition-balance-q3-a2",
+              "text": "Tipping, as if the left side is too heavy"
+            },
+            {
+              "id": "gd-l07-composition-balance-q3-a3",
+              "text": "Perfectly centered"
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-q3-a2"
+        },
+        {
+          "id": "gd-l07-composition-balance-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define the focal point.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a focal point in composition?",
+          "explanation": "The focal point is where the eye lands first. Strong designs choose it on purpose, usually through size, contrast or placement.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l07-composition-balance-q4-a0",
+              "text": "The lightest element on the page"
+            },
+            {
+              "id": "gd-l07-composition-balance-q4-a1",
+              "text": "The first place the eye is drawn to"
+            },
+            {
+              "id": "gd-l07-composition-balance-q4-a2",
+              "text": "The exact center of the page"
+            },
+            {
+              "id": "gd-l07-composition-balance-q4-a3",
+              "text": "The bottom margin"
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-q4-a1"
+        },
+        {
+          "id": "gd-l07-composition-balance-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Balance a real tarpaulin composition.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You are designing a fiesta tarpaulin with one big photo plus a title and details. Which choice balances the layout best?",
+          "explanation": "A bold photo and a strong title block on opposite sides create asymmetrical balance that feels lively yet settled. Crowding a corner or scattering text tips or breaks the composition.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "gd-l07-composition-balance-q5-a0",
+              "text": "Push the photo and all text into the same corner"
+            },
+            {
+              "id": "gd-l07-composition-balance-q5-a1",
+              "text": "Center the photo and scatter text randomly at the edges"
+            },
+            {
+              "id": "gd-l07-composition-balance-q5-a2",
+              "text": "Make the photo even larger and shrink the title"
+            },
+            {
+              "id": "gd-l07-composition-balance-q5-a3",
+              "text": "Place the photo on one side and answer it with a clear title block on the other"
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "gd-l08-readability-accessibility",
+      "moduleId": "m2",
+      "title": "Designing for Readability and Accessibility",
+      "subtitle": "If people cannot read it, it fails.",
+      "intro": {
+        "body": "A design that cannot be read easily has failed, no matter how stylish it looks. Readability covers how comfortably people absorb your text: enough size, strong contrast between text and background, and comfortable spacing between lines. Accessibility goes further, it asks whether people of different abilities can still use it. Two habits cover most of it. First, keep text big and high-contrast, since many will view it on a small, dim phone screen. Second, never rely on color alone to carry meaning; red text that says sold out is invisible to colorblind viewers unless the words say it too. A buyer glancing at an online seller's product graphic in bright daylight should read the price in two seconds without squinting."
+      },
+      "objectives": [
+        "Check text size and contrast for easy reading",
+        "Avoid color-only signals that exclude viewers"
+      ],
+      "questions": [
+        {
+          "id": "gd-l08-readability-accessibility-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define readability.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does readability mean in design?",
+          "explanation": "Readability is the ease of reading, driven by size, contrast and spacing. If reading feels like work, the design has failed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l08-readability-accessibility-q1-a0",
+              "text": "How long the text is"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q1-a1",
+              "text": "How many fonts appear on the page"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q1-a2",
+              "text": "How quickly the file loads"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q1-a3",
+              "text": "How comfortably people can read and absorb the text"
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-q1-a3"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix text that fails on small screens.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your product graphic looks fine on a big monitor but the price is unreadable on a small phone screen in daylight. What is the best fix?",
+          "explanation": "Small, low-contrast text disappears on phones and in sunlight. Bigger, higher-contrast type survives both.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l08-readability-accessibility-q2-a0",
+              "text": "Increase the price text size and its contrast against the background"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q2-a1",
+              "text": "Add a second paragraph describing the price"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q2-a2",
+              "text": "Switch the price to a fancy script font"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q2-a3",
+              "text": "Ask buyers to view the graphic on a larger screen"
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-q2-a0"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain why color alone cannot carry meaning.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why should you not rely on color alone to mark something as sold out?",
+          "explanation": "Not everyone perceives color the same way. Pairing color with words or symbols keeps the meaning available to every viewer.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l08-readability-accessibility-q3-a0",
+              "text": "Color printing costs more"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q3-a1",
+              "text": "Colorblind viewers may not see the difference"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q3-a2",
+              "text": "Colors change meaning every year"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q3-a3",
+              "text": "Phones cannot display the color red"
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-q3-a1"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Choose habits that improve reading for everyone.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which pair of habits improves both readability and accessibility at once?",
+          "explanation": "Generous size and strong contrast help tired eyes, small screens and low vision alike. Thinner fonts and tighter spacing push the other way.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l08-readability-accessibility-q4-a0",
+              "text": "Thinner fonts and tighter line spacing"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q4-a1",
+              "text": "More colors and smaller margins"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q4-a2",
+              "text": "Larger text and stronger contrast between text and background"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q4-a3",
+              "text": "Script fonts and crowded paragraphs"
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-q4-a2"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Design a poster that works for every customer.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You are finalizing a price poster for a sari-sari store. Which combination serves every customer best, including those with weaker eyesight?",
+          "explanation": "High contrast, generous size and explicit words work for weak eyesight, colorblind customers and small screens alike. Soft gray or color-only codes exclude people.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "gd-l08-readability-accessibility-q5-a0",
+              "text": "Dark, large prices on a pale background, with sale words spelled out"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q5-a1",
+              "text": "Light gray prices on white, kept small because it looks soft"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q5-a2",
+              "text": "Prices marked only by a green color code"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-q5-a3",
+              "text": "Tiny italic prices tucked into the busiest corner"
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "gd-l09-design-workflow",
+      "moduleId": "m2",
+      "title": "Understanding a Basic Design Workflow",
+      "subtitle": "Brief, sketch, build, refine, ship.",
+      "intro": {
+        "body": "Good designs come from a repeatable process, not a lucky first attempt. A basic workflow starts with a brief: what is the message, who is the audience and where will the design appear. Next, gather the content, the exact text, prices, dates and photos, so you never design blind. Then sketch rough thumbnails on paper, testing several arrangements before committing to one. Build the draft in your layout tool, apply hierarchy, contrast and spacing, then step away and review with fresh eyes. Show it to someone else and listen for where they stumble. Refine, run a final check for typos and dates, and export in the size the platform needs. A club flyer made this way stays on message."
+      },
+      "objectives": [
+        "Order the steps of a basic design workflow",
+        "Use feedback to refine a draft before finalizing"
+      ],
+      "questions": [
+        {
+          "id": "gd-l09-design-workflow-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Define a design brief.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a design brief?",
+          "explanation": "A brief captures the message, audience and destination before any designing starts, keeping later decisions pointed at the real goal.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l09-design-workflow-q1-a0",
+              "text": "The final exported file"
+            },
+            {
+              "id": "gd-l09-design-workflow-q1-a1",
+              "text": "A short statement of the message, the audience and where the design will appear"
+            },
+            {
+              "id": "gd-l09-design-workflow-q1-a2",
+              "text": "A list of your favorite fonts"
+            },
+            {
+              "id": "gd-l09-design-workflow-q1-a3",
+              "text": "The first sketch on paper"
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-q1-a1"
+        },
+        {
+          "id": "gd-l09-design-workflow-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain the risk of skipping the brief.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You agreed to make a flyer for a school club but jumped straight into a layout app. What risk did you take?",
+          "explanation": "Without a brief you are guessing at purpose and audience, so you can perfect an answer to the wrong question.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l09-design-workflow-q2-a0",
+              "text": "You may polish something attractive that misses the message or audience"
+            },
+            {
+              "id": "gd-l09-design-workflow-q2-a1",
+              "text": "The app will stop working without a brief"
+            },
+            {
+              "id": "gd-l09-design-workflow-q2-a2",
+              "text": "None, skipping steps only saves time"
+            },
+            {
+              "id": "gd-l09-design-workflow-q2-a3",
+              "text": "The flyer will automatically include typos"
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-q2-a0"
+        },
+        {
+          "id": "gd-l09-design-workflow-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain why thumbnails come first.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why sketch thumbnails on paper before opening a layout tool?",
+          "explanation": "Thumbnails let you compare many rough arrangements in minutes. Changing course on paper costs nothing; changing course late costs redoing work.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l09-design-workflow-q3-a0",
+              "text": "Paper sketches print better"
+            },
+            {
+              "id": "gd-l09-design-workflow-q3-a1",
+              "text": "Sketches replace the final design"
+            },
+            {
+              "id": "gd-l09-design-workflow-q3-a2",
+              "text": "They test several arrangements cheaply before committing to one"
+            },
+            {
+              "id": "gd-l09-design-workflow-q3-a3",
+              "text": "Layout tools cannot draw rectangles"
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-q3-a2"
+        },
+        {
+          "id": "gd-l09-design-workflow-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Apply the review step to a real draft.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You finished a draft of a barangay health fair poster and feel it is done. What should happen before you export it?",
+          "explanation": "Distance and outside feedback expose problems the maker cannot see, like confusing hierarchy or a missing date. A final typo check then protects credibility.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l09-design-workflow-q4-a0",
+              "text": "Export immediately, since drafts are always final"
+            },
+            {
+              "id": "gd-l09-design-workflow-q4-a1",
+              "text": "Add three more fonts to enrich it"
+            },
+            {
+              "id": "gd-l09-design-workflow-q4-a2",
+              "text": "Delete the draft history"
+            },
+            {
+              "id": "gd-l09-design-workflow-q4-a3",
+              "text": "Step back, review it with fresh eyes and ask someone where they stumble"
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-q4-a3"
+        },
+        {
+          "id": "gd-l09-design-workflow-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Place feedback within the workflow.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Where does feedback fit in the basic design workflow?",
+          "explanation": "The loop is draft, feedback, refinement, final check. Feedback on a changeable draft is cheap; feedback after printing is regret.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l09-design-workflow-q5-a0",
+              "text": "Feedback comes before the brief"
+            },
+            {
+              "id": "gd-l09-design-workflow-q5-a1",
+              "text": "Feedback happens only after printing"
+            },
+            {
+              "id": "gd-l09-design-workflow-q5-a2",
+              "text": "Feedback comes after a draft, then you refine and finalize"
+            },
+            {
+              "id": "gd-l09-design-workflow-q5-a3",
+              "text": "Feedback is not part of designing"
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "gd-l10-first-design-project",
+      "moduleId": "m2",
+      "title": "Your First Design Project",
+      "subtitle": "One brief, one design, done properly.",
+      "intro": {
+        "body": "Your first project should be small, real and needed by someone. A price poster for a sari-sari store, a flyer for a school club or a product graphic for an online seller all work well. Start from the brief: name the one action viewers should take. Collect your exact text and photos first. Sketch two or three thumbnails, then build the strongest one, applying the course ideas: a clear focal point, hierarchy, contrast, two fonts at most, aligned edges and spacing. Before calling it finished, run a checklist: can a stranger get the message in three seconds, is every word readable at arm's length, are the details correct? Then export, share it and note one improvement for next time."
+      },
+      "objectives": [
+        "Plan a small real design from brief to export",
+        "Check a finished design against a quality checklist"
+      ],
+      "questions": [
+        {
+          "id": "gd-l10-first-design-project-q1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Choose a suitable first project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What kind of first project benefits a beginner most?",
+          "explanation": "Small real projects have clear goals and quick feedback, so you exercise the whole workflow without drowning in scope.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l10-first-design-project-q1-a0",
+              "text": "A thirty-page brand manual"
+            },
+            {
+              "id": "gd-l10-first-design-project-q1-a1",
+              "text": "A design with no audience or purpose"
+            },
+            {
+              "id": "gd-l10-first-design-project-q1-a2",
+              "text": "A small, real design someone actually needs, like a price poster"
+            },
+            {
+              "id": "gd-l10-first-design-project-q1-a3",
+              "text": "A copy of a famous poster with every element swapped"
+            }
+          ],
+          "correctAnswerId": "gd-l10-first-design-project-q1-a2"
+        },
+        {
+          "id": "gd-l10-first-design-project-q2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Start a project with the brief.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the correct first step of your first design project?",
+          "explanation": "The brief anchors everything else. Fonts, sketches and exports all depend on knowing the message and audience first.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l10-first-design-project-q2-a0",
+              "text": "Choose a font you like"
+            },
+            {
+              "id": "gd-l10-first-design-project-q2-a1",
+              "text": "Export the file"
+            },
+            {
+              "id": "gd-l10-first-design-project-q2-a2",
+              "text": "Sketch the final layout in ink"
+            },
+            {
+              "id": "gd-l10-first-design-project-q2-a3",
+              "text": "Write a brief stating the message, audience and purpose"
+            }
+          ],
+          "correctAnswerId": "gd-l10-first-design-project-q2-a3"
+        },
+        {
+          "id": "gd-l10-first-design-project-q3",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Select the strongest thumbnail.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are making a product graphic for an online seller and have sketched three thumbnails. Which one should you build?",
+          "explanation": "The brief defines success as fast, clear communication, so the thumbnail that reads fastest wins regardless of decoration or drawing speed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "gd-l10-first-design-project-q3-a0",
+              "text": "The one with the most decorations"
+            },
+            {
+              "id": "gd-l10-first-design-project-q3-a1",
+              "text": "The one that communicates the product and price fastest"
+            },
+            {
+              "id": "gd-l10-first-design-project-q3-a2",
+              "text": "The one that was fastest to draw"
+            },
+            {
+              "id": "gd-l10-first-design-project-q3-a3",
+              "text": "All three merged into one busy layout"
+            }
+          ],
+          "correctAnswerId": "gd-l10-first-design-project-q3-a1"
+        },
+        {
+          "id": "gd-l10-first-design-project-q4",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Use a final checklist before finishing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which question belongs on a final design checklist?",
+          "explanation": "A good checklist tests communication: instant understanding, readable words and correct details. Decoration quotas and hidden prices work against the goal.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "gd-l10-first-design-project-q4-a0",
+              "text": "Can a stranger grasp the message in three seconds?"
+            },
+            {
+              "id": "gd-l10-first-design-project-q4-a1",
+              "text": "Did I use every color available?"
+            },
+            {
+              "id": "gd-l10-first-design-project-q4-a2",
+              "text": "Does it hide the price until someone asks?"
+            },
+            {
+              "id": "gd-l10-first-design-project-q4-a3",
+              "text": "Did I fill all the empty space?"
+            }
+          ],
+          "correctAnswerId": "gd-l10-first-design-project-q4-a0"
+        },
+        {
+          "id": "gd-l10-first-design-project-q5",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Diagnose readability complaints with a checklist.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "Your sari-sari price poster is built, but the owner says customers still squint. Which review order fixes it fastest?",
+          "explanation": "Squinting signals a readability problem in size, contrast or hierarchy. The checklist finds the true weakest point before any reprint.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "gd-l10-first-design-project-q5-a0",
+              "text": "Reprint on larger paper immediately"
+            },
+            {
+              "id": "gd-l10-first-design-project-q5-a1",
+              "text": "Add more colors to attract attention"
+            },
+            {
+              "id": "gd-l10-first-design-project-q5-a2",
+              "text": "Ask customers to memorize the prices instead"
+            },
+            {
+              "id": "gd-l10-first-design-project-q5-a3",
+              "text": "Check hierarchy, text size and contrast against the checklist, then fix the weakest point"
+            }
+          ],
+          "correctAnswerId": "gd-l10-first-design-project-q5-a3"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-graphic-design",
+        "count": 15
+      }
+    ]
+  }
+}

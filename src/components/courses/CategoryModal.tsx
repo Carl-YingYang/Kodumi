@@ -8,8 +8,9 @@ import { CoursePreview } from '@/components/courses/CoursePreview';
 import { CourseSearchBar } from '@/components/courses/CourseSearchBar';
 import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
-import { getCourse } from '@/features/learning/courseRegistry';
+import { getCourse, isBundledCourseId, loadCourse } from '@/features/learning/courseRegistry';
 import type { CategoryGroup } from '@/features/learning/coursesCatalog';
+import type { Course } from '@/types';
 
 function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
@@ -95,10 +96,47 @@ export function CategoryModal({ visible, group, onClose, onLoadCourse }: Categor
     [shown, viewId],
   );
 
-  const selectedCourse = selectedView ? getCourse(selectedView.entry.id) : undefined;
+  // Bundled course content is loaded on demand for the preview (cached after
+  // the first open). Load state keeps the preview honest instead of showing
+  // a fake "coming soon" for an available course.
+  const [previewCourse, setPreviewCourse] = useState<Course | undefined>(undefined);
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const previewId = selectedView?.entry.id ?? null;
+  const previewAvailable = selectedView?.entry.available ?? false;
+  useEffect(() => {
+    if (!previewId || !previewAvailable || !isBundledCourseId(previewId)) {
+      // One-shot reset when the preview closes or switches course.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setPreviewCourse(undefined);
+      setPreviewLoading(false);
+      return;
+    }
+    const cached = getCourse(previewId);
+    if (cached) {
+      setPreviewCourse(cached);
+      setPreviewLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setPreviewCourse(undefined);
+    setPreviewLoading(true);
+    loadCourse(previewId)
+      .then((course) => {
+        if (!cancelled) setPreviewCourse(course);
+      })
+      .catch(() => {
+        if (!cancelled) setPreviewCourse(undefined);
+      })
+      .finally(() => {
+        if (!cancelled) setPreviewLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [previewId, previewAvailable]);
   const tint = shown ? accents[shown.meta.accent] ?? C.secondaryBlue : C.secondaryBlue;
 
-  const loadCourse = useCallback(
+  const handleLoadCourse = useCallback(
     async (courseId: string) => {
       await onLoadCourse(courseId);
     },
@@ -147,12 +185,13 @@ export function CategoryModal({ visible, group, onClose, onLoadCourse }: Categor
         // Preview view (same modal, one level deeper)
         <CoursePreview
           view={selectedView}
-          course={selectedCourse}
+          course={previewCourse}
+          loading={previewLoading}
           tint={accents[selectedView.entry.accent] ?? C.secondaryBlue}
           difficultyLabel={capitalize(selectedView.entry.difficulty)}
           active={selectedView.status.tone === 'current'}
           onBack={() => setViewId(null)}
-          onAction={() => loadCourse(selectedView.entry.id)}
+          onAction={() => handleLoadCourse(selectedView.entry.id)}
         />
       ) : (
         // List view: search + uniform course rows

@@ -1,0 +1,1842 @@
+{
+  "id": "entrepreneurship-fundamentals",
+  "title": "Entrepreneurship Fundamentals",
+  "language": "entrepreneurship",
+  "description": "Turn a problem into a small business: find real opportunities, understand customers, validate ideas and present a simple plan.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "blue",
+  "objectives": [
+    "Spot real opportunities in everyday problems",
+    "Understand who your target customers are and what they need",
+    "Validate a business idea with cheap evidence before spending money",
+    "Write a clear value proposition and choose a simple business model",
+    "Present a simple plan for costs, operations and first customers"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Idea to Opportunity",
+      "description": "Turn everyday problems into business opportunities: spot real needs, define the customers who feel them, and test ideas cheaply before committing money.",
+      "accent": "lavender",
+      "lessons": [
+        "ent-l01-what-is-entrepreneurship",
+        "ent-l02-problems-ideas-opportunities",
+        "ent-l03-problems-worth-solving",
+        "ent-l04-target-customers",
+        "ent-l05-validating-a-business-idea"
+      ],
+      "objectives": [
+        "Turn everyday problems into business opportunities",
+        "Describe target customers and the problems they feel",
+        "Test a business idea with low-cost evidence"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-entrepreneurship",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Building a Small Business",
+      "description": "Build the business: write a value proposition, choose a simple model, cover your costs with sensible pricing, plan daily operations, and present a plan people will support.",
+      "accent": "mint",
+      "lessons": [
+        "ent-l06-value-proposition",
+        "ent-l07-simple-business-models",
+        "ent-l08-startup-costs-and-pricing",
+        "ent-l09-operations-and-first-customers",
+        "ent-l10-presenting-a-business-plan"
+      ],
+      "objectives": [
+        "Write a clear value proposition for a specific customer",
+        "Choose a business model and price that covers costs",
+        "Plan operations, win first customers and present the plan"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-entrepreneurship",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ent-l01-what-is-entrepreneurship",
+      "moduleId": "m1",
+      "title": "What Is Entrepreneurship?",
+      "subtitle": "Seeing problems as chances to build.",
+      "intro": {
+        "body": "Entrepreneurship is the practice of noticing a problem people have and building a solution they are willing to pay for. It is not only about big companies or rich founders; it starts small, with one person acting on an everyday annoyance. A student who notices classmates wasting money on overpriced snacks and starts selling affordable homemade sandwiches between classes is already an entrepreneur. What makes her one is not the sandwich itself but the chain of steps behind it: she spotted a real need, created an answer, offered it to others and took responsibility for the result. Entrepreneurship is therefore a way of thinking and acting, not a job title."
+      },
+      "objectives": [
+        "Define entrepreneurship as solving problems people will pay for",
+        "Recognize entrepreneurial behavior in everyday situations"
+      ],
+      "questions": [
+        {
+          "id": "ent-l01-what-is-entrepreneurship-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define entrepreneurship in one clear sentence.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement best describes what entrepreneurship means?",
+          "explanation": "Entrepreneurship starts with a real problem and ends with a solution people pay for. Selling whatever is popular or waiting for a perfect idea is neither spotting nor solving.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q1-a0",
+              "text": "Owning a large company with many employees"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q1-a1",
+              "text": "Copying whichever business is already popular in town"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q1-a2",
+              "text": "Noticing a problem people have and building a solution they will pay for"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q1-a3",
+              "text": "Waiting for the perfect idea before doing anything"
+            }
+          ],
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q1-a2"
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recognize entrepreneurship in an everyday situation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You notice students at your school arrive hungry because breakfast is rushed and expensive, so you start selling affordable banana cue packs at the gate each morning. Which part of your actions already shows entrepreneurship?",
+          "explanation": "You spotted a real need, created an affordable answer and offered it for payment. No invention or big money is required; the problem-solving chain is what counts.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q2-a0",
+              "text": "You noticed a real need and created a paid solution for it"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q2-a1",
+              "text": "You invented a product nobody has ever seen before"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q2-a2",
+              "text": "You are guaranteed to earn a large profit soon"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q2-a3",
+              "text": "You removed all risk by selling only to friends"
+            }
+          ],
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q2-a0"
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Distinguish an entrepreneur from someone who only has ideas.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your classmate constantly talks about brilliant business ideas but never starts anything. How is an actual entrepreneur different?",
+          "explanation": "The difference is action and responsibility: an entrepreneur acts on the idea and owns the outcome. Ideas alone, in any industry, do not make someone an entrepreneur.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q3-a0",
+              "text": "An entrepreneur never takes any risk"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q3-a1",
+              "text": "An entrepreneur only works in technology companies"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q3-a2",
+              "text": "An entrepreneur always finishes a degree before starting"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q3-a3",
+              "text": "An entrepreneur acts on ideas and takes responsibility for the results"
+            }
+          ],
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q3-a3"
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Identify a common misconception about starting a business.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement is a common misconception about entrepreneurship?",
+          "explanation": "Many small businesses start with very little money; the sandwich seller and the sari-sari owner prove it. The misconception is that capital and offices must come first.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-a0",
+              "text": "Entrepreneurs solve problems that customers actually care about"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-a1",
+              "text": "Entrepreneurship requires a huge amount of money and a fancy office before it can start"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-a2",
+              "text": "Entrepreneurship can begin with a very small venture"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q4-a3",
+              "text": "Entrepreneurs take responsibility for what they build"
+            }
+          ],
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q4-a1"
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Defend a small start against a common objection.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You want to start a small snack stand, but your family says entrepreneurship is only for people with capital and offices. Using the lesson, what is your strongest response?",
+          "explanation": "Entrepreneurship is defined by spotting a need, solving it and taking responsibility, not by office size. Pointing to real customers who already pay is the strongest possible evidence.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q5-a0",
+              "text": "Agree, and postpone any business until you can rent a building"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q5-a1",
+              "text": "Answer that entrepreneurship is mainly about impressing investors"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q5-a2",
+              "text": "Point out that you are already solving a paid problem: classmates buy your affordable snacks every day"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-q5-a3",
+              "text": "Promise to copy one large company exactly, step by step"
+            }
+          ],
+          "correctAnswerId": "ent-l01-what-is-entrepreneurship-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ent-l02-problems-ideas-opportunities",
+      "moduleId": "m1",
+      "title": "Problems, Ideas, and Opportunities",
+      "subtitle": "Turn complaints into chances worth chasing.",
+      "intro": {
+        "body": "A problem is a difficulty people actually experience, an idea is a possible solution you imagine, and an opportunity is the moment the two meet people who are willing and able to pay. Mixing the three up wastes effort. Complaints about long lines to pay utility bills are a problem. Suggesting a bill payment pickup service is an idea. It becomes a genuine opportunity only when busy workers nearby confirm they would pay a small fee to skip the queue. Before building anything, ask three questions: is there a real problem, does my idea solve it, and will these specific people pay for the fix? Three yes answers in a row mean you may be looking at an opportunity."
+      },
+      "objectives": [
+        "Distinguish between problems, ideas and opportunities",
+        "Explain what turns an idea into an opportunity"
+      ],
+      "questions": [
+        {
+          "id": "ent-l02-problems-ideas-opportunities-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define problem, idea and opportunity.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the difference between a problem and an idea?",
+          "explanation": "A problem is the difficulty people experience; an idea is a possible solution you imagine. Neither alone is an opportunity until paying customers connect them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q1-a0",
+              "text": "They mean exactly the same thing in business"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q1-a1",
+              "text": "A problem is a difficulty people experience; an idea is a possible solution you imagine"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q1-a2",
+              "text": "An idea is always more valuable than any problem"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q1-a3",
+              "text": "A problem is a solution that already failed in the market"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q1-a1"
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Identify what is still missing to call an idea an opportunity.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your neighbors keep complaining that they queue for an hour to pay utility bills, and you imagine a pickup-and-pay service. What is still missing before you can call this a real opportunity?",
+          "explanation": "A complaint and a solution sketch are not enough. An opportunity requires people who are both willing and able to pay for the fix.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q2-a0",
+              "text": "A logo and a catchy business name"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q2-a1",
+              "text": "Proof that nobody in the world has ever had this idea"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q2-a2",
+              "text": "A large office where the service can operate"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q2-a3",
+              "text": "People who are both willing and able to pay for the service"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q2-a3"
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recognize an opportunity, not just an idea.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement describes an opportunity rather than just an idea?",
+          "explanation": "Only the first option links a real situation to people with a stated willingness to pay. The others are thoughts without any confirmed demand.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q3-a0",
+              "text": "Busy office workers in one building say they would pay a fee for lunch delivery to their desks"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q3-a1",
+              "text": "You once dreamed of a robot that cooks rice automatically"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q3-a2",
+              "text": "You think a floating shoe store would be funny"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q3-a3",
+              "text": "A friend mentioned an app idea in passing last year"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q3-a0"
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Spot the classic mistake of falling in love with an idea.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which common mistake do first-time entrepreneurs make with ideas?",
+          "explanation": "Falling in love with an idea before checking demand wastes months of effort. The other choices are healthy habits, not mistakes.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-a0",
+              "text": "They look for problems people genuinely complain about"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-a1",
+              "text": "They talk to potential customers before building anything"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-a2",
+              "text": "They fall in love with an idea without checking whether anyone will pay for it"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q4-a3",
+              "text": "They start with small problems close to home"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q4-a2"
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Choose which problem to work on first.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You have three complaints to choose from: classmates losing umbrellas in sudden rain, market vendors running out of small change, and families running out of cooking gas mid-week. Following the lesson, what do you do first?",
+          "explanation": "Frequency, intensity and willingness to pay decide priority. Building everything at once spreads you too thin, and popularity with friends is not demand.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q5-a0",
+              "text": "Start building solutions for all three at the same time"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q5-a1",
+              "text": "Pick the one where people feel the problem most often and can pay for a fix"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q5-a2",
+              "text": "Choose the one that sounds most impressive to your friends"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-q5-a3",
+              "text": "Pick one at random and hope it works out"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ent-l03-problems-worth-solving",
+      "moduleId": "m1",
+      "title": "Finding Problems Worth Solving",
+      "subtitle": "Not every annoyance deserves your effort.",
+      "intro": {
+        "body": "Not every annoyance deserves a business. A problem is worth solving when it passes simple tests. It is frequent, meaning it happens again and again, not once a year. It is intense, meaning people feel enough pain to complain, waste money or lose time over it. Someone is willing to pay for a fix, or the fix clearly saves them money. And the people affected are reachable, meaning you can find and talk to them. Wet market vendors who struggle to give exact change and track daily sales pass all four tests: the struggle happens every day, it costs them sales, they would pay for a simple way to fix it, and they gather in one place every morning."
+      },
+      "objectives": [
+        "Apply simple tests to judge whether a problem is worth solving",
+        "Prioritize problems by frequency, intensity, willingness to pay and reachability"
+      ],
+      "questions": [
+        {
+          "id": "ent-l03-problems-worth-solving-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recall the tests for a problem worth solving.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which question best helps you test whether a problem is worth solving?",
+          "explanation": "Worth solving means frequent, painful, and costly enough that people would pay for a fix. The other questions measure excitement or speed, not value.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l03-problems-worth-solving-q1-a0",
+              "text": "Is the solution exciting to talk about at parties?"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q1-a1",
+              "text": "Can I finish the whole project in one hour?"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q1-a2",
+              "text": "Does the problem sound unique on social media?"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q1-a3",
+              "text": "Does the problem happen often and cost people real money or time?"
+            }
+          ],
+          "correctAnswerId": "ent-l03-problems-worth-solving-q1-a3"
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Apply the tests to a real situation.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You run a small printing shop near a university. Students come in daily asking for last-minute binding, and many walk away when the wait is too long. Why is this problem worth solving?",
+          "explanation": "The need is frequent, the pain costs the shop real sales, and the affected students are right there and willing to pay. That passes all the tests at once.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l03-problems-worth-solving-q2-a0",
+              "text": "It is rare but very dramatic when it happens"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q2-a1",
+              "text": "It is frequent, painful for the business, and the students are nearby and willing to pay"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q2-a2",
+              "text": "It affects only a few people, which keeps things simple"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q2-a3",
+              "text": "It will solve itself as technology improves over time"
+            }
+          ],
+          "correctAnswerId": "ent-l03-problems-worth-solving-q2-a1"
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Prioritize between two frequent problems by intensity.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a vendor several lost sales every day. Which should you prioritize and why?",
+          "explanation": "Frequency alone is not enough; intensity and money lost create real willingness to pay. The mild annoyance rarely justifies opening a wallet.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l03-problems-worth-solving-q3-a0",
+              "text": "The mild one, because more people can relate to it"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q3-a1",
+              "text": "Either one, since frequency is the only thing that matters"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q3-a2",
+              "text": "The costly one, because lost money makes people willing to pay for a fix"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q3-a3",
+              "text": "The mild one, because it is easier to design for"
+            }
+          ],
+          "correctAnswerId": "ent-l03-problems-worth-solving-q3-a2"
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Identify a mistake when choosing a problem.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which belief is a common mistake when choosing a problem to solve?",
+          "explanation": "Annoyance does not equal demand; people tolerate many annoyances for free. The other options are parts of the tests, not mistakes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l03-problems-worth-solving-q4-a0",
+              "text": "Assuming that any annoying problem automatically means people will pay to fix it"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-a1",
+              "text": "Checking whether the people affected are easy to reach"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-a2",
+              "text": "Asking how often the problem happens"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q4-a3",
+              "text": "Looking for problems that cost people money or time"
+            }
+          ],
+          "correctAnswerId": "ent-l03-problems-worth-solving-q4-a0"
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Choose between problems using frequency and demand.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You could solve a once-a-year problem for a barangay fiesta, or a daily problem for market vendors you see every morning. Both groups would pay about the same per sale. Which do you choose?",
+          "explanation": "A daily problem gives steady demand, constant practice and faster learning. A yearly event offers one sale and then silence for months.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ent-l03-problems-worth-solving-q5-a0",
+              "text": "The fiesta problem, because it is more memorable"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q5-a1",
+              "text": "Flip a coin, because the two are identical"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q5-a2",
+              "text": "Neither, because real businesses must serve large companies"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-q5-a3",
+              "text": "The daily vendors, because frequency gives steady demand and faster learning"
+            }
+          ],
+          "correctAnswerId": "ent-l03-problems-worth-solving-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ent-l04-target-customers",
+      "moduleId": "m1",
+      "title": "Understanding Your Target Customers",
+      "subtitle": "Serve a specific someone, not everyone.",
+      "intro": {
+        "body": "A target customer is the specific group of people you design your product for. Trying to serve everyone means serving no one well. The clearer your picture, the better your decisions become. Instead of saying students, say college students who commute, buy lunch near campus between classes, and carry a hundred pesos a day for food. That detail tells you the price you can charge, the serving size, and the corner where you should sell. You learn these details by watching what people do and by talking to them about their routine, not by guessing from your own habits. Your target customer is a description of real people, and it can grow wider later, once the first group is served."
+      },
+      "objectives": [
+        "Describe a target customer with specific, useful detail",
+        "Use customer routines and budgets to guide product and pricing decisions"
+      ],
+      "questions": [
+        {
+          "id": "ent-l04-target-customers-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define what a target customer is.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a target customer?",
+          "explanation": "A target customer is the specific group you design and price your product for. Serving a defined group first is a focus strategy, not exclusion.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l04-target-customers-q1-a0",
+              "text": "The specific group of people you design and price your product for"
+            },
+            {
+              "id": "ent-l04-target-customers-q1-a1",
+              "text": "Every person who might someday hear about your business"
+            },
+            {
+              "id": "ent-l04-target-customers-q1-a2",
+              "text": "Only the customers who complain the loudest"
+            },
+            {
+              "id": "ent-l04-target-customers-q1-a3",
+              "text": "Anyone who happens to follow your social media page"
+            }
+          ],
+          "correctAnswerId": "ent-l04-target-customers-q1-a0"
+        },
+        {
+          "id": "ent-l04-target-customers-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Explain why a sharper target improves decisions.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You sell iced coffee. A friend says you should target everyone who gets thirsty. Why is a sharper target better?",
+          "explanation": "A sharp target tells you what price, size and selling spot fit real buyers. Targeting thirsty people everywhere gives no usable guidance at all.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l04-target-customers-q2-a0",
+              "text": "It guarantees that every person in the city will buy"
+            },
+            {
+              "id": "ent-l04-target-customers-q2-a1",
+              "text": "It lets you skip learning about customers entirely"
+            },
+            {
+              "id": "ent-l04-target-customers-q2-a2",
+              "text": "It tells you exactly what price, cup size and selling spot fit your real buyers"
+            },
+            {
+              "id": "ent-l04-target-customers-q2-a3",
+              "text": "It removes the need to improve the product over time"
+            }
+          ],
+          "correctAnswerId": "ent-l04-target-customers-q2-a2"
+        },
+        {
+          "id": "ent-l04-target-customers-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Evaluate target customer descriptions.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is the better description of a target customer for a lunch pre-order service?",
+          "explanation": "The specific description includes who they are, where they buy and what they spend, which is exactly what guides pricing and portions. The others describe everyone, which guides nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l04-target-customers-q3-a0",
+              "text": "All humans who eat food"
+            },
+            {
+              "id": "ent-l04-target-customers-q3-a1",
+              "text": "Commuting college students who buy lunch near campus and spend about ₱100 a day"
+            },
+            {
+              "id": "ent-l04-target-customers-q3-a2",
+              "text": "People who are hungry at some point in their lives"
+            },
+            {
+              "id": "ent-l04-target-customers-q3-a3",
+              "text": "Everyone in the country who owns a phone"
+            }
+          ],
+          "correctAnswerId": "ent-l04-target-customers-q3-a1"
+        },
+        {
+          "id": "ent-l04-target-customers-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Avoid guessing instead of observing customers.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which mistake do beginners often make when defining target customers?",
+          "explanation": "Beginners assume customers behave like themselves instead of watching and asking. Observing routines, asking questions and starting narrow are the correct habits.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l04-target-customers-q4-a0",
+              "text": "Watching what potential customers actually do"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-a1",
+              "text": "Asking customers about their daily routine"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-a2",
+              "text": "Starting with a narrow group first"
+            },
+            {
+              "id": "ent-l04-target-customers-q4-a3",
+              "text": "Guessing from their own habits instead of observing real customers"
+            }
+          ],
+          "correctAnswerId": "ent-l04-target-customers-q4-a3"
+        },
+        {
+          "id": "ent-l04-target-customers-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Choose the first customer group to serve.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You want to sell affordable school supplies. Two groups are possible: senior high students near your house, and office workers across town. You can only start with one. What is the smartest first move?",
+          "explanation": "Start with the group you can observe, reach and learn from quickly. Serving both at once, or waiting for everyone, defeats the purpose of a target.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l04-target-customers-q5-a0",
+              "text": "Start with the group you can observe and reach easily, and learn their exact needs"
+            },
+            {
+              "id": "ent-l04-target-customers-q5-a1",
+              "text": "Serve both groups with identical products from day one"
+            },
+            {
+              "id": "ent-l04-target-customers-q5-a2",
+              "text": "Choose whichever group sounds wealthier in your imagination"
+            },
+            {
+              "id": "ent-l04-target-customers-q5-a3",
+              "text": "Wait until you are able to serve absolutely everyone"
+            }
+          ],
+          "correctAnswerId": "ent-l04-target-customers-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ent-l05-validating-a-business-idea",
+      "moduleId": "m1",
+      "title": "Validating a Business Idea",
+      "subtitle": "Test small before you spend big.",
+      "intro": {
+        "body": "Validation means testing your business idea with real people before you invest in it. The goal is evidence, not encouragement. Friends saying it is a nice idea is not evidence; strangers paying a small amount is. Simple ways to validate include talking to potential customers about how they handle the problem today, collecting pre-orders or deposits, running a tiny pilot for a weekend, or selling a small first version. Suppose you dream of selling ice candy. Instead of buying a freezer immediately, you could make one batch, offer it to neighbors for one weekend, and count what people buy. If nobody purchases at your price, you learned that lesson for the cost of ingredients, not the cost of a freezer."
+      },
+      "objectives": [
+        "Explain what validation is and why paying evidence beats opinions",
+        "Choose simple, low-cost ways to test a business idea"
+      ],
+      "questions": [
+        {
+          "id": "ent-l05-validating-a-business-idea-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define validation of a business idea.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does validating a business idea mean?",
+          "explanation": "Validation is testing demand with real people before heavy investment. Family promises and paperwork are not evidence that anyone will pay.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q1-a0",
+              "text": "Writing a long report about the idea"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q1-a1",
+              "text": "Asking your family to promise they will buy"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q1-a2",
+              "text": "Testing the idea with real people to see whether they will pay"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q1-a3",
+              "text": "Registering the business with the government first"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q1-a2"
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Gather real evidence instead of compliments.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You want to sell ice candy. Your best friend says it will surely sell out. What is the strongest evidence you could gather this weekend?",
+          "explanation": "Counting actual purchases from neighbors is behavior, not opinion. Friends and likes are polite encouragement, which the lesson treats as weak evidence.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q2-a0",
+              "text": "A longer conversation with the same friend"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q2-a1",
+              "text": "A poll on your own page asking friends to be supportive"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q2-a2",
+              "text": "Repeating the friend's opinion to your family"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q2-a3",
+              "text": "Making one batch and counting how many neighbors actually buy it"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q2-a3"
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recognize evidence rather than polite praise.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which result shows real validation rather than polite praise?",
+          "explanation": "Pre-orders with deposits show people committing money, which is the strongest evidence listed. Likes, compliments and pride involve no payment at all.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q3-a0",
+              "text": "Twelve strangers pre-order and pay a deposit for your meal plan service"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q3-a1",
+              "text": "Ten classmates say the idea sounds cool"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q3-a2",
+              "text": "Your mother says she is proud of you"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q3-a3",
+              "text": "Your post gets many likes from people who never buy anything"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q3-a0"
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Correct the misconception that validation is expensive.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement is a common misconception about validating an idea?",
+          "explanation": "Validation is deliberately cheap: conversations, pre-orders and weekend pilots cost almost nothing. Spending everything upfront is the opposite of validation.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-a0",
+              "text": "Small pilots give honest evidence at low cost"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-a1",
+              "text": "Validation requires spending most of your money before you learn anything"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-a2",
+              "text": "Pre-orders are a strong sign of real demand"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q4-a3",
+              "text": "Watching what people do beats listening to compliments"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q4-a1"
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Sequence a low-cost validation plan.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You have ₱2,000 and an idea for a shirt printing service for campus organizations. Which sequence follows the lesson best?",
+          "explanation": "Pre-orders sized to real demand let you buy only what customers already committed to. Spending everything first or printing random designs ignores evidence.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-q5-a0",
+              "text": "Spend everything on a professional printer and hope customers arrive"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q5-a1",
+              "text": "Design ten shirts in secret and reveal them at a grand launch"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q5-a2",
+              "text": "Take pre-orders from campus organizations first, then buy supplies sized to the real demand"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-q5-a3",
+              "text": "Print shirts with random designs and discount them heavily later"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ent-l06-value-proposition",
+      "moduleId": "m2",
+      "title": "Writing a Clear Value Proposition",
+      "subtitle": "Say who you help and how.",
+      "intro": {
+        "body": "A value proposition is one clear sentence that says who you help, what problem you solve, and why customers should choose you. A simple pattern: for a specific customer who has a specific problem, we offer a solution that gives a specific benefit. For busy commuters who skip breakfast, we deliver warm, affordable rice meals to the terminal before seven in the morning. Notice what it does: it names the customer, the pain, the offer and the advantage in one breath. If your sentence could describe any business in town, it is too vague. If it needs three paragraphs to finish, it is too complicated. Aim for the sentence a satisfied customer could repeat to a friend without help."
+      },
+      "objectives": [
+        "Write a value proposition that names the customer, problem and benefit",
+        "Recognize when a value proposition is too vague to guide decisions"
+      ],
+      "questions": [
+        {
+          "id": "ent-l06-value-proposition-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recall what a value proposition must state.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What should a clear value proposition state?",
+          "explanation": "A value proposition names who you help, the problem you solve and why customers should choose you. Prices and feature lists alone do none of that.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l06-value-proposition-q1-a0",
+              "text": "Only the price of your product"
+            },
+            {
+              "id": "ent-l06-value-proposition-q1-a1",
+              "text": "Who you help, what problem you solve, and why customers should choose you"
+            },
+            {
+              "id": "ent-l06-value-proposition-q1-a2",
+              "text": "The full history of your company"
+            },
+            {
+              "id": "ent-l06-value-proposition-q1-a3",
+              "text": "A list of every feature you might add someday"
+            }
+          ],
+          "correctAnswerId": "ent-l06-value-proposition-q1-a1"
+        },
+        {
+          "id": "ent-l06-value-proposition-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Choose the strongest value proposition for a scenario.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You sell packed lunches to office workers. Which is the strongest value proposition?",
+          "explanation": "The strong option names the customer, the pain and the concrete benefit in one sentence. The others are so broad they could describe any food business.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l06-value-proposition-q2-a0",
+              "text": "For busy office workers who cannot leave the office, we deliver warm packed lunches to your desk before noon"
+            },
+            {
+              "id": "ent-l06-value-proposition-q2-a1",
+              "text": "Food for everyone, made with love and quality"
+            },
+            {
+              "id": "ent-l06-value-proposition-q2-a2",
+              "text": "We are a food business with many plans for the future"
+            },
+            {
+              "id": "ent-l06-value-proposition-q2-a3",
+              "text": "Buy our lunches because they are lunches"
+            }
+          ],
+          "correctAnswerId": "ent-l06-value-proposition-q2-a0"
+        },
+        {
+          "id": "ent-l06-value-proposition-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Spot a value proposition that is too vague.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which sentence is too vague to be a useful value proposition?",
+          "explanation": "Serving everybody with great service and amazing products names no customer, problem or benefit. The other sentences each name a specific customer and need.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l06-value-proposition-q3-a0",
+              "text": "For pet owners who work long hours, we offer scheduled home feeding visits"
+            },
+            {
+              "id": "ent-l06-value-proposition-q3-a1",
+              "text": "For students on a budget, we sell second-hand textbooks at half price"
+            },
+            {
+              "id": "ent-l06-value-proposition-q3-a2",
+              "text": "For small eateries, we supply fresh vegetables every morning at market price"
+            },
+            {
+              "id": "ent-l06-value-proposition-q3-a3",
+              "text": "We offer great service and amazing products for everybody"
+            }
+          ],
+          "correctAnswerId": "ent-l06-value-proposition-q3-a3"
+        },
+        {
+          "id": "ent-l06-value-proposition-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Correct the misconception that broader sounds better.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which belief is a common mistake about value propositions?",
+          "explanation": "Broad claims sound impressive but say nothing, so customers cannot tell why to choose you. Naming a specific customer, problem and benefit is the lesson's whole point.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l06-value-proposition-q4-a0",
+              "text": "It should fit in a sentence a customer can repeat"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-a1",
+              "text": "It should name a specific customer and problem"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-a2",
+              "text": "It should sound impressive by staying broad and covering everyone"
+            },
+            {
+              "id": "ent-l06-value-proposition-q4-a3",
+              "text": "It should highlight the benefit the customer actually gets"
+            }
+          ],
+          "correctAnswerId": "ent-l06-value-proposition-q4-a2"
+        },
+        {
+          "id": "ent-l06-value-proposition-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Improve a weak value proposition.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your laundry service targets dorm students, and your current pitch says only: we do laundry. What is the best fix?",
+          "explanation": "The rewrite names the customer, their problem, the service, the speed and the student-friendly price. Adding vague words or deleting the pitch fixes nothing.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l06-value-proposition-q5-a0",
+              "text": "Add the word premium and leave it unchanged"
+            },
+            {
+              "id": "ent-l06-value-proposition-q5-a1",
+              "text": "Rewrite it as: for dorm students with no time, we wash, dry and fold within one day at a student-friendly price"
+            },
+            {
+              "id": "ent-l06-value-proposition-q5-a2",
+              "text": "Delete the sentence entirely and rely on posters"
+            },
+            {
+              "id": "ent-l06-value-proposition-q5-a3",
+              "text": "List every service you might offer in the future"
+            }
+          ],
+          "correctAnswerId": "ent-l06-value-proposition-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ent-l07-simple-business-models",
+      "moduleId": "m2",
+      "title": "Understanding Simple Business Models",
+      "subtitle": "How your business earns, simply stated.",
+      "intro": {
+        "body": "A business model is the answer to how this business earns money. It describes what you sell, to whom, and how cash comes in. Common simple models include one-time sales, repeat purchases, services charged per job, subscriptions paid monthly, and commissions on other people's sales. A sari-sari store earns through many small repeat purchases of daily essentials. A carinderia earns per meal, several times a week from each regular customer. An online seller might earn through bundle deals that raise the average order size. None of these is automatically better; the right model matches your product and your customers' buying habits. If you cannot explain your model in one or two sentences, you do not understand your own business yet."
+      },
+      "objectives": [
+        "Describe how simple business models earn money",
+        "Match a business model to a product and customer buying habits"
+      ],
+      "questions": [
+        {
+          "id": "ent-l07-simple-business-models-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define what a business model describes.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a business model describe?",
+          "explanation": "A business model explains what you sell, to whom, and how cash comes in. Logos, legal papers and hiring plans are separate decisions.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-q1-a0",
+              "text": "Only the logo and colors of the brand"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q1-a1",
+              "text": "The legal papers needed to register the business"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q1-a2",
+              "text": "The number of employees you plan to hire"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q1-a3",
+              "text": "What you sell, to whom, and how the business earns money"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-q1-a3"
+        },
+        {
+          "id": "ent-l07-simple-business-models-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Identify the model behind a familiar business.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A carinderia regular eats there five times a week and pays each time. Which model does the carinderia use?",
+          "explanation": "A carinderia charges per meal and earns through frequent repeat visits. No subscription or commission is involved.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-q2-a0",
+              "text": "Monthly subscription fees"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q2-a1",
+              "text": "Commission on other sellers' goods"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q2-a2",
+              "text": "Service charged per meal, earned through frequent repeat visits"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q2-a3",
+              "text": "One large sale per year"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-q2-a2"
+        },
+        {
+          "id": "ent-l07-simple-business-models-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Contrast subscription and one-time sale models.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "How does a subscription model differ from a one-time sale model?",
+          "explanation": "Subscriptions collect smaller payments on a schedule, smoothing income between new customers. One-time sales restart from zero with every purchase.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-q3-a0",
+              "text": "Subscriptions only work for large companies"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q3-a1",
+              "text": "Subscriptions collect smaller payments regularly, while one-time sales depend on each new purchase"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q3-a2",
+              "text": "One-time sales guarantee income forever after one deal"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q3-a3",
+              "text": "Subscriptions mean the customer never pays anything"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-q3-a1"
+        },
+        {
+          "id": "ent-l07-simple-business-models-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Correct the misconception that one model fits all.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement is a common misconception about business models?",
+          "explanation": "The right model depends on the product and customer habits, so no single model wins everywhere. The other statements are true descriptions from the lesson.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-q4-a0",
+              "text": "One model is automatically best for every kind of business"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-a1",
+              "text": "A model should match customer buying habits"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-a2",
+              "text": "A sari-sari store runs on frequent small repeat purchases"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q4-a3",
+              "text": "You should be able to explain your model briefly"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-q4-a0"
+        },
+        {
+          "id": "ent-l07-simple-business-models-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Match a model to seasonal buying habits.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You sell printed study guides. Most students need them intensely for a few weeks before exams, then stop buying. Which model fits this buying habit best?",
+          "explanation": "Per-guide sales timed to exam season, with bundles, match the seasonal habit. Lifetime memberships or unrelated commissions ignore how and when students actually buy.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-q5-a0",
+              "text": "A lifetime membership paid once, regardless of the season"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q5-a1",
+              "text": "A model with no prices at all"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q5-a2",
+              "text": "Charging market vendors a commission on unrelated goods"
+            },
+            {
+              "id": "ent-l07-simple-business-models-q5-a3",
+              "text": "Per-guide sales timed before exam seasons, with review bundles"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ent-l08-startup-costs-and-pricing",
+      "moduleId": "m2",
+      "title": "Startup Costs and Basic Pricing",
+      "subtitle": "Know your costs before setting prices.",
+      "intro": {
+        "body": "Startup costs are the one-time expenses of getting started: equipment, a deposit, initial stock, permits. Running costs repeat every week or month: ingredients, packaging, transport, mobile data. Separating the two keeps planning honest. Pricing starts from cost per unit. If one cup of halo-halo costs twenty-five pesos in ingredients, cup and spoon, selling it at fifty pesos leaves twenty-five pesos per cup before other costs; selling it at thirty leaves almost nothing once a few sales fall through. A starting point is cost plus a margin for your effort and risk, checked against what your customers already pay for alternatives. Never set a price by guessing what sounds nice; a price below cost turns every sale into a small loss."
+      },
+      "objectives": [
+        "Separate one-time startup costs from repeating running costs",
+        "Set a price that covers cost per unit and leaves a margin"
+      ],
+      "questions": [
+        {
+          "id": "ent-l08-startup-costs-and-pricing-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Classify a cost as startup or running.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which of these is a startup cost rather than a running cost?",
+          "explanation": "A freezer is bought once to begin operating; ice, bags, fares and data repeat as long as you sell. That repeat is what defines a running cost.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q1-a0",
+              "text": "A second-hand freezer bought once to begin selling ice candy"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q1-a1",
+              "text": "Weekly purchases of ice and plastic bags"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q1-a2",
+              "text": "Daily tricycle fares to the wet market"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q1-a3",
+              "text": "Monthly mobile data for receiving orders"
+            }
+          ],
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q1-a0"
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Diagnose a thin margin problem.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your halo-halo costs ₱25 per cup to make and you sell it at ₱30. Sales are booming, yet you end most days with almost nothing. What is the problem?",
+          "explanation": "A ₱5 margin is too thin: waste, spoilage or one small mistake erases it, and booming sales at a bad price just multiply the problem.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q2-a0",
+              "text": "The price is far too high for customers"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q2-a1",
+              "text": "The margin is so thin that waste or one mistake wipes out your profit"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q2-a2",
+              "text": "You must buy another freezer immediately"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q2-a3",
+              "text": "There is no problem; booming sales fix everything"
+            }
+          ],
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q2-a1"
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Distinguish startup costs from running costs.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the difference between startup costs and running costs?",
+          "explanation": "Startup costs happen once to get started; running costs repeat for as long as you operate. The two are not interchangeable.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q3-a0",
+              "text": "Startup costs repeat weekly; running costs happen once"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q3-a1",
+              "text": "Startup costs are always cheaper than running costs"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q3-a2",
+              "text": "Startup costs are one-time; running costs repeat as long as you operate"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q3-a3",
+              "text": "They are two names for exactly the same thing"
+            }
+          ],
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q3-a2"
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Avoid pricing by guesswork.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which belief leads beginners into pricing mistakes?",
+          "explanation": "Choosing a price before knowing cost per unit hides losses. Checking alternatives, computing unit cost and leaving a margin are the correct habits.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-a0",
+              "text": "Checking what customers pay for alternatives"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-a1",
+              "text": "Computing the cost per unit before choosing a price"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-a2",
+              "text": "Leaving a margin for effort and risk"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q4-a3",
+              "text": "Choosing a price that sounds nice without knowing the cost per unit"
+            }
+          ],
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q4-a3"
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Set a sensible starting price.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You make salted eggs. Each piece costs ₱12 to produce, and neighbors currently buy similar ones for about ₱20. Which price is the most sensible starting point?",
+          "explanation": "A price near ₱20 covers the ₱12 cost and leaves a small margin inside what buyers already pay. Pricing below cost or far above the norm ignores one side or the other.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q5-a0",
+              "text": "₱10, to undercut everyone and sell fastest"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q5-a1",
+              "text": "Between ₱18 and ₱22, covering cost with a small margin near what buyers already pay"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q5-a2",
+              "text": "₱100, because confidence matters most"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-q5-a3",
+              "text": "₱12 exactly, at cost, forever"
+            }
+          ],
+          "correctAnswerId": "ent-l08-startup-costs-and-pricing-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ent-l09-operations-and-first-customers",
+      "moduleId": "m2",
+      "title": "Planning Operations and Finding First Customers",
+      "subtitle": "Plan the daily grind, find early buyers.",
+      "intro": {
+        "body": "Operations is the plan for how work happens day to day: where you prepare, when you prepare, what supplies you need, the steps in order, and how you check quality before anything reaches a customer. First customers rarely arrive by magic; they come from people you can already reach. For a weekend snack delivery service, your operations might be: shop for supplies on Friday night, cook and pack on Saturday morning, then deliver before lunch. Your first customers might be classmates, neighbors and a local group chat. After each delivery, ask whether they enjoyed it and whether they know one more person who would order. Early feedback and referrals are how a tiny operation finds its footing and grows."
+      },
+      "objectives": [
+        "Write a simple daily operations routine with supplies, steps and quality checks",
+        "Find first customers through direct reach, feedback and referrals"
+      ],
+      "questions": [
+        {
+          "id": "ent-l09-operations-and-first-customers-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Define what planning operations covers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does planning operations mean for a small business?",
+          "explanation": "Operations planning covers the daily how: supplies, steps, timing and quality checks. Logos and long-term visions are separate from daily work.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q1-a0",
+              "text": "Designing the logo and color theme"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q1-a1",
+              "text": "Writing a ten-year vision statement"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q1-a2",
+              "text": "Deciding how daily work happens: supplies, steps, timing and quality checks"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q1-a3",
+              "text": "Choosing a business name that sounds international"
+            }
+          ],
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q1-a2"
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Fix a messy daily routine with a written plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You run weekend snack delivery, but orders keep arriving late and ingredients run out by noon. What is the best fix?",
+          "explanation": "A written routine with a supply check fixes timing and stock. Delivering randomly and reacting to complaints guarantees the same mess next week.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q2-a0",
+              "text": "Write a simple routine: shop Friday night, cook and pack Saturday morning, deliver before lunch, and check supplies against orders"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q2-a1",
+              "text": "Deliver whenever you feel like it that day"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q2-a2",
+              "text": "Stop checking quality so everything moves faster"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q2-a3",
+              "text": "Buy supplies only after customers complain"
+            }
+          ],
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q2-a0"
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Identify realistic first customers.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You just launched a small tutoring service. Who are your most realistic first customers?",
+          "explanation": "First customers come from people who already know you or can easily reach you. Strangers across the country and instant big contracts are not realistic.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q3-a0",
+              "text": "Strangers in another city who have never heard of you"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q3-a1",
+              "text": "Neighbors and parents in your community group chat who already know you"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q3-a2",
+              "text": "A large school that signs a contract immediately"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q3-a3",
+              "text": "Nobody, until your page ranks first in search results"
+            }
+          ],
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q3-a1"
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Correct the misconception about first customers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which statement is a common misconception about first customers?",
+          "explanation": "Customers do not appear automatically; early sellers reach people they know and ask for feedback and referrals. The other statements are the lesson's advice.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-a0",
+              "text": "Asking satisfied customers for referrals helps you grow early"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-a1",
+              "text": "Friends and neighbors can be legitimate first customers"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-a2",
+              "text": "Early feedback helps you fix problems fast"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q4-a3",
+              "text": "First customers will appear automatically once you start selling"
+            }
+          ],
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q4-a3"
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Decide the smartest next move after early sales.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "After two weeks of delivering packed lunches, you have eight regulars and no growth. What is the smartest next move?",
+          "explanation": "Feedback plus referrals is the cheapest growth engine at this stage. Waiting, shocking prices, or random changes all ignore what you already have.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ent-l09-operations-and-first-customers-q5-a0",
+              "text": "Wait quietly and hope orders triple on their own"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q5-a1",
+              "text": "Raise prices sharply for the existing regulars"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q5-a2",
+              "text": "Ask each regular for honest feedback and one referral, then adjust your routine"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-q5-a3",
+              "text": "Change the entire menu and schedule at random"
+            }
+          ],
+          "correctAnswerId": "ent-l09-operations-and-first-customers-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ent-l10-presenting-a-business-plan",
+      "moduleId": "m2",
+      "title": "Presenting a Simple Business Plan",
+      "subtitle": "Tell the story in five short parts.",
+      "intro": {
+        "body": "A simple business plan is a short story with five parts: the problem you noticed, the customer who feels it, your solution and value proposition, how the business earns, and your next steps. Presenting it well takes practice. Use plain words, a few concrete numbers, and one sentence per part. For example: students near campus skip breakfast because canteens open late; I sell warm sandwiches at the gate from six thirty; each sandwich costs fifteen pesos and sells for thirty; next month I need one thousand pesos for a cart deposit and initial stock. Practice out loud before presenting to a family member, teacher or lender. People support plans they understand, so clarity is not decoration; it is the point."
+      },
+      "objectives": [
+        "Present a business plan in five clear parts",
+        "Use plain words and concrete numbers when pitching"
+      ],
+      "questions": [
+        {
+          "id": "ent-l10-presenting-a-business-plan-q1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Recall the five parts of a simple plan.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which parts belong in a simple business plan presentation?",
+          "explanation": "The five parts are problem, customer, solution and value proposition, how it earns, and next steps. Biographies and distant wish lists do not help a listener decide.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q1-a0",
+              "text": "Only your personal biography and hobbies"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q1-a1",
+              "text": "Problem, customer, solution and value proposition, how it earns, and next steps"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q1-a2",
+              "text": "A list of famous entrepreneurs you admire"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q1-a3",
+              "text": "Every feature you might add five years from now"
+            }
+          ],
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q1-a1"
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-q2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Present a plan the way listeners understand.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You will pitch your snack stand plan to a lending officer tomorrow. Which presentation style fits the lesson best?",
+          "explanation": "Five short parts in plain words with concrete peso numbers, practiced aloud, is exactly what the lesson recommends. Buzzwords and speed only create confusion.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q2-a0",
+              "text": "A twenty-page slide deck full of buzzwords"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q2-a1",
+              "text": "Speaking quickly and hoping nobody asks questions"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q2-a2",
+              "text": "Memorizing fancy words you cannot explain"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q2-a3",
+              "text": "Five short parts in plain words with concrete peso numbers, practiced out loud"
+            }
+          ],
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q2-a3"
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-q3",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Make plan statements concrete with numbers.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which line makes a business plan concrete rather than vague?",
+          "explanation": "A cost and a price are concrete numbers a listener can check. Predictions of enormous profit and buzzwords cannot be checked at all.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q3-a0",
+              "text": "Each sandwich costs fifteen pesos to make and sells for thirty"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q3-a1",
+              "text": "Profits will definitely be enormous within a month"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q3-a2",
+              "text": "We will use world-class synergies and innovation"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q3-a3",
+              "text": "Customers love us, according to a feeling I have"
+            }
+          ],
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q3-a0"
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-q4",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Avoid hiding the numbers in a pitch.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Which mistake weakens many first business plan presentations?",
+          "explanation": "Hiding small numbers makes the plan uncheckable, and small honest numbers are still persuasive. Naming the problem, practicing aloud and stating next steps are strengths.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-a0",
+              "text": "Naming the problem and the customer clearly"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-a1",
+              "text": "Practicing the pitch out loud beforehand"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-a2",
+              "text": "Hiding the numbers because they seem too small or boring"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q4-a3",
+              "text": "Stating next steps like a cart deposit and initial stock"
+            }
+          ],
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q4-a2"
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-q5",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "learningObjective": "Answer the money question in one minute.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your uncle asks: so how does this make money? You have one minute to answer. What do you say?",
+          "explanation": "One unit cost, one price and one daily volume answer the question concretely. Deferring the answer or making it conditional on the loan destroys trust.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-q5-a0",
+              "text": "Each cup costs twenty pesos and sells for forty, and I sell about thirty cups a day at the terminal"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q5-a1",
+              "text": "Money will come from somewhere once we are famous"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q5-a2",
+              "text": "That part is complicated, so let us skip it"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-q5-a3",
+              "text": "I will explain after you lend me the money"
+            }
+          ],
+          "correctAnswerId": "ent-l10-presenting-a-business-plan-q5-a0"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-entrepreneurship",
+        "count": 15
+      }
+    ]
+  }
+}

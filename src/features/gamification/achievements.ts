@@ -1,5 +1,9 @@
 import { AchievementDef, AppState } from '@/types';
-import { availableCourses, getCourse, isCourseCompleted, isModuleCompleted } from '@/features/learning/courseRegistry';
+import {
+  COURSE_OUTLINES,
+  isCourseCompletedFromOutline,
+  isModuleCompletedFromOutline,
+} from '@/features/learning/courseRegistry';
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   {
@@ -73,11 +77,13 @@ function totalCompletedLessons(state: AppState): number {
 }
 
 function anyModuleCompleted(state: AppState): boolean {
-  for (const course of availableCourses()) {
-    const progress = state.courses[course.id];
-    if (!progress) continue;
-    for (const mod of course.modules) {
-      if (isModuleCompleted(course, mod.id, progress)) return true;
+  // Metadata-only: outlines mirror each bundled course's module structure,
+  // so module completion can be verified without loading course content.
+  for (const [courseId, progress] of Object.entries(state.courses)) {
+    const outline = COURSE_OUTLINES[courseId];
+    if (!outline) continue;
+    for (const mod of outline.modules) {
+      if (isModuleCompletedFromOutline(courseId, mod.id, progress)) return true;
     }
   }
   return false;
@@ -107,9 +113,8 @@ function isSatisfied(def: AchievementDef, state: AppState, flags?: { perfectLess
     case 'first_module':
       return anyModuleCompleted(state);
     case 'python_explorer': {
-      const course = getCourse('python-foundations');
       const progress = state.courses['python-foundations'];
-      return Boolean(course && progress && isCourseCompleted(course, progress));
+      return Boolean(progress && isCourseCompletedFromOutline('python-foundations', progress));
     }
     case 'first_exam':
       return anyExamPassed(state);

@@ -1,0 +1,1490 @@
+{
+  "id": "photography-fundamentals",
+  "title": "Photography Fundamentals",
+  "language": "photography",
+  "description": "Take better photos with the camera you already own: exposure, focus, composition, light, editing and simple photo stories.",
+  "difficulty": "beginner",
+  "available": true,
+  "accent": "blue",
+  "objectives": [
+    "Explain how a camera turns light into a photo",
+    "Control exposure and achieve sharp focus",
+    "Compose and frame photos with intention",
+    "Work with natural and artificial light on any phone",
+    "Edit photos simply and assemble a small photo story"
+  ],
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Photography",
+      "description": "Start here. See how light becomes a photo, learn to balance exposure, nail focus and sharpness, and frame stronger compositions with the camera you already own.",
+      "accent": "mint",
+      "lessons": [
+        "ph-l01-how-photography-works",
+        "ph-l02-understanding-exposure",
+        "ph-l03-focus-sharpness",
+        "ph-l04-composition-framing"
+      ],
+      "objectives": [
+        "Describe how light becomes a photo",
+        "Balance exposure and get sharp focus",
+        "Frame stronger compositions with any phone"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-photography",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Taking Better Photos",
+      "description": "Level up: work with window light and golden hour, photograph people and products cleanly, edit with restraint, and turn your shots into a short photo story.",
+      "accent": "lavender",
+      "lessons": [
+        "ph-l05-natural-artificial-light",
+        "ph-l06-people-and-products",
+        "ph-l07-basic-photo-editing",
+        "ph-l08-simple-photo-story"
+      ],
+      "objectives": [
+        "Use window light and golden hour on purpose",
+        "Photograph people and products cleanly",
+        "Edit simply and build a short photo story"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-photography",
+            "count": 10
+          }
+        ]
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ph-l01-how-photography-works",
+      "moduleId": "m1",
+      "title": "How Photography Works",
+      "subtitle": "Every photo is captured light.",
+      "intro": {
+        "body": "Photography means drawing with light. Inside every camera, including the one in your phone, light from the scene passes through a lens and lands on a sensor that records it as an image. A photo is simply a record of the light that bounced off the subject in a split second. When you photograph a bowl of pancit near a window, light travels from the window, off the noodles, through the lens, onto the sensor. This explains most camera behavior. Dim scenes give the sensor less light to work with, so photos turn dark or blurry. Bright scenes flood the sensor. Every photo is a decision about how much light to let in and what to include in the frame."
+      },
+      "objectives": [
+        "Explain how a camera records light",
+        "Connect light conditions to photo results"
+      ],
+      "questions": [
+        {
+          "id": "ph-l01-how-photography-works-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Explain what a photograph records.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "At its core, what is a photograph?",
+          "explanation": "Photography literally means drawing with light. The sensor records the light that reached it from the scene in that instant.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l01-how-photography-works-q1-a0",
+              "text": "A drawing made with pencils"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q1-a1",
+              "text": "A record of light that bounced off a subject"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q1-a2",
+              "text": "A copy of what is in your memory"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q1-a3",
+              "text": "A video slowed down to a single frame"
+            }
+          ],
+          "correctAnswerId": "ph-l01-how-photography-works-q1-a1"
+        },
+        {
+          "id": "ph-l01-how-photography-works-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Trace the light path inside a phone camera.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "In a phone camera, where does the light from your subject land?",
+          "explanation": "Light passes through the lens and hits the sensor, which converts it into the image you see on screen.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l01-how-photography-works-q2-a0",
+              "text": "On the screen glass"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q2-a1",
+              "text": "On your fingerprint sensor"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q2-a2",
+              "text": "On the image sensor behind the lens"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q2-a3",
+              "text": "On the charging port"
+            }
+          ],
+          "correctAnswerId": "ph-l01-how-photography-works-q2-a2"
+        },
+        {
+          "id": "ph-l01-how-photography-works-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Connect dim scenes to poor photo results.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You photograph a dim carinderia counter and the picture comes out dark and blurry. What is the most likely cause?",
+          "explanation": "Low light starves the sensor, so the photo turns dark, and the camera slows the capture enough to cause blur. More light fixes both.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l01-how-photography-works-q3-a0",
+              "text": "The scene gave the sensor too little light"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q3-a1",
+              "text": "The sensor received too much light"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q3-a2",
+              "text": "The food was too colorful"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q3-a3",
+              "text": "The camera needs a newer model"
+            }
+          ],
+          "correctAnswerId": "ph-l01-how-photography-works-q3-a0"
+        },
+        {
+          "id": "ph-l01-how-photography-works-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Correct the misconception that cameras do all the work.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend says a good camera takes good photos by itself. What is the flaw in that thinking?",
+          "explanation": "A camera records whatever light and framing it is given. The choices about light, composition and moment remain yours.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l01-how-photography-works-q4-a0",
+              "text": "Cameras cannot be held steady"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q4-a1",
+              "text": "Only expensive cameras can record light"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q4-a2",
+              "text": "Phone cameras have no sensors"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q4-a3",
+              "text": "The photographer still decides the light, framing and timing"
+            }
+          ],
+          "correctAnswerId": "ph-l01-how-photography-works-q4-a3"
+        },
+        {
+          "id": "ph-l01-how-photography-works-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Apply light logic to improve photos without new gear.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You want brighter food photos for your online shop without buying anything. Which move follows the logic of light?",
+          "explanation": "Brighter photos need more light reaching the sensor. A window adds real light, while screen brightness only changes what you see, not what is captured.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ph-l01-how-photography-works-q5-a0",
+              "text": "Shoot in a dark corner to see the screen better"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q5-a1",
+              "text": "Move the table closer to a window so the sensor receives more light"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q5-a2",
+              "text": "Zoom in fully before shooting"
+            },
+            {
+              "id": "ph-l01-how-photography-works-q5-a3",
+              "text": "Turn the phone's screen brightness up"
+            }
+          ],
+          "correctAnswerId": "ph-l01-how-photography-works-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ph-l02-understanding-exposure",
+      "moduleId": "m1",
+      "title": "Understanding Exposure",
+      "subtitle": "Brightness is a balance you control.",
+      "intro": {
+        "body": "Exposure is how much light gets recorded in your photo, and getting it right is a balance. An underexposed photo is too dark: shadows become black pits with no detail. An overexposed photo is too bright: bright areas wash out to white, and that lost detail cannot be recovered by editing. On a phone, you control it more than you might think. Tap your subject and most camera apps show a small sun icon; dragging it up brightens the shot and dragging it down darkens it. If your halo-halo looks dim and yellow under a ceiling bulb, the quickest improvement is to slide the exposure up slightly and move the glass nearer a window, letting real light do the work."
+      },
+      "objectives": [
+        "Recognize underexposed and overexposed photos",
+        "Adjust phone exposure deliberately"
+      ],
+      "questions": [
+        {
+          "id": "ph-l02-understanding-exposure-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Define exposure.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does exposure refer to in photography?",
+          "explanation": "Exposure is the quantity of light the sensor records. Too little makes a dark photo, too much makes a washed-out one.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l02-understanding-exposure-q1-a0",
+              "text": "The time of day you shoot"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q1-a1",
+              "text": "The number of people in the frame"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q1-a2",
+              "text": "The amount of light recorded in the photo"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q1-a3",
+              "text": "The brand of the camera"
+            }
+          ],
+          "correctAnswerId": "ph-l02-understanding-exposure-q1-a2"
+        },
+        {
+          "id": "ph-l02-understanding-exposure-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Interpret blown highlights.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Someone says an overexposed photo has blown highlights. What does that mean?",
+          "explanation": "Blown highlights are brightness pushed past the sensor's limit, so those areas flatten to white with no recoverable detail.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l02-understanding-exposure-q2-a0",
+              "text": "Bright areas have turned pure white and lost detail"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q2-a1",
+              "text": "The photo has too many colors"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q2-a2",
+              "text": "The shadows are pure black"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q2-a3",
+              "text": "The photo is slightly soft"
+            }
+          ],
+          "correctAnswerId": "ph-l02-understanding-exposure-q2-a0"
+        },
+        {
+          "id": "ph-l02-understanding-exposure-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Fix a dim, yellow-lit product photo.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your product photo looks dim and yellow under a ceiling bulb. What is the quickest improvement?",
+          "explanation": "Raising exposure and adding real window light fixes both the darkness and the yellow cast. Blocking light or decorating the frame changes nothing.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l02-understanding-exposure-q3-a0",
+              "text": "Switch off the bulb and shoot in the dark"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q3-a1",
+              "text": "Add a heavy black frame around it"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q3-a2",
+              "text": "Post it as is and let buyers guess"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q3-a3",
+              "text": "Nudge the exposure up and move the product nearer a window"
+            }
+          ],
+          "correctAnswerId": "ph-l02-understanding-exposure-q3-a3"
+        },
+        {
+          "id": "ph-l02-understanding-exposure-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Use the phone exposure control.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You tap the halo-halo on your camera screen and a small sun icon appears. What does dragging that icon down do?",
+          "explanation": "The sun slider sets exposure: dragging down darkens, dragging up brightens. It changes brightness only, never the camera mode.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l02-understanding-exposure-q4-a0",
+              "text": "It shakes the phone gently to sharpen"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q4-a1",
+              "text": "It darkens the photo slightly"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q4-a2",
+              "text": "It deletes the photo"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q4-a3",
+              "text": "It switches the camera to video mode"
+            }
+          ],
+          "correctAnswerId": "ph-l02-understanding-exposure-q4-a1"
+        },
+        {
+          "id": "ph-l02-understanding-exposure-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Set realistic expectations about fixing overexposure later.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A classmate says badly overexposed photos can always be fully rescued by editing later. What is the truth?",
+          "explanation": "Editing can lift shadows, but pure white areas contain no information to restore. Getting exposure close at capture always beats fixing it later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l02-understanding-exposure-q5-a0",
+              "text": "Detail lost to blown highlights usually cannot be brought back"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q5-a1",
+              "text": "Editing can restore any photo perfectly"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q5-a2",
+              "text": "Overexposed photos are actually sharper"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-q5-a3",
+              "text": "Editing only works on videos"
+            }
+          ],
+          "correctAnswerId": "ph-l02-understanding-exposure-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ph-l03-focus-sharpness",
+      "moduleId": "m1",
+      "title": "Focus and Sharpness",
+      "subtitle": "Sharp where it matters most.",
+      "intro": {
+        "body": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks. Camera lenses can only make one distance sharp, so you must choose what to focus on. On a phone you do it by tapping: tap the face and the face sharpens while the background softens. Blur has different causes with different cures. If the whole photo is soft, your hand moved or the lens was dirty, so hold with two hands and wipe the lens. If only the background is soft, that is focus working as intended, a pleasant portrait effect. Before posting a product photo, check it at full size: a shot that looks fine small may reveal soft edges when enlarged."
+      },
+      "objectives": [
+        "Set focus deliberately on the subject",
+        "Diagnose the cause of blurry photos"
+      ],
+      "questions": [
+        {
+          "id": "ph-l03-focus-sharpness-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Define what focus controls.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does focus control in a photo?",
+          "explanation": "Focus chooses the distance that renders sharp. Everything nearer or farther falls gradually softer.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l03-focus-sharpness-q1-a0",
+              "text": "Which distance appears crispest"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q1-a1",
+              "text": "How warm the colors look"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q1-a2",
+              "text": "How much light enters the lens"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q1-a3",
+              "text": "The photo's file size"
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-q1-a0"
+        },
+        {
+          "id": "ph-l03-focus-sharpness-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Set focus on a phone camera.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "How do you set focus on most phone cameras?",
+          "explanation": "Tapping a point on the screen tells the camera to sharpen that distance, and it usually adjusts brightness there too.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l03-focus-sharpness-q2-a0",
+              "text": "Ask the phone out loud"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q2-a1",
+              "text": "Tap the subject on the screen"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q2-a2",
+              "text": "Cover the lens briefly"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q2-a3",
+              "text": "Switch to video mode first"
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-q2-a1"
+        },
+        {
+          "id": "ph-l03-focus-sharpness-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Diagnose uniform blur in a photo.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A friend's group photo is soft everywhere, from front to back. What most likely caused it?",
+          "explanation": "Uniform softness points to camera shake or a dirty lens, not to a focus choice. Steadying the phone and wiping the lens cures it.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l03-focus-sharpness-q3-a0",
+              "text": "The background was too far away"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q3-a1",
+              "text": "The phone focused on the sky"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q3-a2",
+              "text": "Hand movement or a smudged lens during capture"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q3-a3",
+              "text": "Too many people in the frame"
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-q3-a2"
+        },
+        {
+          "id": "ph-l03-focus-sharpness-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Interpret a sharp subject with a soft background.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "In a portrait, the face is sharp but the background trees are soft. What does that tell you?",
+          "explanation": "A sharp subject with a soft background is deliberate focus doing its job, separating the person from the scene.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l03-focus-sharpness-q4-a0",
+              "text": "The photo failed and must be retaken"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q4-a1",
+              "text": "The lens is broken"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q4-a2",
+              "text": "The phone focused on the trees"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q4-a3",
+              "text": "Focus worked as intended, with the face as the chosen point"
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-q4-a3"
+        },
+        {
+          "id": "ph-l03-focus-sharpness-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Check sharpness before posting product photos.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are about to upload five quick product photos for your online shop. Which check catches soft focus before buyers do?",
+          "explanation": "Softness hides in small previews and appears when buyers zoom. Full-size checking catches it while a retake is still easy.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l03-focus-sharpness-q5-a0",
+              "text": "Trust the tiny thumbnail previews"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q5-a1",
+              "text": "Check only the colors"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q5-a2",
+              "text": "Open each photo at full size and confirm the product details are crisp"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-q5-a3",
+              "text": "Count the photos and upload quickly"
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-q5-a2"
+        }
+      ]
+    },
+    {
+      "id": "ph-l04-composition-framing",
+      "moduleId": "m1",
+      "title": "Composition and Framing",
+      "subtitle": "Decide what stays in the frame.",
+      "intro": {
+        "body": "Composition is how you arrange everything inside the frame, and framing is the decision about what to include and cut. Two habits go a long way. First, try the rule of thirds: imagine two horizontal and two vertical lines across the frame, and place your subject along a line or where lines cross rather than dead center. Second, clean the frame: a tangle of laundry behind your subject fights the photo, so shift your angle until the background helps. Get closer than feels natural, because phones handle tight, filled frames well. When photographing your carinderia's best-selling adobo, filling most of the frame with the dish against a simple table makes the food feel immediate and appetizing. No new gear required."
+      },
+      "objectives": [
+        "Apply the rule of thirds to phone photos",
+        "Simplify backgrounds and fill the frame"
+      ],
+      "questions": [
+        {
+          "id": "ph-l04-composition-framing-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Define framing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is framing in photography?",
+          "explanation": "Framing is the boundary decision: what sits inside the shot and what stays out. It shapes the story before editing ever begins.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l04-composition-framing-q1-a0",
+              "text": "Buying a decorative frame for prints"
+            },
+            {
+              "id": "ph-l04-composition-framing-q1-a1",
+              "text": "Deciding what to include and what to cut out of the shot"
+            },
+            {
+              "id": "ph-l04-composition-framing-q1-a2",
+              "text": "Choosing the wallpaper behind the subject"
+            },
+            {
+              "id": "ph-l04-composition-framing-q1-a3",
+              "text": "Adding borders in an editing app"
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-q1-a1"
+        },
+        {
+          "id": "ph-l04-composition-framing-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Apply the rule of thirds.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Using the rule of thirds, where should you generally place your main subject?",
+          "explanation": "Placing the subject on a third line or intersection creates a livelier, more natural balance than automatic centering.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l04-composition-framing-q2-a0",
+              "text": "Dead center in every shot"
+            },
+            {
+              "id": "ph-l04-composition-framing-q2-a1",
+              "text": "In the exact top corner"
+            },
+            {
+              "id": "ph-l04-composition-framing-q2-a2",
+              "text": "Half outside the frame"
+            },
+            {
+              "id": "ph-l04-composition-framing-q2-a3",
+              "text": "Along one of the imaginary third lines or where they cross"
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-q2-a3"
+        },
+        {
+          "id": "ph-l04-composition-framing-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Simplify a busy background.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your classmate's photo of a school event has a messy wall of posted notices behind the speaker. What is the quickest composition fix?",
+          "explanation": "Moving yourself or the subject changes the background instantly. Including more notices or adding distance grows the clutter.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l04-composition-framing-q3-a0",
+              "text": "Shift your angle so the background becomes simpler and cleaner"
+            },
+            {
+              "id": "ph-l04-composition-framing-q3-a1",
+              "text": "Ask the speaker to speak louder"
+            },
+            {
+              "id": "ph-l04-composition-framing-q3-a2",
+              "text": "Zoom out to include more notices"
+            },
+            {
+              "id": "ph-l04-composition-framing-q3-a3",
+              "text": "Photograph from farther away"
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-q3-a0"
+        },
+        {
+          "id": "ph-l04-composition-framing-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Fill the frame with the subject.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You are photographing a plate of adobo for a menu post. Which choice fills the frame well?",
+          "explanation": "Tight frames make food feel immediate and appetizing. Distance and clutter shrink the subject and weaken the shot.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l04-composition-framing-q4-a0",
+              "text": "Shoot from across the room with the plate small in a corner"
+            },
+            {
+              "id": "ph-l04-composition-framing-q4-a1",
+              "text": "Include the whole kitchen, the tables and the diners"
+            },
+            {
+              "id": "ph-l04-composition-framing-q4-a2",
+              "text": "Move close so the dish dominates against a simple surface"
+            },
+            {
+              "id": "ph-l04-composition-framing-q4-a3",
+              "text": "Tilt the camera so the plate slides off the edge"
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-q4-a2"
+        },
+        {
+          "id": "ph-l04-composition-framing-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Frame a one-chance moment well.",
+          "type": "multiple_choice",
+          "difficulty": 3,
+          "prompt": "You have one chance to photograph a school program's keynote speaker on stage. Which framing decision best serves the moment?",
+          "explanation": "An off-center subject with a simple background gives a professional feel while keeping context. Excessive width or distractions dilute the subject.",
+          "xp": 15,
+          "answers": [
+            {
+              "id": "ph-l04-composition-framing-q5-a0",
+              "text": "Center the speaker with the full audience and half the ceiling"
+            },
+            {
+              "id": "ph-l04-composition-framing-q5-a1",
+              "text": "Frame wide enough that the speaker is a small dot among banners"
+            },
+            {
+              "id": "ph-l04-composition-framing-q5-a2",
+              "text": "Wait for a friend to walk into the frame for scale"
+            },
+            {
+              "id": "ph-l04-composition-framing-q5-a3",
+              "text": "Frame the speaker slightly off center with a clean background and a little stage context"
+            }
+          ],
+          "correctAnswerId": "ph-l04-composition-framing-q5-a3"
+        }
+      ]
+    },
+    {
+      "id": "ph-l05-natural-artificial-light",
+      "moduleId": "m2",
+      "title": "Using Natural and Artificial Light",
+      "subtitle": "Light is your cheapest upgrade.",
+      "intro": {
+        "body": "Light decides whether a photo sings or snoozes, and the cheapest great light is free. Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette. Overcast days wrap faces and products in soft, even light. The golden hour, shortly after sunrise or before sunset, paints people in warm, gentle light. Artificial light from ceiling bulbs and lamps is convenient but often dim and orange, which turns food yellow and skin tired. Indoors at night, use the brightest neutral lamp and bring it close. Prefer one light source over three competing ones, because mixed light creates odd color casts that are hard to fix."
+      },
+      "objectives": [
+        "Use window light and golden hour deliberately",
+        "Limit mixed artificial light and color casts"
+      ],
+      "questions": [
+        {
+          "id": "ph-l05-natural-artificial-light-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Define the golden hour.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the golden hour?",
+          "explanation": "Golden hour is the period just after sunrise or before sunset, when sunlight is warm and gentle and flatters people and scenes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-q1-a0",
+              "text": "The hour when stores give discounts"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q1-a1",
+              "text": "The soft, warm light shortly after sunrise or before sunset"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q1-a2",
+              "text": "Any hour with harsh noon sun"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q1-a3",
+              "text": "The hour your phone battery peaks"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-q1-a1"
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Position a subject beside window light.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "You want a flattering portrait of your cousin beside a window. Where should she stand?",
+          "explanation": "Side window light sculpts a face softly. Putting the window behind her turns the subject into a silhouette.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-q2-a0",
+              "text": "Directly in front of the window with the light behind her"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q2-a1",
+              "text": "In the darkest corner of the room"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q2-a2",
+              "text": "Under the only orange ceiling bulb"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q2-a3",
+              "text": "Beside the window so light falls across her face"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-q2-a3"
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Improve late-night food photos.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your late-night food photos for your shop look yellow and tired. What is the most practical improvement?",
+          "explanation": "A close, neutral, bright lamp replaces the dim orange cast. Mixing more bulb colors deepens the color problem, and midnight sun is not an option.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-q3-a0",
+              "text": "Use a brighter, more neutral lamp placed close to the food"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q3-a1",
+              "text": "Wait for noon sun even though you shoot at midnight"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q3-a2",
+              "text": "Photograph the food from a greater distance"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q3-a3",
+              "text": "Add more ceiling bulbs of different colors"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-q3-a0"
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Explain the risk of mixed light sources.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Why is shooting under three different lamp types at once risky?",
+          "explanation": "Each lamp paints its own color, so the photo splits into mismatched tints that are hard to correct. One consistent source keeps colors believable.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-q4-a0",
+              "text": "It drains the battery faster"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q4-a1",
+              "text": "Lamps overheat the phone sensor"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q4-a2",
+              "text": "Mixed light sources create conflicting color casts"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q4-a3",
+              "text": "Lamps attract insects into the frame"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-q4-a2"
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Correct the misconception about expensive lights.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A friend believes great photos need expensive lights. What does good practice say?",
+          "explanation": "Windows, overcast skies and golden hour provide soft, flattering light at no cost. Skill with light matters more than gear price.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-q5-a0",
+              "text": "Only studio lights produce usable photos"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q5-a1",
+              "text": "Free natural light, like a window or the golden hour, is often the best source"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q5-a2",
+              "text": "The phone flash beats every window"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-q5-a3",
+              "text": "Light barely affects photo quality"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ph-l06-people-and-products",
+      "moduleId": "m2",
+      "title": "Photographing People and Products",
+      "subtitle": "Faces and items deserve different care.",
+      "intro": {
+        "body": "People and products pose different challenges. With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces. Watch the edges so a pole or a passing classmate does not sprout from someone's head. With products, your job is clarity: use a plain background like a white carton or a clean wall, hold steady, and capture the front, a side, and a close-up of the detail that proves quality, like stitching or a label. For an online seller of handmade bags, one tidy shot on a plain table with soft window light outsells a busy one every time. Check every photo at full size before posting."
+      },
+      "objectives": [
+        "Photograph people comfortably at eye level",
+        "Shoot clean, steady, multi-angle product photos"
+      ],
+      "questions": [
+        {
+          "id": "ph-l06-people-and-products-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Hold the camera at eye level for people.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "At what height should you generally hold the camera when photographing a standing person?",
+          "explanation": "Eye level treats the subject naturally and avoids the face distortion caused by shooting far above or below.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l06-people-and-products-q1-a0",
+              "text": "High above them, looking down"
+            },
+            {
+              "id": "ph-l06-people-and-products-q1-a1",
+              "text": "Low near the ground, looking up"
+            },
+            {
+              "id": "ph-l06-people-and-products-q1-a2",
+              "text": "At their eye level"
+            },
+            {
+              "id": "ph-l06-people-and-products-q1-a3",
+              "text": "Behind their shoulder"
+            }
+          ],
+          "correctAnswerId": "ph-l06-people-and-products-q1-a2"
+        },
+        {
+          "id": "ph-l06-people-and-products-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Relax a stiff subject.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You are documenting a school event and a classmate looks stiff and awkward in photos. What should you try first?",
+          "explanation": "Comfort produces natural expressions. Conversation and low-pressure practice shots relax people far better than criticism or ambush zooms.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l06-people-and-products-q2-a0",
+              "text": "Zoom in on their face without warning"
+            },
+            {
+              "id": "ph-l06-people-and-products-q2-a1",
+              "text": "Chat with them and take a few relaxed warm-up shots"
+            },
+            {
+              "id": "ph-l06-people-and-products-q2-a2",
+              "text": "Photograph only their shoes instead"
+            },
+            {
+              "id": "ph-l06-people-and-products-q2-a3",
+              "text": "Tell them their smile looks wrong"
+            }
+          ],
+          "correctAnswerId": "ph-l06-people-and-products-q2-a1"
+        },
+        {
+          "id": "ph-l06-people-and-products-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Choose a clean product background.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What background works best for a simple product photo?",
+          "explanation": "A plain background keeps attention on the product. Clutter competes for the buyer's eye and makes the item harder to judge.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l06-people-and-products-q3-a0",
+              "text": "A plain, uncluttered surface like a clean wall or a white carton"
+            },
+            {
+              "id": "ph-l06-people-and-products-q3-a1",
+              "text": "A busy market stall with many items"
+            },
+            {
+              "id": "ph-l06-people-and-products-q3-a2",
+              "text": "A mirror reflecting everything around"
+            },
+            {
+              "id": "ph-l06-people-and-products-q3-a3",
+              "text": "Whatever happens to be behind you"
+            }
+          ],
+          "correctAnswerId": "ph-l06-people-and-products-q3-a0"
+        },
+        {
+          "id": "ph-l06-people-and-products-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Plan a complete product photo set.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You sell handmade bags online. Which set of photos presents a bag most completely?",
+          "explanation": "Front, side and detail shots answer a buyer's main questions: overall shape, depth and quality. One angle or one blur leaves doubts.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l06-people-and-products-q4-a0",
+              "text": "One blurry overview taken from far away"
+            },
+            {
+              "id": "ph-l06-people-and-products-q4-a1",
+              "text": "Ten identical shots of the same angle"
+            },
+            {
+              "id": "ph-l06-people-and-products-q4-a2",
+              "text": "Only the close-up of the stitching"
+            },
+            {
+              "id": "ph-l06-people-and-products-q4-a3",
+              "text": "A steady front shot, a side view and a close-up of the stitching"
+            }
+          ],
+          "correctAnswerId": "ph-l06-people-and-products-q4-a3"
+        },
+        {
+          "id": "ph-l06-people-and-products-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Check photos at full size before posting.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Before uploading product photos, what final check catches most problems?",
+          "explanation": "Soft focus, smudges and stray clutter hide in small previews. Full-size viewing reveals them while retaking is still easy.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l06-people-and-products-q5-a0",
+              "text": "Viewing each photo at full size"
+            },
+            {
+              "id": "ph-l06-people-and-products-q5-a1",
+              "text": "Counting how many photos were taken"
+            },
+            {
+              "id": "ph-l06-people-and-products-q5-a2",
+              "text": "Checking the phone's battery level"
+            },
+            {
+              "id": "ph-l06-people-and-products-q5-a3",
+              "text": "Asking a friend to imagine them"
+            }
+          ],
+          "correctAnswerId": "ph-l06-people-and-products-q5-a0"
+        }
+      ]
+    },
+    {
+      "id": "ph-l07-basic-photo-editing",
+      "moduleId": "m2",
+      "title": "Basic Photo Editing",
+      "subtitle": "Small tweaks, honest results.",
+      "intro": {
+        "body": "Editing should enhance a good photo, not resurrect a bad one. A simple, effective order works in any free phone app. First, crop and straighten the frame so the subject sits well. Second, adjust brightness or exposure to match what you saw. Third, add a little contrast so the photo stops looking flat, then correct color if the shot came out too orange or too blue. Slight sharpening helps, but heavy filters wreck skin tones and food colors, so stop while the photo still looks real. Keep the original untouched; tomorrow you may judge the edit differently. A product photo that is slightly dim needs a gentle exposure lift and crop, not a stack of dramatic filters."
+      },
+      "objectives": [
+        "Edit in a sensible order from crop to color",
+        "Recognize over-edited photos and keep edits honest"
+      ],
+      "questions": [
+        {
+          "id": "ph-l07-basic-photo-editing-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "State the goal of basic editing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is the main goal of basic photo editing?",
+          "explanation": "Editing refines what is already there: crop, brightness, contrast and color. It cannot rebuild a badly captured photo.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l07-basic-photo-editing-q1-a0",
+              "text": "Completely changing what the photo shows"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q1-a1",
+              "text": "Enhancing a decent photo so it stays natural and true"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q1-a2",
+              "text": "Hiding an out-of-focus shot behind filters"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q1-a3",
+              "text": "Making every photo black and white"
+            }
+          ],
+          "correctAnswerId": "ph-l07-basic-photo-editing-q1-a1"
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Order the editing steps.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which edit usually comes first in a sensible editing workflow?",
+          "explanation": "Framing comes before tone. Crop and straighten first, then adjust brightness, contrast and color on the composition you intend to keep.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l07-basic-photo-editing-q2-a0",
+              "text": "Adding a heavy artistic filter"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q2-a1",
+              "text": "Sharpening to the maximum"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q2-a2",
+              "text": "Pushing saturation to the limit"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q2-a3",
+              "text": "Cropping and straightening the frame"
+            }
+          ],
+          "correctAnswerId": "ph-l07-basic-photo-editing-q2-a3"
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Edit a slightly dim product photo.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your product photo is slightly dim but otherwise good. What edit serves it best?",
+          "explanation": "Slight dimness calls for a small brightness lift. Dramatic filters distort the product's true color, which online buyers rely on.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l07-basic-photo-editing-q3-a0",
+              "text": "A gentle exposure lift plus a tidy crop"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q3-a1",
+              "text": "Three stacked dramatic filters"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q3-a2",
+              "text": "A strong color shift toward green"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q3-a3",
+              "text": "Heavy blurring to hide imperfections"
+            }
+          ],
+          "correctAnswerId": "ph-l07-basic-photo-editing-q3-a0"
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Recognize over-editing in a real photo.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "A friend's edited selfie shows orange skin and waxy, smoothed texture. What most likely happened?",
+          "explanation": "Filters pushed too far turn faces orange and plastic. Small, invisible adjustments keep a photo believable.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l07-basic-photo-editing-q4-a0",
+              "text": "The phone added no edits at all"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q4-a1",
+              "text": "The photo was simply cropped"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q4-a2",
+              "text": "Heavy filters and over-editing wrecked the natural skin tones"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q4-a3",
+              "text": "The original photo was too sharp"
+            }
+          ],
+          "correctAnswerId": "ph-l07-basic-photo-editing-q4-a2"
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Keep the original file untouched.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why should you keep the original untouched photo?",
+          "explanation": "Editing from the original gives you every option again tomorrow. Editing an already-edited file stacks mistakes on mistakes.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l07-basic-photo-editing-q5-a0",
+              "text": "Originals only take up storage"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q5-a1",
+              "text": "You can re-edit from the start if your first edit disappoints"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q5-a2",
+              "text": "Apps refuse to open edited files"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-q5-a3",
+              "text": "Originals upload faster"
+            }
+          ],
+          "correctAnswerId": "ph-l07-basic-photo-editing-q5-a1"
+        }
+      ]
+    },
+    {
+      "id": "ph-l08-simple-photo-story",
+      "moduleId": "m2",
+      "title": "Creating a Simple Photo Story",
+      "subtitle": "Three photos can tell one story.",
+      "intro": {
+        "body": "A photo story is a short sequence of pictures that together show a beginning, a middle and an end. Pick a subject small enough to hold: one morning helping lola at her market stall, not the whole vacation. Plan three to five shots before shooting. An establishing shot sets the place, like the stall at dawn. A middle shot shows action, hands arranging vegetables or a customer paying. A closing shot lands the feeling, like empty baskets after the morning rush. Keep the style consistent, similar light and framing, so the pictures feel like one story rather than a random pile. Short captions tie it together. School events or a cooking session make honest first stories."
+      },
+      "objectives": [
+        "Plan a beginning, middle and end in photos",
+        "Keep a story visually consistent"
+      ],
+      "questions": [
+        {
+          "id": "ph-l08-simple-photo-story-q1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Define a photo story.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What is a photo story?",
+          "explanation": "A photo story orders several pictures so together they carry a narrative arc, from setting to action to resolution.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l08-simple-photo-story-q1-a0",
+              "text": "A single perfect photograph"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q1-a1",
+              "text": "A slideshow of unrelated snapshots"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q1-a2",
+              "text": "A short sequence of photos with a beginning, middle and end"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q1-a3",
+              "text": "A written essay with no pictures"
+            }
+          ],
+          "correctAnswerId": "ph-l08-simple-photo-story-q1-a2"
+        },
+        {
+          "id": "ph-l08-simple-photo-story-q2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Scope a story subject correctly.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "You want to document a school fair. Which subject is scoped correctly for a simple photo story?",
+          "explanation": "A story must fit inside a few frames. One club's booth has a clear arc; an entire year cannot be photographed, only listed.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l08-simple-photo-story-q2-a0",
+              "text": "The entire school year compressed into one afternoon"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q2-a1",
+              "text": "The booth of one club, from setup to last sale"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q2-a2",
+              "text": "Every student's whole day at once"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q2-a3",
+              "text": "The history of all school fairs ever held"
+            }
+          ],
+          "correctAnswerId": "ph-l08-simple-photo-story-q2-a1"
+        },
+        {
+          "id": "ph-l08-simple-photo-story-q3",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Open a story with an establishing shot.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which shot type usually opens a photo story?",
+          "explanation": "The establishing shot tells viewers where they are before the action unfolds, giving the later shots their context.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l08-simple-photo-story-q3-a0",
+              "text": "An establishing shot that sets the place"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q3-a1",
+              "text": "A close-up of a random detail"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q3-a2",
+              "text": "The final goodbye wave"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q3-a3",
+              "text": "A selfie taken by mistake"
+            }
+          ],
+          "correctAnswerId": "ph-l08-simple-photo-story-q3-a0"
+        },
+        {
+          "id": "ph-l08-simple-photo-story-q4",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Keep a story visually consistent.",
+          "type": "multiple_choice",
+          "difficulty": 2,
+          "prompt": "Your story mixes bright noon shots, dark midnight shots and five different filters. What is the likely result?",
+          "explanation": "Consistent light and framing glue a sequence together. Wildly varying styles break the feeling of a single narrative.",
+          "xp": 12,
+          "answers": [
+            {
+              "id": "ph-l08-simple-photo-story-q4-a0",
+              "text": "The story gains professional polish"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q4-a1",
+              "text": "Viewers understand the arc better"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q4-a2",
+              "text": "The platform features your story"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q4-a3",
+              "text": "It reads as a random pile rather than one story"
+            }
+          ],
+          "correctAnswerId": "ph-l08-simple-photo-story-q4-a3"
+        },
+        {
+          "id": "ph-l08-simple-photo-story-q5",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Use captions to connect the story.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What role do short captions play in a photo story?",
+          "explanation": "A brief caption anchors time, place or feeling, helping viewers read the sequence as one story without distracting from the images.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "ph-l08-simple-photo-story-q5-a0",
+              "text": "They connect the pictures and add context in your own words"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q5-a1",
+              "text": "They replace the need for photos"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q5-a2",
+              "text": "They must be as long as possible"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-q5-a3",
+              "text": "They exist only for hashtags"
+            }
+          ],
+          "correctAnswerId": "ph-l08-simple-photo-story-q5-a0"
+        }
+      ]
+    }
+  ],
+  "courseExam": {
+    "questionCount": 15,
+    "durationMinutes": 15,
+    "passScore": 70,
+    "passBonusXp": 60,
+    "blueprint": [
+      {
+        "topicId": "t-photography",
+        "count": 15
+      }
+    ]
+  }
+}
