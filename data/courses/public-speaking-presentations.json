@@ -81,7 +81,25 @@
       "title": "Understanding Your Audience and Purpose",
       "subtitle": "Know who is listening, and why.",
       "intro": {
-        "body": "Every strong presentation starts before any slide is made, with two questions: who is listening, and why am I speaking? Your audience decides the vocabulary, examples and depth you use. Explaining a science project to classmates allows casual language; presenting the same project to judges demands precise terms and evidence. Your purpose is the job your talk must do: to inform, to persuade, or to inspire. A student proposing a fundraiser to the student council is persuading, so every section should supply reasons, costs and benefits the council cares about. When you can state your audience and your purpose in one sentence each, the rest of your presentation builds itself around them."
+        "body": "Every strong presentation starts before any slide is made, with two questions: who is listening, and why am I speaking? Your audience decides the vocabulary, examples and depth you use. Explaining a science project to classmates allows casual language; presenting the same project to judges demands precise terms and evidence. Your purpose is the job your talk must do: to inform, to persuade, or to inspire. A student proposing a fundraiser to the student council is persuading, so every section should supply reasons, costs and benefits the council cares about. When you can state your audience and your purpose in one sentence each, the rest of your presentation builds itself around them.",
+        "cards": [
+          {
+            "text": "Every strong presentation starts before any slide is made, with two questions: who is listening, and why am I speaking?",
+            "icon": "mic"
+          },
+          {
+            "text": "Your audience decides the vocabulary, examples and depth you use.",
+            "icon": "people"
+          },
+          {
+            "text": "Explaining a science project to classmates allows casual language; presenting the same project to judges demands precise terms and evidence.",
+            "icon": "mic"
+          },
+          {
+            "text": "When you can state your audience and your purpose in one sentence each, the rest of your presentation builds itself around them.",
+            "icon": "people"
+          }
+        ]
       },
       "objectives": [
         "Identify your audience's needs before preparing content",
@@ -306,7 +324,21 @@
       "title": "Structuring a Clear Presentation",
       "subtitle": "Give listeners a map they can follow.",
       "intro": {
-        "body": "A presentation needs a visible shape, or listeners get lost. The classic structure has three parts: an opening that tells the audience where you are going, a body that develops a few main points one at a time, and a conclusion that pulls everything together. A common guideline is to keep the body to about three main points, because listeners remember a clear skeleton far better than a flood of details. Signposts such as first, next and finally act like street signs, telling the audience where they are. A report on waste segregation, for example, might open with why segregation matters, cover biodegradable, recyclable and hazardous waste as its three points, and close with one simple call to action."
+        "body": "A presentation needs a visible shape, or listeners get lost. The classic structure has three parts: an opening that tells the audience where you are going, a body that develops a few main points one at a time, and a conclusion that pulls everything together. A common guideline is to keep the body to about three main points, because listeners remember a clear skeleton far better than a flood of details. Signposts such as first, next and finally act like street signs, telling the audience where they are. A report on waste segregation, for example, might open with why segregation matters, cover biodegradable, recyclable and hazardous waste as its three points, and close with one simple call to action.",
+        "cards": [
+          {
+            "text": "A presentation needs a visible shape, or listeners get lost.",
+            "icon": "mic"
+          },
+          {
+            "text": "A common guideline is to keep the body to about three main points, because listeners remember a clear skeleton far better than a flood of details.",
+            "icon": "mic"
+          },
+          {
+            "text": "Signposts such as first, next and finally act like street signs, telling the audience where they are.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Apply the opening-body-conclusion structure",
@@ -531,7 +563,25 @@
       "title": "Creating Strong Openings and Conclusions",
       "subtitle": "Hook them early, land the ending.",
       "intro": {
-        "body": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention. Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly. Endings are remembered just as well: a good conclusion restates your core message in one sentence, briefly recaps the main points and closes with a call to action or a memorable line. What it should not do is introduce brand-new information, which confuses an audience ready to leave. A student defending a project might open with the problem in one vivid sentence and close by repeating the single recommendation, leaving the panel a clear takeaway."
+        "body": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention. Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly. Endings are remembered just as well: a good conclusion restates your core message in one sentence, briefly recaps the main points and closes with a call to action or a memorable line. What it should not do is introduce brand-new information, which confuses an audience ready to leave. A student defending a project might open with the problem in one vivid sentence and close by repeating the single recommendation, leaving the panel a clear takeaway.",
+        "cards": [
+          {
+            "text": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention.",
+            "icon": "mic"
+          },
+          {
+            "text": "Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly.",
+            "icon": "chatbox"
+          },
+          {
+            "text": "What it should not do is introduce brand-new information, which confuses an audience ready to leave.",
+            "icon": "star"
+          },
+          {
+            "text": "A student defending a project might open with the problem in one vivid sentence and close by repeating the single recommendation, leaving the panel a clear takeaway.",
+            "icon": "help-circle"
+          }
+        ]
       },
       "objectives": [
         "Choose an opening that earns attention and previews the point",
@@ -622,7 +672,7 @@
             },
             {
               "id": "ps-l03-openings-conclusions-q3-a1",
-              "text": "The audience is ready to wrap up, so the new item has no context to stick to"
+              "text": "The audience is ready to wrap up, so the new item has no anchor"
             },
             {
               "id": "ps-l03-openings-conclusions-q3-a2",
@@ -739,7 +789,7 @@
             },
             {
               "id": "ps-l03-openings-conclusions-q5-a2",
-              "text": "Because attention and memory are highest at the start and end, shaping what listeners take away"
+              "text": "Attention and memory peak at the start and end of a talk"
             },
             {
               "id": "ps-l03-openings-conclusions-q5-a3",
@@ -791,7 +841,25 @@
       "title": "Designing Effective Presentation Slides",
       "subtitle": "Slides support you; they never replace you.",
       "intro": {
-        "body": "Slides exist to support the speaker, not to replace them, and audiences cannot read a wall of text while listening. Common design guidelines keep slides clean: put one main idea on each slide, use large readable text, and limit bullets to a few short phrases or single keywords that you expand aloud. Choose images and charts that clarify your point rather than decorate it, keep fonts and colors consistent throughout, and make sure text stands out clearly against its background. For example, instead of pasting a paragraph about survey results, show one simple bar chart and say the takeaway out loud. When slides stay lean, eyes return to the speaker, which is exactly where a presentation lives."
+        "body": "Slides exist to support the speaker, not to replace them, and audiences cannot read a wall of text while listening. Common design guidelines keep slides clean: put one main idea on each slide, use large readable text, and limit bullets to a few short phrases or single keywords that you expand aloud. Choose images and charts that clarify your point rather than decorate it, keep fonts and colors consistent throughout, and make sure text stands out clearly against its background. For example, instead of pasting a paragraph about survey results, show one simple bar chart and say the takeaway out loud. When slides stay lean, eyes return to the speaker, which is exactly where a presentation lives.",
+        "cards": [
+          {
+            "text": "Slides exist to support the speaker, not to replace them, and audiences cannot read a wall of text while listening.",
+            "icon": "people"
+          },
+          {
+            "text": "Choose images and charts that clarify your point rather than decorate it, keep fonts and colors consistent throughout, and make sure text stands out clearly against its background.",
+            "icon": "color-palette"
+          },
+          {
+            "text": "For example, instead of pasting a paragraph about survey results, show one simple bar chart and say the takeaway out loud.",
+            "icon": "mic"
+          },
+          {
+            "text": "When slides stay lean, eyes return to the speaker, which is exactly where a presentation lives.",
+            "icon": "mic"
+          }
+        ]
       },
       "objectives": [
         "Apply one-idea-per-slide and minimal-text guidelines",
@@ -1016,7 +1084,25 @@
       "title": "Voice, Pace, and Clarity",
       "subtitle": "Slow down, project, and let pauses work.",
       "intro": {
-        "body": "Nerves push speakers to rush and mumble, so deliberate voice control is a beginner's best tool. Project your voice so the back row hears every word without straining, finish the endings of words, and slow down; a common guideline is to speak a bit slower than feels natural, because your own sense of speed is distorted by adrenaline. Pauses are secret weapons: after an important point, two seconds of silence lets it sink in and reads as confidence, not awkwardness. Vary your tone so key lines stand out from a monotone. Before a barangay meeting, practice your opening sentence slowly and loudly; recording yourself on a phone reveals habits, like racing through sentences, that you cannot hear while speaking."
+        "body": "Nerves push speakers to rush and mumble, so deliberate voice control is a beginner's best tool. Project your voice so the back row hears every word without straining, finish the endings of words, and slow down; a common guideline is to speak a bit slower than feels natural, because your own sense of speed is distorted by adrenaline. Pauses are secret weapons: after an important point, two seconds of silence lets it sink in and reads as confidence, not awkwardness. Vary your tone so key lines stand out from a monotone. Before a barangay meeting, practice your opening sentence slowly and loudly; recording yourself on a phone reveals habits, like racing through sentences, that you cannot hear while speaking.",
+        "cards": [
+          {
+            "text": "Nerves push speakers to rush and mumble, so deliberate voice control is a beginner's best tool.",
+            "icon": "mic"
+          },
+          {
+            "text": "Pauses are secret weapons: after an important point, two seconds of silence lets it sink in and reads as confidence, not awkwardness.",
+            "icon": "mic"
+          },
+          {
+            "text": "Vary your tone so key lines stand out from a monotone.",
+            "icon": "mic"
+          },
+          {
+            "text": "Before a barangay meeting, practice your opening sentence slowly and loudly; recording yourself on a phone reveals habits, like racing through sentences, that you cannot hear while speaking.",
+            "icon": "mic"
+          }
+        ]
       },
       "objectives": [
         "Project and articulate so every listener hears you",
@@ -1241,7 +1327,21 @@
       "title": "Body Language and Eye Contact",
       "subtitle": "Your posture speaks before you do.",
       "intro": {
-        "body": "Your body speaks before your first word, so posture and eyes carry real weight. Stand balanced with feet planted instead of pacing or swaying, keep your hands visible, and use a few purposeful gestures to emphasize key points rather than fidgeting with a pen or hiding in your pockets. For eye contact, a common guideline is to hold each person's gaze for a few seconds, then move to someone else, covering different areas of the room; in a large audience, look at whole sections rather than individuals. Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them, so every listener briefly feels the talk is for them."
+        "body": "Your body speaks before your first word, so posture and eyes carry real weight. Stand balanced with feet planted instead of pacing or swaying, keep your hands visible, and use a few purposeful gestures to emphasize key points rather than fidgeting with a pen or hiding in your pockets. For eye contact, a common guideline is to hold each person's gaze for a few seconds, then move to someone else, covering different areas of the room; in a large audience, look at whole sections rather than individuals. Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them, so every listener briefly feels the talk is for them.",
+        "cards": [
+          {
+            "text": "Your body speaks before your first word, so posture and eyes carry real weight.",
+            "icon": "megaphone"
+          },
+          {
+            "text": "Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them.",
+            "icon": "mic"
+          },
+          {
+            "text": "every listener briefly feels the talk is for them.",
+            "icon": "mic"
+          }
+        ]
       },
       "objectives": [
         "Use stable posture and purposeful gestures",
@@ -1466,7 +1566,25 @@
       "title": "Managing Speaking Anxiety",
       "subtitle": "Nerves shrink with preparation and breath.",
       "intro": {
-        "body": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them. Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty. Slow, deep breaths before you stand calm the body, especially when the exhale lasts longer than the inhale. Arrive early to test the room, treat racing adrenaline as energy rather than danger, and focus on helping the audience instead of on being judged; listeners cannot see the storm inside you, they only see what you do. Like a student rehearsing the first two sentences of a class report until they run on autopilot, small exposures build real confidence over time."
+        "body": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them. Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty. Slow, deep breaths before you stand calm the body, especially when the exhale lasts longer than the inhale. Arrive early to test the room, treat racing adrenaline as energy rather than danger, and focus on helping the audience instead of on being judged; listeners cannot see the storm inside you, they only see what you do. Like a student rehearsing the first two sentences of a class report until they run on autopilot, small exposures build real confidence over time.",
+        "cards": [
+          {
+            "text": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them.",
+            "icon": "flag"
+          },
+          {
+            "text": "Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty.",
+            "icon": "mic"
+          },
+          {
+            "text": "Slow, deep breaths before you stand calm the body, especially when the exhale lasts longer than the inhale.",
+            "icon": "mic"
+          },
+          {
+            "text": "Like a student rehearsing the first two sentences of a class report until they run on autopilot, small exposures build real confidence over time.",
+            "icon": "time"
+          }
+        ]
       },
       "objectives": [
         "Recognize speaking anxiety as normal and manageable",
@@ -1670,7 +1788,7 @@
             },
             {
               "id": "ps-l07-managing-anxiety-q5-a1",
-              "text": "The opening is usually the most nervous moment, and automatic words carry you through it"
+              "text": "The opening is the most nervous moment; automatic words carry you"
             },
             {
               "id": "ps-l07-managing-anxiety-q5-a2",
@@ -1728,7 +1846,25 @@
       "title": "Your First Presentation Challenge",
       "subtitle": "Put it all together in one real talk.",
       "intro": {
-        "body": "Now assemble everything into one real, short talk. Choose a topic you genuinely know, like a school project or a small family business idea, then write one sentence naming your audience and one naming your purpose. Build the classic structure: a hooking opening, around three main points, and a landing conclusion. Make a few clean slides or none at all, rehearse aloud at least twice with a timer, and record yourself once to catch pace and filler habits. Deliver it to real people such as classmates or family. Afterwards, review honestly: name one thing that worked and one to change next time. That loop of practice, delivery and review is how speakers actually improve."
+        "body": "Now assemble everything into one real, short talk. Choose a topic you genuinely know, like a school project or a small family business idea, then write one sentence naming your audience and one naming your purpose. Build the classic structure: a hooking opening, around three main points, and a landing conclusion. Make a few clean slides or none at all, rehearse aloud at least twice with a timer, and record yourself once to catch pace and filler habits. Deliver it to real people such as classmates or family. Afterwards, review honestly: name one thing that worked and one to change next time. That loop of practice, delivery and review is how speakers actually improve.",
+        "cards": [
+          {
+            "text": "Now assemble everything into one real, short talk.",
+            "icon": "mic"
+          },
+          {
+            "text": "Choose a topic you genuinely know, like a school project or a small family business idea, then write one sentence naming your audience and one naming your purpose.",
+            "icon": "people"
+          },
+          {
+            "text": "Make a few clean slides or none at all, rehearse aloud at least twice with a timer, and record yourself once to catch pace and filler habits.",
+            "icon": "time"
+          },
+          {
+            "text": "That loop of practice, delivery and review is how speakers actually improve.",
+            "icon": "mic"
+          }
+        ]
       },
       "objectives": [
         "Plan a short talk from audience analysis to conclusion",
@@ -1928,7 +2064,7 @@
           "answers": [
             {
               "id": "ps-l08-first-presentation-challenge-q5-a0",
-              "text": "Pick her strongest topic, build the structure, rehearse aloud with a timer, then deliver and review"
+              "text": "Pick her strongest topic, build it, rehearse timed, then review"
             },
             {
               "id": "ps-l08-first-presentation-challenge-q5-a1",
