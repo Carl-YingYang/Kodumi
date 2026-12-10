@@ -81,7 +81,25 @@
       "title": "How Photography Works",
       "subtitle": "Every photo is captured light.",
       "intro": {
-        "body": "Photography means drawing with light. Inside every camera, including the one in your phone, light from the scene passes through a lens and lands on a sensor that records it as an image. A photo is simply a record of the light that bounced off the subject in a split second. When you photograph a bowl of pancit near a window, light travels from the window, off the noodles, through the lens, onto the sensor. This explains most camera behavior. Dim scenes give the sensor less light to work with, so photos turn dark or blurry. Bright scenes flood the sensor. Every photo is a decision about how much light to let in and what to include in the frame."
+        "body": "Photography means drawing with light. Inside every camera, including the one in your phone, light from the scene passes through a lens and lands on a sensor that records it as an image. A photo is simply a record of the light that bounced off the subject in a split second. When you photograph a bowl of pancit near a window, light travels from the window, off the noodles, through the lens, onto the sensor. This explains most camera behavior. Dim scenes give the sensor less light to work with, so photos turn dark or blurry. Bright scenes flood the sensor. Every photo is a decision about how much light to let in and what to include in the frame.",
+        "cards": [
+          {
+            "text": "Photography means drawing with light.",
+            "icon": "camera"
+          },
+          {
+            "text": "Inside every camera, including the one in your phone, light from the scene passes through a lens and lands on a sensor that records it as an image.",
+            "icon": "bulb"
+          },
+          {
+            "text": "When you photograph a bowl of pancit near a window, light travels from the window, off the noodles, through the lens, onto the sensor.",
+            "icon": "camera"
+          },
+          {
+            "text": "Every photo is a decision about how much light to let in and what to include in the frame.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Explain how a camera records light",
@@ -305,7 +323,25 @@
       "title": "Understanding Exposure",
       "subtitle": "Brightness is a balance you control.",
       "intro": {
-        "body": "Exposure is how much light gets recorded in your photo, and getting it right is a balance. An underexposed photo is too dark: shadows become black pits with no detail. An overexposed photo is too bright: bright areas wash out to white, and that lost detail cannot be recovered by editing. On a phone, you control it more than you might think. Tap your subject and most camera apps show a small sun icon; dragging it up brightens the shot and dragging it down darkens it. If your halo-halo looks dim and yellow under a ceiling bulb, the quickest improvement is to slide the exposure up slightly and move the glass nearer a window, letting real light do the work."
+        "body": "Exposure is how much light gets recorded in your photo, and getting it right is a balance. An underexposed photo is too dark: shadows become black pits with no detail. An overexposed photo is too bright: bright areas wash out to white, and that lost detail cannot be recovered by editing. On a phone, you control it more than you might think. Tap your subject and most camera apps show a small sun icon; dragging it up brightens the shot and dragging it down darkens it. If your halo-halo looks dim and yellow under a ceiling bulb, the quickest improvement is to slide the exposure up slightly and move the glass nearer a window, letting real light do the work.",
+        "cards": [
+          {
+            "text": "Exposure is how much light gets recorded in your photo, and getting it right is a balance.",
+            "icon": "camera"
+          },
+          {
+            "text": "An underexposed photo is too dark: shadows become black pits with no detail.",
+            "icon": "camera"
+          },
+          {
+            "text": "An overexposed photo is too bright: bright areas wash out to white, and that lost detail cannot be recovered by editing.",
+            "icon": "camera"
+          },
+          {
+            "text": "Tap your subject and most camera apps show a small sun icon; dragging it up brightens the shot and dragging it down darkens it.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Recognize underexposed and overexposed photos",
@@ -529,7 +565,25 @@
       "title": "Focus and Sharpness",
       "subtitle": "Sharp where it matters most.",
       "intro": {
-        "body": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks. Camera lenses can only make one distance sharp, so you must choose what to focus on. On a phone you do it by tapping: tap the face and the face sharpens while the background softens. Blur has different causes with different cures. If the whole photo is soft, your hand moved or the lens was dirty, so hold with two hands and wipe the lens. If only the background is soft, that is focus working as intended, a pleasant portrait effect. Before posting a product photo, check it at full size: a shot that looks fine small may reveal soft edges when enlarged."
+        "body": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks. Camera lenses can only make one distance sharp, so you must choose what to focus on. On a phone you do it by tapping: tap the face and the face sharpens while the background softens. Blur has different causes with different cures. If the whole photo is soft, your hand moved or the lens was dirty, so hold with two hands and wipe the lens. If only the background is soft, that is focus working as intended, a pleasant portrait effect. Before posting a product photo, check it at full size: a shot that looks fine small may reveal soft edges when enlarged.",
+        "cards": [
+          {
+            "text": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks.",
+            "icon": "camera"
+          },
+          {
+            "text": "Camera lenses can only make one distance sharp, so you must choose what to focus on.",
+            "icon": "camera"
+          },
+          {
+            "text": "Blur has different causes with different cures.",
+            "icon": "camera"
+          },
+          {
+            "text": "Before posting a product photo, check it at full size: a shot that looks fine small may reveal soft edges when enlarged.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Set focus deliberately on the subject",
@@ -753,7 +807,25 @@
       "title": "Composition and Framing",
       "subtitle": "Decide what stays in the frame.",
       "intro": {
-        "body": "Composition is how you arrange everything inside the frame, and framing is the decision about what to include and cut. Two habits go a long way. First, try the rule of thirds: imagine two horizontal and two vertical lines across the frame, and place your subject along a line or where lines cross rather than dead center. Second, clean the frame: a tangle of laundry behind your subject fights the photo, so shift your angle until the background helps. Get closer than feels natural, because phones handle tight, filled frames well. When photographing your carinderia's best-selling adobo, filling most of the frame with the dish against a simple table makes the food feel immediate and appetizing. No new gear required."
+        "body": "Composition is how you arrange everything inside the frame, and framing is the decision about what to include and cut. Two habits go a long way. First, try the rule of thirds: imagine two horizontal and two vertical lines across the frame, and place your subject along a line or where lines cross rather than dead center. Second, clean the frame: a tangle of laundry behind your subject fights the photo, so shift your angle until the background helps. Get closer than feels natural, because phones handle tight, filled frames well. When photographing your carinderia's best-selling adobo, filling most of the frame with the dish against a simple table makes the food feel immediate and appetizing. No new gear required.",
+        "cards": [
+          {
+            "text": "Composition is how you arrange everything inside the frame, and framing is the decision about what to include and cut.",
+            "icon": "camera"
+          },
+          {
+            "text": "Two habits go a long way.",
+            "icon": "camera"
+          },
+          {
+            "text": "Second, clean the frame: a tangle of laundry behind your subject fights the photo, so shift your angle until the background helps.",
+            "icon": "camera"
+          },
+          {
+            "text": "No new gear required.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Apply the rule of thirds to phone photos",
@@ -964,7 +1036,7 @@
             },
             {
               "id": "ph-l04-composition-framing-q5-a3",
-              "text": "Frame the speaker slightly off center with a clean background and a little stage context"
+              "text": "Frame the speaker slightly off center with a clean background"
             }
           ],
           "correctAnswerId": "ph-l04-composition-framing-q5-a3"
@@ -1027,7 +1099,25 @@
       "title": "Using Natural and Artificial Light",
       "subtitle": "Light is your cheapest upgrade.",
       "intro": {
-        "body": "Light decides whether a photo sings or snoozes, and the cheapest great light is free. Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette. Overcast days wrap faces and products in soft, even light. The golden hour, shortly after sunrise or before sunset, paints people in warm, gentle light. Artificial light from ceiling bulbs and lamps is convenient but often dim and orange, which turns food yellow and skin tired. Indoors at night, use the brightest neutral lamp and bring it close. Prefer one light source over three competing ones, because mixed light creates odd color casts that are hard to fix."
+        "body": "Light decides whether a photo sings or snoozes, and the cheapest great light is free. Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette. Overcast days wrap faces and products in soft, even light. The golden hour, shortly after sunrise or before sunset, paints people in warm, gentle light. Artificial light from ceiling bulbs and lamps is convenient but often dim and orange, which turns food yellow and skin tired. Indoors at night, use the brightest neutral lamp and bring it close. Prefer one light source over three competing ones, because mixed light creates odd color casts that are hard to fix.",
+        "cards": [
+          {
+            "text": "Light decides whether a photo sings or snoozes, and the cheapest great light is free.",
+            "icon": "camera"
+          },
+          {
+            "text": "Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette.",
+            "icon": "bulb"
+          },
+          {
+            "text": "The golden hour, shortly after sunrise or before sunset, paints people in warm, gentle light.",
+            "icon": "bulb"
+          },
+          {
+            "text": "Prefer one light source over three competing ones, because mixed light creates odd color casts that are hard to fix.",
+            "icon": "color-palette"
+          }
+        ]
       },
       "objectives": [
         "Use window light and golden hour deliberately",
@@ -1230,7 +1320,7 @@
             },
             {
               "id": "ph-l05-natural-artificial-light-q5-a1",
-              "text": "Free natural light, like a window or the golden hour, is often the best source"
+              "text": "Free natural light, like a window or golden hour, often wins"
             },
             {
               "id": "ph-l05-natural-artificial-light-q5-a2",
@@ -1251,7 +1341,25 @@
       "title": "Photographing People and Products",
       "subtitle": "Faces and items deserve different care.",
       "intro": {
-        "body": "People and products pose different challenges. With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces. Watch the edges so a pole or a passing classmate does not sprout from someone's head. With products, your job is clarity: use a plain background like a white carton or a clean wall, hold steady, and capture the front, a side, and a close-up of the detail that proves quality, like stitching or a label. For an online seller of handmade bags, one tidy shot on a plain table with soft window light outsells a busy one every time. Check every photo at full size before posting."
+        "body": "People and products pose different challenges. With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces. Watch the edges so a pole or a passing classmate does not sprout from someone's head. With products, your job is clarity: use a plain background like a white carton or a clean wall, hold steady, and capture the front, a side, and a close-up of the detail that proves quality, like stitching or a label. For an online seller of handmade bags, one tidy shot on a plain table with soft window light outsells a busy one every time. Check every photo at full size before posting.",
+        "cards": [
+          {
+            "text": "People and products pose different challenges.",
+            "icon": "camera"
+          },
+          {
+            "text": "With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces.",
+            "icon": "camera"
+          },
+          {
+            "text": "Watch the edges so a pole or a passing classmate does not sprout from someone's head.",
+            "icon": "camera"
+          },
+          {
+            "text": "Check every photo at full size before posting.",
+            "icon": "megaphone"
+          }
+        ]
       },
       "objectives": [
         "Photograph people comfortably at eye level",
@@ -1475,7 +1583,25 @@
       "title": "Basic Photo Editing",
       "subtitle": "Small tweaks, honest results.",
       "intro": {
-        "body": "Editing should enhance a good photo, not resurrect a bad one. A simple, effective order works in any free phone app. First, crop and straighten the frame so the subject sits well. Second, adjust brightness or exposure to match what you saw. Third, add a little contrast so the photo stops looking flat, then correct color if the shot came out too orange or too blue. Slight sharpening helps, but heavy filters wreck skin tones and food colors, so stop while the photo still looks real. Keep the original untouched; tomorrow you may judge the edit differently. A product photo that is slightly dim needs a gentle exposure lift and crop, not a stack of dramatic filters."
+        "body": "Editing should enhance a good photo, not resurrect a bad one. A simple, effective order works in any free phone app. First, crop and straighten the frame so the subject sits well. Second, adjust brightness or exposure to match what you saw. Third, add a little contrast so the photo stops looking flat, then correct color if the shot came out too orange or too blue. Slight sharpening helps, but heavy filters wreck skin tones and food colors, so stop while the photo still looks real. Keep the original untouched; tomorrow you may judge the edit differently. A product photo that is slightly dim needs a gentle exposure lift and crop, not a stack of dramatic filters.",
+        "cards": [
+          {
+            "text": "Editing should enhance a good photo, not resurrect a bad one.",
+            "icon": "camera"
+          },
+          {
+            "text": "A simple, effective order works in any free phone app.",
+            "icon": "list"
+          },
+          {
+            "text": "Second, adjust brightness or exposure to match what you saw.",
+            "icon": "camera"
+          },
+          {
+            "text": "A product photo that is slightly dim needs a gentle exposure lift and crop, not a stack of dramatic filters.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Edit in a sensible order from crop to color",
@@ -1736,7 +1862,25 @@
       "title": "Creating a Simple Photo Story",
       "subtitle": "Three photos can tell one story.",
       "intro": {
-        "body": "A photo story is a short sequence of pictures that together show a beginning, a middle and an end. Pick a subject small enough to hold: one morning helping lola at her market stall, not the whole vacation. Plan three to five shots before shooting. An establishing shot sets the place, like the stall at dawn. A middle shot shows action, hands arranging vegetables or a customer paying. A closing shot lands the feeling, like empty baskets after the morning rush. Keep the style consistent, similar light and framing, so the pictures feel like one story rather than a random pile. Short captions tie it together. School events or a cooking session make honest first stories."
+        "body": "A photo story is a short sequence of pictures that together show a beginning, a middle and an end. Pick a subject small enough to hold: one morning helping lola at her market stall, not the whole vacation. Plan three to five shots before shooting. An establishing shot sets the place, like the stall at dawn. A middle shot shows action, hands arranging vegetables or a customer paying. A closing shot lands the feeling, like empty baskets after the morning rush. Keep the style consistent, similar light and framing, so the pictures feel like one story rather than a random pile. Short captions tie it together. School events or a cooking session make honest first stories.",
+        "cards": [
+          {
+            "text": "A photo story is a short sequence of pictures that together show a beginning, a middle and an end.",
+            "icon": "list"
+          },
+          {
+            "text": "Plan three to five shots before shooting.",
+            "icon": "map"
+          },
+          {
+            "text": "A middle shot shows action, hands arranging vegetables or a customer paying.",
+            "icon": "wallet"
+          },
+          {
+            "text": "School events or a cooking session make honest first stories.",
+            "icon": "camera"
+          }
+        ]
       },
       "objectives": [
         "Plan a beginning, middle and end in photos",
