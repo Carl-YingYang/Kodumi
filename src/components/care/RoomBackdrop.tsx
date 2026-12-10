@@ -1,85 +1,154 @@
 /**
  * RoomBackdrop: the care room's scenery.
  *
- * Base environment layer (Part D1): the room art — assets/room/day.png and
- * night.png (1024x1536-ish, 2:3 portrait) — shown through expo-image with
- * contentFit="cover", centered, NEVER stretched. An opaque themed color sits
- * BENEATH the photo so unusual aspect ratios never flash through (on much
- * wider windows the cover crop trims the sides; on much taller ones it trims
- * top/bottom — the central floor region stays clear either way and the
- * companion remains the focal point).
+ * Base environment layer: the room art — assets/room/day.png and night.png
+ * (1024x1536-ish, 2:3 portrait) — BOTH mounted and stacked, same size,
+ * contentFit="cover", bottom-center anchored, never stretched. An opaque
+ * themed color sits BENEATH the art so unusual aspect ratios never flash
+ * through (on wider windows the cover crop trims the sides; on taller ones
+ * it trims top/bottom — the central floor region stays clear either way and
+ * the companion remains the focal point).
  *
- * Local-time switching (PRESERVED): skyBucketForHour re-checks the device
- * clock on a slow 60s interval and only commits state when the bucket
- * actually changes. The night bucket swaps in night.png; expo-image's
- * built-in `transition` crossfades the swap (320ms; 0 under reduced motion).
- * Only the ACTIVE variant is mounted — no duplicate room variants are loaded
- * simultaneously — and expo-image's default disk/memory cache makes the
- * first swap the only slow one. No new continuous animations: the layer is
- * static between bucket changes.
+ * CONTINUOUS day/night (Phase: "day and night that actually alternates"):
+ * the night image's OPACITY is a reanimated shared value driven by the pure
+ * `nightFactor` (features/care/dayNight.ts — smoothstep transitions, no
+ * binary buckets). The value re-evaluates on mount, on screen focus, on
+ * AppState becoming active, and every 60s while focused; changes animate
+ * with withTiming (~1.5s) — under reduced motion it snaps. No per-frame
+ * React state: all three animated values (night opacity + the two tint
+ * alphas) live on the UI thread as shared values; the component holds no
+ * sky state at all. The dev-only override (care-debug's "Force time of
+ * day") re-evaluates instantly.
  *
- * Depth accents (from the 796afb3 drawn room, kept ONLY where they still
- * harmonize over the photographic backdrop): the soft light pool keeps the
- * center bright so the companion pops; the rug + under-shadow ground the
- * companion on the photographic floor; the potted plant and toy blocks stay
- * edge-anchored so the middle of the room reads open. The drawn wall,
- * wainscot/baseboard, floor boards, window (+ sky/orb/clouds/stars) and
- * gallery frames were REMOVED — they duplicated and fought the backdrop
- * photograph. Colors/opacity tuned so the kept accents blend over the art.
+ * Dawn/dusk tint: a subtle warm (dusk) or cool (dawn) overlay whose alpha
+ * peaks at the middle of a transition (duskStrength/dawnStrength) — theme
+ * tokens, always below 0.12 so the art stays the hero.
+ *
+ * The lights-off sleep overlay is INDEPENDENT of this layer (the room's own
+ * dim view sits above and only engages while care.sleeping).
+ *
+ * Depth accents (kept from the drawn room where they still harmonize): the
+ * soft light pool, rug + under-shadow, potted plant and toy blocks stay
+ * edge-anchored so the middle of the room reads open.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Image } from 'expo-image';
-import { StyleSheet, View } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import { AppState, StyleSheet, View } from 'react-native';
+import { useIsFocused } from 'expo-router';
+import Animated, {
+  Easing,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
-
-export type SkyBucket = 'night' | 'dawn' | 'day' | 'dusk';
-
-/** Real local time -> sky bucket (cheap; callers re-check on a slow interval). */
-export function skyBucketForHour(hour: number): SkyBucket {
-  if (hour >= 6 && hour < 9) return 'dawn';
-  if (hour >= 9 && hour < 17) return 'day';
-  if (hour >= 17 && hour < 20) return 'dusk';
-  return 'night';
-}
+import {
+  dawnStrength,
+  duskStrength,
+  getDayNightOverride,
+  nightFactorFromHours,
+  SKY_TINT_MAX_ALPHA,
+  subscribeDayNightOverride,
+} from '@/features/care/dayNight';
 
 const ROOM_DAY = require('../../../assets/room/day.png');
 const ROOM_NIGHT = require('../../../assets/room/night.png');
+
+/** Crossfade duration between two computed factors (ms). */
+const SKY_FADE_MS = 1500;
 
 export function RoomBackdrop() {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const reducedMotion = useReducedMotion();
-  // Sky bucket follows the device clock; re-checked on a slow interval and
-  // only committed to state when the bucket actually changes (preserved).
-  const [bucket, setBucket] = useState<SkyBucket>(() => skyBucketForHour(new Date().getHours()));
+  const isFocused = useIsFocused();
+
+  // Night-art opacity + dawn/dusk tint alphas live on shared values (UI
+  // thread). Initial 0: the first effect pass applies the REAL sky (a soft
+  // fade-in on mount; a snap under reduced motion). No React state at all.
+  const nightOpacity = useSharedValue(0);
+  const duskTintAlpha = useSharedValue(0);
+  const dawnTintAlpha = useSharedValue(0);
+
+  const applySky = useCallback(() => {
+    const override = getDayNightOverride();
+    const hour =
+      override !== null
+        ? override
+        : (() => {
+            const d = new Date();
+            return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600 + d.getMilliseconds() / 3_600_000;
+          })();
+    const factor = nightFactorFromHours(hour);
+    const warm = duskStrength(hour) * SKY_TINT_MAX_ALPHA;
+    const cool = dawnStrength(hour) * SKY_TINT_MAX_ALPHA;
+
+    const motion = { reduceMotion: ReduceMotion.System };
+    // eslint-disable-next-line react-hooks/immutability -- shared value write (reanimated API)
+    nightOpacity.value = reducedMotion ? factor : withTiming(factor, { duration: SKY_FADE_MS, easing: Easing.inOut(Easing.quad), ...motion });
+    // eslint-disable-next-line react-hooks/immutability -- shared value write (reanimated API)
+    duskTintAlpha.value = reducedMotion ? warm : withTiming(warm, { duration: 900, easing: Easing.inOut(Easing.quad), ...motion });
+    // eslint-disable-next-line react-hooks/immutability -- shared value write (reanimated API)
+    dawnTintAlpha.value = reducedMotion ? cool : withTiming(cool, { duration: 900, easing: Easing.inOut(Easing.quad), ...motion });
+  }, [nightOpacity, duskTintAlpha, dawnTintAlpha, reducedMotion]);
+
+  // Re-evaluate: on mount, on focus changes, when the app returns to the
+  // foreground, on the dev override, and every 60s while focused.
+  useEffect(() => {
+    const unsub = subscribeDayNightOverride(applySky);
+    return unsub;
+  }, [applySky]);
+
+  const [appActive, setAppActive] = useState(AppState.currentState === 'active');
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      setAppActive(state === 'active');
+      if (state === 'active') applySky();
+    });
+    return () => sub.remove();
+  }, [applySky]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      const next = skyBucketForHour(new Date().getHours());
-      setBucket((prev) => (prev === next ? prev : next));
-    }, 60_000);
+    applySky();
+    if (!isFocused) return undefined;
+    const timer = setInterval(applySky, 60_000);
     return () => clearInterval(timer);
-  }, []);
+  }, [isFocused, appActive, applySky]);
 
-  const isNight = bucket === 'night';
+  // Both room variants are MOUNTED (the night one at opacity 0), which is
+  // the preload itself: expo-image decodes both on mount and caches them,
+  // so the very first crossfade has both frames ready. No Image.prefetch:
+  // on native, require() yields an asset module id, not a URI string, so
+  // prefetch (a URL-only API) would reject on device.
+
+  const nightStyle = useAnimatedStyle(() => ({ opacity: nightOpacity.value }));
+  const duskStyle = useAnimatedStyle(() => ({ opacity: duskTintAlpha.value }));
+  const dawnStyle = useAnimatedStyle(() => ({ opacity: dawnTintAlpha.value }));
 
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {/* Opaque fallback beneath the cover art (unusual aspect ratios /
-          first decode): a themed color that matches each artwork's mood. */}
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: isNight ? C.silhouette : C.secondaryBlue }]} />
-      {/* Photographic room: cover + centered, never stretched. Crossfades on
-          the day <-> night swap (0ms under reduced motion). */}
-      <Image
-        source={isNight ? ROOM_NIGHT : ROOM_DAY}
-        contentFit="cover"
-        transition={reducedMotion ? 0 : 320}
-        style={styles.photo}
-        accessible={false}
-      />
+          first decode): a themed color that matches the artwork's mood. */}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: C.silhouette }]} />
+      {/* Day room (base) + night room stacked above it; BOTH always mounted
+          so the crossfade is instant. Cover + bottom-center anchor, never
+          stretched. No expo-image `transition` — the opacity IS the fade. */}
+      <Image source={ROOM_DAY} contentFit="cover" contentPosition="bottom" style={styles.photo} accessible={false} />
+      {/* Animated.View wrapper: reanimated's Animated.Image proxies RN's
+          Image, not expo-image — so the night art's opacity animates on the
+          wrapper while expo-image keeps its full prop set inside. */}
+      <Animated.View style={[styles.photo, nightStyle]} accessible={false} importantForAccessibility="no-hide-descendants">
+        <Image source={ROOM_NIGHT} contentFit="cover" contentPosition="bottom" style={styles.photoInner} accessible={false} />
+      </Animated.View>
+
+      {/* Dawn (cool) + dusk (warm) tints — theme tokens, alpha animated by
+          the shared values; both are 0 outside their transition window. */}
+      <Animated.View style={[StyleSheet.absoluteFill, duskStyle, { backgroundColor: C.gold }]} />
+      <Animated.View style={[StyleSheet.absoluteFill, dawnStyle, { backgroundColor: C.secondaryBlue }]} />
 
       {/* --- Kept depth accents (tuned for the photographic backdrop) ------- */}
       {/* Soft light pool framing the companion (static, very low contrast). */}
@@ -115,6 +184,10 @@ const makeStyles = (_C: Palette) =>
       left: 0,
       right: 0,
       bottom: 0,
+    },
+    photoInner: {
+      width: '100%',
+      height: '100%',
       // Opaque fallback color directly on the image too (expo-image shows it
       // while the first decode lands).
       backgroundColor: '#e8e2d4',

@@ -6,7 +6,7 @@
  * sprite-lab / sprite-bench). Every control goes through the care store's
  * debug actions; no production path is affected.
  */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,6 +19,13 @@ import { useMarketStore } from '@/features/market/marketStore';
 import { getCatalogCompanion, STARTER_COMPANION_ID } from '@/features/companions/catalog';
 import { canEvolve, stageProgress } from '@/features/care/careEngine';
 import { NEED_LOW_THRESHOLD } from '@/features/care/careConstants';
+import {
+  getDayNightOverride,
+  nightFactorFromHours,
+  setDayNightOverride,
+  subscribeDayNightOverride,
+} from '@/features/care/dayNight';
+import { NeoSlider } from '@/components/ui/NeoSlider';
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   const C = useThemeColors();
@@ -73,6 +80,10 @@ export default function CareDebugScreen() {
   const { data, actions } = useCareStore();
   const { data: market } = useMarketStore();
   const [testFailures, setTestFailures] = useState<string[] | null>(null);
+  // Dev-only day/night override (mirrors the dayNight singleton so the
+  // slider stays in sync when the room clears/sets it).
+  const [skyOverride, setSkyOverride] = useState<number | null>(() => getDayNightOverride());
+  useEffect(() => subscribeDayNightOverride(() => setSkyOverride(getDayNightOverride())), []);
 
   const equippedId = market.equipped ?? STARTER_COMPANION_ID;
   const companion = getCatalogCompanion(equippedId);
@@ -142,6 +153,32 @@ export default function CareDebugScreen() {
             <Chip label="-25" onPress={() => setNeeds('energy', -25)} />
             <Chip label="+25" onPress={() => setNeeds('energy', 25)} />
           </Row>
+        </View>
+
+        {/* Sky (day/night) */}
+        <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.outline }]}>
+          <Text style={[styles.cardTitle, { color: C.navy }]}>Sky (day/night preview)</Text>
+          <Text style={[styles.mono, { color: C.textMuted }]}>
+            {skyOverride === null
+              ? 'Using the real device clock'
+              : `Forced local time ${String(Math.floor(skyOverride)).padStart(2, '0')}:${String(
+                  Math.round((skyOverride % 1) * 60),
+                ).padStart(2, '0')} — night factor ${nightFactorFromHours(skyOverride).toFixed(2)}`}
+          </Text>
+          <NeoSlider
+            value={(skyOverride ?? new Date().getHours() + new Date().getMinutes() / 60) / 24}
+            onChange={(v) => setDayNightOverride(Math.min(24, Math.max(0, v * 24)))}
+            label="Force time of day for the room sky"
+          />
+          <View style={styles.testRow}>
+            <Chip label="Noon" onPress={() => setDayNightOverride(12)} />
+            <Chip label="Dusk 18:00" onPress={() => setDayNightOverride(18)} />
+            <Chip label="Night 22:00" onPress={() => setDayNightOverride(22)} />
+            <Chip label="Dawn 06:00" onPress={() => setDayNightOverride(6)} />
+          </View>
+          <View style={styles.testRow}>
+            <Chip label="Use real time" tone="accent" onPress={() => setDayNightOverride(null)} />
+          </View>
         </View>
 
         {/* Time + growth */}
