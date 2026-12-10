@@ -82,7 +82,25 @@
       "title": "What Is Credit?",
       "subtitle": "Borrowed money, with a promise to repay.",
       "intro": {
-        "body": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest. When a store lets you take a phone through an installment plan, or a lender releases cash you repay monthly, you are using credit. The borrowed amount is the principal, and the lender charges for the time and risk of waiting. Credit can be useful for urgent needs or big purchases, but it is never free money: every borrowed peso must come back. For example, buying a ₱8,000 appliance in installments means you use it today while promising to repay the full amount plus charges."
+        "body": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest. When a store lets you take a phone through an installment plan, or a lender releases cash you repay monthly, you are using credit. The borrowed amount is the principal, and the lender charges for the time and risk of waiting. Credit can be useful for urgent needs or big purchases, but it is never free money: every borrowed peso must come back. For example, buying a ₱8,000 appliance in installments means you use it today while promising to repay the full amount plus charges.",
+        "cards": [
+          {
+            "text": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest.",
+            "icon": "cash"
+          },
+          {
+            "text": "When a store lets you take a phone through an installment plan, or a lender releases cash you repay monthly, you are using credit.",
+            "icon": "card"
+          },
+          {
+            "text": "The borrowed amount is the principal, and the lender charges for the time and risk of waiting.",
+            "icon": "time"
+          },
+          {
+            "text": "For example, buying a ₱8,000 appliance in installments means you use it today while promising to repay the full amount plus charges.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Define credit and its basic parts",
@@ -306,7 +324,25 @@
       "title": "How Interest Works",
       "subtitle": "The price of borrowing, in percent.",
       "intro": {
-        "body": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period. With simple interest, the charge is computed on the original amount, so it grows steadily as time passes. For example, if a ₱1,000 loan charges 5 percent interest per month, one month costs ₱50, so repaying after one month means paying ₱1,050. Repay later and each additional month adds another ₱50 in this sample. Knowing the rate and the period lets you estimate the true cost of a loan before you sign, so always ask for both."
+        "body": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period. With simple interest, the charge is computed on the original amount, so it grows steadily as time passes. For example, if a ₱1,000 loan charges 5 percent interest per month, one month costs ₱50, so repaying after one month means paying ₱1,050. Repay later and each additional month adds another ₱50 in this sample. Knowing the rate and the period lets you estimate the true cost of a loan before you sign, so always ask for both.",
+        "cards": [
+          {
+            "text": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period.",
+            "icon": "cash"
+          },
+          {
+            "text": "With simple interest, the charge is computed on the original amount, so it grows steadily as time passes.",
+            "icon": "time"
+          },
+          {
+            "text": "For example, if a ₱1,000 loan charges 5 percent interest per month, one month costs ₱50, so repaying after one month means paying ₱1,050.",
+            "icon": "cash"
+          },
+          {
+            "text": "Knowing the rate and the period lets you estimate the true cost of a loan before you sign, so always ask for both.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Compute simple interest from a sample rate",
@@ -530,7 +566,25 @@
       "title": "Understanding Different Types of Loans",
       "subtitle": "Different needs, different loans.",
       "intro": {
-        "body": "Loans come in shapes matched to different needs. A personal or salary loan gives cash for general purposes and is repaid in monthly installments. Purchase financing, like an installment plan for a phone or appliance, attaches borrowing directly to an item. A small business loan helps fund stock or equipment for an enterprise, and informal borrowing from family or friends relies on personal trust instead of formal terms. Each type differs in size, repayment period and cost, so the right choice depends on the purpose. For example, funding a small eatery's new stove points toward a business loan, while a sudden medical bill points toward a personal loan."
+        "body": "Loans come in shapes matched to different needs. A personal or salary loan gives cash for general purposes and is repaid in monthly installments. Purchase financing, like an installment plan for a phone or appliance, attaches borrowing directly to an item. A small business loan helps fund stock or equipment for an enterprise, and informal borrowing from family or friends relies on personal trust instead of formal terms. Each type differs in size, repayment period and cost, so the right choice depends on the purpose. For example, funding a small eatery's new stove points toward a business loan, while a sudden medical bill points toward a personal loan.",
+        "cards": [
+          {
+            "text": "Loans come in shapes matched to different needs.",
+            "icon": "cash"
+          },
+          {
+            "text": "A personal or salary loan gives cash for general purposes and is repaid in monthly installments.",
+            "icon": "cash"
+          },
+          {
+            "text": "Purchase financing, like an installment plan for a phone or appliance, attaches borrowing directly to an item.",
+            "icon": "map"
+          },
+          {
+            "text": "For example, funding a small eatery's new stove points toward a business loan, while a sudden medical bill points toward a personal loan.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Identify common loan types",
@@ -754,7 +808,25 @@
       "title": "Comparing Loan Costs and Repayment Terms",
       "subtitle": "Look at the total, not the teaser.",
       "intro": {
-        "body": "Comparing loans means looking past the monthly payment to the total you will actually pay. A fair comparison adds the principal, all interest and every fee, then checks the monthly amount against your real budget. Longer repayment terms can shrink the monthly payment while increasing the total cost, which surprises many first-time borrowers. Writing both offers on paper makes the difference visible. For example, a sample Offer A of ₱5,000 repaid as ₱5,500 total over five months costs ₱1,100 per month, while sample Offer B of ₱5,000 repaid as ₱5,300 over ten months costs ₱530 per month but takes twice as long to finish."
+        "body": "Comparing loans means looking past the monthly payment to the total you will actually pay. A fair comparison adds the principal, all interest and every fee, then checks the monthly amount against your real budget. Longer repayment terms can shrink the monthly payment while increasing the total cost, which surprises many first-time borrowers. Writing both offers on paper makes the difference visible. For example, a sample Offer A of ₱5,000 repaid as ₱5,500 total over five months costs ₱1,100 per month, while sample Offer B of ₱5,000 repaid as ₱5,300 over ten months costs ₱530 per month but takes twice as long to finish.",
+        "cards": [
+          {
+            "text": "Comparing loans means looking past the monthly payment to the total you will actually pay.",
+            "icon": "cash"
+          },
+          {
+            "text": "A fair comparison adds the principal, all interest and every fee, then checks the monthly amount against your real budget.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Longer repayment terms can shrink the monthly payment while increasing the total cost, which surprises many first-time borrowers.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Writing both offers on paper makes the difference visible.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Compute monthly payments from sample terms",
@@ -947,7 +1019,7 @@
           "learningObjective": "Match an offer to a real monthly budget.",
           "type": "multiple_choice",
           "difficulty": 3,
-          "prompt": "Kuya Ronnie can spare only ₱700 monthly. On a ₱5,000 amount, sample Offer A needs ₱1,100 monthly for five months, while sample Offer B needs ₱530 monthly for ten months. Which choice respects his budget?",
+          "prompt": "Kuya Ronnie can spare ₱700 monthly. Offer A: ₱1,100 monthly for five months. Offer B: ₱530 monthly for ten months. Which respects his budget?",
           "explanation": "A payment he cannot make risks default, so the offer matching his real monthly capacity, ₱530 under ₱700, is the safer fit.",
           "xp": 15,
           "answers": [
@@ -991,11 +1063,11 @@
             },
             {
               "id": "cd-l04-comparing-loan-costs-i1-a1",
-              "text": "Take Offer B: its ₱530 monthly payment fits your ₱600 spare cash, and its total of ₱5,300 is lower than A’s ₱5,500"
+              "text": "Offer B: ₱530 monthly fits ₱600 spare; total ₱5,300 beats A's ₱5,500"
             },
             {
               "id": "cd-l04-comparing-loan-costs-i1-a2",
-              "text": "Take Offer B but pay only whenever money is loose, since the monthly figure is just a suggestion"
+              "text": "B but paying only when money is loose misses the fixed duty"
             }
           ],
           "correctAnswerId": "cd-l04-comparing-loan-costs-i1-a1",
@@ -1013,7 +1085,25 @@
       "title": "Understanding Borrowing Risks",
       "subtitle": "Every loan has a flip side.",
       "intro": {
-        "body": "Borrowing always carries risks worth naming before you sign. The biggest is default: if income drops and payments stop, interest and penalties can make the debt grow instead of shrink. Some loans require collateral, meaning an item like a motorcycle could be lost if repayments fail. Heavy debt also brings stress, strained family budgets, and a weaker record that makes future borrowing harder or costlier. Weighing risks means asking one question first: if my income stopped next month, could I still pay? For example, a rider who finances a motorcycle should be sure the monthly payment survives even a slow week of deliveries."
+        "body": "Borrowing always carries risks worth naming before you sign. The biggest is default: if income drops and payments stop, interest and penalties can make the debt grow instead of shrink. Some loans require collateral, meaning an item like a motorcycle could be lost if repayments fail. Heavy debt also brings stress, strained family budgets, and a weaker record that makes future borrowing harder or costlier. Weighing risks means asking one question first: if my income stopped next month, could I still pay? For example, a rider who finances a motorcycle should be sure the monthly payment survives even a slow week of deliveries.",
+        "cards": [
+          {
+            "text": "Borrowing always carries risks worth naming before you sign.",
+            "icon": "alert-circle"
+          },
+          {
+            "text": "The biggest is default: if income drops and payments stop, interest and penalties can make the debt grow instead of shrink.",
+            "icon": "card"
+          },
+          {
+            "text": "Some loans require collateral, meaning an item like a motorcycle could be lost if repayments fail.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, a rider who finances a motorcycle should be sure the monthly payment survives even a slow week of deliveries.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Name the main risks of borrowing",
@@ -1237,7 +1327,25 @@
       "title": "Recognizing Overborrowing",
       "subtitle": "When debt quietly gets too heavy.",
       "intro": {
-        "body": "Overborrowing happens when loan payments start crowding out the money needed for daily life. Warning signs include borrowing from one source to repay another, covering essentials like food or rent with new debt, juggling several loans at once, and feeling constant worry about due dates. A simple check compares monthly debt payments with monthly income: in one sample, if a household earns ₱12,000 a month and debt payments reach ₱4,000, a third of income is already committed before any food or fare is bought. Spotting these patterns early leaves room to cut spending, renegotiate schedules, or seek guidance before the situation hardens."
+        "body": "Overborrowing happens when loan payments start crowding out the money needed for daily life. Warning signs include borrowing from one source to repay another, covering essentials like food or rent with new debt, juggling several loans at once, and feeling constant worry about due dates. A simple check compares monthly debt payments with monthly income: in one sample, if a household earns ₱12,000 a month and debt payments reach ₱4,000, a third of income is already committed before any food or fare is bought. Spotting these patterns early leaves room to cut spending, renegotiate schedules, or seek guidance before the situation hardens.",
+        "cards": [
+          {
+            "text": "Overborrowing happens when loan payments start crowding out the money needed for daily life.",
+            "icon": "wallet"
+          },
+          {
+            "text": "Warning signs include borrowing from one source to repay another, or covering food and rent with new debt.",
+            "icon": "alert-circle"
+          },
+          {
+            "text": "A simple check compares monthly debt payments with monthly income.",
+            "icon": "calculator"
+          },
+          {
+            "text": "If ₱12,000 income carries ₱4,000 in debt payments, a third is committed before food or fare.",
+            "icon": "pie-chart"
+          }
+        ]
       },
       "objectives": [
         "Identify warning signs of overborrowing",
@@ -1461,7 +1569,21 @@
       "title": "Creating a Debt Repayment Plan",
       "subtitle": "One list, one order, one habit.",
       "intro": {
-        "body": "A repayment plan turns scattered debts into one ordered list. Start by writing every debt with its balance, rate and due date, then confirm essentials like food and utilities are covered before extra payments. Two common ways to order the attack exist: pay extra toward the debt charging the most interest, or clear the smallest balance first for an early win while keeping minimums on the rest. Either way, the habit that matters is paying on time, every time. For example, with a ₱3,000 balance at high monthly interest and a ₱1,500 balance at low interest, sending the extra ₱500 to the high-interest debt reduces total charges fastest."
+        "body": "A repayment plan turns scattered debts into one ordered list. Start by writing every debt with its balance, rate and due date, then confirm essentials like food and utilities are covered before extra payments. Two common ways to order the attack exist: pay extra toward the debt charging the most interest, or clear the smallest balance first for an early win while keeping minimums on the rest. Either way, the habit that matters is paying on time, every time. For example, with a ₱3,000 balance at high monthly interest and a ₱1,500 balance at low interest, sending the extra ₱500 to the high-interest debt reduces total charges fastest.",
+        "cards": [
+          {
+            "text": "A repayment plan turns scattered debts into one ordered list.",
+            "icon": "card"
+          },
+          {
+            "text": "Start by writing every debt with its balance, rate and due date, then confirm essentials like food and utilities are covered before extra payments.",
+            "icon": "card"
+          },
+          {
+            "text": "Either way, the habit that matters is paying on time, every time.",
+            "icon": "wallet"
+          }
+        ]
       },
       "objectives": [
         "Organize debts into a repayment order",
@@ -1668,7 +1790,7 @@
             },
             {
               "id": "cd-l07-debt-repayment-plan-q5-a2",
-              "text": "Pay ₱1,000 to the ₱2,000 debt until cleared, then shift everything to the ₱6,000 debt"
+              "text": "Pay ₱1,000 on the ₱2,000 debt until cleared, then shift it all over"
             },
             {
               "id": "cd-l07-debt-repayment-plan-q5-a3",
@@ -1745,7 +1867,21 @@
       "title": "Recognizing Predatory Lending and Loan Scams",
       "subtitle": "If it hides the cost, walk away.",
       "intro": {
-        "body": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower. Watch for charges that are never explained, pressure to sign immediately, requests for fees before any money is released, and lenders who keep your identification or phone as security. Informal daily-collection schemes can be extreme: in one generic pattern, borrowing ₱100 today and repaying ₱150 within a week costs 50 percent for seven days, a rate that would balloon if repeated. Legitimate lenders state terms in writing and never demand upfront fees for promised approvals. For example, a text promising guaranteed approval for a fee paid first matches a classic advance-fee loan scam."
+        "body": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower. Watch for charges that are never explained, pressure to sign immediately, requests for fees before any money is released, and lenders who keep your identification or phone as security. Informal daily-collection schemes can be extreme: in one generic pattern, borrowing ₱100 today and repaying ₱150 within a week costs 50 percent for seven days, a rate that would balloon if repeated. Legitimate lenders state terms in writing and never demand upfront fees for promised approvals. For example, a text promising guaranteed approval for a fee paid first matches a classic advance-fee loan scam.",
+        "cards": [
+          {
+            "text": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower.",
+            "icon": "cash"
+          },
+          {
+            "text": "Legitimate lenders state terms in writing and never demand upfront fees for promised approvals.",
+            "icon": "cash"
+          },
+          {
+            "text": "For example, a text promising guaranteed approval for a fee paid first matches a classic advance-fee loan scam.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Spot predatory lending patterns",
@@ -1969,7 +2105,25 @@
       "title": "Building Responsible Credit Habits",
       "subtitle": "Borrow rarely, repay always.",
       "intro": {
-        "body": "Responsible credit habits are built one repayment at a time. Borrow only amounts that fit your budget, read every term before signing, and treat due dates as fixed appointments. Paying as agreed does more than avoid charges: it builds a track record that makes future credit easier and possibly cheaper, because lenders reward demonstrated reliability. Keeping even a small emergency fund reduces the urge to borrow for every surprise. For example, a vendor who repays a small sample loan of ₱2,000 exactly as scheduled shows reliability, making the next genuine need, like restocking before a busy season, easier to fund responsibly."
+        "body": "Responsible credit habits are built one repayment at a time. Borrow only amounts that fit your budget, read every term before signing, and treat due dates as fixed appointments. Paying as agreed does more than avoid charges: it builds a track record that makes future credit easier and possibly cheaper, because lenders reward demonstrated reliability. Keeping even a small emergency fund reduces the urge to borrow for every surprise. For example, a vendor who repays a small sample loan of ₱2,000 exactly as scheduled shows reliability, making the next genuine need, like restocking before a busy season, easier to fund responsibly.",
+        "cards": [
+          {
+            "text": "Responsible credit habits are built one repayment at a time.",
+            "icon": "card"
+          },
+          {
+            "text": "Borrow only amounts that fit your budget, read every term before signing, and treat due dates as fixed appointments.",
+            "icon": "calculator"
+          },
+          {
+            "text": "Paying as agreed does more than avoid charges: it builds a track record that makes future credit easier and possibly cheaper, because lenders reward demonstrated reliability.",
+            "icon": "card"
+          },
+          {
+            "text": "Keeping even a small emergency fund reduces the urge to borrow for every surprise.",
+            "icon": "cash"
+          }
+        ]
       },
       "objectives": [
         "Adopt habits that protect borrowers",
