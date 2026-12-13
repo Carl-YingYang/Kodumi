@@ -50,6 +50,10 @@ export function createLessonSession(course: { id: string }, lesson: Lesson): Les
     index: 0,
     xpEarned: 0,
     outcomes: {},
+    // Additive interleaving fields: the screen rewrites planPos after the
+    // intro gateway (card 1 already seen); combo counts the visual streak.
+    planPos: 0,
+    combo: 0,
   };
 }
 

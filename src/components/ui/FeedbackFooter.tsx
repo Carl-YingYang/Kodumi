@@ -27,7 +27,11 @@ import {
 import Animated, {
     useAnimatedStyle,
     useSharedValue,
+    withDelay,
+    withSequence,
     withSpring,
+    withTiming,
+    useReducedMotion,
 } from "react-native-reanimated";
 
 import { CompanionMascot, type MascotState } from "@/components/characters/CompanionMascot";
@@ -70,6 +74,14 @@ export interface FeedbackFooterProps {
    * guard). Purely a reinforcement of the handler's own busy guard.
    */
   disabled?: boolean;
+  /**
+   * Combo escalation: when true AND the submission was correct, the mascot
+   * renders its celebrate frame + a one-shot particle burst instead of the
+   * plain happy frame (visuals only, never affects rewards).
+   */
+  celebrate?: boolean;
+  /** Increment to re-fire the celebrate burst (used together with `celebrate`). */
+  burstKey?: number;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -112,10 +124,13 @@ export function FeedbackFooter({
   primaryLabel,
   onPrimary,
   disabled = false,
+  celebrate = false,
+  burstKey = 0,
   style,
 }: FeedbackFooterProps) {
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
+  const reducedMotion = useReducedMotion();
   const [expanded, setExpanded] = useState(false);
 
   // Slide-up on mount: the footer mounts exactly when feedback appears, and
@@ -141,16 +156,42 @@ export function FeedbackFooter({
   const resolvedTitle = title ?? (correct ? "Nice work!" : "Not quite!");
   const showCorrectAnswer = !correct && Boolean(correctAnswerText);
 
+  // "XP pop": the award floats up from the primary button and fades out.
+  // Static (already visible as the chip) when reduced motion applies.
+  const popY = useSharedValue(0);
+  const popOpacity = useSharedValue(0);
+  useEffect(() => {
+    if (!xpLabel || reducedMotion) return;
+    popY.value = 0;
+    popOpacity.value = 0;
+    popOpacity.value = withSequence(
+      withTiming(1, { duration: 120 }),
+      withDelay(650, withTiming(0, { duration: 320 })),
+    );
+    popY.value = withSequence(
+      withDelay(140, withTiming(-34, { duration: 700 })),
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [xpLabel]);
+  const popStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: popY.value }],
+    opacity: popOpacity.value,
+  }));
+
+  const celebrateNow = celebrate && correct;
+
   return (
     <Animated.View
       style={[styles.footer, enterStyle, style]}
       accessibilityLiveRegion="polite"
     >
       <View style={styles.statusRow}>
-        {/* Static single frame (decoration): no loop, 1.4s reaction then idle. */}
+        {/* Static single frame (decoration): no loop, 1.4s reaction then idle.
+            Combo milestones swap the happy frame for a celebrate burst. */}
         <CompanionMascot
           companionId={companionId}
-          state={mascotState}
+          state={celebrateNow ? "celebrate" : mascotState}
+          burstKey={celebrateNow ? burstKey : 0}
           size={64}
           animate={false}
           style={styles.mascot}
@@ -219,14 +260,26 @@ export function FeedbackFooter({
         </ScrollView>
       ) : null}
 
-      <NeoButton
-        label={primaryLabel}
-        icon="arrow-forward"
-        size="lg"
-        fullWidth
-        disabled={disabled}
-        onPress={onPrimary}
-      />
+      <View style={styles.ctaWrap}>
+        <NeoButton
+          label={primaryLabel}
+          icon="arrow-forward"
+          size="lg"
+          fullWidth
+          disabled={disabled}
+          onPress={onPrimary}
+        />
+        {xpLabel && !reducedMotion ? (
+          <Animated.View
+            pointerEvents="none"
+            style={[styles.xpPop, popStyle]}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Text style={[styles.xpPopText, { color: C.success }]}>{xpLabel}</Text>
+          </Animated.View>
+        ) : null}
+      </View>
     </Animated.View>
   );
 }
@@ -247,6 +300,21 @@ const makeStyles = (C: Palette) =>
       alignItems: "center",
       gap: SPACING.sm,
       flexShrink: 0,
+    },
+    ctaWrap: {
+      // Anchor for the floating "XP pop" (it rises from above the button).
+      position: "relative",
+    },
+    xpPop: {
+      position: "absolute",
+      top: -26,
+      alignSelf: "center",
+    },
+    xpPopText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 20,
+      textShadowColor: "rgba(255,255,255,0.9)",
+      textShadowRadius: 6,
     },
     mascot: {
       // Nudge the small mascot into the row's optical line without transforms.

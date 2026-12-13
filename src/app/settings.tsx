@@ -395,6 +395,42 @@ export default function SettingsScreen() {
           />
         </View>
 
+        {/* Haptics (vibration feedback) - independent of the audio mute. */}
+        <View style={[styles.audioRow, { marginTop: SPACING.lg }]}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.audioLabel}>Vibration</Text>
+            <Text style={styles.audioHint}>
+              Short buzzes on correct answers, mistakes and celebrations.
+            </Text>
+          </View>
+          <NeoButton
+            label={prefs.hapticsEnabled ? "On" : "Off"}
+            icon="pulse"
+            size="sm"
+            variant={prefs.hapticsEnabled ? "primary" : "secondary"}
+            onPress={() => updatePrefs({ hapticsEnabled: !prefs.hapticsEnabled })}
+          />
+        </View>
+
+        {/* Reduced celebrations: fewer animations, same information. */}
+        <View style={styles.audioRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.audioLabel}>Fewer celebrations</Text>
+            <Text style={styles.audioHint}>
+              Keep confetti and shake effects to a minimum.
+            </Text>
+          </View>
+          <NeoButton
+            label={prefs.celebrationsReduced ? "Reduced" : "Full"}
+            icon="sparkles"
+            size="sm"
+            variant={prefs.celebrationsReduced ? "secondary" : "primary"}
+            onPress={() =>
+              updatePrefs({ celebrationsReduced: !prefs.celebrationsReduced })
+            }
+          />
+        </View>
+
         <View style={[styles.previewRow, { marginTop: SPACING.lg }]}>
           <Text style={styles.audioLabel}>Preview effects:</Text>
           <View style={styles.previewChips}>

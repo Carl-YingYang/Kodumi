@@ -18,6 +18,7 @@ import { BGM_SOURCE, SFX_SOURCES, type SfxName } from '@/assets/audio';
 import { AUDIO_DEFAULTS, type AudioPrefs } from '@/types';
 import { getAudioPrefs, saveAudioPrefs } from '@/database/repository';
 import { ensureDbAsync } from '@/database/database';
+import { setHapticsEnabled } from '@/features/feedback/haptics';
 import {
   initCompanionVoiceEngine,
   setCompanionVoiceEnabled,
@@ -60,6 +61,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const applyPrefs = useCallback((next: AudioPrefs) => {
     prefsRef.current = next;
     setPrefs(next);
+    // Haptics ride the same persisted preference block (additive field).
+    setHapticsEnabled(next.hapticsEnabled);
     // Mirror the prefs into the (non-React) companion voice engine. Both the
     // initial load and updatePrefs funnel through here. The engine bootstraps
     // itself idempotently; no audio resource is created outside gestures.

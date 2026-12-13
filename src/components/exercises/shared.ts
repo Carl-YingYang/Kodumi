@@ -53,12 +53,13 @@ export const makeExerciseStyles = (C: Palette) =>
     container: {
       gap: SPACING.lg,
     },
-    /** Question prompt text (exercises own the prompt; screens never repeat it). */
+    /** Question prompt text (exercises own the prompt; screens never repeat it).
+     *  18px keeps the one-idea-per-screen question readable at a glance. */
     prompt: {
       ...makeText(C).body,
       fontFamily: FONT.bold,
-      fontSize: 16,
-      lineHeight: 23,
+      fontSize: 18,
+      lineHeight: 26,
     },
     /** Bold label above a labelled section. */
     sectionLabel: {

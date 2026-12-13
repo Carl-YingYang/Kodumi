@@ -192,6 +192,12 @@ export interface BaseQuestion {
   /** XP awarded once for the first correct answer (10-20). */
   xp: number;
   tags?: string[];
+  /**
+   * ADDITIVE (teach-one-test-one): 0-based learn-card this question belongs
+   * to in the interleaved lesson flow. Absent questions are distributed
+   * evenly across the lesson's cards automatically (see lessonPlan.ts).
+   */
+  cardIndex?: number;
 }
 
 /** A choice-based question with shuffled-safe stable answer ids. */
@@ -364,6 +370,8 @@ export interface MatchPairsQuestion {
   prompt: string;
   explanation: string;
   xp: number;
+  /** ADDITIVE: 0-based learn card this question belongs to (interleaving). */
+  cardIndex?: number;
   /** Left cards (situations/terms). */
   left: Answer[];
   /** Right cards (responses/definitions; same count as left). */
@@ -385,6 +393,8 @@ export interface SortBucketsQuestion {
   prompt: string;
   explanation: string;
   xp: number;
+  /** ADDITIVE: 0-based learn card this question belongs to (interleaving). */
+  cardIndex?: number;
   /** 2-3 labeled buckets. */
   buckets: { id: string; label: string }[];
   /** 4-6 items, each with its correct bucket. */
@@ -654,6 +664,17 @@ export interface LessonSessionState {
   xpEarned: number;
   /** First-attempt results per submitted question. */
   outcomes: Record<string, { correct: boolean; payload: SubmissionPayload }>;
+  /**
+   * ADDITIVE (teach-one-test-one): position in the interleaved card/exercise
+   * plan (see lessonPlan.ts). Legacy sessions without it derive the position
+   * from `index` on resume.
+   */
+  planPos?: number;
+  /**
+   * ADDITIVE: consecutive correct first-tries in this attempt (visual combo
+   * only - it never affects rewards). Legacy sessions without it start at 0.
+   */
+  combo?: number;
 }
 
 /** Persisted payload of an in-flight mistake-correction session. */
@@ -866,6 +887,16 @@ export interface AudioPrefs {
   masterMuted: boolean;
   /** Companion species voices (synthesized cries/purrs), additive since phase 6a. */
   companionVoiceEnabled: boolean;
+  /**
+   * ADDITIVE: short vibration feedback on answers/celebrations (expo-haptics).
+   * Default ON; independent of the audio mute switch.
+   */
+  hapticsEnabled: boolean;
+  /**
+   * ADDITIVE: tone down celebrations (no particle bursts, no shake, no XP
+   * pop animation). Default OFF. System reduced motion always applies too.
+   */
+  celebrationsReduced: boolean;
 }
 
 export const AUDIO_DEFAULTS: AudioPrefs = {
@@ -875,4 +906,6 @@ export const AUDIO_DEFAULTS: AudioPrefs = {
   sfxVolume: 0.6,
   masterMuted: false,
   companionVoiceEnabled: true,
+  hapticsEnabled: true,
+  celebrationsReduced: false,
 };

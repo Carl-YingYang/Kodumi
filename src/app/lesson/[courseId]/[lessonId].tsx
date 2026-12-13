@@ -10,12 +10,18 @@ import {
   View,
 } from 'react-native';
 import type { ScrollViewInstance } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSequence,
+  withTiming,
+  useReducedMotion,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type {
   MatchPairsQuestion,
   SortBucketsQuestion,
-  TrueFalseQuestion,
   WordBankQuestion,
 } from '@/types';
 
@@ -26,10 +32,12 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
+import { SegmentedProgressBar } from '@/components/ui/SegmentedProgressBar';
 import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { FONT, RADIUS, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
+import { hapticError, hapticSuccess, hapticTap } from '@/features/feedback/haptics';
 import { useToast } from '@/components/ui/Toast';
 import {
   arrangeOrderFor,
@@ -46,6 +54,15 @@ import {
   stepOrderFor,
   submitLessonAnswer,
 } from '@/features/learning/lessonEngine';
+import {
+  buildLessonPlan,
+  comboAfter,
+  comboChipLabel,
+  isComboMilestone,
+  planPosAfterCard,
+  resolvePlanPos,
+  type LessonPlanStep,
+} from '@/features/learning/lessonPlan';
 import { ActiveTimer, formatActiveDuration } from '@/features/learning/activeTimer';
 import { checkAnswer, correctAnswerText } from '@/features/learning/answerValidation';
 import { calculateLessonReward } from '@/features/market/economy/rewards';
@@ -110,6 +127,10 @@ interface LessonFinishData {
   lessonBonus: number;
   moduleBonus: number;
   totalAwarded: number;
+  /** Inkbits earned by THIS completion (0 for replays). Additive. */
+  inkEarned: number;
+  /** Daily streak right after completion (additive). */
+  streakDays: number;
   newAchievements: { id: string; title: string; requirement: string; icon: string }[];
   newCompanions: string[];
   courseCompleted: boolean;
@@ -303,17 +324,17 @@ export default function LessonScreen() {
   const [resuming, setResuming] = useState(false);
   /** Which "Your answers" row is expanded (results screen). */
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
-  /**
-   * Learn-cards flow position (Phase: Duolingo-style lesson format). Null =
-   * the classic intro renders; 0..cards.length-1 = the big-card flow. The
-   * index persists per lesson so a resumed session restores the card
-   * position; beginLearn clears it.
-   */
-  const [introCardIndex, setIntroCardIndex] = useState<number | null>(null);
+  /** Whether the results "See details" section is expanded. */
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
   // the economy spec in features/market/economy/README.md.
   const { data: marketData, actions: marketActions } = useMarketStore();
+  // Juice preferences (haptics toggle, reduced celebrations). System reduced
+  // motion applies on top via useReducedMotion.
+  const { prefs: feedbackPrefs } = useAudio();
+  const reducedMotion = useReducedMotion();
+  const celebrateOff = feedbackPrefs.celebrationsReduced || reducedMotion;
 
   // Double-tap guards: continue/fix-continue trigger async persistence and
   // phase transitions; a second tap while one is in flight must be ignored.
@@ -354,6 +375,28 @@ export default function LessonScreen() {
       scrollRef.current?.scrollTo({ y: 0, animated: true });
     }
   }, [result, fixResult]);
+
+  // Gentle shake on a wrong answer (skipped for reduced motion / reduced
+  // celebrations - the feedback footer still shows the verdict + fix).
+  // Hooks live at the TOP of the component: phase guards below may return
+  // early, and hook order must stay constant across renders.
+  const shakeX = useSharedValue(0);
+  useEffect(() => {
+    if (result && !result.correct && !celebrateOff) {
+      shakeX.value = withSequence(
+        withTiming(-9, { duration: 55 }),
+        withTiming(9, { duration: 55 }),
+        withTiming(-6, { duration: 55 }),
+        withTiming(6, { duration: 55 }),
+        withTiming(0, { duration: 55 }),
+      );
+    } else {
+      shakeX.value = 0;
+    }
+  }, [result, celebrateOff, shakeX]);
+  const shakeStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: shakeX.value }],
+  }));
 
   // Leaving mid-lesson (learn or fix) asks for confirmation (header back +
   // hardware back). XP is completion-banked now, so a silent leave would
@@ -403,62 +446,39 @@ export default function LessonScreen() {
     return activeTimerRef.current.elapsedSec(Date.now());
   }, []);
 
-  // --------------------------------------------------------------- learn cards
-  // Restore the persisted card position once the lesson resolves, and persist
-  // every advance so re-entering the lesson lands on the same card.
+  // --------------------------------------------------------------- lesson plan
+  // "Teach one, test one": cards interleave with their exercises. The plan is
+  // a pure function of the (session-ordered) questions + the card count, so a
+  // resumed session always rebuilds the same sequence.
   const introCards = lesson?.intro.cards ?? null;
-  useEffect(() => {
-    if (!course || !lesson || !introCards || introCards.length === 0) return;
-    let cancelled = false;
-    const key = `intro:${course.id}:${lesson.id}`;
-    void (async () => {
-      try {
-        const saved = await getActiveSession<{ index: number }>(key);
-        if (cancelled) return;
-        const index =
-          saved && Number.isInteger(saved.index) && saved.index >= 0 && saved.index < introCards.length
-            ? saved.index
-            : 0;
-        setIntroCardIndex(index);
-      } catch {
-        if (!cancelled) setIntroCardIndex(0);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [course, lesson, introCards]);
-
-  const persistCardIndex = useCallback(
-    (index: number) => {
-      if (!course || !lesson) return;
-      setIntroCardIndex(index);
-      void saveActiveSession(`intro:${course.id}:${lesson.id}`, { index });
-    },
-    [course, lesson],
+  const cardCount = introCards?.length ?? 0;
+  const plan = useMemo<LessonPlanStep[]>(
+    () => buildLessonPlan(cardCount, questions),
+    [cardCount, questions]
   );
+  /** Live plan position (session.planPos when stored, derived for legacy). */
+  const planPos = useMemo(() => {
+    if (!session) return 0;
+    return resolvePlanPos(plan, session);
+  }, [plan, session]);
+  const currentStep = plan[Math.min(planPos, plan.length - 1)];
 
-  const goNextCard = useCallback(() => {
-    if (!introCards) return;
-    playSfx('tap');
-    persistCardIndex(Math.min(introCards.length - 1, (introCardIndex ?? 0) + 1));
-  }, [introCards, introCardIndex, persistCardIndex, playSfx]);
-
-  const goPrevCard = useCallback(() => {
-    if (!introCards) return;
-    playSfx('tap');
-    persistCardIndex(Math.max(0, (introCardIndex ?? 1) - 1));
-  }, [introCards, introCardIndex, persistCardIndex, playSfx]);
+  /** Segmented session progress: every card and every exercise is one segment. */
+  const segments = useMemo(
+    () =>
+      plan.map((step) => ({
+        isCard: step.kind === 'card',
+        filled:
+          step.kind === 'card'
+            ? planPos > step.cardIndex
+            : Boolean(session?.outcomes[questions[step.questionIndex]?.id ?? '']),
+      })),
+    [plan, planPos, session, questions]
+  );
 
   // ---------------------------------------------------------------- session bootstrap
   const beginLearn = useCallback(async () => {
     if (!course || !lesson || !state) return;
-    // The intro flow is over: clear its persisted card position.
-    try {
-      await clearActiveSession(`intro:${course.id}:${lesson.id}`);
-    } catch {
-      // Best effort only - the flow works without the cleanup too.
-    }
     setResuming(true);
     try {
       const key = lessonSessionKey(course.id, lesson.id);
@@ -528,9 +548,19 @@ export default function LessonScreen() {
       await clearActiveSession(fixSessionKey(course.id, lesson.id));
       await clearActiveSession(loopKey);
       const fresh = createLessonSession(course, lesson);
-      setSession(fresh);
-      setQuestions(orderedQuestions(lesson, fresh));
-      await saveActiveSession(key, fresh);
+      const freshQuestions = orderedQuestions(lesson, fresh);
+      // Card 1 was just seen on the intro gateway: start on its exercises.
+      // The plan is built from the LESSON's questions here (the state array
+      // is still empty at bootstrap time).
+      const freshPlan = buildLessonPlan(cardCount, freshQuestions);
+      const freshWithPlan: LessonSessionState = {
+        ...fresh,
+        planPos: planPosAfterCard(freshPlan, 0),
+        combo: 0,
+      };
+      setSession(freshWithPlan);
+      setQuestions(freshQuestions);
+      await saveActiveSession(key, freshWithPlan);
       const id = await actions.startLessonAttempt(course.id, lesson.id);
       setAttemptId(id);
       activeTimerRef.current.restart(Date.now());
@@ -545,12 +575,51 @@ export default function LessonScreen() {
     } finally {
       setResuming(false);
     }
-  }, [course, lesson, state, actions, toast]);
+  }, [course, lesson, state, actions, toast, cardCount]);
+
+  // Auto-resume: a stored session (mid-learn) or loop payload (mid-fix) puts
+  // the learner straight back to work - the intro gateway is only for fresh
+  // attempts. Runs once per resolved lesson.
+  const autoResumedRef = useRef(false);
+  useEffect(() => {
+    if (!course || !lesson || autoResumedRef.current) return;
+    autoResumedRef.current = true;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const [stored, loop] = await Promise.all([
+          getActiveSession<LessonSessionState>(lessonSessionKey(course.id, lesson.id)),
+          getActiveSession<{ pendingIds: string[] }>(lessonLoopKey(course.id, lesson.id)),
+        ]);
+        if (cancelled) return;
+        const hasLiveSession =
+          Boolean(stored) &&
+          (stored?.questionIds.length ?? 0) > 0 &&
+          Object.keys(stored?.outcomes ?? {}).length > 0;
+        const hasLiveLoop = Boolean(loop) && (loop?.pendingIds.length ?? 0) > 0;
+        if (hasLiveSession || hasLiveLoop) {
+          await beginLearn();
+        }
+      } catch {
+        // Resume probing is best-effort; the intro gateway always works.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // One-shot per lesson; beginLearn identity changes are harmless here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course, lesson]);
 
   const currentQuestion: Question | undefined = useMemo(() => {
     if (!session) return undefined;
+    // Plan-driven: the live step decides which exercise is on screen. Card
+    // steps keep the legacy index lookup (unused while a card is showing).
+    if (currentStep && currentStep.kind === 'exercise') {
+      return questions[currentStep.questionIndex];
+    }
     return questions[session.index];
-  }, [session, questions]);
+  }, [session, questions, currentStep]);
 
   const courseProgress = state && course ? state.courses[course.id] : undefined;
   const isMastered = useCallback(
@@ -573,19 +642,28 @@ export default function LessonScreen() {
         const effectiveAward = check.result.correct && check.xpAwarded > 0 ? awarded : 0;
         setLastAward(effectiveAward);
         setResult(check.result);
+        // Visual combo (never affects rewards): consecutive correct answers.
+        const nextCombo = comboAfter(session.combo ?? 0, check.result.correct);
         if (check.result.correct) {
           setBurst((b) => b + 1);
           playSfx(effectiveAward > 0 ? 'correct' : 'xp');
+          hapticSuccess();
         } else {
           playSfx('wrong');
+          hapticError();
         }
-        await saveActiveSession(lessonSessionKey(course.id, lesson.id), check.nextSession);
-        setSession(check.nextSession);
+        const nextSession: LessonSessionState = {
+          ...check.nextSession,
+          combo: nextCombo,
+          planPos,
+        };
+        await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
+        setSession(nextSession);
       } catch {
         toast.show('Could not save your answer. Please try again.', 'alert-circle');
       }
     },
-    [session, currentQuestion, course, lesson, result, isMastered, actions, playSfx, toast]
+    [session, currentQuestion, course, lesson, result, isMastered, actions, playSfx, toast, planPos]
   );
 
   /**
@@ -639,6 +717,7 @@ export default function LessonScreen() {
 
       // 3. Inkbits earn (economy/README.md wiring): first completion only.
       //    Replays award no XP by the anti-farm rule, so they earn no Ink.
+      let inkEarned = 0;
       if (summary.isNewLesson) {
         const reward = calculateLessonReward({
           lessonXp: summary.questionXp,
@@ -651,6 +730,7 @@ export default function LessonScreen() {
           unitJustCompleted: summary.moduleJustCompleted,
           courseJustCompleted: summary.courseCompleted,
         });
+        inkEarned = reward.total;
         marketActions.earn(reward.total);
       }
 
@@ -662,7 +742,7 @@ export default function LessonScreen() {
       await clearActiveSession(fixSessionKey(course.id, lesson.id));
       await clearActiveSession(lessonLoopKey(course.id, lesson.id));
 
-      // 6. Results screen (unchanged).
+      // 6. Results screen (short, Duolingo-style).
       const finishData: LessonFinishData = {
         xpFromQuestions: learn.xpEarned,
         durationSec,
@@ -673,6 +753,8 @@ export default function LessonScreen() {
         lessonBonus: summary.lessonBonus,
         moduleBonus: summary.moduleBonus,
         totalAwarded: summary.totalAwarded,
+        inkEarned,
+        streakDays: summary.streakDays,
         newAchievements: summary.newAchievements.map((a) => ({
           id: a.id,
           title: a.title,
@@ -690,6 +772,78 @@ export default function LessonScreen() {
     [course, lesson, questions, session, fixedResults, state, actions, activeSeconds, playSfx, marketActions]
   );
 
+  /**
+   * End of the learn phase (plan exhausted). THE completion rule: the learn
+   * pass with zero wrong answers IS the completion; with mistakes nothing is
+   * committed and the fix intro begins. Shared by the exercise Continue and
+   * the (rare) trailing-card Continue.
+   */
+  const finishLearnPhase = useCallback(async () => {
+    if (!session || !course || !lesson) return;
+    const stats = sessionStats(session, questions);
+    const learn: LoopLearnStats = {
+      submitted: stats.submitted,
+      firstCorrect: stats.firstCorrect,
+      wrongQuestionIds: stats.wrongQuestionIds,
+      xpEarned: session.xpEarned,
+    };
+    if (!isLessonComplete(questions, session.outcomes)) {
+      // Mistakes remain: NO completion, NO XP, NO bonuses, NO Inkbits, NO
+      // unlocks - the attempt row also stays open. Save the fix session +
+      // loop payload (stats ride along for the completion later) and enter
+      // the fix intro exactly as before.
+      const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
+      await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
+      await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
+        round: 1,
+        pendingIds: stats.wrongQuestionIds,
+        lastPass: null,
+        finished: null,
+        attemptId: attemptId ?? null,
+        learn,
+        fixedResults: {},
+      });
+      setLoopLearn(learn);
+      setFixedResults({});
+      setFixSession(fix);
+      setFixRound(1);
+      setLastFixPass(null);
+      playSfx('tap');
+      setPhase('fixIntro');
+      return;
+    }
+    // Zero wrongs: this IS completion.
+    await runCompletionSequence({ learn, attempt: attemptId, sfx: 'lesson_complete' });
+  }, [session, course, lesson, questions, attemptId, playSfx, runCompletionSequence]);
+
+  /** Advances past a learn-card step (Continue under the card). */
+  const handleCardContinue = useCallback(async () => {
+    if (!session || !course || !lesson) return;
+    if (busyRef.current) return;
+    busyRef.current = true;
+    setContinueBusy(true);
+    try {
+      playSfx('tap');
+      hapticTap();
+      // A trailing card (a card with zero exercises) ends the learn phase.
+      if (planPos + 1 >= plan.length) {
+        await finishLearnPhase();
+        return;
+      }
+      const nextSession: LessonSessionState = {
+        ...session,
+        planPos: planPos + 1,
+      };
+      setSession(nextSession);
+      await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
+    } catch {
+      toast.show('Could not continue. Please try again.', 'alert-circle');
+    } finally {
+      busyRef.current = false;
+      setContinueBusy(false);
+    }
+  }, [session, course, lesson, planPos, plan.length, playSfx, toast, finishLearnPhase]);
+
   const handleContinue = useCallback(async () => {
     if (!session || !course || !lesson) return;
     if (busyRef.current) return;
@@ -698,56 +852,29 @@ export default function LessonScreen() {
     try {
       setResult(null);
       setLastAward(null);
-      const nextIndex = session.index + 1;
-      if (nextIndex < questions.length) {
-        const nextSession: LessonSessionState = { ...session, index: nextIndex };
+      // Plan-based advance: the next step may be another exercise or the next
+      // card. Session.index stays in sync (next question position) for legacy
+      // resume derivation.
+      const step = currentStep;
+      const nextPos = planPos + 1;
+      if (nextPos < plan.length) {
+        const nextSession: LessonSessionState = {
+          ...session,
+          planPos: nextPos,
+          index: step && step.kind === 'exercise' ? step.questionIndex + 1 : session.index,
+        };
         setSession(nextSession);
         await saveActiveSession(lessonSessionKey(course.id, lesson.id), nextSession);
         return;
       }
-      // Learn phase ends here. THE completion rule: the learn pass with zero
-      // wrong answers IS the completion; with mistakes nothing is committed.
-      const stats = sessionStats(session, questions);
-      const learn: LoopLearnStats = {
-        submitted: stats.submitted,
-        firstCorrect: stats.firstCorrect,
-        wrongQuestionIds: stats.wrongQuestionIds,
-        xpEarned: session.xpEarned,
-      };
-      if (!isLessonComplete(questions, session.outcomes)) {
-        // Mistakes remain: NO completion, NO XP, NO bonuses, NO Inkbits, NO
-        // unlocks - the attempt row also stays open. Save the fix session +
-        // loop payload (stats ride along for the completion later) and enter
-        // the fix intro exactly as before.
-        const fix = createFixSession(course, lesson, stats.wrongQuestionIds);
-        await saveActiveSession(fixSessionKey(course.id, lesson.id), fix);
-        await saveActiveSession(lessonLoopKey(course.id, lesson.id), {
-          round: 1,
-          pendingIds: stats.wrongQuestionIds,
-          lastPass: null,
-          finished: null,
-          attemptId: attemptId ?? null,
-          learn,
-          fixedResults: {},
-        });
-        setLoopLearn(learn);
-        setFixedResults({});
-        setFixSession(fix);
-        setFixRound(1);
-        setLastFixPass(null);
-        playSfx('tap');
-        setPhase('fixIntro');
-        return;
-      }
-      // Zero wrongs: this IS completion.
-      await runCompletionSequence({ learn, attempt: attemptId, sfx: 'lesson_complete' });
+      await finishLearnPhase();
     } catch {
       toast.show('Could not continue. Please try again.', 'alert-circle');
     } finally {
       busyRef.current = false;
       setContinueBusy(false);
     }
-  }, [session, course, lesson, questions, attemptId, playSfx, runCompletionSequence, toast]);
+  }, [session, course, lesson, planPos, plan.length, currentStep, toast, finishLearnPhase]);
 
   // ------------------------------------------------------------------ fix loop
   /** Continue from the loop interstitial into the pending fix pass. */
@@ -772,6 +899,8 @@ export default function LessonScreen() {
       setFixResult(check);
       setFixSession(nextFix);
       playSfx(check.correct ? 'correct' : 'wrong');
+      if (check.correct) hapticSuccess();
+      else hapticError();
       await saveActiveSession(fixSessionKey(course.id, lesson.id), nextFix);
     },
     [fixSession, course, lesson, playSfx]
@@ -911,62 +1040,48 @@ export default function LessonScreen() {
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
-    // ------------------------------------------------ learn cards (new format)
-    // When intro.cards exist the intro renders as a Duolingo-style flow: one
-    // big card per screen, segmented progress, the equipped companion in the
-    // corner, sticky bottom CTA (Back / Continue, last card = Start). The
-    // long "In this lesson" + "Your quest" cards are replaced by the compact
-    // header on the first screen. Old-format lessons fall through unchanged.
-    if (introCards && introCards.length > 0 && introCardIndex !== null && introCardIndex < introCards.length) {
-      const card = introCards[introCardIndex];
-      const isFirst = introCardIndex === 0;
-      const isLast = introCardIndex === introCards.length - 1;
+    // ------------------------------------------------ card gateway (new format)
+    // Lessons WITH learn cards skip the old "In this lesson" + "Your quest"
+    // walls entirely: card 1 IS the intro, under the same session-shaped top
+    // bar used while playing (close X + segmented cards/exercises progress).
+    // One compact meta line under the title replaces the objective pill wall.
+    // Pressing Start begins the interleaved flow (card 1's exercises next).
+    // Resumed sessions never see this screen (auto-resume jumps to work).
+    if (introCards && introCards.length > 0) {
+      const card = introCards[0];
       return (
         <View style={styles.root}>
-          {/* Top bar: close + segmented card progress */}
+          {/* Session-shaped top bar: close + FULL session segmented progress */}
           <View style={[styles.cardsTopBar, { paddingTop: insets.top + SPACING.md }]}>
             <Pressable
               onPress={() => router.back()}
               accessibilityRole="button"
-              accessibilityLabel="Close lesson intro"
+              accessibilityLabel="Close lesson"
               hitSlop={12}
             >
               <Ionicons name="close" size={26} color={C.navy} />
             </Pressable>
-            <View style={styles.cardSegments} accessibilityLabel={`Card ${introCardIndex + 1} of ${introCards.length}`}>
-              {introCards.map((_, i) => (
-                <View
-                  key={i}
-                  style={[
-                    styles.cardSegment,
-                    { backgroundColor: i <= introCardIndex ? C.primary : C.disabledBg },
-                  ]}
-                />
-              ))}
+            <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
+              <Text style={styles.quizTitle} numberOfLines={1}>
+                {lesson.title}
+              </Text>
+              <SegmentedProgressBar segments={segments} height={9} color={C.success} />
             </View>
-            <View style={styles.cardsTopBarSpacer} />
+            <Chip label={`up to ${totalXpOfLesson + 20} XP`} icon="flash" bg={C.yellow} />
           </View>
 
           <ScrollView
             contentContainerStyle={styles.cardsContent}
             showsVerticalScrollIndicator={false}
           >
-            {/* Compact header (first card only): replaces the two long intro cards */}
-            {isFirst ? (
-              <View style={styles.compactHeader}>
-                <Text style={styles.lessonTitle}>{lesson.title}</Text>
-                <Text style={styles.lessonSubtitle}>{lesson.subtitle}</Text>
-                {(lesson.objectives ?? []).slice(0, 2).map((o) => (
-                  <View key={o} style={[styles.objectivePill, { borderColor: C.outline, backgroundColor: C.surface }]}>
-                    <Ionicons name="sparkles" size={12} color={C.gold} />
-                    <Text style={styles.objectivePillText}>{o}</Text>
-                  </View>
-                ))}
-                <Text style={styles.compactMeta}>
-                  {lesson.questions.length} exercises · up to {totalXpOfLesson + 20} XP
-                </Text>
-              </View>
-            ) : null}
+            {/* Compact header: title + ONE meta line (replaces the two long
+                intro cards and the objective pill wall) */}
+            <View style={styles.compactHeader}>
+              <Text style={styles.lessonTitle}>{lesson.title}</Text>
+              <Text style={styles.compactMeta}>
+                {lesson.questions.length} quick exercises · up to {totalXpOfLesson + 20} XP
+              </Text>
+            </View>
 
             {/* THE big card: one idea, ~20px text, optional icon + example */}
             <View style={[styles.learnCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
@@ -988,39 +1103,20 @@ export default function LessonScreen() {
             <CompanionMascot size={88} state="idle" animate={false} style={styles.cardMascot} />
           </ScrollView>
 
-          {/* Sticky bottom: Back (2nd card+) + Continue / Start */}
+          {/* Sticky bottom: straight into card 1's exercises */}
           <View style={[styles.cardsFooter, { paddingBottom: insets.bottom + SPACING.md }]}>
-            <View style={styles.cardsFooterRow}>
-              {!isFirst ? (
-                <NeoButton
-                  label="Back"
-                  icon="chevron-back"
-                  variant="secondary"
-                  onPress={goPrevCard}
-                  style={{ flex: 1 }}
-                />
-              ) : (
-                <View style={{ flex: 1 }} />
-              )}
-              <NeoButton
-                label={isLast ? (resuming ? 'Preparing...' : alreadyCompleted ? 'Practice again' : 'Start') : 'Continue'}
-                icon={isLast ? 'book' : 'arrow-forward'}
-                size="lg"
-                disabled={isLast && resuming}
-                onPress={isLast ? beginLearn : goNextCard}
-                style={{ flex: 2 }}
-              />
-            </View>
-            {alreadyCompleted && !isLast ? (
-              <Pressable
-                onPress={beginLearn}
-                accessibilityRole="button"
-                accessibilityLabel="Skip the intro cards"
-                hitSlop={10}
-                style={({ pressed }) => [styles.skipLink, pressed && styles.skipPressed]}
-              >
-                <Text style={[styles.skipLinkText, { color: C.primary }]}>Skip intro</Text>
-              </Pressable>
+            <NeoButton
+              label={resuming ? 'Preparing...' : alreadyCompleted ? 'Practice again' : 'Start'}
+              icon="book"
+              size="lg"
+              fullWidth
+              disabled={resuming}
+              onPress={beginLearn}
+            />
+            {alreadyCompleted ? (
+              <Text style={styles.replayHint}>
+                You already completed this lesson. Replays never award XP twice.
+              </Text>
             ) : null}
           </View>
           <StatusBarScrim />
@@ -1128,15 +1224,24 @@ export default function LessonScreen() {
       : 0;
     const mascotState: MascotState =
       accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'sad';
-    const minutes = formatActiveDuration(finished.durationSec);
+    // Daily-goal snapshot AFTER completion (state refreshed by finishLesson).
+    const todayXp = state.todayXp ?? 0;
+    const goalXp = Math.max(1, state.dailyGoalXp ?? 30);
+    const goalReached = todayXp >= goalXp;
 
     return (
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>Lesson complete!</Text>
-          <CompanionMascot size={192} state={mascotState} burstKey={burst} />
+          <CompanionMascot
+            size={160}
+            state={mascotState}
+            burstKey={celebrateOff ? 0 : burst}
+            animate={!celebrateOff}
+          />
           <Text style={styles.companionMessage}>{celebrationText}</Text>
 
+          {/* Four chips: the whole story in one glance */}
           <View style={styles.resultChips}>
             <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={C.yellow} textStyle={{ fontSize: 14 }} />
             <Chip
@@ -1145,182 +1250,212 @@ export default function LessonScreen() {
               bg={C.mint}
               textStyle={{ fontSize: 14 }}
             />
-            <Chip label={`${accuracy}% accuracy`} icon="stats-chart" bg={C.secondaryBlue} textStyle={{ fontSize: 14 }} />
-            <Chip label={minutes} icon="time" bg={C.lavender} textStyle={{ fontSize: 14 }} />
+            <Chip label={`+${finished.inkEarned} Inkbits`} icon="cash" bg={C.lavender} textStyle={{ fontSize: 14 }} />
+            <Chip label={`${finished.streakDays} day streak`} icon="flame" bg={C.coral} textStyle={{ fontSize: 14 }} />
           </View>
 
-          <NeoCard style={styles.resultCard}>
-            <View style={styles.resultRow}>
-              <Ionicons name="flash" size={16} color={C.gold} />
-              <Text style={styles.resultRowText}>First-attempt XP: +{finished.questionXp}</Text>
-            </View>
-            <View style={styles.resultRow}>
-              <Ionicons name="ribbon" size={16} color={C.success} />
-              <Text style={styles.resultRowText}>
-                Lesson bonus: +{finished.lessonBonus} {finished.lessonBonus === 0 ? '(already earned)' : ''}
+          {/* Daily-goal progress line; flame celebration when it is done */}
+          <NeoCard bg={goalReached ? C.mint : C.surface} style={styles.goalCard}>
+            <View style={styles.goalRow}>
+              <Ionicons name={goalReached ? 'flame' : 'flag'} size={16} color={goalReached ? C.danger : C.success} />
+              <View style={styles.goalTrack}>
+                <ProgressBar value={todayXp} max={goalXp} color={C.success} height={10} />
+              </View>
+              <Text style={styles.goalCount}>
+                {todayXp} / {goalXp} XP today
               </Text>
             </View>
-            <View style={styles.resultRow}>
-              <Ionicons name="cube" size={16} color={C.primary} />
-              <Text style={styles.resultRowText}>
-                Module bonus: +{finished.moduleBonus} {finished.moduleBonus > 0 ? '(module cleared!)' : ''}
-              </Text>
-            </View>
+            {goalReached ? (
+              <Text style={styles.goalReachedText}>Daily goal reached - streak safe!</Text>
+            ) : null}
           </NeoCard>
 
-          {mod ? (
-            <NeoCard bg={C.secondaryBlue} style={styles.resultCard}>
-              <Text style={styles.moduleProgressTitle}>{mod.title}</Text>
-              <ProgressBar value={modDone} max={modLessons} style={{ marginTop: 8 }} />
-              <Text style={styles.moduleProgressCount}>
-                {modDone}/{modLessons} lessons completed
-              </Text>
-            </NeoCard>
-          ) : null}
-
-          {/* Milestone celebration: whole unit cleared (module bonus granted) */}
-          {finished.moduleBonus > 0 ? (
-            <NeoCard bg={C.mint} style={styles.resultCard}>
-              <View style={styles.milestoneHeader}>
-                <View style={styles.milestoneDiamond}>
-                  <Ionicons name="medal" size={15} color={C.navy} />
-                </View>
-                <Text style={styles.milestoneTitle}>Unit cleared!</Text>
-              </View>
-              <Text style={styles.milestoneBonus}>Unit bonus: +{finished.moduleBonus} XP</Text>
-              <Text style={styles.milestoneMessage}>{unitMessage}</Text>
-            </NeoCard>
-          ) : null}
-
-          {/* Milestone celebration: the WHOLE course is finished */}
-          {finished.courseCompleted ? (
-            <NeoCard bg={C.yellow} style={styles.resultCard}>
-              <View style={styles.milestoneHeader}>
-                <View style={styles.milestoneDiamond}>
-                  <Ionicons name="trophy" size={15} color={C.navy} />
-                </View>
-                <Text style={styles.milestoneTitle}>Course complete!</Text>
-              </View>
-              <Text style={styles.milestoneMessage}>{courseMessage}</Text>
-            </NeoCard>
-          ) : null}
-
-          <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
-            <Text style={styles.reviewHeading}>Your answers</Text>
-            {/* Page-flow rows (no nested ScrollView): every row expands to the
-                full prompt, the learner's answer, the correct answer and the
-                explanation. Rows wrap freely so nothing clips at 360dp or
-                130% font scale. */}
-            <View style={styles.reviewList}>
-              {questions.map((q, index) => {
-                const outcome = session?.outcomes[q.id];
-                if (!outcome) return null;
-                const payload = outcome.correct
-                  ? outcome.payload
-                  : (fixSession?.payloads?.[q.id] ?? outcome.payload);
-                const summary = learnerAnswerSummary(q, payload);
-                const expanded = expandedReviewId === q.id;
-                const correctText = outcome.correct ? null : correctAnswerText(q);
-                return (
-                  <Pressable
-                    key={q.id}
-                    onPress={() => setExpandedReviewId(expanded ? null : q.id)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Question ${index + 1}: ${q.prompt}`}
-                    accessibilityHint={expanded ? 'Double-tap to collapse' : 'Double-tap to expand for the correct answer'}
-                    accessibilityState={{ expanded }}
-                    style={({ pressed }) => [styles.reviewRow, pressed && styles.reviewRowPressed]}
-                  >
-                    <View style={styles.reviewIndexBadge}>
-                      <Text style={styles.reviewIndex}>{index + 1}</Text>
-                    </View>
-                    <View style={styles.reviewBody}>
-                      <Text style={styles.reviewPrompt} numberOfLines={expanded ? undefined : 3}>
-                        {q.prompt}
-                      </Text>
-                      {expanded ? (
-                        <View style={styles.reviewDetail}>
-                          {summary ? (
-                            <Text style={styles.reviewAnswer} numberOfLines={undefined}>
-                              Your answer: {summary}
-                            </Text>
-                          ) : null}
-                          {correctText ? (
-                            <Text style={styles.reviewCorrect} numberOfLines={undefined}>
-                              Correct answer: {correctText}
-                            </Text>
-                          ) : null}
-                          {q.explanation ? (
-                            <Text style={styles.reviewExplanation} numberOfLines={undefined}>
-                              {q.explanation}
-                            </Text>
-                          ) : null}
-                        </View>
-                      ) : summary ? (
-                        <Text style={styles.reviewAnswer} numberOfLines={2}>
-                          {summary}
-                        </Text>
-                      ) : null}
-                      <View style={styles.reviewChipRow}>
-                        <Chip
-                          label={outcome.correct ? 'First try' : 'Fixed'}
-                          icon={outcome.correct ? 'checkmark-circle' : 'build'}
-                          bg={outcome.correct ? C.mint : C.lavender}
-                        />
-                        <Ionicons
-                          name={expanded ? 'chevron-up' : 'chevron-down'}
-                          size={14}
-                          color={C.textMuted}
-                        />
-                      </View>
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </NeoCard>
-
-          {finished.newAchievements.length > 0 ? (
-            <NeoCard bg={C.yellow} style={styles.resultCard}>
-              <Text style={styles.newBadgeTitle}>New achievements</Text>
-              {finished.newAchievements.map((a) => (
-                <View key={a.id} style={styles.newBadgeRow}>
-                  <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
-                  <Text style={styles.newBadgeText}>
-                    {a.title} - {a.requirement}
-                  </Text>
-                </View>
-              ))}
-              <Text style={styles.newBadgeHint}>Mochi the cat is very impressed.</Text>
-            </NeoCard>
-          ) : null}
-
-          {finished.newCompanions.length > 0 ? (
-            <NeoCard bg={C.lavender} style={styles.resultCard}>
-              <Text style={styles.newBadgeTitle}>New companion unlocked</Text>
-              {finished.newCompanions.map((id) => (
-                <Text key={id} style={styles.newBadgeText}>
-                  {id.charAt(0).toUpperCase() + id.slice(1)} joined your journey!
-                </Text>
-              ))}
-              <Text style={styles.newBadgeHint}>Say hello on the Companions tab.</Text>
-            </NeoCard>
-          ) : null}
-
+          {/* One primary action */}
           <NeoButton
-            label="Back to course path"
-            icon="map"
+            label="Continue"
+            icon="arrow-forward"
             size="lg"
             fullWidth
             onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
           />
-          <NeoButton
-            label="Dashboard"
-            variant="secondary"
-            icon="home"
-            fullWidth
-            onPress={() => router.replace('/(tabs)/home')}
-          />
+
+          {/* Everything else lives behind one collapsed row */}
+          <Pressable
+            onPress={() => setDetailsOpen((open) => !open)}
+            accessibilityRole="button"
+            accessibilityLabel="See details: bonuses, progress and your answers"
+            accessibilityState={{ expanded: detailsOpen }}
+            style={({ pressed }) => [styles.detailsToggle, pressed && styles.detailsTogglePressed]}
+          >
+            <Text style={styles.detailsToggleText}>See details</Text>
+            <Ionicons name={detailsOpen ? 'chevron-up' : 'chevron-down'} size={16} color={C.textMuted} />
+          </Pressable>
+
+          {detailsOpen ? (
+            <View style={styles.detailsBody}>
+              <NeoCard style={styles.resultCard}>
+                <View style={styles.resultRow}>
+                  <Ionicons name="flash" size={16} color={C.gold} />
+                  <Text style={styles.resultRowText}>First-attempt XP: +{finished.questionXp}</Text>
+                </View>
+                <View style={styles.resultRow}>
+                  <Ionicons name="time" size={16} color={C.textMuted} />
+                  <Text style={styles.resultRowText}>Time: {formatActiveDuration(finished.durationSec)}</Text>
+                </View>
+                <View style={styles.resultRow}>
+                  <Ionicons name="ribbon" size={16} color={C.success} />
+                  <Text style={styles.resultRowText}>
+                    Lesson bonus: +{finished.lessonBonus} {finished.lessonBonus === 0 ? '(already earned)' : ''}
+                  </Text>
+                </View>
+                <View style={styles.resultRow}>
+                  <Ionicons name="cube" size={16} color={C.primary} />
+                  <Text style={styles.resultRowText}>
+                    Unit bonus: +{finished.moduleBonus} {finished.moduleBonus > 0 ? '(unit cleared!)' : ''}
+                  </Text>
+                </View>
+              </NeoCard>
+
+              {mod ? (
+                <NeoCard bg={C.secondaryBlue} style={styles.resultCard}>
+                  <Text style={styles.moduleProgressTitle}>{mod.title}</Text>
+                  <ProgressBar value={modDone} max={modLessons} style={{ marginTop: 8 }} />
+                  <Text style={styles.moduleProgressCount}>
+                    {modDone}/{modLessons} lessons completed
+                  </Text>
+                </NeoCard>
+              ) : null}
+
+              {/* Milestone celebration: whole unit cleared (unit bonus granted) */}
+              {finished.moduleBonus > 0 ? (
+                <NeoCard bg={C.mint} style={styles.resultCard}>
+                  <View style={styles.milestoneHeader}>
+                    <View style={styles.milestoneDiamond}>
+                      <Ionicons name="medal" size={15} color={C.navy} />
+                    </View>
+                    <Text style={styles.milestoneTitle}>Unit cleared!</Text>
+                  </View>
+                  <Text style={styles.milestoneBonus}>Unit bonus: +{finished.moduleBonus} XP</Text>
+                  <Text style={styles.milestoneMessage}>{unitMessage}</Text>
+                </NeoCard>
+              ) : null}
+
+              {/* Milestone celebration: the WHOLE course is finished */}
+              {finished.courseCompleted ? (
+                <NeoCard bg={C.yellow} style={styles.resultCard}>
+                  <View style={styles.milestoneHeader}>
+                    <View style={styles.milestoneDiamond}>
+                      <Ionicons name="trophy" size={15} color={C.navy} />
+                    </View>
+                    <Text style={styles.milestoneTitle}>Course complete!</Text>
+                  </View>
+                  <Text style={styles.milestoneMessage}>{courseMessage}</Text>
+                </NeoCard>
+              ) : null}
+
+              <NeoCard style={[styles.resultCard, styles.reviewPanel]}>
+                <Text style={styles.reviewHeading}>Your answers</Text>
+                {/* Page-flow rows (no nested ScrollView): every row expands to the
+                    full prompt, the learner's answer, the correct answer and the
+                    explanation. Rows wrap freely so nothing clips at 360dp or
+                    130% font scale. */}
+                <View style={styles.reviewList}>
+                  {questions.map((q, index) => {
+                    const outcome = session?.outcomes[q.id];
+                    if (!outcome) return null;
+                    const payload = outcome.correct
+                      ? outcome.payload
+                      : (fixSession?.payloads?.[q.id] ?? outcome.payload);
+                    const summary = learnerAnswerSummary(q, payload);
+                    const expanded = expandedReviewId === q.id;
+                    const correctText = outcome.correct ? null : correctAnswerText(q);
+                    return (
+                      <Pressable
+                        key={q.id}
+                        onPress={() => setExpandedReviewId(expanded ? null : q.id)}
+                        accessibilityRole="button"
+                        accessibilityLabel={`Question ${index + 1}: ${q.prompt}`}
+                        accessibilityHint={expanded ? 'Double-tap to collapse' : 'Double-tap to expand for the correct answer'}
+                        accessibilityState={{ expanded }}
+                        style={({ pressed }) => [styles.reviewRow, pressed && styles.reviewRowPressed]}
+                      >
+                        <View style={styles.reviewIndexBadge}>
+                          <Text style={styles.reviewIndex}>{index + 1}</Text>
+                        </View>
+                        <View style={styles.reviewBody}>
+                          <Text style={styles.reviewPrompt} numberOfLines={expanded ? undefined : 3}>
+                            {q.prompt}
+                          </Text>
+                          {expanded ? (
+                            <View style={styles.reviewDetail}>
+                              {summary ? (
+                                <Text style={styles.reviewAnswer} numberOfLines={undefined}>
+                                  Your answer: {summary}
+                                </Text>
+                              ) : null}
+                              {correctText ? (
+                                <Text style={styles.reviewCorrect} numberOfLines={undefined}>
+                                  Correct answer: {correctText}
+                                </Text>
+                              ) : null}
+                              {q.explanation ? (
+                                <Text style={styles.reviewExplanation} numberOfLines={undefined}>
+                                  {q.explanation}
+                                </Text>
+                              ) : null}
+                            </View>
+                          ) : summary ? (
+                            <Text style={styles.reviewAnswer} numberOfLines={2}>
+                              {summary}
+                            </Text>
+                          ) : null}
+                          <View style={styles.reviewChipRow}>
+                            <Chip
+                              label={outcome.correct ? 'First try' : 'Fixed'}
+                              icon={outcome.correct ? 'checkmark-circle' : 'build'}
+                              bg={outcome.correct ? C.mint : C.lavender}
+                            />
+                            <Ionicons
+                              name={expanded ? 'chevron-up' : 'chevron-down'}
+                              size={14}
+                              color={C.textMuted}
+                            />
+                          </View>
+                        </View>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </NeoCard>
+
+              {finished.newAchievements.length > 0 ? (
+                <NeoCard bg={C.yellow} style={styles.resultCard}>
+                  <Text style={styles.newBadgeTitle}>New achievements</Text>
+                  {finished.newAchievements.map((a) => (
+                    <View key={a.id} style={styles.newBadgeRow}>
+                      <Ionicons name={a.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
+                      <Text style={styles.newBadgeText}>
+                        {a.title} - {a.requirement}
+                      </Text>
+                    </View>
+                  ))}
+                  <Text style={styles.newBadgeHint}>Mochi the cat is very impressed.</Text>
+                </NeoCard>
+              ) : null}
+
+              {finished.newCompanions.length > 0 ? (
+                <NeoCard bg={C.lavender} style={styles.resultCard}>
+                  <Text style={styles.newBadgeTitle}>New companion unlocked</Text>
+                  {finished.newCompanions.map((id) => (
+                    <Text key={id} style={styles.newBadgeText}>
+                      {id.charAt(0).toUpperCase() + id.slice(1)} joined your journey!
+                    </Text>
+                  ))}
+                  <Text style={styles.newBadgeHint}>Say hello on the Companions tab.</Text>
+                </NeoCard>
+              ) : null}
+            </View>
+          ) : null}
         </ScrollView>
         <StatusBarScrim />
       </View>
@@ -1481,45 +1616,128 @@ export default function LessonScreen() {
   }
 
   // ------------------------------------------------------------------ learn phase
-  if (phase !== 'learn' || !session || !currentQuestion) {
+  if (phase !== 'learn' || !session || !currentStep) {
     return <LoadingView />;
   }
 
-  const answerOrder = choiceOrderFor(session, currentQuestion) ?? undefined;
+  const combo = session.combo ?? 0;
+  const comboChip = comboChipLabel(combo);
+  const isCardStep = currentStep.kind === 'card';
+  const lastStep = planPos >= plan.length - 1;
+
+  // Exercise steps: shuffle orders for the current question.
+  const answerOrder =
+    isCardStep || !currentQuestion
+      ? undefined
+      : choiceOrderFor(session, currentQuestion) ?? undefined;
   const arrangeOrder =
-    currentQuestion.type === 'arrange_code'
+    !isCardStep && currentQuestion && currentQuestion.type === 'arrange_code'
       ? arrangeOrderFor(session, currentQuestion) ?? undefined
-      : currentQuestion.type === 'order_steps'
+      : !isCardStep && currentQuestion && currentQuestion.type === 'order_steps'
         ? stepOrderFor(session, currentQuestion) ?? undefined
         : undefined;
 
-  return (
-    <View style={styles.root}>
-      {/* Quiz header */}
-      <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
-        <Pressable
-          onPress={() => setLeaveDialog(true)}
-          accessibilityRole="button"
-          accessibilityLabel="Leave lesson"
-          hitSlop={12}
+  // Session-shaped top bar: close X + segmented cards/exercises progress +
+  // combo flame when active (the XP chip takes the slot otherwise).
+  const sessionTopBar = (
+    <View style={[styles.quizHeader, { paddingTop: insets.top + SPACING.md }]}>
+      <Pressable
+        onPress={() => setLeaveDialog(true)}
+        accessibilityRole="button"
+        accessibilityLabel="Leave lesson"
+        hitSlop={12}
+      >
+        <Ionicons name="close" size={26} color={C.navy} />
+      </Pressable>
+      <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
+        <Text style={styles.quizTitle} numberOfLines={1}>
+          {lesson.title}
+        </Text>
+        <SegmentedProgressBar segments={segments} height={9} color={C.success} />
+      </View>
+      {comboChip ? (
+        <View
+          style={[styles.comboChip, { backgroundColor: C.coral, borderColor: C.outline }]}
+          accessibilityRole="text"
+          accessibilityLabel={`${combo} correct answers in a row`}
         >
-          <Ionicons name="chevron-back" size={26} color={C.navy} />
-        </Pressable>
-        <View style={{ flex: 1, paddingHorizontal: SPACING.md }}>
-          <Text style={styles.quizTitle} numberOfLines={1}>
-            {lesson.title}
-          </Text>
-          <ProgressBar
-            value={session.index + (result ? 1 : 0)}
-            max={questions.length}
-            height={10}
-            color={C.success}
+          <Ionicons name="flame" size={14} color={C.navy} />
+          <Text style={styles.comboChipText}>{combo}</Text>
+        </View>
+      ) : (
+        /* XP is banked at completion now, so the header shows the lesson's
+            static potential instead of a ticking mid-lesson counter. */
+        <Chip label={`up to ${totalXpOfLesson} XP`} icon="flash" bg={C.yellow} />
+      )}
+    </View>
+  );
+
+  // ------------------------------------------------ card step (teach one)
+  if (isCardStep) {
+    const card = introCards?.[currentStep.cardIndex];
+    return (
+      <View style={styles.root}>
+        {sessionTopBar}
+        <ScrollView
+          contentContainerStyle={styles.cardsContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {card ? (
+            <View style={[styles.learnCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
+              {card.icon ? (
+                <View style={[styles.cardIconWrap, { borderColor: C.outline, backgroundColor: C.secondaryBlue }]}>
+                  <Ionicons name={card.icon as keyof typeof Ionicons.glyphMap} size={30} color={C.primary} />
+                </View>
+              ) : null}
+              <Text style={styles.cardText}>{card.text}</Text>
+              {card.example ? (
+                <View style={[styles.exampleChip, { backgroundColor: C.mint, borderColor: C.outline }]}>
+                  <Ionicons name="bulb" size={13} color={C.navy} />
+                  <Text style={styles.exampleText}>{card.example}</Text>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
+
+          {/* Equipped companion, idle, decorative corner */}
+          <CompanionMascot size={88} state="idle" animate={false} style={styles.cardMascot} />
+        </ScrollView>
+
+        <View style={[styles.cardsFooter, { paddingBottom: insets.bottom + SPACING.md }]}>
+          <NeoButton
+            label="Continue"
+            icon="arrow-forward"
+            size="lg"
+            fullWidth
+            disabled={continueBusy}
+            onPress={handleCardContinue}
           />
         </View>
-        {/* XP is banked at completion now, so the header shows the lesson's
-            static potential instead of a ticking mid-lesson counter. */}
-        <Chip label={`up to ${totalXpOfLesson} XP`} icon="flash" bg={C.yellow} />
+        <ConfirmDialog
+          visible={leaveDialog}
+          title="Leave this lesson?"
+          message="Your answers in this lesson won't count yet. Nothing is committed until you finish - your session is saved and you can resume anytime."
+          confirmLabel="Leave lesson"
+          cancelLabel="Keep learning"
+          onConfirm={() => {
+            setLeaveDialog(false);
+            router.back();
+          }}
+          onCancel={() => setLeaveDialog(false)}
+        />
+        <StatusBarScrim />
       </View>
+    );
+  }
+
+  // ------------------------------------------------ exercise step (test one)
+  if (!currentQuestion) {
+    return <LoadingView />;
+  }
+
+  return (
+    <View style={styles.root}>
+      {sessionTopBar}
 
       <ScrollView
         ref={scrollRef}
@@ -1529,7 +1747,7 @@ export default function LessonScreen() {
       >
         <View style={styles.questionMetaRow}>
           <Text style={styles.questionCount}>
-            Question {session.index + 1} of {questions.length}
+            Question {currentStep.questionIndex + 1} of {questions.length}
           </Text>
           <View style={{ flexDirection: 'row', gap: SPACING.sm }}>
             {isMastered(currentQuestion.id) ? (
@@ -1540,14 +1758,17 @@ export default function LessonScreen() {
           </View>
         </View>
 
-        <ExerciseRenderer
-          key={currentQuestion.id}
-          question={currentQuestion}
-          result={result}
-          answerOrder={answerOrder}
-          arrangeOrder={arrangeOrder}
-          onSubmit={handleSubmit}
-        />
+        {/* Shake on wrong (reduced-motion aware): verdict + fix stay in the footer. */}
+        <Animated.View style={shakeStyle}>
+          <ExerciseRenderer
+            key={currentQuestion.id}
+            question={currentQuestion}
+            result={result}
+            answerOrder={answerOrder}
+            arrangeOrder={arrangeOrder}
+            onSubmit={handleSubmit}
+          />
+        </Animated.View>
       </ScrollView>
 
       {/* Feedback footer (normal flex child - never covers the exercise) */}
@@ -1564,9 +1785,11 @@ export default function LessonScreen() {
           correctAnswerText={result.correct ? null : result.correctAnswerText}
           monospaceAnswer={answerIsMonospace(currentQuestion)}
           explanation={currentQuestion.explanation}
-          primaryLabel={session.index + 1 < questions.length ? 'Continue' : 'Finish lesson'}
+          primaryLabel={lastStep ? 'Finish lesson' : 'Continue'}
           onPrimary={handleContinue}
           disabled={continueBusy}
+          celebrate={!celebrateOff && isComboMilestone(combo)}
+          burstKey={burst}
           style={{ paddingBottom: insets.bottom + SPACING.md }}
         />
       ) : null}
@@ -1585,6 +1808,7 @@ export default function LessonScreen() {
         }}
         onCancel={() => setLeaveDialog(false)}
       />
+      <StatusBarScrim />
     </View>
   );
 }
@@ -1686,26 +1910,13 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     color: C.textMuted,
     textAlign: 'center',
   },
-  // --- learn cards (Duolingo-style intro) ---
+  // --- learn cards (Duolingo-style intro + interleaved card steps) ---
   cardsTopBar: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.md,
     paddingHorizontal: SPACING.lg,
     paddingBottom: SPACING.md,
-  },
-  cardSegments: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 5,
-  },
-  cardSegment: {
-    flex: 1,
-    height: 10,
-    borderRadius: RADIUS.pill,
-  },
-  cardsTopBarSpacer: {
-    width: 26,
   },
   cardsContent: {
     paddingHorizontal: SPACING.lg,
@@ -1716,24 +1927,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   },
   compactHeader: {
     gap: 8,
-  },
-  objectivePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    borderWidth: 2,
-    borderRadius: RADIUS.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    alignSelf: 'flex-start',
-    maxWidth: '100%',
-  },
-  objectivePillText: {
-    fontFamily: FONT.semibold,
-    fontSize: 12.5,
-    lineHeight: 17,
-    color: C.navy,
-    flexShrink: 1,
   },
   compactMeta: {
     fontFamily: FONT.bold,
@@ -1787,24 +1980,19 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.xs,
     backgroundColor: C.background,
   },
-  cardsFooterRow: {
+  comboChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: SPACING.md,
+    gap: 4,
+    borderWidth: 2,
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    minHeight: 32,
   },
-  skipLink: {
-    alignSelf: 'center',
-    padding: SPACING.sm,
-    minHeight: 44,
-    justifyContent: 'center',
-  },
-  skipPressed: {
-    opacity: 0.7,
-  },
-  skipLinkText: {
-    fontFamily: FONT.bold,
-    fontSize: 13.5,
-    textDecorationLine: 'underline',
+  comboChipText: {
+    fontFamily: FONT.extrabold,
+    fontSize: 13,
+    color: C.navy,
   },
   quizHeader: {
     flexDirection: 'row',
@@ -1859,6 +2047,50 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   resultCard: {
     alignSelf: 'stretch',
     gap: SPACING.sm,
+  },
+  goalCard: {
+    alignSelf: 'stretch',
+    gap: 6,
+  },
+  goalRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  goalTrack: {
+    flex: 1,
+    minWidth: 0,
+  },
+  goalCount: {
+    fontFamily: FONT.bold,
+    fontSize: 12.5,
+    color: C.navy,
+  },
+  goalReachedText: {
+    fontFamily: FONT.extrabold,
+    fontSize: 13,
+    color: C.navy,
+    textAlign: 'center',
+  },
+  detailsToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    minHeight: 44,
+    paddingVertical: SPACING.sm,
+  },
+  detailsTogglePressed: {
+    opacity: 0.7,
+  },
+  detailsToggleText: {
+    fontFamily: FONT.bold,
+    fontSize: 14,
+    color: C.textMuted,
+    textDecorationLine: 'underline',
+  },
+  detailsBody: {
+    gap: SPACING.lg,
   },
   resultRow: {
     flexDirection: 'row',
