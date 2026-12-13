@@ -20,6 +20,9 @@ export { MatchPairsExercise } from './MatchPairsExercise';
 export { SortBucketsExercise } from './SortBucketsExercise';
 export { TrueFalseExercise } from './TrueFalseExercise';
 export { WordBankExercise } from './WordBankExercise';
+export { ChatReplyExercise } from './ChatReplyExercise';
+export { SwipeCardsExercise } from './SwipeCardsExercise';
+export { SpotTheIssueExercise } from './SpotTheIssueExercise';
 export { ExerciseRenderer } from './ExerciseRenderer';
 
 export { STEP_LABEL, examCtaLabel, makeExerciseStyles, useExerciseStyles } from './shared';

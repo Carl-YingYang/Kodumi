@@ -61,6 +61,8 @@ const SUPPORTED_TYPES = new Set([
   'match_pairs', 'sort_buckets',
   // Duolingo-style lesson format: tap-only light types.
   'true_false', 'word_bank',
+  // Teach-one-test-one phase: conversation / classification / spotting types.
+  'chat_reply', 'swipe_cards', 'spot_the_issue',
 ]);
 
 // Interactive exercise types (anything beyond plain answer-picking). The
@@ -69,6 +71,7 @@ const INTERACTIVE_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
   'arrange_code', 'complete_code', 'debug_code', 'write_code', 'mini_challenge',
   'match_pairs', 'sort_buckets', 'true_false', 'word_bank',
+  'chat_reply', 'swipe_cards', 'spot_the_issue',
 ]);
 
 // Answer-picking (choice) types for the "no more than 2 in a row" rule.
@@ -212,6 +215,14 @@ function checkExamBlueprint(scope, exam, bank, bankLabel, isPreExisting = false)
     }
     if (!LABELLED_TOPICS.has(item.topicId)) {
       fail(scope, `blueprint topic ${item.topicId} missing in TOPIC_LABELS (${bankLabel})`, isPreExisting);
+    }
+    // Belt-and-braces: blueprint type preferences may never name an
+    // interactive lesson type (those can never enter a randomized exam).
+    if (Array.isArray(item.types)) {
+      const illegal = item.types.filter((t) => INTERACTIVE_TYPES.has(t));
+      if (illegal.length > 0) {
+        fail(scope, `blueprint prefers exam-illegal type(s) ${illegal.join(', ')} (${bankLabel})`, isPreExisting);
+      }
     }
     const available = examLegal.filter((q) => q.topicId === item.topicId).length;
     if (item.count > available) {

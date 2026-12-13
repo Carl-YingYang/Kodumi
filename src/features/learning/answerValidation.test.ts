@@ -11,13 +11,16 @@
  */
 import type {
   AllocateBudgetQuestion,
+  ChatReplyQuestion,
   MatchPairsQuestion,
   OrderStepsQuestion,
   ScenarioChoiceQuestion,
   SortBucketsQuestion,
+  SpotTheIssueQuestion,
   TrueFalseQuestion,
   VisualCompareQuestion,
   WordBankQuestion,
+  SwipeCardsQuestion,
 } from '@/types';
 import {
   allocationIsCorrect,
@@ -406,7 +409,220 @@ export function runAnswerValidationTests(): string[] {
   );
   eq(correctAnswerText(fixtureWordBank()), 'Save first before you spend on wants.', 'word_bank correctAnswerText helper');
 
+  // --- chat_reply ------------------------------------------------------------
+  const chat = fixtureChatReply();
+  eq(checkAnswer(chat, { answerId: 'cr-good' }).correct, true, 'chat_reply single-turn correct');
+  eq(checkAnswer(chat, { answerId: 'cr-rude' }).correct, false, 'chat_reply single-turn wrong');
+  eq(checkAnswer(chat, {}).correct, false, 'chat_reply missing answer fails');
+  eq(checkAnswer(chat, { answerId: 'cr-good' }).correctAnswerText, 'Apologize and offer a replacement.', 'chat_reply feedback text');
+  const chatTwo = fixtureChatReplyWithFollowUp();
+  eq(
+    checkAnswer(chatTwo, { answerId: 'cr-good', followUpAnswerId: 'ct2-good' }).correct,
+    true,
+    'chat_reply both turns correct',
+  );
+  eq(
+    checkAnswer(chatTwo, { answerId: 'cr-good', followUpAnswerId: 'ct2-bad' }).correct,
+    false,
+    'chat_reply wrong follow-up fails the question',
+  );
+  eq(
+    checkAnswer(chatTwo, { answerId: 'cr-good' }).correct,
+    false,
+    'chat_reply missing follow-up answer fails (unfinished conversation)',
+  );
+  eq(
+    checkAnswer(chatTwo, { answerId: 'cr-bad', followUpAnswerId: 'ct2-good' }).correct,
+    false,
+    'chat_reply wrong first turn fails',
+  );
+  eq(correctAnswerText(chatTwo), '1. Apologize and offer a replacement.\n2. Send the new one today with a free shipping code.', 'chat_reply model conversation text');
+
+  // --- swipe_cards -------------------------------------------------------------
+  const cards = fixtureSwipeCards();
+  eq(
+    checkAnswer(cards, {
+      cardVerdicts: [
+        { cardId: 'sc-1', verdict: true },
+        { cardId: 'sc-2', verdict: false },
+      ],
+    }).correct,
+    true,
+    'swipe_cards all verdicts correct',
+  );
+  eq(
+    checkAnswer(cards, {
+      cardVerdicts: [
+        { cardId: 'sc-1', verdict: false },
+        { cardId: 'sc-2', verdict: false },
+      ],
+    }).correct,
+    false,
+    'swipe_cards one wrong verdict fails',
+  );
+  eq(
+    checkAnswer(cards, { cardVerdicts: [{ cardId: 'sc-1', verdict: true }] }).correct,
+    false,
+    'swipe_cards missing verdict fails (unclassified card never passes)',
+  );
+  eq(
+    checkAnswer(cards, {
+      cardVerdicts: [
+        { cardId: 'sc-1', verdict: true },
+        { cardId: 'sc-1', verdict: false },
+        { cardId: 'sc-2', verdict: false },
+      ],
+    }).correct,
+    false,
+    'swipe_cards duplicate card id fails',
+  );
+  eq(
+    checkAnswer(cards, {
+      cardVerdicts: [
+        { cardId: 'sc-1', verdict: true },
+        { cardId: 'sc-ghost', verdict: false },
+      ],
+    }).correct,
+    false,
+    'swipe_cards unknown card id fails',
+  );
+  eq(checkAnswer(cards, {}).correct, false, 'swipe_cards empty verdicts fail');
+  eq(
+    checkAnswer(cards, {
+      cardVerdicts: [
+        { cardId: 'sc-1', verdict: true },
+        { cardId: 'sc-2', verdict: false },
+      ],
+    }).correctAnswerText,
+    'True: A budget tells your money where to go.\nFalse: Saving is only for adults with jobs.',
+    'swipe_cards feedback lists the correct side per card',
+  );
+
+  // --- spot_the_issue -----------------------------------------------------------
+  const spot = fixtureSpotTheIssue();
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-2'] }).correct,
+    true,
+    'spot_the_issue exact issue set passes',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-2', 'sp-3'] }).correct,
+    false,
+    'spot_the_issue false accusation fails',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-1', 'sp-2'] }).correct,
+    false,
+    'spot_the_issue tapping a non-issue chunk fails (set must be exact)',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: [] }).correct,
+    false,
+    'spot_the_issue empty selection fails',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-2', 'sp-2'] }).correct,
+    false,
+    'spot_the_issue duplicate selection fails',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-ghost'] }).correct,
+    false,
+    'spot_the_issue unknown chunk id fails',
+  );
+  eq(
+    checkAnswer(spot, { chunkIds: ['sp-2'] }).correctAnswerText,
+    '"50% off EVERYTHING today only!!"',
+    'spot_the_issue feedback quotes the problem chunks',
+  );
+  eq(
+    correctAnswerText(spot),
+    '"50% off EVERYTHING today only!!"',
+    'spot_the_issue correctAnswerText helper',
+  );
+
   return failures;
+}
+
+function fixtureChatReply(): ChatReplyQuestion {
+  return {
+    id: 'chat-1',
+    courseId: 'c',
+    moduleId: 'm',
+    lessonId: 'l',
+    topicId: 't-customer-service',
+    learningObjective: 'handle complaints',
+    type: 'chat_reply',
+    difficulty: 1,
+    prompt: 'A customer got the wrong order. Reply.',
+    explanation: 'Fix it fast and keep the customer calm.',
+    xp: 10,
+    messages: [{ from: 'Ana', text: 'I ordered chicken but got fish.' }],
+    options: [
+      { id: 'cr-rude', text: 'You probably clicked wrong.' },
+      { id: 'cr-good', text: 'Apologize and offer a replacement.' },
+      { id: 'cr-slow', text: 'Wait for my manager tomorrow.' },
+    ],
+    correctAnswerId: 'cr-good',
+  };
+}
+
+function fixtureChatReplyWithFollowUp(): ChatReplyQuestion {
+  return {
+    ...fixtureChatReply(),
+    id: 'chat-2',
+    followUp: {
+      options: [
+        { id: 'ct2-bad', text: 'Delivery takes 5 days.' },
+        { id: 'ct2-good', text: 'Send the new one today with a free shipping code.' },
+        { id: 'ct2-slow', text: 'Check back next week.' },
+      ],
+      correctAnswerId: 'ct2-good',
+    },
+  };
+}
+
+function fixtureSwipeCards(): SwipeCardsQuestion {
+  return {
+    id: 'cards-1',
+    courseId: 'c',
+    moduleId: 'm',
+    lessonId: 'l',
+    topicId: 't-budgeting',
+    learningObjective: 'spot real budget advice',
+    type: 'swipe_cards',
+    difficulty: 1,
+    prompt: 'True or false?',
+    explanation: 'A budget is just a plan for your money.',
+    xp: 10,
+    leftLabel: 'False',
+    rightLabel: 'True',
+    cards: [
+      { id: 'sc-1', text: 'A budget tells your money where to go.', correct: true },
+      { id: 'sc-2', text: 'Saving is only for adults with jobs.', correct: false },
+    ],
+  };
+}
+
+function fixtureSpotTheIssue(): SpotTheIssueQuestion {
+  return {
+    id: 'spot-1',
+    courseId: 'c',
+    moduleId: 'm',
+    lessonId: 'l',
+    topicId: 't-marketing',
+    learningObjective: 'spot scam ad wording',
+    type: 'spot_the_issue',
+    difficulty: 1,
+    prompt: 'Tap the scam warning signs.',
+    explanation: 'Fake urgency and blanket discounts are classic scam signs.',
+    xp: 10,
+    chunks: [
+      { id: 'sp-1', text: 'Shop sale', isIssue: false },
+      { id: 'sp-2', text: '50% off EVERYTHING today only!!', isIssue: true },
+      { id: 'sp-3', text: 'Visit our page', isIssue: false },
+    ],
+  };
 }
 
 // Standalone runner (bun / node type stripping), same pattern as the care

@@ -17,8 +17,11 @@ import { FONT } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 import { AllocateBudgetExercise } from './AllocateBudgetExercise';
+import { ChatReplyExercise } from './ChatReplyExercise';
 import { MatchPairsExercise } from './MatchPairsExercise';
 import { SortBucketsExercise } from './SortBucketsExercise';
+import { SpotTheIssueExercise } from './SpotTheIssueExercise';
+import { SwipeCardsExercise } from './SwipeCardsExercise';
 import { TrueFalseExercise } from './TrueFalseExercise';
 import { WordBankExercise } from './WordBankExercise';
 import { ArrangeCodeExercise } from './ArrangeCodeExercise';
@@ -239,6 +242,36 @@ export function ExerciseRenderer(props: {
     case 'word_bank':
       return (
         <WordBankExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'chat_reply':
+      return (
+        <ChatReplyExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'swipe_cards':
+      return (
+        <SwipeCardsExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+        />
+      );
+    case 'spot_the_issue':
+      return (
+        <SpotTheIssueExercise
           question={question}
           onSubmit={onSubmit}
           result={result}

@@ -1,6 +1,7 @@
 import {
   AllocateBudgetQuestion,
   AnswerCheckResult,
+  ChatReplyQuestion,
   MatchPairsQuestion,
   SortBucketsQuestion,
   CompleteCodeQuestion,
@@ -8,7 +9,9 @@ import {
   MiniChallengeQuestion,
   OrderStepsQuestion,
   Question,
+  SpotTheIssueQuestion,
   SubmissionPayload,
+  SwipeCardsQuestion,
   TrueFalseQuestion,
   WordBankQuestion,
   WriteCodeQuestion,
@@ -125,6 +128,52 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
         q.correctWordIds.every((id, position) => chosen[position] === id) &&
         new Set(chosen).size === chosen.length;
       return { correct, correctAnswerText: correctWordsText(q) };
+    }
+    // Chat reply: EVERY turn of the conversation must carry the correct
+    // reply. Turn 1 re-picks are guided inside the exercise, so the
+    // submission's answerId is the working reply; the graded requirements
+    // are: turn 1 correct AND (when a follow-up exists) turn 2 correct and
+    // present. A missing follow-up answer fails - the conversation is not
+    // finished, and an unfinished chat can never grade correct.
+    case 'chat_reply': {
+      const q = question as ChatReplyQuestion;
+      const turnOneOk = payload.answerId === q.correctAnswerId;
+      const turnTwoOk = q.followUp
+        ? Boolean(payload.followUpAnswerId) &&
+          payload.followUpAnswerId === q.followUp.correctAnswerId
+        : true;
+      return { correct: turnOneOk && turnTwoOk, correctAnswerText: chatReplyCorrectText(q) };
+    }
+    // Swipe cards: exactly one verdict per statement card, each matching its
+    // authored side. Duplicate or unknown card ids fail; missing verdicts
+    // fail (an unclassified card is never silently read as correct).
+    case 'swipe_cards': {
+      const q = question as SwipeCardsQuestion;
+      const verdicts = payload.cardVerdicts ?? [];
+      const byCard = new Map<string, boolean>();
+      let duplicates = false;
+      for (const entry of verdicts) {
+        if (byCard.has(entry.cardId)) duplicates = true;
+        byCard.set(entry.cardId, entry.verdict);
+      }
+      const correct =
+        !duplicates &&
+        verdicts.length === q.cards.length &&
+        q.cards.every((card) => byCard.get(card.id) === card.correct);
+      return { correct, correctAnswerText: swipeCardsCorrectText(q) };
+    }
+    // Spot the issue: the tapped chunk set must EXACTLY equal the issue set
+    // (every problem found, no false accusations). Order is irrelevant.
+    case 'spot_the_issue': {
+      const q = question as SpotTheIssueQuestion;
+      const chosen = payload.chunkIds ?? [];
+      const issueIds = q.chunks.filter((c) => c.isIssue).map((c) => c.id);
+      const chosenSet = new Set(chosen);
+      const correct =
+        chosenSet.size === chosen.length &&
+        chosenSet.size === issueIds.length &&
+        issueIds.every((id) => chosenSet.has(id));
+      return { correct, correctAnswerText: spotTheIssueCorrectText(q) };
     }
     case 'write_code':
     case 'mini_challenge': {
@@ -247,6 +296,12 @@ export function correctAnswerText(question: Question): string {
       return (question as TrueFalseQuestion).correctAnswer ? 'True' : 'False';
     case 'word_bank':
       return correctWordsText(question as WordBankQuestion);
+    case 'chat_reply':
+      return chatReplyCorrectText(question as ChatReplyQuestion);
+    case 'swipe_cards':
+      return swipeCardsCorrectText(question as SwipeCardsQuestion);
+    case 'spot_the_issue':
+      return spotTheIssueCorrectText(question as SpotTheIssueQuestion);
     default:
       return '';
   }
@@ -304,4 +359,27 @@ function correctWordsText(question: WordBankQuestion): string {
   const byId = new Map(question.bank.map((b) => [b.id, b.text]));
   const words = question.correctWordIds.map((id) => byId.get(id) ?? id);
   return question.sentence.replace('___', words.join(' '));
+}
+
+/** The model conversation (both turns) for the chat_reply feedback sheet. */
+export function chatReplyCorrectText(question: ChatReplyQuestion): string {
+  const turnOne = question.options.find((a) => a.id === question.correctAnswerId)?.text ?? '';
+  const turnTwo = question.followUp
+    ? question.followUp.options.find((a) => a.id === question.followUp!.correctAnswerId)?.text ?? ''
+    : null;
+  return turnTwo ? `1. ${turnOne}\n2. ${turnTwo}` : turnOne;
+}
+
+/** The correct side per card for the swipe_cards feedback sheet. */
+export function swipeCardsCorrectText(question: SwipeCardsQuestion): string {
+  return question.cards
+    .map((card) => `${card.correct ? question.rightLabel : question.leftLabel}: ${card.text}`)
+    .join('\n');
+}
+
+/** The problem chunks (quoted) for the spot_the_issue feedback sheet. */
+export function spotTheIssueCorrectText(question: SpotTheIssueQuestion): string {
+  const issues = question.chunks.filter((c) => c.isIssue);
+  if (issues.length === 0) return 'No problems in this message';
+  return issues.map((c) => `"${c.text}"`).join(' + ');
 }

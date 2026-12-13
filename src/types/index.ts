@@ -35,7 +35,10 @@ export type ExerciseType =
   | 'match_pairs'
   | 'sort_buckets'
   | 'true_false'
-  | 'word_bank';
+  | 'word_bank'
+  | 'chat_reply'
+  | 'swipe_cards'
+  | 'spot_the_issue';
 
 /** Choice-based types are all rendered by MultipleChoiceExercise. */
 export const CHOICE_TYPES: ExerciseType[] = [
@@ -61,6 +64,11 @@ export const INTERACTIVE_LESSON_TYPES: ExerciseType[] = [
   'sort_buckets',
   'true_false',
   'word_bank',
+  // Tap-first conversation / classification / spot-the-problem types
+  // (teach-one-test-one phase): lessons only, exam pools never contain them.
+  'chat_reply',
+  'swipe_cards',
+  'spot_the_issue',
 ];
 
 /** True when the exercise type must never appear inside a randomized exam. */
@@ -93,6 +101,9 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
   sort_buckets: 'Sort into buckets',
   true_false: 'True or false',
   word_bank: 'Complete the sentence',
+  chat_reply: 'Choose your reply',
+  swipe_cards: 'Sort the cards',
+  spot_the_issue: 'Spot the problem',
 };
 
 export interface Answer {
@@ -417,7 +428,10 @@ export type Question =
   | MatchPairsQuestion
   | SortBucketsQuestion
   | TrueFalseQuestion
-  | WordBankQuestion;
+  | WordBankQuestion
+  | ChatReplyQuestion
+  | SwipeCardsQuestion
+  | SpotTheIssueQuestion;
 
 /**
  * True/False exercise: a statement card with two big tap targets. The
@@ -446,6 +460,83 @@ export interface WordBankQuestion extends BaseQuestion {
   correctWordIds: string[];
 }
 
+// ---------------------------------------------------------------------------
+// Tap-first conversation / classification / spotting types (additive).
+// Lessons only: INTERACTIVE_LESSON_TYPES keeps them out of every exam pool.
+// ---------------------------------------------------------------------------
+
+/** One incoming chat bubble (the customer / client / teammate side). */
+export interface ChatMessage {
+  /** Sender display name shown above the bubble. */
+  from: string;
+  text: string;
+}
+
+/** One graded reply turn: exactly three short options, one correct. */
+export interface ChatTurn {
+  options: Answer[];
+  correctAnswerId: string;
+}
+
+/**
+ * Chat-reply exercise: a mini conversation with 1-3 incoming bubbles. The
+ * learner taps the best reply (turn 1 guides until a workable reply is
+ * chosen - wrong picks get a gentle inline nudge and can be re-picked);
+ * with an optional second turn, the follow-up pick IS the graded moment.
+ * The final submission carries both ids; grading requires every turn to be
+ * correct. Fits customer service, freelancing, speaking, writing, PM.
+ */
+export interface ChatReplyQuestion extends BaseQuestion {
+  type: 'chat_reply';
+  /** 1-3 incoming bubbles that set up the situation. */
+  messages: ChatMessage[];
+  /** Turn-1 options (3 short replies). */
+  options: Answer[];
+  correctAnswerId: string;
+  /** Optional second turn, shown after a correct first reply. */
+  followUp?: ChatTurn;
+  /** Optional one-line consequence per turn-1 option (shown as a nudge). */
+  consequences?: Record<string, string>;
+}
+
+/**
+ * Swipe-cards exercise: 5-6 short statements classified one by one between
+ * two always-visible buttons (left/right - True/False, Good/Bad,
+ * Needs/Wants...). Every statement's verdict is recorded; the graded
+ * submission lists one verdict per card. Buttons are the primary input; the
+ * card animates off in the chosen direction as feedback.
+ */
+export interface SwipeCardsQuestion extends BaseQuestion {
+  type: 'swipe_cards';
+  /** 5-6 short statements with their correct side. */
+  cards: { id: string; text: string; correct: boolean }[];
+  /** Label of the LEFT button, e.g. "False" / "Bad" / "Want". */
+  leftLabel: string;
+  /** Label of the RIGHT button, e.g. "True" / "Good" / "Need". */
+  rightLabel: string;
+}
+
+/** One tappable fragment of a spot-the-issue message. */
+export interface SpotChunk {
+  id: string;
+  text: string;
+  /** True = this chunk is a problem the learner must spot. */
+  isIssue: boolean;
+}
+
+/**
+ * Spot-the-issue exercise: a short message, ad, caption or plan (max 40
+ * words) split into tappable chunks flowing as a paragraph. The learner
+ * taps every problem part; grading compares the tapped id set with the
+ * issue id set (exact match, both directions). Fits scams, ads, writing,
+ * designs, budgets.
+ */
+export interface SpotTheIssueQuestion extends BaseQuestion {
+  type: 'spot_the_issue';
+  /** 3-6 chunks that together read as one short message. */
+  chunks: SpotChunk[];
+}
+
 /** What an exercise component hands back to the lesson runner on submit. */
 export interface SubmissionPayload {
   /** Chosen answer id (choice questions, debug fixes, visual_compare). */
@@ -468,6 +559,12 @@ export interface SubmissionPayload {
   booleanAnswer?: boolean;
   /** Bank chip ids tapped in order, filling the blank (word_bank). */
   wordIds?: string[];
+  /** Follow-up turn reply id (chat_reply). Required when the question has a followUp. */
+  followUpAnswerId?: string;
+  /** One verdict per statement card (swipe_cards; exactly one entry per card). */
+  cardVerdicts?: { cardId: string; verdict: boolean }[];
+  /** Tapped problem-chunk ids (spot_the_issue). */
+  chunkIds?: string[];
 }
 
 export interface AnswerCheckResult {

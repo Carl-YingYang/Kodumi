@@ -20,8 +20,11 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type {
+  ChatReplyQuestion,
   MatchPairsQuestion,
   SortBucketsQuestion,
+  SpotTheIssueQuestion,
+  SwipeCardsQuestion,
   WordBankQuestion,
 } from '@/types';
 
@@ -264,6 +267,41 @@ function learnerAnswerSummary(question: Question, payload: SubmissionPayload): s
       return pairs
         .map((p) => `${leftById.get(p.leftId) ?? p.leftId} -> ${rightById.get(p.rightId) ?? p.rightId}`)
         .join(' · ');
+    }
+    case 'chat_reply': {
+      const cr = question as ChatReplyQuestion;
+      const turnOne = cr.options.find((a) => a.id === payload.answerId)?.text;
+      const turnTwo = cr.followUp && payload.followUpAnswerId
+        ? cr.followUp.options.find((a) => a.id === payload.followUpAnswerId)?.text
+        : null;
+      if (!turnOne && !turnTwo) return null;
+      return turnTwo ? `1. ${turnOne ?? '?'} 2. ${turnTwo}` : turnOne ?? null;
+    }
+    case 'swipe_cards': {
+      const sc = question as SwipeCardsQuestion;
+      const verdicts = payload.cardVerdicts ?? [];
+      if (verdicts.length === 0) return null;
+      return verdicts
+        .map((entry) => {
+          const card = sc.cards.find((c) => c.id === entry.cardId);
+          if (!card) return null;
+          const label = entry.verdict ? sc.rightLabel : sc.leftLabel;
+          return `${card.text} -> ${label}`;
+        })
+        .filter(Boolean)
+        .join(' · ');
+    }
+    case 'spot_the_issue': {
+      const si = question as SpotTheIssueQuestion;
+      const ids = payload.chunkIds ?? [];
+      if (ids.length === 0) return null;
+      return ids
+        .map((id) => {
+          const chunk = si.chunks.find((c) => c.id === id);
+          return chunk ? `"${chunk.text}"` : null;
+        })
+        .filter(Boolean)
+        .join(' + ');
     }
     default:
       return null;
