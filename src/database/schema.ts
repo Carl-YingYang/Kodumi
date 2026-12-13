@@ -275,3 +275,26 @@ export const V6_STATEMENTS = [
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )`,
 ];
+
+// ---------------------------------------------------------------------------
+// Version 7: Leitner review queue (Practice). One row per (account scope,
+// course, exercise) the learner has missed in a lesson. Wrong first answers
+// land in box 1 (due immediately); a correct answer in a Practice session
+// promotes the row one box up, with the box deciding the next due date.
+// Additive only - no existing table is touched and nothing here syncs.
+// ---------------------------------------------------------------------------
+export const V7_STATEMENTS = [
+  `CREATE TABLE IF NOT EXISTS review_items (
+      scope TEXT NOT NULL,
+      course_id TEXT NOT NULL,
+      exercise_id TEXT NOT NULL,
+      box INTEGER NOT NULL DEFAULT 1,
+      due_at TEXT NOT NULL,
+      last_result TEXT NOT NULL DEFAULT 'wrong',
+      misses INTEGER NOT NULL DEFAULT 1,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (scope, course_id, exercise_id)
+    )`,
+  `CREATE INDEX IF NOT EXISTS idx_review_items_due
+      ON review_items (scope, course_id, due_at)`,
+];

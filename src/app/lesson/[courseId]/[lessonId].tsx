@@ -70,6 +70,8 @@ import { ActiveTimer, formatActiveDuration } from '@/features/learning/activeTim
 import { checkAnswer, correctAnswerText } from '@/features/learning/answerValidation';
 import { calculateLessonReward } from '@/features/market/economy/rewards';
 import { useMarketStore } from '@/features/market/marketStore';
+import { useAuth } from '@/state/AuthProvider';
+import { recordLessonMisses } from '@/features/learning/reviewQueue';
 import {
   getModule,
   getModuleLessons,
@@ -325,6 +327,8 @@ export default function LessonScreen() {
   const lessonId = Array.isArray(params.lessonId) ? params.lessonId[0] : params.lessonId;
 
   const { state, actions } = useAppState();
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { playSfx } = useAudio();
@@ -753,6 +757,10 @@ export default function LessonScreen() {
         mistakes: learn.wrongQuestionIds.map((id) => ({ questionId: id })),
       });
 
+      // Review queue (additive): wrong first answers feed the Leitner Practice
+      // pile. Fire-and-forget; a queue hiccup must never break completion.
+      void recordLessonMisses(userId, course.id, learn.wrongQuestionIds);
+
       // 3. Inkbits earn (economy/README.md wiring): first completion only.
       //    Replays award no XP by the anti-farm rule, so they earn no Ink.
       let inkEarned = 0;
@@ -807,7 +815,7 @@ export default function LessonScreen() {
       setPhase('results');
       setBurst((b) => b + 1);
     },
-    [course, lesson, questions, session, fixedResults, state, actions, activeSeconds, playSfx, marketActions]
+    [course, lesson, questions, session, fixedResults, state, actions, activeSeconds, playSfx, marketActions, userId]
   );
 
   /**

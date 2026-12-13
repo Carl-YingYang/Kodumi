@@ -1131,3 +1131,155 @@ export async function getCachedCustomCourseTitles(): Promise<Map<string, string>
   );
   return new Map(rows.map((row) => [row.course_id, row.title]));
 }
+
+// ---------------------------------------------------------------------------
+// Leitner review queue (Practice, additive). Rows live in the review_items
+// table (schema v7), keyed by (scope, course, exercise). Box 1 = due now;
+// every box up (2..5) multiplies the wait. Scheduling math lives in
+// features/learning/practiceEngine (pure) - this layer stays dumb SQL.
+// ---------------------------------------------------------------------------
+
+export interface ReviewItemRow {
+  courseId: string;
+  exerciseId: string;
+  /** Leitner box 1..5 (1 = weakest). */
+  box: number;
+  /** ISO timestamp; the item is due when dueAt <= now. */
+  dueAt: string;
+  /** 'wrong' | 'correct' - the most recent practice outcome. */
+  lastResult: string;
+  /** How many times this exercise has been missed (never reset). */
+  misses: number;
+  updatedAt: string;
+}
+
+/** All queued review items for one course in one scope (newest activity first). */
+export async function loadReviewItems(scope: string, courseId: string): Promise<ReviewItemRow[]> {
+  const db = getDb();
+  try {
+    const rows = await db.getAllAsync<{
+      course_id: string;
+      exercise_id: string;
+      box: number;
+      due_at: string;
+      last_result: string;
+      misses: number;
+      updated_at: string;
+    }>(
+      `SELECT course_id, exercise_id, box, due_at, last_result, misses, updated_at
+       FROM review_items WHERE scope = ? AND course_id = ? ORDER BY updated_at DESC`,
+      [scope, courseId],
+    );
+    return rows.map((row) => ({
+      courseId: row.course_id,
+      exerciseId: row.exercise_id,
+      box: row.box,
+      dueAt: row.due_at,
+      lastResult: row.last_result,
+      misses: row.misses,
+      updatedAt: row.updated_at,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/** Records wrong first answers: insert or drop back to box 1, due immediately. */
+export async function recordReviewMisses(
+  scope: string,
+  courseId: string,
+  exerciseIds: string[],
+  nowIso: string,
+): Promise<void> {
+  if (exerciseIds.length === 0) return;
+  const db = getDb();
+  for (const exerciseId of exerciseIds) {
+    await db.runAsync(
+      `INSERT INTO review_items (scope, course_id, exercise_id, box, due_at, last_result, misses, updated_at)
+       VALUES (?, ?, ?, 1, ?, 'wrong', 1, ?)
+       ON CONFLICT (scope, course_id, exercise_id) DO UPDATE SET
+         box = 1,
+         due_at = excluded.due_at,
+         last_result = 'wrong',
+         misses = review_items.misses + 1,
+         updated_at = excluded.updated_at`,
+      [scope, courseId, exerciseId, nowIso, nowIso],
+    );
+  }
+}
+
+/** Records practice hits: apply the (pure-computed) new box + due date. */
+export async function recordReviewHits(
+  scope: string,
+  courseId: string,
+  updates: { exerciseId: string; box: number; dueAt: string }[],
+  nowIso: string,
+): Promise<void> {
+  if (updates.length === 0) return;
+  const db = getDb();
+  for (const update of updates) {
+    await db.runAsync(
+      `UPDATE review_items
+       SET box = ?, due_at = ?, last_result = 'correct', updated_at = ?
+       WHERE scope = ? AND course_id = ? AND exercise_id = ?`,
+      [update.box, update.dueAt, nowIso, scope, courseId, update.exerciseId],
+    );
+  }
+}
+
+/** Due review items (most overdue first, weakest box first), capped. */
+export async function dueReviewItems(
+  scope: string,
+  courseId: string,
+  nowIso: string,
+  limit: number,
+): Promise<ReviewItemRow[]> {
+  const db = getDb();
+  try {
+    const rows = await db.getAllAsync<{
+      course_id: string;
+      exercise_id: string;
+      box: number;
+      due_at: string;
+      last_result: string;
+      misses: number;
+      updated_at: string;
+    }>(
+      `SELECT course_id, exercise_id, box, due_at, last_result, misses, updated_at
+       FROM review_items
+       WHERE scope = ? AND course_id = ? AND due_at <= ?
+       ORDER BY due_at ASC, box ASC
+       LIMIT ?`,
+      [scope, courseId, nowIso, Math.max(1, limit)],
+    );
+    return rows.map((row) => ({
+      courseId: row.course_id,
+      exerciseId: row.exercise_id,
+      box: row.box,
+      dueAt: row.due_at,
+      lastResult: row.last_result,
+      misses: row.misses,
+      updatedAt: row.updated_at,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/** How many review items are due right now for this course (0 on any error). */
+export async function countDueReviewItems(
+  scope: string,
+  courseId: string,
+  nowIso: string,
+): Promise<number> {
+  const db = getDb();
+  try {
+    const row = await db.getFirstAsync<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM review_items WHERE scope = ? AND course_id = ? AND due_at <= ?',
+      [scope, courseId, nowIso],
+    );
+    return row?.n ?? 0;
+  } catch {
+    return 0;
+  }
+}

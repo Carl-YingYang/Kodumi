@@ -1,4 +1,4 @@
-import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS, V4_STATEMENTS, V5_STATEMENTS, V6_STATEMENTS } from './schema';
+import { SEED_STATEMENTS, TABLES, V2_STATEMENTS, V3_STATEMENTS, V4_STATEMENTS, V5_STATEMENTS, V6_STATEMENTS, V7_STATEMENTS } from './schema';
 
 export interface Migration {
   version: number;
@@ -27,6 +27,9 @@ export interface Migration {
  *     untouched and nothing here is synced to the cloud.
  * v6: Companion care system - separate care_state table (needs, growth,
  *     daily routine, care streak) keyed by account scope. Additive only;
+ *     existing tables and rows are untouched and nothing here is synced.
+ * v7: Leitner review queue (Practice) - one review_items row per missed
+ *     exercise, keyed by account scope + course + exercise. Additive only;
  *     existing tables and rows are untouched and nothing here is synced.
  */
 export const MIGRATIONS: Migration[] = [
@@ -62,6 +65,10 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 6,
     statements: V6_STATEMENTS,
+  },
+  {
+    version: 7,
+    statements: V7_STATEMENTS,
   },
 ];
 

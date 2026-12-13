@@ -10,7 +10,7 @@ import {
   type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useIsFocused } from 'expo-router';
 
 import {
   CourseSwitcher,
@@ -27,6 +27,7 @@ import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
+import { hapticTap } from '@/features/feedback/haptics';
 import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
 import { isCustomCourseId, useResolvedCourse } from '@/features/learning/customCourses';
 import {
@@ -43,6 +44,7 @@ import { subjectLabel } from '@/features/learning/coursesCatalog';
 import { useActiveCourse } from '@/hooks/useActiveCourse';
 import { useAppState } from '@/state/AppStateProvider';
 import { useAuth } from '@/state/AuthProvider';
+import { countDueReviews } from '@/features/learning/reviewQueue';
 import { useMarketStore } from '@/features/market/marketStore';
 import { STARTER_COMPANION_ID, getCatalogCompanion } from '@/features/companions/catalog';
 
@@ -150,6 +152,36 @@ export default function HomeScreen() {
 
   const course = resolved.course;
   const progress = course && state ? state.courses[course.id] : undefined;
+
+  // ---------------------------------------------------------------------------
+  // Practice entry: due review count for the active course (reload on focus,
+  // so finishing a lesson or a practice session updates the badge). All
+  // setState happens in the promise continuation, never synchronously here;
+  // when no course is active the card is not rendered, so a stale count is
+  // harmless.
+  // ---------------------------------------------------------------------------
+  const isFocused = useIsFocused();
+  const [dueCount, setDueCount] = useState<number | null>(null);
+  useEffect(() => {
+    if (!course?.id) return;
+    let alive = true;
+    countDueReviews(user?.id ?? null, course.id)
+      .then((n) => {
+        if (alive) setDueCount(n);
+      })
+      .catch(() => {
+        if (alive) setDueCount(0);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [course?.id, isFocused, user?.id]);
+
+  const openPractice = useCallback(() => {
+    if (!course) return;
+    hapticTap();
+    router.push({ pathname: '/practice/[courseId]', params: { courseId: course.id } });
+  }, [course, router]);
 
   // ---------------------------------------------------------------------------
   // Switcher data (derived, never hardcoded)
@@ -602,6 +634,37 @@ export default function HomeScreen() {
                   </Text>
                 </View>
               </NeoCard>
+
+              {/* Practice: revisits exercises missed in past lessons (Leitner). */}
+              <Pressable
+                onPress={openPractice}
+                accessibilityRole="button"
+                accessibilityLabel={`Practice. ${
+                  dueCount == null
+                    ? 'Revisit what you missed'
+                    : dueCount > 0
+                      ? `${dueCount} exercises to revisit`
+                      : 'All caught up'
+                }. Open practice session`}
+                style={({ pressed }) => [pressed && { opacity: 0.9 }]}
+              >
+                <NeoCard bg={C.lavender} style={styles.practiceCard}>
+                  <View style={[styles.practiceIcon, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                    <Ionicons name="refresh" size={17} color={C.navy} />
+                  </View>
+                  <View style={styles.practiceCopy}>
+                    <Text style={[styles.practiceTitle, { color: C.navy }]}>Practice</Text>
+                    <Text style={[styles.practiceBody, { color: C.navy }]} numberOfLines={1}>
+                      {dueCount == null
+                        ? 'Revisit what you missed'
+                        : dueCount > 0
+                          ? `${dueCount} ${dueCount === 1 ? 'exercise' : 'exercises'} to revisit`
+                          : 'All caught up'}
+                    </Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={C.navy} />
+                </NeoCard>
+              </Pressable>
             </>
           ) : (
             <NeoCard bg={C.mint} style={styles.emptyCard}>
@@ -725,6 +788,34 @@ const makeStyles = (C: Palette) =>
     goalCount: {
       fontFamily: FONT.bold,
       fontSize: 12,
+    },
+    practiceCard: {
+      marginTop: SPACING.sm,
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.sm,
+      paddingVertical: SPACING.md,
+    },
+    practiceIcon: {
+      width: 36,
+      height: 36,
+      borderRadius: 12,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    practiceCopy: {
+      flex: 1,
+      minWidth: 0,
+      gap: 1,
+    },
+    practiceTitle: {
+      fontFamily: FONT.extrabold,
+      fontSize: 13.5,
+    },
+    practiceBody: {
+      fontFamily: FONT.regular,
+      fontSize: 12.5,
     },
     emptyCard: {
       gap: SPACING.sm,
