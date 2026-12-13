@@ -316,6 +316,112 @@
             }
           ],
           "correctAnswerId": "ent-l01-what-is-entrepreneurship-q5-a2"
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Match what the student did with the entrepreneurial move it shows.",
+          "learningObjective": "Recognize entrepreneurial behavior in everyday actions.",
+          "explanation": "Entrepreneurship shows up as small moves: spot a real problem, test cheap, listen, then adjust.",
+          "left": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-l0",
+              "text": "Noticed classmates hate the canteen line"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-l1",
+              "text": "Sold 10 pandesal samples before a tray"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-l2",
+              "text": "Sold water at noon when soda slowed"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-l3",
+              "text": "Asked players what snacks they want"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-r0",
+              "text": "Spotted a problem worth solving"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-r1",
+              "text": "Tested small before spending big"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-r2",
+              "text": "Adjusted to what customers did"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i1-r3",
+              "text": "Listened to the customer first"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-i1-l0",
+              "rightId": "ent-l01-what-is-entrepreneurship-i1-r0"
+            },
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-i1-l1",
+              "rightId": "ent-l01-what-is-entrepreneurship-i1-r1"
+            },
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-i1-l2",
+              "rightId": "ent-l01-what-is-entrepreneurship-i1-r2"
+            },
+            {
+              "leftId": "ent-l01-what-is-entrepreneurship-i1-l3",
+              "rightId": "ent-l01-what-is-entrepreneurship-i1-r3"
+            }
+          ]
+        },
+        {
+          "id": "ent-l01-what-is-entrepreneurship-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l01-what-is-entrepreneurship",
+          "topicId": "t-entrepreneurship",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the definition.",
+          "learningObjective": "Define entrepreneurship as solving problems people pay for.",
+          "explanation": "The paying part matters — a real venture solves a problem people will spend money on.",
+          "sentence": "Entrepreneurship is solving a ___ people will pay for, not just having an idea.",
+          "bank": [
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i2-w0",
+              "text": "problem"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i2-w1",
+              "text": "hobby"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i2-w2",
+              "text": "shortcut"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i2-w3",
+              "text": "dream"
+            },
+            {
+              "id": "ent-l01-what-is-entrepreneurship-i2-w4",
+              "text": "chore"
+            }
+          ],
+          "correctWordIds": [
+            "ent-l01-what-is-entrepreneurship-i2-w0"
+          ]
         }
       ]
     },
@@ -558,6 +664,99 @@
             }
           ],
           "correctAnswerId": "ent-l02-problems-ideas-opportunities-q5-a1"
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Sort each line: problem, idea, or opportunity?",
+          "learningObjective": "Distinguish problems, ideas and opportunities.",
+          "explanation": "The problem is the pain, the idea is the fix, and the opportunity adds how many people can pay.",
+          "buckets": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-b0",
+              "label": "Problem"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-b1",
+              "label": "Idea"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-b2",
+              "label": "Opportunity"
+            }
+          ],
+          "items": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t0",
+              "text": "Students wait 20 minutes for photocopies",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b0"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t1",
+              "text": "Set up a copy-and-deliver desk",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b1"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t2",
+              "text": "300 students pay for printing weekly",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b2"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t3",
+              "text": "Drivers get soaked waiting in monsoon rain",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b0"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t4",
+              "text": "Sell cheap ponchos at the terminal",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b1"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i1-t5",
+              "text": "Rainy months last four; ponchos cost ₱60",
+              "bucketId": "ent-l02-problems-ideas-opportunities-i1-b2"
+            }
+          ]
+        },
+        {
+          "id": "ent-l02-problems-ideas-opportunities-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l02-problems-ideas-opportunities",
+          "topicId": "t-entrepreneurship",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Which line turns the lost-attendance-sheet problem into a real opportunity?",
+          "scenario": "Your org keeps losing attendance sheets every event. Three classmates pitch fixes at the meeting.",
+          "learningObjective": "Explain what turns an idea into an opportunity.",
+          "explanation": "An opportunity needs the problem, a fix, AND people willing to pay — option a0 has all three.",
+          "answers": [
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i2-a0",
+              "text": "Sell a ₱15 laminated holder each semester"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i2-a1",
+              "text": "Make a fancy folder because it seems cool"
+            },
+            {
+              "id": "ent-l02-problems-ideas-opportunities-i2-a2",
+              "text": "Complain to the adviser until it stops"
+            }
+          ],
+          "correctAnswerId": "ent-l02-problems-ideas-opportunities-i2-a0",
+          "consequences": {
+            "ent-l02-problems-ideas-opportunities-i2-a0": "Frequent pain, a fix, and a price people already accept — that is an opportunity.",
+            "ent-l02-problems-ideas-opportunities-i2-a1": "An idea with no evidence anyone wants or pays for it.",
+            "ent-l02-problems-ideas-opportunities-i2-a2": "Solves it once, but nothing is sold and nothing is learned."
+          }
         }
       ]
     },
@@ -800,6 +999,110 @@
             }
           ],
           "correctAnswerId": "ent-l03-problems-worth-solving-q5-a3"
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Match each check to what it tells you about the problem.",
+          "learningObjective": "Apply simple tests to judge whether a problem is worth solving.",
+          "explanation": "Frequency, intensity, payment and failed fixes are the four quick tests from the lesson.",
+          "left": [
+            {
+              "id": "ent-l03-problems-worth-solving-i1-l0",
+              "text": "How many face it every week"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-l1",
+              "text": "How badly it hurts when it hits"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-l2",
+              "text": "What they already spend to dodge it"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-l3",
+              "text": "They tried apps and gave up"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l03-problems-worth-solving-i1-r0",
+              "text": "Frequency: it keeps happening"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-r1",
+              "text": "Intensity: the pain is strong"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-r2",
+              "text": "Willingness to pay"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i1-r3",
+              "text": "Existing fixes fail"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l03-problems-worth-solving-i1-l0",
+              "rightId": "ent-l03-problems-worth-solving-i1-r0"
+            },
+            {
+              "leftId": "ent-l03-problems-worth-solving-i1-l1",
+              "rightId": "ent-l03-problems-worth-solving-i1-r1"
+            },
+            {
+              "leftId": "ent-l03-problems-worth-solving-i1-l2",
+              "rightId": "ent-l03-problems-worth-solving-i1-r2"
+            },
+            {
+              "leftId": "ent-l03-problems-worth-solving-i1-l3",
+              "rightId": "ent-l03-problems-worth-solving-i1-r3"
+            }
+          ]
+        },
+        {
+          "id": "ent-l03-problems-worth-solving-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l03-problems-worth-solving",
+          "topicId": "t-entrepreneurship",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "You can study only one problem this week. Order the checks from first to last.",
+          "learningObjective": "Prioritize problems by evidence before building.",
+          "explanation": "Measure how often, how painful, what they pay — then choose the strongest scorer.",
+          "steps": [
+            {
+              "id": "ent-l03-problems-worth-solving-i2-s0",
+              "text": "Count how often it happens"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i2-s1",
+              "text": "Ask how badly it hurts"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i2-s2",
+              "text": "Ask what they pay to avoid it"
+            },
+            {
+              "id": "ent-l03-problems-worth-solving-i2-s3",
+              "text": "Pick the highest-scoring problem"
+            }
+          ],
+          "correctOrder": [
+            "ent-l03-problems-worth-solving-i2-s0",
+            "ent-l03-problems-worth-solving-i2-s1",
+            "ent-l03-problems-worth-solving-i2-s2",
+            "ent-l03-problems-worth-solving-i2-s3"
+          ]
         }
       ]
     },
@@ -1042,6 +1345,90 @@
             }
           ],
           "correctAnswerId": "ent-l04-target-customers-q5-a0"
+        },
+        {
+          "id": "ent-l04-target-customers-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the target-customer rule.",
+          "learningObjective": "Describe a target customer with specific, useful detail.",
+          "explanation": "Routines tell you when and how to sell; budgets tell you what price fits.",
+          "sentence": "A useful target customer names who they are, their daily ___, and their budget.",
+          "bank": [
+            {
+              "id": "ent-l04-target-customers-i1-w0",
+              "text": "routine"
+            },
+            {
+              "id": "ent-l04-target-customers-i1-w1",
+              "text": "color"
+            },
+            {
+              "id": "ent-l04-target-customers-i1-w2",
+              "text": "height"
+            },
+            {
+              "id": "ent-l04-target-customers-i1-w3",
+              "text": "dream"
+            },
+            {
+              "id": "ent-l04-target-customers-i1-w4",
+              "text": "luck"
+            }
+          ],
+          "correctWordIds": [
+            "ent-l04-target-customers-i1-w0"
+          ]
+        },
+        {
+          "id": "ent-l04-target-customers-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l04-target-customers",
+          "topicId": "t-entrepreneurship",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Specific beats vague. Sort these target-customer lines.",
+          "learningObjective": "Judge whether a customer description is usable.",
+          "explanation": "You can only pick price, place and timing from a specific line — vague ones give you nothing to act on.",
+          "buckets": [
+            {
+              "id": "ent-l04-target-customers-i2-b0",
+              "label": "Specific enough to use"
+            },
+            {
+              "id": "ent-l04-target-customers-i2-b1",
+              "label": "Too vague to act on"
+            }
+          ],
+          "items": [
+            {
+              "id": "ent-l04-target-customers-i2-t0",
+              "text": "Night-shift nurses near the hospital, ₱200",
+              "bucketId": "ent-l04-target-customers-i2-b0"
+            },
+            {
+              "id": "ent-l04-target-customers-i2-t1",
+              "text": "Everyone who gets hungry",
+              "bucketId": "ent-l04-target-customers-i2-b1"
+            },
+            {
+              "id": "ent-l04-target-customers-i2-t2",
+              "text": "Grade 11 commuters who buy milk tea",
+              "bucketId": "ent-l04-target-customers-i2-b0"
+            },
+            {
+              "id": "ent-l04-target-customers-i2-t3",
+              "text": "People who like drinks",
+              "bucketId": "ent-l04-target-customers-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1321,6 +1708,40 @@
             "ent-l05-validating-a-business-idea-i1-s2",
             "ent-l05-validating-a-business-idea-i1-s3"
           ]
+        },
+        {
+          "id": "ent-l05-validating-a-business-idea-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ent-l05-validating-a-business-idea",
+          "topicId": "t-entrepreneurship",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Which evidence best proves the milk-tea cart idea?",
+          "scenario": "Kara wants to start a milk-tea cart. Her club asks what proof she has.",
+          "learningObjective": "Explain why paying evidence beats opinions.",
+          "explanation": "Deposits from real buyers are paying evidence — compliments and claps are only opinions.",
+          "answers": [
+            {
+              "id": "ent-l05-validating-a-business-idea-i2-a0",
+              "text": "32 classmates paid ₱20 deposits to pre-order"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-i2-a1",
+              "text": "Kara claps and says it will surely sell"
+            },
+            {
+              "id": "ent-l05-validating-a-business-idea-i2-a2",
+              "text": "Her cousin thinks it is a nice idea"
+            }
+          ],
+          "correctAnswerId": "ent-l05-validating-a-business-idea-i2-a0",
+          "consequences": {
+            "ent-l05-validating-a-business-idea-i2-a0": "Money moved — 32 buyers committed ₱640 before the cart exists.",
+            "ent-l05-validating-a-business-idea-i2-a1": "Excitement is not evidence; nobody risked anything.",
+            "ent-l05-validating-a-business-idea-i2-a2": "Family kindness is the least reliable signal of all."
+          }
         }
       ]
     },
@@ -1563,6 +1984,106 @@
             }
           ],
           "correctAnswerId": "ent-l06-value-proposition-q5-a1"
+        },
+        {
+          "id": "ent-l06-value-proposition-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Match each value-proposition part to its line.",
+          "learningObjective": "Name the customer, problem and benefit in a value proposition.",
+          "explanation": "A value proposition names WHO, WHAT pain, and WHAT improves — all three in one breath.",
+          "left": [
+            {
+              "id": "ent-l06-value-proposition-i1-l0",
+              "text": "The customer"
+            },
+            {
+              "id": "ent-l06-value-proposition-i1-l1",
+              "text": "The problem"
+            },
+            {
+              "id": "ent-l06-value-proposition-i1-l2",
+              "text": "The benefit"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l06-value-proposition-i1-r0",
+              "text": "Night-shift nurses at the hospital"
+            },
+            {
+              "id": "ent-l06-value-proposition-i1-r1",
+              "text": "No hot meal after 2 a.m."
+            },
+            {
+              "id": "ent-l06-value-proposition-i1-r2",
+              "text": "Hot silog in 10 minutes, to the lobby"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l06-value-proposition-i1-l0",
+              "rightId": "ent-l06-value-proposition-i1-r0"
+            },
+            {
+              "leftId": "ent-l06-value-proposition-i1-l1",
+              "rightId": "ent-l06-value-proposition-i1-r1"
+            },
+            {
+              "leftId": "ent-l06-value-proposition-i1-l2",
+              "rightId": "ent-l06-value-proposition-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "ent-l06-value-proposition-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l06-value-proposition",
+          "topicId": "t-entrepreneurship",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Which value propositions are clear vs confusing?",
+          "learningObjective": "Recognize when a value proposition is too vague.",
+          "explanation": "Clear props name a person and a benefit you can picture; buzzwords make buyers guess.",
+          "buckets": [
+            {
+              "id": "ent-l06-value-proposition-i2-b0",
+              "label": "Clear"
+            },
+            {
+              "id": "ent-l06-value-proposition-i2-b1",
+              "label": "Confusing"
+            }
+          ],
+          "items": [
+            {
+              "id": "ent-l06-value-proposition-i2-t0",
+              "text": "Affordable lugaw for call-center agents",
+              "bucketId": "ent-l06-value-proposition-i2-b0"
+            },
+            {
+              "id": "ent-l06-value-proposition-i2-t1",
+              "text": "The best food solution for everyone",
+              "bucketId": "ent-l06-value-proposition-i2-b1"
+            },
+            {
+              "id": "ent-l06-value-proposition-i2-t2",
+              "text": "Ukay finds sorted by size, in Davao",
+              "bucketId": "ent-l06-value-proposition-i2-b0"
+            },
+            {
+              "id": "ent-l06-value-proposition-i2-t3",
+              "text": "A one-stop synergy platform for lifestyles",
+              "bucketId": "ent-l06-value-proposition-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1805,6 +2326,79 @@
             }
           ],
           "correctAnswerId": "ent-l07-simple-business-models-q5-a3"
+        },
+        {
+          "id": "ent-l07-simple-business-models-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the business-model sentence.",
+          "learningObjective": "Describe how simple business models earn money.",
+          "explanation": "A recurring model wins when the same customer needs you again and again, like weekly load plans.",
+          "sentence": "A ___ model repeats: the customer pays again and again, like a weekly load plan.",
+          "bank": [
+            {
+              "id": "ent-l07-simple-business-models-i1-w0",
+              "text": "recurring"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i1-w1",
+              "text": "one-time"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i1-w2",
+              "text": "random"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i1-w3",
+              "text": "silent"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i1-w4",
+              "text": "broken"
+            }
+          ],
+          "correctWordIds": [
+            "ent-l07-simple-business-models-i1-w0"
+          ]
+        },
+        {
+          "id": "ent-l07-simple-business-models-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l07-simple-business-models",
+          "topicId": "t-entrepreneurship",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Mika sells iced candy to the same 40 classmates daily. Which model fits?",
+          "scenario": "Mika restocks every morning and her buyers come back every single day.",
+          "learningObjective": "Match a business model to the buying habit.",
+          "explanation": "Same buyers returning daily is the textbook case for a small recurring weekly plan.",
+          "answers": [
+            {
+              "id": "ent-l07-simple-business-models-i2-a0",
+              "text": "₱60 weekly plan for 5 pieces a week"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i2-a1",
+              "text": "One big sale once per semester"
+            },
+            {
+              "id": "ent-l07-simple-business-models-i2-a2",
+              "text": "Only sell during the town fiesta"
+            }
+          ],
+          "correctAnswerId": "ent-l07-simple-business-models-i2-a0",
+          "consequences": {
+            "ent-l07-simple-business-models-i2-a0": "Daily demand becomes steady weekly income — easier to plan stock and save.",
+            "ent-l07-simple-business-models-i2-a1": "Wastes the daily habit; classmates already buy every day.",
+            "ent-l07-simple-business-models-i2-a2": "Once-a-year sales cannot feed a daily-need product."
+          }
         }
       ]
     },
@@ -2107,6 +2701,51 @@
               550
             ]
           }
+        },
+        {
+          "id": "ent-l08-startup-costs-and-pricing-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l08-startup-costs-and-pricing",
+          "topicId": "t-entrepreneurship",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Sort the milk-tea cart costs.",
+          "learningObjective": "Separate one-time startup costs from repeating running costs.",
+          "explanation": "Startup buys happen once; running costs return every week and decide your price per cup.",
+          "buckets": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-b0",
+              "label": "One-time startup"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-b1",
+              "label": "Repeating running"
+            }
+          ],
+          "items": [
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-t0",
+              "text": "Cart and signage build-out",
+              "bucketId": "ent-l08-startup-costs-and-pricing-i2-b0"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-t1",
+              "text": "Powder, cups and straw restock",
+              "bucketId": "ent-l08-startup-costs-and-pricing-i2-b1"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-t2",
+              "text": "Gas canister refills",
+              "bucketId": "ent-l08-startup-costs-and-pricing-i2-b1"
+            },
+            {
+              "id": "ent-l08-startup-costs-and-pricing-i2-t3",
+              "text": "Blender and freezer purchase",
+              "bucketId": "ent-l08-startup-costs-and-pricing-i2-b0"
+            }
+          ]
         }
       ]
     },
@@ -2349,6 +2988,98 @@
             }
           ],
           "correctAnswerId": "ent-l09-operations-and-first-customers-q5-a2"
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-i1",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Order the morning routine for a pandesal stall.",
+          "learningObjective": "Write a simple daily operations routine.",
+          "explanation": "Supply comes first, setup second, sell at the peak hour, and record while it is fresh.",
+          "steps": [
+            {
+              "id": "ent-l09-operations-and-first-customers-i1-s0",
+              "text": "Pick up warm pandesal at 5 a.m."
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i1-s1",
+              "text": "Count stock and set the price board"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i1-s2",
+              "text": "Open for the 6 a.m. jeepney wave"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i1-s3",
+              "text": "Record sales and what ran out"
+            }
+          ],
+          "correctOrder": [
+            "ent-l09-operations-and-first-customers-i1-s0",
+            "ent-l09-operations-and-first-customers-i1-s1",
+            "ent-l09-operations-and-first-customers-i1-s2",
+            "ent-l09-operations-and-first-customers-i1-s3"
+          ]
+        },
+        {
+          "id": "ent-l09-operations-and-first-customers-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l09-operations-and-first-customers",
+          "topicId": "t-entrepreneurship",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Match each first-customer channel to its move.",
+          "learningObjective": "Find first customers through channels they already use.",
+          "explanation": "Go where your buyers already are and match the ask to the channel.",
+          "left": [
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-l0",
+              "text": "Classmates group chat"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-l1",
+              "text": "Suki neighbors at the market"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-l2",
+              "text": "School club officers"
+            }
+          ],
+          "right": [
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-r0",
+              "text": "Post the menu, take pre-orders"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-r1",
+              "text": "Free taste, ask them to share"
+            },
+            {
+              "id": "ent-l09-operations-and-first-customers-i2-r2",
+              "text": "Bulk snack deal for trainings"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ent-l09-operations-and-first-customers-i2-l0",
+              "rightId": "ent-l09-operations-and-first-customers-i2-r0"
+            },
+            {
+              "leftId": "ent-l09-operations-and-first-customers-i2-l1",
+              "rightId": "ent-l09-operations-and-first-customers-i2-r1"
+            },
+            {
+              "leftId": "ent-l09-operations-and-first-customers-i2-l2",
+              "rightId": "ent-l09-operations-and-first-customers-i2-r2"
+            }
+          ]
         }
       ]
     },
@@ -2636,6 +3367,45 @@
             }
           ],
           "sampleSolution": "Problem: Students near campus skip breakfast because canteens open late.\nCustomer: Grade 10 students who arrive before 6:30 a.m.\nSolution: Warm sandwiches sold at the gate starting 6:00 a.m.\nHow it earns: Each sandwich costs ₱15 and sells for ₱30.\nNext step: Save ₱1,000 this month for a cart deposit and initial stock."
+        },
+        {
+          "id": "ent-l10-presenting-a-business-plan-i2",
+          "courseId": "entrepreneurship-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ent-l10-presenting-a-business-plan",
+          "topicId": "t-entrepreneurship",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the five-part pitch sentence.",
+          "learningObjective": "Present a business plan in five clear parts.",
+          "explanation": "Every strong pitch opens with the problem — the fix, market, numbers and team hang off it.",
+          "sentence": "A five-part pitch names the ___, the fix, the market, the numbers and the team.",
+          "bank": [
+            {
+              "id": "ent-l10-presenting-a-business-plan-i2-w0",
+              "text": "problem"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-i2-w1",
+              "text": "weather"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-i2-w2",
+              "text": "color"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-i2-w3",
+              "text": "motto"
+            },
+            {
+              "id": "ent-l10-presenting-a-business-plan-i2-w4",
+              "text": "discount"
+            }
+          ],
+          "correctWordIds": [
+            "ent-l10-presenting-a-business-plan-i2-w0"
+          ]
         }
       ]
     }

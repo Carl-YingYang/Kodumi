@@ -315,6 +315,90 @@
             }
           ],
           "correctAnswerId": "mkt-l01-marketing-vs-selling-q5-a2"
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-mkt",
+              "label": "Marketing: starts with buyers"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-sell",
+              "label": "Selling: pushes products"
+            }
+          ],
+          "items": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-it0",
+              "text": "Shouts discounts at everybody passing by",
+              "bucketId": "mkt-l01-marketing-vs-selling-i1-sell"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-it1",
+              "text": "Asks students what snacks they crave",
+              "bucketId": "mkt-l01-marketing-vs-selling-i1-mkt"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-it2",
+              "text": "Posts the same ad ten times daily",
+              "bucketId": "mkt-l01-marketing-vs-selling-i1-sell"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i1-it3",
+              "text": "Shapes the offer to fit buyer needs",
+              "bucketId": "mkt-l01-marketing-vs-selling-i1-mkt"
+            }
+          ],
+          "learningObjective": "Sort everyday moves as selling or marketing.",
+          "difficulty": 2,
+          "prompt": "Sort each move. Tap an item, then its bucket.",
+          "explanation": "Selling pushes what you already have; marketing listens first, then shapes the offer to fit.",
+          "xp": 10
+        },
+        {
+          "id": "mkt-l01-marketing-vs-selling-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l01-marketing-vs-selling",
+          "topicId": "t-marketing",
+          "type": "word_bank",
+          "sentence": "Selling starts when the product exists; marketing starts earlier, with ___.",
+          "bank": [
+            {
+              "id": "mkt-l01-marketing-vs-selling-i2-w0",
+              "text": "shouting"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i2-w1",
+              "text": "listening"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i2-w2",
+              "text": "wrapping"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i2-w3",
+              "text": "printing"
+            },
+            {
+              "id": "mkt-l01-marketing-vs-selling-i2-w4",
+              "text": "copying"
+            }
+          ],
+          "correctWordIds": [
+            "mkt-l01-marketing-vs-selling-i2-w1"
+          ],
+          "learningObjective": "Recall where marketing starts.",
+          "difficulty": 1,
+          "prompt": "Complete the sentence from the lesson.",
+          "explanation": "Marketing begins by listening to buyers, which is why its offers fit instead of pressure.",
+          "xp": 10
         }
       ]
     },
@@ -557,6 +641,75 @@
             }
           ],
           "correctAnswerId": "mkt-l02-target-audience-q5-a1"
+        },
+        {
+          "id": "mkt-l02-target-audience-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "type": "match_pairs",
+          "left": [
+            {
+              "id": "mkt-l02-target-audience-i1-l0",
+              "text": "College students on a budget"
+            },
+            {
+              "id": "mkt-l02-target-audience-i1-l1",
+              "text": "Office workers near your stall"
+            },
+            {
+              "id": "mkt-l02-target-audience-i1-l2",
+              "text": "Parents buying school supplies"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l02-target-audience-i1-r0",
+              "text": "Lunchtime posts near office gates"
+            },
+            {
+              "id": "mkt-l02-target-audience-i1-r1",
+              "text": "Parent groups before classes start"
+            },
+            {
+              "id": "mkt-l02-target-audience-i1-r2",
+              "text": "Campus pages and weekend posts"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l02-target-audience-i1-l0",
+              "rightId": "mkt-l02-target-audience-i1-r0"
+            },
+            {
+              "leftId": "mkt-l02-target-audience-i1-l1",
+              "rightId": "mkt-l02-target-audience-i1-r1"
+            },
+            {
+              "leftId": "mkt-l02-target-audience-i1-l2",
+              "rightId": "mkt-l02-target-audience-i1-r2"
+            }
+          ],
+          "learningObjective": "Match audiences to the channels they already use.",
+          "difficulty": 2,
+          "prompt": "Match each audience to the channel that reaches it. Tap a card, then its match.",
+          "explanation": "You post where your audience already spends time; each group gathers somewhere different.",
+          "xp": 10
+        },
+        {
+          "id": "mkt-l02-target-audience-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l02-target-audience",
+          "topicId": "t-marketing",
+          "type": "true_false",
+          "learningObjective": "Judge whether size beats specificity in targeting.",
+          "difficulty": 2,
+          "prompt": "A bigger audience is always a better target audience.",
+          "explanation": "Everyone means talking to no one; a specific group tells you the message, channel and price.",
+          "xp": 10,
+          "correctAnswer": false
         }
       ]
     },
@@ -799,6 +952,100 @@
             }
           ],
           "correctAnswerId": "mkt-l03-customer-needs-q5-a3"
+        },
+        {
+          "id": "mkt-l03-customer-needs-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "mkt-l03-customer-needs-i1-feature",
+              "label": "Feature: printed on the box"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-need",
+              "label": "Need: the outcome wanted"
+            }
+          ],
+          "items": [
+            {
+              "id": "mkt-l03-customer-needs-i1-it0",
+              "text": "A foldable umbrella frame",
+              "bucketId": "mkt-l03-customer-needs-i1-feature"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-it1",
+              "text": "Staying dry in fiesta showers",
+              "bucketId": "mkt-l03-customer-needs-i1-need"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-it2",
+              "text": "Five hundred milliliters of space",
+              "bucketId": "mkt-l03-customer-needs-i1-feature"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-it3",
+              "text": "Hot rice at noon break",
+              "bucketId": "mkt-l03-customer-needs-i1-need"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-it4",
+              "text": "Squeak-free stroller wheels",
+              "bucketId": "mkt-l03-customer-needs-i1-feature"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i1-it5",
+              "text": "A napping baby on the ride home",
+              "bucketId": "mkt-l03-customer-needs-i1-need"
+            }
+          ],
+          "learningObjective": "Sort product lines into features and needs.",
+          "difficulty": 2,
+          "prompt": "Sort each line. Tap an item, then its bucket.",
+          "explanation": "Features describe the product; needs describe the outcome the buyer actually wants.",
+          "xp": 10
+        },
+        {
+          "id": "mkt-l03-customer-needs-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l03-customer-needs",
+          "topicId": "t-marketing",
+          "type": "scenario_choice",
+          "answers": [
+            {
+              "id": "mkt-l03-customer-needs-i2-a0",
+              "text": "Triple-stitched seams and a foldable hood"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i2-a1",
+              "text": "You stay dry from gate to classroom, rain or shine"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i2-a2",
+              "text": "Five new colors just arrived this season"
+            },
+            {
+              "id": "mkt-l03-customer-needs-i2-a3",
+              "text": "The cheapest raincoat on the whole page"
+            }
+          ],
+          "correctAnswerId": "mkt-l03-customer-needs-i2-a1",
+          "consequences": {
+            "mkt-l03-customer-needs-i2-a0": "True, but it is a spec; the buyer must translate stitching into staying dry herself.",
+            "mkt-l03-customer-needs-i2-a1": "This is the outcome she is buying: a dry, ordinary walk to class whatever the sky does.",
+            "mkt-l03-customer-needs-i2-a2": "Colors may please later, but they do not answer the storm problem she is solving.",
+            "mkt-l03-customer-needs-i2-a3": "Cheapest answers a budget worry, not the need; she asked about surviving the rain."
+          },
+          "scenario": "A shopper asks your page about raincoats before a stormy weekend.",
+          "learningObjective": "Answer a buyer with the outcome, not the spec.",
+          "difficulty": 2,
+          "prompt": "Which reply speaks to the need, not the feature?",
+          "explanation": "People buy outcomes; name the outcome first, then support it with features.",
+          "xp": 15
         }
       ]
     },
@@ -1076,6 +1323,45 @@
             "mkt-l04-brand-identity-positioning-i1-a1": "Every touchpoint repeats the same message, so the calm premium spot in customers’ minds becomes fixed.",
             "mkt-l04-brand-identity-positioning-i1-a2": "Chasing one loud post flips your positioning on a whim instead of a deliberate choice you can deliver every day."
           }
+        },
+        {
+          "id": "mkt-l04-brand-identity-positioning-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l04-brand-identity-positioning",
+          "topicId": "t-marketing",
+          "type": "word_bank",
+          "sentence": "Consistency, kept up in signs, posts, packaging and replies, turns a stand into a ___.",
+          "bank": [
+            {
+              "id": "mkt-l04-brand-identity-positioning-i2-w0",
+              "text": "hobby"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i2-w1",
+              "text": "receipt"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i2-w2",
+              "text": "brand"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i2-w3",
+              "text": "permit"
+            },
+            {
+              "id": "mkt-l04-brand-identity-positioning-i2-w4",
+              "text": "rumor"
+            }
+          ],
+          "correctWordIds": [
+            "mkt-l04-brand-identity-positioning-i2-w2"
+          ],
+          "learningObjective": "Recall what consistency builds.",
+          "difficulty": 1,
+          "prompt": "Complete the sentence from the lesson.",
+          "explanation": "The same look, sound and promise everywhere is what makes customers recognize and trust the brand.",
+          "xp": 10
         }
       ]
     },
@@ -1318,6 +1604,87 @@
             }
           ],
           "correctAnswerId": "mkt-l05-customer-journey-q5-a2"
+        },
+        {
+          "id": "mkt-l05-customer-journey-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "type": "match_pairs",
+          "left": [
+            {
+              "id": "mkt-l05-customer-journey-i1-l0",
+              "text": "First heard of you"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-l1",
+              "text": "Comparing two sellers now"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-l2",
+              "text": "Ready to buy today"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-l3",
+              "text": "Bought a plant last week"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l05-customer-journey-i1-r0",
+              "text": "Watering tips and a thank-you"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-r1",
+              "text": "A clear, helpful intro post"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-r2",
+              "text": "Easy checkout and instant receipt"
+            },
+            {
+              "id": "mkt-l05-customer-journey-i1-r3",
+              "text": "Honest photos and quick answers"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l05-customer-journey-i1-l0",
+              "rightId": "mkt-l05-customer-journey-i1-r0"
+            },
+            {
+              "leftId": "mkt-l05-customer-journey-i1-l1",
+              "rightId": "mkt-l05-customer-journey-i1-r1"
+            },
+            {
+              "leftId": "mkt-l05-customer-journey-i1-l2",
+              "rightId": "mkt-l05-customer-journey-i1-r2"
+            },
+            {
+              "leftId": "mkt-l05-customer-journey-i1-l3",
+              "rightId": "mkt-l05-customer-journey-i1-r3"
+            }
+          ],
+          "learningObjective": "Match each buyer to the action that fits their stage.",
+          "difficulty": 2,
+          "prompt": "Match each buyer to the action that fits their stage. Tap a card, then its match.",
+          "explanation": "Different stages need different pushes: first impressions, trust, smooth checkout, then follow-up.",
+          "xp": 10
+        },
+        {
+          "id": "mkt-l05-customer-journey-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "mkt-l05-customer-journey",
+          "topicId": "t-marketing",
+          "type": "true_false",
+          "learningObjective": "Recognize why the after stage matters.",
+          "difficulty": 2,
+          "prompt": "A short follow-up message after purchase can bring the second purchase.",
+          "explanation": "The after stage decides whether buyers return; a friendly follow-up quietly earns the reorder.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -1560,6 +1927,84 @@
             }
           ],
           "correctAnswerId": "mkt-l06-marketing-mix-4ps-q5-a1"
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "type": "word_bank",
+          "sentence": "Change one P and the others start to ___.",
+          "bank": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i1-w0",
+              "text": "sparkle"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i1-w1",
+              "text": "freeze"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i1-w2",
+              "text": "wobble"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i1-w3",
+              "text": "vanish"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i1-w4",
+              "text": "double"
+            }
+          ],
+          "correctWordIds": [
+            "mkt-l06-marketing-mix-4ps-i1-w2"
+          ],
+          "learningObjective": "Recall how the four Ps affect each other.",
+          "difficulty": 1,
+          "prompt": "Fill the blank with the lesson word.",
+          "explanation": "The mix works as one set; a premium price clashes with a humble cart, so all four must agree.",
+          "xp": 10
+        },
+        {
+          "id": "mkt-l06-marketing-mix-4ps-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l06-marketing-mix-4ps",
+          "topicId": "t-marketing",
+          "type": "scenario_choice",
+          "answers": [
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i2-a0",
+              "text": "Halo-halo, ₱25, school gate cart, class group chat posts"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i2-a1",
+              "text": "Warm halo-halo, ₱250, warehouse far away, no promotion"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i2-a2",
+              "text": "Halo-halo, ₱25, warehouse far away, class group chat posts"
+            },
+            {
+              "id": "mkt-l06-marketing-mix-4ps-i2-a3",
+              "text": "Halo-halo, ₱250, school gate cart, class group chat posts"
+            }
+          ],
+          "correctAnswerId": "mkt-l06-marketing-mix-4ps-i2-a0",
+          "consequences": {
+            "mkt-l06-marketing-mix-4ps-i2-a0": "Cool treat, student price, gate traffic and chat posts: every P agrees with the audience.",
+            "mkt-l06-marketing-mix-4ps-i2-a1": "A melted dessert breaks the product itself; no price or channel can rescue it.",
+            "mkt-l06-marketing-mix-4ps-i2-a2": "Students will not trek to a warehouse; the right product dies at the wrong place.",
+            "mkt-l06-marketing-mix-4ps-i2-a3": "A ₱250 halo-halo clashes with a student budget no matter how good the place is."
+          },
+          "scenario": "You open a halo-halo cart for students on a tight budget.",
+          "learningObjective": "Check that the four Ps fit one audience.",
+          "difficulty": 2,
+          "prompt": "Which set of 4Ps fits together?",
+          "explanation": "The mix works when product, price, place and promotion all fit the same audience.",
+          "xp": 15
         }
       ]
     },
@@ -1802,6 +2247,93 @@
             }
           ],
           "correctAnswerId": "mkt-l07-content-social-media-q5-a3"
+        },
+        {
+          "id": "mkt-l07-content-social-media-i1",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "type": "visual_compare",
+          "options": [
+            {
+              "id": "mkt-l07-content-social-media-i1-o0",
+              "label": "Post A",
+              "spec": {
+                "layout": "poster",
+                "title": "3-step repot guide",
+                "body": "One tip, plain steps, easy to save and share.",
+                "bg": "#fff6e6",
+                "fg": "#2b1d24",
+                "accent": "#2f6f73",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "mkt-l07-content-social-media-i1-o1",
+              "label": "Post B",
+              "spec": {
+                "layout": "poster",
+                "title": "SALE!!! FOLLOW LIKE SHARE BUY NOW!!!",
+                "body": "Ten hashtags, five asks, and not a single tip anywhere",
+                "bg": "#d6a26b",
+                "fg": "#f7e08b",
+                "accent": "#d9534f",
+                "contrast": "low"
+              }
+            }
+          ],
+          "correctAnswerId": "mkt-l07-content-social-media-i1-o0",
+          "learningObjective": "Compare a value post against a cluttered hard-sell.",
+          "difficulty": 2,
+          "prompt": "Which post earns saves and follows?",
+          "explanation": "Value first, one clear message, readable colors; clutter asks for everything and gives nothing.",
+          "xp": 15
+        },
+        {
+          "id": "mkt-l07-content-social-media-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l07-content-social-media",
+          "topicId": "t-marketing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "mkt-l07-content-social-media-i2-value",
+              "label": "Gives value first"
+            },
+            {
+              "id": "mkt-l07-content-social-media-i2-sales",
+              "label": "Only pushes the sale"
+            }
+          ],
+          "items": [
+            {
+              "id": "mkt-l07-content-social-media-i2-it0",
+              "text": "A one-minute repot guide",
+              "bucketId": "mkt-l07-content-social-media-i2-value"
+            },
+            {
+              "id": "mkt-l07-content-social-media-i2-it1",
+              "text": "Buy now or regret forever",
+              "bucketId": "mkt-l07-content-social-media-i2-sales"
+            },
+            {
+              "id": "mkt-l07-content-social-media-i2-it2",
+              "text": "A customer's plant revival story",
+              "bucketId": "mkt-l07-content-social-media-i2-value"
+            },
+            {
+              "id": "mkt-l07-content-social-media-i2-it3",
+              "text": "Twenty hashtags, no tip anywhere",
+              "bucketId": "mkt-l07-content-social-media-i2-sales"
+            }
+          ],
+          "learningObjective": "Sort post ideas by the value test.",
+          "difficulty": 2,
+          "prompt": "Sort each post idea. Tap an item, then its bucket.",
+          "explanation": "The value test: would your audience save or enjoy it even without buying?",
+          "xp": 10
         }
       ]
     },
@@ -2086,6 +2618,56 @@
             "mkt-l08-simple-campaign-i1-s3",
             "mkt-l08-simple-campaign-i1-s4"
           ]
+        },
+        {
+          "id": "mkt-l08-simple-campaign-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l08-simple-campaign",
+          "topicId": "t-marketing",
+          "type": "allocate_budget",
+          "learningObjective": "Spread a small promo budget across chosen channels.",
+          "difficulty": 2,
+          "prompt": "Split the ₱500 weekend promo budget across the three channels.",
+          "explanation": "Most goes to free tastes people can try; the rest reaches dorm students where they already gather.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 500,
+          "tolerance": 20,
+          "categories": [
+            {
+              "id": "mkt-l08-simple-campaign-i2-cat0",
+              "label": "Gate handouts",
+              "min": 100,
+              "max": 200
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i2-cat1",
+              "label": "Group-chat boost",
+              "min": 100,
+              "max": 200
+            },
+            {
+              "id": "mkt-l08-simple-campaign-i2-cat2",
+              "label": "Free-taste samples",
+              "min": 150,
+              "max": 300
+            }
+          ],
+          "target": {
+            "mkt-l08-simple-campaign-i2-cat0": [
+              120,
+              180
+            ],
+            "mkt-l08-simple-campaign-i2-cat1": [
+              120,
+              180
+            ],
+            "mkt-l08-simple-campaign-i2-cat2": [
+              150,
+              250
+            ]
+          }
         }
       ]
     },
@@ -2359,6 +2941,73 @@
             }
           ],
           "sampleSolution": "Post A reach: 2000\nPost A orders: 5\nPost B reach: 300\nPost B orders: 20\nMore budget next week: Post B, because 20 orders from 300 reach beats 5 orders from 2000."
+        },
+        {
+          "id": "mkt-l09-measuring-results-i2",
+          "courseId": "marketing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "mkt-l09-measuring-results",
+          "topicId": "t-marketing",
+          "type": "match_pairs",
+          "left": [
+            {
+              "id": "mkt-l09-measuring-results-i2-l0",
+              "text": "Reach"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-l1",
+              "text": "Engagement"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-l2",
+              "text": "Orders"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-l3",
+              "text": "Cost per order"
+            }
+          ],
+          "right": [
+            {
+              "id": "mkt-l09-measuring-results-i2-r0",
+              "text": "Actual sales completed"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-r1",
+              "text": "How many people saw it"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-r2",
+              "text": "What each sale cost you"
+            },
+            {
+              "id": "mkt-l09-measuring-results-i2-r3",
+              "text": "Reactions, comments and saves"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "mkt-l09-measuring-results-i2-l0",
+              "rightId": "mkt-l09-measuring-results-i2-r0"
+            },
+            {
+              "leftId": "mkt-l09-measuring-results-i2-l1",
+              "rightId": "mkt-l09-measuring-results-i2-r1"
+            },
+            {
+              "leftId": "mkt-l09-measuring-results-i2-l2",
+              "rightId": "mkt-l09-measuring-results-i2-r2"
+            },
+            {
+              "leftId": "mkt-l09-measuring-results-i2-l3",
+              "rightId": "mkt-l09-measuring-results-i2-r3"
+            }
+          ],
+          "learningObjective": "Match marketing metrics to what they measure.",
+          "difficulty": 2,
+          "prompt": "Match each metric to its meaning. Tap a card, then its match.",
+          "explanation": "Reach counts eyes, engagement counts actions, orders count business, cost per order counts efficiency.",
+          "xp": 10
         }
       ]
     }

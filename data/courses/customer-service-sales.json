@@ -310,6 +310,96 @@
             }
           ],
           "correctAnswerId": "cs-l01-good-customer-service-q5-a2"
+        },
+        {
+          "id": "cs-l01-good-customer-service-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort each habit: welcome or drive-away?",
+          "learningObjective": "Sort service habits by the feeling they create.",
+          "explanation": "Greetings, thanks and attention make customers respected; distraction and arguments send them elsewhere.",
+          "buckets": [
+            {
+              "id": "cs-l01-good-customer-service-i1-b0",
+              "label": "Makes customers feel welcome"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-b1",
+              "label": "Drives customers away"
+            }
+          ],
+          "items": [
+            {
+              "id": "cs-l01-good-customer-service-i1-t0",
+              "text": "Greet each person who enters",
+              "bucketId": "cs-l01-good-customer-service-i1-b0"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-t1",
+              "text": "Thank customers for waiting patiently",
+              "bucketId": "cs-l01-good-customer-service-i1-b0"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-t2",
+              "text": "Smile while taking an order",
+              "bucketId": "cs-l01-good-customer-service-i1-b0"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-t3",
+              "text": "Scroll your phone at the counter",
+              "bucketId": "cs-l01-good-customer-service-i1-b1"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-t4",
+              "text": "Argue over a small mistake",
+              "bucketId": "cs-l01-good-customer-service-i1-b1"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i1-t5",
+              "text": "Ignore questions while restocking",
+              "bucketId": "cs-l01-good-customer-service-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "cs-l01-good-customer-service-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l01-good-customer-service",
+          "topicId": "t-customer-service",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the suki habit.",
+          "learningObjective": "Explain how small memory habits build goodwill.",
+          "explanation": "Remembering a regular preference shows attention, and attention is what makes people return.",
+          "sentence": "A suki buys rice every week; remembering their ___ brand makes them feel valued.",
+          "bank": [
+            {
+              "id": "cs-l01-good-customer-service-i2-w0",
+              "text": "usual"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i2-w1",
+              "text": "random"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i2-w2",
+              "text": "borrowed"
+            },
+            {
+              "id": "cs-l01-good-customer-service-i2-w3",
+              "text": "expensive"
+            }
+          ],
+          "correctWordIds": [
+            "cs-l01-good-customer-service-i2-w0"
+          ]
         }
       ]
     },
@@ -552,6 +642,98 @@
             }
           ],
           "correctAnswerId": "cs-l02-understanding-customer-needs-q5-a2"
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Match each request to the need behind it.",
+          "learningObjective": "Identify the need hiding behind a stated request.",
+          "explanation": "Requests name products; the need is the problem or moment the product must serve.",
+          "left": [
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-l0",
+              "text": "Asks where the umbrellas are"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-l1",
+              "text": "Orders a large coffee to go"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-l2",
+              "text": "Wants the fanciest cake on display"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-r0",
+              "text": "Needs to stay dry in the rain"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-r1",
+              "text": "Needs to stay awake on a night shift"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i1-r2",
+              "text": "Wants to celebrate a small win"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l02-understanding-customer-needs-i1-l0",
+              "rightId": "cs-l02-understanding-customer-needs-i1-r0"
+            },
+            {
+              "leftId": "cs-l02-understanding-customer-needs-i1-l1",
+              "rightId": "cs-l02-understanding-customer-needs-i1-r1"
+            },
+            {
+              "leftId": "cs-l02-understanding-customer-needs-i1-l2",
+              "rightId": "cs-l02-understanding-customer-needs-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "cs-l02-understanding-customer-needs-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l02-understanding-customer-needs",
+          "topicId": "t-customer-service",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Arrange the needs-discovery flow.",
+          "learningObjective": "Sequence steps for uncovering a real need.",
+          "explanation": "Request first, situation next, confirm the need, then match the recommendation to it.",
+          "steps": [
+            {
+              "id": "cs-l02-understanding-customer-needs-i2-s1",
+              "text": "Ask about the situation behind it"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i2-s0",
+              "text": "Listen to the stated request"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i2-s3",
+              "text": "Recommend what fits the need, not just the price tag"
+            },
+            {
+              "id": "cs-l02-understanding-customer-needs-i2-s2",
+              "text": "Restate the real need to confirm it"
+            }
+          ],
+          "correctOrder": [
+            "cs-l02-understanding-customer-needs-i2-s0",
+            "cs-l02-understanding-customer-needs-i2-s1",
+            "cs-l02-understanding-customer-needs-i2-s2",
+            "cs-l02-understanding-customer-needs-i2-s3"
+          ]
         }
       ]
     },
@@ -811,24 +993,59 @@
           "xp": 15,
           "answers": [
             {
-              "id": "cs-l03-active-listening-questions-i1-a0",
+              "id": "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a0",
               "text": "Send the return policy right away so she knows the rules"
             },
             {
-              "id": "cs-l03-active-listening-questions-i1-a1",
+              "id": "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a1",
               "text": "Paraphrase, then ask: how were you hoping it would look or fit?"
             },
             {
-              "id": "cs-l03-active-listening-questions-i1-a2",
+              "id": "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a2",
               "text": "Offer a free blouse from the new arrivals to end the complaint fast"
             }
           ],
-          "correctAnswerId": "cs-l03-active-listening-questions-i1-a1",
+          "correctAnswerId": "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a1",
           "consequences": {
-            "cs-l03-active-listening-questions-i1-a0": "You answered a feeling with rules; she has not even said what she wants yet, so this feels dismissive.",
-            "cs-l03-active-listening-questions-i1-a1": "She feels heard, and her answer tells you whether this needs a styling tip, an exchange or a return.",
-            "cs-l03-active-listening-questions-i1-a2": "You spent stock before knowing the problem; the real issue may have needed one sentence of styling advice."
+            "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a0": "You answered a feeling with rules; she has not even said what she wants yet, so this feels dismissive.",
+            "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a1": "She feels heard, and her answer tells you whether this needs a styling tip, an exchange or a return.",
+            "cs-l03-active-listening-questions-i1-cs-l03-active-listening-questions-i1-a2": "You spent stock before knowing the problem; the real issue may have needed one sentence of styling advice."
           }
+        },
+        {
+          "id": "cs-l03-active-listening-questions-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l03-active-listening-questions",
+          "topicId": "t-customer-service",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the listening proof.",
+          "learningObjective": "Recall how to prove you heard the customer.",
+          "explanation": "Restating confirms you truly heard it before you act on a guess.",
+          "sentence": "A buyer sends a long, confusing chat. Prove you listened: ___ their main point back first.",
+          "bank": [
+            {
+              "id": "cs-l03-active-listening-questions-i2-w0",
+              "text": "restate"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-i2-w1",
+              "text": "debate"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-i2-w2",
+              "text": "guess"
+            },
+            {
+              "id": "cs-l03-active-listening-questions-i2-w3",
+              "text": "skip"
+            }
+          ],
+          "correctWordIds": [
+            "cs-l03-active-listening-questions-i2-w0"
+          ]
         }
       ]
     },
@@ -1071,6 +1288,98 @@
             }
           ],
           "correctAnswerId": "cs-l04-communicating-professionally-q5-a2"
+        },
+        {
+          "id": "cs-l04-communicating-professionally-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort each chat line: professional or not?",
+          "learningObjective": "Tell professional chat replies from careless ones.",
+          "explanation": "In chat your writing is your tone: warm full sentences sound professional; clipped snips do not.",
+          "buckets": [
+            {
+              "id": "cs-l04-communicating-professionally-i1-b0",
+              "label": "Professional reply"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-b1",
+              "label": "Careless reply"
+            }
+          ],
+          "items": [
+            {
+              "id": "cs-l04-communicating-professionally-i1-t0",
+              "text": "Good morning! How can I help today?",
+              "bucketId": "cs-l04-communicating-professionally-i1-b0"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-t1",
+              "text": "Let me check that for you now.",
+              "bucketId": "cs-l04-communicating-professionally-i1-b0"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-t2",
+              "text": "Apologies for the delay - here is what happened.",
+              "bucketId": "cs-l04-communicating-professionally-i1-b0"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-t3",
+              "text": "Whatever. Ask someone else.",
+              "bucketId": "cs-l04-communicating-professionally-i1-b1"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-t4",
+              "text": "Can't you read the product page?",
+              "bucketId": "cs-l04-communicating-professionally-i1-b1"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i1-t5",
+              "text": "Not my problem; that's the courier.",
+              "bucketId": "cs-l04-communicating-professionally-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "cs-l04-communicating-professionally-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m1",
+          "lessonId": "cs-l04-communicating-professionally",
+          "topicId": "t-customer-service",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Arrange a professional chat reply.",
+          "learningObjective": "Sequence the parts of a professional reply.",
+          "explanation": "Greet, answer, guide, close: a reply that informs and respects the customer in four beats.",
+          "steps": [
+            {
+              "id": "cs-l04-communicating-professionally-i2-s2",
+              "text": "Give the next step or timeline"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i2-s0",
+              "text": "Greet the customer warmly"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i2-s3",
+              "text": "Close politely and offer more help"
+            },
+            {
+              "id": "cs-l04-communicating-professionally-i2-s1",
+              "text": "Answer their actual question"
+            }
+          ],
+          "correctOrder": [
+            "cs-l04-communicating-professionally-i2-s0",
+            "cs-l04-communicating-professionally-i2-s1",
+            "cs-l04-communicating-professionally-i2-s2",
+            "cs-l04-communicating-professionally-i2-s3"
+          ]
         }
       ]
     },
@@ -1309,6 +1618,75 @@
             }
           ],
           "correctAnswerId": "cs-l05-explaining-products-honestly-q5-a3"
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Match each exaggerated claim to its honest version.",
+          "learningObjective": "Rewrite exaggerated claims honestly.",
+          "explanation": "Honest versions keep the real benefit and drop the impossible promise; trust survives limits.",
+          "left": [
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-l0",
+              "text": "This charger charges any phone in ten minutes"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-l1",
+              "text": "This umbrella will never, ever break"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-l2",
+              "text": "This soap whitens skin in one week"
+            }
+          ],
+          "right": [
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-r0",
+              "text": "It fast-charges most models, not all"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-r1",
+              "text": "It handles rain, not strong winds"
+            },
+            {
+              "id": "cs-l05-explaining-products-honestly-i1-r2",
+              "text": "Results vary; most see changes within a month"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cs-l05-explaining-products-honestly-i1-l0",
+              "rightId": "cs-l05-explaining-products-honestly-i1-r0"
+            },
+            {
+              "leftId": "cs-l05-explaining-products-honestly-i1-l1",
+              "rightId": "cs-l05-explaining-products-honestly-i1-r1"
+            },
+            {
+              "leftId": "cs-l05-explaining-products-honestly-i1-l2",
+              "rightId": "cs-l05-explaining-products-honestly-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "cs-l05-explaining-products-honestly-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l05-explaining-products-honestly",
+          "topicId": "t-customer-service",
+          "type": "true_false",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Honest selling means listing every tiny flaw of a product, just to be safe.",
+          "learningObjective": "Judge what honest explanation requires.",
+          "explanation": "Reveal the limits that matter to the customer's need, not an avalanche of trivia.",
+          "correctAnswer": false
         }
       ]
     },
@@ -1562,27 +1940,62 @@
           "xp": 15,
           "steps": [
             {
-              "id": "cs-l06-handling-complaints-i1-s2",
+              "id": "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s2",
               "text": "Move to the fix you can do now, like remaking the drink right away"
             },
             {
-              "id": "cs-l06-handling-complaints-i1-s3",
+              "id": "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s3",
               "text": "Follow up briefly to confirm the remade order is right"
             },
             {
-              "id": "cs-l06-handling-complaints-i1-s0",
+              "id": "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s0",
               "text": "Listen fully without interrupting while the customer explains"
             },
             {
-              "id": "cs-l06-handling-complaints-i1-s1",
+              "id": "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s1",
               "text": "Acknowledge the feeling: \"I can see you feel ignored, and I am sorry about the wait.\""
             }
           ],
           "correctOrder": [
-            "cs-l06-handling-complaints-i1-s0",
-            "cs-l06-handling-complaints-i1-s1",
-            "cs-l06-handling-complaints-i1-s2",
-            "cs-l06-handling-complaints-i1-s3"
+            "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s0",
+            "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s1",
+            "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s2",
+            "cs-l06-handling-complaints-i1-cs-l06-handling-complaints-i1-s3"
+          ]
+        },
+        {
+          "id": "cs-l06-handling-complaints-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l06-handling-complaints",
+          "topicId": "t-customer-service",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the calming first line.",
+          "learningObjective": "Recall the calming first line for complaints.",
+          "explanation": "Acknowledging and apologizing for the experience calms the talk before facts and fixes.",
+          "sentence": "The angry customer finishes. Your first line: 'I am ___ you had this experience - let us fix it.'",
+          "bank": [
+            {
+              "id": "cs-l06-handling-complaints-i2-w0",
+              "text": "sorry"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i2-w1",
+              "text": "glad"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i2-w2",
+              "text": "curious"
+            },
+            {
+              "id": "cs-l06-handling-complaints-i2-w3",
+              "text": "amused"
+            }
+          ],
+          "correctWordIds": [
+            "cs-l06-handling-complaints-i2-w0"
           ]
         }
       ]
@@ -1826,6 +2239,98 @@
             }
           ],
           "correctAnswerId": "cs-l07-resolving-problems-fairly-q5-a2"
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-i1",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Arrange the fair-resolution flow.",
+          "learningObjective": "Sequence a fair problem-resolution process.",
+          "explanation": "Facts before verdicts: listen, investigate, state the policy, offer real options, then confirm the fix.",
+          "steps": [
+            {
+              "id": "cs-l07-resolving-problems-fairly-i1-s1",
+              "text": "Check the records and ask your own questions"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-i1-s3",
+              "text": "Offer real options and agree on one together"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-i1-s0",
+              "text": "Listen and note the customer's facts"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-i1-s2",
+              "text": "Explain what the policy allows, honestly"
+            },
+            {
+              "id": "cs-l07-resolving-problems-fairly-i1-s4",
+              "text": "Confirm the customer is satisfied after the fix"
+            }
+          ],
+          "correctOrder": [
+            "cs-l07-resolving-problems-fairly-i1-s0",
+            "cs-l07-resolving-problems-fairly-i1-s1",
+            "cs-l07-resolving-problems-fairly-i1-s2",
+            "cs-l07-resolving-problems-fairly-i1-s3",
+            "cs-l07-resolving-problems-fairly-i1-s4"
+          ]
+        },
+        {
+          "id": "cs-l07-resolving-problems-fairly-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l07-resolving-problems-fairly",
+          "topicId": "t-customer-service",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Allocate the stall's ₱300 goodwill budget.",
+          "learningObjective": "Split a goodwill budget to fix a service failure fairly.",
+          "explanation": "Fix the order first, add a small next-visit gesture, then refund the fee - fair within budget.",
+          "currencyLabel": "₱",
+          "total": 300,
+          "tolerance": 20,
+          "categories": [
+            {
+              "id": "remake",
+              "label": "Remake the wrong order",
+              "min": 80,
+              "max": 160
+            },
+            {
+              "id": "coupon",
+              "label": "Discount coupon for the next visit",
+              "min": 60,
+              "max": 150
+            },
+            {
+              "id": "refund",
+              "label": "Refund the delivery fee",
+              "min": 40,
+              "max": 100
+            }
+          ],
+          "target": {
+            "remake": [
+              100,
+              140
+            ],
+            "coupon": [
+              90,
+              130
+            ],
+            "refund": [
+              50,
+              80
+            ]
+          }
         }
       ]
     },
@@ -2106,6 +2611,61 @@
             }
           ],
           "sampleSolution": "Greeting: Hi Aling Rosa, this is Marco from KV Repair Shop.\nCheck-in question: Is your phone charging properly today?\nOffer of help: If anything still feels off, bring it back this week and we will check it for free.\nSign-off: Thank you for trusting our shop! — Marco"
+        },
+        {
+          "id": "cs-l08-followup-and-loyalty-i2",
+          "courseId": "customer-service-sales",
+          "moduleId": "m2",
+          "lessonId": "cs-l08-followup-and-loyalty",
+          "topicId": "t-customer-service",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort each habit: builds loyalty or breaks it?",
+          "learningObjective": "Sort habits into loyalty-builders and loyalty-killers.",
+          "explanation": "Loyalty grows from kept promises and remembered preferences, not pressure after the payment.",
+          "buckets": [
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-b0",
+              "label": "Builds loyalty"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-b1",
+              "label": "Breaks loyalty"
+            }
+          ],
+          "items": [
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t0",
+              "text": "Keep promises about dates and prices",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b0"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t1",
+              "text": "Learn regulars' names and preferences",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b0"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t2",
+              "text": "Act quickly on feedback you receive",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b0"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t3",
+              "text": "Overpromise just to close a sale",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b1"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t4",
+              "text": "Ignore messages after payment clears",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b1"
+            },
+            {
+              "id": "cs-l08-followup-and-loyalty-i2-t5",
+              "text": "Push unneeded add-ons every visit",
+              "bucketId": "cs-l08-followup-and-loyalty-i2-b1"
+            }
+          ]
         }
       ]
     }

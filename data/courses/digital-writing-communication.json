@@ -315,6 +315,100 @@
             }
           ],
           "correctAnswerId": "dw-l01-know-your-audience-q5-a3"
+        },
+        {
+          "id": "dw-l01-know-your-audience-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "type": "match_pairs",
+          "left": [
+            {
+              "id": "dw-l01-know-your-audience-i1-l0",
+              "text": "Exhausted classmates after exams"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i1-l1",
+              "text": "Barangay officials reading a request"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i1-l2",
+              "text": "Teens joining a basketball clinic"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l01-know-your-audience-i1-r0",
+              "text": "Respectful, complete and plainly written"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i1-r1",
+              "text": "Short, energetic lines about what to bring"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i1-r2",
+              "text": "Warm, brief, straight to the facts"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l01-know-your-audience-i1-l0",
+              "rightId": "dw-l01-know-your-audience-i1-r0"
+            },
+            {
+              "leftId": "dw-l01-know-your-audience-i1-l1",
+              "rightId": "dw-l01-know-your-audience-i1-r1"
+            },
+            {
+              "leftId": "dw-l01-know-your-audience-i1-l2",
+              "rightId": "dw-l01-know-your-audience-i1-r2"
+            }
+          ],
+          "learningObjective": "Match tone to the reader you picture.",
+          "difficulty": 2,
+          "prompt": "Match each reader to the tone that fits. Tap a card on the left, then its match.",
+          "explanation": "Each reader needs different energy: warmth for tired friends, respect and detail for officials, hype for teens.",
+          "xp": 10
+        },
+        {
+          "id": "dw-l01-know-your-audience-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l01-know-your-audience",
+          "topicId": "t-digital-writing",
+          "type": "word_bank",
+          "sentence": "Before drafting, picture one ___ who will actually read the message.",
+          "bank": [
+            {
+              "id": "dw-l01-know-your-audience-i2-w0",
+              "text": "hashtag"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i2-w1",
+              "text": "reader"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i2-w2",
+              "text": "font"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i2-w3",
+              "text": "algorithm"
+            },
+            {
+              "id": "dw-l01-know-your-audience-i2-w4",
+              "text": "courier"
+            }
+          ],
+          "correctWordIds": [
+            "dw-l01-know-your-audience-i2-w1"
+          ],
+          "learningObjective": "Recall the first habit of audience-focused writing.",
+          "difficulty": 1,
+          "prompt": "Complete the sentence from the lesson.",
+          "explanation": "Writing for one real reader chooses your words and details for you.",
+          "xp": 10
         }
       ]
     },
@@ -557,6 +651,90 @@
             }
           ],
           "correctAnswerId": "dw-l02-purpose-and-clarity-q5-a1"
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-leads",
+              "label": "Leads with the point"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-buries",
+              "label": "Buries the point"
+            }
+          ],
+          "items": [
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-it0",
+              "text": "Cancelled: practice moves to Thursday, 4 p.m.",
+              "bucketId": "dw-l02-purpose-and-clarity-i1-leads"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-it1",
+              "text": "A situation has occurred with your order, good day",
+              "bucketId": "dw-l02-purpose-and-clarity-i1-buries"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-it2",
+              "text": "Your reserved ukay jacket is ready for pickup today",
+              "bucketId": "dw-l02-purpose-and-clarity-i1-leads"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i1-it3",
+              "text": "Hello and warm greetings from our humble little shop",
+              "bucketId": "dw-l02-purpose-and-clarity-i1-buries"
+            }
+          ],
+          "learningObjective": "Sort openings that lead from ones that bury the point.",
+          "difficulty": 2,
+          "prompt": "Sort each opening line. Tap an item, then its bucket.",
+          "explanation": "Readers scan, so the news must survive the first seconds instead of hiding behind warm-up words.",
+          "xp": 10
+        },
+        {
+          "id": "dw-l02-purpose-and-clarity-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l02-purpose-and-clarity",
+          "topicId": "t-digital-writing",
+          "type": "scenario_choice",
+          "answers": [
+            {
+              "id": "dw-l02-purpose-and-clarity-i2-a0",
+              "text": "Yes, in stock; it ships tomorrow and arrives Thursday"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i2-a1",
+              "text": "Greetings and thanks for your kind patronage of our store"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i2-a2",
+              "text": "Please hold, we are reviewing many orders right now"
+            },
+            {
+              "id": "dw-l02-purpose-and-clarity-i2-a3",
+              "text": "Check our page bio for all shipping details"
+            }
+          ],
+          "correctAnswerId": "dw-l02-purpose-and-clarity-i2-a0",
+          "consequences": {
+            "dw-l02-purpose-and-clarity-i2-a0": "The answer lands in the first line: availability and ship date, exactly what the buyer needs to decide.",
+            "dw-l02-purpose-and-clarity-i2-a1": "Warm words delay the answer; the buyer still knows nothing about stock or shipping.",
+            "dw-l02-purpose-and-clarity-i2-a2": "'Please hold' creates worry instead of information and invites the buyer to shop elsewhere.",
+            "dw-l02-purpose-and-clarity-i2-a3": "Deflecting to the bio adds a hunt; clear answers belong in the reply itself."
+          },
+          "scenario": "A buyer messages your online shop: 'Is this still available? When can it ship?'",
+          "learningObjective": "Lead a chat reply with the answer.",
+          "difficulty": 2,
+          "prompt": "Which first line leads with the point?",
+          "explanation": "Purpose first: answer the exact question asked, then add anything the buyer needs.",
+          "xp": 15
         }
       ]
     },
@@ -799,6 +977,57 @@
             }
           ],
           "correctAnswerId": "dw-l03-ideas-and-paragraphs-q5-a2"
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "type": "order_steps",
+          "steps": [
+            {
+              "id": "dw-l03-ideas-and-paragraphs-i1-s0",
+              "text": "Third paragraph: explain how to register"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-i1-s1",
+              "text": "Close with a contact person"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-i1-s2",
+              "text": "First paragraph: state the event, date and venue"
+            },
+            {
+              "id": "dw-l03-ideas-and-paragraphs-i1-s3",
+              "text": "Second paragraph: describe the games and teams"
+            }
+          ],
+          "correctOrder": [
+            "dw-l03-ideas-and-paragraphs-i1-s2",
+            "dw-l03-ideas-and-paragraphs-i1-s3",
+            "dw-l03-ideas-and-paragraphs-i1-s0",
+            "dw-l03-ideas-and-paragraphs-i1-s1"
+          ],
+          "learningObjective": "Order announcement paragraphs so information arrives when needed.",
+          "difficulty": 2,
+          "prompt": "Arrange the announcement's paragraphs in order.",
+          "explanation": "Basics first, then activities, then registration: no reader needs a fact that arrives later.",
+          "xp": 15
+        },
+        {
+          "id": "dw-l03-ideas-and-paragraphs-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l03-ideas-and-paragraphs",
+          "topicId": "t-digital-writing",
+          "type": "true_false",
+          "learningObjective": "Recall the fix for an overloaded paragraph.",
+          "difficulty": 1,
+          "prompt": "A paragraph covering two ideas should be split into two.",
+          "explanation": "One container, one idea: splitting restores the structure that makes posts skimmable.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -1041,6 +1270,95 @@
             }
           ],
           "correctAnswerId": "dw-l04-writing-headlines-q5-a1"
+        },
+        {
+          "id": "dw-l04-writing-headlines-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "dw-l04-writing-headlines-i1-honest",
+              "label": "Specific and honest"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i1-bait",
+              "label": "Vague or clickbait"
+            }
+          ],
+          "items": [
+            {
+              "id": "dw-l04-writing-headlines-i1-it0",
+              "text": "You will regret missing this, click now",
+              "bucketId": "dw-l04-writing-headlines-i1-bait"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i1-it1",
+              "text": "Blood donation drive, Sunday, barangay hall",
+              "bucketId": "dw-l04-writing-headlines-i1-honest"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i1-it2",
+              "text": "Something huge is coming, stay tuned",
+              "bucketId": "dw-l04-writing-headlines-i1-bait"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i1-it3",
+              "text": "Five ukay finds under one hundred pesos",
+              "bucketId": "dw-l04-writing-headlines-i1-honest"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i1-it4",
+              "text": "This post will change your life forever",
+              "bucketId": "dw-l04-writing-headlines-i1-bait"
+            }
+          ],
+          "learningObjective": "Separate honest, specific headlines from clickbait.",
+          "difficulty": 2,
+          "prompt": "Sort each headline. Tap an item, then its bucket.",
+          "explanation": "Specific headlines promise what the post delivers; vague ones win clicks once and lose trust.",
+          "xp": 10
+        },
+        {
+          "id": "dw-l04-writing-headlines-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l04-writing-headlines",
+          "topicId": "t-digital-writing",
+          "type": "word_bank",
+          "sentence": "A headline is a ___ that the post below must keep.",
+          "bank": [
+            {
+              "id": "dw-l04-writing-headlines-i2-w0",
+              "text": "rumor"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i2-w1",
+              "text": "decoration"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i2-w2",
+              "text": "promise"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i2-w3",
+              "text": "password"
+            },
+            {
+              "id": "dw-l04-writing-headlines-i2-w4",
+              "text": "discount"
+            }
+          ],
+          "correctWordIds": [
+            "dw-l04-writing-headlines-i2-w2"
+          ],
+          "learningObjective": "Recall what a headline is in the lesson.",
+          "difficulty": 1,
+          "prompt": "Complete the sentence from the lesson.",
+          "explanation": "The headline promises and the body keeps it; breaking that promise costs reader trust.",
+          "xp": 10
         }
       ]
     },
@@ -1325,6 +1643,45 @@
             "dw-l05-professional-email-i1-s3",
             "dw-l05-professional-email-i1-s4"
           ]
+        },
+        {
+          "id": "dw-l05-professional-email-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m1",
+          "lessonId": "dw-l05-professional-email",
+          "topicId": "t-digital-writing",
+          "type": "scenario_choice",
+          "answers": [
+            {
+              "id": "dw-l05-professional-email-i2-a0",
+              "text": "May we borrow the sound system Friday, returning Saturday?"
+            },
+            {
+              "id": "dw-l05-professional-email-i2-a1",
+              "text": "Please send the sound system at your convenience"
+            },
+            {
+              "id": "dw-l05-professional-email-i2-a2",
+              "text": "We might need some equipment for an upcoming event"
+            },
+            {
+              "id": "dw-l05-professional-email-i2-a3",
+              "text": "Kindly consider our humble request for your support"
+            }
+          ],
+          "correctAnswerId": "dw-l05-professional-email-i2-a0",
+          "consequences": {
+            "dw-l05-professional-email-i2-a0": "Dates plus a return plan make the request checkable; the coordinator can simply answer yes or no.",
+            "dw-l05-professional-email-i2-a1": "'Convenience' is not a schedule; the coordinator cannot plan delivery around a vague time.",
+            "dw-l05-professional-email-i2-a2": "No equipment named and no date given; the reader must guess what is actually being asked.",
+            "dw-l05-professional-email-i2-a3": "Polite filler with no specific item, date or action is impossible to grant."
+          },
+          "scenario": "Your campus org emails the student affairs coordinator to borrow the sound system for the fiesta booth.",
+          "learningObjective": "State an email request so a yes is easy.",
+          "difficulty": 2,
+          "prompt": "Which request is plain and answerable?",
+          "explanation": "A plain request names the item, the day and the return; that is easy to approve.",
+          "xp": 15
         }
       ]
     },
@@ -1602,6 +1959,48 @@
             "dw-l06-social-media-captions-i1-a1": "The caption now matches how people read feeds: hook first, essentials second, exactly one call to action.",
             "dw-l06-social-media-captions-i1-a2": "Without essentials like price and how to order, interested scrollers have nothing to act on."
           }
+        },
+        {
+          "id": "dw-l06-social-media-captions-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l06-social-media-captions",
+          "topicId": "t-digital-writing",
+          "type": "visual_compare",
+          "options": [
+            {
+              "id": "dw-l06-social-media-captions-i2-o0",
+              "label": "Post A",
+              "spec": {
+                "layout": "poster",
+                "title": "NEW DRESS!!! LIKE SHARE FOLLOW TAG 3 FRIENDS",
+                "body": "Five asks, tiny text, price buried at the bottom of a long story",
+                "bg": "#d6a26b",
+                "fg": "#f7e08b",
+                "accent": "#e8833a",
+                "contrast": "low"
+              }
+            },
+            {
+              "id": "dw-l06-social-media-captions-i2-o1",
+              "label": "Post B",
+              "spec": {
+                "layout": "poster",
+                "title": "New linen dress, ₱450",
+                "body": "Small to XL. Message SUN to reserve yours.",
+                "bg": "#fff6e6",
+                "fg": "#1f1a2e",
+                "accent": "#9c2f3a",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "dw-l06-social-media-captions-i2-o1",
+          "learningObjective": "Compare a clean caption post with a cluttered one.",
+          "difficulty": 2,
+          "prompt": "Which caption post survives a fast scroll?",
+          "explanation": "High contrast, short lines and one ask get read; the cluttered post buries price and action.",
+          "xp": 15
         }
       ]
     },
@@ -1844,6 +2243,116 @@
             }
           ],
           "correctAnswerId": "dw-l07-inclusive-accessible-writing-q5-a2"
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "type": "sort_buckets",
+          "buckets": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-plain",
+              "label": "Readable by everyone"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-hidden",
+              "label": "Some readers miss it"
+            }
+          ],
+          "items": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it0",
+              "text": "Date and fee written in the caption text",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-plain"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it1",
+              "text": "Date only inside a photo of the poster",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-hidden"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it2",
+              "text": "Short plain sentences anyone can skim",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-plain"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it3",
+              "text": "Deadline shown only by a green emoji",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-hidden"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it4",
+              "text": "Contact details described in plain words",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-plain"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i1-it5",
+              "text": "Fee announced only in a voice note",
+              "bucketId": "dw-l07-inclusive-accessible-writing-i1-hidden"
+            }
+          ],
+          "learningObjective": "Sort accessible choices from ones that exclude readers.",
+          "difficulty": 2,
+          "prompt": "Sort each choice. Tap an item, then its bucket.",
+          "explanation": "Screen readers and hurried readers need facts in plain text, not only in images, color or audio.",
+          "xp": 10
+        },
+        {
+          "id": "dw-l07-inclusive-accessible-writing-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l07-inclusive-accessible-writing",
+          "topicId": "t-digital-writing",
+          "type": "match_pairs",
+          "left": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-l0",
+              "text": "A blind follower using a screen reader"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-l1",
+              "text": "A reader who cannot see red text"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-l2",
+              "text": "A newcomer who misses local idioms"
+            }
+          ],
+          "right": [
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-r0",
+              "text": "Swap idioms for plain everyday phrases"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-r1",
+              "text": "Put key facts in plain caption text"
+            },
+            {
+              "id": "dw-l07-inclusive-accessible-writing-i2-r2",
+              "text": "Label the fee with words, not color"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-i2-l0",
+              "rightId": "dw-l07-inclusive-accessible-writing-i2-r0"
+            },
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-i2-l1",
+              "rightId": "dw-l07-inclusive-accessible-writing-i2-r1"
+            },
+            {
+              "leftId": "dw-l07-inclusive-accessible-writing-i2-l2",
+              "rightId": "dw-l07-inclusive-accessible-writing-i2-r2"
+            }
+          ],
+          "learningObjective": "Match reader barriers to their inclusive fixes.",
+          "difficulty": 2,
+          "prompt": "Match each reader to the inclusive fix. Tap a card, then its match.",
+          "explanation": "Plain text, labeled colors and everyday words let every reader receive the same message.",
+          "xp": 10
         }
       ]
     },
@@ -2086,6 +2595,82 @@
             }
           ],
           "correctAnswerId": "dw-l08-editing-proofreading-q5-a3"
+        },
+        {
+          "id": "dw-l08-editing-proofreading-i1",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "type": "word_bank",
+          "sentence": "Proofread after a short ___ so the text looks unfamiliar again.",
+          "bank": [
+            {
+              "id": "dw-l08-editing-proofreading-i1-w0",
+              "text": "repost"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i1-w1",
+              "text": "boost"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i1-w2",
+              "text": "break"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i1-w3",
+              "text": "filter"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i1-w4",
+              "text": "discount"
+            }
+          ],
+          "correctWordIds": [
+            "dw-l08-editing-proofreading-i1-w2"
+          ],
+          "learningObjective": "Recall the routine habit that exposes surface errors.",
+          "difficulty": 1,
+          "prompt": "Fill the blank with the right word.",
+          "explanation": "After a break your brain stops reading what it meant and finally sees what it typed.",
+          "xp": 10
+        },
+        {
+          "id": "dw-l08-editing-proofreading-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l08-editing-proofreading",
+          "topicId": "t-digital-writing",
+          "type": "order_steps",
+          "steps": [
+            {
+              "id": "dw-l08-editing-proofreading-i2-s0",
+              "text": "Proofread slowly, reading aloud to catch typos"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i2-s1",
+              "text": "Finish the draft, then take a short break"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i2-s2",
+              "text": "Double-check names, dates and amounts before posting"
+            },
+            {
+              "id": "dw-l08-editing-proofreading-i2-s3",
+              "text": "Edit the structure: main point first, one idea per paragraph"
+            }
+          ],
+          "correctOrder": [
+            "dw-l08-editing-proofreading-i2-s1",
+            "dw-l08-editing-proofreading-i2-s3",
+            "dw-l08-editing-proofreading-i2-s0",
+            "dw-l08-editing-proofreading-i2-s2"
+          ],
+          "learningObjective": "Sequence the editing and proofreading routine.",
+          "difficulty": 2,
+          "prompt": "Arrange the pre-post routine in order.",
+          "explanation": "Structure first, then surface errors, then facts: each pass works best on a settled text.",
+          "xp": 15
         }
       ]
     },
@@ -2373,6 +2958,48 @@
             }
           ],
           "sampleSolution": "Reader and purpose: Youth residents of Barangay Malinis; we want them to show up with gloves.\nFirst line: Clean-up day is this Saturday, 7 a.m. at the covered court — bring gloves and a water bottle.\nOne action to end with: Comment your name to confirm your slot.\nProofread pass: Re-checked the date (Saturday, not Sunday), the 7 a.m. time and the place after a ten-minute break."
+        },
+        {
+          "id": "dw-l09-first-writing-project-i2",
+          "courseId": "digital-writing-communication",
+          "moduleId": "m2",
+          "lessonId": "dw-l09-first-writing-project",
+          "topicId": "t-digital-writing",
+          "type": "visual_compare",
+          "options": [
+            {
+              "id": "dw-l09-first-writing-project-i2-o0",
+              "label": "Post A",
+              "spec": {
+                "layout": "poster",
+                "title": "Clean-up Day: Saturday, 7 a.m.",
+                "body": "Covered court. Bring gloves and water. Comment your name to join.",
+                "bg": "#fff6e6",
+                "fg": "#2b1d24",
+                "accent": "#3f6b3a",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "dw-l09-first-writing-project-i2-o1",
+              "label": "Post B",
+              "spec": {
+                "layout": "poster",
+                "title": "GRAND CLEAN-UP EXTRAVAGANZA!!!",
+                "body": "Long history, prizes, hashtags, and the meeting time hidden in the last line",
+                "bg": "#e8833a",
+                "fg": "#f7e08b",
+                "accent": "#d9534f",
+                "contrast": "low"
+              }
+            }
+          ],
+          "correctAnswerId": "dw-l09-first-writing-project-i2-o0",
+          "learningObjective": "Judge announcement layouts like a reader would.",
+          "difficulty": 2,
+          "prompt": "Which announcement post will readers act on?",
+          "explanation": "Date, place and one action up front get people moving; clutter hides the only facts that matter.",
+          "xp": 15
         }
       ]
     }

@@ -317,6 +317,88 @@
             }
           ],
           "correctAnswerId": "fl-l01-how-freelancing-works-q5-a0"
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Freelance or regular job? Sort each line.",
+          "learningObjective": "Contrast freelancing with a regular job.",
+          "explanation": "Freelancers choose projects and invoice per job; employees trade that freedom for fixed pay and schedules.",
+          "buckets": [
+            {
+              "id": "fl-l01-how-freelancing-works-i1-b0",
+              "label": "Freelancing"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i1-b1",
+              "label": "Regular job"
+            }
+          ],
+          "items": [
+            {
+              "id": "fl-l01-how-freelancing-works-i1-t0",
+              "text": "You choose which clients to take",
+              "bucketId": "fl-l01-how-freelancing-works-i1-b0"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i1-t1",
+              "text": "Fixed salary every 15th and 30th",
+              "bucketId": "fl-l01-how-freelancing-works-i1-b1"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i1-t2",
+              "text": "You invoice per project",
+              "bucketId": "fl-l01-how-freelancing-works-i1-b0"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i1-t3",
+              "text": "Company sets your schedule",
+              "bucketId": "fl-l01-how-freelancing-works-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "fl-l01-how-freelancing-works-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l01-how-freelancing-works",
+          "topicId": "t-freelancing",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Order the basic freelance cycle.",
+          "learningObjective": "Trace the cycle from agreement to payment.",
+          "explanation": "Agree first, work with updates, deliver cleanly, then invoice — that loop is freelancing.",
+          "steps": [
+            {
+              "id": "fl-l01-how-freelancing-works-i2-s0",
+              "text": "Agree on scope and price"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i2-s1",
+              "text": "Do the work, send updates"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i2-s2",
+              "text": "Deliver and handle revisions"
+            },
+            {
+              "id": "fl-l01-how-freelancing-works-i2-s3",
+              "text": "Invoice and get paid"
+            }
+          ],
+          "correctOrder": [
+            "fl-l01-how-freelancing-works-i2-s0",
+            "fl-l01-how-freelancing-works-i2-s1",
+            "fl-l01-how-freelancing-works-i2-s2",
+            "fl-l01-how-freelancing-works-i2-s3"
+          ]
         }
       ]
     },
@@ -560,6 +642,100 @@
             }
           ],
           "correctAnswerId": "fl-l02-service-and-niche-q5-a1"
+        },
+        {
+          "id": "fl-l02-service-and-niche-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Match the service to a niche that sharpens it.",
+          "learningObjective": "Tell the difference between a service and a niche.",
+          "explanation": "The service is what you do; the niche narrows WHO you do it for.",
+          "left": [
+            {
+              "id": "fl-l02-service-and-niche-i1-l0",
+              "text": "Graphic design"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i1-l1",
+              "text": "Video editing"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i1-l2",
+              "text": "Tutoring"
+            }
+          ],
+          "right": [
+            {
+              "id": "fl-l02-service-and-niche-i1-r0",
+              "text": "Menu boards for carinderias"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i1-r1",
+              "text": "Wedding highlight reels"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i1-r2",
+              "text": "Grade 7 algebra catch-up"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "fl-l02-service-and-niche-i1-l0",
+              "rightId": "fl-l02-service-and-niche-i1-r0"
+            },
+            {
+              "leftId": "fl-l02-service-and-niche-i1-l1",
+              "rightId": "fl-l02-service-and-niche-i1-r1"
+            },
+            {
+              "leftId": "fl-l02-service-and-niche-i1-l2",
+              "rightId": "fl-l02-service-and-niche-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "fl-l02-service-and-niche-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l02-service-and-niche",
+          "topicId": "t-freelancing",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the niche sentence.",
+          "learningObjective": "Choose a starting service that matches real skills.",
+          "explanation": "Naming the group makes referrals and samples line up with the clients you actually want.",
+          "sentence": "A niche names the specific ___ you serve, so the right clients find you.",
+          "bank": [
+            {
+              "id": "fl-l02-service-and-niche-i2-w0",
+              "text": "group"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i2-w1",
+              "text": "gadget"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i2-w2",
+              "text": "font"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i2-w3",
+              "text": "color"
+            },
+            {
+              "id": "fl-l02-service-and-niche-i2-w4",
+              "text": "hobby"
+            }
+          ],
+          "correctWordIds": [
+            "fl-l02-service-and-niche-i2-w0"
+          ]
         }
       ]
     },
@@ -803,6 +979,85 @@
             }
           ],
           "correctAnswerId": "fl-l03-simple-portfolio-q5-a2"
+        },
+        {
+          "id": "fl-l03-simple-portfolio-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "A sari-sari store owner needs a tarpaulin. Which sample do you show first?",
+          "scenario": "You are pitching your first paid design job to Aling Nena.",
+          "learningObjective": "Lead the portfolio with the sample closest to the job.",
+          "explanation": "Clients trust the sample that looks like THEIR job — same format, real client, finished.",
+          "answers": [
+            {
+              "id": "fl-l03-simple-portfolio-i1-a0",
+              "text": "Finished tarpaulins for a bakery and hardware store"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i1-a1",
+              "text": "A wedding video you edited once"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i1-a2",
+              "text": "Unfinished logo doodles in a sketchbook"
+            }
+          ],
+          "correctAnswerId": "fl-l03-simple-portfolio-i1-a0",
+          "consequences": {
+            "fl-l03-simple-portfolio-i1-a0": "Same format, finished, real clients — she can picture her own tarpaulin.",
+            "fl-l03-simple-portfolio-i1-a1": "Impressive but a different job; it answers nothing about tarpaulins.",
+            "fl-l03-simple-portfolio-i1-a2": "Unfinished work signals you do not finish work."
+          }
+        },
+        {
+          "id": "fl-l03-simple-portfolio-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l03-simple-portfolio",
+          "topicId": "t-freelancing",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Portfolio check: show or skip, for design gigs?",
+          "learningObjective": "Select samples that match the work you want.",
+          "explanation": "Finished, relevant pieces win jobs; placeholders and borrowed work damage trust.",
+          "buckets": [
+            {
+              "id": "fl-l03-simple-portfolio-i2-b0",
+              "label": "Show it"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i2-b1",
+              "label": "Skip it"
+            }
+          ],
+          "items": [
+            {
+              "id": "fl-l03-simple-portfolio-i2-t0",
+              "text": "Finished menu board for a carinderia",
+              "bucketId": "fl-l03-simple-portfolio-i2-b0"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i2-t1",
+              "text": "Logo set for a class fund-raiser",
+              "bucketId": "fl-l03-simple-portfolio-i2-b0"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i2-t2",
+              "text": "Half-done poster with placeholder text",
+              "bucketId": "fl-l03-simple-portfolio-i2-b1"
+            },
+            {
+              "id": "fl-l03-simple-portfolio-i2-t3",
+              "text": "Screenshot of another designer’s work",
+              "bucketId": "fl-l03-simple-portfolio-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1046,6 +1301,100 @@
             }
           ],
           "correctAnswerId": "fl-l04-freelancer-profile-q5-a3"
+        },
+        {
+          "id": "fl-l04-freelancer-profile-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Match each profile part to a strong version.",
+          "learningObjective": "List the parts of a strong freelancer profile.",
+          "explanation": "Specific beats generic in every slot: who you help, what you deliver, what you actually use.",
+          "left": [
+            {
+              "id": "fl-l04-freelancer-profile-i1-l0",
+              "text": "Headline"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i1-l1",
+              "text": "Summary"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i1-l2",
+              "text": "Skills list"
+            }
+          ],
+          "right": [
+            {
+              "id": "fl-l04-freelancer-profile-i1-r0",
+              "text": "Thumbnails that sell for food stalls"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i1-r1",
+              "text": "I design tarpaulins for Davao sellers"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i1-r2",
+              "text": "Canva, layout, print specs"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "fl-l04-freelancer-profile-i1-l0",
+              "rightId": "fl-l04-freelancer-profile-i1-r0"
+            },
+            {
+              "leftId": "fl-l04-freelancer-profile-i1-l1",
+              "rightId": "fl-l04-freelancer-profile-i1-r1"
+            },
+            {
+              "leftId": "fl-l04-freelancer-profile-i1-l2",
+              "rightId": "fl-l04-freelancer-profile-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "fl-l04-freelancer-profile-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l04-freelancer-profile",
+          "topicId": "t-freelancing",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the headline rule.",
+          "learningObjective": "Write a headline that names who you help.",
+          "explanation": "A headline answers two things only: who you help and what you do for them.",
+          "sentence": "A strong profile headline names WHO you help and ___ you do for them.",
+          "bank": [
+            {
+              "id": "fl-l04-freelancer-profile-i2-w0",
+              "text": "what"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i2-w1",
+              "text": "where"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i2-w2",
+              "text": "when"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i2-w3",
+              "text": "whom"
+            },
+            {
+              "id": "fl-l04-freelancer-profile-i2-w4",
+              "text": "why"
+            }
+          ],
+          "correctWordIds": [
+            "fl-l04-freelancer-profile-i2-w0"
+          ]
         }
       ]
     },
@@ -1322,6 +1671,40 @@
             "fl-l05-client-proposals-i1-s2",
             "fl-l05-client-proposals-i1-s3"
           ]
+        },
+        {
+          "id": "fl-l05-client-proposals-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m1",
+          "lessonId": "fl-l05-client-proposals",
+          "topicId": "t-freelancing",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Which proposal opening fits the bakery menu-board job?",
+          "scenario": "The bakery posted: \"Need someone to fix our confusing 3-page handwritten menu.\"",
+          "learningObjective": "Structure a proposal around the client’s stated problem.",
+          "explanation": "Restate their problem, give a concrete plan, a price and a date — that is a proposal.",
+          "answers": [
+            {
+              "id": "fl-l05-client-proposals-i2-a0",
+              "text": "Your 3-page menu confuses buyers; I can make 2 clear boards by Friday for ₱800"
+            },
+            {
+              "id": "fl-l05-client-proposals-i2-a1",
+              "text": "Dear Sir, please hire me, I am good at everything"
+            },
+            {
+              "id": "fl-l05-client-proposals-i2-a2",
+              "text": "A greeting copied from your last five proposals"
+            }
+          ],
+          "correctAnswerId": "fl-l05-client-proposals-i2-a0",
+          "consequences": {
+            "fl-l05-client-proposals-i2-a0": "It quotes their exact pain, a concrete deliverable, a date and a price.",
+            "fl-l05-client-proposals-i2-a2": "Generic greetings tell the client you never read their post.",
+            "fl-l05-client-proposals-i2-a1": "Says nothing about their problem — it is about you, not them."
+          }
         }
       ]
     },
@@ -1600,6 +1983,51 @@
             "fl-l06-pricing-and-scope-i1-a1": "The scope stays honest and the client can decide freely; you stay professional and get paid for the new work.",
             "fl-l06-pricing-and-scope-i1-a2": "Silence reads as rude; clients rehire freelancers who communicate clearly, not those who go cold."
           }
+        },
+        {
+          "id": "fl-l06-pricing-and-scope-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l06-pricing-and-scope",
+          "topicId": "t-freelancing",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Scope check: inside the deal, or a new request?",
+          "learningObjective": "Define scope with clear, countable deliverables.",
+          "explanation": "Scope is what you both counted in the brief; anything extra deserves a new, priced agreement.",
+          "buckets": [
+            {
+              "id": "fl-l06-pricing-and-scope-i2-b0",
+              "label": "Inside the agreed scope"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i2-b1",
+              "label": "Outside scope — new request"
+            }
+          ],
+          "items": [
+            {
+              "id": "fl-l06-pricing-and-scope-i2-t0",
+              "text": "Two logo versions as agreed",
+              "bucketId": "fl-l06-pricing-and-scope-i2-b0"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i2-t1",
+              "text": "Fixing a typo you missed",
+              "bucketId": "fl-l06-pricing-and-scope-i2-b0"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i2-t2",
+              "text": "A brand-new menu layout added on",
+              "bucketId": "fl-l06-pricing-and-scope-i2-b1"
+            },
+            {
+              "id": "fl-l06-pricing-and-scope-i2-t3",
+              "text": "Redesigning the store sign too",
+              "bucketId": "fl-l06-pricing-and-scope-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1843,6 +2271,82 @@
             }
           ],
           "correctAnswerId": "fl-l07-client-briefs-requirements-q5-a2"
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the brief-confirming rule.",
+          "learningObjective": "Restate requirements to confirm understanding.",
+          "explanation": "Restating in your own words surfaces wrong assumptions before work starts, not after.",
+          "sentence": "Before starting, restate the brief in your own ___ and confirm it with the client.",
+          "bank": [
+            {
+              "id": "fl-l07-client-briefs-requirements-i1-w0",
+              "text": "words"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i1-w1",
+              "text": "money"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i1-w2",
+              "text": "colors"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i1-w3",
+              "text": "files"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i1-w4",
+              "text": "dream"
+            }
+          ],
+          "correctWordIds": [
+            "fl-l07-client-briefs-requirements-i1-w0"
+          ]
+        },
+        {
+          "id": "fl-l07-client-briefs-requirements-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l07-client-briefs-requirements",
+          "topicId": "t-freelancing",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Order the way to confirm a brief.",
+          "learningObjective": "Check a brief before replying.",
+          "explanation": "Read first, list what you found, restate it, then ask the single question that still matters.",
+          "steps": [
+            {
+              "id": "fl-l07-client-briefs-requirements-i2-s0",
+              "text": "Read the brief twice, no replying yet"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i2-s1",
+              "text": "List deliverables and deadlines found"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i2-s2",
+              "text": "Restate them in your own words"
+            },
+            {
+              "id": "fl-l07-client-briefs-requirements-i2-s3",
+              "text": "Ask your one clarifying question"
+            }
+          ],
+          "correctOrder": [
+            "fl-l07-client-briefs-requirements-i2-s0",
+            "fl-l07-client-briefs-requirements-i2-s1",
+            "fl-l07-client-briefs-requirements-i2-s2",
+            "fl-l07-client-briefs-requirements-i2-s3"
+          ]
         }
       ]
     },
@@ -2086,6 +2590,95 @@
             }
           ],
           "correctAnswerId": "fl-l08-client-communication-q5-a3"
+        },
+        {
+          "id": "fl-l08-client-communication-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "The layout needs one more day but is due Friday. What do you send NOW?",
+          "scenario": "It is Wednesday night. The draft slipped; Friday morning is the agreed deadline.",
+          "learningObjective": "Share delays early with a realistic new plan.",
+          "explanation": "Early + honest + a realistic new date keeps trust; silence burns it.",
+          "answers": [
+            {
+              "id": "fl-l08-client-communication-i1-a0",
+              "text": "Heads-up: draft moves to Thursday 8 p.m., final still Friday, no extra cost"
+            },
+            {
+              "id": "fl-l08-client-communication-i1-a1",
+              "text": "Say nothing until Friday and hope it recovers"
+            },
+            {
+              "id": "fl-l08-client-communication-i1-a2",
+              "text": "\"It’s late, sorry!!\" with no new date"
+            }
+          ],
+          "correctAnswerId": "fl-l08-client-communication-i1-a0",
+          "consequences": {
+            "fl-l08-client-communication-i1-a0": "Warned early with a concrete recovery plan the client can plan around.",
+            "fl-l08-client-communication-i1-a1": "Surprise bad news is the fastest trust killer.",
+            "fl-l08-client-communication-i1-a2": "Panic without a plan transfers the stress to the client."
+          }
+        },
+        {
+          "id": "fl-l08-client-communication-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l08-client-communication",
+          "topicId": "t-freelancing",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Match the update to when it belongs.",
+          "learningObjective": "Send updates that build client trust.",
+          "explanation": "Steady, predictable updates are what clients remember when they recommend you.",
+          "left": [
+            {
+              "id": "fl-l08-client-communication-i2-l0",
+              "text": "Milestone update"
+            },
+            {
+              "id": "fl-l08-client-communication-i2-l1",
+              "text": "Delay notice"
+            },
+            {
+              "id": "fl-l08-client-communication-i2-l2",
+              "text": "Delivery note"
+            }
+          ],
+          "right": [
+            {
+              "id": "fl-l08-client-communication-i2-r0",
+              "text": "After the first draft set is done"
+            },
+            {
+              "id": "fl-l08-client-communication-i2-r1",
+              "text": "As soon as a date is at risk"
+            },
+            {
+              "id": "fl-l08-client-communication-i2-r2",
+              "text": "When final files are sent"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "fl-l08-client-communication-i2-l0",
+              "rightId": "fl-l08-client-communication-i2-r0"
+            },
+            {
+              "leftId": "fl-l08-client-communication-i2-l1",
+              "rightId": "fl-l08-client-communication-i2-r1"
+            },
+            {
+              "leftId": "fl-l08-client-communication-i2-l2",
+              "rightId": "fl-l08-client-communication-i2-r2"
+            }
+          ]
         }
       ]
     },
@@ -2329,6 +2922,90 @@
             }
           ],
           "correctAnswerId": "fl-l09-delivering-and-revisions-q5-a0"
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-i1",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Revision requests: fix under the deal, or new work?",
+          "learningObjective": "Handle in-scope revisions calmly and clearly.",
+          "explanation": "You fix what was agreed; brand-new asks get their own scope and price.",
+          "buckets": [
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-b0",
+              "label": "Fix as agreed"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-b1",
+              "label": "New paid request"
+            }
+          ],
+          "items": [
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-t0",
+              "text": "Logo size as written in the brief",
+              "bucketId": "fl-l09-delivering-and-revisions-i1-b0"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-t1",
+              "text": "Correct a misspelled store name",
+              "bucketId": "fl-l09-delivering-and-revisions-i1-b0"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-t2",
+              "text": "Add a never-discussed ordering page",
+              "bucketId": "fl-l09-delivering-and-revisions-i1-b1"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i1-t3",
+              "text": "Switch to a different brand style",
+              "bucketId": "fl-l09-delivering-and-revisions-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "fl-l09-delivering-and-revisions-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l09-delivering-and-revisions",
+          "topicId": "t-freelancing",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the revisions rule.",
+          "learningObjective": "Keep revision rounds organized.",
+          "explanation": "One tidy round of edits beats five scattered messages — for you and the client.",
+          "sentence": "Bundle small edits into one round with a clear ___ so work stays organized.",
+          "bank": [
+            {
+              "id": "fl-l09-delivering-and-revisions-i2-w0",
+              "text": "list"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i2-w1",
+              "text": "mood"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i2-w2",
+              "text": "rumor"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i2-w3",
+              "text": "snack"
+            },
+            {
+              "id": "fl-l09-delivering-and-revisions-i2-w4",
+              "text": "guess"
+            }
+          ],
+          "correctWordIds": [
+            "fl-l09-delivering-and-revisions-i2-w0"
+          ]
         }
       ]
     },
@@ -2617,6 +3294,40 @@
             }
           ],
           "sampleSolution": "Delivered: Six edited articles, final versions\nAmount due: ₱4,800\nDue date: March 15\nPayment method: Bank transfer or GCash\nFollow-up line: Hi! Just a friendly note that invoice #12 (₱4,800) was due yesterday — let me know if you need anything from me to process it."
+        },
+        {
+          "id": "fl-l10-invoices-payments-relationships-i2",
+          "courseId": "freelancing-client-management",
+          "moduleId": "m2",
+          "lessonId": "fl-l10-invoices-payments-relationships",
+          "topicId": "t-freelancing",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "The client is 6 days late on the ₱1,500 invoice. What now?",
+          "scenario": "Payment was due last Friday. No message, no payment yet — you want to keep the client.",
+          "learningObjective": "Follow up on late payments politely and professionally.",
+          "explanation": "A calm reminder with the invoice attached protects the money AND the relationship.",
+          "answers": [
+            {
+              "id": "fl-l10-invoices-payments-relationships-i2-a0",
+              "text": "Polite reminder with the invoice attached and a new due date"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-i2-a1",
+              "text": "Post about them on social media"
+            },
+            {
+              "id": "fl-l10-invoices-payments-relationships-i2-a2",
+              "text": "Wait silently for a whole month"
+            }
+          ],
+          "correctAnswerId": "fl-l10-invoices-payments-relationships-i2-a0",
+          "consequences": {
+            "fl-l10-invoices-payments-relationships-i2-a0": "Professional, documented, easy for the client to act on today.",
+            "fl-l10-invoices-payments-relationships-i2-a1": "Public shaming burns the client and your reputation together.",
+            "fl-l10-invoices-payments-relationships-i2-a2": "Silence invites another month of delay."
+          }
         }
       ]
     }

@@ -1537,6 +1537,107 @@
             }
           ],
           "correctAnswerId": "gd-l04-color-theory-q5-a2"
+        },
+        {
+          "id": "gd-l04-color-theory-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Pick a palette that fits the message.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which palette fits a burger stall promo?",
+          "explanation": "Warm red reads appetizing; cool blue feels calm, not tasty.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l04-color-theory-i1-o1",
+              "label": "Palette A",
+              "spec": {
+                "layout": "palette",
+                "title": "Burger Promo",
+                "body": "₱80 rice-burger special, today only",
+                "bg": "#f2dcb3",
+                "fg": "#4a2f2a",
+                "accent": "#d9534f",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "gd-l04-color-theory-i1-o2",
+              "label": "Palette B",
+              "spec": {
+                "layout": "palette",
+                "title": "Burger Promo",
+                "body": "₱80 rice-burger special, today only",
+                "bg": "#8fd3e0",
+                "fg": "#2f6f73",
+                "accent": "#5b7fc4",
+                "contrast": "medium"
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l04-color-theory-i1-o1"
+        },
+        {
+          "id": "gd-l04-color-theory-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l04-color-theory",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Classify colors as warm, cool or neutral.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each color choice into its family.",
+          "explanation": "Warm colors energize, cool colors calm, neutrals quietly support both.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "gd-l04-color-theory-i2-b1",
+              "label": "Warm"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-b2",
+              "label": "Cool"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-b3",
+              "label": "Neutral"
+            }
+          ],
+          "items": [
+            {
+              "id": "gd-l04-color-theory-i2-i1",
+              "text": "Tomato-red banner text",
+              "bucketId": "gd-l04-color-theory-i2-b1"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-i2",
+              "text": "Orange juice-stall accent",
+              "bucketId": "gd-l04-color-theory-i2-b1"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-i3",
+              "text": "Mint-green spa flyer",
+              "bucketId": "gd-l04-color-theory-i2-b2"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-i4",
+              "text": "Ice-blue background wash",
+              "bucketId": "gd-l04-color-theory-i2-b2"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-i5",
+              "text": "Cream page background",
+              "bucketId": "gd-l04-color-theory-i2-b3"
+            },
+            {
+              "id": "gd-l04-color-theory-i2-i6",
+              "text": "Charcoal gray body text",
+              "bucketId": "gd-l04-color-theory-i2-b3"
+            }
+          ]
         }
       ]
     },
@@ -1779,6 +1880,98 @@
             }
           ],
           "correctAnswerId": "gd-l05-typography-pairing-q5-a1"
+        },
+        {
+          "id": "gd-l05-typography-pairing-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Sequence the font-pairing recipe.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Order the font-pairing recipe from first to last.",
+          "explanation": "Mood drives fonts: pick a strong headline face, pair a calm body, stop at two.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "gd-l05-typography-pairing-i1-s0",
+              "text": "Name the mood: formal, fun or fresh"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i1-s1",
+              "text": "Pick one strong font for headlines"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i1-s2",
+              "text": "Pair one calm, readable body font"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i1-s3",
+              "text": "Stop at two fonts and check size contrast"
+            }
+          ],
+          "correctOrder": [
+            "gd-l05-typography-pairing-i1-s0",
+            "gd-l05-typography-pairing-i1-s1",
+            "gd-l05-typography-pairing-i1-s2",
+            "gd-l05-typography-pairing-i1-s3"
+          ]
+        },
+        {
+          "id": "gd-l05-typography-pairing-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l05-typography-pairing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Match font families to their personalities.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each font family to its best use.",
+          "explanation": "Serif feels traditional, sans-serif modern, script stays for special touches.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "gd-l05-typography-pairing-i2-l0",
+              "text": "Serif with tiny feet"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i2-l1",
+              "text": "Clean, no-serif face"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i2-l2",
+              "text": "Script, like handwriting"
+            }
+          ],
+          "right": [
+            {
+              "id": "gd-l05-typography-pairing-i2-r0",
+              "text": "Modern body text"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i2-r1",
+              "text": "Formal resume headline"
+            },
+            {
+              "id": "gd-l05-typography-pairing-i2-r2",
+              "text": "Invitations and short accents"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "gd-l05-typography-pairing-i2-l0",
+              "rightId": "gd-l05-typography-pairing-i2-r1"
+            },
+            {
+              "leftId": "gd-l05-typography-pairing-i2-l1",
+              "rightId": "gd-l05-typography-pairing-i2-r0"
+            },
+            {
+              "leftId": "gd-l05-typography-pairing-i2-l2",
+              "rightId": "gd-l05-typography-pairing-i2-r2"
+            }
+          ]
         }
       ]
     },
@@ -2021,6 +2214,83 @@
             }
           ],
           "correctAnswerId": "gd-l06-alignment-spacing-q5-a1"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "See how crop changes breathing room.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which photo frame gives the picture breathing room?",
+          "explanation": "Tight crop crowds every edge; center crop leaves comfortable margins.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l06-alignment-spacing-i1-o1",
+              "label": "Frame A",
+              "spec": {
+                "layout": "photo-frame",
+                "title": "Fiesta Photo Wall",
+                "body": "Squeakiest win of the barangay league",
+                "bg": "#fff6e6",
+                "fg": "#3a3f6b",
+                "accent": "#d9534f",
+                "crop": "center"
+              }
+            },
+            {
+              "id": "gd-l06-alignment-spacing-i1-o2",
+              "label": "Frame B",
+              "spec": {
+                "layout": "photo-frame",
+                "title": "Fiesta Photo Wall",
+                "body": "Squeakiest win of the barangay league",
+                "bg": "#fff6e6",
+                "fg": "#3a3f6b",
+                "accent": "#d9534f",
+                "crop": "tight"
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l06-alignment-spacing-i1-o1"
+        },
+        {
+          "id": "gd-l06-alignment-spacing-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l06-alignment-spacing",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recall why spacing helps layouts.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Fill the blank.",
+          "explanation": "Breathing room reads as organized and trustworthy; crowding feels cheap.",
+          "xp": 10,
+          "sentence": "Margins and gaps give content ___ to breathe, so layouts feel organized.",
+          "bank": [
+            {
+              "id": "gd-l06-alignment-spacing-i2-w1",
+              "text": "room"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-i2-w2",
+              "text": "noise"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-i2-w3",
+              "text": "filters"
+            },
+            {
+              "id": "gd-l06-alignment-spacing-i2-w4",
+              "text": "borders"
+            }
+          ],
+          "correctWordIds": [
+            "gd-l06-alignment-spacing-i2-w1"
+          ]
         }
       ]
     },
@@ -2263,6 +2533,85 @@
             }
           ],
           "correctAnswerId": "gd-l07-composition-balance-q5-a3"
+        },
+        {
+          "id": "gd-l07-composition-balance-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Sequence building a balanced tarpaulin.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Order the steps for a balanced fiesta tarpaulin.",
+          "explanation": "Set the focal point first, answer its weight with text, then even the margins.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "gd-l07-composition-balance-i1-s0",
+              "text": "Choose one focal point: photo or title"
+            },
+            {
+              "id": "gd-l07-composition-balance-i1-s1",
+              "text": "Place it slightly off-center"
+            },
+            {
+              "id": "gd-l07-composition-balance-i1-s2",
+              "text": "Answer its weight with grouped text"
+            },
+            {
+              "id": "gd-l07-composition-balance-i1-s3",
+              "text": "Even out margins until nothing tips"
+            }
+          ],
+          "correctOrder": [
+            "gd-l07-composition-balance-i1-s0",
+            "gd-l07-composition-balance-i1-s1",
+            "gd-l07-composition-balance-i1-s2",
+            "gd-l07-composition-balance-i1-s3"
+          ]
+        },
+        {
+          "id": "gd-l07-composition-balance-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l07-composition-balance",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Spot the poster with a clear focal point.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which poster has one clear focal point?",
+          "explanation": "One short title pops; when everything shouts, nothing leads the eye.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l07-composition-balance-i2-o1",
+              "label": "Poster A",
+              "spec": {
+                "layout": "poster",
+                "title": "FIESTA NIGHT",
+                "body": "June 15, 6 PM, Plaza",
+                "bg": "#3a3f6b",
+                "fg": "#fff6e6",
+                "accent": "#d9534f",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "gd-l07-composition-balance-i2-o2",
+              "label": "Poster B",
+              "spec": {
+                "layout": "poster",
+                "title": "Barangay Fiesta Night Concert Games Food Booths Raffle Prizes",
+                "body": "June 15 6 PM Plaza Free Entrance Bring Family Live Band Prizes Fun Games Food",
+                "bg": "#3a3f6b",
+                "fg": "#fff6e6",
+                "accent": "#d9534f",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l07-composition-balance-i2-o1"
         }
       ]
     },
@@ -2505,6 +2854,103 @@
             }
           ],
           "correctAnswerId": "gd-l08-readability-accessibility-q5-a0"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-i1",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Compare slide contrast at a glance.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which slide stays readable on a dim projector?",
+          "explanation": "Dark text on light background survives dim rooms; pale-on-pale melts.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l08-readability-accessibility-i1-o1",
+              "label": "Slide A",
+              "spec": {
+                "layout": "slide",
+                "title": "Class Report",
+                "body": "Recycling results, Room 7",
+                "bg": "#fff6e6",
+                "fg": "#3a3f6b",
+                "accent": "#3f6b3a",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "gd-l08-readability-accessibility-i1-o2",
+              "label": "Slide B",
+              "spec": {
+                "layout": "slide",
+                "title": "Class Report",
+                "body": "Recycling results, Room 7",
+                "bg": "#8f8a94",
+                "fg": "#c9c4c8",
+                "accent": "#8fd3e0",
+                "contrast": "low"
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l08-readability-accessibility-i1-o1"
+        },
+        {
+          "id": "gd-l08-readability-accessibility-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l08-readability-accessibility",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Pair readability problems with quick fixes.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each readability problem to its fix.",
+          "explanation": "Contrast, shorter text and non-color signals cover most reading barriers.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "gd-l08-readability-accessibility-i2-l0",
+              "text": "Price invisible in sunlight"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-i2-l1",
+              "text": "Paragraph crammed on a poster"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-i2-l2",
+              "text": "SOLD OUT marked in red only"
+            }
+          ],
+          "right": [
+            {
+              "id": "gd-l08-readability-accessibility-i2-r0",
+              "text": "Add strikethrough or label"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-i2-r1",
+              "text": "Darken text, lighten background"
+            },
+            {
+              "id": "gd-l08-readability-accessibility-i2-r2",
+              "text": "Cut to short key words"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "gd-l08-readability-accessibility-i2-l0",
+              "rightId": "gd-l08-readability-accessibility-i2-r1"
+            },
+            {
+              "leftId": "gd-l08-readability-accessibility-i2-l1",
+              "rightId": "gd-l08-readability-accessibility-i2-r2"
+            },
+            {
+              "leftId": "gd-l08-readability-accessibility-i2-l2",
+              "rightId": "gd-l08-readability-accessibility-i2-r0"
+            }
+          ]
         }
       ]
     },
@@ -2789,6 +3235,48 @@
             "gd-l09-design-workflow-i1-s3",
             "gd-l09-design-workflow-i1-s4"
           ]
+        },
+        {
+          "id": "gd-l09-design-workflow-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l09-design-workflow",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Judge when a draft is ready to ship.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which poster is ready to submit?",
+          "explanation": "Ready means complete details and strong contrast; unfinished drafts show gaps.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "gd-l09-design-workflow-i2-o1",
+              "label": "Draft A",
+              "spec": {
+                "layout": "poster",
+                "title": "CLUB FUN RUN",
+                "body": "Register by June 30, Room 7",
+                "bg": "#3a3f6b",
+                "fg": "#fff6e6",
+                "accent": "#f2c14e",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "gd-l09-design-workflow-i2-o2",
+              "label": "Draft B",
+              "spec": {
+                "layout": "poster",
+                "title": "CLUB FUN RUN (DRAFT)",
+                "body": "Date and venue not final yet",
+                "bg": "#8f8a94",
+                "fg": "#c9c4c8",
+                "accent": "#e3b9a0",
+                "contrast": "low"
+              }
+            }
+          ],
+          "correctAnswerId": "gd-l09-design-workflow-i2-o1"
         }
       ]
     },
@@ -3076,6 +3564,48 @@
             }
           ],
           "sampleSolution": "What I am designing: A price poster for Ate Nena’s sari-sari store.\nOne action viewers should take: Check the price board before ordering.\nMy exact text: Softdrinks ₱15 — Cup noodles ₱20 — Load available.\nCheck 1 (3-second test): A neighbor read the three prices in one glance.\nCheck 2 (arm’s-length test): Printed it large; every word readable across the counter."
+        },
+        {
+          "id": "gd-l10-first-design-project-i2",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m2",
+          "lessonId": "gd-l10-first-design-project",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Sequence a small real design project.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Order your sari-sari poster project from start to export.",
+          "explanation": "Brief and content first, sketches next, then build, check and export.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "gd-l10-first-design-project-i2-s0",
+              "text": "Write the brief: message, viewer, one action"
+            },
+            {
+              "id": "gd-l10-first-design-project-i2-s1",
+              "text": "Collect exact prices, items and photos"
+            },
+            {
+              "id": "gd-l10-first-design-project-i2-s2",
+              "text": "Sketch two or three thumbnails"
+            },
+            {
+              "id": "gd-l10-first-design-project-i2-s3",
+              "text": "Build the strongest thumbnail with hierarchy"
+            },
+            {
+              "id": "gd-l10-first-design-project-i2-s4",
+              "text": "Run the finish checklist, then export"
+            }
+          ],
+          "correctOrder": [
+            "gd-l10-first-design-project-i2-s0",
+            "gd-l10-first-design-project-i2-s1",
+            "gd-l10-first-design-project-i2-s2",
+            "gd-l10-first-design-project-i2-s3",
+            "gd-l10-first-design-project-i2-s4"
+          ]
         }
       ]
     }

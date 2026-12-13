@@ -315,6 +315,96 @@
             }
           ],
           "correctAnswerId": "cd-l01-what-is-credit-q5-a1"
+        },
+        {
+          "id": "cd-l01-what-is-credit-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l01-what-is-credit",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Recognize which everyday buys use credit.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each purchase: credit or cash?",
+          "explanation": "Credit means taking goods or money now with a promise to pay later; cash pays on the spot.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "cd-l01-what-is-credit-i1-b0",
+              "label": "Using credit"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-b1",
+              "label": "Paying cash"
+            }
+          ],
+          "items": [
+            {
+              "id": "cd-l01-what-is-credit-i1-t0",
+              "text": "Phone on an installment plan",
+              "bucketId": "cd-l01-what-is-credit-i1-b0"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-t1",
+              "text": "Rice cooker through buy-now-pay-later",
+              "bucketId": "cd-l01-what-is-credit-i1-b0"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-t2",
+              "text": "Appliance taken home with monthly payments",
+              "bucketId": "cd-l01-what-is-credit-i1-b0"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-t3",
+              "text": "₱12 jeepney fare from coins",
+              "bucketId": "cd-l01-what-is-credit-i1-b1"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-t4",
+              "text": "Fishballs paid from pocket change",
+              "bucketId": "cd-l01-what-is-credit-i1-b1"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i1-t5",
+              "text": "Groceries from a wallet balance",
+              "bucketId": "cd-l01-what-is-credit-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "cd-l01-what-is-credit-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l01-what-is-credit",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Name the extra charge that comes with credit.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about borrowing.",
+          "explanation": "Lenders charge for the time and risk of waiting; that added charge is interest.",
+          "xp": 10,
+          "sentence": "Credit is never free money: every peso borrowed comes back, usually with extra charges called ___.",
+          "bank": [
+            {
+              "id": "cd-l01-what-is-credit-i2-w0",
+              "text": "interest"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i2-w1",
+              "text": "discounts"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i2-w2",
+              "text": "change"
+            },
+            {
+              "id": "cd-l01-what-is-credit-i2-w3",
+              "text": "refunds"
+            }
+          ],
+          "correctWordIds": [
+            "cd-l01-what-is-credit-i2-w0"
+          ]
         }
       ]
     },
@@ -557,6 +647,107 @@
             }
           ],
           "correctAnswerId": "cd-l02-how-interest-works-q5-a3"
+        },
+        {
+          "id": "cd-l02-how-interest-works-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l02-how-interest-works",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Match interest terms to their meanings.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each loan term to its meaning.",
+          "explanation": "Principal is what you borrow, interest is its price, the rate sets it per period, and both add into the total repayment.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "cd-l02-how-interest-works-i1-l0",
+              "text": "Principal"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-l1",
+              "text": "Interest"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-l2",
+              "text": "Rate"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-l3",
+              "text": "Total repayment"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l02-how-interest-works-i1-r0",
+              "text": "The amount borrowed"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-r1",
+              "text": "The charge for borrowing"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-r2",
+              "text": "Percent charged per period"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i1-r3",
+              "text": "Principal plus interest"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l02-how-interest-works-i1-l0",
+              "rightId": "cd-l02-how-interest-works-i1-r0"
+            },
+            {
+              "leftId": "cd-l02-how-interest-works-i1-l1",
+              "rightId": "cd-l02-how-interest-works-i1-r1"
+            },
+            {
+              "leftId": "cd-l02-how-interest-works-i1-l2",
+              "rightId": "cd-l02-how-interest-works-i1-r2"
+            },
+            {
+              "leftId": "cd-l02-how-interest-works-i1-l3",
+              "rightId": "cd-l02-how-interest-works-i1-r3"
+            }
+          ]
+        },
+        {
+          "id": "cd-l02-how-interest-works-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l02-how-interest-works",
+          "topicId": "t-credit-debt",
+          "learningObjective": "See how time raises simple interest cost.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "Which repayment costs less, and why?",
+          "explanation": "Each month adds ₱50: one month totals ₱1,050, three months ₱1,150 — repaying sooner saves interest.",
+          "xp": 15,
+          "scenario": "A ₱1,000 loan charges 5% monthly simple interest. Repay after one month, or wait three months while each extra month adds ₱50.",
+          "answers": [
+            {
+              "id": "cd-l02-how-interest-works-i2-o0",
+              "text": "One month: ₱50 interest beats ₱150"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i2-o1",
+              "text": "Three months: waiting makes loans cheaper"
+            },
+            {
+              "id": "cd-l02-how-interest-works-i2-o2",
+              "text": "Same total either way"
+            }
+          ],
+          "correctAnswerId": "cd-l02-how-interest-works-i2-o0",
+          "consequences": {
+            "cd-l02-how-interest-works-i2-o0": "₱1,000 + ₱50 = ₱1,050, while waiting costs ₱1,150 — time adds cost.",
+            "cd-l02-how-interest-works-i2-o1": "Time adds ₱50 each month, so three months raise the bill, not lower it.",
+            "cd-l02-how-interest-works-i2-o2": "Simple interest grows every month, so the totals differ by ₱100."
+          }
         }
       ]
     },
@@ -799,6 +990,91 @@
             }
           ],
           "correctAnswerId": "cd-l03-types-of-loans-q5-a0"
+        },
+        {
+          "id": "cd-l03-types-of-loans-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l03-types-of-loans",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Tell formal loans from informal borrowing.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each arrangement: formal loan or informal borrowing?",
+          "explanation": "Formal loans run on written terms and schedules; informal borrowing runs on personal trust between people.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "cd-l03-types-of-loans-i1-b0",
+              "label": "Formal loan"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i1-b1",
+              "label": "Informal borrowing"
+            }
+          ],
+          "items": [
+            {
+              "id": "cd-l03-types-of-loans-i1-t0",
+              "text": "Bank salary loan with written terms",
+              "bucketId": "cd-l03-types-of-loans-i1-b0"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i1-t1",
+              "text": "Appliance store installment plan",
+              "bucketId": "cd-l03-types-of-loans-i1-b0"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i1-t2",
+              "text": "Loan app with a signed digital agreement",
+              "bucketId": "cd-l03-types-of-loans-i1-b0"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i1-t3",
+              "text": "Cash from family based on trust",
+              "bucketId": "cd-l03-types-of-loans-i1-b1"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i1-t4",
+              "text": "Neighbor arrangement with no written terms",
+              "bucketId": "cd-l03-types-of-loans-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "cd-l03-types-of-loans-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l03-types-of-loans",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Match a general cash need to its loan type.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the sentence about loan types.",
+          "explanation": "General-purpose cash needs match a personal or salary loan; installment plans tie to items and business loans fund enterprises.",
+          "xp": 10,
+          "sentence": "A sudden medical bill is a general cash need, so it fits a ___ loan best.",
+          "bank": [
+            {
+              "id": "cd-l03-types-of-loans-i2-w0",
+              "text": "personal"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i2-w1",
+              "text": "appliance"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i2-w2",
+              "text": "business"
+            },
+            {
+              "id": "cd-l03-types-of-loans-i2-w3",
+              "text": "birthday"
+            }
+          ],
+          "correctWordIds": [
+            "cd-l03-types-of-loans-i2-w0"
+          ]
         }
       ]
     },
@@ -1076,6 +1352,46 @@
             "cd-l04-comparing-loan-costs-i1-a1": "The payment matches your real budget and the total cost is smaller — both checks pass, not just one.",
             "cd-l04-comparing-loan-costs-i1-a2": "Missed schedules add charges and damage the repayment record that future borrowing depends on."
           }
+        },
+        {
+          "id": "cd-l04-comparing-loan-costs-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l04-comparing-loan-costs",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Compare two offers by total repayment.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Both loans give ₱3,000. Which offer costs less overall?",
+          "explanation": "Offer B’s total of ₱3,300 beats Offer A’s ₱3,600, even though both borrowed ₱3,000 — always compare totals.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "cd-l04-comparing-loan-costs-i2-o0",
+              "label": "Offer A",
+              "spec": {
+                "layout": "slide",
+                "title": "Offer A — ₱3,000",
+                "body": "₱600 monthly × 6 months. Total repayment: ₱3,600.",
+                "bg": "1f1a2e",
+                "fg": "f2dcb3",
+                "accent": "5b7fc4"
+              }
+            },
+            {
+              "id": "cd-l04-comparing-loan-costs-i2-o1",
+              "label": "Offer B",
+              "spec": {
+                "layout": "slide",
+                "title": "Offer B — ₱3,000",
+                "body": "₱550 monthly × 6 months. Total repayment: ₱3,300.",
+                "bg": "1f1a2e",
+                "fg": "f2dcb3",
+                "accent": "4fa3a5"
+              }
+            }
+          ],
+          "correctAnswerId": "cd-l04-comparing-loan-costs-i2-o1"
         }
       ]
     },
@@ -1318,6 +1634,70 @@
             }
           ],
           "correctAnswerId": "cd-l05-borrowing-risks-q5-a2"
+        },
+        {
+          "id": "cd-l05-borrowing-risks-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l05-borrowing-risks",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Apply the income-loss test to a loan.",
+          "type": "true_false",
+          "difficulty": 2,
+          "prompt": "A loan whose payment fits only in good weeks still passes the income-loss test.",
+          "explanation": "The test asks whether you could still pay if income stopped; a payment that survives only good weeks fails it.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "cd-l05-borrowing-risks-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m1",
+          "lessonId": "cd-l05-borrowing-risks",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Separate borrowing risks from benefits.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each outcome: risk or benefit?",
+          "explanation": "Risks grow when payments fail — costs, collateral, record; benefits arrive when borrowing funds real needs on schedule.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "cd-l05-borrowing-risks-i2-b0",
+              "label": "Borrowing risk"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-i2-b1",
+              "label": "Borrowing benefit"
+            }
+          ],
+          "items": [
+            {
+              "id": "cd-l05-borrowing-risks-i2-t0",
+              "text": "Interest and penalties pile up while unpaid",
+              "bucketId": "cd-l05-borrowing-risks-i2-b0"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-i2-t1",
+              "text": "Collateral like a motorcycle can be taken",
+              "bucketId": "cd-l05-borrowing-risks-i2-b0"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-i2-t2",
+              "text": "Future loans get harder or costlier",
+              "bucketId": "cd-l05-borrowing-risks-i2-b0"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-i2-t3",
+              "text": "Cash arrives for a genuine emergency",
+              "bucketId": "cd-l05-borrowing-risks-i2-b1"
+            },
+            {
+              "id": "cd-l05-borrowing-risks-i2-t4",
+              "text": "A big purchase is spread into payments",
+              "bucketId": "cd-l05-borrowing-risks-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1560,6 +1940,110 @@
             }
           ],
           "correctAnswerId": "cd-l06-recognizing-overborrowing-q5-a0"
+        },
+        {
+          "id": "cd-l06-recognizing-overborrowing-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l06-recognizing-overborrowing",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Sequence the debt-to-income share check.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the debt share check in the correct order.",
+          "explanation": "Payments ÷ income shows the debt share fast; a third committed already crowds out food, fare and rent.",
+          "xp": 12,
+          "steps": [
+            {
+              "id": "cd-l06-recognizing-overborrowing-i1-s0",
+              "text": "List every monthly debt payment"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i1-s1",
+              "text": "Add up total monthly household income"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i1-s2",
+              "text": "Divide payments by income"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i1-s3",
+              "text": "Compare the share against one third"
+            }
+          ],
+          "correctOrder": [
+            "cd-l06-recognizing-overborrowing-i1-s0",
+            "cd-l06-recognizing-overborrowing-i1-s1",
+            "cd-l06-recognizing-overborrowing-i1-s2",
+            "cd-l06-recognizing-overborrowing-i1-s3"
+          ]
+        },
+        {
+          "id": "cd-l06-recognizing-overborrowing-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l06-recognizing-overborrowing",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Match overborrowing signs to what they mean.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each warning sign to its meaning.",
+          "explanation": "These signs mean debt has crowded out daily life — each one calls for cutting spending or seeking guidance early.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-l0",
+              "text": "Food or rent paid with new debt"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-l1",
+              "text": "Three loans paid on different dates"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-l2",
+              "text": "Losing sleep over due dates"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-l3",
+              "text": "Payments take a third of income"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-r0",
+              "text": "Essentials are being financed"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-r1",
+              "text": "Several loans juggled at once"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-r2",
+              "text": "Constant money worry"
+            },
+            {
+              "id": "cd-l06-recognizing-overborrowing-i2-r3",
+              "text": "Heavy load before essentials"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-i2-l0",
+              "rightId": "cd-l06-recognizing-overborrowing-i2-r0"
+            },
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-i2-l1",
+              "rightId": "cd-l06-recognizing-overborrowing-i2-r1"
+            },
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-i2-l2",
+              "rightId": "cd-l06-recognizing-overborrowing-i2-r2"
+            },
+            {
+              "leftId": "cd-l06-recognizing-overborrowing-i2-l3",
+              "rightId": "cd-l06-recognizing-overborrowing-i2-r3"
+            }
+          ]
         }
       ]
     },
@@ -1858,6 +2342,41 @@
               400
             ]
           }
+        },
+        {
+          "id": "cd-l07-debt-repayment-plan-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l07-debt-repayment-plan",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Recall the minimums habit in a repayment plan.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the sentence about repayment plans.",
+          "explanation": "Minimums keep every debt current while extra money targets one balance, so no account falls behind.",
+          "xp": 10,
+          "sentence": "While you attack one balance, keep ___ payments on every other debt.",
+          "bank": [
+            {
+              "id": "cd-l07-debt-repayment-plan-i2-w0",
+              "text": "minimum"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i2-w1",
+              "text": "maximum"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i2-w2",
+              "text": "double"
+            },
+            {
+              "id": "cd-l07-debt-repayment-plan-i2-w3",
+              "text": "zero"
+            }
+          ],
+          "correctWordIds": [
+            "cd-l07-debt-repayment-plan-i2-w0"
+          ]
         }
       ]
     },
@@ -2096,6 +2615,123 @@
             }
           ],
           "correctAnswerId": "cd-l08-predatory-lending-scams-q5-a3"
+        },
+        {
+          "id": "cd-l08-predatory-lending-scams-i1",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l08-predatory-lending-scams",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Match predatory patterns to concrete examples.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each predatory pattern to its example.",
+          "explanation": "Fee-first demands, extreme daily rates, held personal items and guaranteed-approval texts are traps, not lending.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-l0",
+              "text": "Advance-fee scam"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-l1",
+              "text": "Extreme daily collection"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-l2",
+              "text": "Held ID as “security”"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-l3",
+              "text": "Guaranteed approval by text"
+            }
+          ],
+          "right": [
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-r0",
+              "text": "Fee first; loan never arrives"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-r1",
+              "text": "Borrow ₱100, repay ₱150 in a week"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-r2",
+              "text": "Your phone kept as leverage"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i1-r3",
+              "text": "No real lender guarantees approval"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "cd-l08-predatory-lending-scams-i1-l0",
+              "rightId": "cd-l08-predatory-lending-scams-i1-r0"
+            },
+            {
+              "leftId": "cd-l08-predatory-lending-scams-i1-l1",
+              "rightId": "cd-l08-predatory-lending-scams-i1-r1"
+            },
+            {
+              "leftId": "cd-l08-predatory-lending-scams-i1-l2",
+              "rightId": "cd-l08-predatory-lending-scams-i1-r2"
+            },
+            {
+              "leftId": "cd-l08-predatory-lending-scams-i1-l3",
+              "rightId": "cd-l08-predatory-lending-scams-i1-r3"
+            }
+          ]
+        },
+        {
+          "id": "cd-l08-predatory-lending-scams-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l08-predatory-lending-scams",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Sort lender signals: legitimate or predatory.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each signal: legitimate lender or red flag?",
+          "explanation": "Written terms and no upfront fees mark legitimate lending; pressure, held IDs and hidden charges mark predators.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-b0",
+              "label": "Legitimate lender"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-b1",
+              "label": "Red flag"
+            }
+          ],
+          "items": [
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-t0",
+              "text": "Terms written so you can read them slowly",
+              "bucketId": "cd-l08-predatory-lending-scams-i2-b0"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-t1",
+              "text": "No fees charged before money is released",
+              "bucketId": "cd-l08-predatory-lending-scams-i2-b0"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-t2",
+              "text": "Pressure to sign immediately",
+              "bucketId": "cd-l08-predatory-lending-scams-i2-b1"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-t3",
+              "text": "Keeps your ID as security",
+              "bucketId": "cd-l08-predatory-lending-scams-i2-b1"
+            },
+            {
+              "id": "cd-l08-predatory-lending-scams-i2-t4",
+              "text": "Adds surprise charges at collection time",
+              "bucketId": "cd-l08-predatory-lending-scams-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -2376,6 +3012,41 @@
             }
           ],
           "sampleSolution": "Borrow only when: It fits my budget — at most ₱2,000, for genuine needs like a repair.\nBefore signing I: Read every term and compute the total I will repay.\nOn due dates I: Pay 2 days early and treat the date as a fixed appointment.\nEmergency fund covers: Real surprises like medicine, not sales or wants."
+        },
+        {
+          "id": "cd-l09-responsible-credit-habits-i2",
+          "courseId": "credit-debt-loans",
+          "moduleId": "m2",
+          "lessonId": "cd-l09-responsible-credit-habits",
+          "topicId": "t-credit-debt",
+          "learningObjective": "Name the buffer that prevents forced borrowing.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about credit habits.",
+          "explanation": "Even a small emergency fund covers surprises, so you borrow rarely and only for genuine needs.",
+          "xp": 10,
+          "sentence": "A small ___ fund keeps surprises from forcing you into new debt.",
+          "bank": [
+            {
+              "id": "cd-l09-responsible-credit-habits-i2-w0",
+              "text": "emergency"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-i2-w1",
+              "text": "shopping"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-i2-w2",
+              "text": "party"
+            },
+            {
+              "id": "cd-l09-responsible-credit-habits-i2-w3",
+              "text": "gadget"
+            }
+          ],
+          "correctWordIds": [
+            "cd-l09-responsible-credit-habits-i2-w0"
+          ]
         }
       ]
     }

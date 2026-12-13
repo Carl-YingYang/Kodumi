@@ -317,6 +317,86 @@
             }
           ],
           "correctAnswerId": "iv-l01-what-is-investing-q5-a2"
+        },
+        {
+          "id": "iv-l01-what-is-investing-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Define investing as committing money for possible growth.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the lesson’s definition.",
+          "explanation": "You commit money today, accept uncertainty, and give it a chance to grow later — spending uses it up now.",
+          "xp": 10,
+          "sentence": "Investing means ___ money today so it has a chance to grow later.",
+          "bank": [
+            {
+              "id": "iv-l01-what-is-investing-i1-w0",
+              "text": "committing"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i1-w1",
+              "text": "spending"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i1-w2",
+              "text": "wasting"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i1-w3",
+              "text": "freezing"
+            }
+          ],
+          "correctWordIds": [
+            "iv-l01-what-is-investing-i1-w0"
+          ]
+        },
+        {
+          "id": "iv-l01-what-is-investing-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l01-what-is-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Distinguish investing from everyday spending.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each situation into its bucket.",
+          "explanation": "Investing commits money for possible growth; spending trades it for something consumed right away.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "iv-l01-what-is-investing-i2-b0",
+              "label": "Investing"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i2-b1",
+              "label": "Spending today"
+            }
+          ],
+          "items": [
+            {
+              "id": "iv-l01-what-is-investing-i2-it0",
+              "text": "Buying a small share of a jeep route business",
+              "bucketId": "iv-l01-what-is-investing-i2-b0"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i2-it1",
+              "text": "Buying a government bond that pays interest",
+              "bucketId": "iv-l01-what-is-investing-i2-b0"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i2-it2",
+              "text": "Buying milk tea and snacks after class",
+              "bucketId": "iv-l01-what-is-investing-i2-b1"
+            },
+            {
+              "id": "iv-l01-what-is-investing-i2-it3",
+              "text": "Buying concert tickets for tonight",
+              "bucketId": "iv-l01-what-is-investing-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -556,6 +636,55 @@
             }
           ],
           "correctAnswerId": "iv-l02-saving-vs-investing-q5-a1"
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Match money to its timeframe before investing.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the best response?",
+          "explanation": "Money needed within months belongs in savings; investing is for money you can leave untouched for years.",
+          "xp": 15,
+          "role": "You decide where the ₱6,000 goes.",
+          "scenario": "You hold ₱4,000 for tuition due in three months and ₱2,000 meant as a starter emergency fund. A classmate says: put it all in stocks while you wait.",
+          "answers": [
+            {
+              "id": "iv-l02-saving-vs-investing-i1-a0",
+              "text": "Invest everything in stocks for bigger possible growth"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-i1-a1",
+              "text": "Keep both amounts in savings until tuition is paid"
+            },
+            {
+              "id": "iv-l02-saving-vs-investing-i1-a2",
+              "text": "Invest the tuition money; keep the fund in savings"
+            }
+          ],
+          "correctAnswerId": "iv-l02-saving-vs-investing-i1-a1",
+          "consequences": {
+            "iv-l02-saving-vs-investing-i1-a0": "Tuition due in three months could meet a market drop — short-term money cannot ride out stock swings.",
+            "iv-l02-saving-vs-investing-i1-a1": "Both amounts sit safe and reachable; tuition is secured and the emergency fund stays protected for surprises.",
+            "iv-l02-saving-vs-investing-i1-a2": "Tuition is the most urgent deadline, so it deserves the safest spot, not the riskiest one."
+          }
+        },
+        {
+          "id": "iv-l02-saving-vs-investing-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l02-saving-vs-investing",
+          "topicId": "t-investing",
+          "learningObjective": "Recall that the emergency fund comes first.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "An emergency fund in savings comes first, before money goes into investments.",
+          "explanation": "The lesson pairs them in order: the safe, reachable fund covers surprises before you accept investment risk.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -799,6 +928,93 @@
             }
           ],
           "correctAnswerId": "iv-l03-risk-and-return-q5-a0"
+        },
+        {
+          "id": "iv-l03-risk-and-return-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Sort options by their risk and potential return.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each option by its risk level.",
+          "explanation": "Higher potential returns come with a higher chance of loss; savings and government bonds sit at the cautious end.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "iv-l03-risk-and-return-i1-b0",
+              "label": "Higher risk, higher potential return"
+            },
+            {
+              "id": "iv-l03-risk-and-return-i1-b1",
+              "label": "Lower risk, lower potential return"
+            }
+          ],
+          "items": [
+            {
+              "id": "iv-l03-risk-and-return-i1-it0",
+              "text": "Shares of a young start-up company",
+              "bucketId": "iv-l03-risk-and-return-i1-b0"
+            },
+            {
+              "id": "iv-l03-risk-and-return-i1-it1",
+              "text": "Stocks of established big companies",
+              "bucketId": "iv-l03-risk-and-return-i1-b0"
+            },
+            {
+              "id": "iv-l03-risk-and-return-i1-it2",
+              "text": "A savings account at a bank",
+              "bucketId": "iv-l03-risk-and-return-i1-b1"
+            },
+            {
+              "id": "iv-l03-risk-and-return-i1-it3",
+              "text": "Government bonds held until they mature",
+              "bucketId": "iv-l03-risk-and-return-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "iv-l03-risk-and-return-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l03-risk-and-return",
+          "topicId": "t-investing",
+          "learningObjective": "Spot the honest risk-and-return message.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which poster tells the honest story?",
+          "explanation": "Guaranteed, risk-free, fast profit is the classic scam claim; honest investing admits returns can fall.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "iv-l03-risk-and-return-i2-o0",
+              "label": "Poster A",
+              "spec": {
+                "layout": "poster",
+                "title": "DOUBLE YOUR MONEY FAST!",
+                "body": "Guaranteed 50% in one month. Zero risk. Send your savings today!",
+                "bg": "#9c2f3a",
+                "fg": "#fff6e6",
+                "accent": "#f2c14e",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "iv-l03-risk-and-return-i2-o1",
+              "label": "Poster B",
+              "spec": {
+                "layout": "poster",
+                "title": "GROW SLOWLY, ACCEPT BUMPS",
+                "body": "Returns may rise or fall. Bigger growth means bigger risk. Learn before you commit.",
+                "bg": "#fff6e6",
+                "fg": "#2b1d24",
+                "accent": "#3f6b3a",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "iv-l03-risk-and-return-i2-o1"
         }
       ]
     },
@@ -1042,6 +1258,78 @@
             }
           ],
           "correctAnswerId": "iv-l04-power-of-compounding-q5-a3"
+        },
+        {
+          "id": "iv-l04-power-of-compounding-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Compute the two-year compounding sample step by step.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the compounding sample in order.",
+          "explanation": "Compounding adds each gain to the base before computing the next gain: ₱1,000 grows to ₱1,210 in the sample.",
+          "xp": 12,
+          "steps": [
+            {
+              "id": "iv-l04-power-of-compounding-i1-s0",
+              "text": "Start with ₱1,000"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i1-s1",
+              "text": "Year one: gain ₱100, total ₱1,100"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i1-s2",
+              "text": "Year two: compute 10 percent on ₱1,100"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i1-s3",
+              "text": "Gain ₱110, total ₱1,210"
+            }
+          ],
+          "correctOrder": [
+            "iv-l04-power-of-compounding-i1-s0",
+            "iv-l04-power-of-compounding-i1-s1",
+            "iv-l04-power-of-compounding-i1-s2",
+            "iv-l04-power-of-compounding-i1-s3"
+          ]
+        },
+        {
+          "id": "iv-l04-power-of-compounding-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l04-power-of-compounding",
+          "topicId": "t-investing",
+          "learningObjective": "Compute the base for year two’s gain.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Pick the correct base.",
+          "explanation": "The year-one gain joins the base, so year two’s growth applies to ₱1,100, not the original ₱1,000.",
+          "xp": 10,
+          "sentence": "If ₱1,000 grows 10 percent to ₱1,100 in year one, year two’s 10 percent gain is computed on ___.",
+          "bank": [
+            {
+              "id": "iv-l04-power-of-compounding-i2-w0",
+              "text": "₱1,100"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i2-w1",
+              "text": "₱1,000"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i2-w2",
+              "text": "₱1,210"
+            },
+            {
+              "id": "iv-l04-power-of-compounding-i2-w3",
+              "text": "₱900"
+            }
+          ],
+          "correctWordIds": [
+            "iv-l04-power-of-compounding-i2-w0"
+          ]
         }
       ]
     },
@@ -1320,6 +1608,20 @@
             "iv-l05-diversification-i1-a1": "No single failure can wipe you out; diversification lowers disaster risk even though it cannot remove risk entirely.",
             "iv-l05-diversification-i1-a2": "Half your money still rides on one small company, which is far from diversified for a first ₱10,000."
           }
+        },
+        {
+          "id": "iv-l05-diversification-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "iv-l05-diversification",
+          "topicId": "t-investing",
+          "learningObjective": "State what diversification does not do.",
+          "type": "true_false",
+          "difficulty": 2,
+          "prompt": "Spreading your money across different investments removes all risk from investing.",
+          "explanation": "Diversification lowers single-failure risk; markets can still fall, so some risk always remains.",
+          "xp": 10,
+          "correctAnswer": false
         }
       ]
     },
@@ -1563,6 +1865,88 @@
             }
           ],
           "correctAnswerId": "iv-l06-time-horizons-q5-a2"
+        },
+        {
+          "id": "iv-l06-time-horizons-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Match goals to saving or investing by horizon.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each goal by its time horizon.",
+          "explanation": "Money needed within months stays safe and reachable; horizons of years can ride swings in exchange for growth.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "iv-l06-time-horizons-i1-b0",
+              "label": "Save it — needed soon"
+            },
+            {
+              "id": "iv-l06-time-horizons-i1-b1",
+              "label": "Invest it — years away"
+            }
+          ],
+          "items": [
+            {
+              "id": "iv-l06-time-horizons-i1-it0",
+              "text": "Tuition due next semester",
+              "bucketId": "iv-l06-time-horizons-i1-b0"
+            },
+            {
+              "id": "iv-l06-time-horizons-i1-it1",
+              "text": "Your emergency fund",
+              "bucketId": "iv-l06-time-horizons-i1-b0"
+            },
+            {
+              "id": "iv-l06-time-horizons-i1-it2",
+              "text": "Retirement money decades away",
+              "bucketId": "iv-l06-time-horizons-i1-b1"
+            },
+            {
+              "id": "iv-l06-time-horizons-i1-it3",
+              "text": "Money you will not need for 15 years",
+              "bucketId": "iv-l06-time-horizons-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "iv-l06-time-horizons-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l06-time-horizons",
+          "topicId": "t-investing",
+          "learningObjective": "Order the horizon-matching process.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the horizon-matching steps in order.",
+          "explanation": "Name the deadline first; short horizons stay in savings and only years-away money considers investing.",
+          "xp": 12,
+          "steps": [
+            {
+              "id": "iv-l06-time-horizons-i2-s0",
+              "text": "Write the goal and the date you need the money"
+            },
+            {
+              "id": "iv-l06-time-horizons-i2-s1",
+              "text": "Keep money needed within months in savings"
+            },
+            {
+              "id": "iv-l06-time-horizons-i2-s2",
+              "text": "Consider investing only money untouched for years"
+            },
+            {
+              "id": "iv-l06-time-horizons-i2-s3",
+              "text": "Review the horizons whenever a goal changes"
+            }
+          ],
+          "correctOrder": [
+            "iv-l06-time-horizons-i2-s0",
+            "iv-l06-time-horizons-i2-s1",
+            "iv-l06-time-horizons-i2-s2",
+            "iv-l06-time-horizons-i2-s3"
+          ]
         }
       ]
     },
@@ -1806,6 +2190,83 @@
             }
           ],
           "correctAnswerId": "iv-l07-inflation-purchasing-power-q5-a1"
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Define inflation’s effect on purchasing power.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the lesson’s idea.",
+          "explanation": "Inflation shrinks purchasing power: the same pesos buy fewer goods as prices creep upward year after year.",
+          "xp": 10,
+          "sentence": "When prices rise while your cash sits idle, what your pesos can buy goes ___.",
+          "bank": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-i1-w0",
+              "text": "down"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-i1-w1",
+              "text": "up"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-i1-w2",
+              "text": "nowhere"
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-i1-w3",
+              "text": "double"
+            }
+          ],
+          "correctWordIds": [
+            "iv-l07-inflation-purchasing-power-i1-w0"
+          ]
+        },
+        {
+          "id": "iv-l07-inflation-purchasing-power-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l07-inflation-purchasing-power",
+          "topicId": "t-investing",
+          "learningObjective": "Visualize purchasing power shrinking over time.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which poster shows what inflation does to ₱100?",
+          "explanation": "Idle cash buys less as prices rise, so investors aim to at least keep pace with inflation.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "iv-l07-inflation-purchasing-power-i2-o0",
+              "label": "Today",
+              "spec": {
+                "layout": "poster",
+                "title": "₱100 MERIENDA RUN — TODAY",
+                "body": "Covers five school snacks at current prices.",
+                "bg": "#f2dcb3",
+                "fg": "#2b1d24",
+                "accent": "#3f6b3a",
+                "contrast": "high"
+              }
+            },
+            {
+              "id": "iv-l07-inflation-purchasing-power-i2-o1",
+              "label": "Years later",
+              "spec": {
+                "layout": "poster",
+                "title": "₱100 MERIENDA RUN — YEARS LATER",
+                "body": "Prices crept up; the same ₱100 covers only three.",
+                "bg": "#4a2f2a",
+                "fg": "#fff6e6",
+                "accent": "#d9534f",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "iv-l07-inflation-purchasing-power-i2-o1"
         }
       ]
     },
@@ -2049,6 +2510,86 @@
             }
           ],
           "correctAnswerId": "iv-l08-stocks-bonds-funds-q5-a3"
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-i1",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Separate owning from lending investments.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each holding by what you actually do.",
+          "explanation": "Stocks and stock funds give ownership shares; bonds are loans to a government or company that pay interest.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-b0",
+              "label": "You own a piece"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-b1",
+              "label": "You lend money"
+            }
+          ],
+          "items": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-it0",
+              "text": "Company stock",
+              "bucketId": "iv-l08-stocks-bonds-funds-i1-b0"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-it1",
+              "text": "Units in a stock fund",
+              "bucketId": "iv-l08-stocks-bonds-funds-i1-b0"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-it2",
+              "text": "Government bond",
+              "bucketId": "iv-l08-stocks-bonds-funds-i1-b1"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i1-it3",
+              "text": "Corporate bond",
+              "bucketId": "iv-l08-stocks-bonds-funds-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "iv-l08-stocks-bonds-funds-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l08-stocks-bonds-funds",
+          "topicId": "t-investing",
+          "learningObjective": "Choose a fund for many-company exposure.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "Which fits Dino’s goal?",
+          "explanation": "A fund bundles many holdings, so one small amount reaches many companies at once.",
+          "xp": 15,
+          "role": "You help Dino pick his first investment.",
+          "scenario": "Dino has a small first amount and wants exposure to many companies at once. His options: one company’s stock, a stock fund holding dozens of firms, or one corporate bond.",
+          "answers": [
+            {
+              "id": "iv-l08-stocks-bonds-funds-i2-a0",
+              "text": "One company’s stock for maximum upside"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i2-a1",
+              "text": "A stock fund holding dozens of companies"
+            },
+            {
+              "id": "iv-l08-stocks-bonds-funds-i2-a2",
+              "text": "One corporate bond paying fixed interest"
+            }
+          ],
+          "correctAnswerId": "iv-l08-stocks-bonds-funds-i2-a1",
+          "consequences": {
+            "iv-l08-stocks-bonds-funds-i2-a0": "One company can fall hard — the opposite of exposure to many firms at once.",
+            "iv-l08-stocks-bonds-funds-i2-a1": "One small amount spreads across dozens of firms, matching his many-companies goal in a single step.",
+            "iv-l08-stocks-bonds-funds-i2-a2": "A bond lends to one borrower for fixed interest; it holds no company ownership at all."
+          }
         }
       ]
     },
@@ -2328,6 +2869,41 @@
             "iv-l09-fees-and-scams-i1-s1",
             "iv-l09-fees-and-scams-i1-s2",
             "iv-l09-fees-and-scams-i1-s3"
+          ]
+        },
+        {
+          "id": "iv-l09-fees-and-scams-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l09-fees-and-scams",
+          "topicId": "t-investing",
+          "learningObjective": "Recall how fees compound against returns.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the fee warning.",
+          "explanation": "Fees compound against you: a sample 6 percent year becomes about 5 percent, and the gap repeats for decades.",
+          "xp": 10,
+          "sentence": "A 1 percent annual fee works quietly, compounding ___ your returns year after year.",
+          "bank": [
+            {
+              "id": "iv-l09-fees-and-scams-i2-w0",
+              "text": "against"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-i2-w1",
+              "text": "toward"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-i2-w2",
+              "text": "beside"
+            },
+            {
+              "id": "iv-l09-fees-and-scams-i2-w3",
+              "text": "without"
+            }
+          ],
+          "correctWordIds": [
+            "iv-l09-fees-and-scams-i2-w0"
           ]
         }
       ]
@@ -2617,6 +3193,56 @@
             }
           ],
           "sampleSolution": "My base first: Build my emergency fund in savings before any investing.\nI will learn from: Licensed sources and the official regulator’s publications, not group chats.\nBefore investing I will verify: The seller’s license and the product’s fees.\nMy honest expectation: Growth is possible, losses are possible, nothing is guaranteed."
+        },
+        {
+          "id": "iv-l10-investment-knowledge-plan-i2",
+          "courseId": "investing-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "iv-l10-investment-knowledge-plan",
+          "topicId": "t-investing",
+          "learningObjective": "Apply the plan’s order to a cash gift.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "A ₱5,000 cash gift arrives. Follow the lesson’s order: emergency fund first, a little for learning, the rest long-term.",
+          "explanation": "The plan’s order: secure the emergency base, keep learning from credible sources, then commit years-long money to investing.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 5000,
+          "tolerance": 0,
+          "categories": [
+            {
+              "id": "iv-l10-investment-knowledge-plan-i2-c0",
+              "label": "Emergency fund (savings)",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-i2-c1",
+              "label": "Learning (books, courses)",
+              "min": 0,
+              "max": 5000
+            },
+            {
+              "id": "iv-l10-investment-knowledge-plan-i2-c2",
+              "label": "Long-term investing",
+              "min": 0,
+              "max": 5000
+            }
+          ],
+          "target": {
+            "iv-l10-investment-knowledge-plan-i2-c0": [
+              2000,
+              2500
+            ],
+            "iv-l10-investment-knowledge-plan-i2-c1": [
+              500,
+              700
+            ],
+            "iv-l10-investment-knowledge-plan-i2-c2": [
+              1800,
+              2500
+            ]
+          }
         }
       ]
     }

@@ -316,6 +316,86 @@
             }
           ],
           "correctAnswerId": "pf-l01-what-is-personal-finance-q5-a2"
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Define what personal finance covers.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the definition.",
+          "explanation": "The lesson’s frame: track money in, money out and what you keep, plus habits that protect it.",
+          "xp": 10,
+          "sentence": "Personal finance is how you manage your own money: what comes in, what goes out, and what you ___.",
+          "bank": [
+            {
+              "id": "pf-l01-what-is-personal-finance-i1-w0",
+              "text": "keep"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i1-w1",
+              "text": "lend"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i1-w2",
+              "text": "hide"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i1-w3",
+              "text": "double"
+            }
+          ],
+          "correctWordIds": [
+            "pf-l01-what-is-personal-finance-i1-w0"
+          ]
+        },
+        {
+          "id": "pf-l01-what-is-personal-finance-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l01-what-is-personal-finance",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Separate money coming in from money going out.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket.",
+          "explanation": "Income arrives from allowance, work or sales; fare and load are expenses your plan must cover.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-b0",
+              "label": "Money coming in"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-b1",
+              "label": "Money going out"
+            }
+          ],
+          "items": [
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-it0",
+              "text": "₱500 weekly allowance",
+              "bucketId": "pf-l01-what-is-personal-finance-i2-b0"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-it1",
+              "text": "Selling pre-owned books",
+              "bucketId": "pf-l01-what-is-personal-finance-i2-b0"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-it2",
+              "text": "Jeepney fare to school",
+              "bucketId": "pf-l01-what-is-personal-finance-i2-b1"
+            },
+            {
+              "id": "pf-l01-what-is-personal-finance-i2-it3",
+              "text": "Cellphone load top-up",
+              "bucketId": "pf-l01-what-is-personal-finance-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -558,6 +638,55 @@
             }
           ],
           "correctAnswerId": "pf-l02-setting-financial-goals-q5-a1"
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Pick the measurable money goal.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "Which goal should Aria pick?",
+          "explanation": "A measurable goal names what, how much and by when — ₱150 a week for eight weeks hits ₱1,200.",
+          "xp": 15,
+          "role": "You help Aria phrase her goal.",
+          "scenario": "Aria wants ₱1,200 running shoes and receives ₱400 weekly allowance. One friend says “just save money soon”; another suggests “₱150 every week for eight weeks”.",
+          "answers": [
+            {
+              "id": "pf-l02-setting-financial-goals-i1-a0",
+              "text": "Just save money soon for the shoes"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-i1-a1",
+              "text": "₱150 every week for eight weeks"
+            },
+            {
+              "id": "pf-l02-setting-financial-goals-i1-a2",
+              "text": "Buy the shoes now and worry later"
+            }
+          ],
+          "correctAnswerId": "pf-l02-setting-financial-goals-i1-a1",
+          "consequences": {
+            "pf-l02-setting-financial-goals-i1-a0": "No amount and no date means no way to check progress — the wish stays a wish.",
+            "pf-l02-setting-financial-goals-i1-a1": "₱150 × 8 weeks = ₱1,200: an amount and deadline she can verify every single week.",
+            "pf-l02-setting-financial-goals-i1-a2": "Buying now skips the plan entirely and likely borrows against future weeks’ needs."
+          }
+        },
+        {
+          "id": "pf-l02-setting-financial-goals-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l02-setting-financial-goals",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Recall the three parts of a useful goal.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A useful money goal names what you are saving for, how much, and by when.",
+          "explanation": "Those three details make a wish checkable, so progress can be measured week by week.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -800,6 +929,86 @@
             }
           ],
           "correctAnswerId": "pf-l03-sources-of-income-q5-a0"
+        },
+        {
+          "id": "pf-l03-sources-of-income-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Separate regular from occasional income.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each source by how often it arrives.",
+          "explanation": "Regular income arrives on a schedule you can plan around; occasional income is a bonus, not a promise.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "pf-l03-sources-of-income-i1-b0",
+              "label": "Regular — on a schedule"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i1-b1",
+              "label": "Occasional — now and then"
+            }
+          ],
+          "items": [
+            {
+              "id": "pf-l03-sources-of-income-i1-it0",
+              "text": "₱500 allowance every Saturday",
+              "bucketId": "pf-l03-sources-of-income-i1-b0"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i1-it1",
+              "text": "Monthly pay from a weekend store job",
+              "bucketId": "pf-l03-sources-of-income-i1-b0"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i1-it2",
+              "text": "Selling old clothes at a bazaar",
+              "bucketId": "pf-l03-sources-of-income-i1-b1"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i1-it3",
+              "text": "Cash gift from an aunt at Christmas",
+              "bucketId": "pf-l03-sources-of-income-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "pf-l03-sources-of-income-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l03-sources-of-income",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Define income in plain terms.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the definition.",
+          "explanation": "Whatever the source, income is money that comes in — the starting line of every plan.",
+          "xp": 10,
+          "sentence": "Income is any money that ___ to you, from allowances, work or sales.",
+          "bank": [
+            {
+              "id": "pf-l03-sources-of-income-i2-w0",
+              "text": "comes"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i2-w1",
+              "text": "goes"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i2-w2",
+              "text": "hides"
+            },
+            {
+              "id": "pf-l03-sources-of-income-i2-w3",
+              "text": "returns"
+            }
+          ],
+          "correctWordIds": [
+            "pf-l03-sources-of-income-i2-w0"
+          ]
         }
       ]
     },
@@ -1077,6 +1286,56 @@
             "pf-l04-needs-wants-expenses-i1-a1": "The school purpose is secured first, and the show becomes a want you can weigh honestly against the remaining ₱81.",
             "pf-l04-needs-wants-expenses-i1-a2": "Treating all data as a want ignores that tonight’s group meeting is a school need leaning on the same load."
           }
+        },
+        {
+          "id": "pf-l04-needs-wants-expenses-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l04-needs-wants-expenses",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Balance needs, wants and savings in one week.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Your weekly allowance is ₱600. Cover needs like fare and meals, keep wants modest, and protect a savings line.",
+          "explanation": "Needs take the biggest share, wants stay modest, and savings keeps its own protected line every week.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 600,
+          "tolerance": 0,
+          "categories": [
+            {
+              "id": "pf-l04-needs-wants-expenses-i2-c0",
+              "label": "Needs (fare and meals)",
+              "min": 0,
+              "max": 600
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-i2-c1",
+              "label": "Wants (milk tea, games)",
+              "min": 0,
+              "max": 600
+            },
+            {
+              "id": "pf-l04-needs-wants-expenses-i2-c2",
+              "label": "Savings",
+              "min": 0,
+              "max": 600
+            }
+          ],
+          "target": {
+            "pf-l04-needs-wants-expenses-i2-c0": [
+              300,
+              340
+            ],
+            "pf-l04-needs-wants-expenses-i2-c1": [
+              120,
+              160
+            ],
+            "pf-l04-needs-wants-expenses-i2-c2": [
+              100,
+              180
+            ]
+          }
         }
       ]
     },
@@ -1319,6 +1578,86 @@
             }
           ],
           "correctAnswerId": "pf-l05-understanding-net-worth-q5-a1"
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "State the net worth formula.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the formula.",
+          "explanation": "The lesson’s snapshot: add what you own, subtract what you owe, and the result is your net worth.",
+          "xp": 10,
+          "sentence": "Net worth is everything you own minus everything you ___.",
+          "bank": [
+            {
+              "id": "pf-l05-understanding-net-worth-i1-w0",
+              "text": "owe"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i1-w1",
+              "text": "own"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i1-w2",
+              "text": "earn"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i1-w3",
+              "text": "save"
+            }
+          ],
+          "correctWordIds": [
+            "pf-l05-understanding-net-worth-i1-w0"
+          ]
+        },
+        {
+          "id": "pf-l05-understanding-net-worth-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m1",
+          "lessonId": "pf-l05-understanding-net-worth",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Sort assets from debts.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each item into its bucket.",
+          "explanation": "Assets like cash and valued items add to net worth; debts like borrowed money subtract from it.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "pf-l05-understanding-net-worth-i2-b0",
+              "label": "You own it (asset)"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i2-b1",
+              "label": "You owe it (debt)"
+            }
+          ],
+          "items": [
+            {
+              "id": "pf-l05-understanding-net-worth-i2-it0",
+              "text": "₱800 in your e-wallet",
+              "bucketId": "pf-l05-understanding-net-worth-i2-b0"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i2-it1",
+              "text": "A bicycle still worth ₱2,000",
+              "bucketId": "pf-l05-understanding-net-worth-i2-b0"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i2-it2",
+              "text": "₱200 borrowed from a classmate",
+              "bucketId": "pf-l05-understanding-net-worth-i2-b1"
+            },
+            {
+              "id": "pf-l05-understanding-net-worth-i2-it3",
+              "text": "An unpaid ₱150 sari-sari store utang",
+              "bucketId": "pf-l05-understanding-net-worth-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1561,6 +1900,78 @@
             }
           ],
           "correctAnswerId": "pf-l06-responsible-financial-habits-q5-a1"
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Order the weekly money review habit.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the weekend money review in order.",
+          "explanation": "Record first, compare second, protect savings third, then plan forward — the routine the lesson repeats weekly.",
+          "xp": 12,
+          "steps": [
+            {
+              "id": "pf-l06-responsible-financial-habits-i1-s0",
+              "text": "Write down everything you spent this week"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-i1-s1",
+              "text": "Compare your spending with your weekly plan"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-i1-s2",
+              "text": "Keep your savings amount untouched"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-i1-s3",
+              "text": "Set next week’s amounts for needs, wants and savings"
+            }
+          ],
+          "correctOrder": [
+            "pf-l06-responsible-financial-habits-i1-s0",
+            "pf-l06-responsible-financial-habits-i1-s1",
+            "pf-l06-responsible-financial-habits-i1-s2",
+            "pf-l06-responsible-financial-habits-i1-s3"
+          ]
+        },
+        {
+          "id": "pf-l06-responsible-financial-habits-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l06-responsible-financial-habits",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Practice stopping when a spending line is used up.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the responsible response?",
+          "explanation": "The habit is knowing the line is spent and stopping, so savings keeps its protected place.",
+          "xp": 15,
+          "role": "You decide Paolo’s Friday response.",
+          "scenario": "Paolo budgeted ₱80 of wants this week and spent it on milk tea by Thursday. Friday, his barkada invites him to another run; his savings line sits separate.",
+          "answers": [
+            {
+              "id": "pf-l06-responsible-financial-habits-i2-a0",
+              "text": "Skip the run; savings stays protected"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-i2-a1",
+              "text": "Take ₱80 from savings; small dips are harmless"
+            },
+            {
+              "id": "pf-l06-responsible-financial-habits-i2-a2",
+              "text": "Borrow ₱80 from a classmate and join"
+            }
+          ],
+          "correctAnswerId": "pf-l06-responsible-financial-habits-i2-a0",
+          "consequences": {
+            "pf-l06-responsible-financial-habits-i2-a0": "Saying no today keeps the habit strong; a cheaper gimik next week fits the plan without breaking it.",
+            "pf-l06-responsible-financial-habits-i2-a1": "Dipping into savings for wants defeats the routine — the fund stops feeling protected.",
+            "pf-l06-responsible-financial-habits-i2-a2": "Borrowing for a want adds debt on top of an overspent line, the opposite of the lesson’s habits."
+          }
         }
       ]
     },
@@ -1863,6 +2274,41 @@
               60
             ]
           }
+        },
+        {
+          "id": "pf-l07-first-money-plan-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l07-first-money-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Recall what to trim first when money runs short.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the balancing rule.",
+          "explanation": "Needs like fare and food keep their share; wants shrink first so the weekly plan balances again.",
+          "xp": 10,
+          "sentence": "When expenses exceed income, trim ___ first and keep the savings line protected.",
+          "bank": [
+            {
+              "id": "pf-l07-first-money-plan-i2-w0",
+              "text": "wants"
+            },
+            {
+              "id": "pf-l07-first-money-plan-i2-w1",
+              "text": "needs"
+            },
+            {
+              "id": "pf-l07-first-money-plan-i2-w2",
+              "text": "savings"
+            },
+            {
+              "id": "pf-l07-first-money-plan-i2-w3",
+              "text": "goals"
+            }
+          ],
+          "correctWordIds": [
+            "pf-l07-first-money-plan-i2-w0"
+          ]
         }
       ]
     },
@@ -2105,6 +2551,70 @@
             }
           ],
           "correctAnswerId": "pf-l08-emergency-funds-q5-a3"
+        },
+        {
+          "id": "pf-l08-emergency-funds-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Judge what counts as a real emergency.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each situation into its bucket.",
+          "explanation": "Genuine surprises like medicine or sudden school needs qualify; sales, releases and known events are planned expenses.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "pf-l08-emergency-funds-i1-b0",
+              "label": "Real emergency"
+            },
+            {
+              "id": "pf-l08-emergency-funds-i1-b1",
+              "label": "Not an emergency"
+            }
+          ],
+          "items": [
+            {
+              "id": "pf-l08-emergency-funds-i1-it0",
+              "text": "Sudden medicine for a sick sibling",
+              "bucketId": "pf-l08-emergency-funds-i1-b0"
+            },
+            {
+              "id": "pf-l08-emergency-funds-i1-it1",
+              "text": "An urgent school fee you just learned about",
+              "bucketId": "pf-l08-emergency-funds-i1-b0"
+            },
+            {
+              "id": "pf-l08-emergency-funds-i1-it2",
+              "text": "A flash sale on sneakers",
+              "bucketId": "pf-l08-emergency-funds-i1-b1"
+            },
+            {
+              "id": "pf-l08-emergency-funds-i1-it3",
+              "text": "A game release you have been waiting for",
+              "bucketId": "pf-l08-emergency-funds-i1-b1"
+            },
+            {
+              "id": "pf-l08-emergency-funds-i1-it4",
+              "text": "A birthday gift you already knew about",
+              "bucketId": "pf-l08-emergency-funds-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "pf-l08-emergency-funds-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l08-emergency-funds",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Recall where an emergency fund stays.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "An emergency fund belongs somewhere easy to reach, like savings, not locked in a long investment.",
+          "explanation": "Emergencies arrive without warning, so the fund stays safe and quickly withdrawable.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -2347,6 +2857,76 @@
             }
           ],
           "correctAnswerId": "pf-l09-scams-and-risks-q5-a2"
+        },
+        {
+          "id": "pf-l09-scams-and-risks-i1",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Defend your one-time PIN from scammers.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the safest response?",
+          "explanation": "Real banks and e-wallets never ask for one-time codes; urgency is the scammer’s tool.",
+          "xp": 15,
+          "role": "You answer a suspicious text.",
+          "scenario": "A text warns: your e-wallet locks in one hour unless you reply with your one-time PIN. The sender is an unknown number.",
+          "answers": [
+            {
+              "id": "pf-l09-scams-and-risks-i1-a0",
+              "text": "Send the PIN fast so the account stays open"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-i1-a1",
+              "text": "Do not reply; no real e-wallet asks for your PIN"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-i1-a2",
+              "text": "Send half the PIN and ask why they need it"
+            }
+          ],
+          "correctAnswerId": "pf-l09-scams-and-risks-i1-a1",
+          "consequences": {
+            "pf-l09-scams-and-risks-i1-a0": "One-time codes open accounts — sending one hands scammers the keys under fake urgency.",
+            "pf-l09-scams-and-risks-i1-a1": "Pressure plus a PIN request is the classic scam pattern; verify through the app’s official channels instead.",
+            "pf-l09-scams-and-risks-i1-a2": "Any part of a code can help a thief; codes go nowhere except the official app or site."
+          }
+        },
+        {
+          "id": "pf-l09-scams-and-risks-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l09-scams-and-risks",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Name the pressure tactic scams share.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Complete the red-flag sentence.",
+          "explanation": "Immediate pressure blocks the pause-and-verify habit that protects your money and codes.",
+          "xp": 10,
+          "sentence": "Scammers create urgency, pressuring you to decide ___ before you can verify anything.",
+          "bank": [
+            {
+              "id": "pf-l09-scams-and-risks-i2-w0",
+              "text": "immediately"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-i2-w1",
+              "text": "slowly"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-i2-w2",
+              "text": "yearly"
+            },
+            {
+              "id": "pf-l09-scams-and-risks-i2-w3",
+              "text": "never"
+            }
+          ],
+          "correctWordIds": [
+            "pf-l09-scams-and-risks-i2-w0"
+          ]
         }
       ]
     },
@@ -2627,6 +3207,48 @@
             }
           ],
           "sampleSolution": "Money in per week: ₱500\nSavings line: ₱50\nNeeds: ₱350\nWants: ₱50\nEmergency fund so far: ₱200\nCheck: ₱50 + ₱350 + ₱50 = ₱450, leaving ₱50 for the emergency fund."
+        },
+        {
+          "id": "pf-l10-your-finance-plan-i2",
+          "courseId": "personal-finance-foundations",
+          "moduleId": "m2",
+          "lessonId": "pf-l10-your-finance-plan",
+          "topicId": "t-personal-finance",
+          "learningObjective": "Assemble the parts of a complete money plan.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the plan’s parts in order.",
+          "explanation": "The lesson builds the plan in this order: income, dated goals, weekly split, emergency fund, then record-keeping.",
+          "xp": 12,
+          "steps": [
+            {
+              "id": "pf-l10-your-finance-plan-i2-s0",
+              "text": "List the money you expect to receive"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-i2-s1",
+              "text": "Set goals with amounts and dates"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-i2-s2",
+              "text": "Split each week into savings, needs and wants"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-i2-s3",
+              "text": "Add regularly to your emergency fund"
+            },
+            {
+              "id": "pf-l10-your-finance-plan-i2-s4",
+              "text": "Record expenses and check net worth monthly"
+            }
+          ],
+          "correctOrder": [
+            "pf-l10-your-finance-plan-i2-s0",
+            "pf-l10-your-finance-plan-i2-s1",
+            "pf-l10-your-finance-plan-i2-s2",
+            "pf-l10-your-finance-plan-i2-s3",
+            "pf-l10-your-finance-plan-i2-s4"
+          ]
         }
       ]
     }

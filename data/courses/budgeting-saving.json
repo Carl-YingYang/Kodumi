@@ -1550,6 +1550,121 @@
             }
           ],
           "correctAnswerId": "bs-l04-fixed-variable-expenses-q5-a2"
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-i1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Sort expenses into fixed and variable buckets.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each expense into fixed or variable.",
+          "explanation": "Set-price bills are commitments; fares and food flex with daily choices.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-b1",
+              "label": "Fixed (same every month)"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-b2",
+              "label": "Variable (changes with use)"
+            }
+          ],
+          "items": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i1",
+              "text": "₱300 monthly data plan",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b1"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i2",
+              "text": "Water bill share, ₱200",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b1"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i3",
+              "text": "Monthly room rental",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b1"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i4",
+              "text": "Jeepney fares",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b2"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i5",
+              "text": "Carinderia lunches",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b2"
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i1-i6",
+              "text": "Sari-sari store snacks",
+              "bucketId": "bs-l04-fixed-variable-expenses-i1-b2"
+            }
+          ]
+        },
+        {
+          "id": "bs-l04-fixed-variable-expenses-i2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l04-fixed-variable-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Build a monthly plan around fixed bills.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Plan Carla's ₱2,000 month. Cover both fixed bills first.",
+          "explanation": "Fixed bills get exact amounts; food flexes and savings stay protected.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 2000,
+          "tolerance": 50,
+          "categories": [
+            {
+              "id": "bs-l04-fixed-variable-expenses-i2-cat1",
+              "label": "Data plan (fixed)",
+              "min": 280,
+              "max": 320
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i2-cat2",
+              "label": "Water share (fixed)",
+              "min": 180,
+              "max": 220
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i2-cat3",
+              "label": "Food (variable)",
+              "min": 700,
+              "max": 1200
+            },
+            {
+              "id": "bs-l04-fixed-variable-expenses-i2-cat4",
+              "label": "Savings",
+              "min": 200,
+              "max": 600
+            }
+          ],
+          "target": {
+            "bs-l04-fixed-variable-expenses-i2-cat1": [
+              300,
+              300
+            ],
+            "bs-l04-fixed-variable-expenses-i2-cat2": [
+              200,
+              200
+            ],
+            "bs-l04-fixed-variable-expenses-i2-cat3": [
+              900,
+              1200
+            ],
+            "bs-l04-fixed-variable-expenses-i2-cat4": [
+              300,
+              600
+            ]
+          }
         }
       ]
     },
@@ -1792,6 +1907,96 @@
             }
           ],
           "correctAnswerId": "bs-l05-realistic-savings-goals-q5-a1"
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-i1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Name the unit a goal's weekly pace uses.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Fill the blank.",
+          "explanation": "Target divided by weeks gives the weekly save; that is the fit test.",
+          "xp": 10,
+          "sentence": "Divide a ₱900 goal by six ___ to find its weekly pace.",
+          "bank": [
+            {
+              "id": "bs-l05-realistic-savings-goals-i1-w1",
+              "text": "weeks"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i1-w2",
+              "text": "months"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i1-w3",
+              "text": "days"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i1-w4",
+              "text": "pesos"
+            }
+          ],
+          "correctWordIds": [
+            "bs-l05-realistic-savings-goals-i1-w1"
+          ]
+        },
+        {
+          "id": "bs-l05-realistic-savings-goals-i2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l05-realistic-savings-goals",
+          "topicId": "t-budgeting",
+          "learningObjective": "Connect goal targets to weekly saving pace.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each goal situation to its weekly math.",
+          "explanation": "Weekly pace is target divided by weeks; a mismatch means adjusting one side.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-l0",
+              "text": "Save ₱900 in six weeks"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-l1",
+              "text": "Need ₱200 weekly but save ₱100"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-l2",
+              "text": "Save ₱80 weekly for ₱400 shoes"
+            }
+          ],
+          "right": [
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-r0",
+              "text": "Extend the deadline or trim target"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-r1",
+              "text": "Set aside ₱150 each week"
+            },
+            {
+              "id": "bs-l05-realistic-savings-goals-i2-r2",
+              "text": "Finished in about five weeks"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l05-realistic-savings-goals-i2-l0",
+              "rightId": "bs-l05-realistic-savings-goals-i2-r1"
+            },
+            {
+              "leftId": "bs-l05-realistic-savings-goals-i2-l1",
+              "rightId": "bs-l05-realistic-savings-goals-i2-r0"
+            },
+            {
+              "leftId": "bs-l05-realistic-savings-goals-i2-l2",
+              "rightId": "bs-l05-realistic-savings-goals-i2-r2"
+            }
+          ]
         }
       ]
     },
@@ -2034,6 +2239,121 @@
             }
           ],
           "correctAnswerId": "bs-l06-paying-yourself-first-q5-a2"
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-i1",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Apply pay-yourself-first to a weekly allowance.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Kai's ₱600 week: move savings out first, then plan the rest.",
+          "explanation": "Savings leave on day one; what remains splits across fare, food and load.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 600,
+          "tolerance": 20,
+          "categories": [
+            {
+              "id": "bs-l06-paying-yourself-first-i1-cat1",
+              "label": "Savings (first!)",
+              "min": 100,
+              "max": 180
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i1-cat2",
+              "label": "Jeepney fare",
+              "min": 80,
+              "max": 140
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i1-cat3",
+              "label": "Food",
+              "min": 200,
+              "max": 320
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i1-cat4",
+              "label": "Load and extras",
+              "min": 80,
+              "max": 200
+            }
+          ],
+          "target": {
+            "bs-l06-paying-yourself-first-i1-cat1": [
+              120,
+              120
+            ],
+            "bs-l06-paying-yourself-first-i1-cat2": [
+              100,
+              120
+            ],
+            "bs-l06-paying-yourself-first-i1-cat3": [
+              240,
+              280
+            ],
+            "bs-l06-paying-yourself-first-i1-cat4": [
+              80,
+              160
+            ]
+          }
+        },
+        {
+          "id": "bs-l06-paying-yourself-first-i2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l06-paying-yourself-first",
+          "topicId": "t-budgeting",
+          "learningObjective": "Contrast pay-yourself-first with leftover saving.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each move into its saving habit.",
+          "explanation": "Saving first makes saving a commitment; waiting for leftovers usually saves nothing.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "bs-l06-paying-yourself-first-i2-b1",
+              "label": "First, on allowance day"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-b2",
+              "label": "Leftover, at week's end"
+            }
+          ],
+          "items": [
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i1",
+              "text": "Save ₱120 before any spending",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b1"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i2",
+              "text": "Straight to a labeled envelope",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b1"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i3",
+              "text": "Treat savings like a real bill",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b1"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i4",
+              "text": "Save whatever survives Saturday",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b2"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i5",
+              "text": "Spend freely, then check remnants",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b2"
+            },
+            {
+              "id": "bs-l06-paying-yourself-first-i2-i6",
+              "text": "Hope next week leaves more",
+              "bucketId": "bs-l06-paying-yourself-first-i2-b2"
+            }
+          ]
         }
       ]
     },
@@ -2311,6 +2631,41 @@
             "bs-l07-emergency-savings-fund-i1-a1": "Genuine surprises get covered, the want waits for goal savings, and the rebuild habit keeps the cushion alive.",
             "bs-l07-emergency-savings-fund-i1-a2": "Avoidable borrowing replaces the very cushion you built; the fund’s whole job is to prevent this debt."
           }
+        },
+        {
+          "id": "bs-l07-emergency-savings-fund-i2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l07-emergency-savings-fund",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why an emergency rule protects the fund.",
+          "type": "word_bank",
+          "difficulty": 2,
+          "prompt": "Fill the blank.",
+          "explanation": "A pre-agreed definition stops casual withdrawals whenever a sale appears.",
+          "xp": 10,
+          "sentence": "Deciding in advance what counts as an ___ keeps the fund safe from wants.",
+          "bank": [
+            {
+              "id": "bs-l07-emergency-savings-fund-i2-w1",
+              "text": "emergency"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-i2-w2",
+              "text": "installment"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-i2-w3",
+              "text": "allowance"
+            },
+            {
+              "id": "bs-l07-emergency-savings-fund-i2-w4",
+              "text": "discount"
+            }
+          ],
+          "correctWordIds": [
+            "bs-l07-emergency-savings-fund-i2-w1"
+          ]
         }
       ]
     },
@@ -2591,6 +2946,66 @@
             }
           ],
           "sampleSolution": "Planned snacks: ₱200\nActual snacks: ₱280\nPlanned fares: ₱600\nActual fares: ₱590\nMy one adjustment: Raise snacks to ₱240 and take the extra ₱40 from wants, since ₱280 keeps repeating."
+        },
+        {
+          "id": "bs-l08-reviewing-your-budget-i2",
+          "courseId": "budgeting-saving",
+          "moduleId": "m2",
+          "lessonId": "bs-l08-reviewing-your-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Adjust a budget after reviewing actual spending.",
+          "type": "allocate_budget",
+          "difficulty": 2,
+          "prompt": "Rita reviewed her ₱2,000 month: wants ran over. Build the adjusted plan.",
+          "explanation": "Trim the overshooting wants, keep needs steady and protect savings.",
+          "xp": 15,
+          "currencyLabel": "₱",
+          "total": 2000,
+          "tolerance": 30,
+          "categories": [
+            {
+              "id": "bs-l08-reviewing-your-budget-i2-cat1",
+              "label": "Needs",
+              "min": 900,
+              "max": 1150
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-i2-cat2",
+              "label": "Wants (trimmed)",
+              "min": 250,
+              "max": 450
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-i2-cat3",
+              "label": "Load (fixed)",
+              "min": 120,
+              "max": 180
+            },
+            {
+              "id": "bs-l08-reviewing-your-budget-i2-cat4",
+              "label": "Savings (protected)",
+              "min": 400,
+              "max": 650
+            }
+          ],
+          "target": {
+            "bs-l08-reviewing-your-budget-i2-cat1": [
+              1000,
+              1100
+            ],
+            "bs-l08-reviewing-your-budget-i2-cat2": [
+              300,
+              380
+            ],
+            "bs-l08-reviewing-your-budget-i2-cat3": [
+              150,
+              150
+            ],
+            "bs-l08-reviewing-your-budget-i2-cat4": [
+              500,
+              550
+            ]
+          }
         }
       ]
     }

@@ -312,6 +312,104 @@
             }
           ],
           "correctAnswerId": "ve-l01-video-storytelling-q5-a1"
+        },
+        {
+          "id": "ve-l01-video-storytelling-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Shape a short video with a beginning, middle and end.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each shot of a barangay fiesta reel into its story job.",
+          "explanation": "The hook earns attention, the middle holds it with action, and the payoff closes the story. Without a shape, clips feel like a pile.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ve-l01-video-storytelling-i1-b0",
+              "label": "Beginning — hook and setting"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-b1",
+              "label": "Middle — the action"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-b2",
+              "label": "End — the payoff"
+            }
+          ],
+          "items": [
+            {
+              "id": "ve-l01-video-storytelling-i1-it0",
+              "text": "Banderitas and the plaza crowd at golden hour",
+              "bucketId": "ve-l01-video-storytelling-i1-b0"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-it1",
+              "text": "Grandmothers dancing the kuratsa",
+              "bucketId": "ve-l01-video-storytelling-i1-b1"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-it2",
+              "text": "Title card: see you at the next fiesta!",
+              "bucketId": "ve-l01-video-storytelling-i1-b2"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-it3",
+              "text": "Drums of the marching band kick off",
+              "bucketId": "ve-l01-video-storytelling-i1-b0"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-it4",
+              "text": "Kids scrambling for the palosebo prize",
+              "bucketId": "ve-l01-video-storytelling-i1-b1"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i1-it5",
+              "text": "Fireworks lighting up the plaza to close",
+              "bucketId": "ve-l01-video-storytelling-i1-b2"
+            }
+          ]
+        },
+        {
+          "id": "ve-l01-video-storytelling-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l01-video-storytelling",
+          "topicId": "t-video-editing",
+          "learningObjective": "Deliver an ending that pays off the story.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "Which fix gives the promo its payoff?",
+          "explanation": "The ending is the payoff — it should deliver the feeling plus what to do next, like the stall's name and location.",
+          "xp": 15,
+          "scenario": "Your classmate's 30-second buko juice cart promo ends right after the last sip — no cart name, no location. Viewers liked it but nobody knows where to buy. What fix gives the ending its payoff?",
+          "answers": [
+            {
+              "id": "ve-l01-video-storytelling-i2-a0",
+              "text": "Close with the cart's name and location"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i2-a1",
+              "text": "Restart the video with a brand-new hook"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i2-a2",
+              "text": "Delete the last sip so it ends faster"
+            },
+            {
+              "id": "ve-l01-video-storytelling-i2-a3",
+              "text": "Stack five more close-ups of the juice"
+            }
+          ],
+          "correctAnswerId": "ve-l01-video-storytelling-i2-a0",
+          "consequences": {
+            "ve-l01-video-storytelling-i2-a0": "Right on — the ending is the payoff: tell viewers the name and where to find the cart so the story lands.",
+            "ve-l01-video-storytelling-i2-a1": "A new hook restarts the story without an ending. The payoff closes what you opened: name and location.",
+            "ve-l01-video-storytelling-i2-a2": "Cutting the sip makes it shorter, not complete. The ending still needs the name and location.",
+            "ve-l01-video-storytelling-i2-a3": "More close-ups add middle, not an ending. The payoff tells viewers what to do next."
+          }
         }
       ]
     },
@@ -604,6 +702,61 @@
             }
           ],
           "correctAnswerId": "ve-l02-shot-types-framing-i1-o1"
+        },
+        {
+          "id": "ve-l02-shot-types-framing-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l02-shot-types-framing",
+          "topicId": "t-video-editing",
+          "learningObjective": "Pick the shot type that matches the moment.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each moment to the shot type that fits it. Tap a card on the left, then its match.",
+          "explanation": "Wide shots set the place, medium shots keep actions readable, and close-ups make one detail feel immediate.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ve-l02-shot-types-framing-i2-l0",
+              "text": "The whole palengke row before you shop"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-i2-l1",
+              "text": "Ate slicing mangoes, face and hands in frame"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-i2-l2",
+              "text": "The glistening flan right before the first spoonful"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l02-shot-types-framing-i2-r0",
+              "text": "A medium shot"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-i2-r1",
+              "text": "A close-up"
+            },
+            {
+              "id": "ve-l02-shot-types-framing-i2-r2",
+              "text": "A wide shot"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l02-shot-types-framing-i2-l0",
+              "rightId": "ve-l02-shot-types-framing-i2-r2"
+            },
+            {
+              "leftId": "ve-l02-shot-types-framing-i2-l1",
+              "rightId": "ve-l02-shot-types-framing-i2-r0"
+            },
+            {
+              "leftId": "ve-l02-shot-types-framing-i2-l2",
+              "rightId": "ve-l02-shot-types-framing-i2-r1"
+            }
+          ]
         }
       ]
     },
@@ -846,6 +999,57 @@
             }
           ],
           "correctAnswerId": "ve-l03-organizing-footage-q5-a0"
+        },
+        {
+          "id": "ve-l03-organizing-footage-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Sort clips into named folders before marking favorites.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the organizing steps in the correct order.",
+          "explanation": "Gather first, name folders by event part, sort each clip home, then mark favorites so the best takes surface first.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ve-l03-organizing-footage-i1-s2",
+              "text": "Move each clip into its matching folder"
+            },
+            {
+              "id": "ve-l03-organizing-footage-i1-s0",
+              "text": "Copy every clip from all phones into one project folder"
+            },
+            {
+              "id": "ve-l03-organizing-footage-i1-s3",
+              "text": "Watch through and mark the best takes as favorites"
+            },
+            {
+              "id": "ve-l03-organizing-footage-i1-s1",
+              "text": "Create folders named by event part, like birthday-candles and birthday-games"
+            }
+          ],
+          "correctOrder": [
+            "ve-l03-organizing-footage-i1-s0",
+            "ve-l03-organizing-footage-i1-s1",
+            "ve-l03-organizing-footage-i1-s2",
+            "ve-l03-organizing-footage-i1-s3"
+          ]
+        },
+        {
+          "id": "ve-l03-organizing-footage-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l03-organizing-footage",
+          "topicId": "t-video-editing",
+          "learningObjective": "Mark favorite takes so good material surfaces first.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Marking your favorite takes while watching helps the best clips surface first when you edit.",
+          "explanation": "Favorites tag the strongest takes during organizing, so the perfect laugh is ready when you build the ending.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -1084,6 +1288,96 @@
             }
           ],
           "correctAnswerId": "ve-l04-editing-timeline-q5-a2"
+        },
+        {
+          "id": "ve-l04-editing-timeline-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Read the timeline as video track on top, audio below.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each element onto the track where it belongs.",
+          "explanation": "Pictures live on the top track, sound lives below it. Keeping them separated lets you adjust each on its own.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ve-l04-editing-timeline-i1-b0",
+              "label": "Video track (top)"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-b1",
+              "label": "Audio track (below)"
+            }
+          ],
+          "items": [
+            {
+              "id": "ve-l04-editing-timeline-i1-it0",
+              "text": "Shot of the bag turning toward the camera",
+              "bucketId": "ve-l04-editing-timeline-i1-b0"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-it1",
+              "text": "Recorded voiceover for the promo",
+              "bucketId": "ve-l04-editing-timeline-i1-b1"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-it2",
+              "text": "Title text over the opening shot",
+              "bucketId": "ve-l04-editing-timeline-i1-b0"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-it3",
+              "text": "Upbeat background music",
+              "bucketId": "ve-l04-editing-timeline-i1-b1"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-it4",
+              "text": "Close-up of the bag's stitching",
+              "bucketId": "ve-l04-editing-timeline-i1-b0"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i1-it5",
+              "text": "Sound of customers laughing",
+              "bucketId": "ve-l04-editing-timeline-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "ve-l04-editing-timeline-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l04-editing-timeline",
+          "topicId": "t-video-editing",
+          "learningObjective": "Slide clips to reorder without deleting originals.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence with the word that fits.",
+          "explanation": "Position is the play order. Sliding re-times the story; trimming is what changes length.",
+          "xp": 10,
+          "sentence": "Sliding a clip left or right changes the story ___ without touching the original file.",
+          "bank": [
+            {
+              "id": "ve-l04-editing-timeline-i2-w0",
+              "text": "order"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i2-w1",
+              "text": "length"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i2-w2",
+              "text": "volume"
+            },
+            {
+              "id": "ve-l04-editing-timeline-i2-w3",
+              "text": "color"
+            }
+          ],
+          "correctWordIds": [
+            "ve-l04-editing-timeline-i2-w0"
+          ]
         }
       ]
     },
@@ -1326,6 +1620,100 @@
             }
           ],
           "correctAnswerId": "ve-l05-cuts-transitions-continuity-q5-a3"
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Tell the common joins apart and when each fits.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each join to the job it does in an edit. Tap a card, then its match.",
+          "explanation": "Cuts are the everyday default, a dissolve is for deliberate time jumps, and constant wipes read as amateur — seasonings, not staples.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-l0",
+              "text": "A plain cut"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-l1",
+              "text": "A single dissolve"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-l2",
+              "text": "A wipe on every join"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-r2",
+              "text": "Steals attention from the story"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-r0",
+              "text": "The default join when something changes"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i1-r1",
+              "text": "Softens one deliberate time jump"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-i1-l0",
+              "rightId": "ve-l05-cuts-transitions-continuity-i1-r0"
+            },
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-i1-l1",
+              "rightId": "ve-l05-cuts-transitions-continuity-i1-r1"
+            },
+            {
+              "leftId": "ve-l05-cuts-transitions-continuity-i1-l2",
+              "rightId": "ve-l05-cuts-transitions-continuity-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "ve-l05-cuts-transitions-continuity-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m1",
+          "lessonId": "ve-l05-cuts-transitions-continuity",
+          "topicId": "t-video-editing",
+          "learningObjective": "Use transitions sparingly and on purpose.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "How should the joins be handled?",
+          "explanation": "Cuts are the default when something changes; a single dissolve softens a deliberate time jump. Effects everywhere tire viewers.",
+          "xp": 15,
+          "scenario": "Your fiesta highlight reel cuts cleanly between 14 shots. One join jumps from afternoon games to the evening program — a clear skip in time. How do you handle the joins?",
+          "answers": [
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i2-a0",
+              "text": "Keep cuts; one dissolve for the time jump"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i2-a1",
+              "text": "Add a spinning wipe between all fourteen joins"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i2-a2",
+              "text": "Dissolve slowly between every pair of shots"
+            },
+            {
+              "id": "ve-l05-cuts-transitions-continuity-i2-a3",
+              "text": "Keep hard cuts everywhere, even across the time skip"
+            }
+          ],
+          "correctAnswerId": "ve-l05-cuts-transitions-continuity-i2-a0",
+          "consequences": {
+            "ve-l05-cuts-transitions-continuity-i2-a0": "Right on — transitions are seasonings. One dissolve marks the time jump; clean cuts carry everything else.",
+            "ve-l05-cuts-transitions-continuity-i2-a1": "A wipe on every join steals attention from the story and reads as amateur.",
+            "ve-l05-cuts-transitions-continuity-i2-a2": "Constant dissolves feel dreamy and slow — they bury the energy of the games and the program.",
+            "ve-l05-cuts-transitions-continuity-i2-a3": "A hard cut across a big time skip can jar viewers; that one join earns a soft transition."
+          }
         }
       ]
     },
@@ -1568,6 +1956,96 @@
             }
           ],
           "correctAnswerId": "ve-l06-pacing-music-audio-q5-a1"
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Keep spoken audio clear above the music.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence with the word that fits.",
+          "explanation": "Spoken audio carries the message; music supports from underneath. If words get buried, the video fails its job.",
+          "xp": 10,
+          "sentence": "Viewers forgive average pictures, but not ___ they cannot hear.",
+          "bank": [
+            {
+              "id": "ve-l06-pacing-music-audio-i1-w0",
+              "text": "words"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i1-w1",
+              "text": "colors"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i1-w2",
+              "text": "transitions"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i1-w3",
+              "text": "logos"
+            }
+          ],
+          "correctWordIds": [
+            "ve-l06-pacing-music-audio-i1-w0"
+          ]
+        },
+        {
+          "id": "ve-l06-pacing-music-audio-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l06-pacing-music-audio",
+          "topicId": "t-video-editing",
+          "learningObjective": "Match pacing to the mood of the story.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each moment by the pacing that fits it.",
+          "explanation": "Short shots read as energy; longer holds feel calm and premium. Let the mood of each moment set the rhythm.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ve-l06-pacing-music-audio-i2-b0",
+              "label": "Fast cuts fit"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-b1",
+              "label": "Longer holds fit"
+            }
+          ],
+          "items": [
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it0",
+              "text": "Hands packing an order to an upbeat beat",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b0"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it1",
+              "text": "A slow pour of caramel over leche flan",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b1"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it2",
+              "text": "Montage of the barangay dance troupe",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b0"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it3",
+              "text": "Golden-hour B-roll of quiet rice fields",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b1"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it4",
+              "text": "Quick bargain-hunting trip through the palengke",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b0"
+            },
+            {
+              "id": "ve-l06-pacing-music-audio-i2-it5",
+              "text": "Lola sipping kapeng barako at dawn",
+              "bucketId": "ve-l06-pacing-music-audio-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1810,6 +2288,115 @@
             }
           ],
           "correctAnswerId": "ve-l07-titles-captions-subtitles-q5-a0"
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Style on-screen text so it stays readable on phones.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each text choice to what a viewer experiences. Tap a card, then its match.",
+          "explanation": "Readability needs contrast, size, safe placement and enough time on screen. Each broken rule costs readers.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-l0",
+              "text": "Thin gray letters over a bright sunlit wall"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-l1",
+              "text": "A full paragraph flashed for one second"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-l2",
+              "text": "Bold cream words on a dark strip"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-l3",
+              "text": "Text hugging the very edge of the frame"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-r2",
+              "text": "Easy to read on a small screen"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-r0",
+              "text": "It disappears into the background"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-r3",
+              "text": "Buttons and controls may cover it"
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i1-r1",
+              "text": "It vanishes before anyone finishes reading"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-i1-l0",
+              "rightId": "ve-l07-titles-captions-subtitles-i1-r0"
+            },
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-i1-l1",
+              "rightId": "ve-l07-titles-captions-subtitles-i1-r1"
+            },
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-i1-l2",
+              "rightId": "ve-l07-titles-captions-subtitles-i1-r2"
+            },
+            {
+              "leftId": "ve-l07-titles-captions-subtitles-i1-l3",
+              "rightId": "ve-l07-titles-captions-subtitles-i1-r3"
+            }
+          ]
+        },
+        {
+          "id": "ve-l07-titles-captions-subtitles-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l07-titles-captions-subtitles",
+          "topicId": "t-video-editing",
+          "learningObjective": "Keep title text large, high-contrast and readable.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which title treatment reads better on a phone?",
+          "explanation": "Version A's low contrast disappears into the bright wall; Version B's dark strip makes cream text pop and stay readable.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "ve-l07-titles-captions-subtitles-i2-o0",
+              "label": "Version A",
+              "spec": {
+                "layout": "slide",
+                "title": "Mang Ben's BBQ • Quiapo",
+                "body": "Thin gray letters floating over a bright sunlit market wall, near the frame edge.",
+                "bg": "fff6e6",
+                "fg": "8f8a94",
+                "accent": "f2c14e",
+                "contrast": "low"
+              }
+            },
+            {
+              "id": "ve-l07-titles-captions-subtitles-i2-o1",
+              "label": "Version B",
+              "spec": {
+                "layout": "slide",
+                "title": "Mang Ben's BBQ • Quiapo",
+                "body": "Bold cream letters on a dark strip, away from the edges, held long enough to read.",
+                "bg": "1f1a2e",
+                "fg": "fff6e6",
+                "accent": "f2c14e",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "ve-l07-titles-captions-subtitles-i2-o1"
         }
       ]
     },
@@ -2052,6 +2639,93 @@
             }
           ],
           "correctAnswerId": "ve-l08-basic-color-correction-q5-a3"
+        },
+        {
+          "id": "ve-l08-basic-color-correction-i1",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Tell correction apart from creative grading.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each move into correction or grading.",
+          "explanation": "Correction is small and neutral: whites, brightness, matching clips. Grading is the creative mood layered on top.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ve-l08-basic-color-correction-i1-b0",
+              "label": "Correction — make it natural"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i1-b1",
+              "label": "Grading — push a mood"
+            }
+          ],
+          "items": [
+            {
+              "id": "ve-l08-basic-color-correction-i1-it0",
+              "text": "Balance whites so school shirts look white",
+              "bucketId": "ve-l08-basic-color-correction-i1-b0"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i1-it1",
+              "text": "Add a warm golden look for the sunset vlog",
+              "bucketId": "ve-l08-basic-color-correction-i1-b1"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i1-it2",
+              "text": "Nudge brightness so dark corners show detail",
+              "bucketId": "ve-l08-basic-color-correction-i1-b0"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i1-it3",
+              "text": "Push a cool teal mood for a night-market montage",
+              "bucketId": "ve-l08-basic-color-correction-i1-b1"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i1-it4",
+              "text": "Match yellowish indoor clips to bluish outdoor ones",
+              "bucketId": "ve-l08-basic-color-correction-i1-b0"
+            }
+          ]
+        },
+        {
+          "id": "ve-l08-basic-color-correction-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l08-basic-color-correction",
+          "topicId": "t-video-editing",
+          "learningObjective": "Correct color in small, neutral steps.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the correction steps in a sensible order.",
+          "explanation": "Clean brightness, anchor neutral whites, match clips so cuts feel even, then stop with small moves to protect skin tones.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ve-l08-basic-color-correction-i2-s2",
+              "text": "Match clips from the same scene so they agree"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i2-s0",
+              "text": "Balance whites so paper and shirts look white"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i2-s3",
+              "text": "Compare before and after; keep every move small"
+            },
+            {
+              "id": "ve-l08-basic-color-correction-i2-s1",
+              "text": "Nudge brightness so dark corners show detail"
+            }
+          ],
+          "correctOrder": [
+            "ve-l08-basic-color-correction-i2-s1",
+            "ve-l08-basic-color-correction-i2-s0",
+            "ve-l08-basic-color-correction-i2-s2",
+            "ve-l08-basic-color-correction-i2-s3"
+          ]
         }
       ]
     },
@@ -2336,6 +3010,20 @@
             "ve-l09-exporting-videos-i1-s3",
             "ve-l09-exporting-videos-i1-s4"
           ]
+        },
+        {
+          "id": "ve-l09-exporting-videos-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l09-exporting-videos",
+          "topicId": "t-video-editing",
+          "learningObjective": "Weigh resolution against file size for the destination.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Higher resolution looks sharper, but it also makes a bigger file to share.",
+          "explanation": "More pixels mean sharper pictures and heavier files — that's why chat sharing on limited data favors a sharp standard setting.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ]
     },
@@ -2612,6 +3300,73 @@
             }
           ],
           "sampleSolution": "Story sentence: Students discover Tita Bev’s ₱15 fishball corner beside the gate.\nShot 1 (wide): The stall with streamers and waiting customers.\nShot 2 (close-up): Sauce dripping off a fresh fishball skewer.\nShot 3 (moment): A student grinning after the first bite.\nFirst polish step: Tighten pacing to the music before adding captions."
+        },
+        {
+          "id": "ve-l10-first-short-video-i2",
+          "courseId": "video-editing-storytelling",
+          "moduleId": "m2",
+          "lessonId": "ve-l10-first-short-video",
+          "topicId": "t-video-editing",
+          "learningObjective": "Follow the full workflow from story sentence to export.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each workflow step to what it gives you. Tap a card, then its match.",
+          "explanation": "Each step feeds the next: the story guides shots, shots fill the cut, polish makes it watchable before export.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ve-l10-first-short-video-i2-l0",
+              "text": "One-sentence story"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-l1",
+              "text": "Shot list"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-l2",
+              "text": "Rough cut"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-l3",
+              "text": "Polish pass"
+            }
+          ],
+          "right": [
+            {
+              "id": "ve-l10-first-short-video-i2-r0",
+              "text": "The story assembled in order"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-r1",
+              "text": "The plan every shot must serve"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-r2",
+              "text": "Tight pacing, clean audio, captions"
+            },
+            {
+              "id": "ve-l10-first-short-video-i2-r3",
+              "text": "The footage you actually need"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ve-l10-first-short-video-i2-l0",
+              "rightId": "ve-l10-first-short-video-i2-r1"
+            },
+            {
+              "leftId": "ve-l10-first-short-video-i2-l1",
+              "rightId": "ve-l10-first-short-video-i2-r3"
+            },
+            {
+              "leftId": "ve-l10-first-short-video-i2-l2",
+              "rightId": "ve-l10-first-short-video-i2-r0"
+            },
+            {
+              "leftId": "ve-l10-first-short-video-i2-l3",
+              "rightId": "ve-l10-first-short-video-i2-r2"
+            }
+          ]
         }
       ]
     }

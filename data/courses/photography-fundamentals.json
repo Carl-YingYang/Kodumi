@@ -314,6 +314,78 @@
             }
           ],
           "correctAnswerId": "ph-l01-how-photography-works-q5-a1"
+        },
+        {
+          "id": "ph-l01-how-photography-works-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Trace how light becomes a photograph.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the light's journey in the correct order.",
+          "explanation": "Light travels from its source, bounces off the subject, passes through the lens and lands on the sensor. That path is every photo.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ph-l01-how-photography-works-i1-s2",
+              "text": "The lens focuses the incoming light"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i1-s0",
+              "text": "Light from the window shines on the bowl of pancit"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i1-s3",
+              "text": "The sensor records the light as the photo"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i1-s1",
+              "text": "Light bounces off the noodles toward the camera"
+            }
+          ],
+          "correctOrder": [
+            "ph-l01-how-photography-works-i1-s0",
+            "ph-l01-how-photography-works-i1-s1",
+            "ph-l01-how-photography-works-i1-s2",
+            "ph-l01-how-photography-works-i1-s3"
+          ]
+        },
+        {
+          "id": "ph-l01-how-photography-works-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l01-how-photography-works",
+          "topicId": "t-photography",
+          "learningObjective": "Connect dim scenes to dark, blurry results.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence with the word that fits.",
+          "explanation": "Less light reaching the sensor starves the image — brighten the scene by moving nearer a window before you shoot.",
+          "xp": 10,
+          "sentence": "Dim scenes give the sensor ___ light to work with, so photos turn dark or blurry.",
+          "bank": [
+            {
+              "id": "ph-l01-how-photography-works-i2-w0",
+              "text": "less"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i2-w1",
+              "text": "more"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i2-w2",
+              "text": "warmer"
+            },
+            {
+              "id": "ph-l01-how-photography-works-i2-w3",
+              "text": "louder"
+            }
+          ],
+          "correctWordIds": [
+            "ph-l01-how-photography-works-i2-w0"
+          ]
         }
       ]
     },
@@ -556,6 +628,120 @@
             }
           ],
           "correctAnswerId": "ph-l02-understanding-exposure-q5-a0"
+        },
+        {
+          "id": "ph-l02-understanding-exposure-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Adjust phone exposure deliberately.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each photo problem to the phone fix. Tap a card, then its match.",
+          "explanation": "The sun slider sets exposure on a phone: up brightens, down darkens. Getting it close at capture beats fixing later.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ph-l02-understanding-exposure-i1-l0",
+              "text": "The photo came out too dark"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i1-l1",
+              "text": "Bright areas washed out to white"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i1-l2",
+              "text": "A small sun icon appears after you tap"
+            }
+          ],
+          "right": [
+            {
+              "id": "ph-l02-understanding-exposure-i1-r0",
+              "text": "That is your exposure control"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i1-r1",
+              "text": "Drag the sun icon up"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i1-r2",
+              "text": "Drag the sun icon down"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ph-l02-understanding-exposure-i1-l0",
+              "rightId": "ph-l02-understanding-exposure-i1-r1"
+            },
+            {
+              "leftId": "ph-l02-understanding-exposure-i1-l1",
+              "rightId": "ph-l02-understanding-exposure-i1-r2"
+            },
+            {
+              "leftId": "ph-l02-understanding-exposure-i1-l2",
+              "rightId": "ph-l02-understanding-exposure-i1-r0"
+            }
+          ]
+        },
+        {
+          "id": "ph-l02-understanding-exposure-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l02-understanding-exposure",
+          "topicId": "t-photography",
+          "learningObjective": "Recognize underexposed, overexposed and well-exposed photos.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each photo by its exposure.",
+          "explanation": "Too little light buries shadows; too much whites out highlights. A good exposure keeps detail at both ends.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ph-l02-understanding-exposure-i2-b0",
+              "label": "Underexposed — too dark"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-b1",
+              "label": "Overexposed — too bright"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-b2",
+              "label": "Well exposed"
+            }
+          ],
+          "items": [
+            {
+              "id": "ph-l02-understanding-exposure-i2-it0",
+              "text": "Shadows are black pits with no detail",
+              "bucketId": "ph-l02-understanding-exposure-i2-b0"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-it1",
+              "text": "The sky flattened into pure white",
+              "bucketId": "ph-l02-understanding-exposure-i2-b1"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-it2",
+              "text": "Skin tones look natural beside a window",
+              "bucketId": "ph-l02-understanding-exposure-i2-b2"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-it3",
+              "text": "Halo-halo under a bulb looks dim and muddy",
+              "bucketId": "ph-l02-understanding-exposure-i2-b0"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-it4",
+              "text": "A white shirt glows with no fabric texture",
+              "bucketId": "ph-l02-understanding-exposure-i2-b1"
+            },
+            {
+              "id": "ph-l02-understanding-exposure-i2-it5",
+              "text": "Shadows and highlights both keep their detail",
+              "bucketId": "ph-l02-understanding-exposure-i2-b2"
+            }
+          ]
         }
       ]
     },
@@ -798,6 +984,87 @@
             }
           ],
           "correctAnswerId": "ph-l03-focus-sharpness-q5-a2"
+        },
+        {
+          "id": "ph-l03-focus-sharpness-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Set focus deliberately and shoot steady.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange these steps for a sharp phone photo.",
+          "explanation": "A clean lens and steady hands remove whole-photo blur; tapping sets the focus distance; full-size checking catches softness early.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ph-l03-focus-sharpness-i1-s2",
+              "text": "Tap your subject's face to set focus"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-i1-s0",
+              "text": "Wipe the lens with a soft cloth"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-i1-s3",
+              "text": "Shoot, then check the result at full size"
+            },
+            {
+              "id": "ph-l03-focus-sharpness-i1-s1",
+              "text": "Hold the phone with two hands, elbows tucked in"
+            }
+          ],
+          "correctOrder": [
+            "ph-l03-focus-sharpness-i1-s0",
+            "ph-l03-focus-sharpness-i1-s1",
+            "ph-l03-focus-sharpness-i1-s2",
+            "ph-l03-focus-sharpness-i1-s3"
+          ]
+        },
+        {
+          "id": "ph-l03-focus-sharpness-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l03-focus-sharpness",
+          "topicId": "t-photography",
+          "learningObjective": "Post product photos with deliberate, sharp focus.",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "prompt": "Which product photo should you post?",
+          "explanation": "Buyers zoom before they buy. Version B shows deliberate focus on the stitching; Version A's uniform shake reads as careless.",
+          "xp": 15,
+          "options": [
+            {
+              "id": "ph-l03-focus-sharpness-i2-o0",
+              "label": "Version A",
+              "spec": {
+                "layout": "photo-frame",
+                "title": "Handmade Bag — ₱450",
+                "body": "Shot: everything slightly smeared — camera shake left no crisp edges anywhere on the bag.",
+                "bg": "5a5560",
+                "fg": "c9c4c8",
+                "accent": "9c2f3a",
+                "contrast": "low",
+                "crop": "center"
+              }
+            },
+            {
+              "id": "ph-l03-focus-sharpness-i2-o1",
+              "label": "Version B",
+              "spec": {
+                "layout": "photo-frame",
+                "title": "Handmade Bag — ₱450",
+                "body": "Shot: the bag's stitching crisp where you tapped focus, the wall behind it softly blurred.",
+                "bg": "2f6f73",
+                "fg": "fff6e6",
+                "accent": "f2c14e",
+                "contrast": "high",
+                "crop": "tight"
+              }
+            }
+          ],
+          "correctAnswerId": "ph-l03-focus-sharpness-i2-o1"
         }
       ]
     },
@@ -1090,6 +1357,61 @@
             }
           ],
           "correctAnswerId": "ph-l04-composition-framing-i1-o1"
+        },
+        {
+          "id": "ph-l04-composition-framing-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m1",
+          "lessonId": "ph-l04-composition-framing",
+          "topicId": "t-photography",
+          "learningObjective": "Simplify backgrounds and keep only what helps.",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "prompt": "Sort each element into the frame or out of it.",
+          "explanation": "Every element either helps the subject or fights it. Shift your angle until only the helpful ones remain inside the frame.",
+          "xp": 12,
+          "buckets": [
+            {
+              "id": "ph-l04-composition-framing-i2-b0",
+              "label": "Keep in the frame"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-b1",
+              "label": "Clean out of the frame"
+            }
+          ],
+          "items": [
+            {
+              "id": "ph-l04-composition-framing-i2-it0",
+              "text": "A stray trash bin at the subject's feet",
+              "bucketId": "ph-l04-composition-framing-i2-b1"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-it1",
+              "text": "The simple wooden table under the adobo",
+              "bucketId": "ph-l04-composition-framing-i2-b0"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-it2",
+              "text": "A classmate's elbow poking into the edge",
+              "bucketId": "ph-l04-composition-framing-i2-b1"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-it3",
+              "text": "Soft window light falling across the dish",
+              "bucketId": "ph-l04-composition-framing-i2-b0"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-it4",
+              "text": "A clothesline of laundry behind lola's head",
+              "bucketId": "ph-l04-composition-framing-i2-b1"
+            },
+            {
+              "id": "ph-l04-composition-framing-i2-it5",
+              "text": "A pole sprouting from the speaker's head",
+              "bucketId": "ph-l04-composition-framing-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1332,6 +1654,100 @@
             }
           ],
           "correctAnswerId": "ph-l05-natural-artificial-light-q5-a1"
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Use window light and golden hour deliberately.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each light situation to the result it gives. Tap a card, then its match.",
+          "explanation": "Overcast wraps subjects in even light, golden hour paints people warm, and mixed lamps split the photo into odd tints.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ph-l05-natural-artificial-light-i1-l0",
+              "text": "Overcast morning at the fish port"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i1-l1",
+              "text": "Golden hour before sunset at the baywalk"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i1-l2",
+              "text": "Two different-colored lamps over one table"
+            }
+          ],
+          "right": [
+            {
+              "id": "ph-l05-natural-artificial-light-i1-r0",
+              "text": "Conflicting color casts that are hard to fix"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i1-r1",
+              "text": "Soft, even light that flatters products"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i1-r2",
+              "text": "Warm, gentle light that flatters people"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ph-l05-natural-artificial-light-i1-l0",
+              "rightId": "ph-l05-natural-artificial-light-i1-r1"
+            },
+            {
+              "leftId": "ph-l05-natural-artificial-light-i1-l1",
+              "rightId": "ph-l05-natural-artificial-light-i1-r2"
+            },
+            {
+              "leftId": "ph-l05-natural-artificial-light-i1-l2",
+              "rightId": "ph-l05-natural-artificial-light-i1-r0"
+            }
+          ]
+        },
+        {
+          "id": "ph-l05-natural-artificial-light-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l05-natural-artificial-light",
+          "topicId": "t-photography",
+          "learningObjective": "Limit mixed artificial light and color casts.",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "prompt": "What is the smartest lighting move?",
+          "explanation": "Prefer one light source over competing ones; mixed light creates odd color casts that are hard to correct.",
+          "xp": 15,
+          "scenario": "Aling Rosa's tinapay must be photographed tonight. Over the counter hang a warm yellow bulb and a cool white LED, and the bread looks two-colored. What is the smartest lighting move?",
+          "answers": [
+            {
+              "id": "ph-l05-natural-artificial-light-i2-a0",
+              "text": "Switch off all but one light, then shoot"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i2-a1",
+              "text": "Keep both lamps on so their colors blend evenly"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i2-a2",
+              "text": "Turn on every kitchen light for maximum brightness"
+            },
+            {
+              "id": "ph-l05-natural-artificial-light-i2-a3",
+              "text": "Shoot anyway; editing will wash the colors clean"
+            }
+          ],
+          "correctAnswerId": "ph-l05-natural-artificial-light-i2-a0",
+          "consequences": {
+            "ph-l05-natural-artificial-light-i2-a0": "Right on — one consistent source keeps colors believable. Mixed light splits the bread into two-tone casts that are hard to fix.",
+            "ph-l05-natural-artificial-light-i2-a1": "Blending is the problem, not the cure: each lamp paints its own color and the cast deepens.",
+            "ph-l05-natural-artificial-light-i2-a2": "More lights mean more mixing. Three competing sources make the color cast worse, not better.",
+            "ph-l05-natural-artificial-light-i2-a3": "Color casts from mixed light are stubborn in editing. Fix the light first, not the file."
+          }
         }
       ]
     },
@@ -1574,6 +1990,55 @@
             }
           ],
           "correctAnswerId": "ph-l06-people-and-products-q5-a0"
+        },
+        {
+          "id": "ph-l06-people-and-products-i1",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Shoot clean, steady product photos.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence with the word that fits.",
+          "explanation": "Tapping the shutter can nudge the phone. A timer fires hands-free, so a rested phone stays perfectly steady.",
+          "xp": 10,
+          "sentence": "To keep product shots sharp, rest the phone on something firm and let the ___ fire the shot.",
+          "bank": [
+            {
+              "id": "ph-l06-people-and-products-i1-w0",
+              "text": "timer"
+            },
+            {
+              "id": "ph-l06-people-and-products-i1-w1",
+              "text": "flash"
+            },
+            {
+              "id": "ph-l06-people-and-products-i1-w2",
+              "text": "zoom"
+            },
+            {
+              "id": "ph-l06-people-and-products-i1-w3",
+              "text": "wallpaper"
+            }
+          ],
+          "correctWordIds": [
+            "ph-l06-people-and-products-i1-w0"
+          ]
+        },
+        {
+          "id": "ph-l06-people-and-products-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l06-people-and-products",
+          "topicId": "t-photography",
+          "learningObjective": "Photograph people at eye level.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Shooting from high above a seated friend makes their face look more natural.",
+          "explanation": "Eye level treats faces naturally; towering above distorts them. Bend your knees or take a seat instead.",
+          "xp": 10,
+          "correctAnswer": false
         }
       ]
     },
@@ -1852,6 +2317,73 @@
             "ph-l07-basic-photo-editing-i1-s1",
             "ph-l07-basic-photo-editing-i1-s2",
             "ph-l07-basic-photo-editing-i1-s3"
+          ]
+        },
+        {
+          "id": "ph-l07-basic-photo-editing-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l07-basic-photo-editing",
+          "topicId": "t-photography",
+          "learningObjective": "Know why each basic edit earns its place.",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "prompt": "Match each edit to the reason it exists. Tap a card, then its match.",
+          "explanation": "Each small edit has one job: framing first, then brightness, gentle contrast, and color only where a cast needs undoing.",
+          "xp": 12,
+          "left": [
+            {
+              "id": "ph-l07-basic-photo-editing-i2-l0",
+              "text": "Crop and straighten"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-l1",
+              "text": "Small brightness lift"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-l2",
+              "text": "A little contrast"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-l3",
+              "text": "Correct color only if needed"
+            }
+          ],
+          "right": [
+            {
+              "id": "ph-l07-basic-photo-editing-i2-r2",
+              "text": "Match what you actually saw"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-r0",
+              "text": "So the photo stops looking flat"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-r3",
+              "text": "Undo an orange or blue cast"
+            },
+            {
+              "id": "ph-l07-basic-photo-editing-i2-r1",
+              "text": "Fix the frame before any toning"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ph-l07-basic-photo-editing-i2-l0",
+              "rightId": "ph-l07-basic-photo-editing-i2-r1"
+            },
+            {
+              "leftId": "ph-l07-basic-photo-editing-i2-l1",
+              "rightId": "ph-l07-basic-photo-editing-i2-r2"
+            },
+            {
+              "leftId": "ph-l07-basic-photo-editing-i2-l2",
+              "rightId": "ph-l07-basic-photo-editing-i2-r0"
+            },
+            {
+              "leftId": "ph-l07-basic-photo-editing-i2-l3",
+              "rightId": "ph-l07-basic-photo-editing-i2-r3"
+            }
           ]
         }
       ]
@@ -2133,6 +2665,48 @@
             }
           ],
           "sampleSolution": "My subject: One morning helping Lola at her market stall.\nOpening (the place): The stall at dawn, baskets still full.\nMiddle (the action): Her hands arranging tomatoes as a buyer pays.\nClosing (the feeling): Empty baskets after the morning rush.\nOne consistency rule I will keep: Same warm morning light and horizontal framing for all three."
+        },
+        {
+          "id": "ph-l08-simple-photo-story-i2",
+          "courseId": "photography-fundamentals",
+          "moduleId": "m2",
+          "lessonId": "ph-l08-simple-photo-story",
+          "topicId": "t-photography",
+          "learningObjective": "Plan a beginning, middle and end in photos.",
+          "type": "order_steps",
+          "difficulty": 2,
+          "prompt": "Arrange the planning steps for a photo story.",
+          "explanation": "Scope a subject you can hold, plan a few shots, then shoot setting, action and closing feeling in that arc.",
+          "xp": 15,
+          "steps": [
+            {
+              "id": "ph-l08-simple-photo-story-i2-s3",
+              "text": "Show action in the middle: hands arranging mangoes"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-i2-s0",
+              "text": "Pick one small subject, like lola's morning market stall"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-i2-s4",
+              "text": "Close with the feeling: empty baskets after the rush"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-i2-s2",
+              "text": "Open with an establishing shot: the stall at dawn"
+            },
+            {
+              "id": "ph-l08-simple-photo-story-i2-s1",
+              "text": "Plan three to five shots before shooting"
+            }
+          ],
+          "correctOrder": [
+            "ph-l08-simple-photo-story-i2-s0",
+            "ph-l08-simple-photo-story-i2-s1",
+            "ph-l08-simple-photo-story-i2-s2",
+            "ph-l08-simple-photo-story-i2-s3",
+            "ph-l08-simple-photo-story-i2-s4"
+          ]
         }
       ]
     }

@@ -315,6 +315,100 @@
             }
           ],
           "correctAnswerId": "ps-l01-audience-and-purpose-q5-a1"
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort each speaking moment into its purpose.",
+          "learningObjective": "Classify talks by their purpose: inform, persuade or inspire.",
+          "explanation": "Informing shares facts, persuading moves people to act, and inspiring lifts feelings and hopes.",
+          "buckets": [
+            {
+              "id": "ps-l01-audience-and-purpose-i1-b0",
+              "label": "To inform"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-b1",
+              "label": "To persuade"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-b2",
+              "label": "To inspire"
+            }
+          ],
+          "items": [
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t0",
+              "text": "A class report explaining how composting works",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b0"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t1",
+              "text": "A barangay briefing on the new garbage schedule",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b0"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t2",
+              "text": "A student council pitch for a clean-up day",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b1"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t3",
+              "text": "A talk convincing classmates to join tree planting",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b1"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t4",
+              "text": "A speech moving graduates to chase their dreams",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b2"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i1-t5",
+              "text": "A pep talk lifting the team's spirits",
+              "bucketId": "ps-l01-audience-and-purpose-i1-b2"
+            }
+          ]
+        },
+        {
+          "id": "ps-l01-audience-and-purpose-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l01-audience-and-purpose",
+          "topicId": "t-public-speaking",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the audience-adaptation rule.",
+          "learningObjective": "Adapt vocabulary to the audience's expectations.",
+          "explanation": "Judges expect exact terms and evidence; casual language fits classmates, not evaluators.",
+          "sentence": "Presenting your science project to judges, swap casual words for ___ ones and add solid evidence.",
+          "bank": [
+            {
+              "id": "ps-l01-audience-and-purpose-i2-w0",
+              "text": "precise"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i2-w1",
+              "text": "funnier"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i2-w2",
+              "text": "louder"
+            },
+            {
+              "id": "ps-l01-audience-and-purpose-i2-w3",
+              "text": "vaguer"
+            }
+          ],
+          "correctWordIds": [
+            "ps-l01-audience-and-purpose-i2-w0"
+          ]
         }
       ]
     },
@@ -554,6 +648,57 @@
             }
           ],
           "correctAnswerId": "ps-l02-clear-structure-q5-a3"
+        },
+        {
+          "id": "ps-l02-clear-structure-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Arrange the flow of a clear talk.",
+          "learningObjective": "Sequence the parts of a presentation.",
+          "explanation": "Tell listeners where you are going, walk the points with signposts, then restate and end firmly.",
+          "steps": [
+            {
+              "id": "ps-l02-clear-structure-i1-s0",
+              "text": "Open with a hook and your main point"
+            },
+            {
+              "id": "ps-l02-clear-structure-i1-s2",
+              "text": "Signal that the conclusion is coming"
+            },
+            {
+              "id": "ps-l02-clear-structure-i1-s3",
+              "text": "Close by restating your core message"
+            },
+            {
+              "id": "ps-l02-clear-structure-i1-s1",
+              "text": "Develop each main point, using signposts like 'next'"
+            }
+          ],
+          "correctOrder": [
+            "ps-l02-clear-structure-i1-s0",
+            "ps-l02-clear-structure-i1-s1",
+            "ps-l02-clear-structure-i1-s2",
+            "ps-l02-clear-structure-i1-s3"
+          ]
+        },
+        {
+          "id": "ps-l02-clear-structure-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l02-clear-structure",
+          "topicId": "t-public-speaking",
+          "type": "true_false",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "A talk feels organized when every point connects back to one core message.",
+          "learningObjective": "Judge what makes a talk feel organized.",
+          "explanation": "One core message is the spine of the talk; wandering points make listeners lose the thread.",
+          "correctAnswer": true
         }
       ]
     },
@@ -814,24 +959,79 @@
           "xp": 15,
           "answers": [
             {
-              "id": "ps-l03-openings-conclusions-i1-a0",
+              "id": "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a0",
               "text": "Use version one; formal openings are safest for graded reports"
             },
             {
-              "id": "ps-l03-openings-conclusions-i1-a1",
+              "id": "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a1",
               "text": "Open with the striking fact, then state your main point clearly in one sentence"
             },
             {
-              "id": "ps-l03-openings-conclusions-i1-a2",
+              "id": "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a2",
               "text": "Open with a ten-minute aside about your summer vacation before reaching the topic"
             }
           ],
-          "correctAnswerId": "ps-l03-openings-conclusions-i1-a1",
+          "correctAnswerId": "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a1",
           "consequences": {
-            "ps-l03-openings-conclusions-i1-a0": "Listeners decide within the first minute whether to lean in; this opening gives them nothing to lean toward.",
-            "ps-l03-openings-conclusions-i1-a1": "The hook earns attention, and the clear statement tells listeners exactly what they will take away.",
-            "ps-l03-openings-conclusions-i1-a2": "A long detour burns the most attentive minute you will ever have on content nobody came for."
+            "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a0": "Listeners decide within the first minute whether to lean in; this opening gives them nothing to lean toward.",
+            "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a1": "The hook earns attention, and the clear statement tells listeners exactly what they will take away.",
+            "ps-l03-openings-conclusions-i1-ps-l03-openings-conclusions-i1-a2": "A long detour burns the most attentive minute you will ever have on content nobody came for."
           }
+        },
+        {
+          "id": "ps-l03-openings-conclusions-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l03-openings-conclusions",
+          "topicId": "t-public-speaking",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort these closing moves: lands or flops?",
+          "learningObjective": "Tell strong closing moves from weak ones.",
+          "explanation": "Restating, inviting action and echoing the opening land; trailing off and stalling flop.",
+          "buckets": [
+            {
+              "id": "ps-l03-openings-conclusions-i2-b0",
+              "label": "Strong closing"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-b1",
+              "label": "Weak closing"
+            }
+          ],
+          "items": [
+            {
+              "id": "ps-l03-openings-conclusions-i2-t0",
+              "text": "Restate your one core message",
+              "bucketId": "ps-l03-openings-conclusions-i2-b0"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-t1",
+              "text": "End with one action listeners can take",
+              "bucketId": "ps-l03-openings-conclusions-i2-b0"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-t2",
+              "text": "Loop back to your opening story",
+              "bucketId": "ps-l03-openings-conclusions-i2-b0"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-t3",
+              "text": "Trail off with 'so, yeah, that is it'",
+              "bucketId": "ps-l03-openings-conclusions-i2-b1"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-t4",
+              "text": "Stop without signaling the talk is ending",
+              "bucketId": "ps-l03-openings-conclusions-i2-b1"
+            },
+            {
+              "id": "ps-l03-openings-conclusions-i2-t5",
+              "text": "Apologize twice more for running long",
+              "bucketId": "ps-l03-openings-conclusions-i2-b1"
+            }
+          ]
         }
       ]
     },
@@ -1075,6 +1275,83 @@
             }
           ],
           "correctAnswerId": "ps-l04-effective-slides-q5-a0"
+        },
+        {
+          "id": "ps-l04-effective-slides-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "type": "visual_compare",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Which slide follows clean slide design?",
+          "learningObjective": "Tell a clean slide from a cluttered one.",
+          "explanation": "One idea, short text and strong contrast let the audience listen while you speak the takeaway.",
+          "options": [
+            {
+              "id": "ps-l04-effective-slides-i1-o0",
+              "label": "Slide A",
+              "spec": {
+                "layout": "slide",
+                "title": "Survey Results - Full Report",
+                "body": "Breakfast skipping rose 12%. Lunch habits changed 34%. Dinner fell 8%. Snacking rose 21%. Water intake dropped. See rows 1-14 for methodology, sample size, margin of error and full comments.",
+                "bg": "e3b9a0",
+                "fg": "5a5560",
+                "accent": "f2c14e",
+                "contrast": "low"
+              }
+            },
+            {
+              "id": "ps-l04-effective-slides-i1-o1",
+              "label": "Slide B",
+              "spec": {
+                "layout": "slide",
+                "title": "1 in 3 students skip breakfast",
+                "body": "One simple bar chart of the survey data.",
+                "bg": "fff6e6",
+                "fg": "1f1a2e",
+                "accent": "5b7fc4",
+                "contrast": "high"
+              }
+            }
+          ],
+          "correctAnswerId": "ps-l04-effective-slides-i1-o1"
+        },
+        {
+          "id": "ps-l04-effective-slides-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m1",
+          "lessonId": "ps-l04-effective-slides",
+          "topicId": "t-public-speaking",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete the readability guideline.",
+          "learningObjective": "Apply the readable-text guideline to slides.",
+          "explanation": "Slides must be readable from the last row; small text forces reading instead of listening.",
+          "sentence": "Keep slide text at a ___ size so even the back row can read it.",
+          "bank": [
+            {
+              "id": "ps-l04-effective-slides-i2-w0",
+              "text": "large"
+            },
+            {
+              "id": "ps-l04-effective-slides-i2-w1",
+              "text": "tiny"
+            },
+            {
+              "id": "ps-l04-effective-slides-i2-w2",
+              "text": "decorative"
+            },
+            {
+              "id": "ps-l04-effective-slides-i2-w3",
+              "text": "stylish"
+            }
+          ],
+          "correctWordIds": [
+            "ps-l04-effective-slides-i2-w0"
+          ]
         }
       ]
     },
@@ -1318,6 +1595,75 @@
             }
           ],
           "correctAnswerId": "ps-l05-voice-pace-clarity-q5-a2"
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "type": "match_pairs",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Match each voice problem to its fix.",
+          "learningObjective": "Pair common voice problems with practical fixes.",
+          "explanation": "Diagnose first, then apply the matching tool: clear endings, slower pace or stronger projection.",
+          "left": [
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-l0",
+              "text": "Words trail off at sentence endings"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-l1",
+              "text": "You speak faster and faster"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-l2",
+              "text": "Your volume drops mid-talk"
+            }
+          ],
+          "right": [
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-r0",
+              "text": "Finish every word clearly"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-r1",
+              "text": "Pause and slow down"
+            },
+            {
+              "id": "ps-l05-voice-pace-clarity-i1-r2",
+              "text": "Project to the back row"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "ps-l05-voice-pace-clarity-i1-l0",
+              "rightId": "ps-l05-voice-pace-clarity-i1-r0"
+            },
+            {
+              "leftId": "ps-l05-voice-pace-clarity-i1-l1",
+              "rightId": "ps-l05-voice-pace-clarity-i1-r1"
+            },
+            {
+              "leftId": "ps-l05-voice-pace-clarity-i1-l2",
+              "rightId": "ps-l05-voice-pace-clarity-i1-r2"
+            }
+          ]
+        },
+        {
+          "id": "ps-l05-voice-pace-clarity-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l05-voice-pace-clarity",
+          "topicId": "t-public-speaking",
+          "type": "true_false",
+          "difficulty": 2,
+          "xp": 10,
+          "prompt": "Stressing one key word can change the meaning of a whole sentence.",
+          "learningObjective": "Explain why emphasis shapes meaning.",
+          "explanation": "Emphasis guides listeners to what matters; volume alone is not clarity.",
+          "correctAnswer": true
         }
       ]
     },
@@ -1557,6 +1903,98 @@
             }
           ],
           "correctAnswerId": "ps-l06-body-language-eye-contact-q5-a3"
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-i1",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "type": "sort_buckets",
+          "difficulty": 2,
+          "xp": 12,
+          "prompt": "Sort each habit: confident or distracting?",
+          "learningObjective": "Sort stage habits into confident and distracting.",
+          "explanation": "Planted feet, moving gaze and visible hands read as confident; swaying and hidden hands distract.",
+          "buckets": [
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-b0",
+              "label": "Confident presence"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-b1",
+              "label": "Distracting habit"
+            }
+          ],
+          "items": [
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t0",
+              "text": "Plant your feet shoulder-width apart",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b0"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t1",
+              "text": "Hold each listener's gaze a few seconds",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b0"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t2",
+              "text": "Use open palms to stress a point",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b0"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t3",
+              "text": "Rock side to side while talking",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b1"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t4",
+              "text": "Hide your hands in your pockets",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b1"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i1-t5",
+              "text": "Stare at the ceiling while thinking",
+              "bucketId": "ps-l06-body-language-eye-contact-i1-b1"
+            }
+          ]
+        },
+        {
+          "id": "ps-l06-body-language-eye-contact-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l06-body-language-eye-contact",
+          "topicId": "t-public-speaking",
+          "type": "order_steps",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "Arrange your first moments on stage.",
+          "learningObjective": "Sequence a calm, confident stage entrance.",
+          "explanation": "Calm arrival, planted stance, one pause and a practiced greeting settle your body before words.",
+          "steps": [
+            {
+              "id": "ps-l06-body-language-eye-contact-i2-s2",
+              "text": "Pause, smile and find two friendly faces"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i2-s0",
+              "text": "Walk to the front at a calm pace"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i2-s3",
+              "text": "Greet the audience, then start your practiced opening"
+            },
+            {
+              "id": "ps-l06-body-language-eye-contact-i2-s1",
+              "text": "Plant your feet and stand tall"
+            }
+          ],
+          "correctOrder": [
+            "ps-l06-body-language-eye-contact-i2-s0",
+            "ps-l06-body-language-eye-contact-i2-s1",
+            "ps-l06-body-language-eye-contact-i2-s2",
+            "ps-l06-body-language-eye-contact-i2-s3"
+          ]
         }
       ]
     },
@@ -1815,27 +2253,62 @@
           "xp": 15,
           "steps": [
             {
-              "id": "ps-l07-managing-anxiety-i1-s2",
+              "id": "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s2",
               "text": "Breathe slowly, letting the exhale last longer than the inhale"
             },
             {
-              "id": "ps-l07-managing-anxiety-i1-s3",
+              "id": "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s3",
               "text": "Treat the racing heart as energy and start with your practiced first two sentences"
             },
             {
-              "id": "ps-l07-managing-anxiety-i1-s0",
+              "id": "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s0",
               "text": "Know your opening and closing by heart so the scariest uncertainty is gone"
             },
             {
-              "id": "ps-l07-managing-anxiety-i1-s1",
+              "id": "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s1",
               "text": "Arrive early and test the room where you will stand"
             }
           ],
           "correctOrder": [
-            "ps-l07-managing-anxiety-i1-s0",
-            "ps-l07-managing-anxiety-i1-s1",
-            "ps-l07-managing-anxiety-i1-s2",
-            "ps-l07-managing-anxiety-i1-s3"
+            "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s0",
+            "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s1",
+            "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s2",
+            "ps-l07-managing-anxiety-i1-ps-l07-managing-anxiety-i1-s3"
+          ]
+        },
+        {
+          "id": "ps-l07-managing-anxiety-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l07-managing-anxiety",
+          "topicId": "t-public-speaking",
+          "type": "word_bank",
+          "difficulty": 1,
+          "xp": 10,
+          "prompt": "Complete Rico's calm self-talk.",
+          "learningObjective": "Use preparation-focused self-talk before speaking.",
+          "explanation": "Trusting your rehearsed opening quiets panic while the first lines carry you.",
+          "sentence": "My heart is racing, but my practiced ___ is ready, so I can begin.",
+          "bank": [
+            {
+              "id": "ps-l07-managing-anxiety-i2-w0",
+              "text": "opening"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i2-w1",
+              "text": "costume"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i2-w2",
+              "text": "excuse"
+            },
+            {
+              "id": "ps-l07-managing-anxiety-i2-w3",
+              "text": "applause"
+            }
+          ],
+          "correctWordIds": [
+            "ps-l07-managing-anxiety-i2-w0"
           ]
         }
       ]
@@ -2125,6 +2598,40 @@
             }
           ],
           "sampleSolution": "Audience: My Grade 10 classmates and our adviser.\nPurpose: Convince them to support the recycling station pilot.\nOpening hook: Last month we threw away enough bottles to fill two trash cans a day.\nPoint 1: Where the bottles go now.\nPoint 2: How the station works.\nPoint 3: What one week of results looked like.\nRehearsal plan: Twice aloud with a timer tonight, once recorded tomorrow, deliver to family before class."
+        },
+        {
+          "id": "ps-l08-first-presentation-challenge-i2",
+          "courseId": "public-speaking-presentations",
+          "moduleId": "m2",
+          "lessonId": "ps-l08-first-presentation-challenge",
+          "topicId": "t-public-speaking",
+          "type": "scenario_choice",
+          "difficulty": 2,
+          "xp": 15,
+          "prompt": "What should you do now?",
+          "learningObjective": "Decide what to do when slides fail mid-talk.",
+          "explanation": "Slides support you, not replace you; when they fail, the talk continues from memory.",
+          "scenario": "Midway through your class report, the classroom projector fails and your slides go dark. You know your three main points by heart.",
+          "answers": [
+            {
+              "id": "ps-l08-first-presentation-challenge-i2-o0",
+              "text": "Stop and ask to reschedule the report"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-i2-o1",
+              "text": "Keep speaking from memory; slides support you"
+            },
+            {
+              "id": "ps-l08-first-presentation-challenge-i2-o2",
+              "text": "Stand silently until the projector is fixed"
+            }
+          ],
+          "correctAnswerId": "ps-l08-first-presentation-challenge-i2-o1",
+          "consequences": {
+            "ps-l08-first-presentation-challenge-i2-o0": "Rescheduling wastes the room's time; you knew your points and could have continued.",
+            "ps-l08-first-presentation-challenge-i2-o1": "Correct: the talk lives in the speaker, so keep delivering from memory.",
+            "ps-l08-first-presentation-challenge-i2-o2": "Silence loses the room; the audience waits on your words, not the machine."
+          }
         }
       ]
     }
