@@ -79,9 +79,7 @@ export function VisualCompareExercise({
             accessibilityState={{ disabled: locked, selected: option.id === selectedId }}
             style={[styles.optionFrame, { borderColor: borderFor(option.id) }]}
           >
-            <Text style={[styles.optionLabel, { color: C.navy }]} numberOfLines={1}>
-              {option.label}
-            </Text>
+            <Text style={[styles.optionLabel, { color: C.navy }]}>{option.label}</Text>
             <VisualCard spec={option.spec} locked={locked} correct={locked && option.id === question.correctAnswerId} chosenWrong={locked && option.id === selectedId && option.id !== question.correctAnswerId} />
             {locked && option.id === question.correctAnswerId ? (
               <View style={[styles.verdict, { backgroundColor: C.mint, borderColor: C.outline }]}>

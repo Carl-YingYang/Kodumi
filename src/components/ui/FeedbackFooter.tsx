@@ -62,6 +62,18 @@ export interface FeedbackFooterProps {
    * submissions only. Never truncated; the footer scrolls if it is tall.
    */
   correctAnswerText?: string | null;
+  /**
+   * Structured correct pairs for match_pairs (rendered as visual
+   * "situation → response" rows instead of a numbered text dump). Wins over
+   * `correctAnswerText` when present.
+   */
+  correctPairs?: { left: string; right: string }[] | null;
+  /**
+   * Structured correct buckets for sort_buckets (rendered as label + items
+   * rows instead of a "bucket: a; b; c" text dump). Wins over
+   * `correctAnswerText` when present.
+   */
+  correctBuckets?: { label: string; items: string[] }[] | null;
   /** Render the correct answer in monospace (code answers). */
   monospaceAnswer?: boolean;
   /** Explanation text, collapsed to 2 lines behind a "Why?" toggle. */
@@ -119,6 +131,8 @@ export function FeedbackFooter({
   title,
   xpLabel,
   correctAnswerText,
+  correctPairs,
+  correctBuckets,
   monospaceAnswer = false,
   explanation,
   primaryLabel,
@@ -154,7 +168,13 @@ export function FeedbackFooter({
     return () => clearTimeout(timer);
   }, [correct]);
   const resolvedTitle = title ?? (correct ? "Nice work!" : "Not quite!");
-  const showCorrectAnswer = !correct && Boolean(correctAnswerText);
+  const showCorrectAnswer =
+    !correct &&
+    !correctPairs &&
+    !correctBuckets &&
+    Boolean(correctAnswerText);
+  const showPairRows = !correct && Boolean(correctPairs?.length);
+  const showBucketRows = !correct && Boolean(correctBuckets?.length);
 
   // "XP pop": the award floats up from the primary button and fades out.
   // Static (already visible as the chip) when reduced motion applies.
@@ -205,7 +225,7 @@ export function FeedbackFooter({
         {xpLabel ? <Chip label={xpLabel} icon="flash" bg={C.yellow} /> : null}
       </View>
 
-      {showCorrectAnswer || explanation ? (
+      {showCorrectAnswer || showPairRows || showBucketRows || explanation ? (
         <ScrollView
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
@@ -222,6 +242,46 @@ export function FeedbackFooter({
               >
                 {correctAnswerText}
               </Text>
+            </View>
+          ) : null}
+
+          {showPairRows ? (
+            <View style={[styles.correctBox, styles.pairsBox]}>
+              <Text style={styles.correctLabel}>Correct matches</Text>
+              {correctPairs!.map((pair, i) => (
+                <View key={`${pair.left}-${i}`} style={styles.pairRow}>
+                  <Text style={styles.pairLeft} numberOfLines={undefined}>
+                    {pair.left}
+                  </Text>
+                  <Ionicons
+                    name="arrow-forward"
+                    size={13}
+                    color={C.success}
+                    style={styles.pairArrow}
+                  />
+                  <Text style={styles.pairRight} numberOfLines={undefined}>
+                    {pair.right}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+
+          {showBucketRows ? (
+            <View style={[styles.correctBox, styles.pairsBox]}>
+              <Text style={styles.correctLabel}>Correct sorting</Text>
+              {correctBuckets!.map((bucket) => (
+                <View key={bucket.label} style={styles.bucketRow}>
+                  <View style={styles.bucketLabelChip}>
+                    <Text style={styles.bucketLabelChipText} numberOfLines={undefined}>
+                      {bucket.label}
+                    </Text>
+                  </View>
+                  <Text style={styles.bucketItems} numberOfLines={undefined}>
+                    {bucket.items.join(", ")}
+                  </Text>
+                </View>
+              ))}
             </View>
           ) : null}
 
@@ -341,6 +401,62 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: SPACING.md,
       paddingVertical: SPACING.sm,
       gap: 4,
+    },
+    pairsBox: {
+      gap: SPACING.xs,
+    },
+    pairRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 6,
+      flexWrap: "wrap",
+    },
+    pairLeft: {
+      flex: 1,
+      minWidth: 90,
+      fontFamily: FONT.bold,
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: C.navy,
+    },
+    pairArrow: {
+      marginTop: 2,
+    },
+    pairRight: {
+      flex: 1,
+      minWidth: 90,
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: C.navy,
+    },
+    bucketRow: {
+      flexDirection: "row",
+      alignItems: "flex-start",
+      gap: 8,
+    },
+    bucketLabelChip: {
+      minWidth: 90,
+      maxWidth: 130,
+      borderRadius: 999,
+      borderWidth: 1.5,
+      borderColor: C.outline,
+      backgroundColor: C.surface,
+      paddingHorizontal: 10,
+      paddingVertical: 3,
+      alignSelf: "flex-start",
+    },
+    bucketLabelChipText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 11.5,
+      color: C.navy,
+    },
+    bucketItems: {
+      flex: 1,
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: C.navy,
     },
     correctLabel: {
       fontFamily: FONT.extrabold,

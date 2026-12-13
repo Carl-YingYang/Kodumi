@@ -165,7 +165,6 @@ export function WordBankExercise({
                   styles.chipText,
                   { color: state === 'wrong' || state === 'correct' ? C.navy : used ? C.textFaint : C.navy },
                 ]}
-                numberOfLines={1}
               >
                 {chip.text}
               </Text>

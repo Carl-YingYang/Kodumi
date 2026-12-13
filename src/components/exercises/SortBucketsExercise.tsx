@@ -108,9 +108,7 @@ export function SortBucketsExercise({
                   { backgroundColor: picked ? C.secondaryBlue : C.surface, borderColor: picked ? C.primary : C.outline },
                 ]}
               >
-                <Text style={styles.itemText} numberOfLines={3}>
-                  {item.text}
-                </Text>
+                <Text style={styles.itemText}>{item.text}</Text>
               </Pressable>
             );
           })}

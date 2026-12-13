@@ -204,6 +204,36 @@ const MILESTONE_ENCOURAGEMENT = {
 };
 
 /**
+ * Structured correct pairs for the feedback footer (match_pairs). Rows of
+ * "situation → response" replace the numbered text dump for wrong answers.
+ */
+function matchingPairRows(question: Question): { left: string; right: string }[] | null {
+  if (question.type !== 'match_pairs') return null;
+  const left = new Map(question.left.map((l) => [l.id, l.text]));
+  const right = new Map(question.right.map((r) => [r.id, r.text]));
+  return question.correctPairs.map((p) => ({
+    left: left.get(p.leftId) ?? p.leftId,
+    right: right.get(p.rightId) ?? p.rightId,
+  }));
+}
+
+/**
+ * Structured correct buckets for the feedback footer (sort_buckets). Rows of
+ * "label: items" replace the joined text dump for wrong answers.
+ */
+function bucketRows(question: Question): { label: string; items: string[] }[] | null {
+  if (question.type !== 'sort_buckets') return null;
+  const labels = new Map(question.buckets.map((b) => [b.id, b.label]));
+  const byBucket = new Map<string, string[]>();
+  for (const item of question.items) {
+    const list = byBucket.get(item.bucketId) ?? [];
+    list.push(item.text);
+    byBucket.set(item.bucketId, list);
+  }
+  return [...byBucket.entries()].map(([id, items]) => ({ label: labels.get(id) ?? id, items }));
+}
+
+/**
  * Short summary of the learner's final submission for the results review
  * rows. Code answers and guided-exercise markers have no compact summary;
  * those rows show the verdict chip only.
@@ -1632,6 +1662,8 @@ export default function LessonScreen() {
           <FeedbackFooter
             correct={fixResult.correct}
             correctAnswerText={fixResult.correct ? null : fixResult.correctAnswerText}
+            correctPairs={matchingPairRows(fixQuestion)}
+            correctBuckets={bucketRows(fixQuestion)}
             monospaceAnswer={answerIsMonospace(fixQuestion)}
             explanation={fixQuestion.explanation}
             primaryLabel={
@@ -1827,6 +1859,8 @@ export default function LessonScreen() {
               : null
           }
           correctAnswerText={result.correct ? null : result.correctAnswerText}
+          correctPairs={matchingPairRows(currentQuestion)}
+          correctBuckets={bucketRows(currentQuestion)}
           monospaceAnswer={answerIsMonospace(currentQuestion)}
           explanation={currentQuestion.explanation}
           primaryLabel={lastStep ? 'Finish lesson' : 'Continue'}

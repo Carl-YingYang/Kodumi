@@ -68,6 +68,11 @@ export function MatchPairsExercise({
   const tapRight = (rightId: string) => {
     if (locked) return;
     if (pickedLeft === null) return;
+    // A right card belongs to at most ONE left card: re-tapping an already-
+    // used response is ignored (the duplicate-match bug). To move it, clear
+    // the pairing on the left card first. Re-tapping the picked left's own
+    // current right card stays a harmless no-op.
+    if (matchedRightIds.has(rightId) && matches[pickedLeft] !== rightId) return;
     setMatches((prev) => ({ ...prev, [pickedLeft]: rightId }));
     setPickedLeft(null);
   };
@@ -114,9 +119,7 @@ export function MatchPairsExercise({
                   { backgroundColor: picked ? C.secondaryBlue : matched ? C.lockedBg : C.surface, borderColor: picked ? C.primary : C.outline },
                 ]}
               >
-                <Text style={styles.cardText} numberOfLines={3}>
-                  {l.text}
-                </Text>
+                <Text style={styles.cardText}>{l.text}</Text>
                 {matched ? (
                   <Pressable
                     onPress={() => clearPair(l.id)}
@@ -138,22 +141,29 @@ export function MatchPairsExercise({
         <View style={styles.column}>
           {question.right.map((r) => {
             const used = matchedRightIds.has(r.id);
+            // While a left card is picked, unused responses are the live
+            // targets; used ones dim further so the choice set is obvious.
+            const isTarget = pickedLeft !== null && !used;
             return (
               <Pressable
                 key={r.id}
                 onPress={() => tapRight(r.id)}
-                disabled={locked || pickedLeft === null}
+                disabled={locked || pickedLeft === null || used}
                 accessibilityRole="button"
-                accessibilityLabel={`Response: ${r.text}${used ? '. Already used.' : ''}`}
-                accessibilityState={{ disabled: locked || pickedLeft === null, selected: used }}
-                style={[
+                accessibilityLabel={`Response: ${r.text}${used ? '. Already matched to another card. Clear that card first.' : ''}`}
+                accessibilityState={{ disabled: locked || pickedLeft === null || used, selected: used }}
+                style={({ pressed }) => [
                   styles.card,
-                  { backgroundColor: used ? C.lockedBg : C.surface, borderColor: used ? C.gold : C.outline },
+                  { backgroundColor: used ? C.lockedBg : C.surface, borderColor: used ? C.gold : C.outline, opacity: used && pickedLeft !== null ? 0.55 : 1 },
+                  isTarget && pressed && styles.pressed,
                 ]}
               >
-                <Text style={styles.cardText} numberOfLines={3}>
-                  {r.text}
-                </Text>
+                <Text style={[styles.cardText, { opacity: used ? 0.75 : 1 }]}>{r.text}</Text>
+                {used ? (
+                  <View style={[styles.clearChip, { borderColor: C.gold }]} pointerEvents="none">
+                    <Ionicons name="checkmark" size={12} color={C.gold} />
+                  </View>
+                ) : null}
               </Pressable>
             );
           })}
@@ -164,7 +174,7 @@ export function MatchPairsExercise({
       {pairedCount > 0 ? (
         <View style={styles.pairSummary}>
           {question.left.filter((l) => matches[l.id] !== undefined).map((l) => (
-            <Text key={l.id} style={styles.pairLine} numberOfLines={2}>
+            <Text key={l.id} style={styles.pairLine}>
               {l.text} → {rightTextOf(matches[l.id])}
             </Text>
           ))}
