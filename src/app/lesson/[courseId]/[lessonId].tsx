@@ -20,10 +20,15 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type {
+  AnswerCheckResult,
   ChatReplyQuestion,
+  FixSessionState,
+  LessonSessionState,
   MatchPairsQuestion,
+  Question,
   SortBucketsQuestion,
   SpotTheIssueQuestion,
+  SubmissionPayload,
   SwipeCardsQuestion,
   WordBankQuestion,
 } from '@/types';
@@ -84,13 +89,6 @@ import {
   saveActiveSession,
 } from '@/database/repository';
 import { useAppState } from '@/state/AppStateProvider';
-import {
-  AnswerCheckResult,
-  FixSessionState,
-  LessonSessionState,
-  SubmissionPayload,
-  type Question,
-} from '@/types';
 
 type Phase = 'intro' | 'learn' | 'results' | 'fixIntro' | 'fix';
 
@@ -815,7 +813,7 @@ export default function LessonScreen() {
       setPhase('results');
       setBurst((b) => b + 1);
     },
-    [course, lesson, questions, session, fixedResults, state, actions, activeSeconds, playSfx, marketActions, userId]
+    [course, lesson, questions, session, fixedResults, actions, activeSeconds, playSfx, marketActions, marketData?.equipped, userId]
   );
 
   /**

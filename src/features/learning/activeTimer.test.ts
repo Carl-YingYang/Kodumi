@@ -19,15 +19,6 @@ import {
 let passed = 0;
 let failed = 0;
 
-function ok(condition: boolean, label: string): void {
-  if (condition) {
-    passed += 1;
-  } else {
-    failed += 1;
-    console.error(`  FAIL: ${label}`);
-  }
-}
-
 function eq(actual: unknown, expected: unknown, label: string): void {
   const pass = actual === expected;
   if (pass) {
