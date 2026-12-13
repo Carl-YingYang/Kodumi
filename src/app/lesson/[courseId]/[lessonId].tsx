@@ -69,7 +69,6 @@ import {
   buildLessonPlan,
   comboAfter,
   comboChipLabel,
-  isComboMilestone,
   planPosAfterCard,
   resolvePlanPos,
   type LessonPlanStep,
@@ -1735,7 +1734,9 @@ export default function LessonScreen() {
         >
           <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
           <PopIn>
-            <CompanionMascot size={160} state="surprised" animate={false} />
+            {/* Encouraging, ALIVE reaction: the happy loop plays instead of a
+                static surprised frame 0 (frame 0 reads as "no reaction"). */}
+            <CompanionMascot size={160} state="happy" animate />
           </PopIn>
           <Text style={styles.companionMessage}>
             {repeat ? FIX_INTRO_COPY.repeat : FIX_INTRO_COPY.first}
@@ -2059,7 +2060,7 @@ export default function LessonScreen() {
           primaryLabel={lastStep ? 'Finish lesson' : 'Continue'}
           onPrimary={handleContinue}
           disabled={continueBusy}
-          celebrate={!celebrateOff && isComboMilestone(combo)}
+          celebrate={!celebrateOff}
           burstKey={burst}
           style={{ paddingBottom: insets.bottom + SPACING.md }}
         />

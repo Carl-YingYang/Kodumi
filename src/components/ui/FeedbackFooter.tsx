@@ -87,9 +87,10 @@ export interface FeedbackFooterProps {
    */
   disabled?: boolean;
   /**
-   * Combo escalation: when true AND the submission was correct, the mascot
-   * renders its celebrate frame + a one-shot particle burst instead of the
-   * plain happy frame (visuals only, never affects rewards).
+   * Celebration switch (defaults ON): when the submission was correct, the mascot
+   * renders its celebrate frame + a one-shot particle burst ("fireworks")
+   * instead of the plain happy frame. Visuals only - never affects rewards.
+   * The burst respects reduced motion inside CompanionMascot.
    */
   celebrate?: boolean;
   /** Increment to re-fire the celebrate burst (used together with `celebrate`). */
@@ -138,7 +139,7 @@ export function FeedbackFooter({
   primaryLabel,
   onPrimary,
   disabled = false,
-  celebrate = false,
+  celebrate = true,
   burstKey = 0,
   style,
 }: FeedbackFooterProps) {
@@ -206,14 +207,16 @@ export function FeedbackFooter({
       accessibilityLiveRegion="polite"
     >
       <View style={styles.statusRow}>
-        {/* Static single frame (decoration): no loop, 1.4s reaction then idle.
-            Combo milestones swap the happy frame for a celebrate burst. */}
+        {/* The reaction LOOPS while it holds (static frame 0 reads as
+            "no reaction" - the sprite's first frame is a neutral transition),
+            then settles back to a calm static idle. Correct answers always
+            fire the mini fireworks burst (congrats = happy + sparkles). */}
         <CompanionMascot
           companionId={companionId}
           state={celebrateNow ? "celebrate" : mascotState}
-          burstKey={celebrateNow ? burstKey : 0}
+          burstKey={celebrateNow ? (burstKey > 0 ? burstKey : 1) : 0}
           size={64}
-          animate={false}
+          animate={celebrateNow || mascotState !== "idle"}
           style={styles.mascot}
         />
         <Text
