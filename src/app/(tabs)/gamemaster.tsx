@@ -9,6 +9,7 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { getSupabaseClient } from '@/service/supabaseClient';
@@ -32,6 +33,7 @@ const CONTENT_MAX_WIDTH = 560;
  * screen; progress sync lives in Settings.
  */
 export default function GameMasterScreen() {
+  const coach = useCoachMark('games');
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const C = useThemeColors();
@@ -236,6 +238,13 @@ export default function GameMasterScreen() {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {coach.visible ? (
+          <CoachMark
+            icon="game-controller"
+            message="Play games to practice and win XP prizes."
+            onDismiss={coach.dismiss}
+          />
+        ) : null}
         {/* 0 - Title row: minimal, profile button on the right */}
         <View style={styles.titleBlock}>
           <View style={styles.titleRow}>

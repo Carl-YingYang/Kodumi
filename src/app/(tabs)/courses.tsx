@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContinueLearningCard } from '@/components/courses/ContinueLearningCard';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { CourseSearchBar } from '@/components/courses/CourseSearchBar';
+import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
 import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
@@ -58,6 +59,7 @@ const EMPTY_PROGRESS: CourseProgressLike = { completedLessonIds: [], testedOut: 
  * (same lazy path the Home screen uses).
  */
 export default function CoursesScreen() {
+  const coach = useCoachMark('courses');
   const { state } = useAppState();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -154,6 +156,13 @@ export default function CoursesScreen() {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {coach.visible ? (
+          <CoachMark
+            icon="compass"
+            message="Browse the library. Pick a course and start learning."
+            onDismiss={coach.dismiss}
+          />
+        ) : null}
         {/* 0 - Header: friendly discovery title + one-line subtitle */}
         <View style={styles.titleBlock}>
           <Text style={[styles.screenTitle, { color: C.navy }]} accessibilityRole="header">

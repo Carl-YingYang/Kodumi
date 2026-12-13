@@ -13,6 +13,7 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, LoadingView, NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from "@/constants/theme";
+import { TERMS, TERMS_COPY } from "@/constants/terms";
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { checkAnswer } from '@/features/learning/answerValidation';
@@ -379,10 +380,10 @@ export default function ExamScreen() {
 
   const examTitle =
     kind === 'module'
-      ? `${mod?.title ?? 'Module'} examination`
+      ? `${mod?.title ?? TERMS.unit} - ${TERMS.unitTest}`
       : kind === 'course'
-        ? `${course.title} - final exam`
-        : `Jump ahead: ${mod?.title ?? ''}`;
+        ? `${course.title} - ${TERMS.finalTest}`
+        : `${TERMS.testOut}: ${mod?.title ?? ''}`;
 
   // ------------------------------------------------------------------ intro
   if (phase === 'intro') {
@@ -400,7 +401,7 @@ export default function ExamScreen() {
               <Ionicons name="chevron-back" size={26} color={C.navy} />
             </Pressable>
             <Chip
-              label={kind === 'diagnostic' ? 'Diagnostic' : 'Examination'}
+              label={kind === 'diagnostic' ? TERMS.testOut : 'Test'}
               icon={kind === 'diagnostic' ? 'rocket' : 'library'}
               bg={kind === 'diagnostic' ? C.mint : C.lavender}
             />
@@ -419,8 +420,8 @@ export default function ExamScreen() {
               <View style={styles.introRow}>
                 <Ionicons name="information-circle" size={18} color={C.navy} />
                 <Text style={styles.introRowText}>
-                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the module as tested out - you
-                  keep review access and the module exam stays available. No XP is awarded.
+                  Pass mark {DIAGNOSTIC_PASS_SCORE}%. Passing marks the unit as tested out - you
+                  keep review access and the {TERMS_COPY.unitTestLower} stays available. No XP is awarded.
                 </Text>
               </View>
               <View style={styles.introRow}>

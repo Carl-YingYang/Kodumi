@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { Chip, NeoCard, NeoCard as Card, SectionTitle } from '@/components/ui/primitives';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { TERMS } from '@/constants/terms';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { useAuth } from '@/state/AuthProvider';
@@ -72,8 +73,8 @@ const GAME_STATUS_LABELS: Record<string, string> = {
 
 const TARGET_LABELS: Record<string, string> = {
   lesson: 'Lesson',
-  module_exam: 'Module exam',
-  course_exam: 'Course exam',
+  module_exam: TERMS.unitTest,
+  course_exam: TERMS.finalTest,
 };
 
 function friendlyDate(iso: string | null): string {

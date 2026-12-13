@@ -409,7 +409,33 @@ export async function unlockAchievements(ids: string[]): Promise<void> {
 // Appearance preference (stored in the settings table, survives restarts)
 // ---------------------------------------------------------------------------
 
-/** Light/dark/system appearance preference. 'system' follows the OS setting. */
+// ---------------------------------------------------------------------------
+// Generic settings KV (additive): tiny typed helpers for feature flags that
+// do not need their own table (coach marks, onboarding setup answers use
+// their own scoped keys; this is for simple booleans/strings).
+// ---------------------------------------------------------------------------
+
+export async function getSetting(key: string): Promise<string | null> {
+  const db = getDb();
+  try {
+    const row = await db.getFirstAsync<{ value: string }>(
+      "SELECT value FROM settings WHERE key = ?",
+      [key],
+    );
+    return row?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function setSetting(key: string, value: string): Promise<void> {
+  const db = getDb();
+  await db.runAsync(
+    "INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)",
+    [key, value],
+  );
+}
+
 export async function getAppearanceMode(): Promise<ThemeMode> {
   const db = getDb();
   const row = await db.getFirstAsync<{ value: string }>(

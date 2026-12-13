@@ -13,6 +13,7 @@ import { InkbitsAmount } from '@/components/market/InkbitsAmount';
 import { WalletCard } from '@/components/market/WalletCard';
 import { SkeletonTile } from '@/components/market/SkeletonTile';
 import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
 import { useMarketStore } from '@/features/market/marketStore';
@@ -31,6 +32,7 @@ const CONTENT_MAX_WIDTH = 560;
  */
 export default function MarketScreen() {
   const insets = useSafeAreaInsets();
+  const coach = useCoachMark('market');
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
   const { profile } = useAuth();
@@ -47,6 +49,13 @@ export default function MarketScreen() {
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {coach.visible ? (
+          <CoachMark
+            icon="storefront"
+            message="Spend the coins you earn on companions and gear."
+            onDismiss={coach.dismiss}
+          />
+        ) : null}
         {/* 0 - Title row: title + Prototype pill | wallet pill + profile avatar */}
         <View style={styles.titleBlock}>
           <View style={styles.titleRow}>

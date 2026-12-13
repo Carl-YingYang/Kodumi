@@ -25,6 +25,7 @@ import {
   type LearningPathNodeStatus,
 } from '@/components/courses';
 import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { TERMS, TERMS_COPY } from '@/constants/terms';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { estimatedDurationLabel } from '@/features/learning/courseMeta';
 import { useActiveCourse } from '@/hooks/useActiveCourse';
@@ -377,13 +378,13 @@ export default function CourseOverviewScreen() {
                 onToggleExpanded={() => toggleModule(mod.id)}
                 accentBg={modAccent}
                 examLabel={
-                  moduleExamState ? `Exam: best ${Math.round(moduleExamState.best)}%` : 'Module exam'
+                  moduleExamState ? `Best ${Math.round(moduleExamState.best)}%` : TERMS.unitTest
                 }
                 examUnlocked={examUnlocked}
                 examComplete={Boolean(moduleExamState?.passed)}
                 onOpenExam={() => {
                   if (!examUnlocked) {
-                    show('Finish every lesson in the module first.', 'lock-closed');
+                    show('Finish every lesson in this unit first.', 'lock-closed');
                     return;
                   }
                   openExam(moduleExamId);
@@ -400,7 +401,7 @@ export default function CourseOverviewScreen() {
         {course.courseExam ? (
           <>
             <LearningPathMilestone
-              title="Final milestone: Course examination"
+              title={`Finish line: ${TERMS.finalTest}`}
               subtitle={
                 courseExamState
                   ? `Best score: ${Math.round(courseExamState.best)}%${courseExamState.passed ? ' · passed' : ''}`
@@ -414,7 +415,7 @@ export default function CourseOverviewScreen() {
                 <View style={[styles.examDiamond, { backgroundColor: C.surface, borderColor: C.outline }]}>
                   <Ionicons name="school" size={17} color={C.navy} />
                 </View>
-                <Text style={styles.examTitle}>Course examination</Text>
+                <Text style={styles.examTitle}>{TERMS.finalTest}</Text>
               </View>
               <Text style={styles.examBody}>
                 {course.courseExam.questionCount} randomized questions across every topic ·{' '}
@@ -432,13 +433,13 @@ export default function CourseOverviewScreen() {
                 </View>
               ) : null}
               <NeoButton
-                label={courseExamState ? 'Retake final exam' : 'Take final exam'}
+                label={courseExamState ? 'Retake final test' : 'Take final test'}
                 icon="school"
                 size="lg"
                 fullWidth
                 onPress={() => {
                   if (!courseExamUnlocked) {
-                    show('Complete or test out of every module to unlock the final exam.', 'lock-closed');
+                    show('Complete or test out of every unit to unlock the final test.', 'lock-closed');
                     return;
                   }
                   openExam(courseExamId);
@@ -447,7 +448,7 @@ export default function CourseOverviewScreen() {
               />
               {!courseExamUnlocked ? (
                 <Text style={styles.examLockHint}>
-                  Finishes when every module is completed or tested out.
+                  Finishes when every {TERMS_COPY.unitLower} is completed or tested out.
                 </Text>
               ) : null}
             </NeoCard>

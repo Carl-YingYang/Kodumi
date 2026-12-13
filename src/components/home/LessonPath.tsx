@@ -9,6 +9,7 @@ import {
 } from '@/components/courses';
 import { Chip, NeoCard } from '@/components/ui/primitives';
 import { FONT, SPACING, accentBg as accentMap, type Palette } from '@/constants/theme';
+import { TERMS } from '@/constants/terms';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   getNextLesson,
@@ -182,8 +183,8 @@ export function LessonPath({
               accentBg={modAccent}
               examLabel={
                 moduleExamState
-                  ? `Exam: best ${Math.round(moduleExamState.best)}%`
-                  : 'Module exam'
+                  ? `Best ${Math.round(moduleExamState.best)}%`
+                  : TERMS.unitTest
               }
               examUnlocked={examUnlocked}
               examComplete={Boolean(moduleExamState?.passed)}

@@ -17,10 +17,12 @@ import {
   type ActiveCourseSummary,
   type SwitcherCourseMeta,
 } from '@/components/home/CourseSwitcher';
+import { GoalBadge } from '@/components/home/GoalBadge';
 import { LessonPath } from '@/components/home/LessonPath';
 import { StatsBar } from '@/components/home/StatsBar';
 import { UnitBanner } from '@/components/home/UnitBanner';
 import { LearningPathSkeleton, type LearningPathNodeStatus } from '@/components/courses';
+import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
@@ -494,6 +496,15 @@ export default function HomeScreen() {
     router.push({ pathname: '/course/[courseId]', params: { courseId: course.id } });
   }, [course, router]);
 
+  /** One-tap resume: the docked Continue starts the next lesson directly. */
+  const continueLesson = useCallback(() => {
+    if (!course || !nextLesson) return;
+    router.push({
+      pathname: '/lesson/[courseId]/[lessonId]',
+      params: { courseId: course.id, lessonId: nextLesson.id },
+    });
+  }, [course, nextLesson, router]);
+
   // ---------------------------------------------------------------------------
   // Loading / empty / error states
   // ---------------------------------------------------------------------------
@@ -534,6 +545,7 @@ export default function HomeScreen() {
             onOpenSwitcher={() => setSwitcherOpen(true)}
             onOpenSettings={() => router.push('/settings')}
           />
+          <GoalBadge todayXp={state?.todayXp ?? 0} goalXp={state?.dailyGoalXp ?? 30} />
           {bannerModule && scrollUi.bannerVisible ? (
             <UnitBanner
               unitNumber={bannerIndex + 1}
@@ -613,13 +625,37 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* Floating jump-to-current button */}
+      {/* Sticky Continue: one-tap resume from anywhere on the path. Docked
+          above the tab bar; hidden when the course has nothing up next. */}
+      {course && nextLesson ? (
+        <View style={styles.continueDock} pointerEvents="box-none">
+          <View style={styles.centerColumn}>
+            <NeoButton
+              label="Continue"
+              icon="play"
+              size="md"
+              fullWidth
+              onPress={continueLesson}
+            />
+          </View>
+        </View>
+      ) : null}
+
+      {/* Floating jump-to-current button (raised above the Continue dock) */}
       {scrollUi.showJump && currentNodeY != null ? (
         <Pressable
           onPress={() => scrollToNode(currentNodeY, true)}
           accessibilityRole="button"
           accessibilityLabel="Jump to your current lesson"
-          style={({ pressed }) => [styles.jumpButton, { backgroundColor: C.primary, borderColor: C.outline }, pressed && { opacity: 0.9 }]}
+          style={({ pressed }) => [
+            styles.jumpButton,
+            {
+              backgroundColor: C.primary,
+              borderColor: C.outline,
+              bottom: course && nextLesson ? 184 : 120,
+            },
+            pressed && { opacity: 0.9 },
+          ]}
         >
           <Ionicons name="locate" size={22} color={C.onFill} />
         </Pressable>
@@ -718,6 +754,13 @@ const makeStyles = (C: Palette) =>
     emptyButtonText: {
       fontFamily: FONT.extrabold,
       fontSize: 14,
+    },
+    continueDock: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 112,
+      paddingHorizontal: SPACING.lg,
     },
     jumpButton: {
       position: 'absolute',

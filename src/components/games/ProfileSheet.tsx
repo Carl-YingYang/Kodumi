@@ -8,6 +8,7 @@ import { NeoButton } from '@/components/ui/NeoButton';
 import { PixelCompanion } from '@/components/companions/PixelCompanion';
 import { ProgressBar } from '@/components/ui/primitives';
 import { FONT, RADIUS, SPACING, neoShadow, type Palette } from '@/constants/theme';
+import { TERMS_COPY } from '@/constants/terms';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAudio } from '@/features/audio/AudioProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -172,11 +173,11 @@ export function ProfileSheet({
     if (!course) return courseTitle;
     if (item.kind === 'module_exam') {
       const modId = item.refId.split(':')[2];
-      return `${course.title} - ${getModule(course, modId)?.title ?? modId} exam`;
+      return `${course.title} - ${getModule(course, modId)?.title ?? modId} ${TERMS_COPY.unitTestLower}`;
     }
-    if (item.kind === 'course_exam') return `${course.title} final exam`;
+    if (item.kind === 'course_exam') return `${course.title} ${TERMS_COPY.finalTestLower}`;
     const modId = item.refId.split(':')[2];
-    return `${course.title} - Jump ahead: ${getModule(course, modId)?.title ?? modId}`;
+    return `${course.title} - ${TERMS_COPY.testOutLower}: ${getModule(course, modId)?.title ?? modId}`;
   };
 
   return (
