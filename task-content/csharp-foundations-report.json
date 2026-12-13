@@ -1,0 +1,54 @@
+{
+  "courseId": "csharp-foundations",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "l01-what-is-csharp",
+        "l02-console-output",
+        "l03-comments",
+        "l04-variables",
+        "l05-data-types"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "l06-arithmetic",
+        "l07-comparisons",
+        "l08-if-else",
+        "l09-booleans",
+        "l10-while-loops"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "l11-for-loops",
+        "l12-lists",
+        "l13-methods",
+        "l14-debugging",
+        "l15-problem-solving"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "l16-lists-in-action",
+        "l17-loops-and-lists",
+        "l18-return-values",
+        "l19-string-powers"
+      ]
+    },
+    {
+      "id": "m5",
+      "lessons": [
+        "l20-player-input",
+        "l21-type-conversion",
+        "l22-else-if-chains",
+        "l23-quiz-project"
+      ]
+    }
+  ],
+  "lessonCount": 23
+}

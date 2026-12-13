@@ -1,0 +1,44 @@
+{
+  "courseId": "freelancing-client-management",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "fl-l01-how-freelancing-works",
+        "fl-l02-service-and-niche",
+        "fl-l03-simple-portfolio",
+        "fl-l04-freelancer-profile",
+        "fl-l05-client-proposals"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "fl-l06-pricing-and-scope",
+        "fl-l07-client-briefs-requirements",
+        "fl-l08-client-communication",
+        "fl-l09-delivering-and-revisions",
+        "fl-l10-invoices-payments-relationships"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "fl-l11-contracts-and-agreements",
+        "fl-l12-time-and-deadlines",
+        "fl-l13-money-records-and-tax",
+        "fl-l14-getting-paid-safely"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "fl-l15-finding-more-clients",
+        "fl-l16-raising-your-rates",
+        "fl-l17-difficult-clients-and-boundaries",
+        "fl-l18-planning-your-freelance-future"
+      ]
+    }
+  ],
+  "lessonCount": 18
+}

@@ -74,6 +74,60 @@
           }
         ]
       }
+    },
+    {
+      "id": "m3",
+      "title": "Prompts for School and Life",
+      "description": "Take prompting beyond demos: tutor-style study prompts you can trust, and reusable templates that keep results consistent.",
+      "accent": "blue",
+      "lessons": [
+        "l11-study-prompts",
+        "l12-prompt-templates"
+      ],
+      "objectives": [
+        "Use AI as a study tutor without crossing the honesty line",
+        "Turn recurring prompts into reusable templates",
+        "Fill and fix template blanks with intention"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-prompting",
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "m4",
+      "title": "Your Prompt Playbook",
+      "description": "Picture prompts for image tools, then the capstone: coach weak prompts with diagnosis, one-lever rewrites and a final checklist.",
+      "accent": "lavender",
+      "lessons": [
+        "l13-image-prompts",
+        "l14-capstone-prompt-coach"
+      ],
+      "objectives": [
+        "Write image prompts with subject, style, details and mood",
+        "Diagnose weak prompts and apply one-line cures",
+        "Run the full pre-send checklist as a habit"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-prompting",
+            "count": 10
+          }
+        ]
+      }
     }
   ],
   "lessons": [
@@ -597,6 +651,90 @@
               "rightId": "l01-anatomy-of-a-prompt-q1-r0"
             }
           ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four parts of a strong prompt.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the four parts.",
+          "explanation": "Task, context, format and tone: check all four and hoping becomes engineering.",
+          "xp": 10,
+          "sentence": "A strong prompt states the task, context, format and ___.",
+          "bank": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q8-w0",
+              "text": "tone"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q8-w1",
+              "text": "price"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q8-w2",
+              "text": "battery"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q8-w3",
+              "text": "password"
+            }
+          ],
+          "correctWordIds": [
+            "l01-anatomy-of-a-prompt-q8-w0"
+          ]
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four parts of a strong prompt.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The prompt is your instruction; its four parts decide how well the AI answers.",
+          "xp": 10,
+          "emoji": "💬",
+          "caption": "the instruction you give an AI",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l01-anatomy-of-a-prompt-q9-a0",
+              "text": "A prompt"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q9-a0"
+        },
+        {
+          "id": "l01-anatomy-of-a-prompt-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l01-anatomy-of-a-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four parts of a strong prompt.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "You must include all four prompt parts every single time.",
+          "explanation": "You rarely need all four - but checking for them catches what is missing.",
+          "xp": 10,
+          "correctAnswer": false
         }
       ],
       "objectives": [
@@ -1007,6 +1145,190 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l02-be-specific-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Find the vague words in any prompt.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the debugging habit.",
+          "explanation": "Vague words leave every detail to the model, so results wander generic.",
+          "xp": 10,
+          "sentence": "When an answer disappoints, look for the ___ words first.",
+          "bank": [
+            {
+              "id": "l02-be-specific-q8-w0",
+              "text": "vague"
+            },
+            {
+              "id": "l02-be-specific-q8-w1",
+              "text": "longest"
+            },
+            {
+              "id": "l02-be-specific-q8-w2",
+              "text": "newest"
+            },
+            {
+              "id": "l02-be-specific-q8-w3",
+              "text": "foreign"
+            }
+          ],
+          "correctWordIds": [
+            "l02-be-specific-q8-w0"
+          ]
+        },
+        {
+          "id": "l02-be-specific-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which habit matches the picture?",
+          "explanation": "Specific prompts make the key decisions up front, so answers cannot wander far.",
+          "xp": 10,
+          "emoji": "🎯",
+          "caption": "pin down the details that matter",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l02-be-specific-q9-a0",
+              "text": "Being specific"
+            },
+            {
+              "id": "l02-be-specific-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l02-be-specific-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l02-be-specific-q9-a3",
+              "text": "A battery"
+            }
+          ],
+          "correctAnswerId": "l02-be-specific-q9-a0"
+        },
+        {
+          "id": "l02-be-specific-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "'Write about dogs' is a specific prompt.",
+          "explanation": "It fixes no length, audience or angle - a classic vague request.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l02-be-specific-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each label to its example. Tap a card on the left, then its match on the right.",
+          "explanation": "Specific means deciding what, how much and for whom before you send.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l02-be-specific-q11-l0",
+              "text": "Vague"
+            },
+            {
+              "id": "l02-be-specific-q11-l1",
+              "text": "Specific"
+            },
+            {
+              "id": "l02-be-specific-q11-l2",
+              "text": "Audience"
+            }
+          ],
+          "right": [
+            {
+              "id": "l02-be-specific-q11-r0",
+              "text": "'write about dogs'"
+            },
+            {
+              "id": "l02-be-specific-q11-r1",
+              "text": "'three funny sentences about a tiny dog'"
+            },
+            {
+              "id": "l02-be-specific-q11-r2",
+              "text": "who the answer is for"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l02-be-specific-q11-l0",
+              "rightId": "l02-be-specific-q11-r0"
+            },
+            {
+              "leftId": "l02-be-specific-q11-l1",
+              "rightId": "l02-be-specific-q11-r1"
+            },
+            {
+              "leftId": "l02-be-specific-q11-l2",
+              "rightId": "l02-be-specific-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l02-be-specific-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l02-be-specific",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn vague prompts into specific ones.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Clear prompt or vague prompt? Sort them.",
+          "explanation": "Clear prompts fix what, how many and for whom; vague ones fix nothing.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "clear",
+              "label": "Clear prompt"
+            },
+            {
+              "id": "vague",
+              "label": "Vague prompt"
+            }
+          ],
+          "items": [
+            {
+              "id": "l02-be-specific-q12-it0",
+              "text": "Write three funny sentences about a tiny dog",
+              "bucketId": "clear"
+            },
+            {
+              "id": "l02-be-specific-q12-it1",
+              "text": "Write about dogs",
+              "bucketId": "vague"
+            },
+            {
+              "id": "l02-be-specific-q12-it2",
+              "text": "List five budget meals for a student",
+              "bucketId": "clear"
+            },
+            {
+              "id": "l02-be-specific-q12-it3",
+              "text": "Give me food ideas",
+              "bucketId": "vague"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -1387,6 +1709,179 @@
             "l03-context-and-role-i1-a0": "Repeating the vague prompt changes nothing important; the reply stays just as generic.",
             "l03-context-and-role-i1-a1": "The model now knows who it is and who the message is for, so the tone and examples finally fit your Lola.",
             "l03-context-and-role-i1-a2": "Length is not the gap; without role and context the extra words are still generic filler."
+          }
+        },
+        {
+          "id": "l03-context-and-role-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Tell role sentences and context sentences apart.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the role sentence.",
+          "explanation": "'You are a friendly math tutor' is a role: it changes word choice and patience.",
+          "xp": 10,
+          "sentence": "A role answers who the model should ___.",
+          "bank": [
+            {
+              "id": "l03-context-and-role-q8-w0",
+              "text": "be"
+            },
+            {
+              "id": "l03-context-and-role-q8-w1",
+              "text": "pay"
+            },
+            {
+              "id": "l03-context-and-role-q8-w2",
+              "text": "save"
+            },
+            {
+              "id": "l03-context-and-role-q8-w3",
+              "text": "print"
+            }
+          ],
+          "correctWordIds": [
+            "l03-context-and-role-q8-w0"
+          ]
+        },
+        {
+          "id": "l03-context-and-role-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Add roles and context to prompts.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which part matches the picture?",
+          "explanation": "A role sentence shifts examples, tone and patience more than almost any edit.",
+          "xp": 10,
+          "emoji": "🧑‍🏫",
+          "caption": "you are a friendly math tutor",
+          "scene": "lavender",
+          "answers": [
+            {
+              "id": "l03-context-and-role-q9-a0",
+              "text": "A role"
+            },
+            {
+              "id": "l03-context-and-role-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l03-context-and-role-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l03-context-and-role-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q9-a0"
+        },
+        {
+          "id": "l03-context-and-role-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Add roles and context to prompts.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Roles and context usually cost only one sentence each.",
+          "explanation": "Cheap to add, big impact: one sentence for who, one for what is going on.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l03-context-and-role-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Add roles and context to prompts.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each part to its question. Tap a card on the left, then its match on the right.",
+          "explanation": "Context sets the situation, the role sets identity, the audience sets the level.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l03-context-and-role-q11-l0",
+              "text": "Context"
+            },
+            {
+              "id": "l03-context-and-role-q11-l1",
+              "text": "Role"
+            },
+            {
+              "id": "l03-context-and-role-q11-l2",
+              "text": "Audience"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-context-and-role-q11-r0",
+              "text": "what is going on"
+            },
+            {
+              "id": "l03-context-and-role-q11-r1",
+              "text": "who the model should be"
+            },
+            {
+              "id": "l03-context-and-role-q11-r2",
+              "text": "who will read the answer"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-context-and-role-q11-l0",
+              "rightId": "l03-context-and-role-q11-r0"
+            },
+            {
+              "leftId": "l03-context-and-role-q11-l1",
+              "rightId": "l03-context-and-role-q11-r1"
+            },
+            {
+              "leftId": "l03-context-and-role-q11-l2",
+              "rightId": "l03-context-and-role-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l03-context-and-role-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l03-context-and-role",
+          "topicId": "t-prompting",
+          "learningObjective": "Add roles and context to prompts.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the smallest fix?",
+          "explanation": "Off-target usually means missing context: say who it is for and why.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-context-and-role-q12-a0",
+              "text": "Add context: for a Grade 5 beginner"
+            },
+            {
+              "id": "l03-context-and-role-q12-a1",
+              "text": "Ask for a longer summary"
+            },
+            {
+              "id": "l03-context-and-role-q12-a2",
+              "text": "Send the same prompt again"
+            }
+          ],
+          "correctAnswerId": "l03-context-and-role-q12-a0",
+          "scenario": "You asked for a summary but got hard jargon - it is for your Grade 5 brother. Smallest fix?",
+          "consequences": {
+            "l03-context-and-role-q12-a0": "Right - off-target usually means missing context: say who it is for.",
+            "l03-context-and-role-q12-a1": "Longer does not fix jargon; the audience is the missing lever.",
+            "l03-context-and-role-q12-a2": "The same prompt gives the same off-target answer."
           }
         }
       ],
@@ -1798,6 +2293,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l04-ask-for-a-format-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Use formats to verify answers quickly.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the checking rule.",
+          "explanation": "A three-item list either has three items or it does not - formats make checking instant.",
+          "xp": 10,
+          "sentence": "Asking for a format makes answers easier to ___.",
+          "bank": [
+            {
+              "id": "l04-ask-for-a-format-q8-w0",
+              "text": "check"
+            },
+            {
+              "id": "l04-ask-for-a-format-q8-w1",
+              "text": "delete"
+            },
+            {
+              "id": "l04-ask-for-a-format-q8-w2",
+              "text": "burn"
+            },
+            {
+              "id": "l04-ask-for-a-format-q8-w3",
+              "text": "hide"
+            }
+          ],
+          "correctWordIds": [
+            "l04-ask-for-a-format-q8-w0"
+          ]
+        },
+        {
+          "id": "l04-ask-for-a-format-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request output formats on purpose.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Requesting numbered lists, tables or templates fixes the answer shape up front.",
+          "xp": 10,
+          "emoji": "📋",
+          "caption": "list, table or one paragraph",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q9-a0",
+              "text": "A format"
+            },
+            {
+              "id": "l04-ask-for-a-format-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l04-ask-for-a-format-q9-a2",
+              "text": "A password"
+            },
+            {
+              "id": "l04-ask-for-a-format-q9-a3",
+              "text": "A receipt"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q9-a0"
+        },
+        {
+          "id": "l04-ask-for-a-format-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request output formats on purpose.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Left alone, a model may answer a table request with a wall of text.",
+          "explanation": "The model picks its own layout unless you request one.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l04-ask-for-a-format-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request output formats on purpose.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each format to its best use. Tap a card on the left, then its match on the right.",
+          "explanation": "Pick the shape first: lists for steps, tables for facts, templates for reuse.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l04-ask-for-a-format-q11-l0",
+              "text": "Numbered list"
+            },
+            {
+              "id": "l04-ask-for-a-format-q11-l1",
+              "text": "Table"
+            },
+            {
+              "id": "l04-ask-for-a-format-q11-l2",
+              "text": "Key-value pairs"
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-ask-for-a-format-q11-r0",
+              "text": "steps in order"
+            },
+            {
+              "id": "l04-ask-for-a-format-q11-r1",
+              "text": "facts in rows and columns"
+            },
+            {
+              "id": "l04-ask-for-a-format-q11-r2",
+              "text": "labeled fields like Name and Price"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-ask-for-a-format-q11-l0",
+              "rightId": "l04-ask-for-a-format-q11-r0"
+            },
+            {
+              "leftId": "l04-ask-for-a-format-q11-l1",
+              "rightId": "l04-ask-for-a-format-q11-r1"
+            },
+            {
+              "leftId": "l04-ask-for-a-format-q11-l2",
+              "rightId": "l04-ask-for-a-format-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l04-ask-for-a-format-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l04-ask-for-a-format",
+          "topicId": "t-prompting",
+          "learningObjective": "Request output formats on purpose.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which prompt works best?",
+          "explanation": "Key-value format drops straight into a sheet - no reformatting later.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l04-ask-for-a-format-q12-a0",
+              "text": "List each item as Name: value, Price: value"
+            },
+            {
+              "id": "l04-ask-for-a-format-q12-a1",
+              "text": "Tell me about prices in the shop"
+            },
+            {
+              "id": "l04-ask-for-a-format-q12-a2",
+              "text": "Write a story about shopping"
+            }
+          ],
+          "correctAnswerId": "l04-ask-for-a-format-q12-a0",
+          "scenario": "You need shop prices pasted into a spreadsheet without cleanup. Which prompt works best?",
+          "consequences": {
+            "l04-ask-for-a-format-q12-a0": "Right - key-value format drops straight into a sheet with no cleanup.",
+            "l04-ask-for-a-format-q12-a1": "A chatty answer needs manual reformatting before it fits the sheet.",
+            "l04-ask-for-a-format-q12-a2": "A story cannot be pasted into columns at all."
+          }
         }
       ],
       "objectives": [
@@ -2208,6 +2876,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l05-show-examples-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Add example pairs to prompts.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the few-shot recipe.",
+          "explanation": "Few-shot means showing the exact output pattern you want the model to copy.",
+          "xp": 10,
+          "sentence": "Show pairs of input and the ___ you would love.",
+          "bank": [
+            {
+              "id": "l05-show-examples-q8-w0",
+              "text": "output"
+            },
+            {
+              "id": "l05-show-examples-q8-w1",
+              "text": "price"
+            },
+            {
+              "id": "l05-show-examples-q8-w2",
+              "text": "code"
+            },
+            {
+              "id": "l05-show-examples-q8-w3",
+              "text": "receipt"
+            }
+          ],
+          "correctWordIds": [
+            "l05-show-examples-q8-w0"
+          ]
+        },
+        {
+          "id": "l05-show-examples-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Add example pairs to prompts.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Examples remove ambiguity entirely - the model copies style, length and format.",
+          "xp": 10,
+          "emoji": "🧾",
+          "caption": "show the pattern to copy",
+          "scene": "lavender",
+          "answers": [
+            {
+              "id": "l05-show-examples-q9-a0",
+              "text": "An example"
+            },
+            {
+              "id": "l05-show-examples-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l05-show-examples-q9-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l05-show-examples-q9-a3",
+              "text": "A ringtone"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q9-a0"
+        },
+        {
+          "id": "l05-show-examples-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Pick examples that cover tricky cases.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Two or three well-chosen examples are usually enough.",
+          "explanation": "A few examples that cover tricky cases beat a long description.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l05-show-examples-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Pick examples that cover tricky cases.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Few-shot prompting shows the pattern; tricky examples teach the exceptions.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l05-show-examples-q11-l0",
+              "text": "Few-shot"
+            },
+            {
+              "id": "l05-show-examples-q11-l1",
+              "text": "Input"
+            },
+            {
+              "id": "l05-show-examples-q11-l2",
+              "text": "Tricky case"
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-show-examples-q11-r0",
+              "text": "showing examples inside your prompt"
+            },
+            {
+              "id": "l05-show-examples-q11-r1",
+              "text": "what you give the model"
+            },
+            {
+              "id": "l05-show-examples-q11-r2",
+              "text": "like handling an empty field"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-show-examples-q11-l0",
+              "rightId": "l05-show-examples-q11-r0"
+            },
+            {
+              "leftId": "l05-show-examples-q11-l1",
+              "rightId": "l05-show-examples-q11-r1"
+            },
+            {
+              "leftId": "l05-show-examples-q11-l2",
+              "rightId": "l05-show-examples-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l05-show-examples-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m1",
+          "lessonId": "l05-show-examples",
+          "topicId": "t-prompting",
+          "learningObjective": "Add example pairs to prompts.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best move?",
+          "explanation": "Showing the exact length and style beats describing it - the model copies the pattern.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l05-show-examples-q12-a0",
+              "text": "Paste both captions into the prompt as examples"
+            },
+            {
+              "id": "l05-show-examples-q12-a1",
+              "text": "Describe 'keep it short' and hope"
+            },
+            {
+              "id": "l05-show-examples-q12-a2",
+              "text": "Ask for a longer one"
+            }
+          ],
+          "correctAnswerId": "l05-show-examples-q12-a0",
+          "scenario": "Your product captions keep coming out too long. You have two perfect short captions already written. Best move?",
+          "consequences": {
+            "l05-show-examples-q12-a0": "Right - showing the exact length and style beats describing it.",
+            "l05-show-examples-q12-a1": "Descriptions leave room to drift; examples pin the pattern down.",
+            "l05-show-examples-q12-a2": "Longer captions move away from what you actually want."
+          }
         }
       ],
       "objectives": [
@@ -2627,6 +3468,182 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l06-step-by-step-thinking-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for checkable reasoning.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the verification win.",
+          "explanation": "Step-by-step answers create checkpoints; if one step is wrong, you can fix it there.",
+          "xp": 10,
+          "sentence": "Written reasoning gives you ___ you can verify one by one.",
+          "bank": [
+            {
+              "id": "l06-step-by-step-thinking-q8-w0",
+              "text": "checkpoints"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q8-w1",
+              "text": "shortcuts"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q8-w2",
+              "text": "jokes"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q8-w3",
+              "text": "stickers"
+            }
+          ],
+          "correctWordIds": [
+            "l06-step-by-step-thinking-q8-w0"
+          ]
+        },
+        {
+          "id": "l06-step-by-step-thinking-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for checkable reasoning.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Asking the model to reason in order turns a guess into checkable steps.",
+          "xp": 10,
+          "emoji": "🪜",
+          "caption": "work through the parts in order",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l06-step-by-step-thinking-q9-a0",
+              "text": "Step-by-step thinking"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q9-a3",
+              "text": "A battery"
+            }
+          ],
+          "correctAnswerId": "l06-step-by-step-thinking-q9-a0"
+        },
+        {
+          "id": "l06-step-by-step-thinking-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for checkable reasoning.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "For simple one-line questions, skip step-by-step thinking.",
+          "explanation": "Written reasoning is longer - use it when correctness matters more than speed.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l06-step-by-step-thinking-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Ask for checkable reasoning.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Reasoning in order gives checkpoints; multi-step problems gain the most.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l06-step-by-step-thinking-q11-l0",
+              "text": "Step-by-step"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q11-l1",
+              "text": "Checkpoint"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q11-l2",
+              "text": "Best use"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-step-by-step-thinking-q11-r0",
+              "text": "ask the model to work in order"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q11-r1",
+              "text": "a step you can verify"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q11-r2",
+              "text": "multi-step math or planning"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-step-by-step-thinking-q11-l0",
+              "rightId": "l06-step-by-step-thinking-q11-r0"
+            },
+            {
+              "leftId": "l06-step-by-step-thinking-q11-l1",
+              "rightId": "l06-step-by-step-thinking-q11-r1"
+            },
+            {
+              "leftId": "l06-step-by-step-thinking-q11-l2",
+              "rightId": "l06-step-by-step-thinking-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l06-step-by-step-thinking-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l06-step-by-step-thinking",
+          "topicId": "t-prompting",
+          "learningObjective": "Verify step-by-step answers.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the verification loop in order.",
+          "explanation": "The checkpoints let you catch and fix errors at the exact step.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l06-step-by-step-thinking-q12-s0",
+              "text": "Ask the model to think step by step"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q12-s1",
+              "text": "Read each checkpoint as it comes"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q12-s2",
+              "text": "Point at the wrong step"
+            },
+            {
+              "id": "l06-step-by-step-thinking-q12-s3",
+              "text": "Ask for a fix right there"
+            }
+          ],
+          "correctOrder": [
+            "l06-step-by-step-thinking-q12-s0",
+            "l06-step-by-step-thinking-q12-s1",
+            "l06-step-by-step-thinking-q12-s2",
+            "l06-step-by-step-thinking-q12-s3"
+          ]
         }
       ],
       "objectives": [
@@ -3037,6 +4054,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l07-iterate-and-refine-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Change one lever at a time.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the refining rule.",
+          "explanation": "One focused change per round teaches you which wording actually steers the model.",
+          "xp": 10,
+          "sentence": "Each round should move one ___: length, detail, style or format.",
+          "bank": [
+            {
+              "id": "l07-iterate-and-refine-q8-w0",
+              "text": "lever"
+            },
+            {
+              "id": "l07-iterate-and-refine-q8-w1",
+              "text": "coin"
+            },
+            {
+              "id": "l07-iterate-and-refine-q8-w2",
+              "text": "battery"
+            },
+            {
+              "id": "l07-iterate-and-refine-q8-w3",
+              "text": "label"
+            }
+          ],
+          "correctWordIds": [
+            "l07-iterate-and-refine-q8-w0"
+          ]
+        },
+        {
+          "id": "l07-iterate-and-refine-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Refine prompts round by round.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which habit matches the picture?",
+          "explanation": "Professionals read the result, name what is off, and refine the same prompt.",
+          "xp": 10,
+          "emoji": "🔁",
+          "caption": "read, name the gap, refine",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q9-a0",
+              "text": "Iterating"
+            },
+            {
+              "id": "l07-iterate-and-refine-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l07-iterate-and-refine-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l07-iterate-and-refine-q9-a3",
+              "text": "A battery"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q9-a0"
+        },
+        {
+          "id": "l07-iterate-and-refine-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Refine prompts round by round.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Two or three focused rounds usually beat one giant prompt.",
+          "explanation": "Focused rounds move one lever each and teach you what works.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l07-iterate-and-refine-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Refine prompts round by round.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each move to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Iterating builds on the last answer; starting fresh throws away what worked.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l07-iterate-and-refine-q11-l0",
+              "text": "Iterate"
+            },
+            {
+              "id": "l07-iterate-and-refine-q11-l1",
+              "text": "Refine"
+            },
+            {
+              "id": "l07-iterate-and-refine-q11-l2",
+              "text": "New request each time"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-iterate-and-refine-q11-r0",
+              "text": "read the result, name what is off"
+            },
+            {
+              "id": "l07-iterate-and-refine-q11-r1",
+              "text": "adjust one lever at a time"
+            },
+            {
+              "id": "l07-iterate-and-refine-q11-r2",
+              "text": "a habit to avoid"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-iterate-and-refine-q11-l0",
+              "rightId": "l07-iterate-and-refine-q11-r0"
+            },
+            {
+              "leftId": "l07-iterate-and-refine-q11-l1",
+              "rightId": "l07-iterate-and-refine-q11-r1"
+            },
+            {
+              "leftId": "l07-iterate-and-refine-q11-l2",
+              "rightId": "l07-iterate-and-refine-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l07-iterate-and-refine-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l07-iterate-and-refine",
+          "topicId": "t-prompting",
+          "learningObjective": "Refine prompts round by round.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the smallest good edit?",
+          "explanation": "Name the gap, change one lever: shorter text, same format.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l07-iterate-and-refine-q12-a0",
+              "text": "Make it shorter, keep the table format"
+            },
+            {
+              "id": "l07-iterate-and-refine-q12-a1",
+              "text": "Start over with a new topic"
+            },
+            {
+              "id": "l07-iterate-and-refine-q12-a2",
+              "text": "Ask for prose instead"
+            }
+          ],
+          "correctAnswerId": "l07-iterate-and-refine-q12-a0",
+          "scenario": "The draft is too long but the table format is perfect. Smallest good edit?",
+          "consequences": {
+            "l07-iterate-and-refine-q12-a0": "Right - name the gap, change one lever: shorter text, same format.",
+            "l07-iterate-and-refine-q12-a1": "A new topic throws away the perfect format you already got.",
+            "l07-iterate-and-refine-q12-a2": "Prose changes two levers at once and loses the table."
+          }
         }
       ],
       "objectives": [
@@ -3447,6 +4637,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l08-constraints-and-tone-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Set constraints and tone on purpose.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the positive rule.",
+          "explanation": "Positive rules work better: say what to do, not only what to avoid.",
+          "xp": 10,
+          "sentence": "State constraints positively: 'use plain words' beats 'do not use ___'.",
+          "bank": [
+            {
+              "id": "l08-constraints-and-tone-q8-w0",
+              "text": "jargon"
+            },
+            {
+              "id": "l08-constraints-and-tone-q8-w1",
+              "text": "money"
+            },
+            {
+              "id": "l08-constraints-and-tone-q8-w2",
+              "text": "emojis"
+            },
+            {
+              "id": "l08-constraints-and-tone-q8-w3",
+              "text": "answers"
+            }
+          ],
+          "correctWordIds": [
+            "l08-constraints-and-tone-q8-w0"
+          ]
+        },
+        {
+          "id": "l08-constraints-and-tone-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Set constraints and tone on purpose.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Constraints fence the answer in: word limits, exact numbers, plain words.",
+          "xp": 10,
+          "emoji": "🚧",
+          "caption": "rules the answer must obey",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q9-a0",
+              "text": "Constraints"
+            },
+            {
+              "id": "l08-constraints-and-tone-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l08-constraints-and-tone-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l08-constraints-and-tone-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q9-a0"
+        },
+        {
+          "id": "l08-constraints-and-tone-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Check answers against the guardrails.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Constraints make checking easy: the answer fits the fence or it does not.",
+          "explanation": "A 50-word limit either holds or it does not - instantly verifiable.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l08-constraints-and-tone-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Set constraints and tone on purpose.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Constraints fence the content; tone matches the audience; positive phrasing wins.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l08-constraints-and-tone-q11-l0",
+              "text": "Constraint"
+            },
+            {
+              "id": "l08-constraints-and-tone-q11-l1",
+              "text": "Tone"
+            },
+            {
+              "id": "l08-constraints-and-tone-q11-l2",
+              "text": "Plain words rule"
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-constraints-and-tone-q11-r0",
+              "text": "a rule the answer must obey"
+            },
+            {
+              "id": "l08-constraints-and-tone-q11-r1",
+              "text": "how the answer should sound"
+            },
+            {
+              "id": "l08-constraints-and-tone-q11-r2",
+              "text": "a positive way to ban jargon"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-constraints-and-tone-q11-l0",
+              "rightId": "l08-constraints-and-tone-q11-r0"
+            },
+            {
+              "leftId": "l08-constraints-and-tone-q11-l1",
+              "rightId": "l08-constraints-and-tone-q11-r1"
+            },
+            {
+              "leftId": "l08-constraints-and-tone-q11-l2",
+              "rightId": "l08-constraints-and-tone-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l08-constraints-and-tone-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l08-constraints-and-tone",
+          "topicId": "t-prompting",
+          "learningObjective": "Set constraints and tone on purpose.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which instruction fits?",
+          "explanation": "Tone is chosen on purpose: playful fits a club announcement; legal language does not.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-constraints-and-tone-q12-a0",
+              "text": "Keep it playful and encouraging"
+            },
+            {
+              "id": "l08-constraints-and-tone-q12-a1",
+              "text": "Use strict legal language"
+            },
+            {
+              "id": "l08-constraints-and-tone-q12-a2",
+              "text": "No tone instruction at all"
+            }
+          ],
+          "correctAnswerId": "l08-constraints-and-tone-q12-a0",
+          "scenario": "You need an announcement for the school club that feels fun. Which instruction fits?",
+          "consequences": {
+            "l08-constraints-and-tone-q12-a0": "Right - playful and encouraging matches a fun club announcement.",
+            "l08-constraints-and-tone-q12-a1": "Legal language would chill the fun the announcement needs.",
+            "l08-constraints-and-tone-q12-a2": "Left alone, the tone is a coin flip - choose it on purpose."
+          }
         }
       ],
       "objectives": [
@@ -3835,6 +5198,192 @@
             "l09-fix-a-broken-prompt-i1-s2",
             "l09-fix-a-broken-prompt-i1-s3"
           ]
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose common prompt failures.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the diagnosis habit.",
+          "explanation": "The broken answer points at the missing prompt part: diagnosis first, edit second.",
+          "xp": 10,
+          "sentence": "Read the bad answer like a ___, match it to the disease.",
+          "bank": [
+            {
+              "id": "l09-fix-a-broken-prompt-q8-w0",
+              "text": "symptom"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q8-w1",
+              "text": "prize"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q8-w2",
+              "text": "ticket"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q8-w3",
+              "text": "gift"
+            }
+          ],
+          "correctWordIds": [
+            "l09-fix-a-broken-prompt-q8-w0"
+          ]
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose common prompt failures.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which role matches the picture?",
+          "explanation": "Match the symptom to the disease: vague, no context, no format, or conflicting rules.",
+          "xp": 10,
+          "emoji": "🩺",
+          "caption": "diagnose the prompt, then cure it",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l09-fix-a-broken-prompt-q9-a0",
+              "text": "Prompt doctor"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q9-a2",
+              "text": "A password"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q9-a3",
+              "text": "A receipt"
+            }
+          ],
+          "correctAnswerId": "l09-fix-a-broken-prompt-q9-a0"
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose common prompt failures.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "'Make it short AND cover everything' is a conflicting rule.",
+          "explanation": "Two impossible demands; drop the half you need less.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Repair a prompt with one targeted edit.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each failure to its one-line cure. Tap a card on the left, then its match on the right.",
+          "explanation": "Each failure has a one-line cure; match the symptom to it.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l09-fix-a-broken-prompt-q11-l0",
+              "text": "Too vague"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-l1",
+              "text": "No context"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-l2",
+              "text": "No format"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-l3",
+              "text": "Conflicting rules"
+            }
+          ],
+          "right": [
+            {
+              "id": "l09-fix-a-broken-prompt-q11-r0",
+              "text": "add specifics"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-r1",
+              "text": "add who and why"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-r2",
+              "text": "request a shape"
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q11-r3",
+              "text": "drop the impossible half"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l09-fix-a-broken-prompt-q11-l0",
+              "rightId": "l09-fix-a-broken-prompt-q11-r0"
+            },
+            {
+              "leftId": "l09-fix-a-broken-prompt-q11-l1",
+              "rightId": "l09-fix-a-broken-prompt-q11-r1"
+            },
+            {
+              "leftId": "l09-fix-a-broken-prompt-q11-l2",
+              "rightId": "l09-fix-a-broken-prompt-q11-r2"
+            },
+            {
+              "leftId": "l09-fix-a-broken-prompt-q11-l3",
+              "rightId": "l09-fix-a-broken-prompt-q11-r3"
+            }
+          ]
+        },
+        {
+          "id": "l09-fix-a-broken-prompt-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l09-fix-a-broken-prompt",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose common prompt failures.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the flawed parts of this prompt.",
+          "explanation": "The topic is too vague, and 10 words cannot explain every booth - conflicting rules.",
+          "xp": 10,
+          "chunks": [
+            {
+              "id": "l09-fix-a-broken-prompt-q12-ch0",
+              "text": "Write about our school fair",
+              "isIssue": true
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q12-ch1",
+              "text": "for parents visiting on Friday",
+              "isIssue": false
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q12-ch2",
+              "text": "make it 10 words AND explain every booth",
+              "isIssue": true
+            },
+            {
+              "id": "l09-fix-a-broken-prompt-q12-ch3",
+              "text": "friendly tone please",
+              "isIssue": false
+            }
+          ]
         }
       ],
       "objectives": [
@@ -4212,11 +5761,2505 @@
             }
           ],
           "correctAnswerId": "l10-capstone-prompt-checklist-q7-a3"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Run a personal pre-send checklist.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the checklist habit.",
+          "explanation": "Five checks, thirty seconds: task, context, format, tone and constraints.",
+          "xp": 10,
+          "sentence": "Run your checklist before sending any ___ prompt.",
+          "bank": [
+            {
+              "id": "l10-capstone-prompt-checklist-q8-w0",
+              "text": "important"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q8-w1",
+              "text": "funny"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q8-w2",
+              "text": "random"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q8-w3",
+              "text": "borrowed"
+            }
+          ],
+          "correctWordIds": [
+            "l10-capstone-prompt-checklist-q8-w0"
+          ]
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Run a personal pre-send checklist.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The checklist habit turns strong prompting into a reflex you keep upgrading.",
+          "xp": 10,
+          "emoji": "✅",
+          "caption": "five checks, thirty seconds",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q9-a0",
+              "text": "A prompt checklist"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q9-a0"
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Keep improving the checklist over time.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Upgrade your checklist every time an answer surprises you.",
+          "explanation": "Surprises are lessons: add the missed check so it never slips again.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Run a personal pre-send checklist.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each check to what it asks. Tap a card on the left, then its match on the right.",
+          "explanation": "Four of the five checks; the fifth is step-by-step thinking with examples.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l10-capstone-prompt-checklist-q11-l0",
+              "text": "Task"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-l1",
+              "text": "Context"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-l2",
+              "text": "Format"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-l3",
+              "text": "Constraints"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-capstone-prompt-checklist-q11-r0",
+              "text": "state it exactly"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-r1",
+              "text": "who and what for"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-r2",
+              "text": "the shape of the answer"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q11-r3",
+              "text": "the fence the answer obeys"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-capstone-prompt-checklist-q11-l0",
+              "rightId": "l10-capstone-prompt-checklist-q11-r0"
+            },
+            {
+              "leftId": "l10-capstone-prompt-checklist-q11-l1",
+              "rightId": "l10-capstone-prompt-checklist-q11-r1"
+            },
+            {
+              "leftId": "l10-capstone-prompt-checklist-q11-l2",
+              "rightId": "l10-capstone-prompt-checklist-q11-r2"
+            },
+            {
+              "leftId": "l10-capstone-prompt-checklist-q11-l3",
+              "rightId": "l10-capstone-prompt-checklist-q11-r3"
+            }
+          ]
+        },
+        {
+          "id": "l10-capstone-prompt-checklist-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m2",
+          "lessonId": "l10-capstone-prompt-checklist",
+          "topicId": "t-prompting",
+          "learningObjective": "Run a personal pre-send checklist.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which setup gives the best shot?",
+          "explanation": "Tricky jobs earn the full checklist: context, step-by-step reasoning, an example.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l10-capstone-prompt-checklist-q12-a0",
+              "text": "Add context, ask for step-by-step, show one example"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q12-a1",
+              "text": "Type 'solve it' and pray"
+            },
+            {
+              "id": "l10-capstone-prompt-checklist-q12-a2",
+              "text": "Skip the checklist, it wastes time"
+            }
+          ],
+          "correctAnswerId": "l10-capstone-prompt-checklist-q12-a0",
+          "scenario": "Tomorrow's assignment is a tricky multi-step problem. Which prompt setup gives the best shot?",
+          "consequences": {
+            "l10-capstone-prompt-checklist-q12-a0": "Right - tricky jobs earn the full checklist: context, step-by-step, an example.",
+            "l10-capstone-prompt-checklist-q12-a1": "A two-word prompt leaves every decision to chance.",
+            "l10-capstone-prompt-checklist-q12-a2": "The checklist is thirty seconds that saves a whole redo."
+          }
         }
       ],
       "objectives": [
         "Run a personal pre-send checklist",
         "Keep improving the checklist over time"
+      ]
+    },
+    {
+      "id": "l11-study-prompts",
+      "moduleId": "m3",
+      "title": "Prompts for Studying",
+      "subtitle": "Use AI to learn, not to copy.",
+      "objectives": [
+        "Turn AI into a tutor with the right prompt",
+        "Check AI study help against your textbook",
+        "Keep submitted work your own"
+      ],
+      "intro": {
+        "body": "AI can be the best study partner you own - if you prompt it like a tutor. Ask it to explain a concept in plain words, quiz you with five questions, or summarize a chapter into key points. Add context: your grade level, the subject, the exam date. Then check: does the answer match your textbook? The line you never cross is submitting AI output as your own work. Use AI to understand, practice and review, then write the final answer yourself. That is not just honesty - practice is what makes the learning stick for the exam.",
+        "code": "prompt = \"Quiz me on photosynthesis\"\nprompt += \" with 5 questions, Grade 8\"\nprint(prompt)",
+        "output": "Quiz me on photosynthesis with 5 questions, Grade 8",
+        "cards": [
+          {
+            "text": "Prompt like a tutor: explain simply, quiz me, summarize into key points.",
+            "icon": "school",
+            "example": "'Quiz me with 5 questions on photosynthesis'."
+          },
+          {
+            "text": "Add context so answers fit you: grade level, subject, exam date.",
+            "icon": "calendar",
+            "example": "Mention the quiz is on Friday."
+          },
+          {
+            "text": "Check every answer against your textbook before trusting it.",
+            "icon": "book",
+            "example": "Textbook wins over AI guess."
+          },
+          {
+            "text": "Use AI to learn and practice; write submitted work yourself.",
+            "icon": "pencil",
+            "example": "Practice quiz: yes. Copied essay: no."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l11-study-prompts-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn AI into a tutor with the right prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which prompt uses AI like a tutor?",
+          "explanation": "A quiz prompt makes you practice - the others skip the learning entirely.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q1-a0",
+              "text": "Quiz me with five questions about photosynthesis"
+            },
+            {
+              "id": "l11-study-prompts-q1-a1",
+              "text": "Write my essay for me"
+            },
+            {
+              "id": "l11-study-prompts-q1-a2",
+              "text": "Do my homework for me"
+            },
+            {
+              "id": "l11-study-prompts-q1-a3",
+              "text": "Answer my test for me"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q1-a0"
+        },
+        {
+          "id": "l11-study-prompts-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn AI into a tutor with the right prompt.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the study move.",
+          "explanation": "A summary gives you the map before the full read.",
+          "xp": 10,
+          "sentence": "Ask AI to ___ a chapter into key points before you read.",
+          "bank": [
+            {
+              "id": "l11-study-prompts-q2-w0",
+              "text": "summarize"
+            },
+            {
+              "id": "l11-study-prompts-q2-w1",
+              "text": "delete"
+            },
+            {
+              "id": "l11-study-prompts-q2-w2",
+              "text": "sell"
+            },
+            {
+              "id": "l11-study-prompts-q2-w3",
+              "text": "print"
+            }
+          ],
+          "correctWordIds": [
+            "l11-study-prompts-q2-w0"
+          ]
+        },
+        {
+          "id": "l11-study-prompts-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Build prompts piece by piece.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the quiz prompt with its context.",
+          "explanation": "Grade 8 is the context that sizes the questions for you.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q3-a0",
+              "text": "Grade"
+            },
+            {
+              "id": "l11-study-prompts-q3-a1",
+              "text": "Size"
+            },
+            {
+              "id": "l11-study-prompts-q3-a2",
+              "text": "Room"
+            },
+            {
+              "id": "l11-study-prompts-q3-a3",
+              "text": "Speed"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q3-a0",
+          "code": "prompt = \"Quiz me on photosynthesis\"\nprompt += \" with 5 questions, ___ 8\"\nprint(prompt)"
+        },
+        {
+          "id": "l11-study-prompts-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn AI into a tutor with the right prompt.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each tutor move to its gift. Tap a card on the left, then its match on the right.",
+          "explanation": "Explain, quiz, summarize: the three moves of an AI tutor.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l11-study-prompts-q4-l0",
+              "text": "Explain simply"
+            },
+            {
+              "id": "l11-study-prompts-q4-l1",
+              "text": "Quiz me"
+            },
+            {
+              "id": "l11-study-prompts-q4-l2",
+              "text": "Summarize"
+            }
+          ],
+          "right": [
+            {
+              "id": "l11-study-prompts-q4-r0",
+              "text": "plain words at your grade level"
+            },
+            {
+              "id": "l11-study-prompts-q4-r1",
+              "text": "practice questions with answers"
+            },
+            {
+              "id": "l11-study-prompts-q4-r2",
+              "text": "key points of a long chapter"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l11-study-prompts-q4-l0",
+              "rightId": "l11-study-prompts-q4-r0"
+            },
+            {
+              "leftId": "l11-study-prompts-q4-l1",
+              "rightId": "l11-study-prompts-q4-r1"
+            },
+            {
+              "leftId": "l11-study-prompts-q4-l2",
+              "rightId": "l11-study-prompts-q4-r2"
+            }
+          ]
+        },
+        {
+          "id": "l11-study-prompts-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Keep submitted work your own.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Submitting AI output as your own work is honest use.",
+          "explanation": "AI is for understanding and practice; submitted work must be yours.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l11-study-prompts-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Build prompts piece by piece.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The two pieces join with a space: Explain fractions for a Grade 4 student.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q6-a0",
+              "text": "Explain fractions for a Grade 4 student"
+            },
+            {
+              "id": "l11-study-prompts-q6-a1",
+              "text": "prompt for a Grade 4 student"
+            },
+            {
+              "id": "l11-study-prompts-q6-a2",
+              "text": "\"Explain fractions\" for a Grade 4 student"
+            },
+            {
+              "id": "l11-study-prompts-q6-a3",
+              "text": "ExplainfractionsforaGrade4student"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q6-a0",
+          "code": "prompt = \"Explain fractions\"\nprompt += \" for a Grade 4 student\"\nprint(prompt)"
+        },
+        {
+          "id": "l11-study-prompts-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Keep submitted work your own.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which habit matches the picture?",
+          "explanation": "Practice is what makes learning stick - copying skips it.",
+          "xp": 10,
+          "emoji": "📚",
+          "caption": "learn it, then write it yourself",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l11-study-prompts-q7-a0",
+              "text": "Study practice"
+            },
+            {
+              "id": "l11-study-prompts-q7-a1",
+              "text": "A copy shop"
+            },
+            {
+              "id": "l11-study-prompts-q7-a2",
+              "text": "A ringtone"
+            },
+            {
+              "id": "l11-study-prompts-q7-a3",
+              "text": "A screen"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q7-a0"
+        },
+        {
+          "id": "l11-study-prompts-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Check AI study help against your textbook.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your AI summary contradicts the textbook. First move?",
+          "explanation": "The textbook is the trusted source: verify, then re-ask with it quoted.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q8-a0",
+              "text": "Re-check the textbook and re-ask"
+            },
+            {
+              "id": "l11-study-prompts-q8-a1",
+              "text": "Trust the AI, it sounds sure"
+            },
+            {
+              "id": "l11-study-prompts-q8-a2",
+              "text": "Trust nothing and give up"
+            },
+            {
+              "id": "l11-study-prompts-q8-a3",
+              "text": "Post it online for points"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q8-a0"
+        },
+        {
+          "id": "l11-study-prompts-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Keep submitted work your own.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Learning use or cheating use? Sort them.",
+          "explanation": "Understanding and practice are learning uses; submitting its output is cheating.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "learn",
+              "label": "Learning use"
+            },
+            {
+              "id": "cheat",
+              "label": "Cheating use"
+            }
+          ],
+          "items": [
+            {
+              "id": "l11-study-prompts-q9-it0",
+              "text": "Ask for a practice quiz",
+              "bucketId": "learn"
+            },
+            {
+              "id": "l11-study-prompts-q9-it1",
+              "text": "Copy the essay it wrote",
+              "bucketId": "cheat"
+            },
+            {
+              "id": "l11-study-prompts-q9-it2",
+              "text": "Ask it to explain a step",
+              "bucketId": "learn"
+            },
+            {
+              "id": "l11-study-prompts-q9-it3",
+              "text": "Submit its summary as your report",
+              "bucketId": "cheat"
+            }
+          ]
+        },
+        {
+          "id": "l11-study-prompts-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Build prompts piece by piece.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "Build the prompt like code: task first, context appended.",
+          "xp": 10,
+          "code": "prompt = \"Explain fractions\"\nprompt += \" for a Grade 4 student\"\nprint(prompt)",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "prompt": "\"Explain fractions\""
+              },
+              "explanation": "Line 1 starts the prompt with the task."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "prompt": "\"Explain fractions for a Grade 4 student\""
+              },
+              "explanation": "Line 2 appends the context: who the answer is for."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "prompt": "\"Explain fractions for a Grade 4 student\""
+              },
+              "explanation": "Line 3 prints the finished prompt, context included.",
+              "output": "Explain fractions for a Grade 4 student"
+            }
+          ]
+        },
+        {
+          "id": "l11-study-prompts-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn AI into a tutor with the right prompt.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which prompt should you send?",
+          "explanation": "Role, level and a quiz turn AI into a tutor the night before an exam.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q11-a0",
+              "text": "Act as a patient tutor: explain it for Grade 8, then quiz me with 3 questions"
+            },
+            {
+              "id": "l11-study-prompts-q11-a1",
+              "text": "Just give me all the answers"
+            },
+            {
+              "id": "l11-study-prompts-q11-a2",
+              "text": "Explain it like a university professor"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q11-a0",
+          "scenario": "The exam is tomorrow and the topic is still fuzzy. Which prompt should you send?",
+          "consequences": {
+            "l11-study-prompts-q11-a0": "Right - a tutor role, your level, and a quiz: learn and practice in one prompt.",
+            "l11-study-prompts-q11-a1": "Answers without understanding collapse the moment the exam rephrases them.",
+            "l11-study-prompts-q11-a2": "Professor-level jargon at exam eve makes the fuzz worse, not better."
+          }
+        },
+        {
+          "id": "l11-study-prompts-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Build prompts piece by piece.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line adds context to a prompt correctly?",
+          "explanation": "+= appends the context sentence to the existing prompt string.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l11-study-prompts-q12-a0",
+              "text": "prompt == \" for Grade 8\""
+            },
+            {
+              "id": "l11-study-prompts-q12-a1",
+              "text": "\" for Grade 8\" = prompt"
+            },
+            {
+              "id": "l11-study-prompts-q12-a2",
+              "text": "prompt(\" for Grade 8\")"
+            },
+            {
+              "id": "l11-study-prompts-q12-a3",
+              "text": "prompt += \" for Grade 8\""
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q12-a3"
+        },
+        {
+          "id": "l11-study-prompts-q13",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Keep submitted work your own.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "How do you reply?",
+          "explanation": "AI is for understanding; the submitted work stays yours.",
+          "xp": 10,
+          "messages": [
+            {
+              "from": "Friend",
+              "text": "AI wrote my whole essay. Teacher won't know, right?"
+            }
+          ],
+          "options": [
+            {
+              "id": "l11-study-prompts-q13-o0",
+              "text": "Use it to learn, then write your own draft"
+            },
+            {
+              "id": "l11-study-prompts-q13-o1",
+              "text": "Send it, teachers never check"
+            },
+            {
+              "id": "l11-study-prompts-q13-o2",
+              "text": "Ask AI to write it slower next time"
+            }
+          ],
+          "correctAnswerId": "l11-study-prompts-q13-o0",
+          "consequences": {
+            "l11-study-prompts-q13-o0": "Right - learn from AI, submit your own; that is the honest line.",
+            "l11-study-prompts-q13-o1": "Teachers do check, and copying teaches you nothing for the exam.",
+            "l11-study-prompts-q13-o2": "Speed was never the problem - submitting AI work is."
+          }
+        },
+        {
+          "id": "l11-study-prompts-q14",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Build prompts piece by piece.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Task, format and context assembled one piece at a time.",
+          "xp": 10,
+          "code": "prompt = \"Quiz me on photosynthesis\"\nprompt += \" with 5 questions, Grade 8\"\nprint(prompt)",
+          "tokens": [
+            {
+              "text": "prompt",
+              "kind": "variable",
+              "note": "Holds the instruction you are building for the AI."
+            },
+            {
+              "text": "\"Quiz me on photosynthesis\"",
+              "kind": "value",
+              "note": "The task: what you want the AI to do."
+            },
+            {
+              "text": "+=",
+              "kind": "operator",
+              "note": "Appends more text to the prompt instead of replacing it."
+            },
+            {
+              "text": "\" with 5 questions, Grade 8\"",
+              "kind": "value",
+              "note": "Format and context: how many, and for whom."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the finished prompt you would copy into the AI tool."
+            }
+          ]
+        },
+        {
+          "id": "l11-study-prompts-q15",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l11-study-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Turn AI into a tutor with the right prompt.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the study flow in order.",
+          "explanation": "Read, get it explained, practice, then prove it alone.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l11-study-prompts-q15-s0",
+              "text": "Read the topic once yourself"
+            },
+            {
+              "id": "l11-study-prompts-q15-s1",
+              "text": "Ask AI to explain it simply"
+            },
+            {
+              "id": "l11-study-prompts-q15-s2",
+              "text": "Ask for a practice quiz"
+            },
+            {
+              "id": "l11-study-prompts-q15-s3",
+              "text": "Write your final answer alone"
+            }
+          ],
+          "correctOrder": [
+            "l11-study-prompts-q15-s0",
+            "l11-study-prompts-q15-s1",
+            "l11-study-prompts-q15-s2",
+            "l11-study-prompts-q15-s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l12-prompt-templates",
+      "moduleId": "m3",
+      "title": "Prompt Templates",
+      "subtitle": "Reusable skeletons with blanks you fill.",
+      "objectives": [
+        "Read a template as labeled blanks",
+        "Fill template blanks for each new job",
+        "Fix templates when results drift"
+      ],
+      "intro": {
+        "body": "A template is a prompt with the variable parts left blank. One good template serves you all year: Act as [role]. Help me [task] for [audience], in [format], with a [tone] tone. Fill the blanks and you get a strong prompt in seconds; reuse it and your results become consistent. Templates also teach the anatomy you learned: role, task, audience, format and tone are just labeled blanks. Keep three or four for your common jobs - studying, emails, summaries - and swap the blanks each time. When a template stops working, fix the template, not just one prompt.",
+        "code": "template = \"Summarize [chapter] in [n] key points\"\nprint(template.replace(\"[n]\", \"5\"))",
+        "output": "Summarize [chapter] in 5 key points",
+        "cards": [
+          {
+            "text": "A template is a prompt with blanks: role, task, audience, format, tone.",
+            "icon": "clipboard",
+            "example": "Act as [role]. Help me [task]."
+          },
+          {
+            "text": "Fill every blank for the job at hand before you send.",
+            "icon": "pencil",
+            "example": "[task] becomes \"quiz me on verbs\"."
+          },
+          {
+            "text": "Reuse brings consistency: same shape, fresh details each time.",
+            "icon": "repeat",
+            "example": "Weekly quiz prompt, new topic."
+          },
+          {
+            "text": "When results drift, fix the template once - every future prompt improves.",
+            "icon": "build",
+            "example": "Add a format blank, save again."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l12-prompt-templates-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Read a template as labeled blanks.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a template different from a normal prompt?",
+          "explanation": "The labeled blanks are the variables; everything else stays fixed.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q1-a0",
+              "text": "It has blanks you fill each time"
+            },
+            {
+              "id": "l12-prompt-templates-q1-a1",
+              "text": "It is always much longer"
+            },
+            {
+              "id": "l12-prompt-templates-q1-a2",
+              "text": "It never needs context"
+            },
+            {
+              "id": "l12-prompt-templates-q1-a3",
+              "text": "It works without a task"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q1-a0"
+        },
+        {
+          "id": "l12-prompt-templates-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the template habit.",
+          "explanation": "Every blank filled, every decision made - before you send.",
+          "xp": 10,
+          "sentence": "Fill each ___ with the details for this job.",
+          "bank": [
+            {
+              "id": "l12-prompt-templates-q2-w0",
+              "text": "blank"
+            },
+            {
+              "id": "l12-prompt-templates-q2-w1",
+              "text": "battery"
+            },
+            {
+              "id": "l12-prompt-templates-q2-w2",
+              "text": "price"
+            },
+            {
+              "id": "l12-prompt-templates-q2-w3",
+              "text": "sticker"
+            }
+          ],
+          "correctWordIds": [
+            "l12-prompt-templates-q2-w0"
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Read a template as labeled blanks.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the template with the audience blank.",
+          "explanation": "[audience] is who the explanation is for - like Grade 4 students.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q3-a0",
+              "text": "audience"
+            },
+            {
+              "id": "l12-prompt-templates-q3-a1",
+              "text": "price"
+            },
+            {
+              "id": "l12-prompt-templates-q3-a2",
+              "text": "password"
+            },
+            {
+              "id": "l12-prompt-templates-q3-a3",
+              "text": "battery"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q3-a0",
+          "code": "template = \"Act as a math tutor. Explain [topic] for [___].\"\nprint(template)"
+        },
+        {
+          "id": "l12-prompt-templates-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Read a template as labeled blanks.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each blank to what you fill in. Tap a card on the left, then its match on the right.",
+          "explanation": "Four labeled blanks, one strong prompt.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l12-prompt-templates-q4-l0",
+              "text": "[role]"
+            },
+            {
+              "id": "l12-prompt-templates-q4-l1",
+              "text": "[task]"
+            },
+            {
+              "id": "l12-prompt-templates-q4-l2",
+              "text": "[audience]"
+            },
+            {
+              "id": "l12-prompt-templates-q4-l3",
+              "text": "[format]"
+            }
+          ],
+          "right": [
+            {
+              "id": "l12-prompt-templates-q4-r0",
+              "text": "who the model should be"
+            },
+            {
+              "id": "l12-prompt-templates-q4-r1",
+              "text": "what to do"
+            },
+            {
+              "id": "l12-prompt-templates-q4-r2",
+              "text": "who it is for"
+            },
+            {
+              "id": "l12-prompt-templates-q4-r3",
+              "text": "the shape of the answer"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l12-prompt-templates-q4-l0",
+              "rightId": "l12-prompt-templates-q4-r0"
+            },
+            {
+              "leftId": "l12-prompt-templates-q4-l1",
+              "rightId": "l12-prompt-templates-q4-r1"
+            },
+            {
+              "leftId": "l12-prompt-templates-q4-l2",
+              "rightId": "l12-prompt-templates-q4-r2"
+            },
+            {
+              "leftId": "l12-prompt-templates-q4-l3",
+              "rightId": "l12-prompt-templates-q4-r3"
+            }
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fix templates when results drift.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "When a template stops working, fix the template, not just one prompt.",
+          "explanation": "Fix the skeleton once and every future prompt improves with it.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l12-prompt-templates-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "replace swaps only the [n] blank; [chapter] stays for the next fill.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q6-a0",
+              "text": "Summarize [chapter] in 5 key points"
+            },
+            {
+              "id": "l12-prompt-templates-q6-a1",
+              "text": "Summarize [chapter] in [n] key points"
+            },
+            {
+              "id": "l12-prompt-templates-q6-a2",
+              "text": "Summarize 5 in [n] key points"
+            },
+            {
+              "id": "l12-prompt-templates-q6-a3",
+              "text": "template 5"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q6-a0",
+          "code": "template = \"Summarize [chapter] in [n] key points\"\nprint(template.replace(\"[n]\", \"5\"))"
+        },
+        {
+          "id": "l12-prompt-templates-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Read a template as labeled blanks.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The puzzle piece is the fill-in blank that makes a template reusable.",
+          "xp": 10,
+          "emoji": "🧩",
+          "caption": "fill the blanks, reuse forever",
+          "scene": "lavender",
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q7-a0",
+              "text": "A template"
+            },
+            {
+              "id": "l12-prompt-templates-q7-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l12-prompt-templates-q7-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l12-prompt-templates-q7-a3",
+              "text": "A ticket"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q7-a0"
+        },
+        {
+          "id": "l12-prompt-templates-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which job deserves its own saved template?",
+          "explanation": "Repeated jobs earn templates; one-offs do not need the overhead.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q8-a0",
+              "text": "Your weekly study quiz"
+            },
+            {
+              "id": "l12-prompt-templates-q8-a1",
+              "text": "A one-time greeting"
+            },
+            {
+              "id": "l12-prompt-templates-q8-a2",
+              "text": "A random one-off question"
+            },
+            {
+              "id": "l12-prompt-templates-q8-a3",
+              "text": "A joke you ask once"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q8-a0"
+        },
+        {
+          "id": "l12-prompt-templates-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Read a template as labeled blanks.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Ready-to-use template or needs fixing? Sort them.",
+          "explanation": "Ready templates have labeled blanks; vague ones have no structure at all.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "ready",
+              "label": "Ready to use"
+            },
+            {
+              "id": "fix",
+              "label": "Needs fixing"
+            }
+          ],
+          "items": [
+            {
+              "id": "l12-prompt-templates-q9-it0",
+              "text": "Act as a tutor. Quiz me on [topic] with [n] questions.",
+              "bucketId": "ready"
+            },
+            {
+              "id": "l12-prompt-templates-q9-it1",
+              "text": "Help me with stuff.",
+              "bucketId": "fix"
+            },
+            {
+              "id": "l12-prompt-templates-q9-it2",
+              "text": "Summarize [chapter] for [audience] in bullets.",
+              "bucketId": "ready"
+            },
+            {
+              "id": "l12-prompt-templates-q9-it3",
+              "text": "Do the thing, you know.",
+              "bucketId": "fix"
+            }
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "One replace call fills one blank - that is how templates get customized.",
+          "xp": 10,
+          "code": "template = \"Summarize [chapter] in [n] key points\"\nprint(template.replace(\"[n]\", \"5\"))",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "template": "\"Summarize [chapter] in [n] key points\""
+              },
+              "explanation": "Line 1 stores the template with both blanks still open."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "template": "\"Summarize [chapter] in [n] key points\""
+              },
+              "explanation": "Line 2 fills the [n] blank with 5; [chapter] waits for its own fill.",
+              "output": "Summarize [chapter] in 5 key points"
+            }
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fix templates when results drift.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which blank should you fix?",
+          "explanation": "Name the gap: feeling cold is the tone blank talking.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q11-a0",
+              "text": "[tone]"
+            },
+            {
+              "id": "l12-prompt-templates-q11-a1",
+              "text": "[task]"
+            },
+            {
+              "id": "l12-prompt-templates-q11-a2",
+              "text": "[audience]"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q11-a0",
+          "scenario": "You reused your email template but every reply feels cold and stiff. Which blank should you fix?",
+          "consequences": {
+            "l12-prompt-templates-q11-a0": "Right - cold and stiff is a tone problem: switch the tone blank to warm.",
+            "l12-prompt-templates-q11-a1": "The task is fine; the emails do what they should, just uncomfortably.",
+            "l12-prompt-templates-q11-a2": "The audience blank is filled correctly - the feeling is the tone."
+          }
+        },
+        {
+          "id": "l12-prompt-templates-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line fills the [topic] blank correctly?",
+          "explanation": "replace takes the blank to find and the value to put in.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-prompt-templates-q12-a0",
+              "text": "template.replace(\"[topic]\")"
+            },
+            {
+              "id": "l12-prompt-templates-q12-a1",
+              "text": "replace(template, fractions)"
+            },
+            {
+              "id": "l12-prompt-templates-q12-a2",
+              "text": "template = fractions.replace"
+            },
+            {
+              "id": "l12-prompt-templates-q12-a3",
+              "text": "template.replace(\"[topic]\", \"fractions\")"
+            }
+          ],
+          "correctAnswerId": "l12-prompt-templates-q12-a3"
+        },
+        {
+          "id": "l12-prompt-templates-q13",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fix templates when results drift.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the conflicting parts of this filled template.",
+          "explanation": "Five words cannot cover every detail - the two constraints fight each other.",
+          "xp": 10,
+          "chunks": [
+            {
+              "id": "l12-prompt-templates-q13-ch0",
+              "text": "Act as a friendly tutor",
+              "isIssue": false
+            },
+            {
+              "id": "l12-prompt-templates-q13-ch1",
+              "text": "Explain fractions for Grade 4",
+              "isIssue": false
+            },
+            {
+              "id": "l12-prompt-templates-q13-ch2",
+              "text": "in exactly 5 words",
+              "isIssue": true
+            },
+            {
+              "id": "l12-prompt-templates-q13-ch3",
+              "text": "and cover every chapter detail",
+              "isIssue": true
+            }
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q14",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Fixed skeleton, filled blanks: a template in action.",
+          "xp": 10,
+          "code": "template = \"Summarize [chapter] in [n] key points\"\nprint(template.replace(\"[n]\", \"5\"))",
+          "tokens": [
+            {
+              "text": "template",
+              "kind": "variable",
+              "note": "The reusable skeleton with blanks still open."
+            },
+            {
+              "text": "\"Summarize [chapter] in [n] key points\"",
+              "kind": "value",
+              "note": "The fixed wording with two labeled blanks: [chapter] and [n]."
+            },
+            {
+              "text": ".replace(\"[n]\", \"5\")",
+              "kind": "function",
+              "note": "Finds one blank and fills it with this job’s value."
+            },
+            {
+              "text": "\"5\"",
+              "kind": "value",
+              "note": "This job’s fill for the [n] blank."
+            }
+          ]
+        },
+        {
+          "id": "l12-prompt-templates-q15",
+          "courseId": "prompt-engineering",
+          "moduleId": "m3",
+          "lessonId": "l12-prompt-templates",
+          "topicId": "t-prompting",
+          "learningObjective": "Fill template blanks for each new job.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the template workflow in order.",
+          "explanation": "Pick, fill, send - and repair the skeleton when it drifts.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l12-prompt-templates-q15-s0",
+              "text": "Pick the saved template"
+            },
+            {
+              "id": "l12-prompt-templates-q15-s1",
+              "text": "Fill each blank for this job"
+            },
+            {
+              "id": "l12-prompt-templates-q15-s2",
+              "text": "Send the prompt"
+            },
+            {
+              "id": "l12-prompt-templates-q15-s3",
+              "text": "Fix the template if results drift"
+            }
+          ],
+          "correctOrder": [
+            "l12-prompt-templates-q15-s0",
+            "l12-prompt-templates-q15-s1",
+            "l12-prompt-templates-q15-s2",
+            "l12-prompt-templates-q15-s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l13-image-prompts",
+      "moduleId": "m4",
+      "title": "Prompts for Images",
+      "subtitle": "Subject, style, details, mood.",
+      "objectives": [
+        "Name the four picture words of an image prompt",
+        "Diagnose flat or wild images by the missing part",
+        "Change one image lever at a time"
+      ],
+      "intro": {
+        "body": "Image tools need the same engineering, with picture words. A strong image prompt names the subject (what the picture shows), the style (photo, cartoon, watercolor), the key details (colors, setting, time of day) and the mood. A dog gives the model every decision; a small brown dog catching a ball at a Manila beach, cartoon style, bright noon gives it almost none. Skip the mood and you get a flat scene; skip the style and you get the tool’s default taste. When the result is off, change one lever at a time, exactly like refining text prompts.",
+        "code": "parts = [\"small brown dog\", \"cartoon style\"]\nprint(\"A \" + parts[0] + \", \" + parts[1])",
+        "output": "A small brown dog, cartoon style",
+        "cards": [
+          {
+            "text": "Name the subject first: the one thing the picture is about.",
+            "icon": "image",
+            "example": "A small brown dog with a ball."
+          },
+          {
+            "text": "Choose the style: photo, cartoon or watercolor changes everything.",
+            "icon": "color-palette",
+            "example": "Watercolor turns edges soft."
+          },
+          {
+            "text": "Details pin it down: colors, setting, time of day.",
+            "icon": "search",
+            "example": "Manila beach, bright noon."
+          },
+          {
+            "text": "Set the mood, or the scene comes back flat.",
+            "icon": "sparkles",
+            "example": "Sunny, cheerful, warm colors."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l13-image-prompts-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which image prompt gives the model the least freedom to wander?",
+          "explanation": "Subject, detail, style and time of day are all pinned down.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q1-a0",
+              "text": "A brown dog catching a ball, cartoon style, noon"
+            },
+            {
+              "id": "l13-image-prompts-q1-a1",
+              "text": "A dog"
+            },
+            {
+              "id": "l13-image-prompts-q1-a2",
+              "text": "Draw something nice"
+            },
+            {
+              "id": "l13-image-prompts-q1-a3",
+              "text": "Any animal is fine"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q1-a0"
+        },
+        {
+          "id": "l13-image-prompts-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the style word.",
+          "explanation": "The style word decides the whole look of the picture.",
+          "xp": 10,
+          "sentence": "Photo, cartoon or watercolor names the image’s ___.",
+          "bank": [
+            {
+              "id": "l13-image-prompts-q2-w0",
+              "text": "style"
+            },
+            {
+              "id": "l13-image-prompts-q2-w1",
+              "text": "battery"
+            },
+            {
+              "id": "l13-image-prompts-q2-w2",
+              "text": "password"
+            },
+            {
+              "id": "l13-image-prompts-q2-w3",
+              "text": "receipt"
+            }
+          ],
+          "correctWordIds": [
+            "l13-image-prompts-q2-w0"
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the image prompt with its style.",
+          "explanation": "Cartoon is the style word; noon is the time-of-day detail.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q3-a0",
+              "text": "cartoon"
+            },
+            {
+              "id": "l13-image-prompts-q3-a1",
+              "text": "secret"
+            },
+            {
+              "id": "l13-image-prompts-q3-a2",
+              "text": "deleted"
+            },
+            {
+              "id": "l13-image-prompts-q3-a3",
+              "text": "loading"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q3-a0",
+          "code": "image_prompt = \"A small brown dog, ___ style, bright noon\"\nprint(image_prompt)"
+        },
+        {
+          "id": "l13-image-prompts-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each picture word to what it sets. Tap a card on the left, then its match on the right.",
+          "explanation": "Four picture words: subject, style, details, mood.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l13-image-prompts-q4-l0",
+              "text": "Subject"
+            },
+            {
+              "id": "l13-image-prompts-q4-l1",
+              "text": "Style"
+            },
+            {
+              "id": "l13-image-prompts-q4-l2",
+              "text": "Details"
+            },
+            {
+              "id": "l13-image-prompts-q4-l3",
+              "text": "Mood"
+            }
+          ],
+          "right": [
+            {
+              "id": "l13-image-prompts-q4-r0",
+              "text": "what the picture shows"
+            },
+            {
+              "id": "l13-image-prompts-q4-r1",
+              "text": "photo, cartoon or watercolor"
+            },
+            {
+              "id": "l13-image-prompts-q4-r2",
+              "text": "colors, setting, time of day"
+            },
+            {
+              "id": "l13-image-prompts-q4-r3",
+              "text": "the feeling of the scene"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l13-image-prompts-q4-l0",
+              "rightId": "l13-image-prompts-q4-r0"
+            },
+            {
+              "leftId": "l13-image-prompts-q4-l1",
+              "rightId": "l13-image-prompts-q4-r1"
+            },
+            {
+              "leftId": "l13-image-prompts-q4-l2",
+              "rightId": "l13-image-prompts-q4-r2"
+            },
+            {
+              "leftId": "l13-image-prompts-q4-l3",
+              "rightId": "l13-image-prompts-q4-r3"
+            }
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Change one image lever at a time.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "When an image is off, change every setting at once.",
+          "explanation": "Change one lever per round, like refining text prompts - or you learn nothing.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l13-image-prompts-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The pieces join with \", \" between them: A small brown dog, cartoon style.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q6-a0",
+              "text": "A small brown dog, cartoon style"
+            },
+            {
+              "id": "l13-image-prompts-q6-a1",
+              "text": "A parts[0], parts[1]"
+            },
+            {
+              "id": "l13-image-prompts-q6-a2",
+              "text": "A [0], [1]"
+            },
+            {
+              "id": "l13-image-prompts-q6-a3",
+              "text": "A small brown dogcartoon style"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q6-a0",
+          "code": "parts = [\"small brown dog\", \"cartoon style\"]\nprint(\"A \" + parts[0] + \", \" + parts[1])"
+        },
+        {
+          "id": "l13-image-prompts-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which picture word matches the picture?",
+          "explanation": "The palette is the style word: photo, cartoon or watercolor.",
+          "xp": 10,
+          "emoji": "🎨",
+          "caption": "name the style you want",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l13-image-prompts-q7-a0",
+              "text": "Art style"
+            },
+            {
+              "id": "l13-image-prompts-q7-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l13-image-prompts-q7-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l13-image-prompts-q7-a3",
+              "text": "A ringtone"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q7-a0"
+        },
+        {
+          "id": "l13-image-prompts-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose flat or wild images by the missing part.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "The image came back flat and lifeless. Which lever first?",
+          "explanation": "Flat usually means the mood was missing - one lever fixes it.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q8-a0",
+              "text": "Add the mood words"
+            },
+            {
+              "id": "l13-image-prompts-q8-a1",
+              "text": "Delete the whole prompt"
+            },
+            {
+              "id": "l13-image-prompts-q8-a2",
+              "text": "Add ten more subjects"
+            },
+            {
+              "id": "l13-image-prompts-q8-a3",
+              "text": "Make it twice as long"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q8-a0"
+        },
+        {
+          "id": "l13-image-prompts-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Detailed image prompt or vague? Sort them.",
+          "explanation": "Detailed prompts name subject, style, time and mood; vague ones name almost nothing.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "detail",
+              "label": "Detailed"
+            },
+            {
+              "id": "vague",
+              "label": "Vague"
+            }
+          ],
+          "items": [
+            {
+              "id": "l13-image-prompts-q9-it0",
+              "text": "A jeepney at dusk, watercolor, warm mood",
+              "bucketId": "detail"
+            },
+            {
+              "id": "l13-image-prompts-q9-it1",
+              "text": "Draw a vehicle",
+              "bucketId": "vague"
+            },
+            {
+              "id": "l13-image-prompts-q9-it2",
+              "text": "A busy market, photo style, morning light",
+              "bucketId": "detail"
+            },
+            {
+              "id": "l13-image-prompts-q9-it3",
+              "text": "Make a picture",
+              "bucketId": "vague"
+            }
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "Build image prompts like strings: pieces joined in order.",
+          "xp": 10,
+          "code": "parts = [\"small brown dog\", \"cartoon style\"]\nprint(\"A \" + parts[0] + \", \" + parts[1])",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "parts": "[\"small brown dog\", \"cartoon style\"]"
+              },
+              "explanation": "Line 1 stores the subject and style words in a list."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "parts": "[\"small brown dog\", \"cartoon style\"]"
+              },
+              "explanation": "Line 2 joins them into the image prompt, ready to send.",
+              "output": "A small brown dog, cartoon style"
+            }
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose flat or wild images by the missing part.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which mood words should you add?",
+          "explanation": "The mood words must match the feeling the poster needs.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q11-a0",
+              "text": "Sunny, cheerful, bright colors"
+            },
+            {
+              "id": "l13-image-prompts-q11-a1",
+              "text": "Dark, stormy, mysterious"
+            },
+            {
+              "id": "l13-image-prompts-q11-a2",
+              "text": "No mood words needed"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q11-a0",
+          "scenario": "You need a poster image for the school fair that feels sunny and happy. Which mood words should you add?",
+          "consequences": {
+            "l13-image-prompts-q11-a0": "Right - those mood words match the sunny, happy feeling you want.",
+            "l13-image-prompts-q11-a1": "Stormy and mysterious is the opposite mood of a fun fair.",
+            "l13-image-prompts-q11-a2": "Skipping mood is exactly how flat images happen."
+          }
+        },
+        {
+          "id": "l13-image-prompts-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line builds the prompt string correctly?",
+          "explanation": "Join the pieces with a comma and space between them.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l13-image-prompts-q12-a0",
+              "text": "prompt = subject + \", \" + style"
+            },
+            {
+              "id": "l13-image-prompts-q12-a1",
+              "text": "prompt = subject - style"
+            },
+            {
+              "id": "l13-image-prompts-q12-a2",
+              "text": "prompt = subject style \", \""
+            },
+            {
+              "id": "l13-image-prompts-q12-a3",
+              "text": "\", \" = subject + style"
+            }
+          ],
+          "correctAnswerId": "l13-image-prompts-q12-a0"
+        },
+        {
+          "id": "l13-image-prompts-q13",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose flat or wild images by the missing part.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Strong image prompt or weak? Sort them.",
+          "explanation": "Strong prompts pin the four picture words; weak ones leave everything to chance.",
+          "xp": 10,
+          "leftLabel": "Weak",
+          "rightLabel": "Strong",
+          "cards": [
+            {
+              "id": "l13-image-prompts-q13-c0",
+              "text": "Names the style clearly",
+              "correct": true
+            },
+            {
+              "id": "l13-image-prompts-q13-c1",
+              "text": "'Draw something nice'",
+              "correct": false
+            },
+            {
+              "id": "l13-image-prompts-q13-c2",
+              "text": "Sets the time of day",
+              "correct": true
+            },
+            {
+              "id": "l13-image-prompts-q13-c3",
+              "text": "Ten unrelated subjects at once",
+              "correct": false
+            },
+            {
+              "id": "l13-image-prompts-q13-c4",
+              "text": "Describes the mood",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q14",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "The list keeps prompt pieces organized; joining builds the final prompt.",
+          "xp": 10,
+          "code": "parts = [\"small brown dog\", \"cartoon style\"]\nprint(\"A \" + parts[0] + \", \" + parts[1])",
+          "tokens": [
+            {
+              "text": "parts",
+              "kind": "variable",
+              "note": "A list holding the pieces of the image prompt."
+            },
+            {
+              "text": "[\"small brown dog\", \"cartoon style\"]",
+              "kind": "value",
+              "note": "Subject first, style second - the order you will join them."
+            },
+            {
+              "text": "parts[0]",
+              "kind": "syntax",
+              "note": "The first list item: the subject."
+            },
+            {
+              "text": "parts[1]",
+              "kind": "syntax",
+              "note": "The second list item: the style."
+            },
+            {
+              "text": "+",
+              "kind": "operator",
+              "note": "Glues the strings together with the separators."
+            }
+          ]
+        },
+        {
+          "id": "l13-image-prompts-q15",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l13-image-prompts",
+          "topicId": "t-prompting",
+          "learningObjective": "Name the four picture words of an image prompt.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the image prompt build in order.",
+          "explanation": "Subject, style, details, mood: the four picture words in order.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l13-image-prompts-q15-s0",
+              "text": "Name the subject"
+            },
+            {
+              "id": "l13-image-prompts-q15-s1",
+              "text": "Choose the style"
+            },
+            {
+              "id": "l13-image-prompts-q15-s2",
+              "text": "Add key details"
+            },
+            {
+              "id": "l13-image-prompts-q15-s3",
+              "text": "Set the mood"
+            }
+          ],
+          "correctOrder": [
+            "l13-image-prompts-q15-s0",
+            "l13-image-prompts-q15-s1",
+            "l13-image-prompts-q15-s2",
+            "l13-image-prompts-q15-s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l14-capstone-prompt-coach",
+      "moduleId": "m4",
+      "title": "Capstone: Prompt Coach",
+      "subtitle": "Diagnose, rewrite, check - like a coach.",
+      "objectives": [
+        "Diagnose the missing part of a weak prompt",
+        "Apply the smallest edit that fixes it",
+        "Run the full checklist before sending"
+      ],
+      "intro": {
+        "body": "A prompt coach does three things well. Diagnose: read the weak answer and name the missing part - specificity, context, format, tone or reasoning. Rewrite: apply the one-line cure, changing one lever at a time. Check: run the five-point checklist before calling it done - task, context, format, tone and constraints, plus an example or step-by-step thinking for tricky jobs. Coach a friend’s prompt the same way: point at the gap, suggest the smallest edit, verify the result. Do this a few times and strong prompting stops being a lesson and becomes a reflex.",
+        "code": "def coach(prompt):\n    return prompt + \" for Grade 8, 5 bullets\"\nprint(coach(\"Explain photosynthesis\"))",
+        "output": "Explain photosynthesis for Grade 8, 5 bullets",
+        "cards": [
+          {
+            "text": "Diagnose first: read the weak answer and name what the prompt missed.",
+            "icon": "search",
+            "example": "Generic answer means missing specifics."
+          },
+          {
+            "text": "Rewrite with the smallest edit: one lever per round.",
+            "icon": "pencil",
+            "example": "Add the audience, keep the rest."
+          },
+          {
+            "text": "Check before sending: task, context, format, tone, constraints.",
+            "icon": "checkmark-circle",
+            "example": "Five checks, thirty seconds."
+          },
+          {
+            "text": "Coach others: point at the gap, suggest one fix, verify together.",
+            "icon": "people",
+            "example": "Friend's prompt gets one cure."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l14-capstone-prompt-coach-q1",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose the missing part of a weak prompt.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "An answer came back generic and vague. First diagnosis?",
+          "explanation": "Generic results trace back to vague words in the prompt.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q1-a0",
+              "text": "Missing specifics"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q1-a1",
+              "text": "Wrong app"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q1-a2",
+              "text": "Bad internet"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q1-a3",
+              "text": "Too many examples"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q1-a0"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q2",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the coach order.",
+          "explanation": "One targeted edit per diagnosis - that is the coach move.",
+          "xp": 10,
+          "sentence": "Diagnose first, then apply the one-line ___.",
+          "bank": [
+            {
+              "id": "l14-capstone-prompt-coach-q2-w0",
+              "text": "cure"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q2-w1",
+              "text": "price"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q2-w2",
+              "text": "joke"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q2-w3",
+              "text": "pause"
+            }
+          ],
+          "correctWordIds": [
+            "l14-capstone-prompt-coach-q2-w0"
+          ]
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q3",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the rewrite that adds specifics.",
+          "explanation": "The cure names what and how many: three funny sentences.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q3-a0",
+              "text": "three"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q3-a1",
+              "text": "purple"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q3-a2",
+              "text": "deleted"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q3-a3",
+              "text": "zero"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q3-a0",
+          "code": "prompt = \"Write about dogs\"\nprompt += \" - ___ funny sentences about a tiny dog\"\nprint(prompt)"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q4",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose the missing part of a weak prompt.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each symptom to its cure. Tap a card on the left, then its match on the right.",
+          "explanation": "Four symptoms, four one-line cures.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l14-capstone-prompt-coach-q4-l0",
+              "text": "Generic answer"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-l1",
+              "text": "Misses the audience"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-l2",
+              "text": "Wall of text"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-l3",
+              "text": "Conflicting rules"
+            }
+          ],
+          "right": [
+            {
+              "id": "l14-capstone-prompt-coach-q4-r0",
+              "text": "add specifics"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-r1",
+              "text": "add who and why"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-r2",
+              "text": "request a shape"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q4-r3",
+              "text": "drop the impossible half"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l14-capstone-prompt-coach-q4-l0",
+              "rightId": "l14-capstone-prompt-coach-q4-r0"
+            },
+            {
+              "leftId": "l14-capstone-prompt-coach-q4-l1",
+              "rightId": "l14-capstone-prompt-coach-q4-r1"
+            },
+            {
+              "leftId": "l14-capstone-prompt-coach-q4-l2",
+              "rightId": "l14-capstone-prompt-coach-q4-r2"
+            },
+            {
+              "leftId": "l14-capstone-prompt-coach-q4-l3",
+              "rightId": "l14-capstone-prompt-coach-q4-r3"
+            }
+          ]
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q5",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A coach changes one lever at a time when rewriting.",
+          "explanation": "One lever per round keeps the lesson learnable.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q6",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "coach appends the audience and format cure to the original task.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q6-a0",
+              "text": "Explain photosynthesis for Grade 8, 5 bullets"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q6-a1",
+              "text": "prompt for Grade 8, 5 bullets"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q6-a2",
+              "text": "Explain photosynthesis"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q6-a3",
+              "text": "coach for Grade 8"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q6-a0",
+          "code": "def coach(prompt):\n    return prompt + \" for Grade 8, 5 bullets\"\nprint(coach(\"Explain photosynthesis\"))"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q7",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Run the full checklist before sending.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which habit matches the picture?",
+          "explanation": "The compass is the checklist habit: five checks before any send.",
+          "xp": 10,
+          "emoji": "🧭",
+          "caption": "checklist before you send",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q7-a0",
+              "text": "Prompt checklist"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q7-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q7-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q7-a3",
+              "text": "A map app"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q7-a0"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q8",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Run the full checklist before sending.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which is the final step of the coach loop?",
+          "explanation": "Diagnose, rewrite, check: the checklist always comes last.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q8-a0",
+              "text": "Run the five-point checklist"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q8-a1",
+              "text": "Send immediately"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q8-a2",
+              "text": "Delete the draft"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q8-a3",
+              "text": "Start a new chat blindly"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q8-a0"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q9",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose the missing part of a weak prompt.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Coach move or bad habit? Sort them.",
+          "explanation": "Coaches diagnose and make small edits; blind acceptance and restarts waste rounds.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "coach",
+              "label": "Coach move"
+            },
+            {
+              "id": "bad",
+              "label": "Bad habit"
+            }
+          ],
+          "items": [
+            {
+              "id": "l14-capstone-prompt-coach-q9-it0",
+              "text": "Name the missing part",
+              "bucketId": "coach"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q9-it1",
+              "text": "Rewrite one lever at a time",
+              "bucketId": "coach"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q9-it2",
+              "text": "Start a totally new request each time",
+              "bucketId": "bad"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q9-it3",
+              "text": "Accept the first draft blindly",
+              "bucketId": "bad"
+            }
+          ]
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q10",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "The cure is small and targeted: audience plus format, task untouched.",
+          "xp": 10,
+          "code": "def coach(prompt):\n    return prompt + \" for Grade 8, 5 bullets\"\nprint(coach(\"Explain photosynthesis\"))",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {},
+              "explanation": "Line 1 defines coach, a function that rewrites prompts."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "return": "\"Explain photosynthesis for Grade 8, 5 bullets\""
+              },
+              "explanation": "Line 2 appends the cure: audience and format, nothing else changed."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "output": "\"Explain photosynthesis for Grade 8, 5 bullets\""
+              },
+              "explanation": "Line 3 calls coach and prints the rewritten prompt.",
+              "output": "Explain photosynthesis for Grade 8, 5 bullets"
+            }
+          ]
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q11",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the smallest good edit?",
+          "explanation": "The smallest edit fills the missing parts: task, audience, format.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q11-a0",
+              "text": "Add task, audience and format: summarize my flood report in 5 bullets for classmates"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q11-a1",
+              "text": "Delete the prompt and start over"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q11-a2",
+              "text": "Add ten more words of praise"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q11-a0",
+          "scenario": "A friend's prompt just says 'make my report good'. What is the smallest good edit?",
+          "consequences": {
+            "l14-capstone-prompt-coach-q11-a0": "Right - one edit adds the task, the audience and the shape.",
+            "l14-capstone-prompt-coach-q11-a1": "Starting over is not an edit - 'good' still means nothing.",
+            "l14-capstone-prompt-coach-q11-a2": "Praise does not steer the model; missing parts do."
+          }
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q12",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line appends the cure to the prompt?",
+          "explanation": "+= appends the cure while keeping the original task.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l14-capstone-prompt-coach-q12-a0",
+              "text": "prompt == \" for Grade 8, 5 bullets\""
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q12-a1",
+              "text": "\" for Grade 8, 5 bullets\" = prompt"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q12-a2",
+              "text": "prompt(\" for Grade 8, 5 bullets\")"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q12-a3",
+              "text": "prompt += \" for Grade 8, 5 bullets\""
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q12-a3"
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q13",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Diagnose the missing part of a weak prompt.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "How do you coach them?",
+          "explanation": "Junk results usually trace to a two-word prompt: diagnose the vagueness.",
+          "xp": 10,
+          "messages": [
+            {
+              "from": "Classmate",
+              "text": "Best prompt ever: 'do my project'. Why is my result junk?"
+            }
+          ],
+          "options": [
+            {
+              "id": "l14-capstone-prompt-coach-q13-o0",
+              "text": "It's vague - name the project, audience and format"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q13-o1",
+              "text": "AI is broken, try another tool"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q13-o2",
+              "text": "Type it in capitals for better results"
+            }
+          ],
+          "correctAnswerId": "l14-capstone-prompt-coach-q13-o0",
+          "consequences": {
+            "l14-capstone-prompt-coach-q13-o0": "Right - the diagnosis is vagueness: say what, for whom, in what shape.",
+            "l14-capstone-prompt-coach-q13-o1": "The tool is fine; the prompt left every decision open.",
+            "l14-capstone-prompt-coach-q13-o2": "Caps change nothing - specificity does the steering."
+          }
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q14",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Apply the smallest edit that fixes it.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "A coach function: weak prompt in, one-cure stronger prompt out.",
+          "xp": 10,
+          "code": "def coach(prompt):\n    return prompt + \" for Grade 8, 5 bullets\"\nprint(coach(\"Explain photosynthesis\"))",
+          "tokens": [
+            {
+              "text": "def coach(prompt):",
+              "kind": "keyword",
+              "note": "Defines a function named coach that takes the raw prompt."
+            },
+            {
+              "text": "return",
+              "kind": "keyword",
+              "note": "Hands back the rewritten prompt to the caller."
+            },
+            {
+              "text": "prompt + \" for Grade 8, 5 bullets\"",
+              "kind": "value",
+              "note": "The smallest cure: audience and format appended to the task."
+            },
+            {
+              "text": "coach(\"Explain photosynthesis\")",
+              "kind": "function",
+              "note": "Calls the rewrite with the weak prompt as input."
+            }
+          ]
+        },
+        {
+          "id": "l14-capstone-prompt-coach-q15",
+          "courseId": "prompt-engineering",
+          "moduleId": "m4",
+          "lessonId": "l14-capstone-prompt-coach",
+          "topicId": "t-prompting",
+          "learningObjective": "Run the full checklist before sending.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the coach loop in order.",
+          "explanation": "Read, diagnose, fix, check: the full coach loop.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l14-capstone-prompt-coach-q15-s0",
+              "text": "Read the weak answer"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q15-s1",
+              "text": "Name the missing part"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q15-s2",
+              "text": "Apply the smallest edit"
+            },
+            {
+              "id": "l14-capstone-prompt-coach-q15-s3",
+              "text": "Run the checklist"
+            }
+          ],
+          "correctOrder": [
+            "l14-capstone-prompt-coach-q15-s0",
+            "l14-capstone-prompt-coach-q15-s1",
+            "l14-capstone-prompt-coach-q15-s2",
+            "l14-capstone-prompt-coach-q15-s3"
+          ]
+        }
       ]
     }
   ],

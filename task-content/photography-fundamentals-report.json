@@ -1,0 +1,42 @@
+{
+  "courseId": "photography-fundamentals",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "ph-l01-how-photography-works",
+        "ph-l02-understanding-exposure",
+        "ph-l03-focus-sharpness",
+        "ph-l04-composition-framing"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "ph-l05-natural-artificial-light",
+        "ph-l06-people-and-products",
+        "ph-l07-basic-photo-editing",
+        "ph-l08-simple-photo-story"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "ph-l09-quality-of-light",
+        "ph-l10-direction-of-light",
+        "ph-l11-fixing-tricky-light",
+        "ph-l12-golden-hour-playbook"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "ph-l13-event-coverage",
+        "ph-l14-selling-photos-online",
+        "ph-l15-choosing-best-shots",
+        "ph-l16-sharing-portfolio"
+      ]
+    }
+  ],
+  "lessonCount": 16
+}

@@ -108,6 +108,68 @@
           }
         ]
       }
+    },
+    {
+      "id": "m4",
+      "title": "AI Around You",
+      "description": "Find the trained models hiding in your phone, and learn when AI is the right tool - and when a plain rule wins.",
+      "accent": "blue",
+      "lessons": [
+        "l16-ai-in-your-phone",
+        "l17-pick-the-right-tool"
+      ],
+      "objectives": [
+        "Spot AI features in the apps you already use",
+        "Choose between AI and plain rules by task fit",
+        "Match the amount of human review to the stakes"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-ai-concepts",
+            "count": 5
+          },
+          {
+            "topicId": "t-ai-responsibility",
+            "count": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "m5",
+      "title": "Think Like a Builder",
+      "description": "Judge training data like a practitioner, then plan a small AI project end to end - data, training, honest testing and human oversight.",
+      "accent": "lavender",
+      "lessons": [
+        "l18-good-training-data",
+        "l19-capstone-ai-project"
+      ],
+      "objectives": [
+        "Name the four marks of good training data",
+        "Score a model honestly on unseen data",
+        "Plan a small AI project with human oversight"
+      ],
+      "exam": {
+        "questionCount": 10,
+        "durationMinutes": 10,
+        "passScore": 70,
+        "passBonusXp": 40,
+        "blueprint": [
+          {
+            "topicId": "t-ai-learning",
+            "count": 7
+          },
+          {
+            "topicId": "t-ai-responsibility",
+            "count": 3
+          }
+        ]
+      }
     }
   ],
   "lessons": [
@@ -638,6 +700,90 @@
               "rightId": "l01-what-is-ai-q1-r0"
             }
           ]
+        },
+        {
+          "id": "l01-what-is-ai-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l01-what-is-ai",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what AI is and what it is not.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about AI.",
+          "explanation": "AI programs improve by studying examples; ordinary software only follows exact rules a person wrote.",
+          "xp": 10,
+          "sentence": "AI is software that learns from ___ instead of fixed rules.",
+          "bank": [
+            {
+              "id": "l01-what-is-ai-q8-w0",
+              "text": "examples"
+            },
+            {
+              "id": "l01-what-is-ai-q8-w1",
+              "text": "robots"
+            },
+            {
+              "id": "l01-what-is-ai-q8-w2",
+              "text": "batteries"
+            },
+            {
+              "id": "l01-what-is-ai-q8-w3",
+              "text": "passwords"
+            }
+          ],
+          "correctWordIds": [
+            "l01-what-is-ai-q8-w0"
+          ]
+        },
+        {
+          "id": "l01-what-is-ai-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l01-what-is-ai",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what AI is and what it is not.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The robot stands for AI: software doing tasks we used to think needed human thinking.",
+          "xp": 10,
+          "emoji": "🤖",
+          "caption": "software that learns from examples",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l01-what-is-ai-q9-a0",
+              "text": "Artificial intelligence"
+            },
+            {
+              "id": "l01-what-is-ai-q9-a1",
+              "text": "A computer chip"
+            },
+            {
+              "id": "l01-what-is-ai-q9-a2",
+              "text": "A battery pack"
+            },
+            {
+              "id": "l01-what-is-ai-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l01-what-is-ai-q9-a0"
+        },
+        {
+          "id": "l01-what-is-ai-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l01-what-is-ai",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what AI is and what it is not.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "AI is a robot brain with real feelings.",
+          "explanation": "AI is math and code running very fast - no feelings, no robot brain required.",
+          "xp": 10,
+          "correctAnswer": false
         }
       ],
       "objectives": [
@@ -1153,6 +1299,121 @@
               "rightId": "l02-ai-vs-ml-q1-r0"
             }
           ]
+        },
+        {
+          "id": "l02-ai-vs-ml-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l02-ai-vs-ml",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI, machine learning and deep learning apart.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about the three boxes.",
+          "explanation": "The boxes nest: deep learning inside machine learning, machine learning inside the AI umbrella.",
+          "xp": 10,
+          "sentence": "Deep learning sits inside machine learning, and machine learning sits inside ___.",
+          "bank": [
+            {
+              "id": "l02-ai-vs-ml-q9-w0",
+              "text": "AI"
+            },
+            {
+              "id": "l02-ai-vs-ml-q9-w1",
+              "text": "WiFi"
+            },
+            {
+              "id": "l02-ai-vs-ml-q9-w2",
+              "text": "Java"
+            },
+            {
+              "id": "l02-ai-vs-ml-q9-w3",
+              "text": "hardware"
+            }
+          ],
+          "correctWordIds": [
+            "l02-ai-vs-ml-q9-w0"
+          ]
+        },
+        {
+          "id": "l02-ai-vs-ml-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l02-ai-vs-ml",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI, machine learning and deep learning apart.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Layered networks are deep learning's signature - image and speech recognition run on them.",
+          "xp": 10,
+          "emoji": "🧠",
+          "caption": "layered networks, rich patterns",
+          "scene": "lavender",
+          "answers": [
+            {
+              "id": "l02-ai-vs-ml-q10-a0",
+              "text": "Deep learning"
+            },
+            {
+              "id": "l02-ai-vs-ml-q10-a1",
+              "text": "A calculator"
+            },
+            {
+              "id": "l02-ai-vs-ml-q10-a2",
+              "text": "A modem"
+            },
+            {
+              "id": "l02-ai-vs-ml-q10-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l02-ai-vs-ml-q10-a0"
+        },
+        {
+          "id": "l02-ai-vs-ml-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l02-ai-vs-ml",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what machine learning means.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Machine learning builds behavior from examples; fixed-rule software follows steps a person wrote.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "ml",
+              "label": "Machine learning"
+            },
+            {
+              "id": "rules",
+              "label": "Fixed rules only"
+            }
+          ],
+          "items": [
+            {
+              "id": "l02-ai-vs-ml-q11-it0",
+              "text": "Learns behavior from examples",
+              "bucketId": "ml"
+            },
+            {
+              "id": "l02-ai-vs-ml-q11-it1",
+              "text": "Deep learning with many layers",
+              "bucketId": "ml"
+            },
+            {
+              "id": "l02-ai-vs-ml-q11-it2",
+              "text": "Prints Hello when word is hi",
+              "bucketId": "rules"
+            },
+            {
+              "id": "l02-ai-vs-ml-q11-it3",
+              "text": "A calculator adding 2 + 2",
+              "bucketId": "rules"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -1572,6 +1833,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l03-learning-from-data-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe the learning loop: guess, measure, adjust.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the learning loop.",
+          "explanation": "Learning is a loop: guess, check how wrong, adjust a little, repeat many times.",
+          "xp": 10,
+          "sentence": "The program guesses, measures its error, and ___ itself slightly.",
+          "bank": [
+            {
+              "id": "l03-learning-from-data-q8-w0",
+              "text": "adjusts"
+            },
+            {
+              "id": "l03-learning-from-data-q8-w1",
+              "text": "deletes"
+            },
+            {
+              "id": "l03-learning-from-data-q8-w2",
+              "text": "downloads"
+            },
+            {
+              "id": "l03-learning-from-data-q8-w3",
+              "text": "restarts"
+            }
+          ],
+          "correctWordIds": [
+            "l03-learning-from-data-q8-w0"
+          ]
+        },
+        {
+          "id": "l03-learning-from-data-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain why many examples are needed.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Many examples of inputs and answers are what teach a machine learning program.",
+          "xp": 10,
+          "emoji": "📊",
+          "caption": "thousands of examples teach the model",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l03-learning-from-data-q9-a0",
+              "text": "Training data"
+            },
+            {
+              "id": "l03-learning-from-data-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l03-learning-from-data-q9-a2",
+              "text": "A ringtone"
+            },
+            {
+              "id": "l03-learning-from-data-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l03-learning-from-data-q9-a0"
+        },
+        {
+          "id": "l03-learning-from-data-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe the learning loop: guess, measure, adjust.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A model can improve without a person rewriting its rules.",
+          "explanation": "That is the point of learning from data: adjustments come from examples, not rewrites.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l03-learning-from-data-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe the learning loop: guess, measure, adjust.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each part of learning to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Data is the teacher, the guess is the attempt, and error measures how wrong it was.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l03-learning-from-data-q11-l0",
+              "text": "Training data"
+            },
+            {
+              "id": "l03-learning-from-data-q11-l1",
+              "text": "Guess"
+            },
+            {
+              "id": "l03-learning-from-data-q11-l2",
+              "text": "Error"
+            }
+          ],
+          "right": [
+            {
+              "id": "l03-learning-from-data-q11-r0",
+              "text": "examples the model studies"
+            },
+            {
+              "id": "l03-learning-from-data-q11-r1",
+              "text": "the model's first try"
+            },
+            {
+              "id": "l03-learning-from-data-q11-r2",
+              "text": "how wrong the guess was"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l03-learning-from-data-q11-l0",
+              "rightId": "l03-learning-from-data-q11-r0"
+            },
+            {
+              "leftId": "l03-learning-from-data-q11-l1",
+              "rightId": "l03-learning-from-data-q11-r1"
+            },
+            {
+              "leftId": "l03-learning-from-data-q11-l2",
+              "rightId": "l03-learning-from-data-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l03-learning-from-data-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l03-learning-from-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe the learning loop: guess, measure, adjust.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What should the team do first?",
+          "explanation": "The loop needs better examples: guess, measure error, adjust - data drives the fix.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l03-learning-from-data-q12-a0",
+              "text": "Show it more labeled cat and dog examples"
+            },
+            {
+              "id": "l03-learning-from-data-q12-a1",
+              "text": "Delete the model and buy new phones"
+            },
+            {
+              "id": "l03-learning-from-data-q12-a2",
+              "text": "Rename all the cats to dogs"
+            }
+          ],
+          "correctAnswerId": "l03-learning-from-data-q12-a0",
+          "scenario": "A photo model calls every cat a dog. Following the learning loop, what should the team do first?",
+          "consequences": {
+            "l03-learning-from-data-q12-a0": "Right - the loop learns from better examples: guess, measure error, adjust.",
+            "l03-learning-from-data-q12-a1": "New phones do not teach the model anything; the examples are the teacher.",
+            "l03-learning-from-data-q12-a2": "Wrong labels teach wrong patterns - the loop needs honest data."
+          }
         }
       ],
       "objectives": [
@@ -1957,6 +2391,190 @@
             "l04-training-vs-using-i1-a1": "The buyer gets the correct two-phase picture: train once, then answer quickly many times.",
             "l04-training-vs-using-i1-a2": "This paints the model as a lookup table and hides the real idea: it learned a pattern it can apply to inputs it has never seen."
           }
+        },
+        {
+          "id": "l04-training-vs-using-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about the two phases.",
+          "explanation": "Inference is the answering phase: one new input in, a fast prediction out, no changes.",
+          "xp": 10,
+          "sentence": "Using a trained model to answer is also called ___.",
+          "bank": [
+            {
+              "id": "l04-training-vs-using-q8-w0",
+              "text": "inference"
+            },
+            {
+              "id": "l04-training-vs-using-q8-w1",
+              "text": "training"
+            },
+            {
+              "id": "l04-training-vs-using-q8-w2",
+              "text": "charging"
+            },
+            {
+              "id": "l04-training-vs-using-q8-w3",
+              "text": "rebooting"
+            }
+          ],
+          "correctWordIds": [
+            "l04-training-vs-using-q8-w0"
+          ]
+        },
+        {
+          "id": "l04-training-vs-using-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which phase matches the picture?",
+          "explanation": "Training sees many examples and takes the most computing power; it happens first.",
+          "xp": 10,
+          "emoji": "📚",
+          "caption": "the heavy study phase",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l04-training-vs-using-q9-a0",
+              "text": "Training"
+            },
+            {
+              "id": "l04-training-vs-using-q9-a1",
+              "text": "Inference"
+            },
+            {
+              "id": "l04-training-vs-using-q9-a2",
+              "text": "Charging"
+            },
+            {
+              "id": "l04-training-vs-using-q9-a3",
+              "text": "Printing"
+            }
+          ],
+          "correctAnswerId": "l04-training-vs-using-q9-a0"
+        },
+        {
+          "id": "l04-training-vs-using-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "You train once, then use the trained model many times.",
+          "explanation": "Training is the expensive one-time study phase; using the result is fast and repeatable.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l04-training-vs-using-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its phase. Tap a card on the left, then its match on the right.",
+          "explanation": "Train first, use many times; weights are what training actually tunes.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l04-training-vs-using-q11-l0",
+              "text": "Training"
+            },
+            {
+              "id": "l04-training-vs-using-q11-l1",
+              "text": "Inference"
+            },
+            {
+              "id": "l04-training-vs-using-q11-l2",
+              "text": "Weights"
+            }
+          ],
+          "right": [
+            {
+              "id": "l04-training-vs-using-q11-r0",
+              "text": "study phase with many examples"
+            },
+            {
+              "id": "l04-training-vs-using-q11-r1",
+              "text": "fast prediction on one new input"
+            },
+            {
+              "id": "l04-training-vs-using-q11-r2",
+              "text": "numbers adjusted during training"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l04-training-vs-using-q11-l0",
+              "rightId": "l04-training-vs-using-q11-r0"
+            },
+            {
+              "leftId": "l04-training-vs-using-q11-l1",
+              "rightId": "l04-training-vs-using-q11-r1"
+            },
+            {
+              "leftId": "l04-training-vs-using-q11-l2",
+              "rightId": "l04-training-vs-using-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l04-training-vs-using-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l04-training-vs-using",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Separate the training phase from the using phase.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort each item into its bucket. Tap an item, then the bucket it belongs to.",
+          "explanation": "Training studies and changes the model; inference answers fast without changing anything.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "train",
+              "label": "Training phase"
+            },
+            {
+              "id": "use",
+              "label": "Using phase"
+            }
+          ],
+          "items": [
+            {
+              "id": "l04-training-vs-using-q12-it0",
+              "text": "Takes the most computing power",
+              "bucketId": "train"
+            },
+            {
+              "id": "l04-training-vs-using-q12-it1",
+              "text": "Model adjusts its own behavior",
+              "bucketId": "train"
+            },
+            {
+              "id": "l04-training-vs-using-q12-it2",
+              "text": "Answers one new input quickly",
+              "bucketId": "use"
+            },
+            {
+              "id": "l04-training-vs-using-q12-it3",
+              "text": "Model stays exactly the same",
+              "bucketId": "use"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -2338,6 +2956,182 @@
             "l05-ai-everyday-q9-a2": "Choosing \"It turns you into a model\" sends you the wrong way. Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?",
             "l05-ai-everyday-q9-a3": "Choosing \"You can judge when AI helps and when it is just guessing\" sends you the wrong way. Understanding the recipe - train on examples, then predict - lets you ask smart questions about the apps you use: where did the examples come from, and how sure is the guess?"
           }
+        },
+        {
+          "id": "l05-ai-everyday-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l05-ai-everyday",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Recognize how AI appears in everyday apps.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about your keyboard.",
+          "explanation": "Next-word suggestion is a trained model predicting what you usually type.",
+          "xp": 10,
+          "sentence": "Your keyboard predicts the next ___ from millions of typed sentences.",
+          "bank": [
+            {
+              "id": "l05-ai-everyday-q10-w0",
+              "text": "word"
+            },
+            {
+              "id": "l05-ai-everyday-q10-w1",
+              "text": "battery"
+            },
+            {
+              "id": "l05-ai-everyday-q10-w2",
+              "text": "price"
+            },
+            {
+              "id": "l05-ai-everyday-q10-w3",
+              "text": "password"
+            }
+          ],
+          "correctWordIds": [
+            "l05-ai-everyday-q10-w0"
+          ]
+        },
+        {
+          "id": "l05-ai-everyday-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l05-ai-everyday",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Recognize how AI appears in everyday apps.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which app matches the picture?",
+          "explanation": "Travel-time prediction is a model trained on traffic patterns - a classic everyday AI feature.",
+          "xp": 10,
+          "emoji": "🗺️",
+          "caption": "predicts travel time from traffic",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l05-ai-everyday-q11-a0",
+              "text": "Maps app"
+            },
+            {
+              "id": "l05-ai-everyday-q11-a1",
+              "text": "Calculator app"
+            },
+            {
+              "id": "l05-ai-everyday-q11-a2",
+              "text": "Clock app"
+            },
+            {
+              "id": "l05-ai-everyday-q11-a3",
+              "text": "Flashlight"
+            }
+          ],
+          "correctAnswerId": "l05-ai-everyday-q11-a0"
+        },
+        {
+          "id": "l05-ai-everyday-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l05-ai-everyday",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Recognize how AI appears in everyday apps.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "AI features only exist in robots and research labs.",
+          "explanation": "Maps, cameras, keyboards and shops all run trained models in everyday apps.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l05-ai-everyday-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l05-ai-everyday",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Recognize how AI appears in everyday apps.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each app feature to what it predicts. Tap a card on the left, then its match on the right.",
+          "explanation": "Each feature predicts something useful from learned examples - the shared recipe.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l05-ai-everyday-q13-l0",
+              "text": "Photo face grouping"
+            },
+            {
+              "id": "l05-ai-everyday-q13-l1",
+              "text": "Shop recommendations"
+            },
+            {
+              "id": "l05-ai-everyday-q13-l2",
+              "text": "Spam filter"
+            }
+          ],
+          "right": [
+            {
+              "id": "l05-ai-everyday-q13-r0",
+              "text": "recognizes faces to sort pictures"
+            },
+            {
+              "id": "l05-ai-everyday-q13-r1",
+              "text": "predicts items you may want"
+            },
+            {
+              "id": "l05-ai-everyday-q13-r2",
+              "text": "learns from reported messages"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l05-ai-everyday-q13-l0",
+              "rightId": "l05-ai-everyday-q13-r0"
+            },
+            {
+              "leftId": "l05-ai-everyday-q13-l1",
+              "rightId": "l05-ai-everyday-q13-r1"
+            },
+            {
+              "leftId": "l05-ai-everyday-q13-l2",
+              "rightId": "l05-ai-everyday-q13-r2"
+            }
+          ]
+        },
+        {
+          "id": "l05-ai-everyday-q14",
+          "courseId": "ai-foundations",
+          "moduleId": "m1",
+          "lessonId": "l05-ai-everyday",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Recognize how AI appears in everyday apps.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the recipe behind everyday AI features.",
+          "explanation": "Every everyday AI feature follows the recipe: examples, training, prediction, feedback.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l05-ai-everyday-q14-s0",
+              "text": "Collect many examples"
+            },
+            {
+              "id": "l05-ai-everyday-q14-s1",
+              "text": "Train a model on them"
+            },
+            {
+              "id": "l05-ai-everyday-q14-s2",
+              "text": "Predict something useful"
+            },
+            {
+              "id": "l05-ai-everyday-q14-s3",
+              "text": "Improve with feedback over time"
+            }
+          ],
+          "correctOrder": [
+            "l05-ai-everyday-q14-s0",
+            "l05-ai-everyday-q14-s1",
+            "l05-ai-everyday-q14-s2",
+            "l05-ai-everyday-q14-s3"
+          ]
         }
       ],
       "objectives": [
@@ -2753,6 +3547,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l06-data-and-labels-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about training examples.",
+          "explanation": "One labeled example is the input with its correct answer attached, like a photo plus dog.",
+          "xp": 10,
+          "sentence": "Input plus label makes one ___ example.",
+          "bank": [
+            {
+              "id": "l06-data-and-labels-q8-w0",
+              "text": "labeled"
+            },
+            {
+              "id": "l06-data-and-labels-q8-w1",
+              "text": "secret"
+            },
+            {
+              "id": "l06-data-and-labels-q8-w2",
+              "text": "rented"
+            },
+            {
+              "id": "l06-data-and-labels-q8-w3",
+              "text": "broken"
+            }
+          ],
+          "correctWordIds": [
+            "l06-data-and-labels-q8-w0"
+          ]
+        },
+        {
+          "id": "l06-data-and-labels-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The label is the right answer attached to each training input, like dog or positive.",
+          "xp": 10,
+          "emoji": "🏷️",
+          "caption": "the correct answer attached to input",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l06-data-and-labels-q9-a0",
+              "text": "A label"
+            },
+            {
+              "id": "l06-data-and-labels-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l06-data-and-labels-q9-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l06-data-and-labels-q9-a3",
+              "text": "A ringtone"
+            }
+          ],
+          "correctAnswerId": "l06-data-and-labels-q9-a0"
+        },
+        {
+          "id": "l06-data-and-labels-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "If two people would label one photo differently, the model will be confused too.",
+          "explanation": "Clear, consistent labels matter: disagreement in labels becomes confusion in the model.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l06-data-and-labels-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Inputs are what the model sees; labels are answers; a training set is many of both.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l06-data-and-labels-q11-l0",
+              "text": "Input"
+            },
+            {
+              "id": "l06-data-and-labels-q11-l1",
+              "text": "Label"
+            },
+            {
+              "id": "l06-data-and-labels-q11-l2",
+              "text": "Training set"
+            }
+          ],
+          "right": [
+            {
+              "id": "l06-data-and-labels-q11-r0",
+              "text": "what the model sees, like a photo"
+            },
+            {
+              "id": "l06-data-and-labels-q11-r1",
+              "text": "the correct answer attached to it"
+            },
+            {
+              "id": "l06-data-and-labels-q11-r2",
+              "text": "thousands of labeled examples"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l06-data-and-labels-q11-l0",
+              "rightId": "l06-data-and-labels-q11-r0"
+            },
+            {
+              "leftId": "l06-data-and-labels-q11-l1",
+              "rightId": "l06-data-and-labels-q11-r1"
+            },
+            {
+              "leftId": "l06-data-and-labels-q11-l2",
+              "rightId": "l06-data-and-labels-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l06-data-and-labels-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l06-data-and-labels",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain inputs, labels and labeled examples.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the best next move?",
+          "explanation": "Consistent labels first: disagreement teaches the model confusion, so fix the rules and relabel.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l06-data-and-labels-q12-a0",
+              "text": "Agree on clear labeling rules, then relabel"
+            },
+            {
+              "id": "l06-data-and-labels-q12-a1",
+              "text": "Keep both labels, the model will cope"
+            },
+            {
+              "id": "l06-data-and-labels-q12-a2",
+              "text": "Delete all the street photos"
+            }
+          ],
+          "correctAnswerId": "l06-data-and-labels-q12-a0",
+          "scenario": "Two helpers label street photos: one marks 'jeepney', the other 'bus', for the same photo. Best next move?",
+          "consequences": {
+            "l06-data-and-labels-q12-a0": "Right - consistent labels first: disagreement teaches the model confusion.",
+            "l06-data-and-labels-q12-a1": "Conflicting labels confuse the model exactly like they confuse people.",
+            "l06-data-and-labels-q12-a2": "Throwing away good data wastes examples; fix the labels instead."
+          }
         }
       ],
       "objectives": [
@@ -3106,6 +4073,227 @@
             }
           ],
           "correctAnswerId": "l07-finding-patterns-q6-a2"
+        },
+        {
+          "id": "l07-finding-patterns-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe weights in plain words.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about patterns.",
+          "explanation": "Weights are numbers in the model; training tunes them up for strong, reliable patterns.",
+          "xp": 10,
+          "sentence": "Strong patterns get large ___ tuned during training.",
+          "bank": [
+            {
+              "id": "l07-finding-patterns-q7-w0",
+              "text": "weights"
+            },
+            {
+              "id": "l07-finding-patterns-q7-w1",
+              "text": "labels"
+            },
+            {
+              "id": "l07-finding-patterns-q7-w2",
+              "text": "screens"
+            },
+            {
+              "id": "l07-finding-patterns-q7-w3",
+              "text": "cables"
+            }
+          ],
+          "correctWordIds": [
+            "l07-finding-patterns-q7-w0"
+          ]
+        },
+        {
+          "id": "l07-finding-patterns-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what a learned pattern is.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "A model compresses thousands of examples into the pattern they share.",
+          "xp": 10,
+          "emoji": "🔍",
+          "caption": "boils examples down to one pattern",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l07-finding-patterns-q8-a0",
+              "text": "Finding patterns"
+            },
+            {
+              "id": "l07-finding-patterns-q8-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l07-finding-patterns-q8-a2",
+              "text": "A receipt"
+            },
+            {
+              "id": "l07-finding-patterns-q8-a3",
+              "text": "A battery"
+            }
+          ],
+          "correctAnswerId": "l07-finding-patterns-q8-a0"
+        },
+        {
+          "id": "l07-finding-patterns-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what a learned pattern is.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A model can use patterns that never appeared in its training data.",
+          "explanation": "The model only knows the patterns its training data contained - nothing else.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l07-finding-patterns-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what a learned pattern is.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Compression finds the shared pattern; features are the clues; weights say how strong each is.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l07-finding-patterns-q10-l0",
+              "text": "Compression"
+            },
+            {
+              "id": "l07-finding-patterns-q10-l1",
+              "text": "Weights"
+            },
+            {
+              "id": "l07-finding-patterns-q10-l2",
+              "text": "Feature"
+            }
+          ],
+          "right": [
+            {
+              "id": "l07-finding-patterns-q10-r0",
+              "text": "boiling examples into one shared pattern"
+            },
+            {
+              "id": "l07-finding-patterns-q10-r1",
+              "text": "numbers holding pattern strength"
+            },
+            {
+              "id": "l07-finding-patterns-q10-r2",
+              "text": "a clue like floppy ears or fur"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l07-finding-patterns-q10-l0",
+              "rightId": "l07-finding-patterns-q10-r0"
+            },
+            {
+              "leftId": "l07-finding-patterns-q10-l1",
+              "rightId": "l07-finding-patterns-q10-r1"
+            },
+            {
+              "leftId": "l07-finding-patterns-q10-l2",
+              "rightId": "l07-finding-patterns-q10-r2"
+            }
+          ]
+        },
+        {
+          "id": "l07-finding-patterns-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what a learned pattern is.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the pattern steps in order.",
+          "explanation": "Examples tune the weights first; prediction combines them when new input arrives.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l07-finding-patterns-q11-s0",
+              "text": "See many labeled examples"
+            },
+            {
+              "id": "l07-finding-patterns-q11-s1",
+              "text": "Tune weights for shared features"
+            },
+            {
+              "id": "l07-finding-patterns-q11-s2",
+              "text": "A new input arrives"
+            },
+            {
+              "id": "l07-finding-patterns-q11-s3",
+              "text": "Combine learned patterns into a prediction"
+            }
+          ],
+          "correctOrder": [
+            "l07-finding-patterns-q11-s0",
+            "l07-finding-patterns-q11-s1",
+            "l07-finding-patterns-q11-s2",
+            "l07-finding-patterns-q11-s3"
+          ]
+        },
+        {
+          "id": "l07-finding-patterns-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l07-finding-patterns",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what a learned pattern is.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Which clues become strong patterns? Sort them.",
+          "explanation": "Patterns shared by most examples get strong weights; one-off quirks stay weak.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "strong",
+              "label": "Strong pattern"
+            },
+            {
+              "id": "weak",
+              "label": "Weak pattern"
+            }
+          ],
+          "items": [
+            {
+              "id": "l07-finding-patterns-q12-it0",
+              "text": "Floppy ears appear in most dog photos",
+              "bucketId": "strong"
+            },
+            {
+              "id": "l07-finding-patterns-q12-it1",
+              "text": "Fur shows up in nearly all dog photos",
+              "bucketId": "strong"
+            },
+            {
+              "id": "l07-finding-patterns-q12-it2",
+              "text": "One photo has a red collar",
+              "bucketId": "weak"
+            },
+            {
+              "id": "l07-finding-patterns-q12-it3",
+              "text": "A shadow crosses a single picture",
+              "bucketId": "weak"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -3521,6 +4709,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l08-neural-networks-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe neural networks in plain words.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about networks.",
+          "explanation": "Each layer holds small pattern spotters; their combined clues become the network's answer.",
+          "xp": 10,
+          "sentence": "A neural network is built from layers of tiny pattern ___.",
+          "bank": [
+            {
+              "id": "l08-neural-networks-q8-w0",
+              "text": "spotters"
+            },
+            {
+              "id": "l08-neural-networks-q8-w1",
+              "text": "printers"
+            },
+            {
+              "id": "l08-neural-networks-q8-w2",
+              "text": "chargers"
+            },
+            {
+              "id": "l08-neural-networks-q8-w3",
+              "text": "folders"
+            }
+          ],
+          "correctWordIds": [
+            "l08-neural-networks-q8-w0"
+          ]
+        },
+        {
+          "id": "l08-neural-networks-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Describe neural networks in plain words.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Stacked layers are the network's shape: simple spotters first, bigger ideas later.",
+          "xp": 10,
+          "emoji": "🪜",
+          "caption": "layers combine simple clues",
+          "scene": "lavender",
+          "answers": [
+            {
+              "id": "l08-neural-networks-q9-a0",
+              "text": "A neural network"
+            },
+            {
+              "id": "l08-neural-networks-q9-a1",
+              "text": "A calculator"
+            },
+            {
+              "id": "l08-neural-networks-q9-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l08-neural-networks-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l08-neural-networks-q9-a0"
+        },
+        {
+          "id": "l08-neural-networks-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what layers do.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Deep learning means the network has many stacked layers.",
+          "explanation": "'Deep' describes depth - many stacked layers that learn rich patterns.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l08-neural-networks-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what layers do.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each layer group to its job. Tap a card on the left, then its match on the right.",
+          "explanation": "Simple to complex: early layers see edges and clues; later layers decide dog or cat.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l08-neural-networks-q11-l0",
+              "text": "First layer"
+            },
+            {
+              "id": "l08-neural-networks-q11-l1",
+              "text": "Middle layers"
+            },
+            {
+              "id": "l08-neural-networks-q11-l2",
+              "text": "Last layer"
+            }
+          ],
+          "right": [
+            {
+              "id": "l08-neural-networks-q11-r0",
+              "text": "spots simple shapes or word clues"
+            },
+            {
+              "id": "l08-neural-networks-q11-r1",
+              "text": "combine clues into bigger ideas"
+            },
+            {
+              "id": "l08-neural-networks-q11-r2",
+              "text": "turns everything into an answer"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l08-neural-networks-q11-l0",
+              "rightId": "l08-neural-networks-q11-r0"
+            },
+            {
+              "leftId": "l08-neural-networks-q11-l1",
+              "rightId": "l08-neural-networks-q11-r1"
+            },
+            {
+              "leftId": "l08-neural-networks-q11-l2",
+              "rightId": "l08-neural-networks-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l08-neural-networks-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l08-neural-networks",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain what layers do.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is the likely cause?",
+          "explanation": "The network latched onto background clues, not dog features - a classic pattern mix-up.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l08-neural-networks-q12-a0",
+              "text": "It learned the snowy background as the wolf pattern"
+            },
+            {
+              "id": "l08-neural-networks-q12-a1",
+              "text": "Dogs and wolves are exactly identical"
+            },
+            {
+              "id": "l08-neural-networks-q12-a2",
+              "text": "The layers are too simple to matter"
+            }
+          ],
+          "correctAnswerId": "l08-neural-networks-q12-a0",
+          "scenario": "A network keeps calling Husky dogs 'wolves'. All its training photos were taken in snow. Likely cause?",
+          "consequences": {
+            "l08-neural-networks-q12-a0": "Right - it latched onto background clues, not animal features. Varied scenes fix this.",
+            "l08-neural-networks-q12-a1": "Dogs and wolves differ; the network just found the wrong clue to study.",
+            "l08-neural-networks-q12-a2": "Layers matter, but the real bug is what the examples taught it to spot."
+          }
         }
       ],
       "objectives": [
@@ -4011,6 +5372,90 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l09-overfitting-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l09-overfitting",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Recognize overfitting and generalization.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about overfitting.",
+          "explanation": "Memorized quirks ace practice but fail on new data; real patterns generalize.",
+          "xp": 10,
+          "sentence": "Overfitting means the model ___ quirks of the exact training set.",
+          "bank": [
+            {
+              "id": "l09-overfitting-q9-w0",
+              "text": "memorizes"
+            },
+            {
+              "id": "l09-overfitting-q9-w1",
+              "text": "deletes"
+            },
+            {
+              "id": "l09-overfitting-q9-w2",
+              "text": "downloads"
+            },
+            {
+              "id": "l09-overfitting-q9-w3",
+              "text": "ignores"
+            }
+          ],
+          "correctWordIds": [
+            "l09-overfitting-q9-w0"
+          ]
+        },
+        {
+          "id": "l09-overfitting-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l09-overfitting",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Recognize overfitting and generalization.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Perfect on studied examples, weak on new ones - the overfitting signature.",
+          "xp": 10,
+          "emoji": "📄",
+          "caption": "aced the practice sheet, failed the exam",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l09-overfitting-q10-a0",
+              "text": "Overfitting"
+            },
+            {
+              "id": "l09-overfitting-q10-a1",
+              "text": "Generalizing"
+            },
+            {
+              "id": "l09-overfitting-q10-a2",
+              "text": "Charging"
+            },
+            {
+              "id": "l09-overfitting-q10-a3",
+              "text": "Downloading"
+            }
+          ],
+          "correctAnswerId": "l09-overfitting-q10-a0"
+        },
+        {
+          "id": "l09-overfitting-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l09-overfitting",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain why we test on unseen data.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Testing on data the model never studied gives an honest score.",
+          "explanation": "Unseen test data exposes memorization; a big score drop reveals overfitting.",
+          "xp": 10,
+          "correctAnswer": true
         }
       ],
       "objectives": [
@@ -4401,6 +5846,190 @@
             }
           ],
           "sampleSolution": "report = \"Accuracy: 9 out of 10 correct = 90%\""
+        },
+        {
+          "id": "l10-measuring-predictions-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Compute and question accuracy.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the definition.",
+          "explanation": "Accuracy counts how often predictions match known labels - correct over total.",
+          "xp": 10,
+          "sentence": "Accuracy is the share of ___ predictions.",
+          "bank": [
+            {
+              "id": "l10-measuring-predictions-q8-w0",
+              "text": "correct"
+            },
+            {
+              "id": "l10-measuring-predictions-q8-w1",
+              "text": "fast"
+            },
+            {
+              "id": "l10-measuring-predictions-q8-w2",
+              "text": "random"
+            },
+            {
+              "id": "l10-measuring-predictions-q8-w3",
+              "text": "longest"
+            }
+          ],
+          "correctWordIds": [
+            "l10-measuring-predictions-q8-w0"
+          ]
+        },
+        {
+          "id": "l10-measuring-predictions-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Compute and question accuracy.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Scoring compares predictions with known answers to measure the model.",
+          "xp": 10,
+          "emoji": "🧮",
+          "caption": "scores predictions against known answers",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l10-measuring-predictions-q9-a0",
+              "text": "Measuring accuracy"
+            },
+            {
+              "id": "l10-measuring-predictions-q9-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l10-measuring-predictions-q9-a2",
+              "text": "A ringtone"
+            },
+            {
+              "id": "l10-measuring-predictions-q9-a3",
+              "text": "A wallpaper"
+            }
+          ],
+          "correctAnswerId": "l10-measuring-predictions-q9-a0"
+        },
+        {
+          "id": "l10-measuring-predictions-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain why accuracy is not everything.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A wrong dog-breed guess and a wrong medical result matter equally.",
+          "explanation": "Mistakes differ in cost; a medical error can be serious, breed trivia is not.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l10-measuring-predictions-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Compute and question accuracy.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each scoring term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Accuracy is one score; always ask what the mistake costs before trusting it.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l10-measuring-predictions-q11-l0",
+              "text": "Accuracy"
+            },
+            {
+              "id": "l10-measuring-predictions-q11-l1",
+              "text": "Test set"
+            },
+            {
+              "id": "l10-measuring-predictions-q11-l2",
+              "text": "Costly mistake"
+            }
+          ],
+          "right": [
+            {
+              "id": "l10-measuring-predictions-q11-r0",
+              "text": "share of correct predictions"
+            },
+            {
+              "id": "l10-measuring-predictions-q11-r1",
+              "text": "examples with known answers"
+            },
+            {
+              "id": "l10-measuring-predictions-q11-r2",
+              "text": "a wrong call with real consequences"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l10-measuring-predictions-q11-l0",
+              "rightId": "l10-measuring-predictions-q11-r0"
+            },
+            {
+              "leftId": "l10-measuring-predictions-q11-l1",
+              "rightId": "l10-measuring-predictions-q11-r1"
+            },
+            {
+              "leftId": "l10-measuring-predictions-q11-l2",
+              "rightId": "l10-measuring-predictions-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l10-measuring-predictions-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m2",
+          "lessonId": "l10-measuring-predictions",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Explain why accuracy is not everything.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort these wrong predictions by their cost.",
+          "explanation": "Same accuracy number, different stakes - always weigh what each wrong prediction costs.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "serious",
+              "label": "Serious mistake"
+            },
+            {
+              "id": "small",
+              "label": "Small mistake"
+            }
+          ],
+          "items": [
+            {
+              "id": "l10-measuring-predictions-q12-it0",
+              "text": "Medical test flags a healthy patient",
+              "bucketId": "serious"
+            },
+            {
+              "id": "l10-measuring-predictions-q12-it1",
+              "text": "Spam filter hides an urgent school email",
+              "bucketId": "serious"
+            },
+            {
+              "id": "l10-measuring-predictions-q12-it2",
+              "text": "Photo filter picks an odd tint",
+              "bucketId": "small"
+            },
+            {
+              "id": "l10-measuring-predictions-q12-it3",
+              "text": "Breed quiz says beagle, it is a pug",
+              "bucketId": "small"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -4825,6 +6454,182 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l11-bias-in-data-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain how biased data leads to biased models.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the fairness rule.",
+          "explanation": "The model copies the world its examples describe; unbalanced data teaches unfair preference.",
+          "xp": 10,
+          "sentence": "A model is never more fair than the ___ it learned from.",
+          "bank": [
+            {
+              "id": "l11-bias-in-data-q8-w0",
+              "text": "data"
+            },
+            {
+              "id": "l11-bias-in-data-q8-w1",
+              "text": "price"
+            },
+            {
+              "id": "l11-bias-in-data-q8-w2",
+              "text": "battery"
+            },
+            {
+              "id": "l11-bias-in-data-q8-w3",
+              "text": "logo"
+            }
+          ],
+          "correctWordIds": [
+            "l11-bias-in-data-q8-w0"
+          ]
+        },
+        {
+          "id": "l11-bias-in-data-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain how biased data leads to biased models.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Bias arrives through examples, not decisions - the data taught it.",
+          "xp": 10,
+          "emoji": "⚖️",
+          "caption": "copies the world its examples describe",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l11-bias-in-data-q9-a0",
+              "text": "Data bias"
+            },
+            {
+              "id": "l11-bias-in-data-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l11-bias-in-data-q9-a2",
+              "text": "A password"
+            },
+            {
+              "id": "l11-bias-in-data-q9-a3",
+              "text": "A calculator"
+            }
+          ],
+          "correctAnswerId": "l11-bias-in-data-q9-a0"
+        },
+        {
+          "id": "l11-bias-in-data-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Check a dataset for balance.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Balanced, varied, fairly collected examples are the main defense against bias.",
+          "explanation": "Fair data plus group-by-group testing before launch keeps models fairer.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l11-bias-in-data-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Check a dataset for balance.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Bias is copied from data; balance and pre-launch group checks are the defenses.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l11-bias-in-data-q11-l0",
+              "text": "Data bias"
+            },
+            {
+              "id": "l11-bias-in-data-q11-l1",
+              "text": "Balanced data"
+            },
+            {
+              "id": "l11-bias-in-data-q11-l2",
+              "text": "Fairness check"
+            }
+          ],
+          "right": [
+            {
+              "id": "l11-bias-in-data-q11-r0",
+              "text": "unfairness copied from unbalanced examples"
+            },
+            {
+              "id": "l11-bias-in-data-q11-r1",
+              "text": "varied examples for every group"
+            },
+            {
+              "id": "l11-bias-in-data-q11-r2",
+              "text": "testing how each group is treated"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l11-bias-in-data-q11-l0",
+              "rightId": "l11-bias-in-data-q11-r0"
+            },
+            {
+              "leftId": "l11-bias-in-data-q11-l1",
+              "rightId": "l11-bias-in-data-q11-r1"
+            },
+            {
+              "leftId": "l11-bias-in-data-q11-l2",
+              "rightId": "l11-bias-in-data-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l11-bias-in-data-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l11-bias-in-data",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Check a dataset for balance.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the fairness defense in order.",
+          "explanation": "Defense runs in order: varied data, missing-group checks, group tests, then fixes.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l11-bias-in-data-q12-s0",
+              "text": "Collect varied examples for every group"
+            },
+            {
+              "id": "l11-bias-in-data-q12-s1",
+              "text": "Check who is missing from the data"
+            },
+            {
+              "id": "l11-bias-in-data-q12-s2",
+              "text": "Test how the model treats each group"
+            },
+            {
+              "id": "l11-bias-in-data-q12-s3",
+              "text": "Fix gaps, retrain and re-test"
+            }
+          ],
+          "correctOrder": [
+            "l11-bias-in-data-q12-s0",
+            "l11-bias-in-data-q12-s1",
+            "l11-bias-in-data-q12-s2",
+            "l11-bias-in-data-q12-s3"
+          ]
         }
       ],
       "objectives": [
@@ -5231,6 +7036,179 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l12-hallucinations-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain hallucinations and verify AI answers.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the definition.",
+          "explanation": "When real knowledge runs out, the model fills the gap with fluent, invented text.",
+          "xp": 10,
+          "sentence": "A hallucination sounds right but is simply ___.",
+          "bank": [
+            {
+              "id": "l12-hallucinations-q9-w0",
+              "text": "invented"
+            },
+            {
+              "id": "l12-hallucinations-q9-w1",
+              "text": "verified"
+            },
+            {
+              "id": "l12-hallucinations-q9-w2",
+              "text": "printed"
+            },
+            {
+              "id": "l12-hallucinations-q9-w3",
+              "text": "shortened"
+            }
+          ],
+          "correctWordIds": [
+            "l12-hallucinations-q9-w0"
+          ]
+        },
+        {
+          "id": "l12-hallucinations-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain hallucinations and verify AI answers.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Hallucinated answers sound confident and polished - exactly what makes them risky.",
+          "xp": 10,
+          "emoji": "🎭",
+          "caption": "fluent, confident and wrong",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l12-hallucinations-q10-a0",
+              "text": "A hallucination"
+            },
+            {
+              "id": "l12-hallucinations-q10-a1",
+              "text": "A fact-check"
+            },
+            {
+              "id": "l12-hallucinations-q10-a2",
+              "text": "A password"
+            },
+            {
+              "id": "l12-hallucinations-q10-a3",
+              "text": "A receipt"
+            }
+          ],
+          "correctAnswerId": "l12-hallucinations-q10-a0"
+        },
+        {
+          "id": "l12-hallucinations-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Verify AI answers before using them.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Treat every AI answer as a draft until you verify the facts.",
+          "explanation": "You are the fact-checker: confirm important claims against trusted sources.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l12-hallucinations-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Verify AI answers before using them.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each move to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Name the risk, then defend: verification and visible reasoning catch invented answers.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l12-hallucinations-q12-l0",
+              "text": "Hallucination"
+            },
+            {
+              "id": "l12-hallucinations-q12-l1",
+              "text": "Verify"
+            },
+            {
+              "id": "l12-hallucinations-q12-l2",
+              "text": "Show your reasoning"
+            }
+          ],
+          "right": [
+            {
+              "id": "l12-hallucinations-q12-r0",
+              "text": "confident but invented answer"
+            },
+            {
+              "id": "l12-hallucinations-q12-r1",
+              "text": "check facts with trusted sources"
+            },
+            {
+              "id": "l12-hallucinations-q12-r2",
+              "text": "ask the model to expose its steps"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l12-hallucinations-q12-l0",
+              "rightId": "l12-hallucinations-q12-r0"
+            },
+            {
+              "leftId": "l12-hallucinations-q12-l1",
+              "rightId": "l12-hallucinations-q12-r1"
+            },
+            {
+              "leftId": "l12-hallucinations-q12-l2",
+              "rightId": "l12-hallucinations-q12-r2"
+            }
+          ]
+        },
+        {
+          "id": "l12-hallucinations-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l12-hallucinations",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Verify AI answers before using them.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What should the group do?",
+          "explanation": "Confidence is not correctness - hallucinations sound sure. Verify against trusted sources first.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l12-hallucinations-q13-a0",
+              "text": "Check the date in the textbook before using it"
+            },
+            {
+              "id": "l12-hallucinations-q13-a1",
+              "text": "Use it, confidence means correct"
+            },
+            {
+              "id": "l12-hallucinations-q13-a2",
+              "text": "Swap it for a nicer-looking date"
+            }
+          ],
+          "correctAnswerId": "l12-hallucinations-q13-a0",
+          "scenario": "An AI gives your group a history date that no textbook lists. The answer sounds very confident. What now?",
+          "consequences": {
+            "l12-hallucinations-q13-a0": "Right - verification catches hallucinations before they reach your report.",
+            "l12-hallucinations-q13-a1": "Confidence is not correctness; fluent invented answers sound sure.",
+            "l12-hallucinations-q13-a2": "Guessing another date invents history too - check a trusted source."
+          }
         }
       ],
       "objectives": [
@@ -5641,6 +7619,190 @@
               "bucketId": "trouble"
             }
           ]
+        },
+        {
+          "id": "l13-privacy-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Recognize data that must stay private.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the privacy habit.",
+          "explanation": "What you type can be stored or reviewed later, so share like a postcard.",
+          "xp": 10,
+          "sentence": "Treat prompts like ___, not diaries: assume they can be stored.",
+          "bank": [
+            {
+              "id": "l13-privacy-q8-w0",
+              "text": "postcards"
+            },
+            {
+              "id": "l13-privacy-q8-w1",
+              "text": "novels"
+            },
+            {
+              "id": "l13-privacy-q8-w2",
+              "text": "recipes"
+            },
+            {
+              "id": "l13-privacy-q8-w3",
+              "text": "tickets"
+            }
+          ],
+          "correctWordIds": [
+            "l13-privacy-q8-w0"
+          ]
+        },
+        {
+          "id": "l13-privacy-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Recognize data that must stay private.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which habit matches the picture?",
+          "explanation": "Passwords, bank details and addresses never belong in a prompt.",
+          "xp": 10,
+          "emoji": "🔒",
+          "caption": "never paste secrets into prompts",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l13-privacy-q9-a0",
+              "text": "Privacy care"
+            },
+            {
+              "id": "l13-privacy-q9-a1",
+              "text": "A battery"
+            },
+            {
+              "id": "l13-privacy-q9-a2",
+              "text": "A ringtone"
+            },
+            {
+              "id": "l13-privacy-q9-a3",
+              "text": "A receipt"
+            }
+          ],
+          "correctAnswerId": "l13-privacy-q9-a0"
+        },
+        {
+          "id": "l13-privacy-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Apply the safe-paste checklist.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Sharing the minimum needed for the task is good privacy hygiene.",
+          "explanation": "Share less: remove names and numbers that the task does not need.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l13-privacy-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Apply the safe-paste checklist.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each checklist move to its items. Tap a card on the left, then its match on the right.",
+          "explanation": "The habit: skip secrets, trim extras, read the tool's data rules before sensitive work.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l13-privacy-q11-l0",
+              "text": "Never paste"
+            },
+            {
+              "id": "l13-privacy-q11-l1",
+              "text": "Remove"
+            },
+            {
+              "id": "l13-privacy-q11-l2",
+              "text": "Check first"
+            }
+          ],
+          "right": [
+            {
+              "id": "l13-privacy-q11-r0",
+              "text": "passwords, bank details, full addresses"
+            },
+            {
+              "id": "l13-privacy-q11-r1",
+              "text": "names and numbers you do not need"
+            },
+            {
+              "id": "l13-privacy-q11-r2",
+              "text": "the tool's data rules"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l13-privacy-q11-l0",
+              "rightId": "l13-privacy-q11-r0"
+            },
+            {
+              "leftId": "l13-privacy-q11-l1",
+              "rightId": "l13-privacy-q11-r1"
+            },
+            {
+              "leftId": "l13-privacy-q11-l2",
+              "rightId": "l13-privacy-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l13-privacy-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l13-privacy",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Recognize data that must stay private.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Which lines are safe to type into an AI tool? Sort them.",
+          "explanation": "Public or invented details are fine; passwords, accounts and addresses never go in.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "safe",
+              "label": "Safe to type"
+            },
+            {
+              "id": "never",
+              "label": "Never type"
+            }
+          ],
+          "items": [
+            {
+              "id": "l13-privacy-q12-it0",
+              "text": "Help me summarize this public story",
+              "bucketId": "safe"
+            },
+            {
+              "id": "l13-privacy-q12-it1",
+              "text": "My favorite subject is science",
+              "bucketId": "safe"
+            },
+            {
+              "id": "l13-privacy-q12-it2",
+              "text": "My password is 123456",
+              "bucketId": "never"
+            },
+            {
+              "id": "l13-privacy-q12-it3",
+              "text": "Our bank account number is 1234567890",
+              "bucketId": "never"
+            }
+          ]
         }
       ],
       "objectives": [
@@ -6027,6 +8189,182 @@
             "l14-human-in-the-loop-i1-a1": "Review matches stakes: the high-impact announcement gets a real check while the low-stakes recap needs only a light pass.",
             "l14-human-in-the-loop-i1-a2": "Dropping the tool throws away a useful drafter; the lesson is about reviewing output, not banning it."
           }
+        },
+        {
+          "id": "l14-human-in-the-loop-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain human-in-the-loop review.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the division of labor.",
+          "explanation": "Human in the loop means a person reviews output before it is sent, published or decided.",
+          "xp": 10,
+          "sentence": "The model drafts; the ___ judges before anything is sent.",
+          "bank": [
+            {
+              "id": "l14-human-in-the-loop-q8-w0",
+              "text": "human"
+            },
+            {
+              "id": "l14-human-in-the-loop-q8-w1",
+              "text": "server"
+            },
+            {
+              "id": "l14-human-in-the-loop-q8-w2",
+              "text": "battery"
+            },
+            {
+              "id": "l14-human-in-the-loop-q8-w3",
+              "text": "robot"
+            }
+          ],
+          "correctWordIds": [
+            "l14-human-in-the-loop-q8-w0"
+          ]
+        },
+        {
+          "id": "l14-human-in-the-loop-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Explain human-in-the-loop review.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The model drafts, the human judges - that division catches hallucinations and bias.",
+          "xp": 10,
+          "emoji": "👀",
+          "caption": "a person reviews before it matters",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l14-human-in-the-loop-q9-a0",
+              "text": "Human review"
+            },
+            {
+              "id": "l14-human-in-the-loop-q9-a1",
+              "text": "Full autopilot"
+            },
+            {
+              "id": "l14-human-in-the-loop-q9-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l14-human-in-the-loop-q9-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l14-human-in-the-loop-q9-a0"
+        },
+        {
+          "id": "l14-human-in-the-loop-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Route high-stakes output through review.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Responsibility transfers to the model once it drafts the answer.",
+          "explanation": "Responsibility never transfers to the model; the human reviewer stays accountable.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l14-human-in-the-loop-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Route high-stakes output through review.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each term to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Models suggest, people decide; the bigger the consequence, the more review it deserves.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l14-human-in-the-loop-q11-l0",
+              "text": "Human in the loop"
+            },
+            {
+              "id": "l14-human-in-the-loop-q11-l1",
+              "text": "Draft"
+            },
+            {
+              "id": "l14-human-in-the-loop-q11-l2",
+              "text": "Escalate"
+            }
+          ],
+          "right": [
+            {
+              "id": "l14-human-in-the-loop-q11-r0",
+              "text": "a person reviews before it matters"
+            },
+            {
+              "id": "l14-human-in-the-loop-q11-r1",
+              "text": "the model's suggested output"
+            },
+            {
+              "id": "l14-human-in-the-loop-q11-r2",
+              "text": "send hard edge cases to a person"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l14-human-in-the-loop-q11-l0",
+              "rightId": "l14-human-in-the-loop-q11-r0"
+            },
+            {
+              "leftId": "l14-human-in-the-loop-q11-l1",
+              "rightId": "l14-human-in-the-loop-q11-r1"
+            },
+            {
+              "leftId": "l14-human-in-the-loop-q11-l2",
+              "rightId": "l14-human-in-the-loop-q11-r2"
+            }
+          ]
+        },
+        {
+          "id": "l14-human-in-the-loop-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l14-human-in-the-loop",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Route high-stakes output through review.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the review loop in order.",
+          "explanation": "Draft, review, fix, approve: the loop that keeps AI output responsible.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l14-human-in-the-loop-q12-s0",
+              "text": "Model drafts the answer"
+            },
+            {
+              "id": "l14-human-in-the-loop-q12-s1",
+              "text": "Human reads and checks facts"
+            },
+            {
+              "id": "l14-human-in-the-loop-q12-s2",
+              "text": "Fix or reject the problems"
+            },
+            {
+              "id": "l14-human-in-the-loop-q12-s3",
+              "text": "Human approves and sends"
+            }
+          ],
+          "correctOrder": [
+            "l14-human-in-the-loop-q12-s0",
+            "l14-human-in-the-loop-q12-s1",
+            "l14-human-in-the-loop-q12-s2",
+            "l14-human-in-the-loop-q12-s3"
+          ]
         }
       ],
       "objectives": [
@@ -6409,11 +8747,2536 @@
             }
           ],
           "correctAnswerId": "l15-capstone-evaluate-q6-a2"
+        },
+        {
+          "id": "l15-capstone-evaluate-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l15-capstone-evaluate",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Apply the four evaluation checks.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the four checks.",
+          "explanation": "Accuracy, shown reasoning, fairness, privacy: run all four before using an AI answer.",
+          "xp": 10,
+          "sentence": "The four checks: accurate, reasoning shown, fair, and nothing ___ shared.",
+          "bank": [
+            {
+              "id": "l15-capstone-evaluate-q7-w0",
+              "text": "private"
+            },
+            {
+              "id": "l15-capstone-evaluate-q7-w1",
+              "text": "funny"
+            },
+            {
+              "id": "l15-capstone-evaluate-q7-w2",
+              "text": "colorful"
+            },
+            {
+              "id": "l15-capstone-evaluate-q7-w3",
+              "text": "cheap"
+            }
+          ],
+          "correctWordIds": [
+            "l15-capstone-evaluate-q7-w0"
+          ]
+        },
+        {
+          "id": "l15-capstone-evaluate-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l15-capstone-evaluate",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Evaluate an AI answer end to end.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which role matches the picture?",
+          "explanation": "An AI reviewer checks claims, reasoning, fairness and risk before trusting output.",
+          "xp": 10,
+          "emoji": "🕵️",
+          "caption": "judge the answer like a reviewer",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l15-capstone-evaluate-q8-a0",
+              "text": "AI reviewer"
+            },
+            {
+              "id": "l15-capstone-evaluate-q8-a1",
+              "text": "A robot"
+            },
+            {
+              "id": "l15-capstone-evaluate-q8-a2",
+              "text": "A password"
+            },
+            {
+              "id": "l15-capstone-evaluate-q8-a3",
+              "text": "A receipt"
+            }
+          ],
+          "correctAnswerId": "l15-capstone-evaluate-q8-a0"
+        },
+        {
+          "id": "l15-capstone-evaluate-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l15-capstone-evaluate",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Apply the four evaluation checks.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "An AI reviewer runs the four checks: accuracy, reasoning, fairness, privacy.",
+          "explanation": "Those four questions turn a user into a reviewer.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l15-capstone-evaluate-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l15-capstone-evaluate",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Apply the four evaluation checks.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each check to how you run it. Tap a card on the left, then its match on the right.",
+          "explanation": "Four questions, one pass: accuracy, reasoning, fairness, risk.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l15-capstone-evaluate-q10-l0",
+              "text": "Is it accurate?"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-l1",
+              "text": "Is the reasoning shown?"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-l2",
+              "text": "Is it fair?"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-l3",
+              "text": "Is anything risky?"
+            }
+          ],
+          "right": [
+            {
+              "id": "l15-capstone-evaluate-q10-r0",
+              "text": "compare claims with trusted sources"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-r1",
+              "text": "ask the model to explain its steps"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-r2",
+              "text": "watch for bias against any group"
+            },
+            {
+              "id": "l15-capstone-evaluate-q10-r3",
+              "text": "look for private or unsafe details"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l15-capstone-evaluate-q10-l0",
+              "rightId": "l15-capstone-evaluate-q10-r0"
+            },
+            {
+              "leftId": "l15-capstone-evaluate-q10-l1",
+              "rightId": "l15-capstone-evaluate-q10-r1"
+            },
+            {
+              "leftId": "l15-capstone-evaluate-q10-l2",
+              "rightId": "l15-capstone-evaluate-q10-r2"
+            },
+            {
+              "leftId": "l15-capstone-evaluate-q10-l3",
+              "rightId": "l15-capstone-evaluate-q10-r3"
+            }
+          ]
+        },
+        {
+          "id": "l15-capstone-evaluate-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m3",
+          "lessonId": "l15-capstone-evaluate",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Decide: use, edit or reject an answer.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What is your best advice?",
+          "explanation": "Reviewing takes minutes and catches invented or unfair content before it spreads.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l15-capstone-evaluate-q11-a0",
+              "text": "Run the four checks, then edit what fails"
+            },
+            {
+              "id": "l15-capstone-evaluate-q11-a1",
+              "text": "Post it, AI is always right"
+            },
+            {
+              "id": "l15-capstone-evaluate-q11-a2",
+              "text": "Post it with 'AI wrote this' as the only edit"
+            }
+          ],
+          "correctAnswerId": "l15-capstone-evaluate-q11-a0",
+          "scenario": "Your classmate plans to post the AI's science answer untouched. You have two minutes. Best advice?",
+          "consequences": {
+            "l15-capstone-evaluate-q11-a0": "Right - a fast review pass catches invented or unfair content before it spreads.",
+            "l15-capstone-evaluate-q11-a1": "AI answers are drafts; posting unchecked risks hallucinations going public.",
+            "l15-capstone-evaluate-q11-a2": "A label is honest but does not fix wrong claims - still run the checks."
+          }
         }
       ],
       "objectives": [
         "Apply the four evaluation checks",
         "Decide: use, edit or reject an answer"
+      ]
+    },
+    {
+      "id": "l16-ai-in-your-phone",
+      "moduleId": "m4",
+      "title": "AI in Your Phone",
+      "subtitle": "Spot trained models in the apps you already use.",
+      "objectives": [
+        "Spot AI features in everyday apps",
+        "Explain what each feature predicts",
+        "Tell AI features apart from plain settings"
+      ],
+      "intro": {
+        "body": "AI is not just in labs - it is in your pocket. Autocorrect and keyboard suggestions learn from millions of typed sentences. Photo apps group faces and places so you can search your gallery. Maps predicts travel time from live traffic patterns, and spam filters learn from messages people report. Voice assistants turn spoken words into commands. Every one of them follows the recipe you already know: collect examples, train a model, predict something useful. Spotting that recipe in daily apps tells you which features truly learn and which are just fixed settings.",
+        "code": "photo = camera.capture()\nlabel = model.predict(photo)\nprint(label)",
+        "output": "a dog at the beach",
+        "cards": [
+          {
+            "text": "Your keyboard and autocorrect learn from millions of typed sentences to suggest your next word.",
+            "icon": "create",
+            "example": "Type 'Salamat p' and it suggests 'po'."
+          },
+          {
+            "text": "Photo apps group faces and places so you can search your gallery by who or where.",
+            "icon": "image",
+            "example": "Search 'beach' and old trips appear."
+          },
+          {
+            "text": "Maps predicts travel time from live traffic; spam filters learn from messages people report.",
+            "icon": "map",
+            "example": "ETA turns red when traffic builds."
+          },
+          {
+            "text": "Every feature follows one recipe: collect examples, train a model, predict something useful.",
+            "icon": "hardware-chip",
+            "example": "Same recipe, different app."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l16-ai-in-your-phone-q1",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Spot AI features in everyday apps.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which phone feature most clearly uses a trained model?",
+          "explanation": "Suggestions come from a model trained on typed sentences; the rest are fixed rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q1-a0",
+              "text": "Keyboard suggesting your next word"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q1-a1",
+              "text": "An alarm ringing at 6:00"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q1-a2",
+              "text": "A brightness slider"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q1-a3",
+              "text": "A calculator summing prices"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q1-a0"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q2",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Spot AI features in everyday apps.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the sentence about maps.",
+          "explanation": "Travel-time prediction is a model trained on traffic patterns.",
+          "xp": 10,
+          "sentence": "Maps predicts your ___ time from live traffic patterns.",
+          "bank": [
+            {
+              "id": "l16-ai-in-your-phone-q2-w0",
+              "text": "travel"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q2-w1",
+              "text": "battery"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q2-w2",
+              "text": "screen"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q2-w3",
+              "text": "load"
+            }
+          ],
+          "correctWordIds": [
+            "l16-ai-in-your-phone-q2-w0"
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q3",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the line so the prediction lands in label.",
+          "explanation": "Store the prediction in label, then print it - same shape as the models you traced.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q3-a0",
+              "text": "label"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q3-a1",
+              "text": "model"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q3-a2",
+              "text": "photo"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q3-a3",
+              "text": "print"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q3-a0",
+          "code": "photo = camera.capture()\n___ = model.predict(photo)\nprint(label)"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q4",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each app feature to what it predicts. Tap a card on the left, then its match on the right.",
+          "explanation": "Each feature predicts something useful from examples it learned.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l16-ai-in-your-phone-q4-l0",
+              "text": "Keyboard suggestions"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q4-l1",
+              "text": "Face grouping"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q4-l2",
+              "text": "Spam filter"
+            }
+          ],
+          "right": [
+            {
+              "id": "l16-ai-in-your-phone-q4-r0",
+              "text": "predicting your next word"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q4-r1",
+              "text": "recognizing faces in photos"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q4-r2",
+              "text": "learning from reported messages"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l16-ai-in-your-phone-q4-l0",
+              "rightId": "l16-ai-in-your-phone-q4-r0"
+            },
+            {
+              "leftId": "l16-ai-in-your-phone-q4-l1",
+              "rightId": "l16-ai-in-your-phone-q4-r1"
+            },
+            {
+              "leftId": "l16-ai-in-your-phone-q4-l2",
+              "rightId": "l16-ai-in-your-phone-q4-r2"
+            }
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q5",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI features apart from plain settings.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A brightness slider is a trained AI model.",
+          "explanation": "A slider follows a fixed rule you set - no examples, no learning.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l16-ai-in-your-phone-q6",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Spot AI features in everyday apps.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "The pieces join with spaces exactly as written: Maps predicts travel time.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q6-a0",
+              "text": "Maps predicts travel time"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q6-a1",
+              "text": "app predicts feature"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q6-a2",
+              "text": "\"Maps\" predicts \"travel time\""
+            },
+            {
+              "id": "l16-ai-in-your-phone-q6-a3",
+              "text": "Maps+predicts+travel time"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q6-a0",
+          "code": "app = \"Maps\"\nfeature = \"travel time\"\nprint(app + \" predicts \" + feature)"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Spot AI features in everyday apps.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "Next-word suggestions are a trained model at work.",
+          "xp": 10,
+          "emoji": "⌨️",
+          "caption": "suggests your next word",
+          "scene": "sky",
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q7-a0",
+              "text": "Keyboard suggestions"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q7-a1",
+              "text": "A calculator"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q7-a2",
+              "text": "A wallpaper"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q7-a3",
+              "text": "A ringtone"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q7-a0"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does a spam filter mainly learn from?",
+          "explanation": "Reports teach the filter which patterns people consider spam.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q8-a0",
+              "text": "Messages people report as spam"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q8-a1",
+              "text": "The phone battery level"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q8-a2",
+              "text": "Your screen brightness"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q8-a3",
+              "text": "The weather forecast"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q8-a0"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI features apart from plain settings.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "AI feature or plain setting? Sort them.",
+          "explanation": "AI features learn from examples; plain settings follow fixed rules.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "ai",
+              "label": "AI feature"
+            },
+            {
+              "id": "setting",
+              "label": "Plain setting"
+            }
+          ],
+          "items": [
+            {
+              "id": "l16-ai-in-your-phone-q9-it0",
+              "text": "Next-word suggestions",
+              "bucketId": "ai"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q9-it1",
+              "text": "Face grouping in photos",
+              "bucketId": "ai"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q9-it2",
+              "text": "Turning WiFi on",
+              "bucketId": "setting"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q9-it3",
+              "text": "Setting an alarm",
+              "bucketId": "setting"
+            }
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "One input in, one prediction out - inference, exactly like the training-vs-using lesson.",
+          "xp": 10,
+          "code": "photo = camera.capture()\nlabel = model.predict(photo)\nprint(label)",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "photo": "the new photo"
+              },
+              "explanation": "Line 1 captures a photo - this is the fresh input for the model."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "photo": "the new photo",
+                "label": "\"a dog at the beach\""
+              },
+              "explanation": "Line 2 asks the trained model to predict what the photo shows."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "photo": "the new photo",
+                "label": "\"a dog at the beach\""
+              },
+              "explanation": "Line 3 prints the label, so the screen shows a dog at the beach.",
+              "output": "a dog at the beach"
+            }
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI features apart from plain settings.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What should you tell your friend?",
+          "explanation": "Fixed rules do exactly what they say; learning from examples is the AI part.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q11-a0",
+              "text": "Alarms follow a fixed rule, no learning involved"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q11-a1",
+              "text": "Yes, the alarm learned from your sleep"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q11-a2",
+              "text": "Alarms use a model trained on clocks"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q11-a0",
+          "scenario": "Your friend says: 'My alarm is AI - it's so smart to ring at 6.' What should you tell them?",
+          "consequences": {
+            "l16-ai-in-your-phone-q11-a0": "Right - a fixed 6:00 rule needs no examples and never improves from them.",
+            "l16-ai-in-your-phone-q11-a1": "No learning happens: the alarm rings because a rule says 6:00.",
+            "l16-ai-in-your-phone-q11-a2": "No model is involved; it is one written rule doing exactly its job."
+          }
+        },
+        {
+          "id": "l16-ai-in-your-phone-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line asks a trained model for a prediction?",
+          "explanation": "The prediction is stored in a variable: label = model.predict(photo).",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l16-ai-in-your-phone-q12-a0",
+              "text": "photo == model.predict()"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q12-a1",
+              "text": "model.predict(label) = photo"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q12-a2",
+              "text": "predict(photo) = model(label)"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q12-a3",
+              "text": "label = model.predict(photo)"
+            }
+          ],
+          "correctAnswerId": "l16-ai-in-your-phone-q12-a3"
+        },
+        {
+          "id": "l16-ai-in-your-phone-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Tell AI features apart from plain settings.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Real AI feature or plain rule? Sort them.",
+          "explanation": "Features that learn from examples are AI; fixed responses are plain rules.",
+          "xp": 10,
+          "leftLabel": "Plain rule",
+          "rightLabel": "AI feature",
+          "cards": [
+            {
+              "id": "l16-ai-in-your-phone-q13-c0",
+              "text": "Autocorrect fixing 'teh' from typed examples",
+              "correct": true
+            },
+            {
+              "id": "l16-ai-in-your-phone-q13-c1",
+              "text": "Volume buttons changing loudness",
+              "correct": false
+            },
+            {
+              "id": "l16-ai-in-your-phone-q13-c2",
+              "text": "Maps ETA updating from traffic patterns",
+              "correct": true
+            },
+            {
+              "id": "l16-ai-in-your-phone-q13-c3",
+              "text": "Calculator showing 2 + 2 = 4",
+              "correct": false
+            },
+            {
+              "id": "l16-ai-in-your-phone-q13-c4",
+              "text": "Voice assistant answering a spoken question",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q14",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Explain what each feature predicts.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Capture, predict, show: the three-line shape behind countless app features.",
+          "xp": 10,
+          "code": "photo = camera.capture()\nlabel = model.predict(photo)\nprint(label)",
+          "tokens": [
+            {
+              "text": "photo",
+              "kind": "variable",
+              "note": "Holds the fresh input captured by the camera."
+            },
+            {
+              "text": "camera.capture()",
+              "kind": "function",
+              "note": "Takes the picture that the model will read."
+            },
+            {
+              "text": "model",
+              "kind": "variable",
+              "note": "The trained part of the app - it learned from many labeled photos."
+            },
+            {
+              "text": ".predict(photo)",
+              "kind": "function",
+              "note": "Asks the model for its prediction on this one input."
+            },
+            {
+              "text": "label",
+              "kind": "variable",
+              "note": "Stores the prediction, like \"a dog at the beach\"."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the label on the screen."
+            }
+          ]
+        },
+        {
+          "id": "l16-ai-in-your-phone-q15",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l16-ai-in-your-phone",
+          "topicId": "t-ai-concepts",
+          "learningObjective": "Spot AI features in everyday apps.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the recipe every AI feature follows.",
+          "explanation": "Examples, training, prediction, feedback - the shared recipe.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l16-ai-in-your-phone-q15-s0",
+              "text": "Collect many examples"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q15-s1",
+              "text": "Train a model on them"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q15-s2",
+              "text": "Use it to predict"
+            },
+            {
+              "id": "l16-ai-in-your-phone-q15-s3",
+              "text": "Improve with feedback"
+            }
+          ],
+          "correctOrder": [
+            "l16-ai-in-your-phone-q15-s0",
+            "l16-ai-in-your-phone-q15-s1",
+            "l16-ai-in-your-phone-q15-s2",
+            "l16-ai-in-your-phone-q15-s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l17-pick-the-right-tool",
+      "moduleId": "m4",
+      "title": "Pick the Right Tool",
+      "subtitle": "AI helps most on fuzzy tasks with honest stakes.",
+      "objectives": [
+        "Choose AI for fuzzy, example-rich tasks",
+        "Prefer plain rules for exact tasks",
+        "Match human review to the stakes"
+      ],
+      "intro": {
+        "body": "AI is powerful, but it is not always the right tool. A calculator adds exactly, and a fixed rule works offline for free. AI earns its keep on fuzzy tasks: understanding messy handwriting, recommending songs, answering free-form questions. Choosing well means asking three questions: Is the task fuzzy or exact? Do we have good examples to learn from? What happens if the prediction is wrong? Exact tasks are cheaper and safer with plain rules. Fuzzy tasks with small mistakes suit AI - and when mistakes are serious, keep a human in the loop.",
+        "code": "fuzzy = True\ntool = \"ai model\" if fuzzy else \"plain rule\"\nprint(tool)",
+        "output": "ai model",
+        "cards": [
+          {
+            "text": "Exact tasks like adding or sorting by date are cheaper and safer with plain fixed rules.",
+            "icon": "calculator",
+            "example": "A calculator never misadds 2 + 2."
+          },
+          {
+            "text": "Fuzzy tasks like messy handwriting or song recommendations are where AI shines.",
+            "icon": "sparkles",
+            "example": "Reading a doctor’s handwriting needs learning."
+          },
+          {
+            "text": "Before choosing AI, ask: is the task fuzzy, do we have examples, what if it is wrong?",
+            "icon": "help-circle",
+            "example": "Three questions, one clear choice."
+          },
+          {
+            "text": "When a wrong prediction costs a lot, keep a human in the loop.",
+            "icon": "shield-checkmark",
+            "example": "A person checks before it matters."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l17-pick-the-right-tool-q1",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Choose AI for fuzzy, example-rich tasks.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which task fits AI best?",
+          "explanation": "Messy handwriting is fuzzy - perfect for a model; the rest are exact tasks.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q1-a0",
+              "text": "Understanding messy handwriting on a form"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q1-a1",
+              "text": "Adding prices in a spreadsheet"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q1-a2",
+              "text": "Sorting files by date"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q1-a3",
+              "text": "Printing a receipt"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q1-a0"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q2",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the choosing rule.",
+          "explanation": "Exact tasks never need learning - fixed rules are cheaper and never guess.",
+          "xp": 10,
+          "sentence": "For an exact task like adding numbers, a plain ___ is cheaper and safer.",
+          "bank": [
+            {
+              "id": "l17-pick-the-right-tool-q2-w0",
+              "text": "rule"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q2-w1",
+              "text": "robot"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q2-w2",
+              "text": "selfie"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q2-w3",
+              "text": "ringtone"
+            }
+          ],
+          "correctWordIds": [
+            "l17-pick-the-right-tool-q2-w0"
+          ]
+        },
+        {
+          "id": "l17-pick-the-right-tool-q3",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the choice so exact tasks pick a plain rule.",
+          "explanation": "fuzzy is False, so the else side runs and picks the plain rule.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q3-a0",
+              "text": "plain rule"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q3-a1",
+              "text": "ai model"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q3-a2",
+              "text": "battery"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q3-a3",
+              "text": "cloud"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q3-a0",
+          "code": "fuzzy = False\nchoice = \"ai model\" if fuzzy else \"___\"\nprint(choice)"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q4",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Match human review to the stakes.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each situation to its best tool. Tap a card on the left, then its match on the right.",
+          "explanation": "Exact goes to rules, fuzzy to AI, and high stakes always keep a human check.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l17-pick-the-right-tool-q4-l0",
+              "text": "Exact task"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q4-l1",
+              "text": "Fuzzy task"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q4-l2",
+              "text": "Serious stakes"
+            }
+          ],
+          "right": [
+            {
+              "id": "l17-pick-the-right-tool-q4-r0",
+              "text": "add prices in a spreadsheet"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q4-r1",
+              "text": "understand messy handwriting"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q4-r2",
+              "text": "keep a human in the loop"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l17-pick-the-right-tool-q4-l0",
+              "rightId": "l17-pick-the-right-tool-q4-r0"
+            },
+            {
+              "leftId": "l17-pick-the-right-tool-q4-l1",
+              "rightId": "l17-pick-the-right-tool-q4-r1"
+            },
+            {
+              "leftId": "l17-pick-the-right-tool-q4-l2",
+              "rightId": "l17-pick-the-right-tool-q4-r2"
+            }
+          ]
+        },
+        {
+          "id": "l17-pick-the-right-tool-q5",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Choose AI for fuzzy, example-rich tasks.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "AI is always the cheapest option for any job.",
+          "explanation": "Training and running models costs money and power; exact tasks do not need it.",
+          "xp": 10,
+          "correctAnswer": false
+        },
+        {
+          "id": "l17-pick-the-right-tool-q6",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "fuzzy is True, so the if-side wins: ai model.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q6-a0",
+              "text": "ai model"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q6-a1",
+              "text": "plain rule"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q6-a2",
+              "text": "fuzzy"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q6-a3",
+              "text": "True"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q6-a0",
+          "code": "fuzzy = True\ntool = \"ai model\" if fuzzy else \"plain rule\"\nprint(tool)"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which tool matches the picture?",
+          "explanation": "Adding numbers is exact - a plain calculator beats any model.",
+          "xp": 10,
+          "emoji": "🧮",
+          "caption": "exact math needs no learning",
+          "scene": "yellow",
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q7-a0",
+              "text": "A calculator"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q7-a1",
+              "text": "A chatbot"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q7-a2",
+              "text": "A drone"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q7-a3",
+              "text": "A selfie stick"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q7-a0"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Match human review to the stakes.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which question should you ask before choosing AI?",
+          "explanation": "Fuzziness and examples decide fit; cost and stakes decide safety.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q8-a0",
+              "text": "Is the task fuzzy and do we have examples?"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q8-a1",
+              "text": "Does AI look the most impressive?"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q8-a2",
+              "text": "Can AI replace every worker?"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q8-a3",
+              "text": "Is AI the most expensive option?"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q8-a0"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Choose AI for fuzzy, example-rich tasks.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Good use of AI or better with plain rules? Sort them.",
+          "explanation": "Fuzzy predictions suit AI; exact, fixed behavior suits plain rules.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "ai",
+              "label": "Good use of AI"
+            },
+            {
+              "id": "rules",
+              "label": "Better with rules"
+            }
+          ],
+          "items": [
+            {
+              "id": "l17-pick-the-right-tool-q9-it0",
+              "text": "Recommending songs from listening history",
+              "bucketId": "ai"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q9-it1",
+              "text": "Understanding voice commands",
+              "bucketId": "ai"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q9-it2",
+              "text": "Multiplying two numbers",
+              "bucketId": "rules"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q9-it3",
+              "text": "Locking your phone with a PIN",
+              "bucketId": "rules"
+            }
+          ]
+        },
+        {
+          "id": "l17-pick-the-right-tool-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "The choice follows the task: exact work goes to plain rules.",
+          "xp": 10,
+          "code": "fuzzy = False\ntool = \"ai model\" if fuzzy else \"plain rule\"\nprint(tool)",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "fuzzy": "False"
+              },
+              "explanation": "Line 1 marks the task as exact, not fuzzy."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "fuzzy": "False",
+                "tool": "\"plain rule\""
+              },
+              "explanation": "The condition is False, so the else-side picks the plain rule."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "fuzzy": "False",
+                "tool": "\"plain rule\""
+              },
+              "explanation": "Line 3 prints the chosen tool: plain rule.",
+              "output": "plain rule"
+            }
+          ]
+        },
+        {
+          "id": "l17-pick-the-right-tool-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Choose AI for fuzzy, example-rich tasks.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Which job should get the AI model?",
+          "explanation": "Fuzzy predictions with good past examples earn the model; exact sums do not.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q11-a0",
+              "text": "Predicting which goods to stock"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q11-a1",
+              "text": "Summing the daily sales"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q11-a2",
+              "text": "Both jobs need AI equally"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q11-a0",
+          "scenario": "A sari-sari store wants help: sum daily sales exactly, or predict which goods to stock next week. Which job should get the AI model?",
+          "consequences": {
+            "l17-pick-the-right-tool-q11-a0": "Right - stocking is fuzzy and learns from past sales; sums stay on a calculator.",
+            "l17-pick-the-right-tool-q11-a1": "Sums are exact; a calculator is cheaper and never wrong.",
+            "l17-pick-the-right-tool-q11-a2": "Split them: exact sums to rules, fuzzy stocking to AI."
+          }
+        },
+        {
+          "id": "l17-pick-the-right-tool-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line picks a tool based on fuzziness?",
+          "explanation": "Assignment with a conditional expression: tool = value_if_true if condition else value_if_false.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l17-pick-the-right-tool-q12-a0",
+              "text": "tool == \"ai\" if fuzzy else \"rule\""
+            },
+            {
+              "id": "l17-pick-the-right-tool-q12-a1",
+              "text": "if tool = fuzzy then \"ai\""
+            },
+            {
+              "id": "l17-pick-the-right-tool-q12-a2",
+              "text": "\"ai\" = tool else fuzzy \"rule\""
+            },
+            {
+              "id": "l17-pick-the-right-tool-q12-a3",
+              "text": "tool = \"ai\" if fuzzy else \"rule\""
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q12-a3"
+        },
+        {
+          "id": "l17-pick-the-right-tool-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Classmate: 'Why not use AI for everything, even 2 + 2?'",
+          "explanation": "Fit the tool to the task: exact to rules, fuzzy to AI, stakes to humans.",
+          "xp": 10,
+          "messages": [
+            {
+              "from": "Classmate",
+              "text": "Why not use AI for everything, even 2 + 2?"
+            }
+          ],
+          "options": [
+            {
+              "id": "l17-pick-the-right-tool-q13-o0",
+              "text": "Exact tasks are cheaper and safer with plain rules"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q13-o1",
+              "text": "You are right, AI for everything"
+            },
+            {
+              "id": "l17-pick-the-right-tool-q13-o2",
+              "text": "Only use AI on weekends"
+            }
+          ],
+          "correctAnswerId": "l17-pick-the-right-tool-q13-o0",
+          "consequences": {
+            "l17-pick-the-right-tool-q13-o0": "Right - exact work never needs learning; save AI for fuzzy jobs.",
+            "l17-pick-the-right-tool-q13-o1": "AI for 2 + 2 wastes power and can even guess wrong.",
+            "l17-pick-the-right-tool-q13-o2": "Day of the week has nothing to do with task fit."
+          }
+        },
+        {
+          "id": "l17-pick-the-right-tool-q14",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Prefer plain rules for exact tasks.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "One variable, one choice: the code mirrors the decision you learned to make.",
+          "xp": 10,
+          "code": "fuzzy = False\ntool = \"ai model\" if fuzzy else \"plain rule\"\nprint(tool)",
+          "tokens": [
+            {
+              "text": "fuzzy",
+              "kind": "variable",
+              "note": "Marks whether the task needs learning (True) or is exact (False)."
+            },
+            {
+              "text": "False",
+              "kind": "value",
+              "note": "An exact task: plain rules will do."
+            },
+            {
+              "text": "\"ai model\" if fuzzy else \"plain rule\"",
+              "kind": "syntax",
+              "note": "A conditional expression: pick the AI only when the task is fuzzy."
+            },
+            {
+              "text": "tool",
+              "kind": "variable",
+              "note": "Stores whichever tool the condition chose."
+            },
+            {
+              "text": "print()",
+              "kind": "function",
+              "note": "Shows the chosen tool."
+            }
+          ]
+        },
+        {
+          "id": "l17-pick-the-right-tool-q15",
+          "courseId": "ai-foundations",
+          "moduleId": "m4",
+          "lessonId": "l17-pick-the-right-tool",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Match human review to the stakes.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the flawed steps in this plan.",
+          "explanation": "AI on exact math is wasted power, and skipping review on risky calls breaks the stakes rule.",
+          "xp": 10,
+          "chunks": [
+            {
+              "id": "l17-pick-the-right-tool-q15-ch0",
+              "text": "Use AI to read handwritten survey forms",
+              "isIssue": false
+            },
+            {
+              "id": "l17-pick-the-right-tool-q15-ch1",
+              "text": "Use AI to add 2 + 2",
+              "isIssue": true
+            },
+            {
+              "id": "l17-pick-the-right-tool-q15-ch2",
+              "text": "Review AI stock predictions weekly",
+              "isIssue": false
+            },
+            {
+              "id": "l17-pick-the-right-tool-q15-ch3",
+              "text": "Trust AI stock picks blindly, no review",
+              "isIssue": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l18-good-training-data",
+      "moduleId": "m5",
+      "title": "Good Training Data",
+      "subtitle": "Balanced, varied and honestly labeled examples.",
+      "objectives": [
+        "Name the four marks of good training data",
+        "Spot what a dataset is missing",
+        "Fix datasets before training"
+      ],
+      "intro": {
+        "body": "A model is only as good as its examples. Good training data has four marks. Quantity: enough examples for the pattern to appear. Variety: different lighting, accents and backgrounds, not one narrow slice. Accurate labels: every answer checked, because a wrong label teaches a wrong pattern. Balance: every group appears fairly, so the model does not favor the majority. Skip one mark and the model inherits the flaw - too few examples and it guesses, narrow variety and it fails on anything new, sloppy labels and it learns mistakes, unbalanced groups and it turns unfair. Data work decides everything.",
+        "code": "examples = 50\nif examples < 1000:\n    print(\"collect more\")\nelse:\n    print(\"start training\")",
+        "output": "collect more",
+        "cards": [
+          {
+            "text": "Quantity means enough examples for the pattern to actually appear.",
+            "icon": "stats-chart",
+            "example": "50 photos cannot teach every breed."
+          },
+          {
+            "text": "Variety means different lighting, accents and backgrounds - not one narrow slice.",
+            "icon": "color-palette",
+            "example": "Add rainy-day and night photos too."
+          },
+          {
+            "text": "Accurate labels teach true patterns; a wrong label teaches a wrong pattern.",
+            "icon": "checkmark-circle",
+            "example": "Check every label twice."
+          },
+          {
+            "text": "Balance means every group appears fairly, so the model stays fair.",
+            "icon": "scale",
+            "example": "Both markets, both neighborhoods."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l18-good-training-data-q1",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which training set teaches the best dog recognizer?",
+          "explanation": "Quantity, variety and honest labels together - the other sets each miss a mark.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q1-a0",
+              "text": "5,000 photos of many breeds, places and lighting"
+            },
+            {
+              "id": "l18-good-training-data-q1-a1",
+              "text": "50 photos of one white dog"
+            },
+            {
+              "id": "l18-good-training-data-q1-a2",
+              "text": "5,000 blurry photos"
+            },
+            {
+              "id": "l18-good-training-data-q1-a3",
+              "text": "5,000 photos labeled at random"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q1-a0"
+        },
+        {
+          "id": "l18-good-training-data-q2",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the balance mark.",
+          "explanation": "Balance keeps the model from favoring whichever group appeared most.",
+          "xp": 10,
+          "sentence": "___ data gives every group a fair share of examples.",
+          "bank": [
+            {
+              "id": "l18-good-training-data-q2-w0",
+              "text": "Balanced"
+            },
+            {
+              "id": "l18-good-training-data-q2-w1",
+              "text": "Secret"
+            },
+            {
+              "id": "l18-good-training-data-q2-w2",
+              "text": "Expensive"
+            },
+            {
+              "id": "l18-good-training-data-q2-w3",
+              "text": "Random"
+            }
+          ],
+          "correctWordIds": [
+            "l18-good-training-data-q2-w0"
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q3",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Spot what a dataset is missing.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the quality check for unchecked labels.",
+          "explanation": "Unchecked labels are sloppy - and sloppy labels teach wrong patterns.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q3-a0",
+              "text": "sloppy"
+            },
+            {
+              "id": "l18-good-training-data-q3-a1",
+              "text": "perfect"
+            },
+            {
+              "id": "l18-good-training-data-q3-a2",
+              "text": "fast"
+            },
+            {
+              "id": "l18-good-training-data-q3-a3",
+              "text": "final"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q3-a0",
+          "code": "label_checked = False\nquality = \"trustworthy\" if label_checked else \"___\"\nprint(quality)"
+        },
+        {
+          "id": "l18-good-training-data-q4",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each mark to its meaning. Tap a card on the left, then its match on the right.",
+          "explanation": "Four marks: enough, varied, honest, fair.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l18-good-training-data-q4-l0",
+              "text": "Quantity"
+            },
+            {
+              "id": "l18-good-training-data-q4-l1",
+              "text": "Variety"
+            },
+            {
+              "id": "l18-good-training-data-q4-l2",
+              "text": "Accurate labels"
+            },
+            {
+              "id": "l18-good-training-data-q4-l3",
+              "text": "Balance"
+            }
+          ],
+          "right": [
+            {
+              "id": "l18-good-training-data-q4-r0",
+              "text": "enough examples for the pattern to show"
+            },
+            {
+              "id": "l18-good-training-data-q4-r1",
+              "text": "different lighting, accents, backgrounds"
+            },
+            {
+              "id": "l18-good-training-data-q4-r2",
+              "text": "every answer checked"
+            },
+            {
+              "id": "l18-good-training-data-q4-r3",
+              "text": "every group fairly represented"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l18-good-training-data-q4-l0",
+              "rightId": "l18-good-training-data-q4-r0"
+            },
+            {
+              "leftId": "l18-good-training-data-q4-l1",
+              "rightId": "l18-good-training-data-q4-r1"
+            },
+            {
+              "leftId": "l18-good-training-data-q4-l2",
+              "rightId": "l18-good-training-data-q4-r2"
+            },
+            {
+              "leftId": "l18-good-training-data-q4-l3",
+              "rightId": "l18-good-training-data-q4-r3"
+            }
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q5",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A wrong label teaches the model a wrong pattern.",
+          "explanation": "Labels are the teacher’s answers - wrong answers teach wrong lessons.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l18-good-training-data-q6",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "50 is less than 1000, so the if-side prints collect more.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q6-a0",
+              "text": "collect more"
+            },
+            {
+              "id": "l18-good-training-data-q6-a1",
+              "text": "start training"
+            },
+            {
+              "id": "l18-good-training-data-q6-a2",
+              "text": "50"
+            },
+            {
+              "id": "l18-good-training-data-q6-a3",
+              "text": "1000"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q6-a0",
+          "code": "examples = 50\nif examples < 1000:\n    print(\"collect more\")\nelse:\n    print(\"start training\")"
+        },
+        {
+          "id": "l18-good-training-data-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The chart of examples is the training data - the model’s textbook.",
+          "xp": 10,
+          "emoji": "📊",
+          "caption": "many varied, balanced examples",
+          "scene": "mint",
+          "answers": [
+            {
+              "id": "l18-good-training-data-q7-a0",
+              "text": "Training data"
+            },
+            {
+              "id": "l18-good-training-data-q7-a1",
+              "text": "A password"
+            },
+            {
+              "id": "l18-good-training-data-q7-a2",
+              "text": "A ringtone"
+            },
+            {
+              "id": "l18-good-training-data-q7-a3",
+              "text": "A screen"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q7-a0"
+        },
+        {
+          "id": "l18-good-training-data-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Spot what a dataset is missing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "A face filter trained only on sunny photos fails at night. What is missing?",
+          "explanation": "All-sunny training lacks variety, so night scenes fall outside the learned pattern.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q8-a0",
+              "text": "Variety of lighting"
+            },
+            {
+              "id": "l18-good-training-data-q8-a1",
+              "text": "A faster chip"
+            },
+            {
+              "id": "l18-good-training-data-q8-a2",
+              "text": "More passwords"
+            },
+            {
+              "id": "l18-good-training-data-q8-a3",
+              "text": "A longer filename"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q8-a0"
+        },
+        {
+          "id": "l18-good-training-data-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Good data habit or data flaw? Sort them.",
+          "explanation": "Checking and variety build trust; narrow slices and sloppy labels plant flaws.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "good",
+              "label": "Good data habit"
+            },
+            {
+              "id": "flaw",
+              "label": "Data flaw"
+            }
+          ],
+          "items": [
+            {
+              "id": "l18-good-training-data-q9-it0",
+              "text": "Check each label twice",
+              "bucketId": "good"
+            },
+            {
+              "id": "l18-good-training-data-q9-it1",
+              "text": "One narrow group only",
+              "bucketId": "flaw"
+            },
+            {
+              "id": "l18-good-training-data-q9-it2",
+              "text": "Include rainy-day photos too",
+              "bucketId": "good"
+            },
+            {
+              "id": "l18-good-training-data-q9-it3",
+              "text": "Label photos unchecked while sleepy",
+              "bucketId": "flaw"
+            }
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Name the four marks of good training data.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this program one line at a time and watch what changes.",
+          "explanation": "The quantity mark is code: too few examples means collect more before training.",
+          "xp": 10,
+          "code": "examples = 50\nif examples < 1000:\n    print(\"collect more\")\nelse:\n    print(\"start training\")",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "examples": "50"
+              },
+              "explanation": "Line 1 counts the collected examples - only 50 so far."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "examples": "50"
+              },
+              "explanation": "Line 2 checks the quantity mark: is 50 below 1000?"
+            },
+            {
+              "line": 3,
+              "variables": {
+                "examples": "50"
+              },
+              "explanation": "Yes - the if-side runs and the screen shows collect more.",
+              "output": "collect more"
+            }
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What should the team collect first?",
+          "explanation": "One narrow slice fails outside it - variety means many branches, accents and formats.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q11-a0",
+              "text": "Receipts from many branches and regions"
+            },
+            {
+              "id": "l18-good-training-data-q11-a1",
+              "text": "200 more receipts from the same branch"
+            },
+            {
+              "id": "l18-good-training-data-q11-a2",
+              "text": "Receipts from a different country only"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q11-a0",
+          "scenario": "A team is classifying sari-sari store receipts, but all 200 came from one city branch. What should they collect first?",
+          "consequences": {
+            "l18-good-training-data-q11-a0": "Right - variety across branches teaches a pattern that travels.",
+            "l18-good-training-data-q11-a1": "More of the same slice adds quantity but not variety.",
+            "l18-good-training-data-q11-a2": "A different country swings too far; match where the model will work."
+          }
+        },
+        {
+          "id": "l18-good-training-data-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line attaches a label to an input correctly?",
+          "explanation": "A labeled example pairs the input with its answer in one dictionary.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l18-good-training-data-q12-a0",
+              "text": "example = [input photo label dog]"
+            },
+            {
+              "id": "l18-good-training-data-q12-a1",
+              "text": "label.example(photo, \"dog\") = input"
+            },
+            {
+              "id": "l18-good-training-data-q12-a2",
+              "text": "example(photo) -> label dog input"
+            },
+            {
+              "id": "l18-good-training-data-q12-a3",
+              "text": "example = {\"input\": photo, \"label\": \"dog\"}"
+            }
+          ],
+          "correctAnswerId": "l18-good-training-data-q12-a3"
+        },
+        {
+          "id": "l18-good-training-data-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Spot what a dataset is missing.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Healthy dataset or flawed dataset? Sort them.",
+          "explanation": "Variety and checked labels make a dataset healthy; narrow slices and guesses plant flaws.",
+          "xp": 10,
+          "leftLabel": "Flawed",
+          "rightLabel": "Healthy",
+          "cards": [
+            {
+              "id": "l18-good-training-data-q13-c0",
+              "text": "3,000 photos across 30 breeds",
+              "correct": true
+            },
+            {
+              "id": "l18-good-training-data-q13-c1",
+              "text": "All photos taken on one sunny day",
+              "correct": false
+            },
+            {
+              "id": "l18-good-training-data-q13-c2",
+              "text": "Labels double-checked by two people",
+              "correct": true
+            },
+            {
+              "id": "l18-good-training-data-q13-c3",
+              "text": "Half the labels were guessed",
+              "correct": false
+            },
+            {
+              "id": "l18-good-training-data-q13-c4",
+              "text": "Both urban and rural shops included",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q14",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "Input plus label makes one example; many examples make the training set.",
+          "xp": 10,
+          "code": "example = {\"input\": photo, \"label\": \"dog\"}\ntraining_set.append(example)",
+          "tokens": [
+            {
+              "text": "example",
+              "kind": "variable",
+              "note": "One labeled example, ready to join the training set."
+            },
+            {
+              "text": "{\"input\": photo, \"label\": \"dog\"}",
+              "kind": "value",
+              "note": "A dictionary pairing what the model sees with the right answer."
+            },
+            {
+              "text": "\"input\"",
+              "kind": "keyword",
+              "note": "The key for what the model sees - here the photo."
+            },
+            {
+              "text": "\"label\"",
+              "kind": "keyword",
+              "note": "The key for the correct answer - what training teaches."
+            },
+            {
+              "text": "training_set.append(example)",
+              "kind": "function",
+              "note": "Adds the labeled example to the growing training set."
+            }
+          ]
+        },
+        {
+          "id": "l18-good-training-data-q15",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l18-good-training-data",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Fix datasets before training.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the dataset build in order.",
+          "explanation": "Question first, then varied data, honest labels, and a sealed test slice.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l18-good-training-data-q15-s0",
+              "text": "Decide the question the model answers"
+            },
+            {
+              "id": "l18-good-training-data-q15-s1",
+              "text": "Collect varied, balanced examples"
+            },
+            {
+              "id": "l18-good-training-data-q15-s2",
+              "text": "Check and fix the labels"
+            },
+            {
+              "id": "l18-good-training-data-q15-s3",
+              "text": "Split some aside for testing"
+            }
+          ],
+          "correctOrder": [
+            "l18-good-training-data-q15-s0",
+            "l18-good-training-data-q15-s1",
+            "l18-good-training-data-q15-s2",
+            "l18-good-training-data-q15-s3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l19-capstone-ai-project",
+      "moduleId": "m5",
+      "title": "Capstone: Plan an AI Project",
+      "subtitle": "From fuzzy problem to checked prediction.",
+      "objectives": [
+        "Order the five moves of a small AI project",
+        "Score a model honestly on unseen data",
+        "Keep humans responsible for outcomes"
+      ],
+      "intro": {
+        "body": "Time to use the whole toolkit. A small AI project runs in five moves. Pick a fuzzy problem worth solving, like predicting which jeepney route gets crowded. Collect balanced, varied examples with checked labels. Train the model and watch its error drop. Test on data it never saw and score it honestly. Finally, decide how humans stay in the loop: who reviews wrong predictions, and who is responsible when it matters? A project that skips a move fails in that exact spot. Plan all five and even a small project can be trusted.",
+        "code": "train, test = split(examples)\nmodel = train_model(train)\nprint(model.score(test))",
+        "output": "0.86",
+        "cards": [
+          {
+            "text": "Start from a fuzzy problem worth predicting, not exact math a calculator already does.",
+            "icon": "compass",
+            "example": "Which route gets crowded today?"
+          },
+          {
+            "text": "Collect balanced examples with checked labels, then train and watch the error drop.",
+            "icon": "stats-chart",
+            "example": "Error falling means it is learning."
+          },
+          {
+            "text": "Test on data the model never studied and score it honestly.",
+            "icon": "clipboard",
+            "example": "The test set stays sealed until scoring."
+          },
+          {
+            "text": "Decide who reviews wrong predictions - responsibility stays with people.",
+            "icon": "shield-checkmark",
+            "example": "A human checks every flag-up."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "l19-capstone-ai-project-q1",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Order the five moves of a small AI project.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which problem is a good AI project?",
+          "explanation": "Crowding is fuzzy and worth predicting; the rest are exact tasks for plain rules.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q1-a0",
+              "text": "Predicting which route gets crowded"
+            },
+            {
+              "id": "l19-capstone-ai-project-q1-a1",
+              "text": "Computing exact change for a fare"
+            },
+            {
+              "id": "l19-capstone-ai-project-q1-a2",
+              "text": "Storing files in a folder"
+            },
+            {
+              "id": "l19-capstone-ai-project-q1-a3",
+              "text": "Printing bus tickets"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q1-a0"
+        },
+        {
+          "id": "l19-capstone-ai-project-q2",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Complete the responsibility rule.",
+          "explanation": "Human in the loop is planned from day one, not bolted on after failures.",
+          "xp": 10,
+          "sentence": "Decide early who ___ the model’s predictions before they matter.",
+          "bank": [
+            {
+              "id": "l19-capstone-ai-project-q2-w0",
+              "text": "reviews"
+            },
+            {
+              "id": "l19-capstone-ai-project-q2-w1",
+              "text": "pays"
+            },
+            {
+              "id": "l19-capstone-ai-project-q2-w2",
+              "text": "prints"
+            },
+            {
+              "id": "l19-capstone-ai-project-q2-w3",
+              "text": "deletes"
+            }
+          ],
+          "correctWordIds": [
+            "l19-capstone-ai-project-q2-w0"
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q3",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Score a model honestly on unseen data.",
+          "type": "missing_code",
+          "difficulty": 1,
+          "prompt": "Complete the line so the score is honest.",
+          "explanation": "Score on the test set - data the model never studied - for an honest number.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q3-a0",
+              "text": "test"
+            },
+            {
+              "id": "l19-capstone-ai-project-q3-a1",
+              "text": "train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q3-a2",
+              "text": "examples"
+            },
+            {
+              "id": "l19-capstone-ai-project-q3-a3",
+              "text": "model"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q3-a0",
+          "code": "train, test = split(examples)\nmodel = train_model(train)\nscore = model.score(___)\nprint(score)"
+        },
+        {
+          "id": "l19-capstone-ai-project-q4",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Order the five moves of a small AI project.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each project move to what it means. Tap a card on the left, then its match on the right.",
+          "explanation": "Problem, training, honest testing, human review - the project skeleton.",
+          "xp": 10,
+          "left": [
+            {
+              "id": "l19-capstone-ai-project-q4-l0",
+              "text": "Pick a fuzzy problem"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-l1",
+              "text": "Train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-l2",
+              "text": "Test"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-l3",
+              "text": "Human in the loop"
+            }
+          ],
+          "right": [
+            {
+              "id": "l19-capstone-ai-project-q4-r0",
+              "text": "worth predicting, not exact math"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-r1",
+              "text": "watch the error drop on examples"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-r2",
+              "text": "score on data it never saw"
+            },
+            {
+              "id": "l19-capstone-ai-project-q4-r3",
+              "text": "someone reviews wrong predictions"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "l19-capstone-ai-project-q4-l0",
+              "rightId": "l19-capstone-ai-project-q4-r0"
+            },
+            {
+              "leftId": "l19-capstone-ai-project-q4-l1",
+              "rightId": "l19-capstone-ai-project-q4-r1"
+            },
+            {
+              "leftId": "l19-capstone-ai-project-q4-l2",
+              "rightId": "l19-capstone-ai-project-q4-r2"
+            },
+            {
+              "leftId": "l19-capstone-ai-project-q4-l3",
+              "rightId": "l19-capstone-ai-project-q4-r3"
+            }
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q5",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Responsibility for a wrong prediction stays with the team, not the model.",
+          "explanation": "Models are tools; people own the decisions and the outcomes.",
+          "xp": 10,
+          "correctAnswer": true
+        },
+        {
+          "id": "l19-capstone-ai-project-q6",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Order the five moves of a small AI project.",
+          "type": "predict_output",
+          "difficulty": 1,
+          "prompt": "What does this program print?",
+          "explanation": "steps[-1] is the last item of the list: test.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q6-a0",
+              "text": "test"
+            },
+            {
+              "id": "l19-capstone-ai-project-q6-a1",
+              "text": "train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q6-a2",
+              "text": "collect"
+            },
+            {
+              "id": "l19-capstone-ai-project-q6-a3",
+              "text": "[\"collect\", \"train\", \"test\"]"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q6-a0",
+          "code": "steps = [\"collect\", \"train\", \"test\"]\nprint(steps[-1])"
+        },
+        {
+          "id": "l19-capstone-ai-project-q7",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "picture_flashcard",
+          "difficulty": 1,
+          "prompt": "Which term matches the picture?",
+          "explanation": "The shield is the human check that keeps risky predictions responsible.",
+          "xp": 10,
+          "emoji": "🛡️",
+          "caption": "a person checks before it matters",
+          "scene": "coral",
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q7-a0",
+              "text": "Human review"
+            },
+            {
+              "id": "l19-capstone-ai-project-q7-a1",
+              "text": "Auto-publish"
+            },
+            {
+              "id": "l19-capstone-ai-project-q7-a2",
+              "text": "A battery"
+            },
+            {
+              "id": "l19-capstone-ai-project-q7-a3",
+              "text": "A password"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q7-a0"
+        },
+        {
+          "id": "l19-capstone-ai-project-q8",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Your route model is wrong 2 mornings in 10. Best response?",
+          "explanation": "Review catches wrong calls now; more data shrinks the error over time.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q8-a0",
+              "text": "Add human review and collect more data"
+            },
+            {
+              "id": "l19-capstone-ai-project-q8-a1",
+              "text": "Publish it anyway, close enough"
+            },
+            {
+              "id": "l19-capstone-ai-project-q8-a2",
+              "text": "Blame the model and move on"
+            },
+            {
+              "id": "l19-capstone-ai-project-q8-a3",
+              "text": "Delete the whole project instantly"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q8-a0"
+        },
+        {
+          "id": "l19-capstone-ai-project-q9",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Score a model honestly on unseen data.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Train step or test step? Sort them.",
+          "explanation": "Training studies and changes the model; testing judges it on fresh data.",
+          "xp": 10,
+          "buckets": [
+            {
+              "id": "train",
+              "label": "Train step"
+            },
+            {
+              "id": "test",
+              "label": "Test step"
+            }
+          ],
+          "items": [
+            {
+              "id": "l19-capstone-ai-project-q9-it0",
+              "text": "Model adjusts its weights",
+              "bucketId": "train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q9-it1",
+              "text": "Uses the examples it studies",
+              "bucketId": "train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q9-it2",
+              "text": "Scores on unseen data",
+              "bucketId": "test"
+            },
+            {
+              "id": "l19-capstone-ai-project-q9-it3",
+              "text": "The honest check for generalizing",
+              "bucketId": "test"
+            }
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q10",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "trace_code",
+          "difficulty": 1,
+          "prompt": "Step through this review program one line at a time.",
+          "explanation": "Flagged predictions go to people - the loop that keeps the project responsible.",
+          "xp": 10,
+          "code": "flag = model.predict(new_day)\nif flag:\n    print(\"human review\")",
+          "steps": [
+            {
+              "line": 1,
+              "variables": {
+                "flag": "True"
+              },
+              "explanation": "Line 1 asks the model to predict crowding; today it raises a flag."
+            },
+            {
+              "line": 2,
+              "variables": {
+                "flag": "True"
+              },
+              "explanation": "Line 2 checks the flag - it is True, so the if-body runs."
+            },
+            {
+              "line": 3,
+              "variables": {
+                "flag": "True"
+              },
+              "explanation": "Line 3 hands the flagged prediction to a person: human review.",
+              "output": "human review"
+            }
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q11",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "What should you do first?",
+          "explanation": "The bigger the consequence, the more human review it deserves.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q11-a0",
+              "text": "Double-check the logs before any mark is recorded"
+            },
+            {
+              "id": "l19-capstone-ai-project-q11-a1",
+              "text": "Trust the model, it is usually right"
+            },
+            {
+              "id": "l19-capstone-ai-project-q11-a2",
+              "text": "Mark her absent to teach the model"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q11-a0",
+          "scenario": "Your school’s AI attendance predictor flags a student absent, but classmates saw her present. You are the reviewer. First move?",
+          "consequences": {
+            "l19-capstone-ai-project-q11-a0": "Right - people verify before consequences land; the model only suggests.",
+            "l19-capstone-ai-project-q11-a1": "A wrong flag can cost her privileges - review exists for this.",
+            "l19-capstone-ai-project-q11-a2": "Feeding wrong data on purpose corrupts the training set."
+          }
+        },
+        {
+          "id": "l19-capstone-ai-project-q12",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Score a model honestly on unseen data.",
+          "type": "correct_syntax",
+          "difficulty": 1,
+          "prompt": "Which line scores on the test set?",
+          "explanation": "Score with the test set and store the result in score.",
+          "xp": 10,
+          "answers": [
+            {
+              "id": "l19-capstone-ai-project-q12-a0",
+              "text": "score = model.score(train)"
+            },
+            {
+              "id": "l19-capstone-ai-project-q12-a1",
+              "text": "model.score(test) = score"
+            },
+            {
+              "id": "l19-capstone-ai-project-q12-a2",
+              "text": "score(test) = model.train"
+            },
+            {
+              "id": "l19-capstone-ai-project-q12-a3",
+              "text": "score = model.score(test)"
+            }
+          ],
+          "correctAnswerId": "l19-capstone-ai-project-q12-a3"
+        },
+        {
+          "id": "l19-capstone-ai-project-q13",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Trustworthy project habit or risky shortcut? Sort them.",
+          "explanation": "Sealed tests, human review and clear ownership build trust; shortcuts plant risk.",
+          "xp": 10,
+          "leftLabel": "Risky",
+          "rightLabel": "Trustworthy",
+          "cards": [
+            {
+              "id": "l19-capstone-ai-project-q13-c0",
+              "text": "Test set kept unseen until scoring",
+              "correct": true
+            },
+            {
+              "id": "l19-capstone-ai-project-q13-c1",
+              "text": "Trained on one neighborhood only",
+              "correct": false
+            },
+            {
+              "id": "l19-capstone-ai-project-q13-c2",
+              "text": "A human reviews every flag-up",
+              "correct": true
+            },
+            {
+              "id": "l19-capstone-ai-project-q13-c3",
+              "text": "Predictions auto-punish students",
+              "correct": false
+            },
+            {
+              "id": "l19-capstone-ai-project-q13-c4",
+              "text": "Team documents who is responsible",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q14",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-responsibility",
+          "learningObjective": "Keep humans responsible for outcomes.",
+          "type": "understand_code",
+          "difficulty": 1,
+          "prompt": "Tap each highlighted piece to learn what it does.",
+          "explanation": "The flag routes risky output to people - human in the loop as code.",
+          "xp": 10,
+          "code": "flag = model.predict(new_day)\nif flag:\n    print(\"human review\")",
+          "tokens": [
+            {
+              "text": "flag",
+              "kind": "variable",
+              "note": "Stores the model’s prediction for the new day."
+            },
+            {
+              "text": "model.predict(new_day)",
+              "kind": "function",
+              "note": "Inference: one new input, one prediction, model unchanged."
+            },
+            {
+              "text": "if flag:",
+              "kind": "keyword",
+              "note": "Only flagged predictions need the extra check."
+            },
+            {
+              "text": "print(\"human review\")",
+              "kind": "function",
+              "note": "Sends the case to a person before anything happens."
+            }
+          ]
+        },
+        {
+          "id": "l19-capstone-ai-project-q15",
+          "courseId": "ai-foundations",
+          "moduleId": "m5",
+          "lessonId": "l19-capstone-ai-project",
+          "topicId": "t-ai-learning",
+          "learningObjective": "Order the five moves of a small AI project.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Arrange the five moves of the project.",
+          "explanation": "Problem, data, training, honest testing, human oversight - all five or it fails there.",
+          "xp": 10,
+          "steps": [
+            {
+              "id": "l19-capstone-ai-project-q15-s0",
+              "text": "Pick a fuzzy problem"
+            },
+            {
+              "id": "l19-capstone-ai-project-q15-s1",
+              "text": "Collect balanced examples"
+            },
+            {
+              "id": "l19-capstone-ai-project-q15-s2",
+              "text": "Train and watch the error"
+            },
+            {
+              "id": "l19-capstone-ai-project-q15-s3",
+              "text": "Test on unseen data"
+            },
+            {
+              "id": "l19-capstone-ai-project-q15-s4",
+              "text": "Keep humans in the loop"
+            }
+          ],
+          "correctOrder": [
+            "l19-capstone-ai-project-q15-s0",
+            "l19-capstone-ai-project-q15-s1",
+            "l19-capstone-ai-project-q15-s2",
+            "l19-capstone-ai-project-q15-s3",
+            "l19-capstone-ai-project-q15-s4"
+          ]
+        }
       ]
     }
   ],

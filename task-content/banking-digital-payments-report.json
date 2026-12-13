@@ -1,0 +1,42 @@
+{
+  "courseId": "banking-digital-payments",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "bp-l01-what-is-a-bank",
+        "bp-l02-basic-bank-accounts",
+        "bp-l03-fees-and-statements",
+        "bp-l04-debit-cards-everyday"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "bp-l05-ewallets-digital-payments",
+        "bp-l06-qr-payments-transfers",
+        "bp-l07-safe-digital-transactions",
+        "bp-l08-payment-scams-fraud"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "bp-l09-remittance-basics",
+        "bp-l10-transfer-fees-and-rates",
+        "bp-l11-sending-money-safely",
+        "bp-l12-receiving-money-claiming"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "bp-l13-paying-bills-online",
+        "bp-l14-online-shopping-payments",
+        "bp-l15-subscriptions-and-auto-charges",
+        "bp-l16-digital-money-habits"
+      ]
+    }
+  ],
+  "lessonCount": 16
+}

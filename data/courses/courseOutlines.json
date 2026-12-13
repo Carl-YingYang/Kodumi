@@ -1,6 +1,6 @@
 {
   "ai-foundations": {
-    "lessonCount": 15,
+    "lessonCount": 19,
     "modules": [
       {
         "id": "m1",
@@ -31,11 +31,25 @@
           "l14-human-in-the-loop",
           "l15-capstone-evaluate"
         ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "l16-ai-in-your-phone",
+          "l17-pick-the-right-tool"
+        ]
+      },
+      {
+        "id": "m5",
+        "lessons": [
+          "l18-good-training-data",
+          "l19-capstone-ai-project"
+        ]
       }
     ]
   },
   "banking-digital-payments": {
-    "lessonCount": 8,
+    "lessonCount": 16,
     "modules": [
       {
         "id": "m1",
@@ -54,11 +68,29 @@
           "bp-l07-safe-digital-transactions",
           "bp-l08-payment-scams-fraud"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "bp-l09-remittance-basics",
+          "bp-l10-transfer-fees-and-rates",
+          "bp-l11-sending-money-safely",
+          "bp-l12-receiving-money-claiming"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "bp-l13-paying-bills-online",
+          "bp-l14-online-shopping-payments",
+          "bp-l15-subscriptions-and-auto-charges",
+          "bp-l16-digital-money-habits"
+        ]
       }
     ]
   },
   "budgeting-saving": {
-    "lessonCount": 8,
+    "lessonCount": 14,
     "modules": [
       {
         "id": "m1",
@@ -77,11 +109,27 @@
           "bs-l07-emergency-savings-fund",
           "bs-l08-reviewing-your-budget"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "bs-l09-smart-spending-habits",
+          "bs-l10-cutting-costs",
+          "bs-l11-irregular-income"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "bs-l12-sinking-funds",
+          "bs-l13-money-together",
+          "bs-l14-one-page-money-plan"
+        ]
       }
     ]
   },
   "credit-debt-loans": {
-    "lessonCount": 9,
+    "lessonCount": 17,
     "modules": [
       {
         "id": "m1",
@@ -101,11 +149,29 @@
           "cd-l08-predatory-lending-scams",
           "cd-l09-responsible-credit-habits"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "cd-l10-your-credit-record",
+          "cd-l11-credit-score-factors",
+          "cd-l12-building-your-score",
+          "cd-l13-protecting-your-record"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "cd-l14-borrowing-for-big-goals",
+          "cd-l15-emergency-borrowing",
+          "cd-l16-getting-out-of-debt",
+          "cd-l17-your-credit-action-plan"
+        ]
       }
     ]
   },
   "csharp-foundations": {
-    "lessonCount": 15,
+    "lessonCount": 23,
     "modules": [
       {
         "id": "m1",
@@ -136,11 +202,29 @@
           "l14-debugging",
           "l15-problem-solving"
         ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "l16-lists-in-action",
+          "l17-loops-and-lists",
+          "l18-return-values",
+          "l19-string-powers"
+        ]
+      },
+      {
+        "id": "m5",
+        "lessons": [
+          "l20-player-input",
+          "l21-type-conversion",
+          "l22-else-if-chains",
+          "l23-quiz-project"
+        ]
       }
     ]
   },
   "customer-service-sales": {
-    "lessonCount": 8,
+    "lessonCount": 16,
     "modules": [
       {
         "id": "m1",
@@ -159,11 +243,29 @@
           "cs-l07-resolving-problems-fairly",
           "cs-l08-followup-and-loyalty"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "cs-l09-opening-the-sale",
+          "cs-l10-presenting-benefits",
+          "cs-l11-handling-objections",
+          "cs-l12-closing-the-sale"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "cs-l13-calming-upset-customers",
+          "cs-l14-service-recovery",
+          "cs-l15-serving-customers-online",
+          "cs-l16-building-suki-loyalty"
+        ]
       }
     ]
   },
   "digital-writing-communication": {
-    "lessonCount": 9,
+    "lessonCount": 17,
     "modules": [
       {
         "id": "m1",
@@ -183,11 +285,29 @@
           "dw-l08-editing-proofreading",
           "dw-l09-first-writing-project"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "dw-l10-chat-messages-that-work",
+          "dw-l11-group-chat-announcements",
+          "dw-l12-workplace-messages",
+          "dw-l13-threads-and-longer-posts"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "dw-l14-tone-and-emoji",
+          "dw-l15-messages-that-get-answered",
+          "dw-l16-hard-messages",
+          "dw-l17-online-writing-habits"
+        ]
       }
     ]
   },
   "entrepreneurship-fundamentals": {
-    "lessonCount": 10,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -208,11 +328,29 @@
           "ent-l09-operations-and-first-customers",
           "ent-l10-presenting-a-business-plan"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "ent-l11-tracking-business-money",
+          "ent-l12-records-and-utang-lists",
+          "ent-l13-profit-and-cash-numbers",
+          "ent-l14-cash-buffer-and-growth-money"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "ent-l15-reaching-more-customers",
+          "ent-l16-problems-and-risks",
+          "ent-l17-quality-repeatable-systems",
+          "ent-l18-planning-your-next-step"
+        ]
       }
     ]
   },
   "freelancing-client-management": {
-    "lessonCount": 10,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -233,11 +371,29 @@
           "fl-l09-delivering-and-revisions",
           "fl-l10-invoices-payments-relationships"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "fl-l11-contracts-and-agreements",
+          "fl-l12-time-and-deadlines",
+          "fl-l13-money-records-and-tax",
+          "fl-l14-getting-paid-safely"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "fl-l15-finding-more-clients",
+          "fl-l16-raising-your-rates",
+          "fl-l17-difficult-clients-and-boundaries",
+          "fl-l18-planning-your-freelance-future"
+        ]
       }
     ]
   },
   "graphic-design-foundations": {
-    "lessonCount": 10,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -258,11 +414,29 @@
           "gd-l09-design-workflow",
           "gd-l10-first-design-project"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "gd-l11-grids-and-columns",
+          "gd-l12-visual-flow",
+          "gd-l13-formats-and-sizes",
+          "gd-l14-fixing-crowded-layouts"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "gd-l15-brand-kit-basics",
+          "gd-l16-brand-consistency",
+          "gd-l17-feedback-and-revision",
+          "gd-l18-portfolio-showcase"
+        ]
       }
     ]
   },
   "investing-fundamentals": {
-    "lessonCount": 10,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -283,11 +457,29 @@
           "iv-l09-fees-and-scams",
           "iv-l10-investment-knowledge-plan"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "iv-l11-ready-to-invest-checklist",
+          "iv-l12-pse-stocks-index-funds",
+          "iv-l13-mutual-funds-uitf-etf",
+          "iv-l14-safe-peso-parking"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "iv-l15-peso-cost-averaging",
+          "iv-l16-rebalancing-basics",
+          "iv-l17-investor-behavior-traps",
+          "iv-l18-my-investing-roadmap"
+        ]
       }
     ]
   },
   "marketing-fundamentals": {
-    "lessonCount": 9,
+    "lessonCount": 17,
     "modules": [
       {
         "id": "m1",
@@ -307,11 +499,29 @@
           "mkt-l08-simple-campaign",
           "mkt-l09-measuring-results"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "mkt-l10-promotion-channels",
+          "mkt-l11-messages-that-sell",
+          "mkt-l12-word-of-mouth-reviews",
+          "mkt-l13-promo-offers-timing"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "mkt-l14-metrics-that-matter",
+          "mkt-l15-test-and-improve",
+          "mkt-l16-keeping-customers",
+          "mkt-l17-one-page-plan"
+        ]
       }
     ]
   },
   "personal-finance-foundations": {
-    "lessonCount": 10,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -332,11 +542,29 @@
           "pf-l09-scams-and-risks",
           "pf-l10-your-finance-plan"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "pf-l11-side-hustle-basics",
+          "pf-l12-spending-triggers",
+          "pf-l13-family-money-sharing",
+          "pf-l14-digital-money-tracking"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "pf-l15-saving-for-big-purchases",
+          "pf-l16-protection-basics",
+          "pf-l17-money-life-stages",
+          "pf-l18-your-money-system"
+        ]
       }
     ]
   },
   "photography-fundamentals": {
-    "lessonCount": 8,
+    "lessonCount": 16,
     "modules": [
       {
         "id": "m1",
@@ -355,11 +583,29 @@
           "ph-l07-basic-photo-editing",
           "ph-l08-simple-photo-story"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "ph-l09-quality-of-light",
+          "ph-l10-direction-of-light",
+          "ph-l11-fixing-tricky-light",
+          "ph-l12-golden-hour-playbook"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "ph-l13-event-coverage",
+          "ph-l14-selling-photos-online",
+          "ph-l15-choosing-best-shots",
+          "ph-l16-sharing-portfolio"
+        ]
       }
     ]
   },
   "project-management-basics": {
-    "lessonCount": 14,
+    "lessonCount": 18,
     "modules": [
       {
         "id": "m1",
@@ -389,11 +635,20 @@
           "pm-l13-wrap-up-documents",
           "pm-l14-your-next-project"
         ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "pm-l15-project-budgets",
+          "pm-l16-reading-a-schedule",
+          "pm-l17-suppliers-and-quotes",
+          "pm-l18-leading-the-team"
+        ]
       }
     ]
   },
   "prompt-engineering": {
-    "lessonCount": 10,
+    "lessonCount": 14,
     "modules": [
       {
         "id": "m1",
@@ -414,11 +669,25 @@
           "l09-fix-a-broken-prompt",
           "l10-capstone-prompt-checklist"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "l11-study-prompts",
+          "l12-prompt-templates"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "l13-image-prompts",
+          "l14-capstone-prompt-coach"
+        ]
       }
     ]
   },
   "public-speaking-presentations": {
-    "lessonCount": 8,
+    "lessonCount": 16,
     "modules": [
       {
         "id": "m1",
@@ -437,11 +706,29 @@
           "ps-l07-managing-anxiety",
           "ps-l08-first-presentation-challenge"
         ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "ps-l09-handling-questions",
+          "ps-l10-storytelling-and-examples",
+          "ps-l11-reading-the-room",
+          "ps-l12-presenting-online"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "ps-l13-impromptu-speaking",
+          "ps-l14-presenting-data-simply",
+          "ps-l15-community-and-work-talks",
+          "ps-l16-capstone-presentation"
+        ]
       }
     ]
   },
   "python-foundations": {
-    "lessonCount": 15,
+    "lessonCount": 23,
     "modules": [
       {
         "id": "m1",
@@ -472,11 +759,29 @@
           "l14-debugging",
           "l15-problem-solving"
         ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "l16-list-methods",
+          "l17-loops-over-lists",
+          "l18-updating-lists",
+          "l19-list-project"
+        ]
+      },
+      {
+        "id": "m5",
+        "lessons": [
+          "l20-parameters",
+          "l21-return-values",
+          "l22-functions-conditions",
+          "l23-final-project"
+        ]
       }
     ]
   },
   "video-editing-storytelling": {
-    "lessonCount": 10,
+    "lessonCount": 20,
     "modules": [
       {
         "id": "m1",
@@ -496,6 +801,26 @@
           "ve-l08-basic-color-correction",
           "ve-l09-exporting-videos",
           "ve-l10-first-short-video"
+        ]
+      },
+      {
+        "id": "m3",
+        "lessons": [
+          "ve-l11-b-roll-cutaways",
+          "ve-l12-clean-voice-audio",
+          "ve-l13-sound-design",
+          "ve-l14-j-cuts-l-cuts",
+          "ve-l15-choosing-best-takes"
+        ]
+      },
+      {
+        "id": "m4",
+        "lessons": [
+          "ve-l16-hooks-and-retention",
+          "ve-l17-cover-frames",
+          "ve-l18-platform-formats",
+          "ve-l19-posting-rhythm-and-engagement",
+          "ve-l20-reading-analytics"
         ]
       }
     ]

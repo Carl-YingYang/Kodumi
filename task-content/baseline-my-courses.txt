@@ -1,0 +1,67 @@
+  [roll-up] project-management-basics: 63
+  [roll-up] budgeting-saving: 9
+  [roll-up] graphic-design-foundations: 11
+  - project-management-basics: expected at least 4 units, found 3
+  - project-management-basics/pm-l01-what-is-a-project: pilot lesson must have 15-20 exercises, found 11
+  - project-management-basics/pm-l02-goals-and-success-criteria: pilot lesson must have 15-20 exercises, found 11
+  - project-management-basics/pm-l03-scope-and-deliverables: pilot lesson must have 15-20 exercises, found 11
+  - project-management-basics/pm-l04-stakeholders-responsibilities: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q1 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q3 (warning): prompt 28 words (target 20)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q3 (warning): answer text 14 words (target 10)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q4 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q5 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l04-stakeholders-responsibilities/pm-l04-stakeholders-responsibilities-q5 (warning): answer text 13 words (target 10)
+  - project-management-basics/pm-l05-breaking-work-into-tasks: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l05-breaking-work-into-tasks/pm-l05-breaking-work-into-tasks-q2 (warning): answer text 13 words (target 10)
+  - project-management-basics/pm-l05-breaking-work-into-tasks/pm-l05-breaking-work-into-tasks-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l05-breaking-work-into-tasks/pm-l05-breaking-work-into-tasks-q5 (warning): prompt 27 words (target 20)
+  - project-management-basics/pm-l06-milestones-dependencies: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q1 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q2 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q3 (warning): explanation 33 words (target 30)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q3 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q3 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q5 (warning): prompt 23 words (target 20)
+  - project-management-basics/pm-l06-milestones-dependencies/pm-l06-milestones-dependencies-q5 (warning): answer text 14 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q1 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q2 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q2 (warning): answer text 13 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q3 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q3 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q4 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q4 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q5 (warning): prompt 21 words (target 20)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q5 (warning): explanation 32 words (target 30)
+  - project-management-basics/pm-l07-realistic-timeline/pm-l07-realistic-timeline-q5 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l08-team-communication: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q2 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q2 (warning): answer text 14 words (target 10)
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q3 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q5 (warning): prompt 27 words (target 20)
+  - project-management-basics/pm-l08-team-communication/pm-l08-team-communication-q5 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l09-managing-risks: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-q1 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-q3 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-q5 (warning): prompt 21 words (target 20)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-q5 (warning): answer text 13 words (target 10)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-i1 (warning): answer text 14 words (target 10)
+  - project-management-basics/pm-l09-managing-risks/pm-l09-managing-risks-i1 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l10-tracking-and-closing: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-q2 (warning): prompt 24 words (target 20)
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-q2 (warning): answer text 13 words (target 10)
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-q3 (warning): answer text 11 words (target 10)
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-q4 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-q4 (warning): answer text 12 words (target 10)
+  - project-management-basics/pm-l10-tracking-and-closing/pm-l10-tracking-and-closing-xm1 (warning): prompt 22 words (target 20)
+  - project-management-basics/pm-l11-handover-and-turnover: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l12-lessons-learned-review: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l13-wrap-up-documents: v2 lesson must have 15-20 exercises, found 8
+  - project-management-basics/pm-l14-your-next-project: v2 lesson must have 15-20 exercises, found 8
+  - budgeting-saving: expected at least 4 units, found 2

@@ -1,0 +1,46 @@
+{
+  "courseId": "video-editing-storytelling",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "ve-l01-video-storytelling",
+        "ve-l02-shot-types-framing",
+        "ve-l03-organizing-footage",
+        "ve-l04-editing-timeline",
+        "ve-l05-cuts-transitions-continuity"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "ve-l06-pacing-music-audio",
+        "ve-l07-titles-captions-subtitles",
+        "ve-l08-basic-color-correction",
+        "ve-l09-exporting-videos",
+        "ve-l10-first-short-video"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "ve-l11-b-roll-cutaways",
+        "ve-l12-clean-voice-audio",
+        "ve-l13-sound-design",
+        "ve-l14-j-cuts-l-cuts",
+        "ve-l15-choosing-best-takes"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "ve-l16-hooks-and-retention",
+        "ve-l17-cover-frames",
+        "ve-l18-platform-formats",
+        "ve-l19-posting-rhythm-and-engagement",
+        "ve-l20-reading-analytics"
+      ]
+    }
+  ],
+  "lessonCount": 20
+}

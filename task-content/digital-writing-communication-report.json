@@ -1,0 +1,43 @@
+{
+  "courseId": "digital-writing-communication",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "dw-l01-know-your-audience",
+        "dw-l02-purpose-and-clarity",
+        "dw-l03-ideas-and-paragraphs",
+        "dw-l04-writing-headlines",
+        "dw-l05-professional-email"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "dw-l06-social-media-captions",
+        "dw-l07-inclusive-accessible-writing",
+        "dw-l08-editing-proofreading",
+        "dw-l09-first-writing-project"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "dw-l10-chat-messages-that-work",
+        "dw-l11-group-chat-announcements",
+        "dw-l12-workplace-messages",
+        "dw-l13-threads-and-longer-posts"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "dw-l14-tone-and-emoji",
+        "dw-l15-messages-that-get-answered",
+        "dw-l16-hard-messages",
+        "dw-l17-online-writing-habits"
+      ]
+    }
+  ],
+  "lessonCount": 17
+}

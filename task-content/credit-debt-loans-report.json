@@ -1,0 +1,47 @@
+{
+  "courseId": "credit-debt-loans",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Credit",
+      "lessons": [
+        "cd-l01-what-is-credit",
+        "cd-l02-how-interest-works",
+        "cd-l03-types-of-loans",
+        "cd-l04-comparing-loan-costs",
+        "cd-l05-borrowing-risks"
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Managing Debt Responsibly",
+      "lessons": [
+        "cd-l06-recognizing-overborrowing",
+        "cd-l07-debt-repayment-plan",
+        "cd-l08-predatory-lending-scams",
+        "cd-l09-responsible-credit-habits"
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Credit Scores and Records",
+      "lessons": [
+        "cd-l10-your-credit-record",
+        "cd-l11-credit-score-factors",
+        "cd-l12-building-your-score",
+        "cd-l13-protecting-your-record"
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Borrowing for Life Goals",
+      "lessons": [
+        "cd-l14-borrowing-for-big-goals",
+        "cd-l15-emergency-borrowing",
+        "cd-l16-getting-out-of-debt",
+        "cd-l17-your-credit-action-plan"
+      ]
+    }
+  ],
+  "lessonCount": 17
+}

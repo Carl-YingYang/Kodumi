@@ -1,0 +1,42 @@
+{
+  "courseId": "public-speaking-presentations",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "ps-l01-audience-and-purpose",
+        "ps-l02-clear-structure",
+        "ps-l03-openings-conclusions",
+        "ps-l04-effective-slides"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "ps-l05-voice-pace-clarity",
+        "ps-l06-body-language-eye-contact",
+        "ps-l07-managing-anxiety",
+        "ps-l08-first-presentation-challenge"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "ps-l09-handling-questions",
+        "ps-l10-storytelling-and-examples",
+        "ps-l11-reading-the-room",
+        "ps-l12-presenting-online"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "ps-l13-impromptu-speaking",
+        "ps-l14-presenting-data-simply",
+        "ps-l15-community-and-work-talks",
+        "ps-l16-capstone-presentation"
+      ]
+    }
+  ],
+  "lessonCount": 16
+}

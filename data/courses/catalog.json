@@ -9,7 +9,7 @@
     "available": true,
     "accent": "blue",
     "icon": "logo-python",
-    "lessonCount": 15,
+    "lessonCount": 23,
     "difficultyStars": 1
   },
   {
@@ -22,7 +22,7 @@
     "available": true,
     "accent": "lavender",
     "icon": "terminal",
-    "lessonCount": 15,
+    "lessonCount": 23,
     "difficultyStars": 2
   },
   {
@@ -61,7 +61,7 @@
     "available": true,
     "accent": "blue",
     "icon": "sparkles",
-    "lessonCount": 15,
+    "lessonCount": 19,
     "difficultyStars": 2
   },
   {
@@ -74,7 +74,7 @@
     "available": true,
     "accent": "mint",
     "icon": "chatbubble-ellipses-outline",
-    "lessonCount": 10,
+    "lessonCount": 14,
     "difficultyStars": 2
   },
   {
@@ -133,7 +133,7 @@
     "available": true,
     "accent": "blue",
     "icon": "rocket-outline",
-    "lessonCount": 10,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -146,7 +146,7 @@
     "available": true,
     "accent": "mint",
     "icon": "megaphone-outline",
-    "lessonCount": 9,
+    "lessonCount": 17,
     "difficultyStars": 2
   },
   {
@@ -159,7 +159,7 @@
     "available": true,
     "accent": "lavender",
     "icon": "layers-outline",
-    "lessonCount": 14,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -172,7 +172,7 @@
     "available": true,
     "accent": "blue",
     "icon": "people-outline",
-    "lessonCount": 8,
+    "lessonCount": 16,
     "difficultyStars": 1
   },
   {
@@ -185,7 +185,7 @@
     "available": true,
     "accent": "mint",
     "icon": "laptop-outline",
-    "lessonCount": 10,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -198,7 +198,7 @@
     "available": true,
     "accent": "blue",
     "icon": "calculator-outline",
-    "lessonCount": 10,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -211,7 +211,7 @@
     "available": true,
     "accent": "mint",
     "icon": "pie-chart-outline",
-    "lessonCount": 8,
+    "lessonCount": 14,
     "difficultyStars": 1
   },
   {
@@ -224,7 +224,7 @@
     "available": true,
     "accent": "lavender",
     "icon": "card-outline",
-    "lessonCount": 8,
+    "lessonCount": 16,
     "difficultyStars": 1
   },
   {
@@ -237,7 +237,7 @@
     "available": true,
     "accent": "blue",
     "icon": "trending-down-outline",
-    "lessonCount": 9,
+    "lessonCount": 17,
     "difficultyStars": 2
   },
   {
@@ -250,7 +250,7 @@
     "available": true,
     "accent": "mint",
     "icon": "trending-up-outline",
-    "lessonCount": 10,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -263,7 +263,7 @@
     "available": true,
     "accent": "lavender",
     "icon": "color-palette-outline",
-    "lessonCount": 10,
+    "lessonCount": 18,
     "difficultyStars": 2
   },
   {
@@ -276,7 +276,7 @@
     "available": true,
     "accent": "blue",
     "icon": "camera-outline",
-    "lessonCount": 8,
+    "lessonCount": 16,
     "difficultyStars": 2
   },
   {
@@ -289,7 +289,7 @@
     "available": true,
     "accent": "mint",
     "icon": "videocam-outline",
-    "lessonCount": 10,
+    "lessonCount": 20,
     "difficultyStars": 2
   },
   {
@@ -302,7 +302,7 @@
     "available": true,
     "accent": "lavender",
     "icon": "create-outline",
-    "lessonCount": 9,
+    "lessonCount": 17,
     "difficultyStars": 1
   },
   {
@@ -315,7 +315,7 @@
     "available": true,
     "accent": "blue",
     "icon": "mic-outline",
-    "lessonCount": 8,
+    "lessonCount": 16,
     "difficultyStars": 2
   }
 ]

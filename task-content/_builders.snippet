@@ -1,0 +1,88 @@
+// --------------------------------------------------------------- builders --
+function Q(l, type, o) {
+  const i = l.questions.length;
+  const id = i < 5 ? `${l.id}-q${i + 1}` : (type === 'mini_challenge' ? `${l.id}-xm1` : `${l.id}-i${i - 4}`);
+  const q = {
+    id, courseId, moduleId: l.moduleId, lessonId: l.id, topicId,
+    learningObjective: o.lo, type, difficulty: o.d ?? 1, prompt: o.p,
+    explanation: o.ex, xp: o.xp ?? 10,
+  };
+  if (o.ans) {
+    q.answers = o.ans.map((t, k) => ({ id: `${id}-a${k}`, text: t }));
+    q.correctAnswerId = `${id}-a${o.c ?? 0}`;
+  }
+  Object.assign(q, typeof o.x === 'function' ? o.x(id) : (o.x ?? {}));
+  l.questions.push(q);
+}
+// Helpers may be called with a lesson (top-level appends) or without one
+// (inside newLesson question arrays) — in the second form they return a
+// closure that newLesson invokes as fn(l).
+const lazy = (fn) => (...args) => (args[0] && typeof args[0] === 'object' && Array.isArray(args[0].questions))
+  ? fn(...args)
+  : (l) => fn(l, ...args);
+const mc = lazy((l, p, ans, c, lo, ex, d = 1, xp = 10) => Q(l, 'multiple_choice', { p, ans, c, lo, ex, d, xp }));
+const tf = lazy((l, p, v, lo, ex, d = 1, xp = 10) => Q(l, 'true_false', { p, lo, ex, d, xp, x: { correctAnswer: v } }));
+const wb = lazy((l, sentence, words, c, lo, ex, d = 1, xp = 10) => Q(l, 'word_bank', {
+  p: 'Complete the sentence.', lo, ex, d, xp,
+  x: (id) => ({ sentence, bank: words.map((t, k) => ({ id: `${id}-w${k}`, text: t })), correctWordIds: [`${id}-w${c}`] }),
+}));
+const mp = lazy((l, prompt, pairs, lo, ex, d = 1, xp = 12) => Q(l, 'match_pairs', {
+  p: prompt, lo, ex, d, xp,
+  x: (id) => {
+    const n = pairs.length;
+    const left = pairs.map(([t], k) => ({ id: `${id}-l${k}`, text: t }));
+    const right = [...pairs].reverse().map(([, r], k) => ({ id: `${id}-r${k}`, text: r }));
+    const correctPairs = pairs.map((_, k) => ({ leftId: `${id}-l${k}`, rightId: `${id}-r${n - 1 - k}` }));
+    return { left, right, correctPairs };
+  },
+}));
+const pf = lazy((l, emoji, caption, scene, ans, c, lo, ex, d = 1, xp = 10) => Q(l, 'picture_flashcard', {
+  p: 'Which term matches the picture?', ans, c, lo, ex, d, xp, x: { emoji, caption, scene },
+}));
+const sc = lazy((l, scenario, p, ans, c, lo, ex, d = 2, xp = 12) => {
+  if (Array.isArray(p)) { ex = lo; lo = c; c = ans; ans = p; p = scenario; }
+  return Q(l, 'scenario_choice', {
+    p, ans, c, lo, ex, d, xp,
+    x: (id) => ({ scenario, consequences: Object.fromEntries(ans.map((t, k) => [`${id}-a${k}`, k === c ? `Right on — ${ex}` : `Choosing "${t}" sends you the wrong way. ${ex}`])) }),
+  });
+});
+const sb = lazy((l, p, buckets, items, lo, ex, d = 2, xp = 12) => Q(l, 'sort_buckets', {
+  p, lo, ex, d, xp,
+  x: (id) => ({
+    buckets: buckets.map((t, k) => ({ id: `${id}-b${k}`, label: t })),
+    items: items.map(([t, b], k) => ({ id: `${id}-t${k}`, text: t, bucketId: `${id}-b${b}` })),
+  }),
+}));
+const os = lazy((l, p, steps, lo, ex, d = 2, xp = 12) => Q(l, 'order_steps', {
+  p, lo, ex, d, xp,
+  x: (id) => ({ steps: steps.map((t, k) => ({ id: `${id}-s${k}`, text: t })), correctOrder: steps.map((_, k) => `${id}-s${k}`) }),
+}));
+const cr = lazy((l, from, text, p, options, c, lo, ex, d = 2, xp = 12) => Q(l, 'chat_reply', {
+  p, lo, ex, d, xp,
+  x: (id) => ({
+    messages: [{ from, text }], options: options.map((t, k) => ({ id: `${id}-o${k}`, text: t })),
+    correctAnswerId: `${id}-o${c}`,
+    consequences: Object.fromEntries(options.map((t, k) => [`${id}-o${k}`, k === c ? `Right on — ${ex}` : `"${t}" would backfire. ${ex}`])),
+  }),
+}));
+const sw = lazy((l, leftLabel, rightLabel, p, cards, lo, ex, d = 1, xp = 12) => Q(l, 'swipe_cards', {
+  p, lo, ex, d, xp,
+  x: (id) => ({ leftLabel, rightLabel, cards: cards.map(([t, ok], k) => ({ id: `${id}-c${k}`, text: t, correct: ok })) }),
+}));
+const si = lazy((l, p, chunks, lo, ex, d = 2, xp = 12) => Q(l, 'spot_the_issue', {
+  p, lo, ex, d, xp,
+  x: (id) => ({ chunks: chunks.map(([t, iss], k) => ({ id: `${id}-ch${k}`, text: t, isIssue: iss })) }),
+}));
+const ab = lazy((l, p, total, cats, targets, lo, ex, d = 2, xp = 15) => Q(l, 'allocate_budget', {
+  p, lo, ex, d, xp,
+  x: (id) => ({
+    currencyLabel: '₱', total, tolerance: 0,
+    categories: cats.map(([label, min, max], k) => ({ id: `${id}-c${k}`, label, min, max })),
+    target: Object.fromEntries(cats.map((_, k) => [`${id}-c${k}`, targets[k]])),
+  }),
+}));
+const xm = lazy((l, p, starter, checks, sample, lo, ex, d = 2, xp = 20) => Q(l, 'mini_challenge', {
+  p, lo, ex, d, xp,
+  x: { starter, checks: checks.map(([label, pattern], k) => ({ id: `c${k + 1}`, label, pattern, regex: true, multiline: true })), sampleSolution: sample },
+}));
+

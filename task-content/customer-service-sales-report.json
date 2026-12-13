@@ -1,0 +1,42 @@
+{
+  "courseId": "customer-service-sales",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "cs-l01-good-customer-service",
+        "cs-l02-understanding-customer-needs",
+        "cs-l03-active-listening-questions",
+        "cs-l04-communicating-professionally"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "cs-l05-explaining-products-honestly",
+        "cs-l06-handling-complaints",
+        "cs-l07-resolving-problems-fairly",
+        "cs-l08-followup-and-loyalty"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "cs-l09-opening-the-sale",
+        "cs-l10-presenting-benefits",
+        "cs-l11-handling-objections",
+        "cs-l12-closing-the-sale"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "cs-l13-calming-upset-customers",
+        "cs-l14-service-recovery",
+        "cs-l15-serving-customers-online",
+        "cs-l16-building-suki-loyalty"
+      ]
+    }
+  ],
+  "lessonCount": 16
+}

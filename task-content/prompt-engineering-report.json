@@ -1,0 +1,40 @@
+{
+  "courseId": "prompt-engineering",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "l01-anatomy-of-a-prompt",
+        "l02-be-specific",
+        "l03-context-and-role",
+        "l04-ask-for-a-format",
+        "l05-show-examples"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "l06-step-by-step-thinking",
+        "l07-iterate-and-refine",
+        "l08-constraints-and-tone",
+        "l09-fix-a-broken-prompt",
+        "l10-capstone-prompt-checklist"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "l11-study-prompts",
+        "l12-prompt-templates"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "l13-image-prompts",
+        "l14-capstone-prompt-coach"
+      ]
+    }
+  ],
+  "lessonCount": 14
+}

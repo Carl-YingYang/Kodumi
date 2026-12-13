@@ -1,0 +1,47 @@
+{
+  "courseId": "marketing-fundamentals",
+  "modules": [
+    {
+      "id": "m1",
+      "title": "Understanding Marketing",
+      "lessons": [
+        "mkt-l01-marketing-vs-selling",
+        "mkt-l02-target-audience",
+        "mkt-l03-customer-needs",
+        "mkt-l04-brand-identity-positioning",
+        "mkt-l05-customer-journey"
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "Practical Marketing",
+      "lessons": [
+        "mkt-l06-marketing-mix-4ps",
+        "mkt-l07-content-social-media",
+        "mkt-l08-simple-campaign",
+        "mkt-l09-measuring-results"
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "Promotion and Channels",
+      "lessons": [
+        "mkt-l10-promotion-channels",
+        "mkt-l11-messages-that-sell",
+        "mkt-l12-word-of-mouth-reviews",
+        "mkt-l13-promo-offers-timing"
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "Growing with Data",
+      "lessons": [
+        "mkt-l14-metrics-that-matter",
+        "mkt-l15-test-and-improve",
+        "mkt-l16-keeping-customers",
+        "mkt-l17-one-page-plan"
+      ]
+    }
+  ],
+  "lessonCount": 17
+}

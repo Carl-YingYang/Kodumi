@@ -1,0 +1,44 @@
+{
+  "courseId": "graphic-design-foundations",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "gd-l01-what-is-graphic-design",
+        "gd-l02-visual-hierarchy",
+        "gd-l03-using-contrast",
+        "gd-l04-color-theory",
+        "gd-l05-typography-pairing"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "gd-l06-alignment-spacing",
+        "gd-l07-composition-balance",
+        "gd-l08-readability-accessibility",
+        "gd-l09-design-workflow",
+        "gd-l10-first-design-project"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "gd-l11-grids-and-columns",
+        "gd-l12-visual-flow",
+        "gd-l13-formats-and-sizes",
+        "gd-l14-fixing-crowded-layouts"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "gd-l15-brand-kit-basics",
+        "gd-l16-brand-consistency",
+        "gd-l17-feedback-and-revision",
+        "gd-l18-portfolio-showcase"
+      ]
+    }
+  ],
+  "lessonCount": 18
+}

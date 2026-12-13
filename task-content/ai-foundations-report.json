@@ -1,0 +1,50 @@
+{
+  "courseId": "ai-foundations",
+  "modules": [
+    {
+      "id": "m1",
+      "lessons": [
+        "l01-what-is-ai",
+        "l02-ai-vs-ml",
+        "l03-learning-from-data",
+        "l04-training-vs-using",
+        "l05-ai-everyday"
+      ]
+    },
+    {
+      "id": "m2",
+      "lessons": [
+        "l06-data-and-labels",
+        "l07-finding-patterns",
+        "l08-neural-networks",
+        "l09-overfitting",
+        "l10-measuring-predictions"
+      ]
+    },
+    {
+      "id": "m3",
+      "lessons": [
+        "l11-bias-in-data",
+        "l12-hallucinations",
+        "l13-privacy",
+        "l14-human-in-the-loop",
+        "l15-capstone-evaluate"
+      ]
+    },
+    {
+      "id": "m4",
+      "lessons": [
+        "l16-ai-in-your-phone",
+        "l17-pick-the-right-tool"
+      ]
+    },
+    {
+      "id": "m5",
+      "lessons": [
+        "l18-good-training-data",
+        "l19-capstone-ai-project"
+      ]
+    }
+  ],
+  "lessonCount": 19
+}

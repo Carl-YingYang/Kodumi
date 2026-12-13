@@ -347,11 +347,10 @@ function validateCourse(courseId, spec, isPreExisting) {
 
   // 5. Lesson count vs spec (new courses). v2 courses grow with the third
   //    module, so the spec count is the MINIMUM there.
-  if (spec && isV2 && course.lessons.length < spec.lessons) {
-    fail(courseId, `v2 course has ${course.lessons.length} lessons, expected at least ${spec.lessons}`);
-  }
-  if (spec && !isV2 && course.lessons.length !== spec.lessons) {
-    fail(courseId, `expected ${spec.lessons} lessons, found ${course.lessons.length}`);
+  // Expanded standard: new units grow every course - the spec count is the
+  // FLOOR now (never an exact equality) for v1 and v2 alike.
+  if (spec && course.lessons.length < spec.lessons) {
+    fail(courseId, `course has ${course.lessons.length} lessons, expected at least ${spec.lessons}`);
   }
 
   if (outline && outline.lessonCount !== course.lessons.length) {
