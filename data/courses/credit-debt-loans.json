@@ -86,7 +86,24 @@
         "cards": [
           {
             "text": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Use ₱8,000 appliance today"
+                },
+                {
+                  "label": "Promise to repay"
+                },
+                {
+                  "label": "Monthly installment payments"
+                },
+                {
+                  "label": "Full amount plus interest"
+                }
+              ]
+            }
           },
           {
             "text": "When a store lets you take a phone through an installment plan, or a lender releases cash you repay monthly, you are using credit.",
@@ -418,7 +435,24 @@
         "cards": [
           {
             "text": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Borrow ₱1,000 at 5%"
+                },
+                {
+                  "label": "Month 1: owe ₱1,050"
+                },
+                {
+                  "label": "Month 2: ₱1,100"
+                },
+                {
+                  "label": "Each month adds ₱50"
+                }
+              ]
+            }
           },
           {
             "text": "With simple interest, the charge is computed on the original amount, so it grows steadily as time passes.",
@@ -761,7 +795,34 @@
         "cards": [
           {
             "text": "Loans come in shapes matched to different needs.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Personal loan",
+                  "items": [
+                    "cash, general purposes",
+                    "monthly installments",
+                    "medical bills"
+                  ]
+                },
+                {
+                  "label": "Purchase financing",
+                  "items": [
+                    "phone installment plans",
+                    "tied to the item"
+                  ]
+                },
+                {
+                  "label": "Business loan",
+                  "items": [
+                    "eatery stove",
+                    "stock, equipment"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A personal or salary loan gives cash for general purposes and is repaid in monthly installments.",
@@ -1088,7 +1149,14 @@
         "cards": [
           {
             "text": "Comparing loans means looking past the monthly payment to the total you will actually pay.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Offer A",
+              "afterLabel": "Offer B",
+              "beforeNote": "₱5,500 total, ₱1,100 monthly, five months",
+              "afterNote": "₱5,300 total, ₱530 monthly, ten months"
+            }
           },
           {
             "text": "A fair comparison adds the principal, all interest and every fee, then checks the monthly amount against your real budget.",
@@ -1405,7 +1473,33 @@
         "cards": [
           {
             "text": "Borrowing always carries risks worth naming before you sign.",
-            "icon": "alert-circle"
+            "icon": "alert-circle",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Default",
+                  "items": [
+                    "payments stop",
+                    "debt grows instead"
+                  ]
+                },
+                {
+                  "label": "Collateral",
+                  "items": [
+                    "motorcycle could be lost",
+                    "item pledged as security"
+                  ]
+                },
+                {
+                  "label": "Ripple effects",
+                  "items": [
+                    "family budget strain",
+                    "harder future borrowing"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "The biggest is default: if income drops and payments stop, interest and penalties can make the debt grow instead of shrink.",
@@ -1711,7 +1805,24 @@
         "cards": [
           {
             "text": "Overborrowing happens when loan payments start crowding out the money needed for daily life.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Total monthly debt payments"
+                },
+                {
+                  "label": "Compare with monthly income"
+                },
+                {
+                  "label": "₱4,000 of ₱12,000"
+                },
+                {
+                  "label": "Before food or fare"
+                }
+              ]
+            }
           },
           {
             "text": "Warning signs include borrowing from one source to repay another, or covering food and rent with new debt.",
@@ -2057,7 +2168,24 @@
         "cards": [
           {
             "text": "A repayment plan turns scattered debts into one ordered list.",
-            "icon": "card"
+            "icon": "card",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "List every debt's details"
+                },
+                {
+                  "label": "Cover food, utilities first"
+                },
+                {
+                  "label": "Extra ₱500 attacks high interest"
+                },
+                {
+                  "label": "Pay on time, always"
+                }
+              ]
+            }
           },
           {
             "text": "Start by writing every debt with its balance, rate and due date, then confirm essentials like food and utilities are covered before extra payments.",
@@ -2390,7 +2518,14 @@
         "cards": [
           {
             "text": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Predatory lender",
+              "afterLabel": "Legitimate lender",
+              "beforeNote": "₱100 borrowed, ₱150 due weekly",
+              "afterNote": "Written terms, no upfront fees"
+            }
           },
           {
             "text": "Legitimate lenders state terms in writing and never demand upfront fees for promised approvals.",
@@ -2745,7 +2880,24 @@
         "cards": [
           {
             "text": "Responsible credit habits are built one repayment at a time.",
-            "icon": "card"
+            "icon": "card",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Borrow ₱2,000, budget fits"
+                },
+                {
+                  "label": "Read terms before signing"
+                },
+                {
+                  "label": "Repay exactly as scheduled"
+                },
+                {
+                  "label": "Next credit easier, cheaper"
+                }
+              ]
+            }
           },
           {
             "text": "Borrow only amounts that fit your budget, read every term before signing, and treat due dates as fixed appointments.",

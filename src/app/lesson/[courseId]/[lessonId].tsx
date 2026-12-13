@@ -24,6 +24,7 @@ import type {
   AnswerCheckResult,
   ChatReplyQuestion,
   FixSessionState,
+  LessonIntroCard,
   LessonSessionState,
   MatchPairsQuestion,
   Question,
@@ -36,6 +37,7 @@ import type {
 
 import { CompanionMascot, type MascotState } from '@/components/characters/CompanionMascot';
 import { ExerciseRenderer } from '@/components/exercises';
+import { CardVisual } from '@/components/visuals';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { FeedbackFooter, answerIsMonospace } from '@/components/ui/FeedbackFooter';
@@ -295,6 +297,68 @@ function PopIn({ children }: { children: ReactNode }) {
   const anim = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
   return <Animated.View style={anim}>{children}</Animated.View>;
 }
+
+/**
+ * One learn-card body: icon, big idea text, optional teaching illustration
+ * (CardVisual), optional concrete example. Shared by the intro gateway and
+ * the interleaved card steps so both always render identically.
+ */
+function LearnCardBody({ card }: { card: LessonIntroCard }) {
+  const C = useThemeColors();
+  return (
+    <>
+      {card.icon ? (
+        <View style={[lessonCardStyles.cardIconWrap, { borderColor: C.outline, backgroundColor: C.secondaryBlue }]}>
+          <Ionicons name={card.icon as keyof typeof Ionicons.glyphMap} size={30} color={C.primary} />
+        </View>
+      ) : null}
+      <Text style={lessonCardStyles.cardText}>{card.text}</Text>
+      {card.visual ? <CardVisual visual={card.visual} /> : null}
+      {card.example ? (
+        <View style={[lessonCardStyles.exampleChip, { backgroundColor: C.mint, borderColor: C.outline }]}>
+          <Ionicons name="bulb" size={13} color={C.navy} />
+          <Text style={lessonCardStyles.exampleText}>{card.example}</Text>
+        </View>
+      ) : null}
+    </>
+  );
+}
+
+/**
+ * Styles for LearnCardBody (kept outside the component so the card body
+ * re-renders cheaply; the palette is applied inline per usage site).
+ */
+const lessonCardStyles = StyleSheet.create({
+  cardIconWrap: {
+    width: 64,
+    height: 64,
+    borderRadius: 20,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardText: {
+    fontFamily: FONT.bold,
+    fontSize: 20,
+    lineHeight: 30,
+  },
+  exampleChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 2,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    maxWidth: '100%',
+  },
+  exampleText: {
+    fontFamily: FONT.semibold,
+    fontSize: 13,
+    lineHeight: 18,
+    flexShrink: 1,
+  },
+});
 
 /**
  * Short summary of the learner's final submission for the results review
@@ -1214,28 +1278,18 @@ export default function LessonScreen() {
             showsVerticalScrollIndicator={false}
           >
             {/* Compact header: title + ONE meta line (replaces the two long
-                intro cards and the objective pill wall) */}
+                intro cards and the objective pill wall). XP lives in the top
+                bar chip only - no duplicated metadata. */}
             <View style={styles.compactHeader}>
               <Text style={styles.lessonTitle}>{lesson.title}</Text>
               <Text style={styles.compactMeta}>
-                {lesson.questions.length} quick exercises · up to {totalXpOfLesson + 20} XP
+                {lesson.questions.length} quick exercises
               </Text>
             </View>
 
-            {/* THE big card: one idea, ~20px text, optional icon + example */}
+            {/* THE big card: one idea, ~20px text, optional icon + visual */}
             <View style={[styles.learnCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
-              {card.icon ? (
-                <View style={[styles.cardIconWrap, { borderColor: C.outline, backgroundColor: C.secondaryBlue }]}>
-                  <Ionicons name={card.icon as keyof typeof Ionicons.glyphMap} size={30} color={C.primary} />
-                </View>
-              ) : null}
-              <Text style={styles.cardText}>{card.text}</Text>
-              {card.example ? (
-                <View style={[styles.exampleChip, { backgroundColor: C.mint, borderColor: C.outline }]}>
-                  <Ionicons name="bulb" size={13} color={C.navy} />
-                  <Text style={styles.exampleText}>{card.example}</Text>
-                </View>
-              ) : null}
+              <LearnCardBody card={card} />
             </View>
 
             {/* Equipped companion, idle, decorative corner */}
@@ -1910,18 +1964,7 @@ export default function LessonScreen() {
         >
           {card ? (
             <View style={[styles.learnCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
-              {card.icon ? (
-                <View style={[styles.cardIconWrap, { borderColor: C.outline, backgroundColor: C.secondaryBlue }]}>
-                  <Ionicons name={card.icon as keyof typeof Ionicons.glyphMap} size={30} color={C.primary} />
-                </View>
-              ) : null}
-              <Text style={styles.cardText}>{card.text}</Text>
-              {card.example ? (
-                <View style={[styles.exampleChip, { backgroundColor: C.mint, borderColor: C.outline }]}>
-                  <Ionicons name="bulb" size={13} color={C.navy} />
-                  <Text style={styles.exampleText}>{card.example}</Text>
-                </View>
-              ) : null}
+              <LearnCardBody card={card} />
             </View>
           ) : null}
 
@@ -2072,7 +2115,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     fontFamily: FONT.semibold,
     fontSize: 14,
     color: C.primary,
-    marginTop: -SPACING.md + 4,
+    marginTop: 2,
   },
   introBody: {
     fontFamily: FONT.regular,
@@ -2122,7 +2165,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     gap: SPACING.sm,
   },
   questSprite: {
-    marginLeft: -10,
+    transform: [{ translateX: -10 }],
   },
   questMetaList: {
     flexDirection: 'row',
@@ -2180,37 +2223,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     padding: SPACING.xl,
     gap: SPACING.lg,
     alignItems: 'flex-start',
-  },
-  cardIconWrap: {
-    width: 64,
-    height: 64,
-    borderRadius: 20,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cardText: {
-    fontFamily: FONT.bold,
-    fontSize: 20,
-    lineHeight: 30,
-    color: C.navy,
-  },
-  exampleChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    borderWidth: 2,
-    borderRadius: RADIUS.md,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: SPACING.sm,
-    maxWidth: '100%',
-  },
-  exampleText: {
-    fontFamily: FONT.semibold,
-    fontSize: 13,
-    lineHeight: 18,
-    color: C.navy,
-    flexShrink: 1,
   },
   cardMascot: {
     alignSelf: 'flex-end',

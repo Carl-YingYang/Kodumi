@@ -190,7 +190,7 @@ export function CourseSwitcher({
                   value={summary.lessonsTotal > 0 ? summary.lessonsDone : 0}
                   max={Math.max(1, summary.lessonsTotal)}
                   height={10}
-                  style={{ marginTop: 8 }}
+                  style={{ marginTop: SPACING.sm }}
                 />
               </View>
             </View>
@@ -349,12 +349,12 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.md,
       borderWidth: 2,
       borderRadius: RADIUS.lg,
-      padding: SPACING.md,
+      padding: SPACING.lg,
     },
     summaryIcon: {
       width: 46,
       height: 46,
-      borderRadius: 14,
+      borderRadius: RADIUS.md,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
@@ -428,7 +428,7 @@ const makeStyles = (C: Palette) =>
       right: -7,
       width: 22,
       height: 22,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
@@ -439,7 +439,7 @@ const makeStyles = (C: Palette) =>
       right: -7,
       width: 22,
       height: 22,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

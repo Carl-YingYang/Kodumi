@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react
 
 import { Chip, NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { TERMS } from '@/constants/terms';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
@@ -283,7 +283,7 @@ const makeStyles = (C: Palette) =>
     chevron: {
       width: 34,
       height: 34,
-      borderRadius: 11,
+      borderRadius: RADIUS.sm,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

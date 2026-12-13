@@ -16,6 +16,7 @@ import { Chip, NeoCard, ProgressBar, SectionTitle } from '@/components/ui/primit
 import { NeoButton } from '@/components/ui/NeoButton';
 import { StatusBarScrim } from '@/components/ui/StatusBarScrim';
 import { DifficultyStars } from '@/components/courses/DifficultyStars';
+import { CourseHeroArt } from '@/components/visuals';
 import { useToast } from '@/components/ui/Toast';
 import {
   LearningPathMilestone,
@@ -236,10 +237,6 @@ export default function CourseOverviewScreen() {
   const accent = accents[course.accent] ?? C.secondaryBlue;
   const courseStarted = completedCount + testedCount > 0;
   const courseFinished = !nextLesson;
-  const totalQuestionXp = order.reduce(
-    (sum, lesson) => sum + lesson.questions.reduce((qSum, q) => qSum + q.xp, 0),
-    0,
-  );
 
   return (
     <View style={styles.root}>
@@ -262,19 +259,18 @@ export default function CourseOverviewScreen() {
             <Ionicons name="chevron-back" size={26} color={C.navy} />
           </Pressable>
           <Chip label={course.language} icon="code-slash" bg={accent} />
-          <Chip
-            label={course.difficulty}
-            icon="barbell"
-            bg={C.surface}
-            textStyle={{ textTransform: 'capitalize' }}
-          />
           <DifficultyStars stars={course.difficultyStars} difficulty={course.difficulty} size={12} style={{ marginLeft: 4 }} />
         </View>
 
         <Text style={styles.courseTitle}>{course.title}</Text>
-        <Text style={styles.courseDesc}>{course.description}</Text>
+        <Text style={styles.courseDesc} numberOfLines={3}>{course.description}</Text>
 
-        {/* Real stats row: units, lessons, estimated duration, XP potential */}
+        {/* Subject hero scene: the illustration says what this course is
+            about before any stat or description is read (offline View art). */}
+        <CourseHeroArt language={course.language} tint={accent} />
+
+        {/* Real stats row: units, lessons, estimated duration (XP potential
+            lives in the progress card meta - one place, not duplicated) */}
         <View style={styles.statsRow}>
           <View style={[styles.stat, { backgroundColor: C.surface, borderColor: C.outline }]}>
             <Ionicons name="layers" size={13} color={C.textMuted} />
@@ -294,10 +290,6 @@ export default function CourseOverviewScreen() {
               Est. {estimatedDurationLabel(order.length)}
             </Text>
           </View>
-          <View style={[styles.stat, { backgroundColor: C.surface, borderColor: C.outline }]}>
-            <Ionicons name="flash" size={13} color={C.gold} />
-            <Text style={[styles.statText, { color: C.navy }]}>{totalQuestionXp} XP</Text>
-          </View>
         </View>
 
         {/* Progress summary + continue action */}
@@ -306,22 +298,12 @@ export default function CourseOverviewScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.summaryTitle}>Course progress</Text>
               <Text style={styles.summaryMeta}>
-                {completedCount} completed · {testedCount} tested out · {order.length} total lessons
+                {completedCount + testedCount} of {order.length} lessons · {activeProgress.xp} XP earned
               </Text>
             </View>
             <Chip label={`${percent}%`} icon="stats-chart" bg={C.surface} />
           </View>
           <ProgressBar value={percent} max={100} style={{ marginTop: SPACING.md }} />
-          <View style={styles.summaryChips}>
-            <Chip label={`${activeProgress.xp} course XP`} icon="flash" bg={C.yellow} />
-            {course.courseExam ? (
-              <Chip
-                label={`Final exam: ${course.courseExam.questionCount} questions`}
-                icon="library"
-                bg={C.surface}
-              />
-            ) : null}
-          </View>
           {nextLesson ? (
             <NeoButton
               label={courseStarted ? `Continue: ${nextLesson.title}` : 'Start course'}
@@ -494,7 +476,7 @@ const makeStyles = (C: Palette) =>
       color: C.navy,
     },
     content: {
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       gap: SPACING.lg,
     },
     headerRow: {
@@ -520,7 +502,6 @@ const makeStyles = (C: Palette) =>
       lineHeight: 21,
       color: C.navy,
       opacity: 0.8,
-      marginTop: -SPACING.md,
     },
     summaryTop: {
       flexDirection: 'row',
@@ -539,17 +520,10 @@ const makeStyles = (C: Palette) =>
       opacity: 0.75,
       marginTop: 2,
     },
-    summaryChips: {
-      flexDirection: 'row',
-      gap: SPACING.sm,
-      marginTop: SPACING.md,
-      flexWrap: 'wrap',
-    },
     statsRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
       gap: SPACING.sm,
-      marginTop: -SPACING.sm,
     },
     stat: {
       flexDirection: 'row',

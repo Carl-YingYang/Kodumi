@@ -367,9 +367,9 @@ export default function ExamScreen() {
         <NeoCard>
           <Text style={styles.errorTitle}>{courseError ?? 'Exam not found'}</Text>
           {courseError ? (
-            <NeoButton label="Try again" icon="refresh" onPress={retryCourse} style={{ marginTop: 12 }} />
+            <NeoButton label="Try again" icon="refresh" onPress={retryCourse} style={{ marginTop: SPACING.md }} />
           ) : null}
-          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: 12 }} />
+          <NeoButton label="Back" icon="arrow-back" onPress={() => router.back()} style={{ marginTop: SPACING.md }} />
         </NeoCard>
       </View>
     );
@@ -819,7 +819,7 @@ export default function ExamScreen() {
             label="Back to course"
             icon="arrow-back"
             onPress={() => router.replace({ pathname: '/course/[courseId]', params: { courseId: course.id } })}
-            style={{ marginTop: 12 }}
+            style={{ marginTop: SPACING.md }}
           />
         </NeoCard>
       </View>
@@ -1048,7 +1048,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     padding: SPACING.xl,
   },
   content: {
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xl,
     paddingBottom: 60,
     gap: SPACING.lg,
   },
@@ -1069,7 +1069,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     lineHeight: 21,
     color: C.navy,
     opacity: 0.8,
-    marginTop: -SPACING.md + 2,
   },
   introRow: {
     flexDirection: 'row',
@@ -1141,7 +1140,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   quizHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.sm,
     gap: SPACING.md,
   },
@@ -1160,7 +1159,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xl,
     paddingBottom: SPACING.sm,
   },
   dot: {
@@ -1225,7 +1224,7 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     backgroundColor: C.surface,
     borderTopWidth: 2.5,
     borderTopColor: C.outline,
-    paddingHorizontal: SPACING.lg,
+    paddingHorizontal: SPACING.xl,
     paddingTop: SPACING.md,
   },
   explanation: {

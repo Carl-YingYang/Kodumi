@@ -85,7 +85,24 @@
         "cards": [
           {
             "text": "Good customer service is meeting the customer's need while making them feel respected and welcome.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Acknowledge people promptly"
+                },
+                {
+                  "label": "Listen while they speak"
+                },
+                {
+                  "label": "Follow through on promises"
+                },
+                {
+                  "label": "Hundredth treated like first"
+                }
+              ]
+            }
           },
           {
             "text": "Products can be copied easily, but the feeling a customer walks away with is your real difference.",
@@ -413,7 +430,14 @@
         "cards": [
           {
             "text": "Customers state requests, but what they buy is really a need.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Request: new phone",
+              "afterLabel": "Need: lasting battery",
+              "beforeNote": "What he first asks",
+              "afterNote": "Replacement battery solves it cheaply"
+            }
           },
           {
             "text": "A man walks into a phone repair shop announcing he needs a new phone.",
@@ -747,7 +771,24 @@
         "cards": [
           {
             "text": "Active listening means giving your full attention, letting the customer finish and proving you heard them before you respond.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Let the customer finish"
+                },
+                {
+                  "label": "Ask open questions"
+                },
+                {
+                  "label": "Pin down specifics"
+                },
+                {
+                  "label": "Paraphrase it back"
+                }
+              ]
+            }
           },
           {
             "text": "A salon receptionist who types while a client talks will miss the key detail that the client's scalp is sensitive.",
@@ -1059,7 +1100,14 @@
         "cards": [
           {
             "text": "Professional communication is clear, polite and honest, whatever channel you use.",
-            "icon": "chatbubbles"
+            "icon": "chatbubbles",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Sorry, those are rules",
+              "afterLabel": "Apologize, explain, offer alternative",
+              "beforeNote": "Blunt; loses the customer",
+              "afterNote": "Rule plus what I can do"
+            }
           },
           {
             "text": "Face to face, your tone and posture speak with your words.",
@@ -1393,7 +1441,24 @@
         "cards": [
           {
             "text": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "State strengths truthfully"
+                },
+                {
+                  "label": "Admit limits plainly"
+                },
+                {
+                  "label": "Explain the trade-off"
+                },
+                {
+                  "label": "Recommend what actually fits"
+                }
+              ]
+            }
           },
           {
             "text": "Exaggerated promises create refunds, bad reviews and shame at the next encounter.",
@@ -1700,7 +1765,24 @@
         "cards": [
           {
             "text": "Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Listen fully, uninterrupted"
+                },
+                {
+                  "label": "Acknowledge the feeling"
+                },
+                {
+                  "label": "Apologize for the experience"
+                },
+                {
+                  "label": "Remake the drink right away"
+                }
+              ]
+            }
           },
           {
             "text": "Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away.",
@@ -2010,7 +2092,34 @@
         "cards": [
           {
             "text": "Fair resolution means investigating before deciding and giving the customer real options within your policy.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Investigate first",
+                  "items": [
+                    "Recheck the unit",
+                    "Ask when it glitches"
+                  ]
+                },
+                {
+                  "label": "Real options",
+                  "items": [
+                    "Free recheck",
+                    "Repair redo",
+                    "Partial refund"
+                  ]
+                },
+                {
+                  "label": "Not resolution",
+                  "items": [
+                    "Flat no refunds",
+                    "Impossible promises"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears.",
@@ -2344,7 +2453,24 @@
         "cards": [
           {
             "text": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Repair done today"
+                },
+                {
+                  "label": "Next day: check-in text"
+                },
+                {
+                  "label": "Visits: prepare the usual"
+                },
+                {
+                  "label": "Later: honest updates"
+                }
+              ]
+            }
           },
           {
             "text": "Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken.",

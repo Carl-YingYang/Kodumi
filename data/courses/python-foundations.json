@@ -167,7 +167,21 @@
         "cards": [
           {
             "text": "Python is a friendly coding language used for apps, AI, and automation.",
-            "icon": "code-slash"
+            "icon": "code-slash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "You write a command"
+                },
+                {
+                  "label": "Python reads it"
+                },
+                {
+                  "label": "App, AI, or bot runs"
+                }
+              ]
+            }
           },
           {
             "text": "You write short commands; Python runs them top to bottom.",
@@ -320,7 +334,7 @@
             }
           ],
           "correctAnswerId": "l01-q4-a1",
-          "explanation": "print(\"Hi\") is valid: name, brackets, quoted text. The others miss brackets or quotes.",
+          "explanation": "Python is a popular programming language. A program is a list of instructions in order; beginners like Python because its code is short and readable.",
           "xp": 12,
           "left": [
             {
@@ -353,7 +367,7 @@
           "correctPairs": [
             {
               "leftId": "l01-q4-l0",
-              "rightId": "l01-q4-r2"
+              "rightId": "l01-q4-r0"
             },
             {
               "leftId": "l01-q4-l1",
@@ -361,7 +375,7 @@
             },
             {
               "leftId": "l01-q4-l2",
-              "rightId": "l01-q4-r0"
+              "rightId": "l01-q4-r2"
             }
           ],
           "cardIndex": 1
@@ -497,12 +511,12 @@
           "type": "arrange_code",
           "difficulty": 1,
           "prompt": "Put the lines in the right order so the program prints Luna and then Welcome!",
-          "explanation": "A variable must be created before it is used. print(\"Welcome!\") comes first, then name is stored, then print(name) can show it.",
+          "explanation": "A variable must be created before it is used: name stores \"Luna\" first, then print(name) shows it, and print(\"Welcome!\") greets at the end.",
           "xp": 12,
           "blocks": [
-            "print(\"Welcome!\")",
             "name = \"Luna\"",
-            "print(name)"
+            "print(name)",
+            "print(\"Welcome!\")"
           ],
           "cardIndex": 2
         },
@@ -605,7 +619,14 @@
         "cards": [
           {
             "text": "print() writes anything you give it onto the screen.",
-            "icon": "chatbox"
+            "icon": "chatbox",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "print(Kumusta)",
+              "afterLabel": "print('Kumusta')",
+              "beforeNote": "No quotes: Python errors",
+              "afterNote": "Quoted text prints fine"
+            }
           },
           {
             "text": "Text needs quotes: print('Kumusta'). Numbers do not.",
@@ -1044,7 +1065,21 @@
         "cards": [
           {
             "text": "Comments are notes for humans. Python ignores them completely.",
-            "icon": "pencil"
+            "icon": "pencil",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Line with # note"
+                },
+                {
+                  "label": "Python skips it"
+                },
+                {
+                  "label": "Next line runs"
+                }
+              ]
+            }
           },
           {
             "text": "Start a comment with #. Everything after # on that line is skipped.",

@@ -377,8 +377,8 @@ const makeStyles = (C: Palette) =>
       textShadowRadius: 6,
     },
     mascot: {
-      // Nudge the small mascot into the row's optical line without transforms.
-      marginLeft: -6,
+      // Nudge the small mascot into the row's optical line without layout shifts.
+      transform: [{ translateX: -6 }],
     },
     title: {
       flex: 1,

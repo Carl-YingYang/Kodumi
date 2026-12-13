@@ -94,7 +94,8 @@ const styles = StyleSheet.create({
   knob: {
     position: "absolute",
     top: (32 - KNOB) / 2,
-    marginLeft: -KNOB / 2,
+    // Centered on the value point via transform (no negative margins).
+    transform: [{ translateX: -KNOB / 2 }],
     width: KNOB,
     height: KNOB,
     borderRadius: KNOB / 2,

@@ -1,6 +1,9 @@
 /**
  * AllocateBudgetExercise renders the allocate_budget type.
  *
+ * Visual metaphor: ENVELOPE budgeting — each category is an envelope card
+ * with an accent-tinted header strip (mail badge + label + amount pill) and
+ * an allocation bar (slider) below; a live total meter tracks the wallet.
  * Each category gets a slider (coarse) plus fine +/- steppers so any exact
  * amount within [0, total] is reachable. A live remaining-total indicator
  * shows how much is still unallocated; validity feedback on submit comes
@@ -9,7 +12,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { NeoButton } from '@/components/ui/NeoButton';
@@ -19,6 +22,7 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import type { AllocateBudgetQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { PressableScale } from './motion';
 
 /** Amounts are whole numbers (authoring contract uses integer money). */
 function roundAmount(value: number): number {
@@ -56,6 +60,9 @@ export function AllocateBudgetExercise({
   // Negative remaining = overspent (shown in coral by the caller styles).
   const overBudget = remaining < 0;
 
+  /** Accent rotation so every envelope reads as its own slot. */
+  const envelopeAccents = [C.secondaryBlue, C.lavender, C.mint, C.yellow];
+
   const setAmount = (categoryId: string, value: number) => {
     if (locked) return;
     setAllocation((current) => ({ ...current, [categoryId]: Math.max(0, roundAmount(value)) }));
@@ -69,9 +76,25 @@ export function AllocateBudgetExercise({
     });
   };
 
+  const hint = !locked
+    ? overBudget
+      ? `Over budget by ${currency} ${Math.abs(remaining)} — reduce an envelope.`
+      : balanced
+        ? 'Fully allocated — check the budget when you are ready.'
+        : `${currency} ${remaining} left to allocate — spread it across the envelopes.`
+    : null;
+
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {hint ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {hint}
+          </Text>
+        ) : null}
+      </View>
 
       {/* Live total meter */}
       <View
@@ -96,9 +119,9 @@ export function AllocateBudgetExercise({
         </Text>
       </View>
 
-      {/* Per-category rows */}
+      {/* Envelope rows */}
       <View style={styles.rows}>
-        {question.categories.map((category) => {
+        {question.categories.map((category, index) => {
           const value = allocation[category.id] ?? 0;
           const sliderMax = Math.max(category.max ?? question.total, question.total === 0 ? 1 : question.total);
           return (
@@ -106,11 +129,17 @@ export function AllocateBudgetExercise({
               key={category.id}
               style={[styles.categoryCard, { backgroundColor: C.surface, borderColor: C.outline }]}
             >
-              <View style={styles.categoryHeader}>
+              <View
+                style={[
+                  styles.envelopeHeader,
+                  { backgroundColor: envelopeAccents[index % envelopeAccents.length], borderColor: C.outline },
+                ]}
+              >
+                <Ionicons name="mail" size={14} color={C.navy} />
                 <Text style={[styles.categoryLabel, { color: C.navy }]} numberOfLines={1}>
                   {category.label}
                 </Text>
-                <View style={[styles.amountPill, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+                <View style={[styles.amountPill, { backgroundColor: C.surface, borderColor: C.outline }]}>
                   <Text style={[styles.amountText, { color: C.navy }]}>
                     {currency} {value}
                   </Text>
@@ -135,32 +164,24 @@ export function AllocateBudgetExercise({
               )}
               {!locked ? (
                 <View style={styles.stepperRow}>
-                  <Pressable
+                  <PressableScale
                     onPress={() => adjust(category.id, -1, sliderMax)}
                     accessibilityRole="button"
                     accessibilityLabel={`Decrease ${category.label} by one`}
                     hitSlop={8}
-                    style={({ pressed }) => [
-                      styles.stepperButton,
-                      { backgroundColor: C.secondaryBlue, borderColor: C.outline },
-                      pressed && styles.stepperPressed,
-                    ]}
+                    style={[styles.stepperButton, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}
                   >
                     <Ionicons name="remove" size={16} color={C.navy} />
-                  </Pressable>
-                  <Pressable
+                  </PressableScale>
+                  <PressableScale
                     onPress={() => adjust(category.id, 1, sliderMax)}
                     accessibilityRole="button"
                     accessibilityLabel={`Increase ${category.label} by one`}
                     hitSlop={8}
-                    style={({ pressed }) => [
-                      styles.stepperButton,
-                      { backgroundColor: C.secondaryBlue, borderColor: C.outline },
-                      pressed && styles.stepperPressed,
-                    ]}
+                    style={[styles.stepperButton, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}
                   >
                     <Ionicons name="add" size={16} color={C.navy} />
-                  </Pressable>
+                  </PressableScale>
                 </View>
               ) : null}
             </View>
@@ -202,6 +223,14 @@ function seedAllocation(
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
+    hint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      color: C.textMuted,
+    },
     totalCard: {
       borderWidth: 2.5,
       borderRadius: RADIUS.md,
@@ -242,13 +271,18 @@ const makeStyles = (C: Palette) =>
       padding: SPACING.md,
       gap: SPACING.xs,
     },
-    categoryHeader: {
+    envelopeHeader: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
+      borderWidth: 2,
+      borderRadius: RADIUS.sm,
+      paddingHorizontal: SPACING.sm,
+      paddingVertical: 6,
     },
     categoryLabel: {
       flex: 1,
+      minWidth: 0,
       fontFamily: FONT.bold,
       fontSize: 14.5,
     },
@@ -288,9 +322,5 @@ const makeStyles = (C: Palette) =>
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    stepperPressed: {
-      transform: [{ translateY: 1 }],
-      opacity: 0.85,
     },
   });

@@ -87,7 +87,34 @@
         "cards": [
           {
             "text": "Personal finance is how you manage your own money: what comes in, what goes out, what you keep, and how you protect it.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Comes in",
+                  "items": [
+                    "₱500 weekly allowance",
+                    "birthday gift ₱200"
+                  ]
+                },
+                {
+                  "label": "Goes out",
+                  "items": [
+                    "jeepney fare",
+                    "simple meals",
+                    "cellphone load"
+                  ]
+                },
+                {
+                  "label": "You keep",
+                  "items": [
+                    "savings envelope",
+                    "laptop fund"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "It covers everyday choices like jeepney fare and cellphone load, bigger plans like saving for a laptop, and safety habits like avoiding scams.",
@@ -409,7 +436,24 @@
         "cards": [
           {
             "text": "A financial goal is a money target you can actually check.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Choose what to save"
+                },
+                {
+                  "label": "Name amount: ₱600"
+                },
+                {
+                  "label": "Set deadline: eight weeks"
+                },
+                {
+                  "label": "Check weekly: ₱75"
+                }
+              ]
+            }
           },
           {
             "text": "A useful goal names three things: what you are saving for, how much, and by when.",
@@ -700,7 +744,14 @@
         "cards": [
           {
             "text": "Income is any money that comes in.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Regular: ₱500 weekly",
+              "afterLabel": "Occasional: ₱200 gift",
+              "beforeNote": "Arrives on schedule; budget with it",
+              "afterNote": "Bonus, not a promise"
+            }
           },
           {
             "text": "For students and young adults the sources are often mixed.",
@@ -1022,7 +1073,14 @@
         "cards": [
           {
             "text": "A need is something required for your health, safety or schooling.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Needs: fare, meals",
+              "afterLabel": "Wants: milk tea, skins",
+              "beforeNote": "Required for health, school, safety",
+              "afterNote": "Nice extras; trim when tight"
+            }
           },
           {
             "text": "A want is something nice that is not required.",
@@ -1349,7 +1407,24 @@
         "cards": [
           {
             "text": "Net worth is a simple snapshot: everything you own minus everything you owe.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Own: ₱350 saved"
+                },
+                {
+                  "label": "Owe: ₱100 loan"
+                },
+                {
+                  "label": "Subtract owed from owned"
+                },
+                {
+                  "label": "Net worth: ₱250"
+                }
+              ]
+            }
           },
           {
             "text": "What you own includes cash in your pocket, money saved in a jar or a mobile e-wallet, and items that still have value.",
@@ -1671,7 +1746,24 @@
         "cards": [
           {
             "text": "Responsible money habits are routines you repeat without forcing yourself every time.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Record expenses daily"
+                },
+                {
+                  "label": "Save weekly, any amount"
+                },
+                {
+                  "label": "Repay borrowed pesos promptly"
+                },
+                {
+                  "label": "Review money each weekend"
+                }
+              ]
+            }
           },
           {
             "text": "Common ones include writing down what you spend, keeping some money unspent each week, paying back borrowed amounts promptly, and reviewing your money every weekend.",
@@ -1985,7 +2077,24 @@
         "cards": [
           {
             "text": "A money plan is a decision, made in advance, about where your money will go.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "List money in: ₱500"
+                },
+                {
+                  "label": "Group savings, needs, wants"
+                },
+                {
+                  "label": "Assign each group amounts"
+                },
+                {
+                  "label": "Total must match ₱500"
+                }
+              ]
+            }
           },
           {
             "text": "First, write the money you expect to receive, like a ₱500 weekly allowance.",
@@ -2322,7 +2431,28 @@
         "cards": [
           {
             "text": "An emergency fund is money you set aside for genuine surprises: sudden medicine, a family crisis that needs support, or an urgent school requirement.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Real emergencies",
+                  "items": [
+                    "sudden medicine",
+                    "family crisis support",
+                    "urgent school requirement"
+                  ]
+                },
+                {
+                  "label": "Not emergencies",
+                  "items": [
+                    "sales",
+                    "new game releases",
+                    "known birthdays"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "It is not for sales, new game releases, or birthdays you already know about; those are planned expenses, not emergencies.",
@@ -2628,7 +2758,14 @@
         "cards": [
           {
             "text": "Scams follow familiar patterns, and learning the patterns protects your money.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "'Guaranteed profit!' pitch",
+              "afterLabel": "Pause, verify, protect",
+              "beforeNote": "Pressure, codes, pay-first demands",
+              "afterNote": "Never share codes or passwords"
+            }
           },
           {
             "text": "Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything.",
@@ -2940,7 +3077,24 @@
         "cards": [
           {
             "text": "A personal finance plan gathers this course into one page.",
-            "icon": "map"
+            "icon": "map",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Allowance ₱500 arrives"
+                },
+                {
+                  "label": "₱350 fare, food needs"
+                },
+                {
+                  "label": "₱50 savings, ₱50 wants"
+                },
+                {
+                  "label": "₱50 tops emergency fund"
+                }
+              ]
+            }
           },
           {
             "text": "Many people also check net worth monthly to see progress.",

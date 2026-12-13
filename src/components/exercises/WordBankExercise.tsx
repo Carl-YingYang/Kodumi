@@ -1,6 +1,7 @@
 /**
  * WordBankExercise: complete a short sentence by tapping words from a bank.
- * The sentence template contains exactly one `___` blank; tapping a bank chip
+ * Visual metaphor: a sentence BUILD CARD on top and a dashed WORD-BANK chip
+ * tray below — chips travel from the tray into the blank. Tapping a bank chip
  * fills the next blank slot in order, tapping an answer chip returns it to
  * the bank. Tap-only (no keyboard, no drag), 44dp+ chips, chips never change
  * size between states so nothing jumps when feedback appears.
@@ -9,7 +10,8 @@
  * resume and Previous/Next navigation). Submits `{ wordIds: string[] }`.
  */
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
@@ -17,6 +19,7 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import type { Answer, WordBankQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { PopIn, PressableScale } from './motion';
 
 /** Splits "the quick ___ fox" into [before, after] around the single blank. */
 function splitSentence(sentence: string): [string, string] {
@@ -80,97 +83,114 @@ export function WordBankExercise({
     onSubmit({ wordIds: picked });
   };
 
+  const remaining = question.correctWordIds.length - picked.length;
+
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
-
-      {/* Sentence with the blank; the picked words fill it in order. */}
-      <View style={[styles.sentenceCard, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-        <Text style={styles.sentenceText}>
-          {before}
-          {picked.length > 0 ? ' ' : ''}
-          {picked.map((id, position) => (
-            <Text
-              key={`${id}-${position}`}
-              onPress={() => tapAnswerChip(position)}
-              style={[
-                styles.answerWord,
-                {
-                  color: locked
-                    ? question.correctWordIds[position] === id
-                      ? C.success
-                      : C.danger
-                    : C.navy,
-                },
-              ]}
-              accessibilityRole={locked ? undefined : 'button'}
-              accessibilityLabel={
-                locked ? undefined : `Remove word ${textById.get(id) ?? id}`
-              }
-            >
-              {textById.get(id) ?? '___'}
-              {position < picked.length - 1 ? ' ' : ''}
-            </Text>
-          ))}
-          {picked.length === 0 ? (
-            <Text style={[styles.blankWord, { color: C.textMuted }]}>___</Text>
-          ) : null}
-          {picked.length > 0 ? ' ' : ''}
-          {after}
-        </Text>
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {complete
+              ? 'Looks complete — tap a word above to remove it, or check the answer.'
+              : `Tap ${remaining} more word${remaining === 1 ? '' : 's'} from the bank below.`}
+          </Text>
+        ) : null}
       </View>
 
-      {/* Hint */}
-      {!locked ? (
-        <Text style={styles.hint}>
-          {complete
-            ? 'Looks complete - tap a word above to remove it, or check the answer.'
-            : `Tap ${question.correctWordIds.length - picked.length} more word${
-                question.correctWordIds.length - picked.length === 1 ? '' : 's'
-              } from the bank.`}
-        </Text>
-      ) : null}
-
-      {/* Bank chips */}
-      <View style={styles.bankRow}>
-        {question.bank.map((chip: Answer) => {
-          const state = chipState(chip.id);
-          const used = state === 'used';
-          return (
-            <Pressable
-              key={chip.id}
-              onPress={() => tapBankChip(chip.id)}
-              disabled={locked || used}
-              accessibilityRole="button"
-              accessibilityLabel={`Word: ${chip.text}${used ? '. Used.' : ''}`}
-              accessibilityState={{ disabled: locked || used }}
-              style={({ pressed }) => [
-                styles.chip,
-                {
-                  backgroundColor:
-                    state === 'correct' ? C.mint
-                    : state === 'wrong' ? C.coral
-                    : used ? C.lockedBg
-                    : C.surface,
-                  borderColor:
-                    state === 'correct' ? C.success
-                    : state === 'wrong' ? C.danger
-                    : C.outline,
-                },
-                pressed && !locked && styles.pressed,
-              ]}
-            >
+      {/* Sentence build card: the picked words fill the blank in order. */}
+      <PopIn key={`sentence-${picked.length}`} from={0.94}>
+        <View style={[styles.sentenceCard, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
+          <View style={styles.sentenceHeader}>
+            <Ionicons name="create" size={13} color={C.textMuted} />
+            <Text style={styles.sentenceHeaderText}>BUILD THE SENTENCE</Text>
+          </View>
+          <Text style={styles.sentenceText}>
+            {before}
+            {picked.length > 0 ? ' ' : ''}
+            {picked.map((id, position) => (
               <Text
+                key={`${id}-${position}`}
+                onPress={() => tapAnswerChip(position)}
                 style={[
-                  styles.chipText,
-                  { color: state === 'wrong' || state === 'correct' ? C.navy : used ? C.textFaint : C.navy },
+                  styles.answerWord,
+                  {
+                    color: locked
+                      ? question.correctWordIds[position] === id
+                        ? C.success
+                        : C.danger
+                      : C.navy,
+                  },
+                ]}
+                accessibilityRole={locked ? undefined : 'button'}
+                accessibilityLabel={
+                  locked ? undefined : `Remove word ${textById.get(id) ?? id}`
+                }
+              >
+                {textById.get(id) ?? '___'}
+                {position < picked.length - 1 ? ' ' : ''}
+              </Text>
+            ))}
+            {picked.length === 0 ? (
+              <Text style={[styles.blankWord, { color: C.textMuted }]}>___</Text>
+            ) : null}
+            {picked.length > 0 ? ' ' : ''}
+            {after}
+          </Text>
+        </View>
+      </PopIn>
+
+      {/* Word-bank tray: dashed drop-in source; used chips dim + check. */}
+      <View style={[styles.bankTray, { borderColor: C.outline, backgroundColor: C.background }]}>
+        <View style={styles.bankHeader}>
+          <Ionicons name="grid" size={13} color={C.textMuted} />
+          <Text style={styles.bankHeaderText}>WORD BANK</Text>
+        </View>
+        <View style={styles.bankRow}>
+          {question.bank.map((chip: Answer) => {
+            const state = chipState(chip.id);
+            const used = state === 'used';
+            return (
+              <PressableScale
+                key={chip.id}
+                onPress={() => tapBankChip(chip.id)}
+                disabled={locked || used}
+                accessibilityRole="button"
+                accessibilityLabel={`Word: ${chip.text}${used ? '. Used.' : ''}`}
+                accessibilityState={{ disabled: locked || used, selected: used }}
+                style={[
+                  styles.chip,
+                  {
+                    backgroundColor:
+                      state === 'correct' ? C.mint
+                      : state === 'wrong' ? C.coral
+                      : used ? C.lockedBg
+                      : C.surface,
+                    borderColor:
+                      state === 'correct' ? C.success
+                      : state === 'wrong' ? C.danger
+                      : used ? C.gold
+                      : C.outline,
+                    opacity: used ? 0.75 : 1,
+                  },
                 ]}
               >
-                {chip.text}
-              </Text>
-            </Pressable>
-          );
-        })}
+                <Text
+                  style={[
+                    styles.chipText,
+                    { color: state === 'wrong' || state === 'correct' ? C.navy : used ? C.textFaint : C.navy },
+                  ]}
+                >
+                  {chip.text}
+                </Text>
+                {state === 'correct' ? <Ionicons name="checkmark" size={14} color={C.success} /> : null}
+                {state === 'wrong' ? <Ionicons name="close" size={14} color={C.danger} /> : null}
+                {used ? <Ionicons name="checkmark" size={14} color={C.gold} /> : null}
+              </PressableScale>
+            );
+          })}
+        </View>
       </View>
 
       {!locked ? (
@@ -189,17 +209,31 @@ export function WordBankExercise({
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
     hint: {
       fontFamily: FONT.semibold,
       fontSize: 12,
       lineHeight: 17,
       color: C.textMuted,
-      marginTop: -SPACING.sm,
     },
     sentenceCard: {
       borderWidth: 2.5,
       borderRadius: RADIUS.lg,
       padding: SPACING.lg,
+      gap: SPACING.xs,
+    },
+    sentenceHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+    },
+    sentenceHeaderText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 10.5,
+      letterSpacing: 1,
+      color: C.textMuted,
     },
     sentenceText: {
       fontFamily: FONT.semibold,
@@ -217,6 +251,24 @@ const makeStyles = (C: Palette) =>
       fontSize: 16.5,
       letterSpacing: 2,
     },
+    bankTray: {
+      borderWidth: 2,
+      borderStyle: 'dashed',
+      borderRadius: RADIUS.lg,
+      padding: SPACING.md,
+      gap: SPACING.sm,
+    },
+    bankHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+    },
+    bankHeaderText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 10.5,
+      letterSpacing: 1,
+      color: C.textMuted,
+    },
     bankRow: {
       flexDirection: 'row',
       flexWrap: 'wrap',
@@ -227,14 +279,13 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.md,
       paddingHorizontal: SPACING.md,
       minHeight: 44,
+      flexDirection: 'row',
+      alignItems: 'center',
       justifyContent: 'center',
+      gap: 5,
     },
     chipText: {
       fontFamily: FONT.bold,
       fontSize: 14.5,
-    },
-    pressed: {
-      transform: [{ translateY: 1 }],
-      opacity: 0.92,
     },
   });

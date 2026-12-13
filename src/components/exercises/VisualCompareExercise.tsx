@@ -8,8 +8,8 @@
  * better-designed option; verdict colors follow the shared choice states.
  */
 
-import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Fragment, useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { NeoButton } from '@/components/ui/NeoButton';
@@ -18,6 +18,7 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import type { VisualCompareQuestion, VisualSpec } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { PressableScale } from './motion';
 
 /** Text opacity per declared contrast level (simulated, no color math). */
 const CONTRAST_OPACITY: Record<'low' | 'ok' | 'high', number> = {
@@ -63,38 +64,77 @@ export function VisualCompareExercise({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
-      {!locked ? (
-        <Text style={styles.hint}>Tap the design that follows the guidelines best.</Text>
-      ) : null}
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {selectedId !== null
+              ? 'Panel selected — tap the other one to switch, or check the answer.'
+              : 'Compare both panels, then tap the design that follows the guidelines best.'}
+          </Text>
+        ) : null}
+      </View>
 
+      {/* Two annotated panels with a VS badge between them */}
       <View style={styles.row}>
-        {options.map((option, index) => (
-          <Pressable
-            key={option.id}
-            onPress={() => setSelectedId(option.id)}
-            disabled={locked}
-            accessibilityRole="button"
-            accessibilityLabel={`Option ${index + 1}: ${option.label}`}
-            accessibilityState={{ disabled: locked, selected: option.id === selectedId }}
-            style={[styles.optionFrame, { borderColor: borderFor(option.id) }]}
-          >
-            <Text style={[styles.optionLabel, { color: C.navy }]}>{option.label}</Text>
-            <VisualCard spec={option.spec} locked={locked} correct={locked && option.id === question.correctAnswerId} chosenWrong={locked && option.id === selectedId && option.id !== question.correctAnswerId} />
-            {locked && option.id === question.correctAnswerId ? (
-              <View style={[styles.verdict, { backgroundColor: C.mint, borderColor: C.outline }]}>
-                <Ionicons name="checkmark-circle" size={13} color={C.success} />
-                <Text style={[styles.verdictText, { color: C.navy }]}>Correct choice</Text>
-              </View>
-            ) : null}
-            {locked && option.id === selectedId && option.id !== question.correctAnswerId ? (
-              <View style={[styles.verdict, { backgroundColor: C.coral, borderColor: C.outline }]}>
-                <Ionicons name="close-circle" size={13} color={C.danger} />
-                <Text style={[styles.verdictText, { color: C.navy }]}>Your choice</Text>
-              </View>
-            ) : null}
-          </Pressable>
-        ))}
+        {options.map((option, index) => {
+          const selected = option.id === selectedId;
+          const correct = locked && option.id === question.correctAnswerId;
+          const chosenWrong = locked && selected && !correct;
+          return (
+            <Fragment key={option.id}>
+              {index > 0 ? (
+                <View style={[styles.vsBadge, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                  <Text style={[styles.vsText, { color: C.navy }]}>VS</Text>
+                </View>
+              ) : null}
+              <PressableScale
+                onPress={() => setSelectedId(option.id)}
+                disabled={locked}
+                accessibilityRole="button"
+                accessibilityLabel={`Option ${index + 1}: ${option.label}`}
+                accessibilityState={{ disabled: locked, selected }}
+                style={[
+                  styles.optionFrame,
+                  { backgroundColor: selected && !locked ? C.secondaryBlue : C.surface, borderColor: borderFor(option.id) },
+                ]}
+              >
+                <View style={styles.optionHeader}>
+                  <View
+                    style={[
+                      styles.optionBadge,
+                      { backgroundColor: selected || correct ? C.primary : C.lockedBg, borderColor: C.outline },
+                    ]}
+                  >
+                    <Text style={[styles.optionBadgeText, { color: selected || correct ? C.onFill : C.navy }]}>
+                      {String.fromCharCode(65 + index)}
+                    </Text>
+                  </View>
+                  <Text style={[styles.optionLabel, { color: C.navy }]} numberOfLines={2}>
+                    {option.label}
+                  </Text>
+                  {selected && !locked ? (
+                    <Ionicons name="checkmark-circle" size={16} color={C.primary} />
+                  ) : null}
+                </View>
+                <VisualCard spec={option.spec} locked={locked} correct={correct} chosenWrong={chosenWrong} />
+                {correct ? (
+                  <View style={[styles.verdict, { backgroundColor: C.mint, borderColor: C.outline }]}>
+                    <Ionicons name="checkmark-circle" size={13} color={C.success} />
+                    <Text style={[styles.verdictText, { color: C.navy }]}>Correct choice</Text>
+                  </View>
+                ) : null}
+                {chosenWrong ? (
+                  <View style={[styles.verdict, { backgroundColor: C.coral, borderColor: C.outline }]}>
+                    <Ionicons name="close-circle" size={13} color={C.danger} />
+                    <Text style={[styles.verdictText, { color: C.navy }]}>Your choice</Text>
+                  </View>
+                ) : null}
+              </PressableScale>
+            </Fragment>
+          );
+        })}
       </View>
 
       {!locked ? (
@@ -273,28 +313,61 @@ function VisualCard({
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
     hint: {
       fontFamily: FONT.semibold,
       fontSize: 12.5,
       color: C.textMuted,
-      marginTop: -SPACING.sm,
     },
     row: {
       flexDirection: 'row',
-      gap: SPACING.md,
+      alignItems: 'stretch',
+      gap: SPACING.sm,
     },
     optionFrame: {
       flex: 1,
+      minWidth: 0,
       borderWidth: 2.5,
       borderRadius: RADIUS.md,
       padding: SPACING.sm,
       gap: SPACING.xs,
-      backgroundColor: C.surface,
-      minWidth: 0,
+    },
+    optionHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: SPACING.xs,
+    },
+    optionBadge: {
+      width: 24,
+      height: 24,
+      borderRadius: 8,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    optionBadgeText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 11.5,
     },
     optionLabel: {
       fontFamily: FONT.bold,
       fontSize: 12,
+      flex: 1,
+      minWidth: 0,
+    },
+    vsBadge: {
+      alignSelf: 'center',
+      borderWidth: 2,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 10,
+      paddingVertical: 2,
+    },
+    vsText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 10.5,
+      letterSpacing: 1,
     },
     verdict: {
       flexDirection: 'row',

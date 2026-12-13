@@ -85,7 +85,21 @@
         "cards": [
           {
             "text": "Photography means drawing with light.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Light hits the subject"
+                },
+                {
+                  "label": "Bounces through the lens"
+                },
+                {
+                  "label": "Sensor records the image"
+                }
+              ]
+            }
           },
           {
             "text": "Inside every camera, including the one in your phone, light from the scene passes through a lens and lands on a sensor that records it as an image.",
@@ -399,7 +413,33 @@
         "cards": [
           {
             "text": "Exposure is how much light gets recorded in your photo, and getting it right is a balance.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Too dark",
+                  "items": [
+                    "Black pit shadows",
+                    "Detail lost"
+                  ]
+                },
+                {
+                  "label": "Too bright",
+                  "items": [
+                    "Washed white highlights",
+                    "Detail unrecoverable"
+                  ]
+                },
+                {
+                  "label": "Balanced",
+                  "items": [
+                    "Detail in shadows",
+                    "Detail in highlights"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "An underexposed photo is too dark: shadows become black pits with no detail.",
@@ -411,7 +451,18 @@
           },
           {
             "text": "Tap your subject and most camera apps show a small sun icon; dragging it up brightens the shot and dragging it down darkens it.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Tap your subject"
+                },
+                {
+                  "label": "Drag sun up or down"
+                }
+              ]
+            }
           }
         ]
       },
@@ -755,7 +806,33 @@
         "cards": [
           {
             "text": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Whole photo soft",
+                  "items": [
+                    "Hand moved",
+                    "Dirty lens"
+                  ]
+                },
+                {
+                  "label": "Only subject blurred",
+                  "items": [
+                    "Subject moved",
+                    "Faster shutter cures"
+                  ]
+                },
+                {
+                  "label": "Sharp where tapped",
+                  "items": [
+                    "Tap the face",
+                    "Background softens"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Camera lenses can only make one distance sharp, so you must choose what to focus on.",
@@ -1078,7 +1155,24 @@
         "cards": [
           {
             "text": "Composition is how you arrange everything inside the frame, and framing is the decision about what to include and cut.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Imagine thirds lines"
+                },
+                {
+                  "label": "Place subject off-center"
+                },
+                {
+                  "label": "Scan the edges"
+                },
+                {
+                  "label": "Cut background clutter"
+                }
+              ]
+            }
           },
           {
             "text": "Two habits go a long way.",
@@ -1425,7 +1519,14 @@
         "cards": [
           {
             "text": "Light decides whether a photo sings or snoozes, and the cheapest great light is free.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Dim orange bulb",
+              "beforeNote": "Odd color casts",
+              "afterLabel": "Soft window light",
+              "afterNote": "Subject beside it, flattered"
+            }
           },
           {
             "text": "Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette.",
@@ -1761,7 +1862,27 @@
         "cards": [
           {
             "text": "People and products pose different challenges.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "People",
+                  "items": [
+                    "Chat and warm up",
+                    "Shoot at eye level",
+                    "Watch head edges"
+                  ]
+                },
+                {
+                  "label": "Products",
+                  "items": [
+                    "Plain background",
+                    "Front, side, close-up"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces.",
@@ -1773,7 +1894,18 @@
           },
           {
             "text": "Check every photo at full size before posting.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Open at full size"
+                },
+                {
+                  "label": "Check edges, check focus"
+                }
+              ]
+            }
           }
         ]
       },
@@ -2052,7 +2184,24 @@
         "cards": [
           {
             "text": "Editing should enhance a good photo, not resurrect a bad one.",
-            "icon": "camera"
+            "icon": "camera",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Crop and straighten"
+                },
+                {
+                  "label": "Fix brightness, exposure"
+                },
+                {
+                  "label": "Add contrast"
+                },
+                {
+                  "label": "Correct color, sharpen lightly"
+                }
+              ]
+            }
           },
           {
             "text": "A simple, effective order works in any free phone app.",
@@ -2398,7 +2547,21 @@
         "cards": [
           {
             "text": "A photo story is a short sequence of pictures that together show a beginning, a middle and an end.",
-            "icon": "list"
+            "icon": "list",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Establishing: stall at dawn"
+                },
+                {
+                  "label": "Action: hands arranging"
+                },
+                {
+                  "label": "Closing: empty baskets"
+                }
+              ]
+            }
           },
           {
             "text": "Plan three to five shots before shooting.",

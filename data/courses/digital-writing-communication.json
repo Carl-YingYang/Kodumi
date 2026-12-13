@@ -86,7 +86,28 @@
         "cards": [
           {
             "text": "Every message lands on a reader, and that reader decides what words and details it needs.",
-            "icon": "chatbubbles"
+            "icon": "chatbubbles",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Teen readers",
+                  "items": [
+                    "Short, energetic lines",
+                    "What to bring",
+                    "When to show"
+                  ]
+                },
+                {
+                  "label": "Barangay officials",
+                  "items": [
+                    "Plain, respectful",
+                    "Date, venue, permits",
+                    "Who organizes"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Announcing a barangay youth basketball clinic to teenagers works with short, energetic lines about what to bring and when to show up.",
@@ -422,7 +443,14 @@
         "cards": [
           {
             "text": "Before writing, answer one question: what should the reader know, feel or do after reading?",
-            "icon": "create"
+            "icon": "create",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "A situation occurred",
+              "beforeNote": "Reader still knows nothing",
+              "afterLabel": "Ships Thursday, sorry",
+              "afterNote": "Tracking number arrives tonight"
+            }
           },
           {
             "text": "That answer is your purpose, and the clearest messages state it in the first line.",
@@ -748,7 +776,21 @@
         "cards": [
           {
             "text": "A paragraph is a small container for exactly one idea, and strong writing fills each container cleanly.",
-            "icon": "bulb"
+            "icon": "bulb",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Event, date, venue"
+                },
+                {
+                  "label": "Activities and teams"
+                },
+                {
+                  "label": "How to register"
+                }
+              ]
+            }
           },
           {
             "text": "Each paragraph opens with a topic sentence that sums up its idea, then adds two or three supporting sentences.",
@@ -1041,7 +1083,14 @@
         "cards": [
           {
             "text": "A headline is a promise, and the body of the post keeps it.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Exciting news inside",
+              "beforeNote": "Empty promise, invites distrust",
+              "afterLabel": "Free workshop, Saturday, library",
+              "afterNote": "What, when, where instantly"
+            }
           },
           {
             "text": "Specifics work because readers scan quickly and stop only for words that match something they want.",
@@ -1372,7 +1421,24 @@
         "cards": [
           {
             "text": "Imagine emailing your teacher about a missed deadline.",
-            "icon": "timer"
+            "icon": "timer",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Clear subject line"
+                },
+                {
+                  "label": "Polite greeting"
+                },
+                {
+                  "label": "Main point early"
+                },
+                {
+                  "label": "Plain request, sign-off"
+                }
+              ]
+            }
           },
           {
             "text": "Subject: Late submission of the science report, Section B.",
@@ -1695,7 +1761,21 @@
         "cards": [
           {
             "text": "A caption competes for attention against an endless feed, so structure beats length.",
-            "icon": "create"
+            "icon": "create",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Hook in line one"
+                },
+                {
+                  "label": "Sizes, price, ordering"
+                },
+                {
+                  "label": "One call to action"
+                }
+              ]
+            }
           },
           {
             "text": "The first line is the hook, because most apps cut long captions after a line or two: new stock alert works harder than a greeting nobody needed.",
@@ -2014,7 +2094,26 @@
         "cards": [
           {
             "text": "Inclusive writing invites every reader in, including those using screen readers, reading quickly, or new to the language.",
-            "icon": "create"
+            "icon": "create",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Words carry meaning",
+                  "items": [
+                    "Describe images in text",
+                    "Label color-coded items"
+                  ]
+                },
+                {
+                  "label": "Plain for everyone",
+                  "items": [
+                    "Short, simple sentences",
+                    "No unexplained idioms"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Plain sentences help everyone, not just a few.",
@@ -2366,7 +2465,27 @@
         "cards": [
           {
             "text": "Editing and proofreading look similar but catch different problems.",
-            "icon": "help-circle"
+            "icon": "help-circle",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Editing pass",
+                  "items": [
+                    "Leads with the point",
+                    "One idea per paragraph",
+                    "Order and gaps"
+                  ]
+                },
+                {
+                  "label": "Proofreading pass",
+                  "items": [
+                    "Typos, spelling, punctuation",
+                    "Wrong dates"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Editing is the big-picture pass: does the message lead with the point, does each paragraph hold one idea, is anything missing or out of order?",
@@ -2684,7 +2803,24 @@
         "cards": [
           {
             "text": "A first writing project works best as a repeatable loop, just like any craft.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Name reader and purpose"
+                },
+                {
+                  "label": "Draft fast"
+                },
+                {
+                  "label": "Edit structure"
+                },
+                {
+                  "label": "Proofread, then publish"
+                }
+              ]
+            }
           },
           {
             "text": "Pick one real message, say an announcement inviting the barangay youth to a Saturday clean-up.",

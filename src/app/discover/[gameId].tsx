@@ -420,7 +420,7 @@ const makeStyles = (C: Palette) =>
       justifyContent: 'center',
     },
     content: {
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       gap: SPACING.lg,
     },
     pageTitle: {

@@ -85,7 +85,24 @@
         "cards": [
           {
             "text": "A bank is a licensed business that keeps money safe and moves it where it needs to go.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Deposit ₱500 allowance"
+                },
+                {
+                  "label": "Recorded under your name"
+                },
+                {
+                  "label": "Kept safe, lent carefully"
+                },
+                {
+                  "label": "Withdraw or transfer anytime"
+                }
+              ]
+            }
           },
           {
             "text": "Banks also let you send and receive money, pay bills, and withdraw cash at machines.",
@@ -425,7 +442,35 @@
         "cards": [
           {
             "text": "Bank accounts come in basic types designed for different uses.",
-            "icon": "card"
+            "icon": "card",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Savings account",
+                  "items": [
+                    "keeps money growing",
+                    "earns small interest",
+                    "emergency fund home"
+                  ]
+                },
+                {
+                  "label": "Checking account",
+                  "items": [
+                    "built for movement",
+                    "many deposits, withdrawals",
+                    "checks and salaries"
+                  ]
+                },
+                {
+                  "label": "Student basic",
+                  "items": [
+                    "low requirements",
+                    "ask the bank"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund.",
@@ -759,7 +804,29 @@
         "cards": [
           {
             "text": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period.",
-            "icon": "card"
+            "icon": "card",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Common fees",
+                  "items": [
+                    "₱50 maintenance fee",
+                    "₱20 transfer fee",
+                    "other bank's ATM"
+                  ]
+                },
+                {
+                  "label": "Statement shows",
+                  "items": [
+                    "deposits",
+                    "withdrawals",
+                    "running balance",
+                    "dates"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer.",
@@ -1071,7 +1138,24 @@
         "cards": [
           {
             "text": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Swipe, insert or tap"
+                },
+                {
+                  "label": "Enter your PIN"
+                },
+                {
+                  "label": "₱180 leaves immediately"
+                },
+                {
+                  "label": "Balance drops right away"
+                }
+              ]
+            }
           },
           {
             "text": "Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away.",
@@ -1079,7 +1163,14 @@
           },
           {
             "text": "A debit card is different from a credit card, which lets you spend borrowed money you repay later.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Debit card",
+              "afterLabel": "Credit card",
+              "beforeNote": "Spends your own balance",
+              "afterNote": "Spends borrowed money, repay later"
+            }
           },
           {
             "text": "For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately.",
@@ -1395,7 +1486,21 @@
         "cards": [
           {
             "text": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "₱500 remittance received"
+                },
+                {
+                  "label": "₱150 spent on load"
+                },
+                {
+                  "label": "History records both"
+                }
+              ]
+            }
           },
           {
             "text": "To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines.",
@@ -1764,7 +1869,24 @@
         "cards": [
           {
             "text": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Scan stall's QR code"
+                },
+                {
+                  "label": "Check receiver's name"
+                },
+                {
+                  "label": "Confirm ₱85 amount"
+                },
+                {
+                  "label": "Money arrives in moments"
+                }
+              ]
+            }
           },
           {
             "text": "Instead of typing numbers, you scan, check the receiver's name and amount, then confirm.",
@@ -2075,7 +2197,24 @@
         "cards": [
           {
             "text": "Safe digital transactions come from a short habit loop you run before every confirmation.",
-            "icon": "card"
+            "icon": "card",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Match receiver's name"
+                },
+                {
+                  "label": "Recheck ₱700 amount"
+                },
+                {
+                  "label": "Official app, private PIN"
+                },
+                {
+                  "label": "Only then confirm"
+                }
+              ]
+            }
           },
           {
             "text": "Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources.",
@@ -2404,7 +2543,14 @@
         "cards": [
           {
             "text": "Payment scams follow recognizable patterns rather than looking unique.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Scam message",
+              "afterLabel": "Steady defense",
+              "beforeNote": "Never-joined prize, fee first",
+              "afterNote": "Pause, refuse codes, verify"
+            }
           },
           {
             "text": "Scammers may pose as relatives in sudden trouble or send links that open fake login pages.",

@@ -87,7 +87,14 @@
         "cards": [
           {
             "text": "Graphic design sends a message using type, color, and space.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Everything same size",
+              "beforeNote": "Customer reads everything, finds nothing",
+              "afterLabel": "Price sized to lead",
+              "afterNote": "Message lands in one glance"
+            }
           },
           {
             "text": "Clear first, pretty second: a poster must be read.",
@@ -490,7 +497,21 @@
         "cards": [
           {
             "text": "Hierarchy guides the eye: read this first, then this, then that.",
-            "icon": "layers"
+            "icon": "layers",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Event name, biggest"
+                },
+                {
+                  "label": "Date and venue"
+                },
+                {
+                  "label": "Acknowledgments, smallest last"
+                }
+              ]
+            }
           },
           {
             "text": "Make the most important thing the biggest thing.",
@@ -862,7 +883,14 @@
         "cards": [
           {
             "text": "Contrast is difference: big vs small, dark vs light, rough vs smooth.",
-            "icon": "swap-horizontal"
+            "icon": "swap-horizontal",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "White text, busy photo",
+              "beforeNote": "Disappears, unreadable in daylight",
+              "afterLabel": "Text on dark strip",
+              "afterNote": "Contrast makes it pop"
+            }
           },
           {
             "text": "Strong contrast makes words readable and key parts pop.",
@@ -1308,7 +1336,33 @@
         "cards": [
           {
             "text": "Color theory is a set of simple ideas for choosing colors on purpose.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Warm colors",
+                  "items": [
+                    "Red energy",
+                    "Orange appetite"
+                  ]
+                },
+                {
+                  "label": "Cool colors",
+                  "items": [
+                    "Blue calm",
+                    "Green fresh"
+                  ]
+                },
+                {
+                  "label": "Complementary pairs",
+                  "items": [
+                    "Opposite wheel sides",
+                    "Maximum pop"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Primary colors, red, yellow and blue, mix into secondaries like green, orange and purple, and each sits warm or cool.",
@@ -1320,7 +1374,14 @@
           },
           {
             "text": "Two or three colors used consistently usually beat a random rainbow.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Random rainbow",
+              "beforeNote": "Busy, loud, no message",
+              "afterLabel": "Two consistent colors",
+              "afterNote": "Calm, cohesive, recognizable"
+            }
           }
         ]
       },
@@ -1651,7 +1712,33 @@
         "cards": [
           {
             "text": "Typography is the style of your text: the typeface, its size, weight and spacing.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Serif faces",
+                  "items": [
+                    "Tiny feet",
+                    "Feel traditional"
+                  ]
+                },
+                {
+                  "label": "Sans-serif faces",
+                  "items": [
+                    "Clean, no feet",
+                    "Feel modern"
+                  ]
+                },
+                {
+                  "label": "Pairing recipe",
+                  "items": [
+                    "One bold headline",
+                    "One calm body"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Fonts fall into broad families.",
@@ -1985,7 +2072,14 @@
         "cards": [
           {
             "text": "Alignment means placing elements so their edges line up along invisible shared lines.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Ragged edges, cramped",
+              "beforeNote": "Feels cheap and stressful",
+              "afterLabel": "One shared left line",
+              "afterNote": "Generous gaps feel trustworthy"
+            }
           },
           {
             "text": "When the left edges of a menu's items and prices sit on the same line, the layout feels tidy before anyone even reads it.",
@@ -2304,7 +2398,26 @@
         "cards": [
           {
             "text": "Composition is the overall arrangement of everything, and balance is how visual weight spreads across the page.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Symmetrical balance",
+                  "items": [
+                    "Mirrored around center",
+                    "Formal, certificates"
+                  ]
+                },
+                {
+                  "label": "Asymmetrical balance",
+                  "items": [
+                    "Photo left, title right",
+                    "Feels lively, modern"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Every element carries weight: a big dark block feels heavy, a small light line feels light.",
@@ -2625,7 +2738,14 @@
         "cards": [
           {
             "text": "A design that cannot be read easily has failed, no matter how stylish it looks.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Tiny gray on gray",
+              "beforeNote": "Squinting, message lost",
+              "afterLabel": "Big, high contrast",
+              "afterNote": "Read in two seconds"
+            }
           },
           {
             "text": "Readability covers how comfortably people absorb your text: enough size, strong contrast between text and background, and comfortable spacing between lines.",
@@ -2964,7 +3084,24 @@
         "cards": [
           {
             "text": "Good designs come from a repeatable process, not a lucky first attempt.",
-            "icon": "color-palette"
+            "icon": "color-palette",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Brief: message, audience"
+                },
+                {
+                  "label": "Gather exact content"
+                },
+                {
+                  "label": "Sketch rough thumbnails"
+                },
+                {
+                  "label": "Build, refine, ship"
+                }
+              ]
+            }
           },
           {
             "text": "A basic workflow starts with a brief: what is the message, who is the audience and where will the design appear.",
@@ -3290,7 +3427,24 @@
         "cards": [
           {
             "text": "Your first project should be small, real and needed by someone.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Write the brief"
+                },
+                {
+                  "label": "Collect text and photos"
+                },
+                {
+                  "label": "Sketch three thumbnails"
+                },
+                {
+                  "label": "Build strongest, export"
+                }
+              ]
+            }
           },
           {
             "text": "A price poster for a sari-sari store, a flyer for a school club or a product graphic for an online seller all work well.",

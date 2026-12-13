@@ -247,7 +247,7 @@ const makeStyles = (C: Palette) =>
     },
     mascot: {
       alignSelf: 'flex-end',
-      marginTop: -8,
+      transform: [{ translateY: -8 }],
     },
     options: {
       gap: SPACING.sm,

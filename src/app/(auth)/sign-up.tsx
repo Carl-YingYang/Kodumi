@@ -117,16 +117,18 @@ export default function SignUpScreen() {
               invalid={Boolean(error)}
             />
             <NeoFieldLabel text="Password" />
-            <NeoInput
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-              secureToggle
-              autoComplete="new-password"
-              placeholder="At least 8 characters"
-              invalid={Boolean(error)}
-            />
-            <Text style={styles.passwordHint}>{PASSWORD_MESSAGE}</Text>
+            <View style={styles.inputStack}>
+              <NeoInput
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry
+                secureToggle
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                invalid={Boolean(error)}
+              />
+              <Text style={styles.passwordHint}>{PASSWORD_MESSAGE}</Text>
+            </View>
             <NeoFieldLabel text="Confirm password" />
             <NeoInput
               value={confirm}
@@ -218,12 +220,14 @@ const makeStyles = (C: Palette) =>
       marginTop: SPACING.lg,
       gap: SPACING.md,
     },
+    inputStack: {
+      gap: 4,
+    },
     passwordHint: {
       fontFamily: FONT.regular,
       fontSize: 12,
       lineHeight: 16,
       color: C.textFaint,
-      marginTop: -SPACING.sm,
     },
     errorText: {
       fontFamily: FONT.semibold,

@@ -631,7 +631,43 @@ export interface LessonIntroCard {
   icon?: LessonCardIcon;
   /** Optional concrete example, max 14 words. */
   example?: string;
+  /**
+   * Optional small illustration that TEACHES the card's idea visually
+   * (ADDITIVE field: cards without it render exactly as before, and the
+   * validator word-limits every label so visuals stay glanceable).
+   */
+  visual?: LessonCardVisual;
 }
+
+/**
+ * Optional learn-card illustration data. Every variant is rendered with
+ * plain themed Views (offline-first, no remote assets, no new dependencies).
+ * Labels are short by design — the diagram replaces prose, not duplicates it.
+ */
+export type LessonCardVisual =
+  | {
+      /** Connected step-by-step flow (2-4 steps, e.g. how a program runs). */
+      kind: 'steps';
+      steps: { label: string }[];
+    }
+  | {
+      /** Before/after comparison (e.g. cluttered vs clear design). */
+      kind: 'compare';
+      beforeLabel: string;
+      afterLabel: string;
+      beforeNote?: string;
+      afterNote?: string;
+    }
+  | {
+      /** Sequence blocks read left-to-right (e.g. an editing timeline). */
+      kind: 'timeline';
+      blocks: { label: string }[];
+    }
+  | {
+      /** Small classified board: 2-3 groups with tiny items (e.g. folders). */
+      kind: 'board';
+      groups: { label: string; items: string[] }[];
+    };
 
 /**
  * Whitelist of Ionicons names allowed on learn cards. Validated against the

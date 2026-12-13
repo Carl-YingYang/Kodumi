@@ -52,6 +52,8 @@ export interface LessonPathProps {
   narrow: boolean;
   /** True while the current row is off-screen (companion fades out). */
   companionHidden: boolean;
+  /** Narrow screens: surface the companion tip via a separate non-obstructive panel. */
+  onTipRequest?: (tip: string) => void;
   /** Per-unit expand/collapse map (owned by the screen, remembered per course). */
   expansion: Record<string, boolean>;
   onToggleUnit: (moduleId: string) => void;
@@ -79,6 +81,7 @@ export function LessonPath({
   gutterWidth,
   narrow,
   companionHidden,
+  onTipRequest,
   expansion,
   onToggleUnit,
   onOpenLesson,
@@ -207,6 +210,7 @@ export function LessonPath({
                     gutterWidth={gutterWidth}
                     narrow={narrow}
                     hidden={companionHidden}
+                    onTipRequest={onTipRequest}
                   />
                 ) : null
               }

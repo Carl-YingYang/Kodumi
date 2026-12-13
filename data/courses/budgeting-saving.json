@@ -86,7 +86,14 @@
           {
             "text": "A budget is a plan for your money before you spend it.",
             "icon": "cash",
-            "example": "P500 split: fare, food, savings."
+            "example": "P500 split: fare, food, savings.",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "No plan",
+              "afterLabel": "With a plan",
+              "beforeNote": "₱500 vanishes by Wednesday",
+              "afterNote": "Fare, food, fun, savings covered"
+            }
           },
           {
             "text": "Without a plan, money vanishes fast - then Friday has no fare.",
@@ -485,12 +492,43 @@
         "cards": [
           {
             "text": "Tracking means writing down what you really spent - not what you planned.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Write purchase same day"
+                },
+                {
+                  "label": "Note amount and purpose"
+                },
+                {
+                  "label": "Total every week"
+                },
+                {
+                  "label": "Spot patterns, like Fridays"
+                }
+              ]
+            }
           },
           {
             "text": "Small leaks sink boats: P20 milk tea daily is P600 a month.",
             "icon": "trending-down",
-            "example": "P20 x 30 days = P600."
+            "example": "P20 x 30 days = P600.",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "₱20 milk tea daily"
+                },
+                {
+                  "label": "₱140 in seven days"
+                },
+                {
+                  "label": "₱600 every month"
+                }
+              ]
+            }
           },
           {
             "text": "Track one full week. Surprises show up fast.",
@@ -867,7 +905,24 @@
         "cards": [
           {
             "text": "A simple monthly budget: list income, list needs, list wants, balance.",
-            "icon": "calculator"
+            "icon": "calculator",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "List income: ₱2,000 monthly"
+                },
+                {
+                  "label": "List expenses, needs first"
+                },
+                {
+                  "label": "Assign amounts, savings included"
+                },
+                {
+                  "label": "Balance: out not over in"
+                }
+              ]
+            }
           },
           {
             "text": "The 50-30-20 rule: about half needs, some wants, a slice saved.",
@@ -1321,7 +1376,14 @@
         "cards": [
           {
             "text": "Fixed expenses cost the same amount every period, while variable expenses change with use.",
-            "icon": "calculator"
+            "icon": "calculator",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Fixed ₱300 data plan",
+              "afterLabel": "Variable food, fares",
+              "beforeNote": "Same bill every month",
+              "afterNote": "₱150 some weeks, ₱250 others"
+            }
           },
           {
             "text": "A mobile data plan with a set monthly price is fixed: it is ₱300 whether you use the data fully or barely touch it.",
@@ -1678,7 +1740,24 @@
         "cards": [
           {
             "text": "A realistic savings goal fits both your income and your calendar.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Target ₱900, six weeks"
+                },
+                {
+                  "label": "Needs ₱150 weekly"
+                },
+                {
+                  "label": "Allowance fits only ₱100"
+                },
+                {
+                  "label": "Extend weeks or trim target"
+                }
+              ]
+            }
           },
           {
             "text": "The test is simple arithmetic.",
@@ -2010,7 +2089,24 @@
         "cards": [
           {
             "text": "Paying yourself first means moving your savings out of incoming money immediately, before spending on anything else.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "₱500 allowance arrives"
+                },
+                {
+                  "label": "Savings moved out first"
+                },
+                {
+                  "label": "Live on the rest"
+                },
+                {
+                  "label": "Savings safe all week"
+                }
+              ]
+            }
           },
           {
             "text": "When a ₱500 allowance arrives, you set aside your planned savings amount first, then live on the rest.",
@@ -2367,7 +2463,14 @@
         "cards": [
           {
             "text": "An emergency savings fund is money reserved for genuine surprises: sudden medicine, an urgent school requirement, or helping when a family crisis hits.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Real emergency",
+              "afterLabel": "Planned expense",
+              "beforeNote": "Sudden medicine, urgent school requirement",
+              "afterNote": "Sales, known birthdays, wants"
+            }
           },
           {
             "text": "Unlike goal savings, which has a known purpose and date, this fund waits for events you cannot schedule.",
@@ -2679,7 +2782,24 @@
         "cards": [
           {
             "text": "A budget works like a tool you sharpen, not a poster you frame.",
-            "icon": "calculator"
+            "icon": "calculator",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Planned ₱200 for snacks"
+                },
+                {
+                  "label": "Tracked actual: ₱280"
+                },
+                {
+                  "label": "Found ₱80 gap"
+                },
+                {
+                  "label": "Adjust next week's plan"
+                }
+              ]
+            }
           },
           {
             "text": "Reviewing means comparing planned amounts with tracked actuals, category by category, once a week or once a month.",

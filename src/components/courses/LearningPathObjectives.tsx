@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Chip, NeoCard } from '@/components/ui/primitives';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface LearningPathObjectivesProps {
@@ -75,7 +75,7 @@ const makeStyles = (C: Palette) =>
     chevron: {
       width: 30,
       height: 30,
-      borderRadius: 10,
+      borderRadius: RADIUS.sm,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

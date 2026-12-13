@@ -301,7 +301,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.sm,
     },
     closeButton: {
@@ -320,7 +320,7 @@ const makeStyles = (C: Palette) =>
       flex: 1,
     },
     scrollContent: {
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.md,
       paddingBottom: SPACING.xl,
       gap: SPACING.md,
@@ -331,7 +331,7 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.xs,
       alignSelf: 'flex-start',
       borderWidth: 2,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderColor: C.outline,
       backgroundColor: C.surface,
       paddingHorizontal: SPACING.sm,
@@ -344,7 +344,7 @@ const makeStyles = (C: Palette) =>
     framingCard: {
       gap: SPACING.sm,
       paddingVertical: SPACING.xl,
-      marginHorizontal: SPACING.lg,
+      marginHorizontal: SPACING.xl,
       alignItems: 'center',
     },
     framingIcon: {

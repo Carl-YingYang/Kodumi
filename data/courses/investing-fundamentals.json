@@ -87,7 +87,24 @@
         "cards": [
           {
             "text": "The key idea is a trade: you give up access to your money for a while and accept uncertainty in exchange for possible growth.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Set aside ₱1,000"
+                },
+                {
+                  "label": "Buy fund shares"
+                },
+                {
+                  "label": "Value may rise or fall"
+                },
+                {
+                  "label": "Growth possible, never guaranteed"
+                }
+              ]
+            }
           },
           {
             "text": "For example, if you put ₱1,000 into a fund that holds many stocks and the fund's value rises, your money grows with it.",
@@ -410,7 +427,14 @@
         "cards": [
           {
             "text": "Saving and investing are partners, not rivals.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Saving",
+              "afterLabel": "Investing",
+              "beforeNote": "Safe, reachable, for emergencies",
+              "afterNote": "Accepts swings, targets years"
+            }
           },
           {
             "text": "Saving means setting money aside somewhere safe and easy to reach, which makes it right for short-term goals and an emergency fund covering a few months of expenses.",
@@ -698,7 +722,14 @@
         "cards": [
           {
             "text": "In investing, risk means the chance that real results differ from what you expect, including losing some or all of your money.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Government bond",
+              "afterLabel": "Single company stock",
+              "beforeNote": "Steady, modest interest",
+              "afterNote": "Rises sharply or drops hard"
+            }
           },
           {
             "text": "Return is what an investment earns or loses over time.",
@@ -1028,7 +1059,24 @@
         "cards": [
           {
             "text": "Compounding happens when gains themselves start earning gains.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Start: ₱1,000"
+                },
+                {
+                  "label": "Year 1: ₱1,100"
+                },
+                {
+                  "label": "Year 2: ₱1,210"
+                },
+                {
+                  "label": "₱10 grew on itself"
+                }
+              ]
+            }
           },
           {
             "text": "Here is a sample, not a promise: if ₱1,000 grows 10 percent in one year, it becomes ₱1,100.",
@@ -1343,7 +1391,27 @@
         "cards": [
           {
             "text": "Diversification means spreading your money across different kinds of investments instead of betting everything on one.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "One basket",
+                  "items": [
+                    "single company's stock",
+                    "collapse nearly wipes out"
+                  ]
+                },
+                {
+                  "label": "Spread out",
+                  "items": [
+                    "different industry stocks",
+                    "government bonds",
+                    "one failure, small slice"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "If all your savings sit in a single company's stock and that company collapses, you can lose nearly everything.",
@@ -1635,7 +1703,27 @@
         "cards": [
           {
             "text": "A time horizon is how long until you actually need the money you are setting aside.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Months away",
+                  "items": [
+                    "tuition next semester",
+                    "keep it stable"
+                  ]
+                },
+                {
+                  "label": "Years away",
+                  "items": [
+                    "retirement money",
+                    "can ride swings",
+                    "time to recover"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "It is one of the most practical ideas in investing, because it decides how much bumpiness your money can afford.",
@@ -1960,7 +2048,24 @@
         "cards": [
           {
             "text": "Inflation is the general rise in prices over time, and it quietly shrinks what your money can buy.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Snack costs ₱20 today"
+                },
+                {
+                  "label": "Prices creep up yearly"
+                },
+                {
+                  "label": "Same snack costs more"
+                },
+                {
+                  "label": "Pesos buy less quietly"
+                }
+              ]
+            }
           },
           {
             "text": "Purchasing power means the real amount of goods and services your pesos can purchase.",
@@ -2280,7 +2385,34 @@
         "cards": [
           {
             "text": "Three common building blocks cover most beginner investing.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Stock: own",
+                  "items": [
+                    "share of company",
+                    "rises or falls hard"
+                  ]
+                },
+                {
+                  "label": "Bond: lend",
+                  "items": [
+                    "interest promised",
+                    "borrower can default"
+                  ]
+                },
+                {
+                  "label": "Fund: pool",
+                  "items": [
+                    "many investors together",
+                    "instant diversification",
+                    "still inherits risk"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A stock is a share of ownership in a company: if the business does well, the share may rise; if it struggles, the share can fall hard.",
@@ -2603,7 +2735,14 @@
         "cards": [
           {
             "text": "Two quiet dangers eat investment results: fees and scams.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Fees: quiet drag",
+              "afterLabel": "Scams: loud promises",
+              "beforeNote": "1% fee compounds against you",
+              "afterNote": "Guaranteed returns, urgency, personal accounts"
+            }
           },
           {
             "text": "Sales loads, management fees and transaction charges all deserve a check before you commit.",
@@ -2918,7 +3057,24 @@
         "cards": [
           {
             "text": "This course ends where real investing begins: a plan.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Build emergency fund base"
+                },
+                {
+                  "label": "Learn from licensed sources"
+                },
+                {
+                  "label": "Compare funds, bonds, stocks"
+                },
+                {
+                  "label": "Review, stay patient"
+                }
+              ]
+            }
           },
           {
             "text": "First, secure the base: an emergency fund in savings, and clear goals with time horizons attached.",

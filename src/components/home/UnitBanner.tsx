@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 
 export interface UnitBannerProps {
@@ -50,9 +50,9 @@ const makeStyles = (C: Palette) =>
       minHeight: 46,
       borderWidth: 2,
       borderTopWidth: 0,
-      borderBottomLeftRadius: 16,
-      borderBottomRightRadius: 16,
-      paddingHorizontal: SPACING.lg,
+      borderBottomLeftRadius: RADIUS.lg,
+      borderBottomRightRadius: RADIUS.lg,
+      paddingHorizontal: SPACING.xl,
       paddingVertical: 6,
       flexDirection: 'row',
       alignItems: 'center',
@@ -77,7 +77,7 @@ const makeStyles = (C: Palette) =>
     guideButton: {
       width: 44,
       height: 44,
-      borderRadius: 13,
+      borderRadius: RADIUS.md,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

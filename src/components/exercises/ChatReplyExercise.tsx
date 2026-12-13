@@ -1,6 +1,10 @@
 /**
  * ChatReplyExercise: a mini conversation rendered as chat bubbles.
  *
+ * Visual metaphor: a chat THREAD — sender avatars + named bubbles on the
+ * left, the learner's reply bubble on the right, reply options styled as
+ * message drafts below the thread.
+ *
  * Flow (practice):
  *  - 1-3 incoming bubbles set up the situation (customer / client / teammate).
  *  - The learner taps a reply. A workable reply advances the conversation
@@ -19,7 +23,7 @@
  * announced, no drag, no keyboard, wraps at 360 width and 130% font scale.
  */
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { NeoButton } from '@/components/ui/NeoButton';
@@ -28,6 +32,7 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import type { Answer, ChatReplyQuestion } from '@/types';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { PressableScale } from './motion';
 
 export function ChatReplyExercise({
   question,
@@ -50,19 +55,40 @@ export function ChatReplyExercise({
 
   const followUp = question.followUp ?? null;
 
+  /** Next-step hint: what the learner should do right now. */
+  const hint =
+    turnOneId === null
+      ? 'Read the messages, then tap the reply you would send.'
+      : followUp && followUpId === null
+        ? 'The conversation continues — now choose the second reply.'
+        : null;
+
+  /** Sender avatar initial (first letter of the display name). */
+  const avatarInitial = (from: string): string => (from.trim().charAt(0) || '?').toUpperCase();
+
   // Exam fallback: single-choice semantics (never reachable from exam pools).
   if (mode === 'exam') {
     const savedAnswerId = savedPayload?.answerId ?? null;
     const dirty = turnOneId !== savedAnswerId;
     return (
       <View style={styles.container}>
-        <Text style={styles.prompt}>{question.prompt}</Text>
+        <View style={styles.promptBlock}>
+          <Text style={styles.prompt}>{question.prompt}</Text>
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            Read the messages, then tap the reply you would send.
+          </Text>
+        </View>
         <View style={styles.chatArea}>
           {question.messages.map((message, index) => (
             <View key={index} style={styles.bubbleWrap}>
-              <Text style={styles.bubbleFrom}>{message.from}</Text>
-              <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-                <Text style={styles.bubbleText}>{message.text}</Text>
+              <View style={[styles.avatar, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+                <Text style={styles.avatarText}>{avatarInitial(message.from)}</Text>
+              </View>
+              <View style={styles.bubbleColumn}>
+                <Text style={styles.bubbleFrom}>{message.from}</Text>
+                <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
+                  <Text style={styles.bubbleText}>{message.text}</Text>
+                </View>
               </View>
             </View>
           ))}
@@ -71,20 +97,28 @@ export function ChatReplyExercise({
           {question.options.map((option, index) => {
             const selected = turnOneId === option.id;
             return (
-              <Pressable
+              <PressableScale
                 key={option.id}
                 onPress={() => setTurnOneId(option.id)}
                 accessibilityRole="button"
                 accessibilityLabel={`Reply option ${index + 1}: ${option.text}`}
                 accessibilityState={{ selected }}
-                style={({ pressed }) => [
+                style={[
                   styles.replyOption,
-                  { backgroundColor: C.surface, borderColor: selected ? C.primary : C.outline },
-                  pressed && styles.pressed,
+                  {
+                    backgroundColor: selected ? C.secondaryBlue : C.surface,
+                    borderColor: selected ? C.primary : C.outline,
+                  },
                 ]}
               >
+                <Ionicons
+                  name="chatbubble-ellipses"
+                  size={18}
+                  color={selected ? C.navy : C.primary}
+                />
                 <Text style={styles.replyText}>{option.text}</Text>
-              </Pressable>
+                {selected ? <Ionicons name="checkmark-circle" size={18} color={C.primary} /> : null}
+              </PressableScale>
             );
           })}
         </View>
@@ -126,15 +160,27 @@ export function ChatReplyExercise({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked && hint ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {hint}
+          </Text>
+        ) : null}
+      </View>
 
       {/* Incoming bubbles */}
       <View style={styles.chatArea}>
         {question.messages.map((message, index) => (
           <View key={index} style={styles.bubbleWrap}>
-            <Text style={styles.bubbleFrom}>{message.from}</Text>
-            <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-              <Text style={styles.bubbleText}>{message.text}</Text>
+            <View style={[styles.avatar, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+              <Text style={styles.avatarText}>{avatarInitial(message.from)}</Text>
+            </View>
+            <View style={styles.bubbleColumn}>
+              <Text style={styles.bubbleFrom}>{message.from}</Text>
+              <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
+                <Text style={styles.bubbleText}>{message.text}</Text>
+              </View>
             </View>
           </View>
         ))}
@@ -142,6 +188,7 @@ export function ChatReplyExercise({
         {/* The learner's working reply (after turn 1 settles) */}
         {turnOneId ? (
           <View style={styles.bubbleWrapRight}>
+            <Text style={[styles.bubbleFrom, styles.bubbleFromRight]}>You</Text>
             <View style={[styles.bubbleYou, { backgroundColor: C.mint, borderColor: C.success }]}>
               <Text style={styles.bubbleText}>
                 {question.options.find((a) => a.id === turnOneId)?.text ?? ''}
@@ -155,8 +202,13 @@ export function ChatReplyExercise({
           <>
             {followUpId === null ? (
               <View style={styles.bubbleWrap}>
-                <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
-                  <Text style={styles.bubbleText}>One more reply, please.</Text>
+                <View style={[styles.avatar, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+                  <Ionicons name="chatbubble-ellipses" size={13} color={C.navy} />
+                </View>
+                <View style={styles.bubbleColumn}>
+                  <View style={[styles.bubbleThem, { backgroundColor: C.secondaryBlue, borderColor: C.outline }]}>
+                    <Text style={styles.bubbleText}>One more reply, please.</Text>
+                  </View>
                 </View>
               </View>
             ) : null}
@@ -165,26 +217,27 @@ export function ChatReplyExercise({
                 const isPicked = followUpId === option.id;
                 const showCorrect = locked && option.id === followUp.correctAnswerId;
                 const showWrong = locked && isPicked && option.id !== followUp.correctAnswerId;
-                const bg = showCorrect ? C.mint : showWrong ? C.coral : isPicked ? C.primary : C.surface;
+                const bg = showCorrect ? C.mint : showWrong ? C.coral : isPicked ? C.secondaryBlue : C.surface;
                 const border = showCorrect ? C.success : showWrong ? C.danger : isPicked ? C.primary : C.outline;
                 return (
-                  <Pressable
+                  <PressableScale
                     key={option.id}
                     onPress={() => pickFollowUp(option)}
                     disabled={locked || followUpId !== null}
                     accessibilityRole="button"
                     accessibilityLabel={`Second reply option ${index + 1}: ${option.text}`}
-                    accessibilityState={{ disabled: locked, selected: isPicked }}
-                    style={({ pressed }) => [
-                      styles.replyOption,
-                      { backgroundColor: bg, borderColor: border },
-                      pressed && !locked && styles.pressed,
-                    ]}
+                    accessibilityState={{ disabled: locked || followUpId !== null, selected: isPicked }}
+                    style={[styles.replyOption, { backgroundColor: bg, borderColor: border }]}
                   >
+                    <Ionicons
+                      name="chatbubble-ellipses"
+                      size={18}
+                      color={showWrong ? C.danger : showCorrect ? C.success : C.primary}
+                    />
                     <Text style={styles.replyText}>{option.text}</Text>
                     {showCorrect ? <Ionicons name="checkmark-circle" size={18} color={C.success} /> : null}
                     {showWrong ? <Ionicons name="close-circle" size={18} color={C.danger} /> : null}
-                  </Pressable>
+                  </PressableScale>
                 );
               })}
             </View>
@@ -199,17 +252,19 @@ export function ChatReplyExercise({
           {question.options.map((option, index) => {
             const nudged = nudgeId === option.id;
             return (
-              <Pressable
+              <PressableScale
                 key={option.id}
                 onPress={() => pickTurnOne(option)}
                 disabled={locked}
                 accessibilityRole="button"
                 accessibilityLabel={`Reply option ${index + 1}: ${option.text}`}
                 accessibilityState={{ disabled: locked }}
-                style={({ pressed }) => [
+                style={[
                   styles.replyOption,
-                  { backgroundColor: C.surface, borderColor: nudged ? C.danger : C.outline },
-                  pressed && !locked && styles.pressed,
+                  {
+                    backgroundColor: nudged ? C.coral : C.surface,
+                    borderColor: nudged ? C.danger : C.outline,
+                  },
                 ]}
               >
                 <Ionicons
@@ -218,17 +273,18 @@ export function ChatReplyExercise({
                   color={nudged ? C.danger : C.primary}
                 />
                 <Text style={styles.replyText}>{option.text}</Text>
-              </Pressable>
+                {nudged ? <Ionicons name="close-circle" size={18} color={C.danger} /> : null}
+              </PressableScale>
             );
           })}
           {nudgeId ? (
             <View
-              style={styles.nudge}
+              style={[styles.nudge, { backgroundColor: C.coral, borderColor: C.danger }]}
               accessibilityRole="text"
               accessibilityLiveRegion="polite"
             >
               <Ionicons name="alert-circle" size={15} color={C.danger} />
-              <Text style={[styles.nudgeText, { color: C.danger }]}>
+              <Text style={[styles.nudgeText, { color: C.navy }]}>
                 {question.consequences?.[nudgeId] ??
                   'That reply could upset them - try another one.'}
               </Text>
@@ -242,23 +298,54 @@ export function ChatReplyExercise({
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
+    hint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      lineHeight: 17,
+      color: C.textMuted,
+    },
     chatArea: {
       gap: SPACING.md,
     },
     bubbleWrap: {
-      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: SPACING.sm,
       maxWidth: '92%',
+    },
+    avatar: {
+      width: 26,
+      height: 26,
+      borderRadius: 999,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    avatarText: {
+      fontFamily: FONT.extrabold,
+      fontSize: 11,
+      color: C.navy,
+    },
+    bubbleColumn: {
+      flex: 1,
+      minWidth: 0,
       gap: 3,
     },
     bubbleWrapRight: {
       alignSelf: 'flex-end',
       maxWidth: '92%',
+      gap: 3,
     },
     bubbleFrom: {
       fontFamily: FONT.bold,
       fontSize: 12,
       color: C.textMuted,
-      marginLeft: 4,
+    },
+    bubbleFromRight: {
+      textAlign: 'right',
     },
     bubbleThem: {
       borderWidth: 2,
@@ -307,7 +394,10 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'flex-start',
       gap: 6,
-      paddingVertical: SPACING.xs,
+      borderWidth: 2,
+      borderRadius: RADIUS.md,
+      paddingHorizontal: SPACING.sm + 2,
+      paddingVertical: SPACING.sm,
     },
     nudgeText: {
       fontFamily: FONT.semibold,
@@ -315,9 +405,5 @@ const makeStyles = (C: Palette) =>
       lineHeight: 18,
       flex: 1,
       flexShrink: 1,
-    },
-    pressed: {
-      transform: [{ translateY: 1 }],
-      opacity: 0.92,
     },
   });

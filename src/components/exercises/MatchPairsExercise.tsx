@@ -13,6 +13,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { examCtaLabel, makeExerciseStyles, type ExerciseProps } from './shared';
+import { PopIn, PressableScale } from './motion';
+import { NeoButton } from '@/components/ui/NeoButton';
 import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { MatchPair, MatchPairsQuestion } from '@/types';
@@ -91,48 +93,54 @@ export function MatchPairsExercise({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
-      {!locked ? (
-        <Text style={styles.hint}>
-          {pickedLeft !== null
-            ? 'Now tap the matching card on the right.'
-            : `Tap a card on the left, then its match on the right. ${pairedCount}/${question.left.length} matched.`}
-        </Text>
-      ) : null}
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {pickedLeft !== null
+              ? 'Now tap the matching card on the right.'
+              : `Tap a card on the left, then its match on the right. ${pairedCount}/${question.left.length} matched.`}
+          </Text>
+        ) : null}
+      </View>
 
       <View style={styles.board}>
-        {/* Left cards */}
+        {/* Left cards. The clear chip is a positioned SIBLING of the card
+            surface (not a child) so the DOM never nests a <button> inside
+            a <button> on web. */}
         <View style={styles.column}>
           {question.left.map((l) => {
             const matched = matches[l.id] !== undefined;
             const picked = pickedLeft === l.id;
             return (
-              <Pressable
-                key={l.id}
-                onPress={() => tapLeft(l.id)}
-                disabled={locked}
-                accessibilityRole="button"
-                accessibilityLabel={`Situation: ${l.text}${matched ? '. Matched.' : picked ? '. Picked.' : ''}`}
-                accessibilityState={{ disabled: locked, selected: picked }}
-                style={[
-                  styles.card,
-                  { backgroundColor: picked ? C.secondaryBlue : matched ? C.lockedBg : C.surface, borderColor: picked ? C.primary : C.outline },
-                ]}
-              >
-                <Text style={styles.cardText}>{l.text}</Text>
-                {matched ? (
+              <View key={l.id} style={styles.cardSlot}>
+                <PressableScale
+                  onPress={() => tapLeft(l.id)}
+                  disabled={locked}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Situation: ${l.text}${matched ? '. Matched.' : picked ? '. Picked.' : ''}`}
+                  accessibilityState={{ disabled: locked, selected: picked }}
+                  style={[
+                    styles.card,
+                    { backgroundColor: picked ? C.secondaryBlue : matched ? C.lockedBg : C.surface, borderColor: picked ? C.primary : C.outline },
+                  ]}
+                >
+                  <Text style={styles.cardText}>{l.text}</Text>
+                </PressableScale>
+                {matched && !locked ? (
                   <Pressable
                     onPress={() => clearPair(l.id)}
                     disabled={locked}
                     accessibilityRole="button"
                     accessibilityLabel={`Clear the match for ${l.text}`}
                     hitSlop={10}
-                    style={styles.clearChip}
+                    style={[styles.clearChip, { borderColor: C.outline }]}
                   >
                     <Ionicons name="close" size={12} color={C.textMuted} />
                   </Pressable>
                 ) : null}
-              </Pressable>
+              </View>
             );
           })}
         </View>
@@ -141,30 +149,27 @@ export function MatchPairsExercise({
         <View style={styles.column}>
           {question.right.map((r) => {
             const used = matchedRightIds.has(r.id);
-            // While a left card is picked, unused responses are the live
-            // targets; used ones dim further so the choice set is obvious.
-            const isTarget = pickedLeft !== null && !used;
             return (
-              <Pressable
-                key={r.id}
-                onPress={() => tapRight(r.id)}
-                disabled={locked || pickedLeft === null || used}
-                accessibilityRole="button"
-                accessibilityLabel={`Response: ${r.text}${used ? '. Already matched to another card. Clear that card first.' : ''}`}
-                accessibilityState={{ disabled: locked || pickedLeft === null || used, selected: used }}
-                style={({ pressed }) => [
-                  styles.card,
-                  { backgroundColor: used ? C.lockedBg : C.surface, borderColor: used ? C.gold : C.outline, opacity: used && pickedLeft !== null ? 0.55 : 1 },
-                  isTarget && pressed && styles.pressed,
-                ]}
-              >
-                <Text style={[styles.cardText, { opacity: used ? 0.75 : 1 }]}>{r.text}</Text>
-                {used ? (
-                  <View style={[styles.clearChip, { borderColor: C.gold }]} pointerEvents="none">
-                    <Ionicons name="checkmark" size={12} color={C.gold} />
-                  </View>
-                ) : null}
-              </Pressable>
+              <PopIn key={`${r.id}-${used ? 'used' : 'open'}`} style={styles.popWrap}>
+                <PressableScale
+                  onPress={() => tapRight(r.id)}
+                  disabled={locked || pickedLeft === null || used}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Response: ${r.text}${used ? '. Already matched to another card. Clear that card first.' : ''}`}
+                  accessibilityState={{ disabled: locked || pickedLeft === null || used, selected: used }}
+                  style={[
+                    styles.card,
+                    { backgroundColor: used ? C.lockedBg : C.surface, borderColor: used ? C.gold : C.outline, opacity: used && pickedLeft !== null ? 0.55 : 1 },
+                  ]}
+                >
+                  <Text style={[styles.cardText, { opacity: used ? 0.75 : 1 }]}>{r.text}</Text>
+                  {used ? (
+                    <View style={[styles.clearChip, { borderColor: C.gold }]} pointerEvents="none">
+                      <Ionicons name="checkmark" size={12} color={C.gold} />
+                    </View>
+                  ) : null}
+                </PressableScale>
+              </PopIn>
             );
           })}
         </View>
@@ -181,52 +186,34 @@ export function MatchPairsExercise({
         </View>
       ) : null}
 
-      {mode === 'exam' ? (
-        <Pressable
-          onPress={submit}
-          disabled={locked || !complete}
-          accessibilityRole="button"
-          accessibilityLabel={examCtaLabel(answered, dirty)}
-          accessibilityState={{ disabled: locked || !complete }}
-          style={({ pressed }) => [
-            styles.cta,
-            { backgroundColor: complete ? C.primary : C.disabledBg, borderColor: C.outline },
-            pressed && styles.pressed,
-          ]}
-        >
-          <Text style={[styles.ctaText, { color: complete ? C.onFill : C.textFaint }]} numberOfLines={1}>
-            {examCtaLabel(answered, dirty)}
-          </Text>
-        </Pressable>
-      ) : (
-        <Pressable
-          onPress={submit}
-          disabled={locked || !complete}
-          accessibilityRole="button"
-          accessibilityLabel={locked ? 'Answer submitted' : 'Check the matches'}
-          accessibilityState={{ disabled: locked || !complete }}
-          style={({ pressed }) => [
-            styles.cta,
-            { backgroundColor: complete ? C.primary : C.disabledBg, borderColor: C.outline },
-            pressed && styles.pressed,
-          ]}
-        >
-          <Text style={[styles.ctaText, { color: complete ? C.onFill : C.textFaint }]} numberOfLines={1}>
-            {locked ? 'Answer submitted' : 'Check the matches'}
-          </Text>
-        </Pressable>
-      )}
+      <NeoButton
+        label={mode === 'exam' ? examCtaLabel(answered, dirty) : locked ? 'Answer submitted' : 'Check the matches'}
+        icon={mode === 'exam' ? 'save' : 'checkmark'}
+        size="lg"
+        fullWidth
+        disabled={locked || !complete}
+        onPress={submit}
+        accessibilityLabel={
+          mode === 'exam'
+            ? examCtaLabel(answered, dirty)
+            : locked
+              ? 'Answer submitted'
+              : 'Check the matches'
+        }
+      />
     </View>
   );
 }
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
     hint: {
       fontFamily: FONT.semibold,
       fontSize: 12,
       color: C.textMuted,
-      marginTop: -SPACING.sm,
     },
     board: {
       flexDirection: 'row',
@@ -253,7 +240,15 @@ const makeStyles = (C: Palette) =>
       minWidth: 0,
       color: C.navy,
     },
+    cardSlot: {
+      // Anchor for the absolutely-positioned clear chip (sibling, not child,
+      // of the card pressable — keeps the web DOM free of nested buttons).
+      position: 'relative',
+    },
     clearChip: {
+      position: 'absolute',
+      top: -7,
+      right: -7,
       width: 22,
       height: 22,
       borderRadius: 999,
@@ -262,7 +257,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: C.surface,
-      marginLeft: 6,
+      zIndex: 2,
     },
     pairSummary: {
       gap: 3,
@@ -272,17 +267,8 @@ const makeStyles = (C: Palette) =>
       fontSize: 11.5,
       color: C.textMuted,
     },
-    cta: {
-      borderWidth: 2.5,
-      borderRadius: RADIUS.md,
-      minHeight: 46,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: SPACING.md,
-    },
-    ctaText: {
-      fontFamily: FONT.extrabold,
-      fontSize: 14,
+    popWrap: {
+      width: '100%',
     },
     pressed: {
       transform: [{ translateY: 1 }],

@@ -15,6 +15,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import {
+    BORDER_WIDTH,
     FONT,
     RADIUS,
     SPACING,
@@ -88,7 +89,9 @@ export function Chip({
       {icon ? (
         <Ionicons name={icon} size={13} color={iconColor ?? C.navy} />
       ) : null}
-      <Text style={[text.chip, textStyle]}>{label}</Text>
+      <Text style={[text.chip, styles.chipText, textStyle]} numberOfLines={1}>
+        {label}
+      </Text>
     </View>
   );
 }
@@ -119,7 +122,7 @@ export function SectionTitle({
           <Text style={[text.caption, { marginTop: 2 }]}>{subtitle}</Text>
         ) : null}
       </View>
-      {right}
+      <View style={styles.sectionRight}>{right}</View>
     </View>
   );
 }
@@ -236,23 +239,31 @@ export function LoadingView({ label = "Loading..." }: { label?: string }) {
 const styles = {
   card: {
     borderRadius: RADIUS.lg,
-    borderWidth: 2.5,
+    borderWidth: BORDER_WIDTH,
     padding: SPACING.lg,
   },
   chip: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
+    gap: SPACING.xs,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: RADIUS.pill,
     borderWidth: 2,
     alignSelf: "flex-start",
   },
+  chipText: {
+    flexShrink: 1,
+  },
   sectionRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: SPACING.md,
+  },
+  /** Shrink-safe wrapper so a long `right` node truncates instead of overflowing. */
+  sectionRight: {
+    flexShrink: 1,
+    minWidth: 0,
   },
   track: {
     borderRadius: RADIUS.pill,

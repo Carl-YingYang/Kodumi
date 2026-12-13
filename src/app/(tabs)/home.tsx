@@ -7,6 +7,7 @@ import {
   Text,
   View,
   useWindowDimensions,
+  type LayoutChangeEvent,
   type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,7 +26,7 @@ import { LearningPathSkeleton, type LearningPathNodeStatus } from '@/components/
 import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { hapticTap } from '@/features/feedback/haptics';
 import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
@@ -65,14 +66,21 @@ const SHORT_NAMES: Record<string, string> = {
 /** Max content width so the path stays centered on wide windows. */
 const CONTENT_MAX_WIDTH = 560;
 
+/** Bottom breathing room for the path content (Continue is a real sibling
+ *  below the scroll view now, so no dock clearance padding is needed). */
+const SCROLL_BOTTOM_PADDING = 32;
+
 /** Reserved right gutter that docks the companion beside the current row. */
 const GUTTER_WIDE = 148;
 const GUTTER_NARROW = 64;
 const NARROW_BREAKPOINT = 380;
 
-/** Companion hide bounds: a little above the top, safely above the bottom nav. */
-const COMPANION_TOP_MARGIN = -30;
-const COMPANION_CHROME = 230;
+/** Companion hide bounds: a little above the top, safely above bottom chrome. */
+const COMPANION_TOP_MARGIN = -20;
+/** Tab bar chrome estimate: item row + paddings + device bottom inset. */
+const TAB_BAR_CHROME = 70;
+/** Continue panel fallback height before its first layout measurement. */
+const CONTINUE_PANEL_FALLBACK = 76;
 
 /** Per-unit layout box inside the scroll content (sticky banner + anchors). */
 interface UnitLayout {
@@ -286,6 +294,37 @@ export default function HomeScreen() {
     ? getNextLesson(course, progress ?? { completedLessonIds: [], testedOut: [] })
     : undefined;
 
+  /** Continue panel height (measured, not assumed) for FAB + companion bounds. */
+  const [continuePanelH, setContinuePanelH] = useState(0);
+  const continuePanelHRef = useRef(0);
+  const dockVisible = Boolean(course && nextLesson);
+
+  /**
+   * Bottom chrome the companion must stay clear of: tab bar + the Continue
+   * panel when it is on screen. Measured values keep this honest across
+   * devices and font scales.
+   */
+  const bottomChrome =
+    TAB_BAR_CHROME +
+    Math.max(insets.bottom, 10) +
+    (dockVisible ? Math.max(continuePanelH, CONTINUE_PANEL_FALLBACK) : 0);
+
+  const handleContinuePanelLayout = useCallback((event: LayoutChangeEvent) => {
+    const h = Math.round(event.nativeEvent.layout.height);
+    if (h > 0 && Math.abs(h - continuePanelHRef.current) > 1) {
+      continuePanelHRef.current = h;
+      setContinuePanelH(h);
+    }
+  }, []);
+
+  /** Narrow screens: the companion's tip surfaces as a toast (non-obstructive). */
+  const handleCompanionTip = useCallback(
+    (message: string) => {
+      show(message, 'chatbubble-ellipses');
+    },
+    [show],
+  );
+
   const effectiveExpansion = useMemo(() => {
     if (!course) return {} as Record<string, boolean>;
     if (expansion && expansion.courseId === course.id) return expansion.map;
@@ -429,12 +468,12 @@ export default function HomeScreen() {
     let onScreen = false;
     if (currentNodeY != null) {
       const screenY = currentNodeY - scrollYRef.current;
-      onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
+      onScreen = screenY > COMPANION_TOP_MARGIN && screenY < windowH - bottomChrome;
     }
     if (onScreen !== scrollUiRef.current.companionVisible) {
       applyScrollUi({ ...scrollUiRef.current, companionVisible: onScreen });
     }
-  }, [currentNodeY, windowH, applyScrollUi]);
+  }, [currentNodeY, windowH, bottomChrome, applyScrollUi]);
 
   /**
    * Flushes the scroll-derived UI (banner content, banner visibility, jump
@@ -462,14 +501,15 @@ export default function HomeScreen() {
     }
     // Floating "jump to current lesson" appears when the row is far away.
     const far = currentNodeY != null && Math.abs(currentNodeY - y) > 780;
-    // Companion hides while the current row is off-screen.
+    // Companion hides while the current row is off-screen (below the Continue
+    // panel + tab bar chrome, or above the viewport top).
     let companionVisible = next.companionVisible;
     if (currentNodeY != null) {
       const screenY = currentNodeY - y;
-      companionVisible = screenY > COMPANION_TOP_MARGIN && screenY < windowH - COMPANION_CHROME;
+      companionVisible = screenY > COMPANION_TOP_MARGIN && screenY < windowH - bottomChrome;
     }
     applyScrollUi({ ...next, companionVisible, showJump: far });
-  }, [course, currentNodeY, windowH, unitLayouts, applyScrollUi]);
+  }, [course, currentNodeY, windowH, bottomChrome, unitLayouts, applyScrollUi]);
 
   // Cancel a pending scroll flush on unmount.
   useEffect(() => {
@@ -564,15 +604,9 @@ export default function HomeScreen() {
 
   const statsCourse = activeCourseId ? metaFor(activeCourseId) : null;
 
-  // Dock geometry: sits directly above the tab bar (its height tracks the
-  // device bottom inset), so the Continue card never covers tab items and
-  // the path reserves enough bottom padding for the last nodes to scroll
-  // clear of it.
-  const tabClearance = 88 + Math.max(insets.bottom, 10);
-  const dockVisible = Boolean(course && nextLesson);
-  const dockBottom = tabClearance;
-  const jumpBottom = dockVisible ? dockBottom + 96 : tabClearance - 6;
-  const scrollPaddingBottom = dockVisible ? dockBottom + 108 : tabClearance + 20;
+  // Jump FAB sits in a dedicated safe position: above the Continue panel
+  // (measured) when the panel is on screen, otherwise just above the tab bar.
+  const jumpBottom = dockVisible ? continuePanelH + 10 : 12;
 
   return (
     <View style={styles.root}>
@@ -601,10 +635,11 @@ export default function HomeScreen() {
 
       <ScrollView
         ref={scrollRef}
+        style={styles.scrollArea}
         onScroll={handleScroll}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: scrollPaddingBottom }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: SCROLL_BOTTOM_PADDING }]}
       >
         <View style={styles.centerColumn}>
           {course ? (
@@ -618,6 +653,7 @@ export default function HomeScreen() {
                 gutterWidth={gutterWidth}
                 narrow={narrow}
                 companionHidden={!scrollUi.companionVisible}
+                onTipRequest={handleCompanionTip}
                 expansion={effectiveExpansion}
                 onToggleUnit={toggleUnit}
                 onOpenLesson={openLesson}
@@ -698,37 +734,39 @@ export default function HomeScreen() {
         </View>
       </ScrollView>
 
-      {/* Sticky Continue: one-tap resume from anywhere on the path. Docked
-          above the tab bar with a "Next up" title so the button always says
-          WHAT it continues; a scrim strip above the card fades the path out
-          underneath instead of letting nodes collide with it. */}
+      {/* Continue panel: a real layout sibling BELOW the ScrollView (never
+          an overlay and never a fade). Scroll content is clipped at the
+          ScrollView's own bottom edge — the panel's top — so lessons, unit
+          banners and the final test can never slide underneath it, and the
+          last node can never hide behind it. */}
       {course && nextLesson ? (
-        <View style={[styles.continueDock, { bottom: dockBottom }]} pointerEvents="box-none">
+        <View style={styles.continuePanel} onLayout={handleContinuePanelLayout}>
           <View style={styles.centerColumn}>
-            <View style={styles.dockScrim} pointerEvents="none" />
-            <View style={styles.dockCard}>
-              <View style={styles.dockMetaRow} pointerEvents="none">
-                <Ionicons name="play-circle" size={14} color={C.primary} />
-                <Text style={styles.dockTitle} numberOfLines={1}>
-                  Next up: {nextLesson.title}
+            <View style={styles.dockRow}>
+              <View style={styles.dockMeta}>
+                <Text style={styles.dockKicker}>Next up</Text>
+                <Text style={styles.dockTitle} numberOfLines={2}>
+                  {nextLesson.title}
                 </Text>
               </View>
               <NeoButton
                 label="Continue"
                 icon="play"
                 size="md"
-                fullWidth
                 onPress={continueLesson}
                 accessibilityLabel={
                   nextLesson ? `Continue: ${nextLesson.title}` : 'Continue your next lesson'
                 }
+                style={styles.dockButton}
               />
             </View>
           </View>
         </View>
       ) : null}
 
-      {/* Floating jump-to-current button (raised above the Continue dock) */}
+      {/* Floating jump-to-current button (dedicated safe slot: above the
+          Continue panel, at the trailing edge, shown only when the current
+          row is scrolled far away) */}
       {scrollUi.showJump && currentNodeY != null ? (
         <Pressable
           onPress={() => scrollToNode(currentNodeY, true)}
@@ -782,14 +820,17 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.lg,
+    },
+    scrollArea: {
+      flex: 1,
     },
     scrollContent: {
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.lg,
     },
     goalCard: {
@@ -869,43 +910,39 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 14,
     },
-    continueDock: {
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      paddingHorizontal: SPACING.lg,
-    },
-    dockScrim: {
-      position: 'absolute',
-      left: -SPACING.lg,
-      right: -SPACING.lg,
-      top: -34,
-      height: 34,
-      // Fades the path out above the card: content sliding under the dock
-      // disappears into the page background instead of colliding with it.
-      backgroundColor: C.background,
-      opacity: 0.82,
-    },
-    dockCard: {
+    continuePanel: {
       backgroundColor: C.surface,
-      borderWidth: 2.5,
+      borderTopWidth: 2.5,
       borderColor: C.outline,
-      borderRadius: RADIUS.lg,
-      padding: SPACING.sm,
-      gap: 6,
-      ...neoShadow(4, C.shadow),
+      paddingHorizontal: SPACING.xl,
+      paddingTop: SPACING.sm + 2,
+      paddingBottom: SPACING.sm + 2,
     },
-    dockMetaRow: {
+    dockRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 6,
-      paddingHorizontal: 2,
+      gap: SPACING.md,
+    },
+    dockMeta: {
+      flex: 1,
+      minWidth: 0,
+      gap: 1,
+    },
+    dockKicker: {
+      fontFamily: FONT.bold,
+      fontSize: 10.5,
+      letterSpacing: 1,
+      textTransform: 'uppercase',
+      color: C.textMuted,
     },
     dockTitle: {
-      flex: 1,
-      fontFamily: FONT.bold,
-      fontSize: 12.5,
-      color: C.textMuted,
+      fontFamily: FONT.extrabold,
+      fontSize: 14.5,
+      lineHeight: 19,
+      color: C.navy,
+    },
+    dockButton: {
+      minWidth: 136,
     },
     jumpButton: {
       position: 'absolute',

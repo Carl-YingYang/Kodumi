@@ -87,7 +87,24 @@
         "cards": [
           {
             "text": "Freelancing means working for yourself, taking on projects for different clients instead of holding one permanent job.",
-            "icon": "person"
+            "icon": "person",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Agree deliverables and price"
+                },
+                {
+                  "label": "Do the work"
+                },
+                {
+                  "label": "Send an invoice"
+                },
+                {
+                  "label": "Get paid"
+                }
+              ]
+            }
           },
           {
             "text": "You agree on what to deliver and for how much, do the work, send an invoice, and get paid.",
@@ -412,7 +429,33 @@
         "cards": [
           {
             "text": "A service is what you do, such as designing social media posts or managing inboxes.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Service: what you do",
+                  "items": [
+                    "Design social media posts",
+                    "Manage inboxes"
+                  ]
+                },
+                {
+                  "label": "Niche: who you serve",
+                  "items": [
+                    "Online food sellers",
+                    "Real estate agents"
+                  ]
+                },
+                {
+                  "label": "Combined offer",
+                  "items": [
+                    "VA for online sellers",
+                    "Orders and customer chats"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A niche is who you do it for, such as online food sellers or real estate agents.",
@@ -749,7 +792,33 @@
         "cards": [
           {
             "text": "A portfolio is a small, deliberate collection of work samples that proves you can do what you claim.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Real client work",
+                  "items": [
+                    "Bakery logo design",
+                    "Delivered articles"
+                  ]
+                },
+                {
+                  "label": "Practice samples",
+                  "items": [
+                    "Imaginary brand logos",
+                    "Local menu redesign"
+                  ]
+                },
+                {
+                  "label": "Each sample shows",
+                  "items": [
+                    "The problem",
+                    "What you did"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Clients rarely hire words alone; they want to see three to five pieces that look like the work they need.",
@@ -1071,7 +1140,14 @@
         "cards": [
           {
             "text": "Your profile is your storefront: it works while you sleep, so clients can decide in seconds whether you fit their job.",
-            "icon": "person"
+            "icon": "person",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Hardworking freelancer",
+              "afterLabel": "VA for online sellers",
+              "beforeNote": "Generic claim attracts nobody",
+              "afterNote": "Inbox, orders, customer chat"
+            }
           },
           {
             "text": "The core parts are a clear photo, a specific headline, a short summary naming who you help and how, honestly listed skills, and a link to your portfolio.",
@@ -1408,7 +1484,24 @@
         "cards": [
           {
             "text": "A proposal is the short message that answers one job post.",
-            "icon": "chatbubbles"
+            "icon": "chatbubbles",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Name the client's problem"
+                },
+                {
+                  "label": "Link one relevant sample"
+                },
+                {
+                  "label": "Sketch plan with price"
+                },
+                {
+                  "label": "End with easy next step"
+                }
+              ]
+            }
           },
           {
             "text": "A writer replying to a blog post job might mention the client's topic, link one similar article, offer ₱800 per article, and ask which angle they prefer.",
@@ -1718,7 +1811,24 @@
         "cards": [
           {
             "text": "Scope is the list of exactly what your price includes: how many pages, articles, or drafts, and what counts as done.",
-            "icon": "pricetag"
+            "icon": "pricetag",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "List exact deliverables"
+                },
+                {
+                  "label": "Estimate hours, add buffer"
+                },
+                {
+                  "label": "Six articles, ₱800 each"
+                },
+                {
+                  "label": "Write the scope down"
+                }
+              ]
+            }
           },
           {
             "text": "Price follows scope.",
@@ -2041,7 +2151,24 @@
         "cards": [
           {
             "text": "A brief is the client's written instructions: the goal, the audience, the deliverables, the deadline, and the style they want.",
-            "icon": "timer"
+            "icon": "timer",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Read the brief twice"
+                },
+                {
+                  "label": "Restate in own words"
+                },
+                {
+                  "label": "Client corrects or confirms"
+                },
+                {
+                  "label": "Start work with clarity"
+                }
+              ]
+            }
           },
           {
             "text": "Treat it like a map and read it twice before touching the work.",
@@ -2360,7 +2487,14 @@
         "cards": [
           {
             "text": "Clients trust freelancers they hear from.",
-            "icon": "person"
+            "icon": "person",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Disappears for a week",
+              "afterLabel": "Updates: done, next, when",
+              "beforeNote": "Silent even while working",
+              "afterNote": "Delays sent early with new date"
+            }
           },
           {
             "text": "Good communication is not constant chatter; it is short, regular updates in one agreed channel, plus quick, honest answers.",
@@ -2692,7 +2826,14 @@
         "cards": [
           {
             "text": "Delivery is more than attaching a file.",
-            "icon": "briefcase"
+            "icon": "briefcase",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Tone fix: revision",
+              "afterLabel": "New sections: new work",
+              "beforeNote": "Inside agreed scope, already priced",
+              "afterNote": "Outside scope; price before starting"
+            }
           },
           {
             "text": "Send clearly named files, a short list of what is included, and the agreed next step.",
@@ -3019,7 +3160,24 @@
         "cards": [
           {
             "text": "An invoice is a simple document that gets you paid: what you delivered, the amount due, the date payment is due, and how to pay.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Work accepted: send invoice"
+                },
+                {
+                  "label": "Follow up if payment stalls"
+                },
+                {
+                  "label": "Thank the client"
+                },
+                {
+                  "label": "Check in with useful idea"
+                }
+              ]
+            }
           },
           {
             "text": "Send it promptly when work is accepted, and follow up politely if it stalls.",

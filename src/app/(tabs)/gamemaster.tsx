@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { BORDER_WIDTH, FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -446,7 +446,7 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.sm,
       paddingBottom: SPACING.sm,
     },
@@ -466,13 +466,13 @@ const makeStyles = (C: Palette) =>
     screenSubtitle: {
       fontFamily: FONT.semibold,
       fontSize: 12.5,
-      marginTop: 1,
+      marginTop: 2,
     },
     tiles: {
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.md,
       gap: SPACING.lg,
     },
@@ -480,12 +480,12 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.md,
     },
     stateCard: {
-      borderWidth: 2,
-      borderRadius: 24,
+      borderWidth: BORDER_WIDTH,
+      borderRadius: RADIUS.xl,
       padding: SPACING.lg,
     },
     emptyIconRow: {
@@ -522,7 +522,7 @@ const makeStyles = (C: Palette) =>
     headerIcon: {
       width: 44,
       height: 44,
-      borderRadius: 14,
+      borderRadius: RADIUS.md,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
@@ -544,7 +544,7 @@ const makeStyles = (C: Palette) =>
     close: {
       width: 44,
       height: 44,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderWidth: 2,
       borderColor: C.outline,
       backgroundColor: C.surface,
@@ -566,8 +566,8 @@ const makeStyles = (C: Palette) =>
       gap: SPACING.lg,
     },
     infoCard: {
-      borderWidth: 2,
-      borderRadius: 24,
+      borderWidth: BORDER_WIDTH,
+      borderRadius: RADIUS.xl,
       padding: SPACING.lg,
       gap: SPACING.md,
       alignItems: 'flex-start',

@@ -2,17 +2,19 @@
  * SwipeCardsExercise: 5-6 short statements classified one by one between two
  * big always-visible buttons (True/False, Good/Bad, Needs/Wants...).
  *
- * Buttons are the PRIMARY input (spec: no drag required). Pressing a button
- * records the verdict and the card slides off in that direction (reanimated,
- * reduced-motion aware: static swap instead). Every verdict is final for the
- * attempt; once all cards are classified the central validator grades the
- * whole set in one submission (`cardVerdicts`).
+ * Visual metaphor: a CARD DECK — deck edges peek above the active statement
+ * card, which carries left/right swipe-direction badges so every verdict has
+ * a visible destination. Buttons are the PRIMARY input (spec: no drag
+ * required). Pressing a button records the verdict and the card slides off
+ * in that direction (reanimated, reduced-motion aware: static swap instead).
+ * Every verdict is final for the attempt; once all cards are classified the
+ * central validator grades the whole set in one submission (`cardVerdicts`).
  *
  * Resume-safe: verdicts recorded so far live in the internal state and seed
  * from a saved payload. Fix-loop and lesson flows both grade the full set.
  */
 import { useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, {
   useAnimatedStyle,
@@ -28,6 +30,7 @@ import { useThemeColors } from '@/state/ThemeProvider';
 import type { SwipeCardsQuestion } from '@/types';
 
 import { makeExerciseStyles, type ExerciseProps } from './shared';
+import { PopIn, PressableScale } from './motion';
 
 export function SwipeCardsExercise({
   question,
@@ -170,7 +173,15 @@ export function SwipeCardsExercise({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            Read the card, then tap the verdict button for your answer.
+          </Text>
+        ) : null}
+      </View>
 
       <View style={styles.counterRow}>
         <View
@@ -203,21 +214,45 @@ export function SwipeCardsExercise({
         </View>
       </View>
 
-      {/* THE statement card */}
-      <Animated.View
-        style={[
-          styles.statementCard,
-          { backgroundColor: C.secondaryBlue, borderColor: C.outline },
-          slideStyle,
-        ]}
-      >
-        <Text style={styles.statementText}>{card?.text ?? ''}</Text>
-        {cardVerdict !== undefined && !locked ? (
-          <Text style={[styles.statementHint, { color: C.navy }]}>
-            You said: {cardVerdict ? question.rightLabel : question.leftLabel}
-          </Text>
-        ) : null}
-      </Animated.View>
+      {/* Card deck: edges of the cards still to come peek above the active card */}
+      <View style={styles.deck}>
+        <View style={[styles.deckEdge, { width: '84%', backgroundColor: C.lockedBg, borderColor: C.outline }]} />
+        <View style={[styles.deckEdge, { width: '92%', backgroundColor: C.surface, borderColor: C.outline }]} />
+        {/* THE statement card */}
+        <Animated.View
+          style={[
+            styles.statementCard,
+            { backgroundColor: C.secondaryBlue, borderColor: C.outline },
+            slideStyle,
+          ]}
+        >
+          <PopIn key={card?.id ?? 'card'} from={0.9}>
+            <View style={styles.cardContent}>
+              <Text style={styles.statementText}>{card?.text ?? ''}</Text>
+              {cardVerdict !== undefined && !locked ? (
+                <Text style={[styles.statementHint, { color: C.navy }]}>
+                  You said: {cardVerdict ? question.rightLabel : question.leftLabel}
+                </Text>
+              ) : null}
+              {/* Swipe direction badges: where each verdict sends this card */}
+              <View style={styles.directionRow}>
+                <View style={[styles.directionBadge, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                  <Ionicons name="arrow-back" size={12} color={C.textMuted} />
+                  <Text style={[styles.directionText, { color: C.textMuted }]} numberOfLines={1}>
+                    {question.leftLabel}
+                  </Text>
+                </View>
+                <View style={[styles.directionBadge, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                  <Text style={[styles.directionText, { color: C.textMuted }]} numberOfLines={1}>
+                    {question.rightLabel}
+                  </Text>
+                  <Ionicons name="arrow-forward" size={12} color={C.textMuted} />
+                </View>
+              </View>
+            </View>
+          </PopIn>
+        </Animated.View>
+      </View>
 
       {/* Always-visible classification buttons (the primary input) */}
       <View style={styles.buttonsRow}>
@@ -231,17 +266,16 @@ export function SwipeCardsExercise({
           const bg = isCorrectPick ? C.mint : isWrongPick ? C.coral : C.surface;
           const border = isCorrectPick ? C.success : isWrongPick ? C.danger : C.outline;
           return (
-            <Pressable
+            <PressableScale
               key={label}
               onPress={() => classify(verdict)}
               disabled={locked}
               accessibilityRole="button"
               accessibilityLabel={`Classify as ${label}`}
               accessibilityState={{ disabled: locked }}
-              style={({ pressed }) => [
+              style={[
                 styles.classifyButton,
                 { backgroundColor: bg, borderColor: border },
-                pressed && !locked && styles.pressed,
               ]}
             >
               <Ionicons
@@ -250,7 +284,7 @@ export function SwipeCardsExercise({
                 color={isWrongPick ? C.danger : C.primary}
               />
               <Text style={styles.classifyText}>{label}</Text>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>
@@ -264,6 +298,14 @@ function verdictsCount(verdicts: Record<string, boolean>): number {
 
 const makeStyles = (C: Palette) =>
   StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
+    hint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      color: C.textMuted,
+    },
     counterRow: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -293,10 +335,23 @@ const makeStyles = (C: Palette) =>
       borderRadius: 6,
       borderWidth: 2,
     },
+    deck: {
+      alignItems: 'center',
+    },
+    deckEdge: {
+      height: 10,
+      borderTopLeftRadius: RADIUS.sm,
+      borderTopRightRadius: RADIUS.sm,
+      borderWidth: 2,
+      borderBottomWidth: 0,
+    },
     statementCard: {
+      alignSelf: 'stretch',
       borderWidth: 2.5,
       borderRadius: RADIUS.lg,
       padding: SPACING.lg,
+    },
+    cardContent: {
       gap: 8,
     },
     statementText: {
@@ -309,6 +364,27 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.semibold,
       fontSize: 12.5,
       opacity: 0.75,
+    },
+    directionRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: SPACING.sm,
+    },
+    directionBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+      borderWidth: 1.5,
+      borderRadius: RADIUS.pill,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      flexGrow: 1,
+      justifyContent: 'center',
+    },
+    directionText: {
+      fontFamily: FONT.bold,
+      fontSize: 11,
+      flexShrink: 1,
     },
     buttonsRow: {
       flexDirection: 'row',
@@ -356,9 +432,5 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 12.5,
       flexShrink: 0,
-    },
-    pressed: {
-      transform: [{ translateY: 1 }],
-      opacity: 0.92,
     },
   });

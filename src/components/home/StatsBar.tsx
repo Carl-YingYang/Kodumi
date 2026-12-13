@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { SwitcherCourseMeta } from '@/components/home/CourseSwitcher';
 
@@ -82,7 +82,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: SPACING.sm,
-      paddingHorizontal: SPACING.md,
+      paddingHorizontal: SPACING.xl,
       paddingVertical: SPACING.sm,
     },
     courseChip: {
@@ -90,10 +90,10 @@ const makeStyles = (C: Palette) =>
       maxWidth: 190,
       flexShrink: 1,
       borderWidth: 2,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 7,
+      gap: SPACING.sm,
       paddingLeft: 6,
       paddingRight: 12,
       paddingVertical: 5,
@@ -101,7 +101,7 @@ const makeStyles = (C: Palette) =>
     courseIcon: {
       width: 32,
       height: 32,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',
@@ -120,10 +120,10 @@ const makeStyles = (C: Palette) =>
     statChip: {
       minHeight: 36,
       borderWidth: 2,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 4,
+      gap: SPACING.xs,
       paddingHorizontal: 10,
     },
     statText: {
@@ -133,7 +133,7 @@ const makeStyles = (C: Palette) =>
     gear: {
       width: 44,
       height: 44,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       borderWidth: 2,
       alignItems: 'center',
       justifyContent: 'center',

@@ -12,7 +12,7 @@ import { HowToEarnSheet } from '@/components/market/MarketInfoSheets';
 import { InkbitsAmount } from '@/components/market/InkbitsAmount';
 import { WalletCard } from '@/components/market/WalletCard';
 import { SkeletonTile } from '@/components/market/SkeletonTile';
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { useAuth } from '@/state/AuthProvider';
@@ -171,7 +171,7 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.sm,
       paddingBottom: SPACING.sm,
     },
@@ -196,9 +196,9 @@ const makeStyles = (C: Palette) =>
     prototypePill: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 3,
-      borderWidth: 1.5,
-      borderRadius: 999,
+      gap: SPACING.xs,
+      borderWidth: 2,
+      borderRadius: RADIUS.pill,
       paddingHorizontal: 7,
       paddingVertical: 3,
     },
@@ -209,11 +209,11 @@ const makeStyles = (C: Palette) =>
     screenSubtitle: {
       fontFamily: FONT.semibold,
       fontSize: 12.5,
-      marginTop: 1,
+      marginTop: 2,
     },
     walletPill: {
       borderWidth: 2,
-      borderRadius: 999,
+      borderRadius: RADIUS.pill,
       paddingHorizontal: 4,
       paddingVertical: 2,
       minHeight: 40,
@@ -227,19 +227,19 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.md,
     },
     walletSkeletonCard: {
       borderWidth: 2,
-      borderRadius: 24,
+      borderRadius: RADIUS.xl,
       height: 118,
     },
     tiles: {
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.lg,
       gap: SPACING.lg,
     },

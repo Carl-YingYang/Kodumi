@@ -86,7 +86,14 @@
         "cards": [
           {
             "text": "Selling is pushing the product you already have at whoever walks by.",
-            "icon": "cart"
+            "icon": "cart",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Shout discounts at everybody",
+              "afterLabel": "Listen, then fit offer",
+              "beforeNote": "Pushes product at whoever walks by",
+              "afterNote": "Right meal, right gate, right price"
+            }
           },
           {
             "text": "Selling starts when the product exists; marketing starts earlier, with listening.",
@@ -412,7 +419,24 @@
         "cards": [
           {
             "text": "A target audience is the specific group of people most likely to buy.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Who are they"
+                },
+                {
+                  "label": "Where they spend time"
+                },
+                {
+                  "label": "What they buy now"
+                },
+                {
+                  "label": "How much they can spend"
+                }
+              ]
+            }
           },
           {
             "text": "Defining it means answering questions: who are they, where do they spend time, what do they buy now, and how much can they spend.",
@@ -723,7 +747,14 @@
         "cards": [
           {
             "text": "A customer need is the underlying result a person wants, not just the feature on the box.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Feature: thick strap",
+              "afterLabel": "Need: ache-free carrying",
+              "beforeNote": "What the box advertises",
+              "afterNote": "Heavy books across campus, comfortably"
+            }
           },
           {
             "text": "People rarely buy features; they buy outcomes like saving time, saving money, staying comfortable, looking good or feeling safe.",
@@ -1059,7 +1090,26 @@
         "cards": [
           {
             "text": "Brand identity is how your business looks, sounds and feels: the name, colors, tone and style people recognize at a glance.",
-            "icon": "star"
+            "icon": "star",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Student stand",
+                  "items": [
+                    "Bright cups",
+                    "Playful captions"
+                  ]
+                },
+                {
+                  "label": "Premium stand",
+                  "items": [
+                    "Calm corner",
+                    "Special afternoons"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Positioning is the specific spot your business occupies in a customer's mind compared with alternatives, like the affordable one or the fastest one.",
@@ -1375,11 +1425,54 @@
         "cards": [
           {
             "text": "The customer journey is the path a person travels from never having heard of you to buying, and hopefully returning.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Awareness: first hears you"
+                },
+                {
+                  "label": "Consideration: compares, asks questions"
+                },
+                {
+                  "label": "Purchase: smooth order"
+                },
+                {
+                  "label": "Afterward: returns or not"
+                }
+              ]
+            }
           },
           {
             "text": "Each stage needs a different push.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Awareness",
+                  "items": [
+                    "Short helpful post",
+                    "Clear first impression"
+                  ]
+                },
+                {
+                  "label": "Consideration",
+                  "items": [
+                    "Honest photos",
+                    "Quick answers"
+                  ]
+                },
+                {
+                  "label": "Purchase, afterward",
+                  "items": [
+                    "Smooth order",
+                    "Friendly follow-up"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Someone in awareness needs a clear first impression, like a short helpful post.",
@@ -1698,7 +1791,24 @@
         "cards": [
           {
             "text": "The marketing mix checks four decisions together, called the 4Ps.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Product: warm affordable sandwiches"
+                },
+                {
+                  "label": "Price: thirty-five pesos"
+                },
+                {
+                  "label": "Place: campus gate, seven am"
+                },
+                {
+                  "label": "Promotion: class group chats"
+                }
+              ]
+            }
           },
           {
             "text": "Product is what you sell, including quality and packaging.",
@@ -2018,7 +2128,14 @@
         "cards": [
           {
             "text": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Only buy-now ads",
+              "afterLabel": "Value posts first",
+              "beforeNote": "Gets scrolled past fast",
+              "afterNote": "Math tips build parent trust"
+            }
           },
           {
             "text": "On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers.",
@@ -2347,7 +2464,24 @@
         "cards": [
           {
             "text": "A marketing campaign is a push with a plan, not just posting and hoping.",
-            "icon": "map"
+            "icon": "map",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Goal: fifty weekend orders"
+                },
+                {
+                  "label": "Audience: nearby dorm students"
+                },
+                {
+                  "label": "Message: buy one, get one"
+                },
+                {
+                  "label": "Measure orders versus normal weekend"
+                }
+              ]
+            }
           },
           {
             "text": "Who is the audience?",
@@ -2681,7 +2815,34 @@
         "cards": [
           {
             "text": "Measuring results means watching numbers.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Visibility numbers",
+                  "items": [
+                    "Reach",
+                    "Engagement"
+                  ]
+                },
+                {
+                  "label": "Business results",
+                  "items": [
+                    "Inquiries",
+                    "Orders",
+                    "Sales"
+                  ]
+                },
+                {
+                  "label": "Judging numbers",
+                  "items": [
+                    "Cost per result",
+                    "Compare week to week"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Engagement tells how many reacted, commented or saved.",

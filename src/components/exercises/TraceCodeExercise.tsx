@@ -101,22 +101,27 @@ export function TraceCodeExercise({
           </Text>
 
           {!locked ? (
-            <View style={styles.controlsRow}>
-              <NeoButton
-                label="Replay"
-                icon="refresh"
-                variant="secondary"
-                onPress={() => setStepIndex(0)}
-                style={styles.controlButton}
-              />
-              <NeoButton
-                label="Back"
-                icon="chevron-back"
-                variant="secondary"
-                disabled={safeIndex === 0}
-                onPress={() => setStepIndex((prev) => Math.max(0, prev - 1))}
-                style={styles.controlButton}
-              />
+            <>
+              {/* Two rows so every label stays readable at 360dp: Replay +
+                  Back share the top row; the primary action owns the full
+                  width below (a 3-in-a-row chunky row truncates on phones). */}
+              <View style={styles.controlsRow}>
+                <NeoButton
+                  label="Replay"
+                  icon="refresh"
+                  variant="secondary"
+                  onPress={() => setStepIndex(0)}
+                  style={styles.controlButton}
+                />
+                <NeoButton
+                  label="Back"
+                  icon="chevron-back"
+                  variant="secondary"
+                  disabled={safeIndex === 0}
+                  onPress={() => setStepIndex((prev) => Math.max(0, prev - 1))}
+                  style={styles.controlButton}
+                />
+              </View>
               {atLast ? (
                 <NeoButton
                   label={
@@ -126,7 +131,8 @@ export function TraceCodeExercise({
                   }
                   icon={mode === "exam" ? "save" : "checkmark"}
                   onPress={() => onSubmit({ typed: "__traced__" })}
-                  style={styles.controlButton}
+                  fullWidth
+                  style={styles.primaryControl}
                 />
               ) : (
                 <NeoButton
@@ -137,10 +143,11 @@ export function TraceCodeExercise({
                   onPress={() =>
                     setStepIndex((prev) => Math.min(totalSteps - 1, prev + 1))
                   }
-                  style={styles.controlButton}
+                  fullWidth
+                  style={styles.primaryControl}
                 />
               )}
-            </View>
+            </>
           ) : null}
         </>
       ) : (
@@ -184,5 +191,8 @@ const makeStyles = (C: Palette) =>
       fontFamily: FONT.extrabold,
       fontSize: 16,
       color: C.navy,
+    },
+    primaryControl: {
+      marginTop: SPACING.sm,
     },
   });

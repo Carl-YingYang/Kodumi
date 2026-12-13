@@ -117,7 +117,14 @@
         "cards": [
           {
             "text": "A project is a one-time goal with a deadline - like a school fair or a house repair.",
-            "icon": "flag"
+            "icon": "flag",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Cleanup drive: project",
+              "afterLabel": "Saturday sweeping: operations",
+              "beforeNote": "Clear start, planned end",
+              "afterNote": "Repeats forever, never done"
+            }
           },
           {
             "text": "Every project has three parts: a clear goal, a deadline, and a budget.",
@@ -558,7 +565,14 @@
         "cards": [
           {
             "text": "A good goal says what done looks like - clear, countable, and dated.",
-            "icon": "bulb"
+            "icon": "bulb",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Make the event better",
+              "afterLabel": "Twenty orders, zero errors",
+              "beforeNote": "Nobody can tell when met",
+              "afterNote": "Each check: yes or no"
+            }
           },
           {
             "text": "Vague goals hide the finish line. Countable goals show it.",
@@ -968,7 +982,26 @@
         "cards": [
           {
             "text": "Scope is the agreed list of work. Deliverables are what you hand over.",
-            "icon": "cube"
+            "icon": "cube",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Inside scope",
+                  "items": [
+                    "Fifteen cupcakes",
+                    "Repainted storefront"
+                  ]
+                },
+                {
+                  "label": "Outside scope",
+                  "items": [
+                    "Party banner",
+                    "Kitchen equipment"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Inside scope: the 15 cupcakes. Outside scope: the party banner.",
@@ -1414,7 +1447,33 @@
         "cards": [
           {
             "text": "List them early, because each one holds information, approval power or expectations you cannot afford to discover late.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Approves",
+                  "items": [
+                    "Barangay captain",
+                    "Permit offices"
+                  ]
+                },
+                {
+                  "label": "Does the work",
+                  "items": [
+                    "Volunteers",
+                    "Tool-lending suppliers"
+                  ]
+                },
+                {
+                  "label": "Affected",
+                  "items": [
+                    "Street residents",
+                    "Neighborhood shops"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Responsibility then means giving every task one clear owner.",
@@ -1719,7 +1778,14 @@
         "cards": [
           {
             "text": "A plan becomes real when you break deliverables into tasks.",
-            "icon": "map"
+            "icon": "map",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Launch the shop",
+              "afterLabel": "List twenty products",
+              "beforeNote": "Huge; hides unknown work",
+              "afterNote": "Concrete, assignable, verifiable"
+            }
           },
           {
             "text": "Keep dividing until each task is small enough for one person to finish in one focused sitting and easy to check as done.",
@@ -2047,7 +2113,24 @@
         "cards": [
           {
             "text": "A milestone is a significant checkpoint in a project, like venue booked or draft approved.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Final speaker list ready"
+                },
+                {
+                  "label": "Print the programs"
+                },
+                {
+                  "label": "Milestone: venue booked"
+                },
+                {
+                  "label": "Milestone: seminar day"
+                }
+              ]
+            }
           },
           {
             "text": "It marks a moment, takes no time by itself and lets the team celebrate or reassess progress.",
@@ -2059,7 +2142,14 @@
           },
           {
             "text": "Confusing the two is common: finishing the flyer is a task that ends in a milestone, while the printing that waits on the flyer is a dependency.",
-            "icon": "list"
+            "icon": "list",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Milestone: flyer approved",
+              "afterLabel": "Dependency: printing waits",
+              "beforeNote": "A moment, takes no time",
+              "afterNote": "One task gates another"
+            }
           }
         ]
       },
@@ -2352,7 +2442,24 @@
         "cards": [
           {
             "text": "A timeline places your ordered tasks onto real calendar dates with an honest duration for each.",
-            "icon": "time"
+            "icon": "time",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Order tasks by dependencies"
+                },
+                {
+                  "label": "Estimate honest durations"
+                },
+                {
+                  "label": "Add buffer before deadline"
+                },
+                {
+                  "label": "Finish twelfth, announce fifteenth"
+                }
+              ]
+            }
           },
           {
             "text": "Building one starts from the task list and its dependencies, then asks how long each step truly takes for the people who will do it.",
@@ -2678,7 +2785,24 @@
         "cards": [
           {
             "text": "Projects run on communication that moves the right information to the right people at the right time.",
-            "icon": "time"
+            "icon": "time",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Ten-minute weekly check-in"
+                },
+                {
+                  "label": "Review who finished what"
+                },
+                {
+                  "label": "Flag blockers early"
+                },
+                {
+                  "label": "Agree who does what"
+                }
+              ]
+            }
           },
           {
             "text": "In practice this means short regular check-ins, visible task status and honest updates when something slips.",
@@ -2983,11 +3107,44 @@
         "cards": [
           {
             "text": "A risk is an uncertain event that could damage your project if it happens, judged by how likely it is and how badly it would hurt.",
-            "icon": "alert-circle"
+            "icon": "alert-circle",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "The risk",
+                  "items": [
+                    "Rain at the booth",
+                    "Likely and damaging"
+                  ]
+                },
+                {
+                  "label": "Reduce it",
+                  "items": [
+                    "Rent covered tent",
+                    "Check the forecast"
+                  ]
+                },
+                {
+                  "label": "Prepare backup",
+                  "items": [
+                    "Keep spare canopy",
+                    "Have plan B"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Rain during an outdoor fiesta booth is a risk; the booth tent that already tore this morning is a problem.",
-            "icon": "alert-circle"
+            "icon": "alert-circle",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Rain forecast: risk",
+              "afterLabel": "Torn tent: problem",
+              "beforeNote": "Not happened; prepare response",
+              "afterNote": "Already happened; fix now"
+            }
           },
           {
             "text": "risks have not happened yet while problems have.",
@@ -3309,7 +3466,24 @@
         "cards": [
           {
             "text": "Tracking means comparing what has actually happened against the plan: tasks done, money spent and milestones reached.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Weekly: compare plan, actual"
+                },
+                {
+                  "label": "Recruit when volunteers short"
+                },
+                {
+                  "label": "Close: deliver, settle, thank"
+                },
+                {
+                  "label": "Record lessons learned"
+                }
+              ]
+            }
           },
           {
             "text": "A simple weekly review is enough for small projects.",
@@ -3638,7 +3812,24 @@
         "cards": [
           {
             "text": "A project is done when the client can use the result without you.",
-            "icon": "checkmark-circle"
+            "icon": "checkmark-circle",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Collect deliverables and documents"
+                },
+                {
+                  "label": "Walk client through result"
+                },
+                {
+                  "label": "Leave touch-up paint, tips"
+                },
+                {
+                  "label": "Offer short support window"
+                }
+              ]
+            }
           },
           {
             "text": "Collect every deliverable and organize the documents before turnover.",
@@ -3936,7 +4127,24 @@
         "cards": [
           {
             "text": "A review asks three things: what worked, what hurt, what to try next.",
-            "icon": "bulb"
+            "icon": "bulb",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Ask what worked"
+                },
+                {
+                  "label": "Ask what hurt"
+                },
+                {
+                  "label": "Decide what to try"
+                },
+                {
+                  "label": "Write the one-pager"
+                }
+              ]
+            }
           },
           {
             "text": "Hold the review within a week, while memories are fresh.",
@@ -4255,7 +4463,33 @@
         "cards": [
           {
             "text": "Three records close a project: completion report, expense summary, lessons page.",
-            "icon": "document-text"
+            "icon": "document-text",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Completion report",
+                  "items": [
+                    "What was delivered",
+                    "When it shipped"
+                  ]
+                },
+                {
+                  "label": "Expense summary",
+                  "items": [
+                    "Every peso matched",
+                    "Against the budget"
+                  ]
+                },
+                {
+                  "label": "Lessons page",
+                  "items": [
+                    "One page",
+                    "Read before next project"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "The completion report states what was delivered and when.",
@@ -4553,7 +4787,24 @@
         "cards": [
           {
             "text": "Pick a next project a bit bigger than the last, never twice as big.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Define goal and criteria"
+                },
+                {
+                  "label": "Mark scope, name stakeholders"
+                },
+                {
+                  "label": "Break tasks, set timeline"
+                },
+                {
+                  "label": "Close with records, review"
+                }
+              ]
+            }
           },
           {
             "text": "Use the full toolkit: goal, scope, stakeholders, tasks, timeline.",

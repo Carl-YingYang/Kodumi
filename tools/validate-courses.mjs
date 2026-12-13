@@ -408,6 +408,58 @@ function validateCourse(courseId, spec, isPreExisting) {
             if (!card.example || exw === 0) fail(scope, `card ${ci + 1} empty example`);
             else if (exw > LIMITS.cardExampleHard) fail(scope, `card ${ci + 1} example ${exw} words (hard max ${LIMITS.cardExampleHard})`);
           }
+          // Optional teaching visual (LessonCardVisual): short glanceable
+          // labels so the diagram replaces prose instead of duplicating it.
+          if (card.visual !== undefined) {
+            const v = card.visual;
+            const VISUAL_KINDS = ['steps', 'compare', 'timeline', 'board'];
+            if (!v || typeof v !== 'object' || !VISUAL_KINDS.includes(v.kind)) {
+              fail(scope, `card ${ci + 1} visual.kind must be one of ${VISUAL_KINDS.join('|')}`);
+            } else if (v.kind === 'steps' || v.kind === 'timeline') {
+              const blocks = v.kind === 'steps' ? v.steps : v.blocks;
+              if (!Array.isArray(blocks) || blocks.length < 2 || blocks.length > 4) {
+                fail(scope, `card ${ci + 1} visual.${v.kind} needs 2-4 blocks`);
+              } else {
+                blocks.forEach((block, bi) => {
+                  const bw = wc(block?.label);
+                  if (!block || !block.label || bw === 0) fail(scope, `card ${ci + 1} visual.${v.kind} block ${bi + 1} empty label`);
+                  else if (bw > 6) fail(scope, `card ${ci + 1} visual.${v.kind} block ${bi + 1} label ${bw} words (max 6)`);
+                });
+              }
+            } else if (v.kind === 'compare') {
+              for (const key of ['beforeLabel', 'afterLabel']) {
+                const w = wc(v[key]);
+                if (!v[key] || w === 0) fail(scope, `card ${ci + 1} visual.compare missing ${key}`);
+                else if (w > 6) fail(scope, `card ${ci + 1} visual.compare ${key} ${w} words (max 6)`);
+              }
+              for (const key of ['beforeNote', 'afterNote']) {
+                if (v[key] === undefined) continue;
+                const w = wc(v[key]);
+                if (w === 0) fail(scope, `card ${ci + 1} visual.compare ${key} empty`);
+                else if (w > 10) fail(scope, `card ${ci + 1} visual.compare ${key} ${w} words (max 10)`);
+              }
+            } else {
+              // board
+              if (!Array.isArray(v.groups) || v.groups.length < 2 || v.groups.length > 3) {
+                fail(scope, `card ${ci + 1} visual.board needs 2-3 groups`);
+              } else {
+                v.groups.forEach((group, gi) => {
+                  const gw = wc(group?.label);
+                  if (!group || !group.label || gw === 0) fail(scope, `card ${ci + 1} visual.board group ${gi + 1} empty label`);
+                  else if (gw > 4) fail(scope, `card ${ci + 1} visual.board group ${gi + 1} label ${gw} words (max 4)`);
+                  if (!Array.isArray(group?.items) || group.items.length < 2 || group.items.length > 4) {
+                    fail(scope, `card ${ci + 1} visual.board group ${gi + 1} needs 2-4 items`);
+                  } else {
+                    group.items.forEach((item, ii) => {
+                      const iw = wc(item);
+                      if (!item || iw === 0) fail(scope, `card ${ci + 1} visual.board group ${gi + 1} item ${ii + 1} empty`);
+                      else if (iw > 4) fail(scope, `card ${ci + 1} visual.board group ${gi + 1} item ${ii + 1} ${iw} words (max 4)`);
+                    });
+                  }
+                });
+              }
+            }
+          }
         });
       }
     }

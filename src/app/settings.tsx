@@ -678,7 +678,7 @@ const makeStyles = (C: Palette) =>
       backgroundColor: C.background,
     },
     content: {
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       gap: SPACING.lg,
     },
     headerRow: {

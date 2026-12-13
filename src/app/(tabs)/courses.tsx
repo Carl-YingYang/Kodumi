@@ -15,7 +15,7 @@ import { ContinueLearningCard } from '@/components/courses/ContinueLearningCard'
 import { CourseCard } from '@/components/courses/CourseCard';
 import { CourseSearchBar } from '@/components/courses/CourseSearchBar';
 import { CoachMark, useCoachMark } from '@/components/navigation/CoachMark';
-import { FONT, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import {
   CATALOG,
@@ -308,9 +308,9 @@ const chipStyles = StyleSheet.create({
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: SPACING.xs,
     borderWidth: 2,
-    borderRadius: 999,
+    borderRadius: RADIUS.pill,
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
@@ -327,8 +327,8 @@ const chipStyles = StyleSheet.create({
     minWidth: 22,
     paddingHorizontal: 6,
     paddingVertical: 1,
-    borderRadius: 999,
-    borderWidth: 1.5,
+    borderRadius: RADIUS.pill,
+    borderWidth: 2,
     alignItems: 'center',
   },
   countText: {
@@ -353,7 +353,7 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.sm,
       paddingBottom: SPACING.xs,
     },
@@ -370,7 +370,7 @@ const makeStyles = (C: Palette) =>
       width: '100%',
       maxWidth: CONTENT_MAX_WIDTH,
       alignSelf: 'center',
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingTop: SPACING.md,
     },
     chipsWrap: {
@@ -382,7 +382,7 @@ const makeStyles = (C: Palette) =>
     chipsRow: {
       flexDirection: 'row',
       gap: SPACING.sm,
-      paddingHorizontal: SPACING.lg,
+      paddingHorizontal: SPACING.xl,
       paddingVertical: 2,
     },
     cardRow: {

@@ -87,7 +87,21 @@
         "cards": [
           {
             "text": "Video storytelling means arranging shots so a viewer feels a beginning, a middle and an end, even without words.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Hook: sizzling skewers"
+                },
+                {
+                  "label": "Middle: vendor serving"
+                },
+                {
+                  "label": "Payoff: stall name"
+                }
+              ]
+            }
           },
           {
             "text": "The shots themselves are simple; the order and purpose give them meaning.",
@@ -423,7 +437,33 @@
         "cards": [
           {
             "text": "A shot type is how much of the scene the camera shows, and each type does a different job.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Wide shot",
+                  "items": [
+                    "Whole stall",
+                    "Sets the scene"
+                  ]
+                },
+                {
+                  "label": "Medium shot",
+                  "items": [
+                    "Waist up",
+                    "Chopping, handshakes"
+                  ]
+                },
+                {
+                  "label": "Close-up",
+                  "items": [
+                    "Steam rising",
+                    "One key detail"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A wide shot shows the whole setting, like the entire food stall with its streamers and waiting customers, so viewers know where they are.",
@@ -770,7 +810,21 @@
         "cards": [
           {
             "text": "Editing goes smoothly when every clip has a home.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Copy into one folder"
+                },
+                {
+                  "label": "Name by scene"
+                },
+                {
+                  "label": "Mark favorite takes"
+                }
+              ]
+            }
           },
           {
             "text": "After a family birthday, you might receive videos from three phones: candles, games, greetings and a smashed cake.",
@@ -1063,7 +1117,26 @@
         "cards": [
           {
             "text": "The timeline is where a video actually gets built.",
-            "icon": "time"
+            "icon": "time",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Video track",
+                  "items": [
+                    "Top row",
+                    "Drag and trim clips"
+                  ]
+                },
+                {
+                  "label": "Audio track",
+                  "items": [
+                    "Bottom row",
+                    "Music under speech"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Sliding a clip left or right changes the story order; trimming its ends shortens it without deleting the original file.",
@@ -1391,7 +1464,14 @@
         "cards": [
           {
             "text": "A cut is the instant switch from one shot to another, and it is the most common join in editing.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Left hand, then right",
+              "beforeNote": "Viewers sense something broke",
+              "afterLabel": "Details agree between shots",
+              "afterNote": "Cut stays invisible"
+            }
           },
           {
             "text": "Continuity means the details agree from shot to shot.",
@@ -1727,7 +1807,33 @@
         "cards": [
           {
             "text": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Fast cuts",
+                  "items": [
+                    "Hands packing orders",
+                    "Energetic, tight"
+                  ]
+                },
+                {
+                  "label": "Long holds",
+                  "items": [
+                    "Slow sauce pour",
+                    "Calm, premium"
+                  ]
+                },
+                {
+                  "label": "Audio foundation",
+                  "items": [
+                    "Speech loudest",
+                    "Cut to the beat"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium.",
@@ -2059,7 +2165,33 @@
         "cards": [
           {
             "text": "Text on screen does quiet heavy lifting.",
-            "icon": "videocam"
+            "icon": "videocam",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Titles",
+                  "items": [
+                    "Stall name, location",
+                    "First seconds"
+                  ]
+                },
+                {
+                  "label": "Captions",
+                  "items": [
+                    "Spoken words as text",
+                    "Sound-off viewers"
+                  ]
+                },
+                {
+                  "label": "Readable text",
+                  "items": [
+                    "Large, high contrast",
+                    "Lingers long enough"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A title introduces the video, like the stall's name and location in the first seconds of a promo.",
@@ -2410,7 +2542,24 @@
         "cards": [
           {
             "text": "Color correction is the cleanup step that makes footage look natural before any styling.",
-            "icon": "list"
+            "icon": "list",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Nudge brightness"
+                },
+                {
+                  "label": "Balance the whites"
+                },
+                {
+                  "label": "Match same-scene clips"
+                },
+                {
+                  "label": "Grade for mood"
+                }
+              ]
+            }
           },
           {
             "text": "Indoor clips often come out yellowish while outdoor clips look bluish, so a school highlights video cut from both feels uneven until you fix it.",
@@ -2739,7 +2888,14 @@
         "cards": [
           {
             "text": "Exporting turns your timeline into one finished file that can travel on its own.",
-            "icon": "time"
+            "icon": "time",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Giant file",
+              "beforeNote": "Stalls mid-send, eats data",
+              "afterLabel": "Sharp standard export",
+              "afterNote": "Travels through chat groups"
+            }
           },
           {
             "text": "The main settings are resolution, the number of pixels in the picture, and frame rate, how many pictures flash each second.",
@@ -3037,7 +3193,24 @@
         "cards": [
           {
             "text": "A first project works best as a repeatable loop.",
-            "icon": "clipboard"
+            "icon": "clipboard",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "One-sentence story"
+                },
+                {
+                  "label": "List and shoot shots"
+                },
+                {
+                  "label": "Rough cut follows story"
+                },
+                {
+                  "label": "Polish, export, review"
+                }
+              ]
+            }
           },
           {
             "text": "Shoot each shot a few times and grab extra close-ups, because spare coverage saves edits later.",

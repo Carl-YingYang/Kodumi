@@ -242,7 +242,7 @@ const makeStyles = (C: Palette) =>
       alignItems: 'center',
       justifyContent: 'flex-end',
       gap: 3,
-      marginTop: -2,
+      transform: [{ translateY: -2 }],
     },
     ctaText: {
       fontFamily: FONT.extrabold,

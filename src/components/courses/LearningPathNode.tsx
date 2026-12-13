@@ -15,7 +15,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { FONT, SPACING, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
 import { Z } from '@/constants/z';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { Lesson } from '@/types';
@@ -168,7 +168,7 @@ const makeStyles = (C: Palette) =>
     node: {
       width: PATH_NODE_SIZE,
       height: PATH_NODE_SIZE,
-      borderRadius: 15,
+      borderRadius: RADIUS.md,
       borderWidth: 2.5,
       alignItems: 'center',
       justifyContent: 'center',
@@ -224,7 +224,7 @@ const makeStyles = (C: Palette) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 3,
-      borderWidth: 1.5,
+      borderWidth: 2,
       borderRadius: 999,
       paddingHorizontal: 7,
       paddingVertical: 2,

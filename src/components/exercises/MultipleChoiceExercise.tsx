@@ -2,10 +2,11 @@
  * MultipleChoiceExercise renders the five legacy choice-based question types
  * (multiple_choice, predict_output, missing_code, correct_syntax, find_error).
  *
- * The learner picks one option and submits. In practice mode the options are
- * colour-coded after evaluation (correct / wrong / muted) and lock; in exam
- * mode only a neutral selected state is shown and the answer stays editable
- * until the exam is submitted.
+ * The learner picks one option and submits. Options render through the shared
+ * ChoiceOption row (A/B/C/D badge + selected/correct/wrong/muted states). In
+ * practice mode the options are colour-coded after evaluation and lock; in
+ * exam mode only a neutral selected state is shown and the answer stays
+ * editable until the exam is submitted.
  */
 
 import { useMemo, useState } from 'react';
@@ -14,7 +15,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ChoiceOption, type ChoiceStatus } from '@/components/ui/ChoiceOption';
 import { NeoButton } from '@/components/ui/NeoButton';
-import { SPACING } from "@/constants/theme";
+import { FONT, SPACING, type Palette } from "@/constants/theme";
 import { useThemeColors } from '@/state/ThemeProvider';
 import type { Answer, ChoiceQuestion } from '@/types';
 
@@ -39,7 +40,7 @@ export function MultipleChoiceExercise({
   answerOrder,
 }: ExerciseProps<ChoiceQuestion>) {
   const C = useThemeColors();
-  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles() }), [C]);
+  const styles = useMemo(() => ({ ...makeExerciseStyles(C), ...makeStyles(C) }), [C]);
   // Seeded from the saved submission so Previous/Next navigation restores it.
   const [selectedId, setSelectedId] = useState<string | null>(savedPayload?.answerId ?? null);
   const locked = mode !== 'exam' && result !== null;
@@ -65,7 +66,17 @@ export function MultipleChoiceExercise({
 
   return (
     <View style={styles.container}>
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      {/* Prompt + live hint travel together (one gap, no negative margins) */}
+      <View style={styles.promptBlock}>
+        <Text style={styles.prompt}>{question.prompt}</Text>
+        {!locked ? (
+          <Text style={styles.hint} accessibilityLiveRegion="polite">
+            {selectedId !== null
+              ? 'Answer selected — check it when you are ready.'
+              : 'Read the question, then tap the one best answer.'}
+          </Text>
+        ) : null}
+      </View>
       {question.code ? (
         <CodeBlock
           code={question.code}
@@ -106,8 +117,17 @@ export function MultipleChoiceExercise({
   );
 }
 
-const makeStyles = () => StyleSheet.create({
-  answers: {
-    gap: SPACING.sm,
-  },
-});
+const makeStyles = (C: Palette) =>
+  StyleSheet.create({
+    promptBlock: {
+      gap: 4,
+    },
+    hint: {
+      fontFamily: FONT.semibold,
+      fontSize: 12.5,
+      color: C.textMuted,
+    },
+    answers: {
+      gap: SPACING.sm,
+    },
+  });

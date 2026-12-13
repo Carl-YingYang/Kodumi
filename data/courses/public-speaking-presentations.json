@@ -85,7 +85,27 @@
         "cards": [
           {
             "text": "Every strong presentation starts before any slide is made, with two questions: who is listening, and why am I speaking?",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Audience",
+                  "items": [
+                    "Classmates: casual",
+                    "Judges: precise evidence"
+                  ]
+                },
+                {
+                  "label": "Purpose",
+                  "items": [
+                    "Inform",
+                    "Persuade",
+                    "Inspire"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Your audience decides the vocabulary, examples and depth you use.",
@@ -422,7 +442,21 @@
         "cards": [
           {
             "text": "A presentation needs a visible shape, or listeners get lost.",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Opening: the destination"
+                },
+                {
+                  "label": "Body: three main points"
+                },
+                {
+                  "label": "Conclusion: pull together"
+                }
+              ]
+            }
           },
           {
             "text": "A common guideline is to keep the body to about three main points, because listeners remember a clear skeleton far better than a flood of details.",
@@ -712,7 +746,14 @@
         "cards": [
           {
             "text": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention.",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Dive into details",
+              "beforeNote": "Room drifts within a minute",
+              "afterLabel": "Question, story, striking fact",
+              "afterNote": "Hook, then main point"
+            }
           },
           {
             "text": "Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly.",
@@ -1045,7 +1086,14 @@
         "cards": [
           {
             "text": "Slides exist to support the speaker, not to replace them, and audiences cannot read a wall of text while listening.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Wall of text",
+              "beforeNote": "Audience reads, stops listening",
+              "afterLabel": "One idea, keywords",
+              "afterNote": "Eyes return to speaker"
+            }
           },
           {
             "text": "Choose images and charts that clarify your point rather than decorate it, keep fonts and colors consistent throughout, and make sure text stands out clearly against its background.",
@@ -1365,7 +1413,24 @@
         "cards": [
           {
             "text": "Nerves push speakers to rush and mumble, so deliberate voice control is a beginner's best tool.",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Project to back row"
+                },
+                {
+                  "label": "Finish word endings"
+                },
+                {
+                  "label": "Slow below natural speed"
+                },
+                {
+                  "label": "Pause two seconds"
+                }
+              ]
+            }
           },
           {
             "text": "Pauses are secret weapons: after an important point, two seconds of silence lets it sink in and reads as confidence, not awkwardness.",
@@ -1677,7 +1742,33 @@
         "cards": [
           {
             "text": "Your body speaks before your first word, so posture and eyes carry real weight.",
-            "icon": "megaphone"
+            "icon": "megaphone",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Posture",
+                  "items": [
+                    "Feet planted",
+                    "Hands visible"
+                  ]
+                },
+                {
+                  "label": "Gestures",
+                  "items": [
+                    "Emphasize key points",
+                    "No pen fidgeting"
+                  ]
+                },
+                {
+                  "label": "Eyes",
+                  "items": [
+                    "Hold a few seconds",
+                    "Cover the whole room"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them.",
@@ -2008,7 +2099,24 @@
         "cards": [
           {
             "text": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them.",
-            "icon": "flag"
+            "icon": "flag",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Know opening, closing cold"
+                },
+                {
+                  "label": "Exhale longer than inhale"
+                },
+                {
+                  "label": "Arrive early, test room"
+                },
+                {
+                  "label": "Nerves are energy"
+                }
+              ]
+            }
           },
           {
             "text": "Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty.",
@@ -2323,7 +2431,24 @@
         "cards": [
           {
             "text": "Now assemble everything into one real, short talk.",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "State audience and purpose"
+                },
+                {
+                  "label": "Build three-part structure"
+                },
+                {
+                  "label": "Rehearse twice, timed"
+                },
+                {
+                  "label": "Record, review, deliver"
+                }
+              ]
+            }
           },
           {
             "text": "Choose a topic you genuinely know, like a school project or a small family business idea, then write one sentence naming your audience and one naming your purpose.",

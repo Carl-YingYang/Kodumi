@@ -87,7 +87,24 @@
         "cards": [
           {
             "text": "Entrepreneurship is the practice of noticing a problem people have and building a solution they are willing to pay for.",
-            "icon": "wallet"
+            "icon": "wallet",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Spot a real need"
+                },
+                {
+                  "label": "Build a simple fix"
+                },
+                {
+                  "label": "Offer it to others"
+                },
+                {
+                  "label": "Own the result"
+                }
+              ]
+            }
           },
           {
             "text": "It is not only about big companies or rich founders; it starts small, with one person acting on an everyday annoyance.",
@@ -435,7 +452,21 @@
         "cards": [
           {
             "text": "Mixing the three up wastes effort.",
-            "icon": "briefcase"
+            "icon": "briefcase",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "People feel the pain"
+                },
+                {
+                  "label": "You imagine a fix"
+                },
+                {
+                  "label": "Strangers agree to pay"
+                }
+              ]
+            }
           },
           {
             "text": "Complaints about long lines to pay utility bills are a problem.",
@@ -770,7 +801,33 @@
         "cards": [
           {
             "text": "Not every annoyance deserves a business.",
-            "icon": "briefcase"
+            "icon": "briefcase",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Frequent pain",
+                  "items": [
+                    "Happens every day",
+                    "Wastes money, time"
+                  ]
+                },
+                {
+                  "label": "Willing payers",
+                  "items": [
+                    "Someone buys the fix",
+                    "Fix saves them money"
+                  ]
+                },
+                {
+                  "label": "Reachable people",
+                  "items": [
+                    "You can find them",
+                    "Easy to talk to"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "A problem is worth solving when it passes simple tests.",
@@ -1116,7 +1173,14 @@
         "cards": [
           {
             "text": "A target customer is the specific group of people you design your product for.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Serving everyone",
+              "afterLabel": "Serving commuting students",
+              "beforeNote": "Too vague to decide anything",
+              "afterNote": "Price, serving size, corner known"
+            }
           },
           {
             "text": "Trying to serve everyone means serving no one well.",
@@ -1442,7 +1506,24 @@
         "cards": [
           {
             "text": "Validation means testing your business idea with real people before you invest in it.",
-            "icon": "trending-up"
+            "icon": "trending-up",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Make one small batch"
+                },
+                {
+                  "label": "Sell for one weekend"
+                },
+                {
+                  "label": "Count real purchases"
+                },
+                {
+                  "label": "Then buy the freezer"
+                }
+              ]
+            }
           },
           {
             "text": "The goal is evidence, not encouragement.",
@@ -1755,7 +1836,14 @@
         "cards": [
           {
             "text": "A value proposition is one clear sentence that says who you help, what problem you solve, and why customers should choose you.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Could fit any business",
+              "afterLabel": "Names customer and pain",
+              "beforeNote": "Too vague to remember",
+              "afterNote": "Busy commuters, warm rice meals"
+            }
           },
           {
             "text": "A simple pattern: for a specific customer who has a specific problem, we offer a solution that gives a specific benefit.",
@@ -2097,7 +2185,33 @@
         "cards": [
           {
             "text": "A business model is the answer to how this business earns money.",
-            "icon": "cash"
+            "icon": "cash",
+            "visual": {
+              "kind": "board",
+              "groups": [
+                {
+                  "label": "Repeat purchases",
+                  "items": [
+                    "Sari-sari store staples",
+                    "Carinderia daily meals"
+                  ]
+                },
+                {
+                  "label": "Per job",
+                  "items": [
+                    "Plumbing repair fee",
+                    "Logo design fee"
+                  ]
+                },
+                {
+                  "label": "Subscriptions",
+                  "items": [
+                    "Monthly internet plan",
+                    "Weekly meal plans"
+                  ]
+                }
+              ]
+            }
           },
           {
             "text": "It describes what you sell, to whom, and how cash comes in.",
@@ -2412,7 +2526,14 @@
         "cards": [
           {
             "text": "Startup costs are the one-time expenses of getting started: equipment, a deposit, initial stock, permits.",
-            "icon": "time"
+            "icon": "time",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Startup costs",
+              "afterLabel": "Running costs",
+              "beforeNote": "One-time: freezer, deposit, permits",
+              "afterNote": "Repeat weekly: ingredients, packaging, transport"
+            }
           },
           {
             "text": "Running costs repeat every week or month: ingredients, packaging, transport, mobile data.",
@@ -2424,7 +2545,14 @@
           },
           {
             "text": "Never set a price by guessing what sounds nice; a price below cost turns every sale into a small loss.",
-            "icon": "pricetag"
+            "icon": "pricetag",
+            "visual": {
+              "kind": "compare",
+              "beforeLabel": "Priced by guessing",
+              "afterLabel": "Cost plus margin",
+              "beforeNote": "Selling at thirty leaves almost nothing",
+              "afterNote": "Fifty price leaves twenty-five margin"
+            }
           }
         ]
       },
@@ -2759,7 +2887,24 @@
         "cards": [
           {
             "text": "First customers rarely arrive by magic; they come from people you can already reach.",
-            "icon": "people"
+            "icon": "people",
+            "visual": {
+              "kind": "timeline",
+              "blocks": [
+                {
+                  "label": "Friday night: shop supplies"
+                },
+                {
+                  "label": "Saturday morning: cook and pack"
+                },
+                {
+                  "label": "Before lunch: deliver"
+                },
+                {
+                  "label": "After: ask for referrals"
+                }
+              ]
+            }
           },
           {
             "text": "For a weekend snack delivery service, your operations might be: shop for supplies on Friday night, cook and pack on Saturday morning, then deliver before lunch.",
@@ -3093,7 +3238,24 @@
         "cards": [
           {
             "text": "Presenting it well takes practice.",
-            "icon": "mic"
+            "icon": "mic",
+            "visual": {
+              "kind": "steps",
+              "steps": [
+                {
+                  "label": "Problem and customer"
+                },
+                {
+                  "label": "Solution and value"
+                },
+                {
+                  "label": "How it earns"
+                },
+                {
+                  "label": "Next concrete steps"
+                }
+              ]
+            }
           },
           {
             "text": "Use plain words, a few concrete numbers, and one sentence per part.",
