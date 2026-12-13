@@ -38,7 +38,8 @@ export type ExerciseType =
   | 'word_bank'
   | 'chat_reply'
   | 'swipe_cards'
-  | 'spot_the_issue';
+  | 'spot_the_issue'
+  | 'picture_flashcard';
 
 /** Choice-based types are all rendered by MultipleChoiceExercise. */
 export const CHOICE_TYPES: ExerciseType[] = [
@@ -69,6 +70,9 @@ export const INTERACTIVE_LESSON_TYPES: ExerciseType[] = [
   'chat_reply',
   'swipe_cards',
   'spot_the_issue',
+  // Picture flashcards (cartoon card + tap the matching word/phrase):
+  // lessons only, exam pools never contain them.
+  'picture_flashcard',
 ];
 
 /** True when the exercise type must never appear inside a randomized exam. */
@@ -104,6 +108,7 @@ export const EXERCISE_TYPE_LABELS: Record<ExerciseType, string> = {
   chat_reply: 'Choose your reply',
   swipe_cards: 'Sort the cards',
   spot_the_issue: 'Spot the problem',
+  picture_flashcard: 'Picture flashcard',
 };
 
 export interface Answer {
@@ -412,6 +417,25 @@ export interface SortBucketsQuestion {
   items: { id: string; text: string; bucketId: string }[];
 }
 
+/**
+ * Picture flashcard: a big emoji "cartoon" card with a tap-to-choose word or
+ * phrase. Duolingo-style visual vocabulary drill: the learner sees the
+ * picture first, then picks the matching term. Same answer semantics as
+ * multiple_choice (stable ids, shuffled display order).
+ */
+export interface PictureFlashcardQuestion extends BaseQuestion {
+  type: 'picture_flashcard';
+  /** Large emoji rendered as the flashcard picture (1-3 glyphs). */
+  emoji: string;
+  /** Optional context caption under the picture (NOT the answer). */
+  caption?: string;
+  /** Soft scene tint behind the picture card. Defaults to 'sky'. */
+  scene?: 'mint' | 'lavender' | 'yellow' | 'coral' | 'sky';
+  /** 3-4 choices ({ id, text }). */
+  answers: Answer[];
+  correctAnswerId: string;
+}
+
 export type Question =
   | ChoiceQuestion
   | UnderstandCodeQuestion
@@ -431,7 +455,8 @@ export type Question =
   | WordBankQuestion
   | ChatReplyQuestion
   | SwipeCardsQuestion
-  | SpotTheIssueQuestion;
+  | SpotTheIssueQuestion
+  | PictureFlashcardQuestion;
 
 /**
  * True/False exercise: a statement card with two big tap targets. The

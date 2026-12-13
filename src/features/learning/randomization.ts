@@ -80,7 +80,9 @@ export function buildChoiceOrderMap(questions: Question[], rng: () => number): R
       q.type === 'find_error' ||
       // Scenario decisions shuffle like ordinary choice questions (stable ids
       // make any order safe).
-      q.type === 'scenario_choice'
+      q.type === 'scenario_choice' ||
+      // Picture flashcards shuffle their 3-4 word choices the same way.
+      q.type === 'picture_flashcard'
     ) {
       map[q.id] = shuffledChoiceOrder(q, rng);
     }

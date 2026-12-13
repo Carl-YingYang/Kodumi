@@ -23,6 +23,7 @@ export { WordBankExercise } from './WordBankExercise';
 export { ChatReplyExercise } from './ChatReplyExercise';
 export { SwipeCardsExercise } from './SwipeCardsExercise';
 export { SpotTheIssueExercise } from './SpotTheIssueExercise';
+export { PictureFlashcardExercise } from './PictureFlashcardExercise';
 export { ExerciseRenderer } from './ExerciseRenderer';
 
 export { STEP_LABEL, examCtaLabel, makeExerciseStyles, useExerciseStyles } from './shared';

@@ -63,6 +63,8 @@ const SUPPORTED_TYPES = new Set([
   'true_false', 'word_bank',
   // Teach-one-test-one phase: conversation / classification / spotting types.
   'chat_reply', 'swipe_cards', 'spot_the_issue',
+  // Picture flashcards (big emoji card + tap the matching word).
+  'picture_flashcard',
 ]);
 
 // Interactive exercise types (anything beyond plain answer-picking). The
@@ -71,7 +73,7 @@ const INTERACTIVE_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare',
   'arrange_code', 'complete_code', 'debug_code', 'write_code', 'mini_challenge',
   'match_pairs', 'sort_buckets', 'true_false', 'word_bank',
-  'chat_reply', 'swipe_cards', 'spot_the_issue',
+  'chat_reply', 'swipe_cards', 'spot_the_issue', 'picture_flashcard',
 ]);
 
 // Answer-picking (choice) types for the "no more than 2 in a row" rule.

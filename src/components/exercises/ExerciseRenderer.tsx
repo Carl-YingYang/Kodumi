@@ -30,6 +30,7 @@ import { DebugCodeExercise } from './DebugCodeExercise';
 import { MiniChallengeExercise } from './MiniChallengeExercise';
 import { MultipleChoiceExercise } from './MultipleChoiceExercise';
 import { OrderStepsExercise } from './OrderStepsExercise';
+import { PictureFlashcardExercise } from './PictureFlashcardExercise';
 import { ScenarioDecisionExercise } from './ScenarioDecisionExercise';
 import { TraceCodeExercise } from './TraceCodeExercise';
 import { UnderstandCodeExercise } from './UnderstandCodeExercise';
@@ -157,6 +158,17 @@ export function ExerciseRenderer(props: {
           mode={mode}
           savedPayload={savedPayload}
           arrangeOrder={arrangeOrder}
+        />
+      );
+    case 'picture_flashcard':
+      return (
+        <PictureFlashcardExercise
+          question={question}
+          onSubmit={onSubmit}
+          result={result}
+          mode={mode}
+          savedPayload={savedPayload}
+          answerOrder={answerOrder}
         />
       );
     case 'allocate_budget':

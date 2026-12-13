@@ -39,7 +39,10 @@ export function checkAnswer(question: Question, payload: SubmissionPayload): Ans
     case 'find_error':
     // Scenario decisions follow the exact multiple-choice semantics: stable
     // answer ids compared against correctAnswerId.
-    case 'scenario_choice': {
+    case 'scenario_choice':
+    // Picture flashcards also pick one answer by stable id (the picture is
+    // decoration; grading is identical to multiple_choice).
+    case 'picture_flashcard': {
       const chosen = question.answers.find((a) => a.id === payload.answerId);
       const correct = Boolean(chosen) && payload.answerId === question.correctAnswerId;
       const correctText = question.answers.find((a) => a.id === question.correctAnswerId)?.text ?? '';
@@ -270,6 +273,7 @@ export function correctAnswerText(question: Question): string {
     case 'correct_syntax':
     case 'find_error':
     case 'scenario_choice':
+    case 'picture_flashcard':
       return question.answers.find((a) => a.id === question.correctAnswerId)?.text ?? '';
     case 'visual_compare':
       return question.options.find((o) => o.id === question.correctAnswerId)?.label ?? '';
