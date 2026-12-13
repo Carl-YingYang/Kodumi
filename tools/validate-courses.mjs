@@ -141,6 +141,7 @@ const PILOT_LIMITS = {
 const INTERACTIVE_APPEND_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare', 'mini_challenge',
   'match_pairs', 'sort_buckets', 'true_false', 'word_bank',
+  'chat_reply', 'swipe_cards', 'spot_the_issue', 'picture_flashcard',
 ]);
 
 // Shared 28-color palette (assets/foods/palette.hex == assets/UI_Kit/palette.hex).
@@ -304,11 +305,12 @@ function validateCourse(courseId, spec, isPreExisting) {
 
   // Modules.
   if (!Array.isArray(course.modules)) { fail(courseId, `${tag} no modules array`, isPreExisting); return; }
-  // v2 (Duolingo-style format) adds a THIRD module; v1 keeps exactly 2.
+  // v2 (Duolingo-style format) started with a THIRD module; the expanded
+  // content standard (game-master phase) requires FOUR or more units for
+  // every playable course - existing 2/3-unit courses were grown in place.
   const isV2 = course.contentVersion === 2;
-  if (!isPreExisting && !isV2 && course.modules.length !== 2) fail(courseId, `expected exactly 2 modules, found ${course.modules.length}`);
-  if (!isPreExisting && isV2 && course.modules.length !== 3) {
-    fail(courseId, `v2 course must have 3 modules (third module missing), found ${course.modules.length}`);
+  if (!isPreExisting && course.modules.length < 4) {
+    fail(courseId, `expected at least 4 units, found ${course.modules.length}`);
   }
   const moduleIds = new Set();
   const outline = outlines[courseId];
@@ -494,19 +496,21 @@ function validateCourse(courseId, spec, isPreExisting) {
         fail(scope, `${worst} choice questions in a row (max 2)`, isPreExisting);
       }
     }
-    if (!isPreExisting && !isV2 && !isPilot && questions.length < 5) {
-      fail(scope, `expected exactly 5 base questions plus optional interactive additions, found ${questions.length}`);
+    // Expanded content standard: every non-pilot lesson carries 15-20
+    // exercises (the old 5+2 format was grown in place).
+    if (!isPreExisting && !isV2 && !isPilot && questions.length < 15) {
+      fail(scope, `expected at least 15 questions, found ${questions.length}`);
     }
-    if (!isPreExisting && !isV2 && !isPilot && questions.length > 7) {
-      fail(scope, `too many questions (${questions.length}); max is 5 base + 2 interactive`);
+    if (!isPreExisting && !isV2 && !isPilot && questions.length > 20) {
+      fail(scope, `too many questions (${questions.length}); max is 20`);
     }
     if (questions.length === 0) fail(scope, `${tag} no questions`, isPreExisting);
 
     // Pilot mix rules: 10-12 exercises, <= 3 multiple_choice, >= 70% non-MC,
     // no same type twice in a row, >= 2 new tap-first types (except coding).
     if (isPilot && questions.length > 0) {
-      if (questions.length < 10 || questions.length > 12) {
-        fail(scope, `pilot lesson must have 10-12 exercises, found ${questions.length}`);
+      if (questions.length < 15 || questions.length > 20) {
+        fail(scope, `pilot lesson must have 15-20 exercises, found ${questions.length}`);
       }
       const mcCount = questions.filter((q) => MC_ONLY.has(q.type)).length;
       if (mcCount > 3) fail(scope, `pilot lesson has ${mcCount} multiple_choice (max 3)`);
@@ -574,7 +578,7 @@ function validateCourse(courseId, spec, isPreExisting) {
     // a row, at least 1 match_pairs, at least 2 more from the extra set.
     // (Pilot lessons are exempt - the pilot block above governs them.)
     if (isV2 && !isPilot && questions.length > 0) {
-      if (questions.length !== 8) fail(scope, `v2 lesson must have exactly 8 exercises, found ${questions.length}`);
+      if (questions.length < 15 || questions.length > 20) fail(scope, `v2 lesson must have 15-20 exercises, found ${questions.length}`);
       const mcCount = questions.filter((q) => MC_ONLY.has(q.type)).length;
       if (mcCount > 3) fail(scope, `v2 lesson has ${mcCount} multiple_choice (max 3)`);
       const pairsCount = questions.filter((q) => q.type === 'match_pairs').length;
@@ -938,19 +942,19 @@ function validateCourse(courseId, spec, isPreExisting) {
         const q = questions[i];
         const localId = typeof q.id === 'string' ? q.id.slice(lesson.id.length + 1) : '';
         if (isV2) {
-          // Pilot lessons grow to 10-12 exercises: appended ids may be
-          // q6..q12 (kept stable for progress rows) plus the classic iN/xm1.
-          const pilotOk = isPilot && /^q(?:[6-9]|1[0-2])$/.test(localId);
-          const okId = pilotOk || /^q[6-8]$/.test(localId) || /^i[1-9][0-9]?$/.test(localId) || localId === 'xm1';
+          // Expanded lessons (15-20 exercises): appended ids may be q6..q20
+          // (kept stable for progress rows) plus the classic iN/xm1.
+          const pilotOk = isPilot && /^q(?:[6-9]|1[0-9]|20)$/.test(localId);
+          const okId = pilotOk || /^q(?:[6-9]|1[0-9]|20)$/.test(localId) || /^i[1-9][0-9]?$/.test(localId) || localId === 'xm1';
           if (!okId) {
-            fail(`${courseId}/${lesson.id}/${q.id}`, `v2 appended question id should be "${lesson.id}-q6..q8", "${lesson.id}-iN" or "${lesson.id}-xm1"`);
+            fail(`${courseId}/${lesson.id}/${q.id}`, `v2 appended question id should be "${lesson.id}-q6..q20", "${lesson.id}-iN" or "${lesson.id}-xm1"`);
           }
         } else {
           if (!INTERACTIVE_APPEND_TYPES.has(q.type) && !isPilot) {
             fail(`${courseId}/${lesson.id}/${q.id}`, `appended question must be an interactive type, found "${q.type}"`);
           }
           const expected = q.type === 'mini_challenge' ? `${lesson.id}-xm1` : `${lesson.id}-i${i - 4}`;
-          const pilotOk = isPilot && /^q(?:[6-9]|1[0-2])$/.test(localId);
+          const pilotOk = isPilot && /^q(?:[6-9]|1[0-9]|20)$/.test(localId);
           if (actualIds[i] !== expected && !pilotOk) {
             fail(`${courseId}/${lesson.id}/${q.id}`, `appended interactive question id should be "${expected}"`);
           }
