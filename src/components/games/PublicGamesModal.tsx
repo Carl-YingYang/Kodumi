@@ -65,8 +65,6 @@ const DISCOVER_PAGE_SIZE = 20;
 export interface PublicGamesModalProps {
   visible: boolean;
   onClose: () => void;
-  /** Switches to the Create flow (empty-state button). */
-  onCreateGame: () => void;
 }
 
 /**
@@ -75,7 +73,7 @@ export interface PublicGamesModalProps {
  * search and pagination. Joining reuses the existing join_public_game RPC;
  * row routing matches the previous screen exactly.
  */
-export function PublicGamesModal({ visible, onClose, onCreateGame }: PublicGamesModalProps) {
+export function PublicGamesModal({ visible, onClose }: PublicGamesModalProps) {
   const router = useRouter();
   const C = useThemeColors();
   const styles = useMemo(() => makeStyles(C), [C]);
@@ -492,7 +490,8 @@ export function PublicGamesModal({ visible, onClose, onCreateGame }: PublicGames
               <Text style={[styles.stateBody, { color: C.textMuted }]}>
                 When Game Masters open games to everyone, they show up here.
               </Text>
-              <NeoButton label="Create a Game" icon="add" onPress={onCreateGame} />
+              {/* Game creation lives on the Game Master side, not in the
+                  mobile player app - the empty state now just explains. */}
             </View>
           ) : null}
         </ScrollView>

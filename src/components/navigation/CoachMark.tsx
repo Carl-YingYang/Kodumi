@@ -96,6 +96,9 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.lg,
       paddingHorizontal: SPACING.md,
       paddingVertical: SPACING.sm,
+      // Breathing room top and bottom: the banner used to sit glued to the
+      // status bar (insets.top only) and to the content under it.
+      marginTop: SPACING.md,
       marginBottom: SPACING.md,
     },
     iconWrap: {

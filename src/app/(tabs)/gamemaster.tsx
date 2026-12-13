@@ -2,10 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BottomSheet } from '@/components/ui/BottomSheet';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { NeoButton } from '@/components/ui/NeoButton';
 import { BORDER_WIDTH, FONT, RADIUS, SPACING, type Palette } from '@/constants/theme';
@@ -18,7 +17,6 @@ import { GamesActionTile } from '@/components/games/GamesActionTile';
 import { ProfileButton } from '@/components/games/ProfileButton';
 import { ProfileSheet } from '@/components/games/ProfileSheet';
 import { PublicGamesModal } from '@/components/games/PublicGamesModal';
-import { CreateGameModal } from '@/components/games/CreateGameModal';
 import { DuelsPreview } from '@/components/games/DuelsPreview';
 import { JOIN_ERROR_MESSAGES, type JoinErrorCode } from '@/features/games/joinErrors';
 
@@ -26,11 +24,12 @@ import { JOIN_ERROR_MESSAGES, type JoinErrorCode } from '@/features/games/joinEr
 const CONTENT_MAX_WIDTH = 560;
 
 /**
- * Games tab hub: a compact "Join with code" card, three action tiles (Public
- * Games, Create a Game, Duels preview) and the profile button. Everything
- * else lives in modals built on the shared BottomSheet shell. Join-by-code
- * logic and the deep-link auto-join flow are unchanged from the previous
- * screen; progress sync lives in Settings.
+ * Games tab hub: a compact "Join with code" card and the player-facing
+ * action tiles (Public Games, Duels preview) plus the profile button.
+ * Game creation is intentionally ABSENT on mobile: building games is a
+ * Game Master job on the web dashboard - players join, they don't build.
+ * Everything else lives in modals built on the shared BottomSheet shell.
+ * Join-by-code logic and the deep-link auto-join flow are unchanged.
  */
 export default function GameMasterScreen() {
   const coach = useCoachMark('games');
@@ -48,12 +47,8 @@ export default function GameMasterScreen() {
 
   // --- Modals -----------------------------------------------------------
   const [publicsOpen, setPublicsOpen] = useState(false);
-  const [createOpen, setCreateOpen] = useState(false);
-  const [createInfoOpen, setCreateInfoOpen] = useState(false);
   const [duelsOpen, setDuelsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-
-  const isGameMaster = profile?.role === 'teacher';
 
   // --- Open-games count pill (real data only) ---------------------------
   const [openCount, setOpenCount] = useState<number | null>(null);
@@ -193,15 +188,9 @@ export default function GameMasterScreen() {
     void loadOpenCount(); // joins/opens inside the sheet may change the count
   }, [loadOpenCount]);
 
-  const openCreate = useCallback(() => {
-    setCreateInfoOpen(false);
-    setCreateOpen(true);
-  }, []);
-
   // --- Guest / unconfigured state -------------------------------------
   const tint = {
     publicGames: C.secondaryBlue,
-    createGame: C.lavender,
     duels: C.coral,
   } as const;
 
@@ -301,7 +290,7 @@ export default function GameMasterScreen() {
           )}
         </View>
 
-        {/* 2 - Action tiles */}
+        {/* 2 - Action tiles: player-facing only (no game creation on mobile) */}
         <View style={styles.tiles}>
           <GamesActionTile
             label="Public Games"
@@ -320,20 +309,6 @@ export default function GameMasterScreen() {
           />
 
           <GamesActionTile
-            label="Create a Game"
-            description={
-              isGameMaster
-                ? 'Set topics, share the join code.'
-                : 'Game Masters build games for players.'
-            }
-            icon="construct"
-            tint={tint.createGame}
-            badge={isGameMaster ? null : 'Game Master only'}
-            locked={!isGameMaster}
-            onPress={() => (isGameMaster ? setCreateOpen(true) : setCreateInfoOpen(true))}
-          />
-
-          <GamesActionTile
             label="Duels"
             description="Live 1v1 question battles."
             icon="flash"
@@ -345,21 +320,9 @@ export default function GameMasterScreen() {
       </ScrollView>
 
       {/* Modals (shared BottomSheet shell, above the bottom nav) */}
-      <PublicGamesModal
-        visible={publicsOpen}
-        onClose={closePublics}
-        onCreateGame={() => {
-          // Same permission rule as the Create tile: GMs get the form,
-          // everyone else gets the informational sheet.
-          setPublicsOpen(false);
-          if (isGameMaster) openCreate();
-          else setCreateInfoOpen(true);
-        }}
-      />
-      <CreateGameModal visible={createOpen} onClose={() => setCreateOpen(false)} />
+      <PublicGamesModal visible={publicsOpen} onClose={closePublics} />
       <DuelsPreview visible={duelsOpen} onClose={() => setDuelsOpen(false)} />
       <ProfileSheet visible={profileOpen} onClose={() => setProfileOpen(false)} />
-      <CreateInfoSheet visible={createInfoOpen} onClose={() => setCreateInfoOpen(false)} />
 
       <ConfirmDialog
         visible={welcomeGame !== null}
@@ -375,61 +338,6 @@ export default function GameMasterScreen() {
         onCancel={closeWelcome}
       />
     </View>
-  );
-}
-
-/**
- * Informational (non-actionable) sheet for non-Game-Master accounts tapping
- * the locked Create tile. Explains who can create games and how to get there.
- */
-function CreateInfoSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const C = useThemeColors();
-  const styles = useMemo(() => makeStyles(C), [C]);
-
-  return (
-    <BottomSheet
-      visible={visible}
-      onClose={onClose}
-      accessibilityLabel="Game Master only"
-      nativeId="create-game-info-sheet"
-    >
-      <View style={styles.header}>
-        <View style={[styles.headerIcon, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-          <Ionicons name="lock-closed" size={20} color={C.navy} />
-        </View>
-        <View style={styles.headerBody}>
-          <Text style={[styles.headerTitle, { color: C.navy }]} numberOfLines={1}>
-            Create a Game
-          </Text>
-          <Text style={[styles.headerCount, { color: C.textMuted }]}>Game Master only</Text>
-        </View>
-        <Pressable
-          onPress={onClose}
-          accessibilityRole="button"
-          accessibilityLabel="Close"
-          hitSlop={10}
-          style={({ pressed }) => [styles.close, pressed && styles.closePressed]}
-        >
-          <Ionicons name="close" size={20} color={C.navy} />
-        </Pressable>
-      </View>
-
-      <View style={styles.infoBody}>
-        <View style={[styles.infoCard, { backgroundColor: C.surface, borderColor: C.outline }]}>
-          <Ionicons name="information-circle" size={22} color={C.textMuted} />
-          <Text style={[styles.infoText, { color: C.navy }]}>
-            Creating games is a Game Master tool. Game Masters pick course topics,
-            create a game and share its join code (or list it publicly) for their
-            players.
-          </Text>
-          <Text style={[styles.infoText, { color: C.textMuted }]}>
-            You can become a Game Master from Settings - your progress, XP and
-            companions stay exactly the same.
-          </Text>
-        </View>
-        <NeoButton label="Close" variant="secondary" fullWidth onPress={onClose} />
-      </View>
-    </BottomSheet>
   );
 }
 
@@ -512,69 +420,5 @@ const makeStyles = (C: Palette) =>
       lineHeight: 17,
       textAlign: 'center',
       marginTop: SPACING.sm,
-    },
-    header: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: SPACING.md,
-      paddingBottom: SPACING.md,
-    },
-    headerIcon: {
-      width: 44,
-      height: 44,
-      borderRadius: RADIUS.md,
-      borderWidth: 2,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    headerBody: {
-      flex: 1,
-      gap: 1,
-      minWidth: 0,
-    },
-    headerTitle: {
-      fontFamily: FONT.extrabold,
-      fontSize: 17,
-      lineHeight: 22,
-    },
-    headerCount: {
-      fontFamily: FONT.semibold,
-      fontSize: 12,
-    },
-    close: {
-      width: 44,
-      height: 44,
-      borderRadius: RADIUS.pill,
-      borderWidth: 2,
-      borderColor: C.outline,
-      backgroundColor: C.surface,
-      alignItems: 'center',
-      justifyContent: 'center',
-      shadowColor: C.shadow,
-      shadowOffset: { width: 2, height: 2 },
-      shadowOpacity: 1,
-      shadowRadius: 0,
-      elevation: 2,
-    },
-    closePressed: {
-      transform: [{ translateY: 1 }],
-      opacity: 0.9,
-    },
-    infoBody: {
-      flex: 1,
-      minHeight: 0,
-      gap: SPACING.lg,
-    },
-    infoCard: {
-      borderWidth: BORDER_WIDTH,
-      borderRadius: RADIUS.xl,
-      padding: SPACING.lg,
-      gap: SPACING.md,
-      alignItems: 'flex-start',
-    },
-    infoText: {
-      fontFamily: FONT.semibold,
-      fontSize: 13,
-      lineHeight: 18,
     },
   });

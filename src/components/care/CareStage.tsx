@@ -65,6 +65,7 @@ import type { CareStage as GrowthStage } from '@/features/care/careTypes';
 import { deriveVisualState } from '@/features/care/visualState';
 import { CODED_REACTION_MS, SLEEPING_INTRO_WINDOW, SLEEPING_LOOP_WINDOW, type SleepPlayback } from '@/features/companions/characterPlayback';
 import { hasCharacterArt } from '@/features/companions/characterManifest';
+import { playCompanionVoice, playWakeBlip, startPurr, stopPurr } from '@/features/companions/sound/soundEngine';
 import { resolveStageArtId } from '@/features/companions/stageArt';
 import type { CharacterAnimState, CharacterDirection } from '@/features/companions/characterManifest';
 
@@ -325,6 +326,7 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     resetIdle();
     if (sleepingRef.current) {
       onWakeRequest?.();
+      playWakeBlip(); // the waking tap gets its tiny rising blip
       startReaction('surprised');
       return;
     }
@@ -335,7 +337,10 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
       );
     }
     startReaction('surprised');
-  }, [onInteract, onWakeRequest, paused, startReaction, reducedMotion, resetIdle, jump]);
+    // THE voice: the companion now answers every poke with its species motif
+    // (the collection stage already did this - the care room was silent).
+    playCompanionVoice(companionId);
+  }, [companionId, onInteract, onWakeRequest, paused, startReaction, reducedMotion, resetIdle, jump]);
 
   const cheer = useCallback(() => {
     if (paused) return;
@@ -343,7 +348,8 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     resetIdle();
     startReaction('happy');
     particlesRef.current?.burst('sparkle', 6);
-  }, [onInteract, paused, startReaction, resetIdle]);
+    playCompanionVoice(companionId, { expression: 'happy', rate: 1.1 });
+  }, [companionId, onInteract, paused, startReaction, resetIdle]);
 
   const petPulse = useCallback(() => {
     if (paused) return;
@@ -351,7 +357,8 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     resetIdle();
     startReaction('happy');
     particlesRef.current?.burst('heart', 4);
-  }, [onInteract, paused, startReaction, resetIdle]);
+    playCompanionVoice(companionId, { expression: 'happy' });
+  }, [companionId, onInteract, paused, startReaction, resetIdle]);
 
   useImperativeHandle(ref, () => ({ poke, cheer, petPulse }), [poke, cheer, petPulse]);
 
@@ -370,16 +377,18 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
       if (sleepingRef.current) {
         // The first touch wakes; the room handles the care-sleep toggle.
         onWakeRequest?.();
+        playWakeBlip();
         startReaction('surprised');
         return;
       }
       holdTimer.current = setTimeout(() => {
         heldRef.current = true;
         setPetting(true); // happy loops while held (no finite run yet)
+        startPurr(companionId); // low rumbling purr while the pet holds
         onPetEffective?.();
       }, HOLD_MS);
     },
-    [cancelReaction, clearTimers, onInteract, onPetEffective, onWakeRequest, paused, startReaction, resetIdle],
+    [companionId, cancelReaction, clearTimers, onInteract, onPetEffective, onWakeRequest, paused, startReaction, resetIdle],
   );
 
   const moveTouch = useCallback(
@@ -412,6 +421,7 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     } else if (heldRef.current || petting) {
       // Hold ends: the happy reaction is bounded to two complete cycles.
       setPetting(false);
+      stopPurr(); // purr only runs while the pet is held
       startReaction('happy');
     } else if (!movedRef.current && Date.now() - grantTime.current < HOLD_MS) {
       poke();
@@ -421,6 +431,12 @@ export const CareStage = forwardRef<CareStageHandle, CareStageProps>(function Ca
     grantLocation.current = null;
     resetIdle();
   }, [direction, paused, petting, poke, startReaction, resetIdle]);
+
+  // Safety net: the purr never outlives the stage (sleep, tab switch, unmount).
+  useEffect(() => {
+    if (sleeping || paused) stopPurr();
+  }, [sleeping, paused]);
+  useEffect(() => stopPurr, []);
 
   // --- Visual state resolution ----------------------------------------------
   // ONE pure source of truth (features/care/visualState.ts): the sleeping

@@ -40,18 +40,22 @@ export function ConfirmDialog({
           <View style={[styles.card, { backgroundColor: C.surface, borderColor: C.outline }, neoShadow(6, C.shadow)]}>
             <Text style={[styles.title, { color: C.navy }]}>{title}</Text>
             <Text style={[styles.message, { color: C.navy }]}>{message}</Text>
+            {/* Stacked full-width actions: two squeezed side-by-side buttons
+                truncated their labels on narrow screens ("Leave le…"), and
+                the crowded row read as overlapping text. Cancel first, then
+                the action - thumb-friendly and never truncated. */}
             <View style={styles.buttonRow}>
               <NeoButton
                 label={cancelLabel}
                 variant="secondary"
+                fullWidth
                 onPress={onCancel}
-                style={{ flex: 1 }}
               />
               <NeoButton
                 label={confirmLabel}
                 variant={destructive ? 'coral' : 'primary'}
+                fullWidth
                 onPress={onConfirm}
-                style={{ flex: 1 }}
               />
             </View>
           </View>
@@ -64,7 +68,10 @@ export function ConfirmDialog({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(10, 15, 30, 0.55)',
+    // Deep scrim: at 0.55 the lesson content under the dialog stayed bright
+    // enough to read as overlapping text. 0.78 separates the dialog cleanly
+    // from whatever is behind it.
+    backgroundColor: 'rgba(10, 15, 30, 0.78)',
   },
   centerWrap: {
     flex: 1,
@@ -83,16 +90,16 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FONT.extrabold,
     fontSize: 20,
+    lineHeight: 26,
   },
   message: {
     fontFamily: FONT.regular,
     fontSize: 14.5,
-    lineHeight: 21,
+    lineHeight: 22,
     opacity: 0.85,
   },
   buttonRow: {
-    flexDirection: 'row',
-    gap: SPACING.md,
+    gap: SPACING.sm,
     marginTop: SPACING.sm,
   },
 });

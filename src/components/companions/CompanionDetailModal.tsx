@@ -1,11 +1,12 @@
 /**
  * Companion detail view on the shared BottomSheet shell. Back arrow / Esc /
- * Android-back / backdrop all close one level (back to the list). Interactive
- * stage for owned companions (silhouette when locked), expression previews,
- * capabilities, the fair-play line, "How to get" with REAL milestone progress
- * and claim, chest drop rates, and Equip/Unequip. (The "Sell in Market"
- * shortcut was removed with the Companion Market; "How to get" still links
- * to Chests, and the rarity guide lives on the info button.)
+ * Android-back / backdrop all close one level (back to the list).
+ *
+ * SIMPLIFIED per learner feedback: the Equip button (the one action that
+ * matters) sits directly under the stage - never buried at the bottom of a
+ * long scroll - and the debug-ish expression/state preview rows, the charm
+ * line and the rarity-rank text were removed. What stays: the interactive
+ * stage, rarity + blurb, the perk, how to get it, and the voice button.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -19,7 +20,6 @@ import { useThemeColors } from '@/state/ThemeProvider';
 
 import { CompanionStage, type CompanionStageHandle } from './CompanionStage';
 import { PngCompanionStage, type PngCompanionStageHandle, pngStageAvailable } from './PngCompanionStage';
-import { CHARACTER_STATES, type CharacterAnimState } from '@/features/companions/characterManifest';
 import { CapabilityList } from './CapabilityList';
 import { HowToGet } from './HowToGet';
 import { RarityBadge } from '@/components/market/RarityBadge';
@@ -28,31 +28,10 @@ import { useAppState } from '@/state/AppStateProvider';
 import { playCompanionVoice, playEquipJingle } from '@/features/companions/sound/soundEngine';
 import { COMPANION_VOICES } from '@/features/companions/sound/voices';
 import {
-  EXPRESSIONS,
-  type Expression,
-} from '@/features/companions/expressions';
-import {
   STARTER_COMPANION_ID,
   getCatalogCompanion,
-  RARITY_LABELS,
-  RARITY_ORDER,
   type CompanionEntry,
 } from '@/features/companions/catalog';
-
-const EXPRESSION_ICONS: Record<Expression, keyof typeof Ionicons.glyphMap> = {
-  neutral: 'ellipse-outline',
-  happy: 'happy',
-  excited: 'flame',
-  love: 'heart',
-  sleepy: 'moon',
-  surprised: 'alert-circle',
-  sad: 'sad',
-  thinking: 'help-circle',
-  proud: 'ribbon',
-  wink: 'eye',
-  blink: 'eye-off',
-  dizzy: 'sparkles',
-};
 
 /** Double-tap guard window for the equip toggle (one jingle per action). */
 const EQUIP_GUARD_MS = 300;
@@ -81,11 +60,9 @@ export function CompanionDetailModal({
   // Rarity guide relocated here after the Companion Market removal.
   const [guideOpen, setGuideOpen] = useState(false);
 
-  // Equip double-tap guard + "Hear voice" flick bookkeeping (phase 6b).
+  // Equip double-tap guard + "Hear voice" flick bookkeeping.
   const lastEquipAt = useRef(0);
   const hearVoiceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const restingExprRef = useRef<Expression>('happy');
-  const restingStateRef = useRef<CharacterAnimState>('happy');
 
   const companion: CompanionEntry | undefined = companionId ? getCatalogCompanion(companionId) : undefined;
   const owned = Boolean(companionId && data.owned.includes(companionId));
@@ -126,14 +103,14 @@ export function CompanionDetailModal({
       pngStageRef.current?.setAnimatedState('happy');
       hearVoiceTimer.current = setTimeout(() => {
         hearVoiceTimer.current = null;
-        pngStageRef.current?.setAnimatedState(restingStateRef.current);
+        pngStageRef.current?.setAnimatedState('idle');
       }, motifMs);
       return;
     }
     stageRef.current?.setExpression('happy');
     hearVoiceTimer.current = setTimeout(() => {
       hearVoiceTimer.current = null;
-      stageRef.current?.setExpression(restingExprRef.current); // null-guarded ref
+      stageRef.current?.setExpression('neutral');
     }, motifMs);
   }, [companion, usesPng]);
 
@@ -173,8 +150,6 @@ export function CompanionDetailModal({
       </BottomSheet>
     );
   }
-
-  const rank = RARITY_ORDER.indexOf(companion.rarity) + 1;
 
   return (
     <BottomSheet
@@ -267,115 +242,13 @@ export function CompanionDetailModal({
               />
             </View>
           ) : null}
-          {owned && usesPng ? (
-            <View style={styles.expressionRow}>
-              {CHARACTER_STATES.map((animState) => (
-                <Pressable
-                  key={animState}
-                  onPress={() => {
-                    restingStateRef.current = animState;
-                    pngStageRef.current?.setAnimatedState(animState);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Preview animation state: ${animState}`}
-                  style={({ pressed }) => [
-                    styles.stateButton,
-                    pressed && styles.pressed,
-                    { backgroundColor: C.lockedBg, borderColor: C.outline },
-                  ]}
-                >
-                  <Text style={[styles.stateButtonText, { color: C.navy }]} numberOfLines={1}>
-                    {animState}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          ) : owned && !usesPng ? (
-            <View style={styles.expressionRow}>
-              {EXPRESSIONS.map((expr) => (
-                <Pressable
-                  key={expr}
-                  onPress={() => {
-                    restingExprRef.current = expr;
-                    stageRef.current?.setExpression(expr);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Preview expression: ${expr}`}
-                  style={({ pressed }) => [
-                    styles.expressionButton,
-                    pressed && styles.pressed,
-                    { backgroundColor: C.lockedBg, borderColor: C.outline },
-                  ]}
-                >
-                  <Ionicons name={EXPRESSION_ICONS[expr]} size={15} color={C.navy} />
-                </Pressable>
-              ))}
-            </View>
-          ) : null}
+          {/* Expression/state preview rows REMOVED: tap / pet / cheer already
+              cover the fun, and the dev-style chip grids read as clutter. */}
         </View>
 
-        {/* Identity */}
-        <View style={styles.identity}>
-          <View style={styles.identityRow}>
-            <RarityBadge rarity={companion.rarity} tone="solid" />
-            <Text style={[styles.accessibleRank, { color: C.textFaint }]}>
-              {RARITY_LABELS[companion.rarity]}, {rank} of {RARITY_ORDER.length}
-            </Text>
-          </View>
-          <Text style={[styles.blurb, { color: C.textMuted }]}>{companion.blurb}</Text>
-          <Text style={[styles.accessoryLine, { color: C.textFaint }]}>Charm: {companion.accessory}</Text>
-        </View>
-
-        {/* Status note */}
-        {isEquipped ? (
-          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
-            <Ionicons name="checkmark-circle" size={15} color={C.navy} />
-            <Text style={[styles.statusNoteText, { color: C.navy }]}>
-              Equipped - its perk is the only one that applies.
-            </Text>
-          </View>
-        ) : owned ? (
-          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-            <Ionicons name="bed" size={15} color={C.textMuted} />
-            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>
-              Resting - its needs pause while another companion is equipped.
-            </Text>
-          </View>
-        ) : claimed ? (
-          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-            <Ionicons name="time" size={15} color={C.textMuted} />
-            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>Milestone claimed - meet the requirement again via chests!</Text>
-          </View>
-        ) : (
-          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-            <Ionicons name="lock-closed" size={15} color={C.textMuted} />
-            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>
-              Locked - the silhouette hides the art, but rarity, capabilities and how to get it stay visible.
-            </Text>
-          </View>
-        )}
-
-        {claimNote ? (
-          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
-            <Ionicons name="sparkles" size={15} color={C.navy} />
-            <Text style={[styles.statusNoteText, { color: C.navy }]} accessibilityLiveRegion="polite">
-              {claimNote}
-            </Text>
-          </View>
-        ) : null}
-
-        <CapabilityList companion={companion} equippedId={data.equipped} />
-
-        <HowToGet
-          companion={companion}
-          appState={appState}
-          claimed={claimed}
-          claiming={claiming}
-          onClaim={handleClaim}
-          onGoToChests={onGoToChests}
-        />
-
-        {/* Actions */}
+        {/* PRIMARY ACTIONS: Equip (the one action that matters) + voice sit
+            directly under the stage - never buried at the bottom of a long
+            scroll. */}
         <View style={styles.actions}>
           {owned ? (
             <NeoButton
@@ -413,6 +286,49 @@ export function CompanionDetailModal({
             />
           ) : null}
         </View>
+
+        {/* Identity */}
+        <View style={styles.identity}>
+          <RarityBadge rarity={companion.rarity} tone="solid" />
+          <Text style={[styles.blurb, { color: C.textMuted }]}>{companion.blurb}</Text>
+        </View>
+
+        {/* Status note: only what changes a decision (equipped / locked). */}
+        {isEquipped ? (
+          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
+            <Ionicons name="checkmark-circle" size={15} color={C.navy} />
+            <Text style={[styles.statusNoteText, { color: C.navy }]}>
+              Equipped - its perk is the only one that applies.
+            </Text>
+          </View>
+        ) : !owned ? (
+          <View style={[styles.statusNote, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+            <Ionicons name="lock-closed" size={15} color={C.textMuted} />
+            <Text style={[styles.statusNoteText, { color: C.textMuted }]}>
+              Locked - the silhouette hides the art, but rarity, capabilities and how to get it stay visible.
+            </Text>
+          </View>
+        ) : null}
+
+        {claimNote ? (
+          <View style={[styles.statusNote, { backgroundColor: C.mint, borderColor: C.outline }]}>
+            <Ionicons name="sparkles" size={15} color={C.navy} />
+            <Text style={[styles.statusNoteText, { color: C.navy }]} accessibilityLiveRegion="polite">
+              {claimNote}
+            </Text>
+          </View>
+        ) : null}
+
+        <CapabilityList companion={companion} equippedId={data.equipped} />
+
+        <HowToGet
+          companion={companion}
+          appState={appState}
+          claimed={claimed}
+          claiming={claiming}
+          onClaim={handleClaim}
+          onGoToChests={onGoToChests}
+        />
       </ScrollView>
 
       {/* Rarity guide: reachable from the header info button. */}
@@ -515,58 +431,15 @@ const makeStyles = (C: Palette) =>
       flexWrap: 'wrap',
       justifyContent: 'center',
     },
-    expressionRow: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-      gap: 6,
-    },
-    expressionButton: {
-      width: 44,
-      height: 36,
-      borderRadius: RADIUS.sm,
-      borderWidth: 2,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    stateButton: {
-      minWidth: 44,
-      height: 36,
-      borderRadius: RADIUS.sm,
-      borderWidth: 2,
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingHorizontal: 10,
-    },
-    stateButtonText: {
-      fontFamily: FONT.bold,
-      fontSize: 11,
-      textTransform: 'capitalize',
-    },
     identity: {
       alignItems: 'center',
       gap: 6,
-    },
-    identityRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: 8,
-      flexWrap: 'wrap',
-      justifyContent: 'center',
-    },
-    accessibleRank: {
-      fontFamily: FONT.bold,
-      fontSize: 11,
     },
     blurb: {
       fontFamily: FONT.semibold,
       fontSize: 13,
       lineHeight: 18,
       textAlign: 'center',
-    },
-    accessoryLine: {
-      fontFamily: FONT.semibold,
-      fontSize: 11.5,
     },
     statusNote: {
       flexDirection: 'row',

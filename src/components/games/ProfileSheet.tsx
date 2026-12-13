@@ -124,6 +124,9 @@ export function ProfileSheet({
     total: number;
   }
 
+  // "My progress" lists ONLY courses the learner actually started. Untouched
+  // catalog courses (0 lessons done) used to pad the list with dead rows -
+  // noise, not progress.
   const rows: ProgressRow[] = [
     ...registryCourses.map<ProgressRow>((entry) => {
       const progress = state.courses[entry.id];
@@ -150,7 +153,7 @@ export function ProfileSheet({
         total: Math.max(course.lessonCount, done),
       };
     }),
-  ];
+  ].filter((row) => row.done > 0);
 
   const visibleRows = showAllCourses ? rows : rows.slice(0, COURSE_COLLAPSE_COUNT);
   const hiddenCount = rows.length - COURSE_COLLAPSE_COUNT;
@@ -274,32 +277,40 @@ export function ProfileSheet({
           </View>
         </View>
 
-        {/* My progress - per-course rows (the data the old Progress tab used) */}
+        {/* My progress - ONLY started courses, one row each */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: C.navy }]}>My progress</Text>
-          <View style={styles.courseRows}>
-            {visibleRows.map((row) => {
-              return (
-                <View key={row.key} style={[styles.courseRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
-                  <View style={styles.courseRowTop}>
-                    <View style={[styles.courseIcon, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
-                      <Ionicons name={row.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
+          {rows.length === 0 ? (
+            <View style={[styles.courseRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
+              <Text style={[styles.activityEmpty, { color: C.textMuted }]}>
+                Finish your first lesson and it shows up here.
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.courseRows}>
+              {visibleRows.map((row) => {
+                return (
+                  <View key={row.key} style={[styles.courseRow, { backgroundColor: C.surface, borderColor: C.outline }]}>
+                    <View style={styles.courseRowTop}>
+                      <View style={[styles.courseIcon, { backgroundColor: C.lockedBg, borderColor: C.outline }]}>
+                        <Ionicons name={row.icon as keyof typeof Ionicons.glyphMap} size={16} color={C.navy} />
+                      </View>
+                      <Text style={[styles.courseTitle, { color: C.navy }]} numberOfLines={1}>
+                        {row.title}
+                      </Text>
+                      <Text
+                        style={[styles.courseCount, { color: C.textMuted }]}
+                        accessibilityLabel={`${row.done} of ${row.total} lessons complete`}
+                      >
+                        {row.done}/{row.total}
+                      </Text>
                     </View>
-                    <Text style={[styles.courseTitle, { color: C.navy }]} numberOfLines={1}>
-                      {row.title}
-                    </Text>
-                    <Text
-                      style={[styles.courseCount, { color: C.textMuted }]}
-                      accessibilityLabel={`${row.done} of ${row.total} lessons complete`}
-                    >
-                      {row.done}/{row.total}
-                    </Text>
+                    <ProgressBar value={row.done} max={row.total} height={8} style={styles.courseBar} />
                   </View>
-                  <ProgressBar value={row.done} max={row.total} height={8} style={styles.courseBar} />
-                </View>
-              );
-            })}
-          </View>
+                );
+              })}
+            </View>
+          )}
           {hiddenCount > 0 ? (
             <Pressable
               onPress={() => setShowAllCourses((prev) => !prev)}

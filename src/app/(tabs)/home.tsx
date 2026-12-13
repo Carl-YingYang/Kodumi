@@ -18,7 +18,6 @@ import {
   type ActiveCourseSummary,
   type SwitcherCourseMeta,
 } from '@/components/home/CourseSwitcher';
-import { GoalBadge } from '@/components/home/GoalBadge';
 import { LessonPath } from '@/components/home/LessonPath';
 import { StatsBar } from '@/components/home/StatsBar';
 import { UnitBanner } from '@/components/home/UnitBanner';
@@ -621,7 +620,9 @@ export default function HomeScreen() {
             onOpenSwitcher={() => setSwitcherOpen(true)}
             onOpenSettings={() => router.push('/settings')}
           />
-          <GoalBadge todayXp={state?.todayXp ?? 0} goalXp={state?.dailyGoalXp ?? 30} />
+          {/* Daily goal lives in ONE place: the compact goal row in the path
+              below (kept intentionally out of the app bar - a second goal
+              badge up here duplicated it and stole vertical space). */}
           {bannerModule && scrollUi.bannerVisible ? (
             <UnitBanner
               unitNumber={bannerIndex + 1}
