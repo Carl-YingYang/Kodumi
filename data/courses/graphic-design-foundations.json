@@ -86,20 +86,17 @@
         "body": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly. It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication. Imagine a sari-sari store poster listing this week's prices. If the items and numbers are the same size, a customer must read everything to find the price of rice. If the prices are bold and the labels small, the customer gets the point in two seconds. Same information, different design. That difference is the job: making decisions on purpose so people understand, remember and act.",
         "cards": [
           {
-            "text": "Graphic design is the practice of arranging text, images and space so a message lands quickly and clearly.",
-            "icon": "chatbubbles"
-          },
-          {
-            "text": "It is not decoration for its own sake; every choice, from the size of a headline to the gap between two lines, either helps or hurts communication.",
+            "text": "Graphic design sends a message using type, color, and space.",
             "icon": "color-palette"
           },
           {
-            "text": "If the items and numbers are the same size, a customer must read everything to find the price of rice.",
-            "icon": "pricetag"
+            "text": "Clear first, pretty second: a poster must be read.",
+            "icon": "eye"
           },
           {
-            "text": "That difference is the job: making decisions on purpose so people understand, remember and act.",
-            "icon": "color-palette"
+            "text": "Every choice - font, color, spacing - sends a feeling.",
+            "icon": "create",
+            "example": "Red sale poster = urgent."
           }
         ]
       },
@@ -114,31 +111,32 @@
           "moduleId": "m1",
           "lessonId": "gd-l01-what-is-graphic-design",
           "topicId": "t-graphic-design",
-          "learningObjective": "Define graphic design as purposeful communication.",
+          "learningObjective": "Define graphic design.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "A neighbor asks what graphic design actually means. Which answer is most accurate?",
-          "explanation": "Graphic design is purposeful communication: arranging elements so a message lands clearly and fast. Looking pretty is only ever a side effect.",
-          "xp": 10,
+          "prompt": "What is graphic design?",
+          "explanation": "It is communication made visual - not decoration for its own sake.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "gd-l01-what-is-graphic-design-q1-a0",
-              "text": "Drawing illustrations by hand"
+              "text": "A message made visual"
             },
             {
               "id": "gd-l01-what-is-graphic-design-q1-a1",
-              "text": "Arranging text, images and space so a message is easy to understand"
+              "text": "Random pretty art"
             },
             {
               "id": "gd-l01-what-is-graphic-design-q1-a2",
-              "text": "Buying the most expensive software and fonts"
+              "text": "Only logo making"
             },
             {
               "id": "gd-l01-what-is-graphic-design-q1-a3",
-              "text": "Making things look pretty with no purpose behind it"
+              "text": "Phone photography"
             }
           ],
-          "correctAnswerId": "gd-l01-what-is-graphic-design-q1-a1"
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q1-a0"
         },
         {
           "id": "gd-l01-what-is-graphic-design-q2",
@@ -146,31 +144,14 @@
           "moduleId": "m1",
           "lessonId": "gd-l01-what-is-graphic-design",
           "topicId": "t-graphic-design",
-          "learningObjective": "Explain how design choices shape how a message is received.",
-          "type": "multiple_choice",
+          "learningObjective": "Rank clarity over beauty.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "What separates graphic design from mere decoration?",
-          "explanation": "Decoration adds ornament without asking why. Design ties every size, color and spacing decision to the goal of the message.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "gd-l01-what-is-graphic-design-q2-a0",
-              "text": "Design always uses many colors"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q2-a1",
-              "text": "Decoration uses photos while design does not"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q2-a2",
-              "text": "Design makes deliberate choices that help the message"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q2-a3",
-              "text": "Decoration is always the cheaper option"
-            }
-          ],
-          "correctAnswerId": "gd-l01-what-is-graphic-design-q2-a2"
+          "prompt": "Good design puts clarity before beauty.",
+          "explanation": "A beautiful poster nobody can read has failed at its one job.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "gd-l01-what-is-graphic-design-q3",
@@ -178,38 +159,42 @@
           "moduleId": "m1",
           "lessonId": "gd-l01-what-is-graphic-design",
           "topicId": "t-graphic-design",
-          "learningObjective": "Apply design thinking to a real communication problem.",
-          "type": "scenario_choice",
-          "difficulty": 2,
-          "prompt": "Your sari-sari store poster lists ten products and every name and price is the same size, so customers keep asking for prices. What is the most design-minded…",
-          "explanation": "Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Rate design choices.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Good design choice or not? Sort them.",
+          "explanation": "Big titles, contrast and spacing help; font pile-ups hurt.",
+          "xp": 6,
+          "cardIndex": 0,
+          "leftLabel": "Not a choice",
+          "rightLabel": "Good choice",
+          "cards": [
             {
-              "id": "gd-l01-what-is-graphic-design-q3-a0",
-              "text": "Make the prices bigger and bolder than the item names"
+              "id": "gd-l01-what-is-graphic-design-q3-c1",
+              "text": "One big clear title",
+              "correct": true
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q3-a1",
-              "text": "Remove the prices so customers must ask"
+              "id": "gd-l01-what-is-graphic-design-q3-c2",
+              "text": "Ten different fonts",
+              "correct": false
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q3-a2",
-              "text": "Add more colors so the poster looks livelier"
+              "id": "gd-l01-what-is-graphic-design-q3-c3",
+              "text": "High-contrast text",
+              "correct": true
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q3-a3",
-              "text": "Print the poster on much larger paper"
+              "id": "gd-l01-what-is-graphic-design-q3-c4",
+              "text": "Yellow text on white",
+              "correct": false
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q3-c5",
+              "text": "Space around the message",
+              "correct": true
             }
-          ],
-          "correctAnswerId": "gd-l01-what-is-graphic-design-q3-a0",
-          "scenario": "Your sari-sari store poster lists ten products and every name and price is the same size, so customers keep asking for prices. What is the most design-minded fix? Take a moment and commit to the choice that best answers it — this is the What Is Graphic Design? lesson.",
-          "consequences": {
-            "gd-l01-what-is-graphic-design-q3-a0": "Right on — Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight.",
-            "gd-l01-what-is-graphic-design-q3-a1": "Choosing \"Remove the prices so customers must ask\" sends you the wrong way. Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight.",
-            "gd-l01-what-is-graphic-design-q3-a2": "Choosing \"Add more colors so the poster looks livelier\" sends you the wrong way. Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight.",
-            "gd-l01-what-is-graphic-design-q3-a3": "Choosing \"Print the poster on much larger paper\" sends you the wrong way. Bigger, bolder prices create hierarchy, so customers find the numbers at a glance. More colors or bigger paper never fix equal weight."
-          }
+          ]
         },
         {
           "id": "gd-l01-what-is-graphic-design-q4",
@@ -217,71 +202,53 @@
           "moduleId": "m1",
           "lessonId": "gd-l01-what-is-graphic-design",
           "topicId": "t-graphic-design",
-          "learningObjective": "Identify common misconceptions about graphic design.",
+          "learningObjective": "Name the core elements.",
           "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Design looks like talent but runs on learnable decisions about hierarchy, contrast, color and spacing. Anyone can study and practice them.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "gd-l01-what-is-graphic-design-q4-a0",
-              "text": "Design choices affect how fast people understand a message"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q4-a1",
-              "text": "Design can guide a viewer's attention"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q4-a2",
-              "text": "Design is about solving communication problems"
-            },
-            {
-              "id": "gd-l01-what-is-graphic-design-q4-a3",
-              "text": "Design is pure artistic talent and its decisions cannot be learned"
-            }
-          ],
-          "correctAnswerId": "gd-l01-what-is-graphic-design-q4-a3",
+          "prompt": "Match each design element to its role.",
+          "explanation": "Font is the letter style, color sets mood, space gives breathing room.",
+          "xp": 6,
+          "cardIndex": 1,
           "left": [
             {
-              "id": "gd-l01-what-is-graphic-design-q4-l0",
-              "text": "A neighbor asks what graphic design actually means. Which answer is most accurate?"
-            },
-            {
               "id": "gd-l01-what-is-graphic-design-q4-l1",
-              "text": "What separates graphic design from mere decoration?"
+              "text": "Font"
             },
             {
               "id": "gd-l01-what-is-graphic-design-q4-l2",
-              "text": "Your sari-sari store poster lists ten products and every name and price is the same size, so…"
+              "text": "Color"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-l3",
+              "text": "Space"
             }
           ],
           "right": [
             {
-              "id": "gd-l01-what-is-graphic-design-q4-r2",
-              "text": "Make the prices bigger and bolder than the item names"
-            },
-            {
               "id": "gd-l01-what-is-graphic-design-q4-r1",
-              "text": "Design makes deliberate choices that help the message"
+              "text": "The letter style"
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q4-r0",
-              "text": "Arranging text, images and space so a message is easy to understand"
+              "id": "gd-l01-what-is-graphic-design-q4-r2",
+              "text": "The mood setter"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q4-r3",
+              "text": "The breathing room"
             }
           ],
           "correctPairs": [
-            {
-              "leftId": "gd-l01-what-is-graphic-design-q4-l0",
-              "rightId": "gd-l01-what-is-graphic-design-q4-r2"
-            },
             {
               "leftId": "gd-l01-what-is-graphic-design-q4-l1",
               "rightId": "gd-l01-what-is-graphic-design-q4-r1"
             },
             {
               "leftId": "gd-l01-what-is-graphic-design-q4-l2",
-              "rightId": "gd-l01-what-is-graphic-design-q4-r0"
+              "rightId": "gd-l01-what-is-graphic-design-q4-r2"
+            },
+            {
+              "leftId": "gd-l01-what-is-graphic-design-q4-l3",
+              "rightId": "gd-l01-what-is-graphic-design-q4-r3"
             }
           ]
         },
@@ -291,31 +258,225 @@
           "moduleId": "m1",
           "lessonId": "gd-l01-what-is-graphic-design",
           "topicId": "t-graphic-design",
-          "learningObjective": "Make deliberate design decisions for a real project.",
-          "type": "multiple_choice",
-          "difficulty": 3,
-          "prompt": "You are laying out a school club flyer announcing a Saturday clean-up drive. Which set of choices best shows design thinking?",
-          "explanation": "Design thinking asks what the viewer must not miss. The date and place carry the action, so they earn the strongest emphasis while quieter details stay grouped and readable.",
-          "xp": 15,
-          "answers": [
+          "learningObjective": "Define the designer goal.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Fill the blank.",
+          "explanation": "Every design choice exists to deliver the message to the viewer.",
+          "xp": 6,
+          "cardIndex": 1,
+          "sentence": "Design sends a ___ to the viewer.",
+          "bank": [
             {
-              "id": "gd-l01-what-is-graphic-design-q5-a0",
-              "text": "Use seven different fonts and clip-art borders to look busy"
+              "id": "gd-l01-what-is-graphic-design-q5-w1",
+              "text": "message"
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q5-a1",
-              "text": "Make the date and place bold and large; group smaller details"
+              "id": "gd-l01-what-is-graphic-design-q5-w2",
+              "text": "price"
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q5-a2",
-              "text": "Center every paragraph at equal size so nothing gets missed"
+              "id": "gd-l01-what-is-graphic-design-q5-w3",
+              "text": "shadow"
             },
             {
-              "id": "gd-l01-what-is-graphic-design-q5-a3",
-              "text": "Fill every empty area with stickers so it feels complete"
+              "id": "gd-l01-what-is-graphic-design-q5-w4",
+              "text": "frame"
             }
           ],
-          "correctAnswerId": "gd-l01-what-is-graphic-design-q5-a1"
+          "correctWordIds": [
+            "gd-l01-what-is-graphic-design-q5-w1"
+          ]
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q6",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Manage client font requests.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Client: 'Make it maarte - all the fonts, all the colors!'",
+          "explanation": "Two fonts and three colors keep it artistic AND readable.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
+            {
+              "from": "Client",
+              "text": "Make the poster maarte - lahat ng fonts, lahat ng colors!"
+            }
+          ],
+          "options": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q6-o1",
+              "text": "Keep two fonts, three colors"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q6-o2",
+              "text": "Add everything they said"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q6-o3",
+              "text": "Design it blind"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q6-o1",
+          "consequences": {
+            "gd-l01-what-is-graphic-design-q6-o2": "Ten fonts make a poster unreadable.",
+            "gd-l01-what-is-graphic-design-q6-o3": "Designing blind never ends well."
+          }
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q7",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Sort clear vs confusing choices.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort: clear choice or confusing choice?",
+          "explanation": "Restraint reads clearly; chaos and tiny walls of text confuse.",
+          "xp": 6,
+          "cardIndex": 2,
+          "buckets": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-b1",
+              "label": "Clear choice"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-b2",
+              "label": "Confusing choice"
+            }
+          ],
+          "items": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-i1",
+              "text": "Two fonts max",
+              "bucketId": "gd-l01-what-is-graphic-design-q7-b1"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-i2",
+              "text": "Neon green text on red",
+              "bucketId": "gd-l01-what-is-graphic-design-q7-b2"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-i3",
+              "text": "Centered title",
+              "bucketId": "gd-l01-what-is-graphic-design-q7-b1"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q7-i4",
+              "text": "A wall of tiny text",
+              "bucketId": "gd-l01-what-is-graphic-design-q7-b2"
+            }
+          ]
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q8",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain why space matters.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why does spacing matter?",
+          "explanation": "Space separates ideas so the eye can rest and read.",
+          "xp": 6,
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q8-a0",
+              "text": "It lets ideas breathe"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q8-a1",
+              "text": "It fills the page"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q8-a2",
+              "text": "It hides mistakes"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q8-a3",
+              "text": "It prints faster"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q8-a0"
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q9",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Spot unreadable poster parts.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the unreadable parts of this poster.",
+          "explanation": "Tiny script fonts and busy backgrounds bury the sale message.",
+          "xp": 6,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q9-ch1",
+              "text": "SALE 50% OFF",
+              "isIssue": false
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q9-ch2",
+              "text": "in tiny gray script font,",
+              "isIssue": true
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q9-ch3",
+              "text": "on a busy photo background,",
+              "isIssue": true
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q9-ch4",
+              "text": "plus five emojis.",
+              "isIssue": true
+            }
+          ]
+        },
+        {
+          "id": "gd-l01-what-is-graphic-design-q10",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l01-what-is-graphic-design",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix a failing poster.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Your store poster got no buyers - the text is too small.",
+          "explanation": "Bigger title, fewer words - readability brings the buyers back.",
+          "xp": 6,
+          "cardIndex": 3,
+          "scenario": "Your sari-sari store poster got no buyers - the text is too small.",
+          "role": "You are the designer",
+          "answers": [
+            {
+              "id": "gd-l01-what-is-graphic-design-q10-a0",
+              "text": "Bigger title, fewer words"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q10-a1",
+              "text": "List more products"
+            },
+            {
+              "id": "gd-l01-what-is-graphic-design-q10-a2",
+              "text": "Print smaller to save ink"
+            }
+          ],
+          "correctAnswerId": "gd-l01-what-is-graphic-design-q10-a0",
+          "consequences": {
+            "gd-l01-what-is-graphic-design-q10-a0": "Big and short reads from across the street.",
+            "gd-l01-what-is-graphic-design-q10-a1": "More listings make the text smaller still.",
+            "gd-l01-what-is-graphic-design-q10-a2": "Smaller print fixes nothing."
+          }
         }
       ]
     },
@@ -328,20 +489,17 @@
         "body": "Visual hierarchy is the order in which a viewer's eye travels across a design. You create it by deciding what must be seen first, second and last, then making each level look progressively quieter. Size, weight, color and placement all signal importance. Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last. When hierarchy is clear, people absorb the message even from across the street and at a glance. When everything shouts at the same volume, the eye does not know where to begin, and viewers simply give up and look away. Hierarchy is not about making things big; it is about making the right things big.",
         "cards": [
           {
-            "text": "Visual hierarchy is the order in which a viewer's eye travels across a design.",
-            "icon": "list"
+            "text": "Hierarchy guides the eye: read this first, then this, then that.",
+            "icon": "layers"
           },
           {
-            "text": "You create it by deciding what must be seen first, second and last, then making each level look progressively quieter.",
-            "icon": "color-palette"
+            "text": "Make the most important thing the biggest thing.",
+            "icon": "sparkles",
+            "example": "Title huge, details small."
           },
           {
-            "text": "Think of a barangay event tarpaulin: the event name should hit first, the date and venue second, and the small acknowledgments last.",
-            "icon": "color-palette"
-          },
-          {
-            "text": "Hierarchy is not about making things big; it is about making the right things big.",
-            "icon": "color-palette"
+            "text": "One clear focal point beats five competing boxes.",
+            "icon": "bulb"
           }
         ]
       },
@@ -356,31 +514,32 @@
           "moduleId": "m1",
           "lessonId": "gd-l02-visual-hierarchy",
           "topicId": "t-graphic-design",
-          "learningObjective": "Define visual hierarchy as an ordered path for the eye.",
+          "learningObjective": "Define visual hierarchy.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "What does visual hierarchy mean in design?",
-          "explanation": "Hierarchy is the visual path you build so the eye sees the most important thing first, then the details in descending order.",
-          "xp": 10,
+          "prompt": "What does visual hierarchy do?",
+          "explanation": "It orders attention: first thing, second thing, last thing.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "gd-l02-visual-hierarchy-q1-a0",
-              "text": "The number of colors used on the page"
+              "text": "Guides the eye in order"
             },
             {
               "id": "gd-l02-visual-hierarchy-q1-a1",
-              "text": "The alphabetical order of the text"
+              "text": "Hides the message"
             },
             {
               "id": "gd-l02-visual-hierarchy-q1-a2",
-              "text": "The order in which the eye is guided through elements by importance"
+              "text": "Adds random colors"
             },
             {
               "id": "gd-l02-visual-hierarchy-q1-a3",
-              "text": "The height of images compared with text"
+              "text": "Speeds up printing"
             }
           ],
-          "correctAnswerId": "gd-l02-visual-hierarchy-q1-a2"
+          "correctAnswerId": "gd-l02-visual-hierarchy-q1-a0"
         },
         {
           "id": "gd-l02-visual-hierarchy-q2",
@@ -388,31 +547,14 @@
           "moduleId": "m1",
           "lessonId": "gd-l02-visual-hierarchy",
           "topicId": "t-graphic-design",
-          "learningObjective": "Diagnose flat hierarchy in a real layout.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "Your school club flyer has every line of text in the same font size. What problem does this create?",
-          "explanation": "Equal sizing flattens hierarchy, leaving no entry point and no reading order. Varying size and weight restores the path.",
-          "xp": 12,
-          "answers": [
-            {
-              "id": "gd-l02-visual-hierarchy-q2-a0",
-              "text": "Viewers cannot tell what to read first, so the flyer feels confusing"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q2-a1",
-              "text": "The flyer will print at the wrong size"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q2-a2",
-              "text": "The text becomes harder to spell"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q2-a3",
-              "text": "The flyer becomes accessible to more people"
-            }
-          ],
-          "correctAnswerId": "gd-l02-visual-hierarchy-q2-a0"
+          "learningObjective": "Recall the size rule.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "The most important item should be the biggest.",
+          "explanation": "Size is the loudest hierarchy signal you have.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "gd-l02-visual-hierarchy-q3",
@@ -420,38 +562,55 @@
           "moduleId": "m1",
           "lessonId": "gd-l02-visual-hierarchy",
           "topicId": "t-graphic-design",
-          "learningObjective": "Rank elements by importance for a given design.",
-          "type": "scenario_choice",
+          "learningObjective": "Rank the hierarchy levels.",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "On a product graphic for an online seller, which element usually sits at the top of the hierarchy?",
-          "explanation": "The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Match each level to its look.",
+          "explanation": "Titles shout, details talk, footers whisper.",
+          "xp": 6,
+          "cardIndex": 0,
+          "left": [
             {
-              "id": "gd-l02-visual-hierarchy-q3-a0",
-              "text": "The shop's legal disclaimers"
+              "id": "gd-l02-visual-hierarchy-q3-l1",
+              "text": "Title"
             },
             {
-              "id": "gd-l02-visual-hierarchy-q3-a1",
-              "text": "The seller's full biography"
+              "id": "gd-l02-visual-hierarchy-q3-l2",
+              "text": "Details"
             },
             {
-              "id": "gd-l02-visual-hierarchy-q3-a2",
-              "text": "The background pattern"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q3-a3",
-              "text": "The product name or its main benefit"
+              "id": "gd-l02-visual-hierarchy-q3-l3",
+              "text": "Footer"
             }
           ],
-          "correctAnswerId": "gd-l02-visual-hierarchy-q3-a3",
-          "scenario": "On a product graphic for an online seller, which element usually sits at the top of the hierarchy? Take a moment and commit to the choice that best answers it — this is the Understanding Visual Hierarchy lesson.",
-          "consequences": {
-            "gd-l02-visual-hierarchy-q3-a0": "Choosing \"The shop's legal disclaimers\" sends you the wrong way. The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on.",
-            "gd-l02-visual-hierarchy-q3-a1": "Choosing \"The seller's full biography\" sends you the wrong way. The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on.",
-            "gd-l02-visual-hierarchy-q3-a2": "Choosing \"The background pattern\" sends you the wrong way. The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on.",
-            "gd-l02-visual-hierarchy-q3-a3": "Right on — The eye should land on what the item is and why it matters, because that is what makes a viewer stop and read on."
-          }
+          "right": [
+            {
+              "id": "gd-l02-visual-hierarchy-q3-r1",
+              "text": "Biggest, boldest"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q3-r2",
+              "text": "Small, calm"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q3-r3",
+              "text": "Tiny, muted"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "gd-l02-visual-hierarchy-q3-l1",
+              "rightId": "gd-l02-visual-hierarchy-q3-r1"
+            },
+            {
+              "leftId": "gd-l02-visual-hierarchy-q3-l2",
+              "rightId": "gd-l02-visual-hierarchy-q3-r2"
+            },
+            {
+              "leftId": "gd-l02-visual-hierarchy-q3-l3",
+              "rightId": "gd-l02-visual-hierarchy-q3-r3"
+            }
+          ]
         },
         {
           "id": "gd-l02-visual-hierarchy-q4",
@@ -459,71 +618,40 @@
           "moduleId": "m1",
           "lessonId": "gd-l02-visual-hierarchy",
           "topicId": "t-graphic-design",
-          "learningObjective": "Explain why equal emphasis destroys hierarchy.",
-          "type": "match_pairs",
-          "difficulty": 2,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Hierarchy lives on contrast between levels. If every item shares the same weight, the eye has nowhere to start.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Rate hierarchy strength.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Strong hierarchy or not? Sort them.",
+          "explanation": "One hero, numbered flow and clear order work; equal boxes compete.",
+          "xp": 6,
+          "cardIndex": 1,
+          "leftLabel": "Weak",
+          "rightLabel": "Strong",
+          "cards": [
             {
-              "id": "gd-l02-visual-hierarchy-q4-a0",
-              "text": "Bold text is against design rules"
+              "id": "gd-l02-visual-hierarchy-q4-c1",
+              "text": "One huge headline",
+              "correct": true
             },
             {
-              "id": "gd-l02-visual-hierarchy-q4-a1",
-              "text": "When everything is emphasized, nothing stands out, because hierarchy needs differences"
+              "id": "gd-l02-visual-hierarchy-q4-c2",
+              "text": "Six equal boxes",
+              "correct": false
             },
             {
-              "id": "gd-l02-visual-hierarchy-q4-a2",
-              "text": "Bold fonts are only allowed in logos"
+              "id": "gd-l02-visual-hierarchy-q4-c3",
+              "text": "Numbered steps list",
+              "correct": true
             },
             {
-              "id": "gd-l02-visual-hierarchy-q4-a3",
-              "text": "Large text cannot be read on screens"
-            }
-          ],
-          "correctAnswerId": "gd-l02-visual-hierarchy-q4-a1",
-          "left": [
-            {
-              "id": "gd-l02-visual-hierarchy-q4-l0",
-              "text": "What does visual hierarchy mean in design?"
+              "id": "gd-l02-visual-hierarchy-q4-c4",
+              "text": "Everything in bold",
+              "correct": false
             },
             {
-              "id": "gd-l02-visual-hierarchy-q4-l1",
-              "text": "Your school club flyer has every line of text in the same font size. What problem does this…"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q4-l2",
-              "text": "On a product graphic for an online seller, which element usually sits at the top of the…"
-            }
-          ],
-          "right": [
-            {
-              "id": "gd-l02-visual-hierarchy-q4-r2",
-              "text": "The product name or its main benefit"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q4-r1",
-              "text": "Viewers cannot tell what to read first, so the flyer feels confusing"
-            },
-            {
-              "id": "gd-l02-visual-hierarchy-q4-r0",
-              "text": "The order in which the eye is guided through elements by importance"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "gd-l02-visual-hierarchy-q4-l0",
-              "rightId": "gd-l02-visual-hierarchy-q4-r2"
-            },
-            {
-              "leftId": "gd-l02-visual-hierarchy-q4-l1",
-              "rightId": "gd-l02-visual-hierarchy-q4-r1"
-            },
-            {
-              "leftId": "gd-l02-visual-hierarchy-q4-l2",
-              "rightId": "gd-l02-visual-hierarchy-q4-r0"
+              "id": "gd-l02-visual-hierarchy-q4-c5",
+              "text": "Clear top-to-bottom flow",
+              "correct": true
             }
           ]
         },
@@ -533,31 +661,194 @@
           "moduleId": "m1",
           "lessonId": "gd-l02-visual-hierarchy",
           "topicId": "t-graphic-design",
-          "learningObjective": "Arrange information by importance in a real layout.",
-          "type": "multiple_choice",
+          "learningObjective": "Name the focal point idea.",
+          "type": "word_bank",
           "difficulty": 1,
-          "prompt": "A barangay fiesta tarpaulin must show the event name, the date, the venue and sponsor names. Which arrangement shows the strongest hierarchy?",
-          "explanation": "The event name is the headline, date and venue are what people need to attend, and sponsors are supporting details. Sizing each by importance builds the reading order.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Fill the blank.",
+          "explanation": "One focal point anchors the eye; competing points scatter it.",
+          "xp": 6,
+          "cardIndex": 1,
+          "sentence": "A poster needs one clear ___ point.",
+          "bank": [
             {
-              "id": "gd-l02-visual-hierarchy-q5-a0",
-              "text": "Sponsor names largest, event name smallest"
+              "id": "gd-l02-visual-hierarchy-q5-w1",
+              "text": "focal"
             },
             {
-              "id": "gd-l02-visual-hierarchy-q5-a1",
-              "text": "All text the same size in one long list"
+              "id": "gd-l02-visual-hierarchy-q5-w2",
+              "text": "color"
             },
             {
-              "id": "gd-l02-visual-hierarchy-q5-a2",
-              "text": "Event name largest and boldest, then date and venue, sponsors smallest at the bottom"
+              "id": "gd-l02-visual-hierarchy-q5-w3",
+              "text": "extra"
             },
             {
-              "id": "gd-l02-visual-hierarchy-q5-a3",
-              "text": "The event name hidden inside a decorative photo"
+              "id": "gd-l02-visual-hierarchy-q5-w4",
+              "text": "random"
             }
           ],
-          "correctAnswerId": "gd-l02-visual-hierarchy-q5-a2"
+          "correctWordIds": [
+            "gd-l02-visual-hierarchy-q5-w1"
+          ]
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q6",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Coach a teammate on priority.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Teammate: 'Everything looks equal - walang priority!'",
+          "explanation": "Choose the hero message and enlarge it; bolding everything flattens hierarchy.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
+            {
+              "from": "Ella",
+              "text": "Everything looks equal - walang priority!"
+            }
+          ],
+          "options": [
+            {
+              "id": "gd-l02-visual-hierarchy-q6-o1",
+              "text": "Pick one hero, enlarge it"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q6-o2",
+              "text": "Bold all the text"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q6-o3",
+              "text": "Add more boxes"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q6-o1",
+          "consequences": {
+            "gd-l02-visual-hierarchy-q6-o2": "All-bold means nothing is bold.",
+            "gd-l02-visual-hierarchy-q6-o3": "More boxes add more competition."
+          }
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q7",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Resolve competing elements.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Event poster: the date and the DJ name fight for attention.",
+          "explanation": "Decide the main message first; everything else steps down a level.",
+          "xp": 6,
+          "cardIndex": 2,
+          "scenario": "Your event poster: the date and the DJ name fight for attention.",
+          "role": "You are the designer",
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q7-a0",
+              "text": "Pick the main message first"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q7-a1",
+              "text": "Make both huge"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q7-a2",
+              "text": "Add a third element"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q7-a0",
+          "consequences": {
+            "gd-l02-visual-hierarchy-q7-a0": "One hero message; everything else steps down.",
+            "gd-l02-visual-hierarchy-q7-a1": "Two heroes cancel each other out.",
+            "gd-l02-visual-hierarchy-q7-a2": "A third fighter makes it worse."
+          }
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q8",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recognize clear hierarchy.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which shows clear hierarchy?",
+          "explanation": "Big title, small details - the classic readable order.",
+          "xp": 6,
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "gd-l02-visual-hierarchy-q8-a0",
+              "text": "Big title, small details"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q8-a1",
+              "text": "All caps everywhere"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q8-a2",
+              "text": "Seven neon colors"
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q8-a3",
+              "text": "Upside-down text"
+            }
+          ],
+          "correctAnswerId": "gd-l02-visual-hierarchy-q8-a0"
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q9",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Spot hierarchy mistakes.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the hierarchy mistakes in this poster.",
+          "explanation": "The title should lead - a small title at the bottom hides it.",
+          "xp": 6,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "gd-l02-visual-hierarchy-q9-ch1",
+              "text": "Poster:",
+              "isIssue": false
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q9-ch2",
+              "text": "small title at the bottom,",
+              "isIssue": true
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q9-ch3",
+              "text": "giant QR code center,",
+              "isIssue": true
+            },
+            {
+              "id": "gd-l02-visual-hierarchy-q9-ch4",
+              "text": "clear price tag.",
+              "isIssue": false
+            }
+          ]
+        },
+        {
+          "id": "gd-l02-visual-hierarchy-q10",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l02-visual-hierarchy",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Recall the focal-point count.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Five competing focal points help the viewer.",
+          "explanation": "Five focal points scatter attention - one focal point leads.",
+          "xp": 6,
+          "cardIndex": 3,
+          "correctAnswer": false
         }
       ]
     },
@@ -570,20 +861,17 @@
         "body": "Contrast happens when two elements next to each other are clearly different: light against dark, large against small, thick against thin, or a warm color against a cool one. It works like a spotlight. In a product graphic for an online shop, white text placed over a busy photo may disappear, but the same text on a dark strip behind the photo becomes instantly readable. Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin. The key rule is to make differences obvious. Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message.",
         "cards": [
           {
-            "text": "It works like a spotlight.",
-            "icon": "bulb"
+            "text": "Contrast is difference: big vs small, dark vs light, rough vs smooth.",
+            "icon": "swap-horizontal"
           },
           {
-            "text": "Contrast helps organize too: headings separated from body text by a change in weight tell readers where sections begin.",
-            "icon": "cash"
+            "text": "Strong contrast makes words readable and key parts pop.",
+            "icon": "eye",
+            "example": "White text on navy works."
           },
           {
-            "text": "The key rule is to make differences obvious.",
-            "icon": "color-palette"
-          },
-          {
-            "text": "Two shades that are almost the same gray look like a mistake, while a confident jump in darkness looks intentional and keeps the eye on the message.",
-            "icon": "chatbubbles"
+            "text": "Low contrast hides messages: gray on gray, yellow on white.",
+            "icon": "alert-circle"
           }
         ]
       },
@@ -598,28 +886,29 @@
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Define contrast as deliberate difference between elements.",
+          "learningObjective": "Define contrast.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "In design, what does contrast refer to?",
-          "explanation": "Contrast is deliberate difference, such as light against dark or large against small, that spotlights what matters most.",
-          "xp": 10,
+          "prompt": "What is contrast in design?",
+          "explanation": "Contrast is clear difference - it separates and emphasizes elements.",
+          "xp": 7,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "gd-l03-using-contrast-q1-a0",
-              "text": "Putting clearly different elements side by side so one stands out"
+              "text": "Clear difference between elements"
             },
             {
               "id": "gd-l03-using-contrast-q1-a1",
-              "text": "Using only shades of a single color"
+              "text": "Same colors everywhere"
             },
             {
               "id": "gd-l03-using-contrast-q1-a2",
-              "text": "Matching every element so nothing clashes"
+              "text": "Random noise"
             },
             {
               "id": "gd-l03-using-contrast-q1-a3",
-              "text": "Repeating the same photo across the page"
+              "text": "Thicker paper"
             }
           ],
           "correctAnswerId": "gd-l03-using-contrast-q1-a0"
@@ -630,31 +919,42 @@
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Fix low-contrast text on a busy background.",
-          "type": "multiple_choice",
+          "learningObjective": "Compare contrast visually.",
+          "type": "visual_compare",
           "difficulty": 1,
-          "prompt": "White text over a bright photo of halo-halo is hard to read in your online shop post. What is the quickest fix?",
-          "explanation": "A dark strip behind white text creates instant light-versus-dark contrast. Shrinking or thinning the text makes legibility worse.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Which poster is readable outdoors?",
+          "explanation": "Dark text on light background survives glare; low contrast melts.",
+          "xp": 7,
+          "cardIndex": 0,
+          "options": [
             {
-              "id": "gd-l03-using-contrast-q2-a0",
-              "text": "Shrink the text so it covers less of the photo"
+              "id": "gd-l03-using-contrast-q2-o1",
+              "label": "Poster A",
+              "spec": {
+                "layout": "poster",
+                "bg": "#3a3f6b",
+                "fg": "#fff6e6",
+                "accent": "#f2c14e",
+                "title": "BARANGAY FIESTA",
+                "body": "Saturday 6 PM",
+                "contrast": "high"
+              }
             },
             {
-              "id": "gd-l03-using-contrast-q2-a1",
-              "text": "Place a dark strip behind the text"
-            },
-            {
-              "id": "gd-l03-using-contrast-q2-a2",
-              "text": "Add more text around the price"
-            },
-            {
-              "id": "gd-l03-using-contrast-q2-a3",
-              "text": "Choose a much thinner font"
+              "id": "gd-l03-using-contrast-q2-o2",
+              "label": "Poster B",
+              "spec": {
+                "layout": "poster",
+                "bg": "#8f8a94",
+                "fg": "#c9c4c8",
+                "accent": "#e3b9a0",
+                "title": "BARANGAY FIESTA",
+                "body": "Saturday 6 PM",
+                "contrast": "low"
+              }
             }
           ],
-          "correctAnswerId": "gd-l03-using-contrast-q2-a1"
+          "correctAnswerId": "gd-l03-using-contrast-q2-o1"
         },
         {
           "id": "gd-l03-using-contrast-q3",
@@ -662,38 +962,42 @@
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Distinguish strong contrast from weak contrast.",
-          "type": "scenario_choice",
-          "difficulty": 2,
-          "prompt": "Which pairing shows the weakest, most accidental-looking contrast?",
-          "explanation": "Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Rate readable pairings.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Readable pairing or not? Sort them.",
+          "explanation": "Dark-on-light and high-contrast pairs read; tone-on-tone pairs hide.",
+          "xp": 7,
+          "cardIndex": 0,
+          "leftLabel": "Hard to read",
+          "rightLabel": "Readable",
+          "cards": [
             {
-              "id": "gd-l03-using-contrast-q3-a0",
-              "text": "Black text on a white card"
+              "id": "gd-l03-using-contrast-q3-c1",
+              "text": "White text on navy",
+              "correct": true
             },
             {
-              "id": "gd-l03-using-contrast-q3-a1",
-              "text": "White text on a dark blue banner"
+              "id": "gd-l03-using-contrast-q3-c2",
+              "text": "Yellow text on white",
+              "correct": false
             },
             {
-              "id": "gd-l03-using-contrast-q3-a2",
-              "text": "Light gray text on a slightly darker gray background"
+              "id": "gd-l03-using-contrast-q3-c3",
+              "text": "Black on light gray",
+              "correct": true
             },
             {
-              "id": "gd-l03-using-contrast-q3-a3",
-              "text": "A huge headline above small body text"
+              "id": "gd-l03-using-contrast-q3-c4",
+              "text": "Gray on gray",
+              "correct": false
+            },
+            {
+              "id": "gd-l03-using-contrast-q3-c5",
+              "text": "Dark text on cream",
+              "correct": true
             }
-          ],
-          "correctAnswerId": "gd-l03-using-contrast-q3-a2",
-          "scenario": "Which pairing shows the weakest, most accidental-looking contrast? Take a moment and commit to the choice that best answers it — this is the Using Contrast Effectively lesson.",
-          "consequences": {
-            "gd-l03-using-contrast-q3-a0": "Choosing \"Black text on a white card\" sends you the wrong way. Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump.",
-            "gd-l03-using-contrast-q3-a1": "Choosing \"White text on a dark blue banner\" sends you the wrong way. Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump.",
-            "gd-l03-using-contrast-q3-a2": "Right on — Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump.",
-            "gd-l03-using-contrast-q3-a3": "Choosing \"A huge headline above small body text\" sends you the wrong way. Shades too close together read as a mistake rather than a choice. Effective contrast needs a confident, obvious jump."
-          }
+          ]
         },
         {
           "id": "gd-l03-using-contrast-q4",
@@ -701,73 +1005,14 @@
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Recognize contrast beyond black and white.",
-          "type": "match_pairs",
+          "learningObjective": "Recall who contrast helps.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Contrast includes size and weight, not just color. A big headline against a small caption is strong contrast even in one color.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "gd-l03-using-contrast-q4-a0",
-              "text": "Black text on white paper"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-a1",
-              "text": "Gray text on off-white paper"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-a2",
-              "text": "White text on light beige paper"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-a3",
-              "text": "A very large headline above a very small caption"
-            }
-          ],
-          "correctAnswerId": "gd-l03-using-contrast-q4-a3",
-          "left": [
-            {
-              "id": "gd-l03-using-contrast-q4-l0",
-              "text": "In design, what does contrast refer to?"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-l1",
-              "text": "White text over a bright photo of halo-halo is hard to read in your online shop post. What is…"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-l2",
-              "text": "Which pairing shows the weakest, most accidental-looking contrast?"
-            }
-          ],
-          "right": [
-            {
-              "id": "gd-l03-using-contrast-q4-r2",
-              "text": "Light gray text on a slightly darker gray background"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-r1",
-              "text": "Place a dark strip behind the text"
-            },
-            {
-              "id": "gd-l03-using-contrast-q4-r0",
-              "text": "Putting clearly different elements side by side so one stands out"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "gd-l03-using-contrast-q4-l0",
-              "rightId": "gd-l03-using-contrast-q4-r2"
-            },
-            {
-              "leftId": "gd-l03-using-contrast-q4-l1",
-              "rightId": "gd-l03-using-contrast-q4-r1"
-            },
-            {
-              "leftId": "gd-l03-using-contrast-q4-l2",
-              "rightId": "gd-l03-using-contrast-q4-r0"
-            }
-          ]
+          "prompt": "Contrast also helps older readers.",
+          "explanation": "Aging eyes lose contrast sensitivity first - contrast is accessibility.",
+          "xp": 7,
+          "cardIndex": 1,
+          "correctAnswer": true
         },
         {
           "id": "gd-l03-using-contrast-q5",
@@ -775,79 +1020,281 @@
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Combine contrast tools to emphasize a key element.",
-          "type": "multiple_choice",
-          "difficulty": 3,
-          "prompt": "You are designing a price poster and want the discounted prices noticed first. Which combination uses contrast most effectively?",
-          "explanation": "Size, weight and a dark band stack several contrast tools on the prices at once. Matching everything flattens the poster and buries the deals.",
-          "xp": 15,
-          "answers": [
+          "learningObjective": "Offer a better contrast sample.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Client: 'I want light pink text on white - classy diba?'",
+          "explanation": "Show a darker pink sample next to theirs - proof beats arguing.",
+          "xp": 7,
+          "cardIndex": 1,
+          "messages": [
             {
-              "id": "gd-l03-using-contrast-q5-a0",
-              "text": "Prices the same weight as the names, on a shorter line"
-            },
-            {
-              "id": "gd-l03-using-contrast-q5-a1",
-              "text": "Prices in large bold type on a deep red band; names smaller"
-            },
-            {
-              "id": "gd-l03-using-contrast-q5-a2",
-              "text": "Prices in a font slightly smaller than the item names"
-            },
-            {
-              "id": "gd-l03-using-contrast-q5-a3",
-              "text": "Prices and item names both in italics so they match"
+              "from": "Client",
+              "text": "I want light pink text on white. Classy diba?"
             }
           ],
-          "correctAnswerId": "gd-l03-using-contrast-q5-a1"
+          "options": [
+            {
+              "id": "gd-l03-using-contrast-q5-o1",
+              "text": "Show a darker pink sample"
+            },
+            {
+              "id": "gd-l03-using-contrast-q5-o2",
+              "text": "Do exactly as asked"
+            },
+            {
+              "id": "gd-l03-using-contrast-q5-o3",
+              "text": "Say nothing, print it"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q5-o1",
+          "consequences": {
+            "gd-l03-using-contrast-q5-o2": "Unreadable print costs the client money.",
+            "gd-l03-using-contrast-q5-o3": "Silence is not a design process."
+          }
         },
         {
-          "id": "gd-l03-using-contrast-i1",
+          "id": "gd-l03-using-contrast-q6",
           "courseId": "graphic-design-foundations",
           "moduleId": "m1",
           "lessonId": "gd-l03-using-contrast",
           "topicId": "t-graphic-design",
-          "learningObjective": "Fix low-contrast text on a busy background.",
-          "type": "visual_compare",
+          "learningObjective": "Match contrast roles.",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Which version communicates better?",
-          "explanation": "Version A sets pale tan text on a cream background and squeezes everything in, so the message disappears; Version B uses dark ink on light paper with room to breathe.",
-          "xp": 15,
-          "options": [
+          "prompt": "Match each element to its contrast partner.",
+          "explanation": "Dark needs light, big needs small, bright needs muted - pairs create contrast.",
+          "xp": 7,
+          "cardIndex": 1,
+          "left": [
             {
-              "id": "gd-l03-using-contrast-i1-o0",
-              "label": "Version A",
-              "spec": {
-                "layout": "poster",
-                "bg": "f2dcb3",
-                "fg": "d6a26b",
-                "accent": "d9534f",
-                "title": "Halo-Halo ₱50",
-                "body": "Special this week — extra ube! Open 10 a.m. to 7 p.m. near the gate.",
-                "alignment": "left",
-                "bodyScale": 0.6,
-                "contrast": "low",
-                "cluttered": true
-              }
+              "id": "gd-l03-using-contrast-q6-l1",
+              "text": "Dark text"
             },
             {
-              "id": "gd-l03-using-contrast-i1-o1",
-              "label": "Version B",
-              "spec": {
-                "layout": "poster",
-                "bg": "fff6e6",
-                "fg": "2b1d24",
-                "accent": "3f6b3a",
-                "title": "Halo-Halo ₱50",
-                "body": "Special this week — extra ube! Open 10 a.m. to 7 p.m. near the gate.",
-                "alignment": "left",
-                "bodyScale": 1,
-                "contrast": "high",
-                "cluttered": false
-              }
+              "id": "gd-l03-using-contrast-q6-l2",
+              "text": "Big headline"
+            },
+            {
+              "id": "gd-l03-using-contrast-q6-l3",
+              "text": "Bright accent"
             }
           ],
-          "correctAnswerId": "gd-l03-using-contrast-i1-o1"
+          "right": [
+            {
+              "id": "gd-l03-using-contrast-q6-r1",
+              "text": "Light background"
+            },
+            {
+              "id": "gd-l03-using-contrast-q6-r2",
+              "text": "Small body text"
+            },
+            {
+              "id": "gd-l03-using-contrast-q6-r3",
+              "text": "Muted background"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "gd-l03-using-contrast-q6-l1",
+              "rightId": "gd-l03-using-contrast-q6-r1"
+            },
+            {
+              "leftId": "gd-l03-using-contrast-q6-l2",
+              "rightId": "gd-l03-using-contrast-q6-r2"
+            },
+            {
+              "leftId": "gd-l03-using-contrast-q6-l3",
+              "rightId": "gd-l03-using-contrast-q6-r3"
+            }
+          ]
+        },
+        {
+          "id": "gd-l03-using-contrast-q7",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Explain low contrast harm.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Fill the blank.",
+          "explanation": "Low contrast camouflages the message - the eye simply skips it.",
+          "xp": 7,
+          "cardIndex": 2,
+          "sentence": "Low contrast ___ the message.",
+          "bank": [
+            {
+              "id": "gd-l03-using-contrast-q7-w1",
+              "text": "hides"
+            },
+            {
+              "id": "gd-l03-using-contrast-q7-w2",
+              "text": "boosts"
+            },
+            {
+              "id": "gd-l03-using-contrast-q7-w3",
+              "text": "sells"
+            },
+            {
+              "id": "gd-l03-using-contrast-q7-w4",
+              "text": "prints"
+            }
+          ],
+          "correctWordIds": [
+            "gd-l03-using-contrast-q7-w1"
+          ]
+        },
+        {
+          "id": "gd-l03-using-contrast-q8",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Pick the strongest pairing.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Which pairing has strong contrast?",
+          "explanation": "Black on white is the maximum contrast pair - always readable.",
+          "xp": 7,
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q8-a0",
+              "text": "Black on white"
+            },
+            {
+              "id": "gd-l03-using-contrast-q8-a1",
+              "text": "Gray on gray"
+            },
+            {
+              "id": "gd-l03-using-contrast-q8-a2",
+              "text": "Yellow on cream"
+            },
+            {
+              "id": "gd-l03-using-contrast-q8-a3",
+              "text": "Red on orange"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q8-a0"
+        },
+        {
+          "id": "gd-l03-using-contrast-q9",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Sort readable vs unreadable.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort: readable or hard to read?",
+          "explanation": "Dark-on-light reads; neon-on-neon and tone-on-tone do not.",
+          "xp": 7,
+          "cardIndex": 3,
+          "buckets": [
+            {
+              "id": "gd-l03-using-contrast-q9-b1",
+              "label": "Readable"
+            },
+            {
+              "id": "gd-l03-using-contrast-q9-b2",
+              "label": "Hard to read"
+            }
+          ],
+          "items": [
+            {
+              "id": "gd-l03-using-contrast-q9-i1",
+              "text": "Navy text on white",
+              "bucketId": "gd-l03-using-contrast-q9-b1"
+            },
+            {
+              "id": "gd-l03-using-contrast-q9-i2",
+              "text": "Neon green on yellow",
+              "bucketId": "gd-l03-using-contrast-q9-b2"
+            },
+            {
+              "id": "gd-l03-using-contrast-q9-i3",
+              "text": "Black on beige",
+              "bucketId": "gd-l03-using-contrast-q9-b1"
+            },
+            {
+              "id": "gd-l03-using-contrast-q9-i4",
+              "text": "Light blue on white",
+              "bucketId": "gd-l03-using-contrast-q9-b2"
+            }
+          ]
+        },
+        {
+          "id": "gd-l03-using-contrast-q10",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Spot contrast failures.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the contrast problems in this menu.",
+          "explanation": "Six-point light-gray prices and white-on-white zones are unreadable.",
+          "xp": 7,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "gd-l03-using-contrast-q10-ch1",
+              "text": "Menu:",
+              "isIssue": false
+            },
+            {
+              "id": "gd-l03-using-contrast-q10-ch2",
+              "text": "P45 silog in bold black,",
+              "isIssue": false
+            },
+            {
+              "id": "gd-l03-using-contrast-q10-ch3",
+              "text": "prices in 6pt light gray,",
+              "isIssue": true
+            },
+            {
+              "id": "gd-l03-using-contrast-q10-ch4",
+              "text": "white text on white.",
+              "isIssue": true
+            }
+          ]
+        },
+        {
+          "id": "gd-l03-using-contrast-q11",
+          "courseId": "graphic-design-foundations",
+          "moduleId": "m1",
+          "lessonId": "gd-l03-using-contrast",
+          "topicId": "t-graphic-design",
+          "learningObjective": "Fix sun-faded ads.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Your tarpaulin fades at noon - light text washes out.",
+          "explanation": "Darker, thicker text survives glare; reprinting the same fails again.",
+          "xp": 7,
+          "cardIndex": 3,
+          "scenario": "Your tarpaulin ad fades under noontime sun; light text washes out.",
+          "role": "You are the designer",
+          "answers": [
+            {
+              "id": "gd-l03-using-contrast-q11-a0",
+              "text": "Darker text, thicker weight"
+            },
+            {
+              "id": "gd-l03-using-contrast-q11-a1",
+              "text": "Print the same again"
+            },
+            {
+              "id": "gd-l03-using-contrast-q11-a2",
+              "text": "Shrink the text"
+            }
+          ],
+          "correctAnswerId": "gd-l03-using-contrast-q11-a0",
+          "consequences": {
+            "gd-l03-using-contrast-q11-a0": "Dark, thick text survives the noontime glare.",
+            "gd-l03-using-contrast-q11-a1": "Same file, same washout.",
+            "gd-l03-using-contrast-q11-a2": "Smaller text fades just as fast."
+          }
         }
       ]
     },

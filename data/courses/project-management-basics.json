@@ -116,20 +116,17 @@
         "body": "A project is temporary work that produces a unique result. It has a clear start, a planned end and a finished outcome you can point to. That separates it from routine operations, which repeat forever. Organizing a barangay cleanup drive is a project: it starts with planning, ends on cleanup day and leaves a cleaner street behind. Sweeping that street every Saturday is operations, because it never really ends. Knowing the difference matters, because projects need planning, a budget and a team assembled for one purpose, while routines need systems that keep running. So when someone hands you a pile of tasks and calls it a project, first ask whether the work actually finishes.",
         "cards": [
           {
-            "text": "A project is temporary work that produces a unique result.",
-            "icon": "clipboard"
+            "text": "A project is a one-time goal with a deadline - like a school fair or a house repair.",
+            "icon": "flag"
           },
           {
-            "text": "It has a clear start, a planned end and a finished outcome you can point to.",
-            "icon": "map"
+            "text": "Every project has three parts: a clear goal, a deadline, and a budget.",
+            "icon": "list"
           },
           {
-            "text": "Organizing a barangay cleanup drive is a project: it starts with planning, ends on cleanup day and leaves a cleaner street behind.",
-            "icon": "map"
-          },
-          {
-            "text": "So when someone hands you a pile of tasks and calls it a project, first ask whether the work actually finishes.",
-            "icon": "clipboard"
+            "text": "Projects end. When the goal is done, the team closes it and moves on.",
+            "icon": "checkmark-circle",
+            "example": "Repaint a store in one weekend for P3,000."
           }
         ]
       },
@@ -144,31 +141,42 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Recognize what makes work a project rather than routine work.",
-          "type": "multiple_choice",
+          "learningObjective": "Recognize what counts as a project.",
+          "type": "swipe_cards",
           "difficulty": 1,
-          "prompt": "Your class organization is preparing a one-day leadership seminar that ends when the seminar day is over. Which statement best describes this work?",
-          "explanation": "The seminar has a start, a planned end and a one-time result, which is exactly what defines a project. Being temporary with a unique outcome matters more than how many people help.",
-          "xp": 8,
-          "answers": [
+          "prompt": "Project or everyday? Sort each one.",
+          "explanation": "A project is one-time with a deadline; routines repeat with no end date.",
+          "xp": 6,
+          "cardIndex": 0,
+          "leftLabel": "Routine",
+          "rightLabel": "Project",
+          "cards": [
             {
-              "id": "pm-l01-what-is-a-project-q1-a0",
-              "text": "It is routine work because students hold activities every year"
+              "id": "pm-l01-what-is-a-project-q1-c1",
+              "text": "Repainting the store this weekend",
+              "correct": true
             },
             {
-              "id": "pm-l01-what-is-a-project-q1-a1",
-              "text": "It is maintenance work that never ends"
+              "id": "pm-l01-what-is-a-project-q1-c2",
+              "text": "Buying rice every week",
+              "correct": false
             },
             {
-              "id": "pm-l01-what-is-a-project-q1-a2",
-              "text": "Temporary work with a planned end and a unique result"
+              "id": "pm-l01-what-is-a-project-q1-c3",
+              "text": "A wedding on December 20",
+              "correct": true
             },
             {
-              "id": "pm-l01-what-is-a-project-q1-a3",
-              "text": "It is operations, because many people are involved"
+              "id": "pm-l01-what-is-a-project-q1-c4",
+              "text": "Your daily commute to work",
+              "correct": false
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q1-c5",
+              "text": "Building a jeepney sidecar",
+              "correct": true
             }
-          ],
-          "correctAnswerId": "pm-l01-what-is-a-project-q1-a2"
+          ]
         },
         {
           "id": "pm-l01-what-is-a-project-q2",
@@ -176,31 +184,14 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Identify real projects in everyday situations.",
-          "type": "multiple_choice",
+          "learningObjective": "Recall the three project parts.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "Which of the following is a project?",
-          "explanation": "Repainting has a fixed start and finish and produces a one-time result. The other choices are recurring routines that never conclude.",
-          "xp": 8,
-          "answers": [
-            {
-              "id": "pm-l01-what-is-a-project-q2-a0",
-              "text": "Repainting the family carinderia before it reopens next month"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q2-a1",
-              "text": "Cooking adobo every morning for customers"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q2-a2",
-              "text": "Restocking shelf goods in a sari-sari store"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q2-a3",
-              "text": "Watering the school garden every afternoon"
-            }
-          ],
-          "correctAnswerId": "pm-l01-what-is-a-project-q2-a0"
+          "prompt": "Every project has a deadline.",
+          "explanation": "A project is temporary: it always has an end date.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "pm-l01-what-is-a-project-q3",
@@ -208,38 +199,32 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Distinguish projects from ongoing operations.",
-          "type": "scenario_choice",
+          "learningObjective": "Identify a project from a list.",
+          "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "What clearly separates a project from routine operations?",
-          "explanation": "Temporariness and a unique result define a project. Budget size and who does the work do not separate the two.",
-          "xp": 10,
+          "prompt": "Which one is a project?",
+          "explanation": "One-time, with an end date - repainting fits. The rest repeat forever.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "pm-l01-what-is-a-project-q3-a0",
-              "text": "A project always needs a bigger budget"
+              "text": "Repainting the store this weekend"
             },
             {
               "id": "pm-l01-what-is-a-project-q3-a1",
-              "text": "A project is always done by hired professionals"
+              "text": "Cooking dinner every day"
             },
             {
               "id": "pm-l01-what-is-a-project-q3-a2",
-              "text": "Operations are always less important than projects"
+              "text": "Going to school daily"
             },
             {
               "id": "pm-l01-what-is-a-project-q3-a3",
-              "text": "A project is temporary and ends with a unique result, while operations repeat continuously"
+              "text": "Buying load every week"
             }
           ],
-          "correctAnswerId": "pm-l01-what-is-a-project-q3-a3",
-          "scenario": "What clearly separates a project from routine operations? Take a moment and commit to the choice that best answers it — this is the What Is a Project? lesson.",
-          "consequences": {
-            "pm-l01-what-is-a-project-q3-a0": "Choosing \"A project always needs a bigger budget\" sends you the wrong way. Temporariness and a unique result define a project. Budget size and who does the work do not separate the two.",
-            "pm-l01-what-is-a-project-q3-a1": "Choosing \"A project is always done by hired professionals\" sends you the wrong way. Temporariness and a unique result define a project. Budget size and who does the work do not separate the two.",
-            "pm-l01-what-is-a-project-q3-a2": "Choosing \"Operations are always less important than projects\" sends you the wrong way. Temporariness and a unique result define a project. Budget size and who does the work do not separate the two.",
-            "pm-l01-what-is-a-project-q3-a3": "Right on — Temporariness and a unique result define a project. Budget size and who does the work do not separate the two."
-          }
+          "correctAnswerId": "pm-l01-what-is-a-project-q3-a0"
         },
         {
           "id": "pm-l01-what-is-a-project-q4",
@@ -247,71 +232,53 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Explain why even small projects need management.",
+          "learningObjective": "Name each project part.",
           "type": "match_pairs",
-          "difficulty": 2,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Length does not remove the need for planning; even a one-day event needs tasks, owners and a schedule. The claim confuses how long a project is with whether it needs managing.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "pm-l01-what-is-a-project-q4-a0",
-              "text": "Correct, because one-day events organize themselves"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q4-a1",
-              "text": "Incorrect, because even short projects need planning, assigned tasks and a defined finish"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q4-a2",
-              "text": "Correct, because planning only matters for year-long work"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q4-a3",
-              "text": "Incorrect, because a cleanup drive is actually routine operations"
-            }
-          ],
-          "correctAnswerId": "pm-l01-what-is-a-project-q4-a1",
+          "difficulty": 1,
+          "prompt": "Match each project part to its meaning.",
+          "explanation": "Goal says what done looks like; deadline, budget and team frame the work.",
+          "xp": 6,
+          "cardIndex": 0,
           "left": [
             {
-              "id": "pm-l01-what-is-a-project-q4-l0",
-              "text": "Your class organization is preparing a one-day leadership seminar that ends when the seminar…"
-            },
-            {
               "id": "pm-l01-what-is-a-project-q4-l1",
-              "text": "Which of the following is a project?"
+              "text": "Goal"
             },
             {
               "id": "pm-l01-what-is-a-project-q4-l2",
-              "text": "What clearly separates a project from routine operations?"
+              "text": "Deadline"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q4-l3",
+              "text": "Budget"
             }
           ],
           "right": [
             {
-              "id": "pm-l01-what-is-a-project-q4-r2",
-              "text": "A project is temporary and ends with a unique result, while operations repeat continuously"
-            },
-            {
               "id": "pm-l01-what-is-a-project-q4-r1",
-              "text": "Repainting the family carinderia before it reopens next month"
+              "text": "What done looks like"
             },
             {
-              "id": "pm-l01-what-is-a-project-q4-r0",
-              "text": "It is a project, because it is temporary work with a planned end and a unique result"
+              "id": "pm-l01-what-is-a-project-q4-r2",
+              "text": "When it must finish"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q4-r3",
+              "text": "Money you may spend"
             }
           ],
           "correctPairs": [
-            {
-              "leftId": "pm-l01-what-is-a-project-q4-l0",
-              "rightId": "pm-l01-what-is-a-project-q4-r2"
-            },
             {
               "leftId": "pm-l01-what-is-a-project-q4-l1",
               "rightId": "pm-l01-what-is-a-project-q4-r1"
             },
             {
               "leftId": "pm-l01-what-is-a-project-q4-l2",
-              "rightId": "pm-l01-what-is-a-project-q4-r0"
+              "rightId": "pm-l01-what-is-a-project-q4-r2"
+            },
+            {
+              "leftId": "pm-l01-what-is-a-project-q4-l3",
+              "rightId": "pm-l01-what-is-a-project-q4-r3"
             }
           ]
         },
@@ -321,31 +288,35 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Choose which work deserves formal project treatment.",
-          "type": "multiple_choice",
-          "difficulty": 3,
-          "prompt": "Your barangay captain asks you to recommend which effort should be run as a formal project with a plan, budget and team. Which choice fits best?",
-          "explanation": "The renovation is temporary, deadline-bound and produces a one-time improvement, so it deserves project treatment. The others are recurring duties better handled as routine operations.",
-          "xp": 8,
-          "answers": [
+          "learningObjective": "Define project in one sentence.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Fill the blank.",
+          "explanation": "A project is a one-time effort with a deadline - not a repeating routine.",
+          "xp": 6,
+          "cardIndex": 1,
+          "sentence": "A ___ is a one-time effort with a deadline.",
+          "bank": [
             {
-              "id": "pm-l01-what-is-a-project-q5-a0",
-              "text": "Continuing the daily garbage collection route"
+              "id": "pm-l01-what-is-a-project-q5-w1",
+              "text": "project"
             },
             {
-              "id": "pm-l01-what-is-a-project-q5-a1",
-              "text": "Keeping the barangay hall lights on every evening"
+              "id": "pm-l01-what-is-a-project-q5-w2",
+              "text": "hobby"
             },
             {
-              "id": "pm-l01-what-is-a-project-q5-a2",
-              "text": "Renovating the covered court over six weekends before the town fiesta"
+              "id": "pm-l01-what-is-a-project-q5-w3",
+              "text": "routine"
             },
             {
-              "id": "pm-l01-what-is-a-project-q5-a3",
-              "text": "Recording the attendance of street sweepers every week"
+              "id": "pm-l01-what-is-a-project-q5-w4",
+              "text": "wish"
             }
           ],
-          "correctAnswerId": "pm-l01-what-is-a-project-q5-a2"
+          "correctWordIds": [
+            "pm-l01-what-is-a-project-q5-w1"
+          ]
         },
         {
           "id": "pm-l01-what-is-a-project-q6",
@@ -353,13 +324,38 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Routine work repeats forever; a project has a planned end.",
-          "type": "true_false",
+          "learningObjective": "Respond to an unorganized teammate.",
+          "type": "chat_reply",
           "difficulty": 1,
-          "prompt": "Sweeping the street every Saturday is a project because it never ends.",
-          "explanation": "Routine work repeats forever; a project has a planned end.",
+          "prompt": "Teammate: 'Help! Our booth has no plan and no budget.' What first?",
+          "explanation": "Start with the goal and the money - the plan needs both before any work.",
           "xp": 6,
-          "correctAnswer": false
+          "cardIndex": 1,
+          "messages": [
+            {
+              "from": "Mika",
+              "text": "Our booth keeps failing. No plan, no budget!"
+            }
+          ],
+          "options": [
+            {
+              "id": "pm-l01-what-is-a-project-q6-o1",
+              "text": "Let's list our goal and money first"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q6-o2",
+              "text": "Just invite more helpers"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q6-o3",
+              "text": "Let's start selling right now"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q6-o1",
+          "consequences": {
+            "pm-l01-what-is-a-project-q6-o2": "More hands, still no plan.",
+            "pm-l01-what-is-a-project-q6-o3": "Selling before planning usually loses money."
+          }
         },
         {
           "id": "pm-l01-what-is-a-project-q7",
@@ -367,33 +363,44 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "A project is temporary work that produces a unique result.",
-          "type": "word_bank",
+          "learningObjective": "Separate projects from routines.",
+          "type": "sort_buckets",
           "difficulty": 1,
-          "prompt": "Complete the sentence.",
-          "explanation": "A project is temporary work that produces a unique result.",
-          "xp": 8,
-          "sentence": "A project is ___ work with a planned end.",
-          "bank": [
+          "prompt": "Sort: project or everyday routine?",
+          "explanation": "Projects finish and stop; routines repeat without ending.",
+          "xp": 6,
+          "cardIndex": 1,
+          "buckets": [
             {
-              "id": "pm-l01-what-is-a-project-q7-w0",
-              "text": "temporary"
+              "id": "pm-l01-what-is-a-project-q7-b1",
+              "label": "Project"
             },
             {
-              "id": "pm-l01-what-is-a-project-q7-w1",
-              "text": "daily"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q7-w2",
-              "text": "optional"
-            },
-            {
-              "id": "pm-l01-what-is-a-project-q7-w3",
-              "text": "endless"
+              "id": "pm-l01-what-is-a-project-q7-b2",
+              "label": "Routine"
             }
           ],
-          "correctWordIds": [
-            "pm-l01-what-is-a-project-q7-w0"
+          "items": [
+            {
+              "id": "pm-l01-what-is-a-project-q7-i1",
+              "text": "School fair on Friday",
+              "bucketId": "pm-l01-what-is-a-project-q7-b1"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q7-i2",
+              "text": "Washing dishes nightly",
+              "bucketId": "pm-l01-what-is-a-project-q7-b2"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q7-i3",
+              "text": "Repairing the tricycle this month",
+              "bucketId": "pm-l01-what-is-a-project-q7-b1"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q7-i4",
+              "text": "Watering plants each morning",
+              "bucketId": "pm-l01-what-is-a-project-q7-b2"
+            }
           ]
         },
         {
@@ -402,13 +409,142 @@
           "moduleId": "m1",
           "lessonId": "pm-l01-what-is-a-project",
           "topicId": "t-project-management",
-          "learningObjective": "Projects produce a unique, finished result.",
-          "type": "true_false",
-          "difficulty": 2,
-          "prompt": "A finished project gives you an outcome you can point to.",
-          "explanation": "Projects produce a unique, finished result.",
+          "learningObjective": "Know when a project ends.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What closes a project?",
+          "explanation": "When the goal is delivered, the project closes - it never runs forever.",
           "xp": 6,
-          "correctAnswer": true
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q8-a0",
+              "text": "The goal is done"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q8-a1",
+              "text": "The money runs out"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q8-a2",
+              "text": "People get tired"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q8-a3",
+              "text": "The year ends"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q8-a0"
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q9",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Plan a small real project.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "You have P500 and two weeks to build a small barangay garden.",
+          "explanation": "Planning tasks, costs and the date first keeps the small budget alive.",
+          "xp": 6,
+          "cardIndex": 2,
+          "scenario": "You have P500 and two weeks to make a small garden for your barangay.",
+          "role": "You are the coordinator",
+          "answers": [
+            {
+              "id": "pm-l01-what-is-a-project-q9-a0",
+              "text": "List tasks, costs, deadline"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q9-a1",
+              "text": "Buy plants right away"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q9-a2",
+              "text": "Ask friends for money"
+            }
+          ],
+          "correctAnswerId": "pm-l01-what-is-a-project-q9-a0",
+          "consequences": {
+            "pm-l01-what-is-a-project-q9-a0": "A plan first: tasks, costs, deadline.",
+            "pm-l01-what-is-a-project-q9-a1": "Spending first is how P500 disappears.",
+            "pm-l01-what-is-a-project-q9-a2": "Asking is fine - after a plan exists."
+          }
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q10",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Order the starting moves.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Order the first steps of a project.",
+          "explanation": "Goal first, then tasks, then money, then the deadline they must fit.",
+          "xp": 6,
+          "cardIndex": 3,
+          "steps": [
+            {
+              "id": "pm-l01-what-is-a-project-q10-s1",
+              "text": "Pick one clear goal"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q10-s2",
+              "text": "List the tasks"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q10-s3",
+              "text": "Set the budget"
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q10-s4",
+              "text": "Set the deadline"
+            }
+          ],
+          "correctOrder": [
+            "pm-l01-what-is-a-project-q10-s1",
+            "pm-l01-what-is-a-project-q10-s2",
+            "pm-l01-what-is-a-project-q10-s3",
+            "pm-l01-what-is-a-project-q10-s4"
+          ]
+        },
+        {
+          "id": "pm-l01-what-is-a-project-q11",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l01-what-is-a-project",
+          "topicId": "t-project-management",
+          "learningObjective": "Spot a plan with holes.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the missing parts of this plan.",
+          "explanation": "A plan without a budget or an owner fails on day one.",
+          "xp": 6,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "pm-l01-what-is-a-project-q11-ch1",
+              "text": "Plan: paint the store",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q11-ch2",
+              "text": "this Saturday,",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q11-ch3",
+              "text": "budget TBD,",
+              "isIssue": true
+            },
+            {
+              "id": "pm-l01-what-is-a-project-q11-ch4",
+              "text": "no helper assigned.",
+              "isIssue": true
+            }
+          ]
         }
       ]
     },
@@ -421,20 +557,17 @@
         "body": "A goal describes the outcome your project exists to achieve, and success criteria are the concrete checks that prove you reached it. Vague goals like make the event better cannot guide decisions, because nobody can tell when they are met. Strong criteria are specific and observable: the online shop goes live on the fifth of the month, receives twenty paid orders in the first month and ships every order with zero wrong items. Notice how each check can be answered with a yes or a no. Write criteria with your team before work starts, so disagreements about done get settled early. If you cannot describe how you will verify a goal, the goal is still a wish.",
         "cards": [
           {
-            "text": "A goal describes the outcome your project exists to achieve, and success criteria are the concrete checks that prove you reached it.",
-            "icon": "flag"
+            "text": "A good goal says what done looks like - clear, countable, and dated.",
+            "icon": "bulb"
           },
           {
-            "text": "Vague goals like make the event better cannot guide decisions, because nobody can tell when they are met.",
-            "icon": "flag"
+            "text": "Vague goals hide the finish line. Countable goals show it.",
+            "icon": "flag",
+            "example": "'50 customers by Friday' beats 'more sales'."
           },
           {
-            "text": "Write criteria with your team before work starts, so disagreements about done get settled early.",
-            "icon": "people"
-          },
-          {
-            "text": "If you cannot describe how you will verify a goal, the goal is still a wish.",
-            "icon": "flag"
+            "text": "Success criteria are your checks: 2-3 quick tests that prove you won.",
+            "icon": "checkmark-circle"
           }
         ]
       },
@@ -449,31 +582,14 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Distinguish a goal from a success criterion.",
-          "type": "multiple_choice",
+          "learningObjective": "Recall what a clear goal includes.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "What is the difference between a goal and a success criterion?",
-          "explanation": "The goal names the destination and the criteria are the checks that verify arrival. You need both to know whether a project truly succeeded.",
-          "xp": 8,
-          "answers": [
-            {
-              "id": "pm-l02-goals-and-success-criteria-q1-a0",
-              "text": "A goal is written after the work ends"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q1-a1",
-              "text": "The goal is the outcome; the criterion proves you reached it"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q1-a2",
-              "text": "A success criterion is the project's budget"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q1-a3",
-              "text": "They are two names for exactly the same thing"
-            }
-          ],
-          "correctAnswerId": "pm-l02-goals-and-success-criteria-q1-a1"
+          "prompt": "A clear goal has a number and a date.",
+          "explanation": "Numbers and dates make the finish line visible to everyone.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q2",
@@ -481,31 +597,32 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Turn a vague aim into a checkable goal.",
+          "learningObjective": "Pick the countable goal.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "Your student group wants to do better on the next case study. Which rewrite turns that wish into a checkable goal?",
-          "explanation": "The rewrite names a deliverable, a date and an observable standard, so the group can verify whether it was met.",
-          "xp": 8,
+          "prompt": "Which goal is clear?",
+          "explanation": "It names the number (50 shirts) and the date (Friday).",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "pm-l02-goals-and-success-criteria-q2-a0",
-              "text": "Study harder than last semester"
+              "text": "Sell 50 shirts by Friday"
             },
             {
               "id": "pm-l02-goals-and-success-criteria-q2-a1",
-              "text": "Feel more confident during the final presentation"
+              "text": "Sell more shirts"
             },
             {
               "id": "pm-l02-goals-and-success-criteria-q2-a2",
-              "text": "Make a strong impression on the panel"
+              "text": "Be successful soon"
             },
             {
               "id": "pm-l02-goals-and-success-criteria-q2-a3",
-              "text": "Submit by Friday with a grade of 90 percent"
+              "text": "Make customers happy"
             }
           ],
-          "correctAnswerId": "pm-l02-goals-and-success-criteria-q2-a3"
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q2-a0"
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q3",
@@ -513,38 +630,55 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Match goals with measurable success criteria.",
-          "type": "scenario_choice",
-          "difficulty": 2,
-          "prompt": "Which pair is a goal followed by a matching success criterion?",
-          "explanation": "Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides.",
-          "xp": 10,
-          "answers": [
+          "learningObjective": "Turn vague into measurable.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each vague wish to its clear fix.",
+          "explanation": "Every clear version has a number or a date - usually both.",
+          "xp": 6,
+          "cardIndex": 0,
+          "left": [
             {
-              "id": "pm-l02-goals-and-success-criteria-q3-a0",
-              "text": "Mural completed, council-approved and done by June 15"
+              "id": "pm-l02-goals-and-success-criteria-q3-l1",
+              "text": "'More sales'"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q3-a1",
-              "text": "Paint something nice; the team enjoyed the painting"
+              "id": "pm-l02-goals-and-success-criteria-q3-l2",
+              "text": "'Better service'"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q3-a2",
-              "text": "Hold a great event; many people attended"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q3-a3",
-              "text": "Improve the shop; the shop still exists"
+              "id": "pm-l02-goals-and-success-criteria-q3-l3",
+              "text": "'Finish fast'"
             }
           ],
-          "correctAnswerId": "pm-l02-goals-and-success-criteria-q3-a0",
-          "scenario": "Which pair is a goal followed by a matching success criterion? Take a moment and commit to the choice that best answers it — this is the Defining Goals and Success Criteria lesson.",
-          "consequences": {
-            "pm-l02-goals-and-success-criteria-q3-a0": "Right on — Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides.",
-            "pm-l02-goals-and-success-criteria-q3-a1": "Choosing \"Paint something nice; the team enjoyed the painting\" sends you the wrong way. Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides.",
-            "pm-l02-goals-and-success-criteria-q3-a2": "Choosing \"Hold a great event; many people attended\" sends you the wrong way. Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides.",
-            "pm-l02-goals-and-success-criteria-q3-a3": "Choosing \"Improve the shop; the shop still exists\" sends you the wrong way. Only the first pair links an outcome to checks that are specific, dated and observable. The others stay vague on both sides."
-          }
+          "right": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-r1",
+              "text": "10 sales by Sunday"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-r2",
+              "text": "5-star rating this month"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q3-r3",
+              "text": "Done by June 5"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "pm-l02-goals-and-success-criteria-q3-l1",
+              "rightId": "pm-l02-goals-and-success-criteria-q3-r1"
+            },
+            {
+              "leftId": "pm-l02-goals-and-success-criteria-q3-l2",
+              "rightId": "pm-l02-goals-and-success-criteria-q3-r2"
+            },
+            {
+              "leftId": "pm-l02-goals-and-success-criteria-q3-l3",
+              "rightId": "pm-l02-goals-and-success-criteria-q3-r3"
+            }
+          ]
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q4",
@@ -552,72 +686,34 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Explain why success criteria must be written down.",
-          "type": "match_pairs",
+          "learningObjective": "Define success criteria.",
+          "type": "word_bank",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Unwritten standards live in each person's head, so two members can declare opposite verdicts on the same result. Writing criteria settles the meaning of done in advance.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Fill the blank.",
+          "explanation": "Criteria are the checks that tell you when the goal is met.",
+          "xp": 6,
+          "cardIndex": 1,
+          "sentence": "Success criteria tell you ___ the goal is met.",
+          "bank": [
             {
-              "id": "pm-l02-goals-and-success-criteria-q4-a0",
-              "text": "Criteria are only useful for huge corporate projects"
+              "id": "pm-l02-goals-and-success-criteria-q4-w1",
+              "text": "when"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q4-a1",
-              "text": "Seeing success is always faster than writing it down"
+              "id": "pm-l02-goals-and-success-criteria-q4-w2",
+              "text": "why"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q4-a2",
-              "text": "Without written criteria, team members can judge success differently and argue about it later"
+              "id": "pm-l02-goals-and-success-criteria-q4-w3",
+              "text": "who"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q4-a3",
-              "text": "Criteria replace the need for a project goal"
+              "id": "pm-l02-goals-and-success-criteria-q4-w4",
+              "text": "where"
             }
           ],
-          "correctAnswerId": "pm-l02-goals-and-success-criteria-q4-a2",
-          "left": [
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-l0",
-              "text": "What is the difference between a goal and a success criterion?"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-l1",
-              "text": "Your student group wants to do better on the next case study. Which rewrite turns that wish…"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-l2",
-              "text": "Which pair is a goal followed by a matching success criterion?"
-            }
-          ],
-          "right": [
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-r2",
-              "text": "Finish the barangay mural; the mural is completed, approved by the barangay council and done…"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-r1",
-              "text": "Submit the case study by Friday and earn a group grade of at least 90 percent"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q4-r0",
-              "text": "A goal states the outcome you want, while a success criterion is the check that proves you…"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "pm-l02-goals-and-success-criteria-q4-l0",
-              "rightId": "pm-l02-goals-and-success-criteria-q4-r2"
-            },
-            {
-              "leftId": "pm-l02-goals-and-success-criteria-q4-l1",
-              "rightId": "pm-l02-goals-and-success-criteria-q4-r1"
-            },
-            {
-              "leftId": "pm-l02-goals-and-success-criteria-q4-l2",
-              "rightId": "pm-l02-goals-and-success-criteria-q4-r0"
-            }
+          "correctWordIds": [
+            "pm-l02-goals-and-success-criteria-q4-w1"
           ]
         },
         {
@@ -626,31 +722,38 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Select strong success criteria for a project.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "You are launching a small online shop with two classmates. Which set of success criteria is strongest for the first month?",
-          "explanation": "The second set is specific, dated and countable, so progress can be measured honestly. The other sets cannot be verified objectively.",
-          "xp": 8,
-          "answers": [
+          "learningObjective": "Coach a teammate on goals.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Teammate: 'Boss said our goal is too vague.' What do we do?",
+          "explanation": "Add a number and a deadline - that is what makes goals clear.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
             {
-              "id": "pm-l02-goals-and-success-criteria-q5-a0",
-              "text": "Sell a lot and make customers happy"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q5-a1",
-              "text": "Shop live by the first, thirty paid orders, two-day shipping"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q5-a2",
-              "text": "Become the most talked-about shop in town"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q5-a3",
-              "text": "Work hard and see what happens"
+              "from": "Jomar",
+              "text": "Boss said our goal is too vague. Ano gawin natin?"
             }
           ],
-          "correctAnswerId": "pm-l02-goals-and-success-criteria-q5-a1"
+          "options": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-o1",
+              "text": "Add a number and deadline"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-o2",
+              "text": "Wait for clearer orders"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q5-o3",
+              "text": "Just work harder"
+            }
+          ],
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q5-o1",
+          "consequences": {
+            "pm-l02-goals-and-success-criteria-q5-o2": "Vague goals never fix themselves.",
+            "pm-l02-goals-and-success-criteria-q5-o3": "Hard work on a vague goal still misses."
+          }
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q6",
@@ -658,13 +761,42 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Strong criteria are specific and observable.",
-          "type": "true_false",
+          "learningObjective": "Rate goals for clarity.",
+          "type": "swipe_cards",
           "difficulty": 1,
-          "prompt": "A success criterion should be answerable with a yes or a no.",
-          "explanation": "Strong criteria are specific and observable.",
+          "prompt": "Clear goal or not? Sort them.",
+          "explanation": "Clear goals carry a number, a date, or both.",
           "xp": 6,
-          "correctAnswer": true
+          "cardIndex": 1,
+          "leftLabel": "Vague",
+          "rightLabel": "Clear",
+          "cards": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q6-c1",
+              "text": "Save P1,000 by March 15",
+              "correct": true
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q6-c2",
+              "text": "Get rich someday",
+              "correct": false
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q6-c3",
+              "text": "Read 5 pages nightly for 30 days",
+              "correct": true
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q6-c4",
+              "text": "Try my best always",
+              "correct": false
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q6-c5",
+              "text": "Lose 2 kg in 4 weeks",
+              "correct": true
+            }
+          ]
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q7",
@@ -672,34 +804,35 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "A goal describes the outcome the project exists to achieve.",
-          "type": "word_bank",
+          "learningObjective": "React to a missed target.",
+          "type": "scenario_choice",
           "difficulty": 1,
-          "prompt": "Complete the sentence.",
-          "explanation": "A goal describes the outcome the project exists to achieve.",
-          "xp": 8,
-          "sentence": "A goal states the ___ you want to reach.",
-          "bank": [
+          "prompt": "Your stall sold 12 of the 50 target cups this week.",
+          "explanation": "Checking prices and foot traffic finds the real cause before changing anything.",
+          "xp": 6,
+          "cardIndex": 2,
+          "scenario": "Your milk-tea stall sold only 12 of the 50 cups it targeted this week.",
+          "role": "You are the owner",
+          "answers": [
             {
-              "id": "pm-l02-goals-and-success-criteria-q7-w0",
-              "text": "outcome"
+              "id": "pm-l02-goals-and-success-criteria-q7-a0",
+              "text": "Check prices and foot traffic"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q7-w1",
-              "text": "budget"
+              "id": "pm-l02-goals-and-success-criteria-q7-a1",
+              "text": "Change nothing, hope"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q7-w2",
-              "text": "tools"
-            },
-            {
-              "id": "pm-l02-goals-and-success-criteria-q7-w3",
-              "text": "deadline"
+              "id": "pm-l02-goals-and-success-criteria-q7-a2",
+              "text": "Close the stall early daily"
             }
           ],
-          "correctWordIds": [
-            "pm-l02-goals-and-success-criteria-q7-w0"
-          ]
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q7-a0",
+          "consequences": {
+            "pm-l02-goals-and-success-criteria-q7-a0": "Find the cause before changing anything.",
+            "pm-l02-goals-and-success-criteria-q7-a1": "Hoping is not a success criterion.",
+            "pm-l02-goals-and-success-criteria-q7-a2": "Closing early shrinks sales further."
+          }
         },
         {
           "id": "pm-l02-goals-and-success-criteria-q8",
@@ -707,34 +840,121 @@
           "moduleId": "m1",
           "lessonId": "pm-l02-goals-and-success-criteria",
           "topicId": "t-project-management",
-          "learningObjective": "Each check must be observable so anyone can verify it.",
-          "type": "word_bank",
-          "difficulty": 2,
-          "prompt": "Complete the sentence.",
-          "explanation": "Each check must be observable so anyone can verify it.",
-          "xp": 8,
-          "sentence": "Strong criteria are specific and ___.",
-          "bank": [
+          "learningObjective": "Define countable goals.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What makes a goal countable?",
+          "explanation": "A number you can count - sales, kilos, pages - makes progress checkable.",
+          "xp": 6,
+          "cardIndex": 2,
+          "answers": [
             {
-              "id": "pm-l02-goals-and-success-criteria-q8-w0",
-              "text": "observable"
+              "id": "pm-l02-goals-and-success-criteria-q8-a0",
+              "text": "A number to reach"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q8-w1",
-              "text": "vague"
+              "id": "pm-l02-goals-and-success-criteria-q8-a1",
+              "text": "A happy feeling"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q8-w2",
-              "text": "flexible"
+              "id": "pm-l02-goals-and-success-criteria-q8-a2",
+              "text": "A long story"
             },
             {
-              "id": "pm-l02-goals-and-success-criteria-q8-w3",
-              "text": "hidden"
+              "id": "pm-l02-goals-and-success-criteria-q8-a3",
+              "text": "A big word"
             }
           ],
-          "correctWordIds": [
-            "pm-l02-goals-and-success-criteria-q8-w0"
+          "correctAnswerId": "pm-l02-goals-and-success-criteria-q8-a0"
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q9",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Order the goal check.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Order the weekly goal check.",
+          "explanation": "Read, count, compare, then decide - that loop keeps goals honest.",
+          "xp": 6,
+          "cardIndex": 3,
+          "steps": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q9-s1",
+              "text": "Read the goal"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q9-s2",
+              "text": "Count the result"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q9-s3",
+              "text": "Compare with the target"
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q9-s4",
+              "text": "Decide the next step"
+            }
+          ],
+          "correctOrder": [
+            "pm-l02-goals-and-success-criteria-q9-s1",
+            "pm-l02-goals-and-success-criteria-q9-s2",
+            "pm-l02-goals-and-success-criteria-q9-s3",
+            "pm-l02-goals-and-success-criteria-q9-s4"
           ]
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q10",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Spot vague goal wording.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the vague parts of this goal.",
+          "explanation": "'Better', 'soon' and 'maybe' carry no number or date - classic vague words.",
+          "xp": 6,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "pm-l02-goals-and-success-criteria-q10-ch1",
+              "text": "Goal:",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q10-ch2",
+              "text": "get better at selling",
+              "isIssue": true
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q10-ch3",
+              "text": "soon",
+              "isIssue": true
+            },
+            {
+              "id": "pm-l02-goals-and-success-criteria-q10-ch4",
+              "text": "maybe online.",
+              "isIssue": true
+            }
+          ]
+        },
+        {
+          "id": "pm-l02-goals-and-success-criteria-q11",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l02-goals-and-success-criteria",
+          "topicId": "t-project-management",
+          "learningObjective": "Recall how many checks suffice.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "Two or three success checks are enough.",
+          "explanation": "Two or three checks prove it without drowning you in tracking.",
+          "xp": 6,
+          "cardIndex": 3,
+          "correctAnswer": true
         }
       ]
     },
@@ -747,20 +967,17 @@
         "body": "Scope is the agreed boundary of your project: the work you will do and, just as important, the work you will not do. Deliverables are the tangible results that fall inside that boundary, like a repainted storefront, a new counter or a printed menu for a family carinderia renovation. Writing down exclusions protects the project. If the renovation scope says kitchen equipment is excluded, then a cousin's request to also buy a new grill becomes a conscious decision, not a surprise that eats your budget and time. When extra work keeps slipping in without adjusting time, money or people, that is scope creep, and it is the most common way small projects die.",
         "cards": [
           {
-            "text": "Scope is the agreed boundary of your project: the work you will do and, just as important, the work you will not do.",
-            "icon": "funnel"
+            "text": "Scope is the agreed list of work. Deliverables are what you hand over.",
+            "icon": "cube"
           },
           {
-            "text": "Deliverables are the tangible results that fall inside that boundary, like a repainted storefront, a new counter or a printed menu for a family carinderia renovation.",
-            "icon": "clipboard"
+            "text": "Inside scope: the 15 cupcakes. Outside scope: the party banner.",
+            "icon": "swap-horizontal",
+            "example": "Cupcakes in, banner out."
           },
           {
-            "text": "Writing down exclusions protects the project.",
-            "icon": "clipboard"
-          },
-          {
-            "text": "When extra work keeps slipping in without adjusting time, money or people, that is scope creep, and it is the most common way small projects die.",
-            "icon": "cash"
+            "text": "Write the scope down. Not on the list? Not the job.",
+            "icon": "document-text"
           }
         ]
       },
@@ -775,28 +992,29 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Define what scope means in a project.",
+          "learningObjective": "Define deliverable.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "In project planning, what does scope mean?",
-          "explanation": "Scope defines both what is included and what is excluded. Team size, budget and sequencing are separate planning concerns.",
-          "xp": 8,
+          "prompt": "A deliverable is something you...",
+          "explanation": "Deliverables are hand-overs: files, boxes, printed items - finished things.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "pm-l03-scope-and-deliverables-q1-a0",
-              "text": "The agreed boundary of work the project will and will not cover"
+              "text": "Hand over when done"
             },
             {
               "id": "pm-l03-scope-and-deliverables-q1-a1",
-              "text": "The number of people assigned to the team"
+              "text": "Dream about someday"
             },
             {
               "id": "pm-l03-scope-and-deliverables-q1-a2",
-              "text": "The total money budgeted for materials"
+              "text": "Discuss in meetings"
             },
             {
               "id": "pm-l03-scope-and-deliverables-q1-a3",
-              "text": "The order in which tasks are finished"
+              "text": "Hide from the client"
             }
           ],
           "correctAnswerId": "pm-l03-scope-and-deliverables-q1-a0"
@@ -807,31 +1025,55 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Identify deliverables of a project.",
-          "type": "multiple_choice",
+          "learningObjective": "Sort scope inside and out.",
+          "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Your organization is running a one-day seminar. Which item is a deliverable?",
-          "explanation": "A deliverable is a tangible result the project hands over. Printed programs and certificates qualify; internal notes and chat threads do not.",
-          "xp": 8,
-          "answers": [
+          "prompt": "Match each request to its scope.",
+          "explanation": "Only the 15 cupcakes were agreed - the rest are out of scope.",
+          "xp": 6,
+          "cardIndex": 0,
+          "left": [
             {
-              "id": "pm-l03-scope-and-deliverables-q2-a0",
-              "text": "The weekly meeting schedule of the organization"
+              "id": "pm-l03-scope-and-deliverables-q2-l1",
+              "text": "15 vanilla cupcakes"
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q2-a1",
-              "text": "The personal planning notes of the committee head"
+              "id": "pm-l03-scope-and-deliverables-q2-l2",
+              "text": "Birthday banner"
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q2-a2",
-              "text": "The printed programs and certificates handed to attendees"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q2-a3",
-              "text": "The group chat used during planning"
+              "id": "pm-l03-scope-and-deliverables-q2-l3",
+              "text": "Extra fondant art"
             }
           ],
-          "correctAnswerId": "pm-l03-scope-and-deliverables-q2-a2"
+          "right": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-r1",
+              "text": "Inside the deal"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-r2",
+              "text": "Outside the deal"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q2-r3",
+              "text": "Outside the deal"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "pm-l03-scope-and-deliverables-q2-l1",
+              "rightId": "pm-l03-scope-and-deliverables-q2-r1"
+            },
+            {
+              "leftId": "pm-l03-scope-and-deliverables-q2-l2",
+              "rightId": "pm-l03-scope-and-deliverables-q2-r2"
+            },
+            {
+              "leftId": "pm-l03-scope-and-deliverables-q2-l3",
+              "rightId": "pm-l03-scope-and-deliverables-q2-r3"
+            }
+          ]
         },
         {
           "id": "pm-l03-scope-and-deliverables-q3",
@@ -839,38 +1081,14 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Tell scope statements apart from deliverables.",
-          "type": "scenario_choice",
+          "learningObjective": "Recall the scope rule.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "Which sentence states scope rather than a deliverable?",
-          "explanation": "Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "pm-l03-scope-and-deliverables-q3-a0",
-              "text": "We will produce a two-page event program"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q3-a1",
-              "text": "Door-to-door delivery of materials is excluded from this project"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q3-a2",
-              "text": "We will submit a painted mural of the barangay logo"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q3-a3",
-              "text": "The team will hand over a finished budget sheet"
-            }
-          ],
-          "correctAnswerId": "pm-l03-scope-and-deliverables-q3-a1",
-          "scenario": "Which sentence states scope rather than a deliverable? Take a moment and commit to the choice that best answers it — this is the Understanding Scope and Deliverables lesson.",
-          "consequences": {
-            "pm-l03-scope-and-deliverables-q3-a0": "Choosing \"We will produce a two-page event program\" sends you the wrong way. Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables.",
-            "pm-l03-scope-and-deliverables-q3-a1": "Right on — Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables.",
-            "pm-l03-scope-and-deliverables-q3-a2": "Choosing \"We will submit a painted mural of the barangay logo\" sends you the wrong way. Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables.",
-            "pm-l03-scope-and-deliverables-q3-a3": "Choosing \"The team will hand over a finished budget sheet\" sends you the wrong way. Stating an exclusion draws the boundary of the work, which is scope. The other sentences name concrete outputs, which are deliverables."
-          }
+          "prompt": "Not on the scope list? Not the job.",
+          "explanation": "The written scope is the contract - unwritten favors become free work.",
+          "xp": 6,
+          "cardIndex": 1,
+          "correctAnswer": true
         },
         {
           "id": "pm-l03-scope-and-deliverables-q4",
@@ -878,73 +1096,38 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Respond to out-of-scope requests properly.",
-          "type": "match_pairs",
-          "difficulty": 3,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Extra work is acceptable only when the change is discussed openly and the plan is adjusted to match. Silently absorbing requests is how scope creep drains small projects.",
-          "xp": 10,
-          "answers": [
+          "learningObjective": "Push back on scope creep politely.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Client: 'Add 20 candles too - free na lang!' Best reply?",
+          "explanation": "Point to the agreed scope, then quote the extra as paid work.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
             {
-              "id": "pm-l03-scope-and-deliverables-q4-a0",
-              "text": "Quietly add the lighting and absorb the extra cost without telling anyone"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-a1",
-              "text": "Refuse flatly, because requests outside the plan are never worth hearing"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-a2",
-              "text": "Say yes immediately and figure out the details later"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-a3",
-              "text": "Say it is out of scope, then discuss cost and time first"
+              "from": "Client Aling Rosa",
+              "text": "Add 20 candles too - free na lang, diba?"
             }
           ],
-          "correctAnswerId": "pm-l03-scope-and-deliverables-q4-a3",
-          "left": [
+          "options": [
             {
-              "id": "pm-l03-scope-and-deliverables-q4-l0",
-              "text": "In project planning, what does scope mean?"
+              "id": "pm-l03-scope-and-deliverables-q4-o1",
+              "text": "Quote the candles as add-on"
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q4-l1",
-              "text": "Your organization is running a one-day seminar. Which item is a deliverable?"
+              "id": "pm-l03-scope-and-deliverables-q4-o2",
+              "text": "Agree to free candles"
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q4-l2",
-              "text": "Which sentence states scope rather than a deliverable?"
+              "id": "pm-l03-scope-and-deliverables-q4-o3",
+              "text": "Cancel the whole order"
             }
           ],
-          "right": [
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-r2",
-              "text": "Door-to-door delivery of materials is excluded from this project"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-r1",
-              "text": "The printed programs and certificates handed to attendees"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q4-r0",
-              "text": "The agreed boundary of work the project will and will not cover"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "pm-l03-scope-and-deliverables-q4-l0",
-              "rightId": "pm-l03-scope-and-deliverables-q4-r2"
-            },
-            {
-              "leftId": "pm-l03-scope-and-deliverables-q4-l1",
-              "rightId": "pm-l03-scope-and-deliverables-q4-r1"
-            },
-            {
-              "leftId": "pm-l03-scope-and-deliverables-q4-l2",
-              "rightId": "pm-l03-scope-and-deliverables-q4-r0"
-            }
-          ]
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q4-o1",
+          "consequences": {
+            "pm-l03-scope-and-deliverables-q4-o2": "Free extras teach clients that scope is optional.",
+            "pm-l03-scope-and-deliverables-q4-o3": "Canceling loses the paid work too."
+          }
         },
         {
           "id": "pm-l03-scope-and-deliverables-q5",
@@ -952,31 +1135,42 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Recognize what causes scope creep.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "Which statement about scope creep is true?",
-          "explanation": "Scope creep is uncontrolled growth of the work. It can hit healthy projects whenever additions are accepted without rebalancing the plan.",
-          "xp": 8,
-          "answers": [
+          "learningObjective": "Identify real deliverables.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Deliverable or not? Sort them.",
+          "explanation": "Deliverables are handed over; meetings and chats are activities.",
+          "xp": 6,
+          "cardIndex": 1,
+          "leftLabel": "Not a deliverable",
+          "rightLabel": "Deliverable",
+          "cards": [
             {
-              "id": "pm-l03-scope-and-deliverables-q5-a0",
-              "text": "Extra work slips in without adjusting time, budget or people"
+              "id": "pm-l03-scope-and-deliverables-q5-c1",
+              "text": "50 printed flyers",
+              "correct": true
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q5-a1",
-              "text": "Scope creep only affects projects that were doomed from the start"
+              "id": "pm-l03-scope-and-deliverables-q5-c2",
+              "text": "A team meeting",
+              "correct": false
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q5-a2",
-              "text": "Scope creep means the team is working faster than planned"
+              "id": "pm-l03-scope-and-deliverables-q5-c3",
+              "text": "The finished logo file",
+              "correct": true
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q5-a3",
-              "text": "Scope creep is another name for finishing a project early"
+              "id": "pm-l03-scope-and-deliverables-q5-c4",
+              "text": "A friendly chat",
+              "correct": false
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q5-c5",
+              "text": "100 packed boxes",
+              "correct": true
             }
-          ],
-          "correctAnswerId": "pm-l03-scope-and-deliverables-q5-a0"
+          ]
         },
         {
           "id": "pm-l03-scope-and-deliverables-q6",
@@ -984,13 +1178,35 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Deliverables are the tangible results inside the boundary.",
-          "type": "true_false",
+          "learningObjective": "Explain why scope exists.",
+          "type": "word_bank",
           "difficulty": 1,
-          "prompt": "A deliverable is a tangible result that falls inside the project scope.",
-          "explanation": "Deliverables are the tangible results inside the boundary.",
+          "prompt": "Fill the blank.",
+          "explanation": "Scope stops the job from growing forever without extra pay or time.",
           "xp": 6,
-          "correctAnswer": true
+          "cardIndex": 2,
+          "sentence": "Scope stops the job ___ growing forever.",
+          "bank": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q6-w1",
+              "text": "from"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q6-w2",
+              "text": "with"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q6-w3",
+              "text": "for"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q6-w4",
+              "text": "by"
+            }
+          ],
+          "correctWordIds": [
+            "pm-l03-scope-and-deliverables-q6-w1"
+          ]
         },
         {
           "id": "pm-l03-scope-and-deliverables-q7",
@@ -998,33 +1214,44 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "Exclusions state what the project will not do.",
-          "type": "word_bank",
+          "learningObjective": "Separate outputs from activities.",
+          "type": "sort_buckets",
           "difficulty": 1,
-          "prompt": "Complete the sentence.",
-          "explanation": "Exclusions state what the project will not do.",
-          "xp": 8,
-          "sentence": "Writing down ___ protects the project from extra work.",
-          "bank": [
+          "prompt": "Sort: deliverable or activity?",
+          "explanation": "Finished things you hand over are deliverables; doing-things are activities.",
+          "xp": 6,
+          "cardIndex": 2,
+          "buckets": [
             {
-              "id": "pm-l03-scope-and-deliverables-q7-w0",
-              "text": "exclusions"
+              "id": "pm-l03-scope-and-deliverables-q7-b1",
+              "label": "Deliverable"
             },
             {
-              "id": "pm-l03-scope-and-deliverables-q7-w1",
-              "text": "snacks"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q7-w2",
-              "text": "colors"
-            },
-            {
-              "id": "pm-l03-scope-and-deliverables-q7-w3",
-              "text": "names"
+              "id": "pm-l03-scope-and-deliverables-q7-b2",
+              "label": "Activity"
             }
           ],
-          "correctWordIds": [
-            "pm-l03-scope-and-deliverables-q7-w0"
+          "items": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q7-i1",
+              "text": "200 baked cookies",
+              "bucketId": "pm-l03-scope-and-deliverables-q7-b1"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q7-i2",
+              "text": "Baking the cookies",
+              "bucketId": "pm-l03-scope-and-deliverables-q7-b2"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q7-i3",
+              "text": "Signed contract copy",
+              "bucketId": "pm-l03-scope-and-deliverables-q7-b1"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q7-i4",
+              "text": "Calling suppliers",
+              "bucketId": "pm-l03-scope-and-deliverables-q7-b2"
+            }
           ]
         },
         {
@@ -1033,13 +1260,147 @@
           "moduleId": "m1",
           "lessonId": "pm-l03-scope-and-deliverables",
           "topicId": "t-project-management",
-          "learningObjective": "That is scope creep; adjust time, money or people first.",
-          "type": "true_false",
-          "difficulty": 2,
-          "prompt": "Adding small favors without adjusting time or budget keeps a project healthy.",
-          "explanation": "That is scope creep; adjust time, money or people first.",
+          "learningObjective": "Recall what scope protects.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What does scope protect?",
+          "explanation": "Scope protects the budget and the deadline from free extras.",
           "xp": 6,
-          "correctAnswer": false
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q8-a0",
+              "text": "Budget and deadline"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q8-a1",
+              "text": "The client's mood"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q8-a2",
+              "text": "The team's snacks"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q8-a3",
+              "text": "The weather plan"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q8-a0"
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q9",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Handle a mid-project extra.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Midway, the client asks for a free second design. Deadline is tight.",
+          "explanation": "Show the agreed scope and price the extra - never absorb silent free work.",
+          "xp": 6,
+          "cardIndex": 3,
+          "scenario": "Midway, your client asks for a free second logo design. The deadline is tight.",
+          "role": "You are the designer",
+          "answers": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q9-a0",
+              "text": "Show scope; quote the add-on"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q9-a1",
+              "text": "Do it free overnight"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q9-a2",
+              "text": "Quit the project"
+            }
+          ],
+          "correctAnswerId": "pm-l03-scope-and-deliverables-q9-a0",
+          "consequences": {
+            "pm-l03-scope-and-deliverables-q9-a0": "The scope quotes it: paid work, protected deadline.",
+            "pm-l03-scope-and-deliverables-q9-a1": "Free overnight work risks the paid deadline.",
+            "pm-l03-scope-and-deliverables-q9-a2": "Quitting burns the client and the payment."
+          }
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q10",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Order the handover.",
+          "type": "order_steps",
+          "difficulty": 1,
+          "prompt": "Order the project handover.",
+          "explanation": "Finish, check against scope, send, then collect sign-off.",
+          "xp": 6,
+          "cardIndex": 3,
+          "steps": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q10-s1",
+              "text": "Finish the deliverables"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q10-s2",
+              "text": "Check against the scope"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q10-s3",
+              "text": "Send to the client"
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q10-s4",
+              "text": "Get sign-off"
+            }
+          ],
+          "correctOrder": [
+            "pm-l03-scope-and-deliverables-q10-s1",
+            "pm-l03-scope-and-deliverables-q10-s2",
+            "pm-l03-scope-and-deliverables-q10-s3",
+            "pm-l03-scope-and-deliverables-q10-s4"
+          ]
+        },
+        {
+          "id": "pm-l03-scope-and-deliverables-q11",
+          "courseId": "project-management-basics",
+          "moduleId": "m1",
+          "lessonId": "pm-l03-scope-and-deliverables",
+          "topicId": "t-project-management",
+          "learningObjective": "Spot scope creep early.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap the parts that cause scope creep.",
+          "explanation": "Free extras beyond the agreed list are scope creep in the making.",
+          "xp": 6,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "pm-l03-scope-and-deliverables-q11-ch1",
+              "text": "Make 100 halo-halo cups",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q11-ch2",
+              "text": "for P3,000",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q11-ch3",
+              "text": "by Saturday,",
+              "isIssue": false
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q11-ch4",
+              "text": "plus free tarp design",
+              "isIssue": true
+            },
+            {
+              "id": "pm-l03-scope-and-deliverables-q11-ch5",
+              "text": "plus 2 extra flavors.",
+              "isIssue": true
+            }
+          ]
         }
       ]
     },

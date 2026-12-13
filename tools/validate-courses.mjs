@@ -112,6 +112,29 @@ const LIMITS = {
 // Difficulty-star derivation bands (explicit values must stay in-band).
 const STAR_BANDS = { beginner: [1, 2], intermediate: [3, 3], advanced: [4, 5] };
 
+// ---------------------------------------------------------------------------
+// Pilot rules (teach-one-test-one phase): the FIRST 3 LESSONS of four courses
+// are held to the stricter Duolingo authoring standard. Everything else keeps
+// the v1/v2 rules.
+// ---------------------------------------------------------------------------
+const PILOT_LESSONS = new Set([
+  'project-management-basics/pm-l01-what-is-a-project', 'project-management-basics/pm-l02-goals-and-success-criteria', 'project-management-basics/pm-l03-scope-and-deliverables',
+  'budgeting-saving/bs-l01-why-budgeting-matters', 'budgeting-saving/bs-l02-tracking-expenses', 'budgeting-saving/bs-l03-simple-monthly-budget',
+  'graphic-design-foundations/gd-l01-what-is-graphic-design', 'graphic-design-foundations/gd-l02-visual-hierarchy', 'graphic-design-foundations/gd-l03-using-contrast',
+  'python-foundations/l01-what-is-python', 'python-foundations/l02-using-print', 'python-foundations/l03-comments',
+].map((k) => k));
+// Lessons exempt from the "at least 2 new tap-first types" rule (coding
+// lessons use arrange/complete/predict/word_bank instead).
+const PILOT_CODING_LESSONS = new Set(['python-foundations/l01-what-is-python', 'python-foundations/l02-using-print', 'python-foundations/l03-comments']);
+const PILOT_NEW_TYPES = new Set(['chat_reply', 'swipe_cards', 'spot_the_issue']);
+const PILOT_LIMITS = {
+  cardTextHard: 20, cardExampleHard: 12, cardTotalHard: 80,
+  promptMcTfHard: 12, promptScenarioHard: 25,
+  optionTarget: 6, optionHard: 10,
+  explanationHard: 25,
+  xpMin: 5, xpMax: 15,
+};
+
 // Appended interactive questions allowed at the end of new-course lessons.
 const INTERACTIVE_APPEND_TYPES = new Set([
   'scenario_choice', 'order_steps', 'allocate_budget', 'visual_compare', 'mini_challenge',
@@ -392,6 +415,7 @@ function validateCourse(courseId, spec, isPreExisting) {
     // 9. Exactly five base questions (new courses) plus at most two appended
     //    interactive questions (validated in the id-convention block below).
     const questions = lesson.questions ?? [];
+    const isPilot = PILOT_LESSONS.has(`${courseId}/${lesson.id}`);
 
     // Interactive coverage (Phase: courses feel interactive):
     //   a) at least one interactive exercise per lesson,
@@ -416,17 +440,86 @@ function validateCourse(courseId, spec, isPreExisting) {
         fail(scope, `${worst} choice questions in a row (max 2)`, isPreExisting);
       }
     }
-    if (!isPreExisting && !isV2 && questions.length < 5) {
+    if (!isPreExisting && !isV2 && !isPilot && questions.length < 5) {
       fail(scope, `expected exactly 5 base questions plus optional interactive additions, found ${questions.length}`);
     }
-    if (!isPreExisting && !isV2 && questions.length > 7) {
+    if (!isPreExisting && !isV2 && !isPilot && questions.length > 7) {
       fail(scope, `too many questions (${questions.length}); max is 5 base + 2 interactive`);
     }
     if (questions.length === 0) fail(scope, `${tag} no questions`, isPreExisting);
 
+    // Pilot mix rules: 10-12 exercises, <= 3 multiple_choice, >= 70% non-MC,
+    // no same type twice in a row, >= 2 new tap-first types (except coding).
+    if (isPilot && questions.length > 0) {
+      if (questions.length < 10 || questions.length > 12) {
+        fail(scope, `pilot lesson must have 10-12 exercises, found ${questions.length}`);
+      }
+      const mcCount = questions.filter((q) => MC_ONLY.has(q.type)).length;
+      if (mcCount > 3) fail(scope, `pilot lesson has ${mcCount} multiple_choice (max 3)`);
+      const nonMc = questions.length - mcCount;
+      if (nonMc / questions.length < 0.7) {
+        fail(scope, `pilot non-multiple-choice share ${(100 * nonMc / questions.length).toFixed(0)}% < 70%`);
+      }
+      for (let i = 1; i < questions.length; i++) {
+        if (questions[i].type === questions[i - 1].type) {
+          fail(scope, `same type twice in a row: ${questions[i - 1].id} -> ${questions[i].id} (${questions[i].type})`);
+        }
+      }
+      if (!PILOT_CODING_LESSONS.has(`${courseId}/${lesson.id}`)) {
+        const newTypeCount = questions.filter((q) => PILOT_NEW_TYPES.has(q.type)).length;
+        if (newTypeCount < 2) {
+          fail(scope, `pilot lesson needs at least 2 new tap-first types (chat_reply/swipe_cards/spot_the_issue), found ${newTypeCount}`);
+        }
+      }
+      // Card standard (stricter than the generic cards block): <= 20 words,
+      // icon REQUIRED, example <= 12 words, total reading <= 80 words.
+      const pilotCards = Array.isArray(cards) ? cards : null;
+      if (!pilotCards || pilotCards.length < 3 || pilotCards.length > 4) {
+        fail(scope, `pilot lesson needs 3-4 learn cards, found ${Array.isArray(pilotCards) ? pilotCards.length : 'none'}`);
+      } else {
+        let totalWords = 0;
+        pilotCards.forEach((card, ci) => {
+          const tw = wc(card.text);
+          totalWords += tw;
+          if (tw > PILOT_LIMITS.cardTextHard) fail(scope, `pilot card ${ci + 1} text ${tw} words (max ${PILOT_LIMITS.cardTextHard})`);
+          if (!card.icon) fail(scope, `pilot card ${ci + 1} missing icon`);
+          if (card.example !== undefined) totalWords += wc(card.example);
+        });
+        if (totalWords > PILOT_LIMITS.cardTotalHard) {
+          fail(scope, `pilot cards total reading ${totalWords} words (max ${PILOT_LIMITS.cardTotalHard})`);
+        }
+      }
+      // Per-question wording: MC/TF prompts <= 12, scenario/chat setups <= 25,
+      // MC options <= 6 target / 10 hard, explanations <= 25.
+      for (const q of questions) {
+        const qscope = `${scope}/${q.id}`;
+        const pw = wc(q.prompt);
+        const promptMax = q.type === 'scenario_choice' || q.type === 'chat_reply'
+          ? PILOT_LIMITS.promptScenarioHard
+          : q.type === 'multiple_choice' || q.type === 'true_false'
+            ? PILOT_LIMITS.promptMcTfHard
+            : null;
+        if (promptMax !== null && pw > promptMax) {
+          fail(qscope, `prompt ${pw} words (max ${promptMax} for ${q.type})`);
+        }
+        if (q.type === 'multiple_choice') {
+          for (const a of q.answers ?? []) {
+            const aw = wc(a.text);
+            if (aw > PILOT_LIMITS.optionHard) fail(qscope, `option text ${aw} words (hard max ${PILOT_LIMITS.optionHard})`);
+            else if (aw > PILOT_LIMITS.optionTarget) warn(qscope, `option text ${aw} words (target ${PILOT_LIMITS.optionTarget})`);
+          }
+        }
+        const ew = wc(q.explanation);
+        if (ew > PILOT_LIMITS.explanationHard) {
+          fail(qscope, `explanation ${ew} words (max ${PILOT_LIMITS.explanationHard})`);
+        }
+      }
+    }
+
     // v2 mix rules: 8 exercises, at most 3 multiple_choice, no more than 2 in
     // a row, at least 1 match_pairs, at least 2 more from the extra set.
-    if (isV2 && questions.length > 0) {
+    // (Pilot lessons are exempt - the pilot block above governs them.)
+    if (isV2 && !isPilot && questions.length > 0) {
       if (questions.length !== 8) fail(scope, `v2 lesson must have exactly 8 exercises, found ${questions.length}`);
       const mcCount = questions.filter((q) => MC_ONLY.has(q.type)).length;
       if (mcCount > 3) fail(scope, `v2 lesson has ${mcCount} multiple_choice (max 3)`);
@@ -452,10 +545,12 @@ function validateCourse(courseId, spec, isPreExisting) {
       if (!SUPPORTED_TYPES.has(q.type)) fail(qscope, `${tag} unsupported question type "${q.type}"`, isPreExisting);
 
       // difficulty + xp bounds (v2 scales per-question XP down to keep the
-      // per-lesson total on target with 8 exercises).
+      // per-lesson total on target with 8 exercises; pilot lessons scale
+      // per-question XP to 5-15 so the per-lesson total stays on target with
+      // 10-12 exercises).
       if (![1, 2, 3].includes(q.difficulty)) fail(qscope, `${tag} invalid difficulty ${q.difficulty}`, isPreExisting);
-      if (isV2) {
-        if (!Number.isFinite(q.xp) || q.xp < 5 || q.xp > 15) fail(qscope, `${tag} xp ${q.xp} outside v2 range 5-15`);
+      if (isV2 || (!isPreExisting && PILOT_LESSONS.has(`${courseId}/${lesson.id}`))) {
+        if (!Number.isFinite(q.xp) || q.xp < 5 || q.xp > 15) fail(qscope, `${tag} xp ${q.xp} outside v2/pilot range 5-15`);
       } else {
         if (!Number.isFinite(q.xp) || q.xp < 10 || q.xp > 20) fail(qscope, `${tag} xp ${q.xp} outside supported range 10-20`, isPreExisting);
       }
@@ -645,6 +740,65 @@ function validateCourse(courseId, spec, isPreExisting) {
             }
           }
         }
+      } else if (q.type === 'swipe_cards') {
+        const cards = q.cards ?? [];
+        if (!Array.isArray(cards) || cards.length < 5 || cards.length > 6) {
+          fail(qscope, `swipe_cards expects 5-6 statement cards, found ${Array.isArray(cards) ? cards.length : 'none'}`);
+        } else {
+          const ids = cards.map((c) => c.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `swipe_cards duplicate card ids`);
+          for (const c of cards) {
+            if (!c.id || !c.text || String(c.text).trim().length === 0) fail(qscope, `swipe_cards empty card id/text`);
+            if (typeof c.correct !== 'boolean') fail(qscope, `swipe_cards card "${c.id}" missing boolean correct flag`);
+          }
+        }
+        if (!q.leftLabel || !q.rightLabel) fail(qscope, `swipe_cards missing left/right button labels`);
+      } else if (q.type === 'chat_reply') {
+        const messages = q.messages ?? [];
+        const options = q.options ?? [];
+        if (!Array.isArray(messages) || messages.length < 1 || messages.length > 3) {
+          fail(qscope, `chat_reply expects 1-3 incoming messages, found ${Array.isArray(messages) ? messages.length : 'none'}`);
+        } else {
+          for (const m of messages) {
+            if (!m.from || !m.text || String(m.text).trim().length === 0) fail(qscope, `chat_reply empty message from/text`);
+          }
+        }
+        if (!Array.isArray(options) || options.length !== 3) {
+          fail(qscope, `chat_reply expects exactly 3 reply options, found ${Array.isArray(options) ? options.length : 'none'}`);
+        } else {
+          const ids = options.map((a) => a.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `chat_reply duplicate option ids`);
+          for (const a of options) {
+            if (!a.id || !a.text || String(a.text).trim().length === 0) fail(qscope, `chat_reply empty option id/text`);
+          }
+          if (!options.some((a) => a.id === q.correctAnswerId)) {
+            fail(qscope, `chat_reply correctAnswerId "${q.correctAnswerId}" does not match any option`);
+          }
+        }
+        if (q.followUp !== undefined) {
+          const fu = q.followUp;
+          if (!Array.isArray(fu.options) || fu.options.length !== 3) {
+            fail(qscope, `chat_reply followUp expects exactly 3 options`);
+          } else if (!fu.options.some((a) => a.id === fu.correctAnswerId)) {
+            fail(qscope, `chat_reply followUp correctAnswerId does not match any option`);
+          }
+        }
+      } else if (q.type === 'spot_the_issue') {
+        const chunks = q.chunks ?? [];
+        if (!Array.isArray(chunks) || chunks.length < 3 || chunks.length > 6) {
+          fail(qscope, `spot_the_issue expects 3-6 chunks, found ${Array.isArray(chunks) ? chunks.length : 'none'}`);
+        } else {
+          const ids = chunks.map((c) => c.id);
+          if (new Set(ids).size !== ids.length) fail(qscope, `spot_the_issue duplicate chunk ids`);
+          let issues = 0;
+          for (const c of chunks) {
+            if (!c.id || !c.text || String(c.text).trim().length === 0) fail(qscope, `spot_the_issue empty chunk id/text`);
+            if (typeof c.isIssue !== 'boolean') fail(qscope, `spot_the_issue chunk "${c.id}" missing boolean isIssue flag`);
+            else if (c.isIssue) issues += 1;
+          }
+          if (issues < 1) fail(qscope, `spot_the_issue needs at least one issue chunk`);
+          if (issues === chunks.length) fail(qscope, `spot_the_issue every chunk is an issue - keep some non-issue chunks`);
+        }
       } else if (q.type === 'word_bank') {
         const bank = q.bank ?? [];
         if (!q.sentence || typeof q.sentence !== 'string' || (q.sentence.match(/___/g) ?? []).length !== 1) {
@@ -730,16 +884,20 @@ function validateCourse(courseId, spec, isPreExisting) {
         const q = questions[i];
         const localId = typeof q.id === 'string' ? q.id.slice(lesson.id.length + 1) : '';
         if (isV2) {
-          const okId = /^q[6-8]$/.test(localId) || /^i[1-9][0-9]?$/.test(localId) || localId === 'xm1';
+          // Pilot lessons grow to 10-12 exercises: appended ids may be
+          // q6..q12 (kept stable for progress rows) plus the classic iN/xm1.
+          const pilotOk = isPilot && /^q(?:[6-9]|1[0-2])$/.test(localId);
+          const okId = pilotOk || /^q[6-8]$/.test(localId) || /^i[1-9][0-9]?$/.test(localId) || localId === 'xm1';
           if (!okId) {
             fail(`${courseId}/${lesson.id}/${q.id}`, `v2 appended question id should be "${lesson.id}-q6..q8", "${lesson.id}-iN" or "${lesson.id}-xm1"`);
           }
         } else {
-          if (!INTERACTIVE_APPEND_TYPES.has(q.type)) {
+          if (!INTERACTIVE_APPEND_TYPES.has(q.type) && !isPilot) {
             fail(`${courseId}/${lesson.id}/${q.id}`, `appended question must be an interactive type, found "${q.type}"`);
           }
           const expected = q.type === 'mini_challenge' ? `${lesson.id}-xm1` : `${lesson.id}-i${i - 4}`;
-          if (actualIds[i] !== expected) {
+          const pilotOk = isPilot && /^q(?:[6-9]|1[0-2])$/.test(localId);
+          if (actualIds[i] !== expected && !pilotOk) {
             fail(`${courseId}/${lesson.id}/${q.id}`, `appended interactive question id should be "${expected}"`);
           }
         }

@@ -84,20 +84,17 @@
         "body": "A budget is a simple plan that decides where your money will go before you spend it. Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares. With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance. A budget is not a punishment that bans all enjoyment; it simply gives wants a fair, planned share. Many people also find budgets lower money stress. In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible.",
         "cards": [
           {
-            "text": "A budget is a simple plan that decides where your money will go before you spend it.",
-            "icon": "cash"
+            "text": "A budget is a plan for your money before you spend it.",
+            "icon": "cash",
+            "example": "P500 split: fare, food, savings."
           },
           {
-            "text": "Its main benefit is ending the mystery: without a plan, a ₱500 allowance can vanish by Wednesday and leave you borrowing for Friday fares.",
-            "icon": "map"
+            "text": "Without a plan, money vanishes fast - then Friday has no fare.",
+            "icon": "alert-circle"
           },
           {
-            "text": "With a plan, the same ₱500 covers fare, food, a little fun and a saved amount, because each part got a decision in advance.",
+            "text": "A budget gives every peso a job: needs first, wants second, savings always.",
             "icon": "wallet"
-          },
-          {
-            "text": "In general, a budget turns I wonder where it went into I know where it went, and that knowledge is what makes saving possible.",
-            "icon": "calculator"
           }
         ]
       },
@@ -112,31 +109,32 @@
           "moduleId": "m1",
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
-          "learningObjective": "Define what a budget is.",
+          "learningObjective": "Define a budget.",
           "type": "multiple_choice",
           "difficulty": 1,
           "prompt": "What is a budget?",
-          "explanation": "A budget works forward: it gives money jobs in advance. Recording past spending is tracking, which feeds the budget.",
-          "xp": 10,
+          "explanation": "A budget plans spending in advance; recording the past is tracking, not budgeting.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "bs-l01-why-budgeting-matters-q1-a0",
-              "text": "A record of everything you already spent"
+              "text": "A plan for your money"
             },
             {
               "id": "bs-l01-why-budgeting-matters-q1-a1",
-              "text": "A plan that assigns money to expenses and savings before spending starts"
+              "text": "A record of past spending"
             },
             {
               "id": "bs-l01-why-budgeting-matters-q1-a2",
-              "text": "A rule that forbids all spending"
+              "text": "A rule to ban spending"
             },
             {
               "id": "bs-l01-why-budgeting-matters-q1-a3",
-              "text": "A loan you repay every month"
+              "text": "A loan you repay"
             }
           ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q1-a1"
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q1-a0"
         },
         {
           "id": "bs-l01-why-budgeting-matters-q2",
@@ -144,31 +142,14 @@
           "moduleId": "m1",
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
-          "learningObjective": "Apply budgeting to a weekly allowance problem.",
-          "type": "multiple_choice",
+          "learningObjective": "Recall when a budget is made.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "Miko's ₱500 allowance usually disappears by Wednesday, and he borrows for Friday fares. How does a budget directly help him?",
-          "explanation": "A budget pre-assigns the ₱500 across the whole week, so Friday fare has money waiting. It cannot raise income or remove wants, but it organizes them.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "bs-l01-why-budgeting-matters-q2-a0",
-              "text": "It gives him a bigger allowance automatically"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q2-a1",
-              "text": "It hides his spending from friends"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q2-a2",
-              "text": "It guarantees he will never want anything"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q2-a3",
-              "text": "It assigns amounts to fare, food, wants and savings before the week starts"
-            }
-          ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q2-a3"
+          "prompt": "A budget is made before you spend.",
+          "explanation": "Planning happens first - that is what separates a budget from a receipt.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "bs-l01-why-budgeting-matters-q3",
@@ -176,38 +157,42 @@
           "moduleId": "m1",
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
-          "learningObjective": "Explain why budgets are not punishments.",
-          "type": "scenario_choice",
-          "difficulty": 2,
-          "prompt": "Why is calling a budget a punishment misleading?",
-          "explanation": "A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Rate money habits.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Good money habit or not? Sort them.",
+          "explanation": "Plan first, save small amounts, and track - spend-now-worry-later always loses.",
+          "xp": 6,
+          "cardIndex": 0,
+          "leftLabel": "Not a habit",
+          "rightLabel": "Good habit",
+          "cards": [
             {
-              "id": "bs-l01-why-budgeting-matters-q3-a0",
-              "text": "A budget gives wants a planned share instead of banning them"
+              "id": "bs-l01-why-budgeting-matters-q3-c1",
+              "text": "Plan your P500 before Monday",
+              "correct": true
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q3-a1",
-              "text": "Because budgets are only for adults with salaries"
+              "id": "bs-l01-why-budgeting-matters-q3-c2",
+              "text": "Spend first, worry later",
+              "correct": false
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q3-a2",
-              "text": "Because punishments always work better than plans"
+              "id": "bs-l01-why-budgeting-matters-q3-c3",
+              "text": "Save P20 every allowance",
+              "correct": true
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q3-a3",
-              "text": "Because budgets forbid tracking expenses"
+              "id": "bs-l01-why-budgeting-matters-q3-c4",
+              "text": "Borrow for load every week",
+              "correct": false
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q3-c5",
+              "text": "Track where pesos went",
+              "correct": true
             }
-          ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q3-a0",
-          "scenario": "Why is calling a budget a punishment misleading? Take a moment and commit to the choice that best answers it — this is the Why Budgeting Matters lesson.",
-          "consequences": {
-            "bs-l01-why-budgeting-matters-q3-a0": "Right on — A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
-            "bs-l01-why-budgeting-matters-q3-a1": "Choosing \"Because budgets are only for adults with salaries\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
-            "bs-l01-why-budgeting-matters-q3-a2": "Choosing \"Because punishments always work better than plans\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early.",
-            "bs-l01-why-budgeting-matters-q3-a3": "Choosing \"Because budgets forbid tracking expenses\" sends you the wrong way. A fair budget includes a wants category, so enjoyment is planned, not eliminated. Treating it as punishment makes people quit early."
-          }
+          ]
         },
         {
           "id": "bs-l01-why-budgeting-matters-q4",
@@ -215,71 +200,53 @@
           "moduleId": "m1",
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
-          "learningObjective": "Describe the visibility a budget provides.",
+          "learningObjective": "Name the basic money words.",
           "type": "match_pairs",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Because every peso is assigned in advance, you can trace exactly where money went. Visibility is the budget's core benefit.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "bs-l01-why-budgeting-matters-q4-a0",
-              "text": "It makes spending invisible"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q4-a1",
-              "text": "It increases income immediately"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q4-a2",
-              "text": "It turns the mystery into a known list of where money went"
-            },
-            {
-              "id": "bs-l01-why-budgeting-matters-q4-a3",
-              "text": "It deletes past records"
-            }
-          ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q4-a2",
+          "prompt": "Match each money word.",
+          "explanation": "Budget = the plan; expense = out; savings = what you keep.",
+          "xp": 6,
+          "cardIndex": 1,
           "left": [
             {
-              "id": "bs-l01-why-budgeting-matters-q4-l0",
-              "text": "What is a budget?"
-            },
-            {
               "id": "bs-l01-why-budgeting-matters-q4-l1",
-              "text": "Miko's ₱500 allowance usually disappears by Wednesday, and he borrows for Friday fares. How…"
+              "text": "Budget"
             },
             {
               "id": "bs-l01-why-budgeting-matters-q4-l2",
-              "text": "Why is calling a budget a punishment misleading?"
+              "text": "Expense"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-l3",
+              "text": "Savings"
             }
           ],
           "right": [
             {
-              "id": "bs-l01-why-budgeting-matters-q4-r2",
-              "text": "A budget gives wants a planned share instead of banning them"
-            },
-            {
               "id": "bs-l01-why-budgeting-matters-q4-r1",
-              "text": "It assigns amounts to fare, food, wants and savings before the week starts"
+              "text": "Your money plan"
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q4-r0",
-              "text": "A plan that assigns money to expenses and savings before spending starts"
+              "id": "bs-l01-why-budgeting-matters-q4-r2",
+              "text": "Money that goes out"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q4-r3",
+              "text": "Money you keep"
             }
           ],
           "correctPairs": [
-            {
-              "leftId": "bs-l01-why-budgeting-matters-q4-l0",
-              "rightId": "bs-l01-why-budgeting-matters-q4-r2"
-            },
             {
               "leftId": "bs-l01-why-budgeting-matters-q4-l1",
               "rightId": "bs-l01-why-budgeting-matters-q4-r1"
             },
             {
               "leftId": "bs-l01-why-budgeting-matters-q4-l2",
-              "rightId": "bs-l01-why-budgeting-matters-q4-r0"
+              "rightId": "bs-l01-why-budgeting-matters-q4-r2"
+            },
+            {
+              "leftId": "bs-l01-why-budgeting-matters-q4-l3",
+              "rightId": "bs-l01-why-budgeting-matters-q4-r3"
             }
           ]
         },
@@ -289,31 +256,222 @@
           "moduleId": "m1",
           "lessonId": "bs-l01-why-budgeting-matters",
           "topicId": "t-budgeting",
-          "learningObjective": "Check that a weekly plan balances.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "Ana plans her ₱500 allowance as ₱150 fare, ₱200 food, ₱100 savings and ₱50 wants. Which statement follows?",
-          "explanation": "The parts add to ₱500, so the plan balances with each category deliberate. Having wants in the plan is a feature, not a flaw.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Explain the jobs-of-money idea.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Fill the blank.",
+          "explanation": "Every peso gets assigned a job - that is what a plan does.",
+          "xp": 6,
+          "cardIndex": 1,
+          "sentence": "A budget gives every peso a ___.",
+          "bank": [
             {
-              "id": "bs-l01-why-budgeting-matters-q5-a0",
-              "text": "Ana must cancel all snack spending forever"
+              "id": "bs-l01-why-budgeting-matters-q5-w1",
+              "text": "job"
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q5-a1",
-              "text": "Every peso has a planned job, and savings get money before random spending does"
+              "id": "bs-l01-why-budgeting-matters-q5-w2",
+              "text": "gift"
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q5-a2",
-              "text": "Ana's plan fails because wants exist"
+              "id": "bs-l01-why-budgeting-matters-q5-w3",
+              "text": "name"
             },
             {
-              "id": "bs-l01-why-budgeting-matters-q5-a3",
-              "text": "Ana will certainly earn more next week"
+              "id": "bs-l01-why-budgeting-matters-q5-w4",
+              "text": "color"
             }
           ],
-          "correctAnswerId": "bs-l01-why-budgeting-matters-q5-a1"
+          "correctWordIds": [
+            "bs-l01-why-budgeting-matters-q5-w1"
+          ]
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q6",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Defend budgeting to a skeptic.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Brother: 'Planning is useless - your allowance is small anyway.'",
+          "explanation": "Small money needs a plan most - leaks hurt more when income is tiny.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
+            {
+              "from": "Kuya Raffy",
+              "text": "Ba't ka nagpaplano? Maliit lang naman allowance mo."
+            }
+          ],
+          "options": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q6-o1",
+              "text": "Small money needs a plan most"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q6-o2",
+              "text": "You're right, I'll stop"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q6-o3",
+              "text": "I'll just borrow when short"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q6-o1",
+          "consequences": {
+            "bs-l01-why-budgeting-matters-q6-o2": "Stopping the plan is how Friday runs out of fare.",
+            "bs-l01-why-budgeting-matters-q6-o3": "Borrowing weekly digs a hole, not a budget."
+          }
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q7",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Separate expenses from savings.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort: expense or savings?",
+          "explanation": "Money going out is an expense; money set aside is savings.",
+          "xp": 6,
+          "cardIndex": 2,
+          "buckets": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-b1",
+              "label": "Expense"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-b2",
+              "label": "Savings"
+            }
+          ],
+          "items": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-i1",
+              "text": "Jeepney fare",
+              "bucketId": "bs-l01-why-budgeting-matters-q7-b1"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-i2",
+              "text": "P50 to the alkansya",
+              "bucketId": "bs-l01-why-budgeting-matters-q7-b2"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-i3",
+              "text": "Load top-up",
+              "bucketId": "bs-l01-why-budgeting-matters-q7-b1"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q7-i4",
+              "text": "Coins saved for school shoes",
+              "bucketId": "bs-l01-why-budgeting-matters-q7-b2"
+            }
+          ]
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q8",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Order the budget priorities.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "What gets money first?",
+          "explanation": "Needs come first - fare and food beat milk tea and games.",
+          "xp": 6,
+          "cardIndex": 2,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q8-a0",
+              "text": "Needs like food and fare"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q8-a1",
+              "text": "Wants like milk tea"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q8-a2",
+              "text": "Random treats"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q8-a3",
+              "text": "Nothing - spend freely"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q8-a0"
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q9",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Plan a tight allowance.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Your P500 allowance must last until Friday.",
+          "explanation": "Listing needs and a daily limit makes P500 reach Friday.",
+          "xp": 6,
+          "cardIndex": 2,
+          "scenario": "Your P500 allowance must last until Friday. Market day is Monday.",
+          "role": "You manage the allowance",
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q9-a0",
+              "text": "List needs, set daily limit"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q9-a1",
+              "text": "Spend big on Monday"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q9-a2",
+              "text": "Skip meals to save all"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q9-a0",
+          "consequences": {
+            "bs-l01-why-budgeting-matters-q9-a0": "A daily limit makes P500 reach Friday.",
+            "bs-l01-why-budgeting-matters-q9-a1": "A big Monday means a hungry Thursday.",
+            "bs-l01-why-budgeting-matters-q9-a2": "Skipping meals is not budgeting - it is harm."
+          }
+        },
+        {
+          "id": "bs-l01-why-budgeting-matters-q10",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l01-why-budgeting-matters",
+          "topicId": "t-budgeting",
+          "learningObjective": "Diagnose a broken budget.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why did this budget fail?",
+          "explanation": "It covered one day only - a budget plans the whole week.",
+          "xp": 6,
+          "cardIndex": 3,
+          "answers": [
+            {
+              "id": "bs-l01-why-budgeting-matters-q10-a0",
+              "text": "No plan for the whole week"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q10-a1",
+              "text": "The fare was too cheap"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q10-a2",
+              "text": "Food cost too little"
+            },
+            {
+              "id": "bs-l01-why-budgeting-matters-q10-a3",
+              "text": "It was too organized"
+            }
+          ],
+          "correctAnswerId": "bs-l01-why-budgeting-matters-q10-a0"
         }
       ]
     },
@@ -326,20 +484,17 @@
         "body": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note. The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent. Many people discover small leaks, purchases so tiny they are forgotten. For example, ₱25 of sari-sari store snacks each school day feels invisible, yet five days of it is ₱125 a week, about ₱500 over a month. A good tracking habit has three parts: write it the same day, note the amount and what it was for, and total it up weekly. Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful.",
         "cards": [
           {
-            "text": "Tracking expenses means writing down each purchase soon after it happens, in a notebook or a phone note.",
-            "icon": "pulse"
+            "text": "Tracking means writing down what you really spent - not what you planned.",
+            "icon": "clipboard"
           },
           {
-            "text": "The purpose is visibility: a budget guesses what you will spend, but tracking shows what you really spent.",
-            "icon": "calculator"
+            "text": "Small leaks sink boats: P20 milk tea daily is P600 a month.",
+            "icon": "trending-down",
+            "example": "P20 x 30 days = P600."
           },
           {
-            "text": "Many people discover small leaks, purchases so tiny they are forgotten.",
-            "icon": "calculator"
-          },
-          {
-            "text": "Soon, patterns appear, like Fridays costing more, and those patterns make the next budget realistic instead of wishful.",
-            "icon": "calculator"
+            "text": "Track one full week. Surprises show up fast.",
+            "icon": "search"
           }
         ]
       },
@@ -354,31 +509,14 @@
           "moduleId": "m1",
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
-          "learningObjective": "Describe what expense tracking involves.",
-          "type": "multiple_choice",
+          "learningObjective": "Define tracking.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "What does tracking your expenses involve?",
-          "explanation": "Tracking captures every purchase, especially small ones, while memory is fresh. Guessing skips the exact numbers that reveal patterns.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "bs-l02-tracking-expenses-q1-a0",
-              "text": "Guessing your spending at the end of the month"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q1-a1",
-              "text": "Deleting small purchases from the record"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q1-a2",
-              "text": "Writing down each purchase with its amount soon after it happens"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q1-a3",
-              "text": "Recording only purchases above ₱500"
-            }
-          ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q1-a2"
+          "prompt": "Tracking means writing down real spending.",
+          "explanation": "Real numbers, not guesses - that is why you write as you spend.",
+          "xp": 6,
+          "cardIndex": 0,
+          "correctAnswer": true
         },
         {
           "id": "bs-l02-tracking-expenses-q2",
@@ -386,31 +524,35 @@
           "moduleId": "m1",
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
-          "learningObjective": "Compute the monthly cost of a small daily habit.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "Rex buys ₱25 of sari-sari store snacks every school day, five days a week. About how much does that habit cost in four weeks?",
-          "explanation": "₱25 times 5 days is ₱125 a week, and four weeks makes about ₱500. Small daily leaks become large monthly totals.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Compute a small leak.",
+          "type": "word_bank",
+          "difficulty": 1,
+          "prompt": "Fill the blank.",
+          "explanation": "P20 a day looks small but compounds: 30 days makes about P600.",
+          "xp": 6,
+          "cardIndex": 0,
+          "sentence": "P20 milk tea daily is about P600 a ___.",
+          "bank": [
             {
-              "id": "bs-l02-tracking-expenses-q2-a0",
-              "text": "₱500"
+              "id": "bs-l02-tracking-expenses-q2-w1",
+              "text": "month"
             },
             {
-              "id": "bs-l02-tracking-expenses-q2-a1",
-              "text": "₱125"
+              "id": "bs-l02-tracking-expenses-q2-w2",
+              "text": "day"
             },
             {
-              "id": "bs-l02-tracking-expenses-q2-a2",
-              "text": "₱100"
+              "id": "bs-l02-tracking-expenses-q2-w3",
+              "text": "year"
             },
             {
-              "id": "bs-l02-tracking-expenses-q2-a3",
-              "text": "₱250"
+              "id": "bs-l02-tracking-expenses-q2-w4",
+              "text": "week"
             }
           ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q2-a0"
+          "correctWordIds": [
+            "bs-l02-tracking-expenses-q2-w1"
+          ]
         },
         {
           "id": "bs-l02-tracking-expenses-q3",
@@ -418,38 +560,32 @@
           "moduleId": "m1",
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
-          "learningObjective": "Contrast tracking with budgeting.",
-          "type": "scenario_choice",
+          "learningObjective": "Identify an expense tracker.",
+          "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "How do tracking and budgeting differ?",
-          "explanation": "Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
-          "xp": 10,
+          "prompt": "What is an expense tracker?",
+          "explanation": "A tracker is simply a list of what you actually spent.",
+          "xp": 6,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "bs-l02-tracking-expenses-q3-a0",
-              "text": "Tracking replaces budgeting entirely"
+              "text": "A list of what you spent"
             },
             {
               "id": "bs-l02-tracking-expenses-q3-a1",
-              "text": "Budgeting happens daily; tracking happens once a year"
+              "text": "A savings bank"
             },
             {
               "id": "bs-l02-tracking-expenses-q3-a2",
-              "text": "Both are only for adults with jobs"
+              "text": "A credit card"
             },
             {
               "id": "bs-l02-tracking-expenses-q3-a3",
-              "text": "Tracking shows what you really spent; budgeting plans what you intend to spend"
+              "text": "A shopping wish list"
             }
           ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q3-a3",
-          "scenario": "How do tracking and budgeting differ? Take a moment and commit to the choice that best answers it — this is the Tracking Your Expenses lesson.",
-          "consequences": {
-            "bs-l02-tracking-expenses-q3-a0": "Choosing \"Tracking replaces budgeting entirely\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
-            "bs-l02-tracking-expenses-q3-a1": "Choosing \"Budgeting happens daily; tracking happens once a year\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
-            "bs-l02-tracking-expenses-q3-a2": "Choosing \"Both are only for adults with jobs\" sends you the wrong way. Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest.",
-            "bs-l02-tracking-expenses-q3-a3": "Right on — Budgeting looks forward with planned amounts, while tracking looks backward with actual amounts. Together, tracking keeps the next budget honest."
-          }
+          "correctAnswerId": "bs-l02-tracking-expenses-q3-a0"
         },
         {
           "id": "bs-l02-tracking-expenses-q4",
@@ -457,71 +593,40 @@
           "moduleId": "m1",
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
-          "learningObjective": "Identify habits that make tracking reliable.",
-          "type": "match_pairs",
+          "learningObjective": "Judge what gets tracked.",
+          "type": "swipe_cards",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "Same-day notes with amounts and purposes capture details memory drops. Reconstructing later invites forgotten purchases and wrong totals.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Track it or skip it? Sort them.",
+          "explanation": "Anything you pay for gets tracked; free things do not cost money.",
+          "xp": 6,
+          "cardIndex": 1,
+          "leftLabel": "Skip",
+          "rightLabel": "Track",
+          "cards": [
             {
-              "id": "bs-l02-tracking-expenses-q4-a0",
-              "text": "Reconstructing the week from memory every Sunday"
+              "id": "bs-l02-tracking-expenses-q4-c1",
+              "text": "P15 jeepney fare",
+              "correct": true
             },
             {
-              "id": "bs-l02-tracking-expenses-q4-a1",
-              "text": "Writing each purchase the same day, with amount and purpose"
+              "id": "bs-l02-tracking-expenses-q4-c2",
+              "text": "Free office water",
+              "correct": false
             },
             {
-              "id": "bs-l02-tracking-expenses-q4-a2",
-              "text": "Tracking only the expensive days"
+              "id": "bs-l02-tracking-expenses-q4-c3",
+              "text": "P25 load data",
+              "correct": true
             },
             {
-              "id": "bs-l02-tracking-expenses-q4-a3",
-              "text": "Rounding everything to ₱100"
-            }
-          ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q4-a1",
-          "left": [
-            {
-              "id": "bs-l02-tracking-expenses-q4-l0",
-              "text": "What does tracking your expenses involve?"
+              "id": "bs-l02-tracking-expenses-q4-c4",
+              "text": "Air you breathe",
+              "correct": false
             },
             {
-              "id": "bs-l02-tracking-expenses-q4-l1",
-              "text": "Rex buys ₱25 of sari-sari store snacks every school day, five days a week. About how much does…"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q4-l2",
-              "text": "How do tracking and budgeting differ?"
-            }
-          ],
-          "right": [
-            {
-              "id": "bs-l02-tracking-expenses-q4-r2",
-              "text": "Tracking shows what you really spent; budgeting plans what you intend to spend"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q4-r1",
-              "text": "₱500"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q4-r0",
-              "text": "Writing down each purchase with its amount soon after it happens"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "bs-l02-tracking-expenses-q4-l0",
-              "rightId": "bs-l02-tracking-expenses-q4-r2"
-            },
-            {
-              "leftId": "bs-l02-tracking-expenses-q4-l1",
-              "rightId": "bs-l02-tracking-expenses-q4-r1"
-            },
-            {
-              "leftId": "bs-l02-tracking-expenses-q4-l2",
-              "rightId": "bs-l02-tracking-expenses-q4-r0"
+              "id": "bs-l02-tracking-expenses-q4-c5",
+              "text": "P60 lunch",
+              "correct": true
             }
           ]
         },
@@ -531,31 +636,224 @@
           "moduleId": "m1",
           "lessonId": "bs-l02-tracking-expenses",
           "topicId": "t-budgeting",
-          "learningObjective": "Total a tracked week and find its biggest category.",
-          "type": "multiple_choice",
-          "difficulty": 3,
-          "prompt": "Jasmine's week: fares ₱60 on four days, snacks ₱30 on three days, one ₱50 load. What is her total, and which category is biggest?",
-          "explanation": "Fares: ₱60 times 4 is ₱240; snacks: ₱30 times 3 is ₱90; plus ₱50 load equals ₱380. Fares, at ₱240, are the biggest share.",
-          "xp": 15,
-          "answers": [
+          "learningObjective": "Convert habits to monthly cost.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each habit to its monthly cost.",
+          "explanation": "Multiply the daily or weekly habit by the month - leaks get big fast.",
+          "xp": 6,
+          "cardIndex": 1,
+          "left": [
             {
-              "id": "bs-l02-tracking-expenses-q5-a0",
-              "text": "₱380 total, with snacks the biggest category"
+              "id": "bs-l02-tracking-expenses-q5-l1",
+              "text": "P40 snacks daily"
             },
             {
-              "id": "bs-l02-tracking-expenses-q5-a1",
-              "text": "₱340 total, with fares the biggest category"
+              "id": "bs-l02-tracking-expenses-q5-l2",
+              "text": "P150 game weekly"
             },
             {
-              "id": "bs-l02-tracking-expenses-q5-a2",
-              "text": "₱420 total, with load the biggest category"
-            },
-            {
-              "id": "bs-l02-tracking-expenses-q5-a3",
-              "text": "₱380 total, with fares the biggest category"
+              "id": "bs-l02-tracking-expenses-q5-l3",
+              "text": "P10 tips daily"
             }
           ],
-          "correctAnswerId": "bs-l02-tracking-expenses-q5-a3"
+          "right": [
+            {
+              "id": "bs-l02-tracking-expenses-q5-r1",
+              "text": "About P1,200 a month"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q5-r2",
+              "text": "About P600 a month"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q5-r3",
+              "text": "About P300 a month"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l02-tracking-expenses-q5-l1",
+              "rightId": "bs-l02-tracking-expenses-q5-r1"
+            },
+            {
+              "leftId": "bs-l02-tracking-expenses-q5-l2",
+              "rightId": "bs-l02-tracking-expenses-q5-r2"
+            },
+            {
+              "leftId": "bs-l02-tracking-expenses-q5-l3",
+              "rightId": "bs-l02-tracking-expenses-q5-r3"
+            }
+          ]
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q6",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Advise a friend on tracking.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Friend: 'I never know where my P1,000 goes. Help!'",
+          "explanation": "One week of writing every spend reveals the leaks immediately.",
+          "xp": 6,
+          "cardIndex": 1,
+          "messages": [
+            {
+              "from": "Bench",
+              "text": "I never know where my P1,000 goes. Help!"
+            }
+          ],
+          "options": [
+            {
+              "id": "bs-l02-tracking-expenses-q6-o1",
+              "text": "Write every spend for 7 days"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q6-o2",
+              "text": "Just spend less, maybe"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q6-o3",
+              "text": "Find another job"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q6-o1",
+          "consequences": {
+            "bs-l02-tracking-expenses-q6-o2": "Vague advice changes nothing.",
+            "bs-l02-tracking-expenses-q6-o3": "More income without tracking still leaks."
+          }
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q7",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Trim from tracked data.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Week totals: fare P100, food P350, load P150, milk tea P200.",
+          "explanation": "Cut the want, not the need - milk tea shrinks, fare and food stay.",
+          "xp": 6,
+          "cardIndex": 2,
+          "scenario": "You tracked one week: fare P100, food P350, load P150, milk tea P200.",
+          "role": "Balancing the week",
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q7-a0",
+              "text": "Cut milk tea to P100"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q7-a1",
+              "text": "Cut food to P100"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q7-a2",
+              "text": "Stop riding jeepneys"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q7-a0",
+          "consequences": {
+            "bs-l02-tracking-expenses-q7-a0": "Milk tea shrinks; fare and food stay.",
+            "bs-l02-tracking-expenses-q7-a1": "P100 a week for food is not realistic.",
+            "bs-l02-tracking-expenses-q7-a2": "No fare means no work or school."
+          }
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q8",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Classify needs vs wants.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort: need or want?",
+          "explanation": "Needs keep you living and earning; wants are nice-to-haves.",
+          "xp": 6,
+          "cardIndex": 2,
+          "buckets": [
+            {
+              "id": "bs-l02-tracking-expenses-q8-b1",
+              "label": "Need"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q8-b2",
+              "label": "Want"
+            }
+          ],
+          "items": [
+            {
+              "id": "bs-l02-tracking-expenses-q8-i1",
+              "text": "Rice and eggs",
+              "bucketId": "bs-l02-tracking-expenses-q8-b1"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q8-i2",
+              "text": "Halo-halo after lunch",
+              "bucketId": "bs-l02-tracking-expenses-q8-b2"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q8-i3",
+              "text": "Jeepney to work",
+              "bucketId": "bs-l02-tracking-expenses-q8-b1"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q8-i4",
+              "text": "Concert ticket",
+              "bucketId": "bs-l02-tracking-expenses-q8-b2"
+            }
+          ]
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q9",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Recall the tracking habit.",
+          "type": "true_false",
+          "difficulty": 1,
+          "prompt": "A one-week log shows your real habits.",
+          "explanation": "Seven days of real numbers reveal the leaks you can cut.",
+          "xp": 6,
+          "cardIndex": 3,
+          "correctAnswer": true
+        },
+        {
+          "id": "bs-l02-tracking-expenses-q10",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l02-tracking-expenses",
+          "topicId": "t-budgeting",
+          "learningObjective": "Explain why tracking precedes budgeting.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Why track before budgeting?",
+          "explanation": "You cannot plan money you cannot see - tracking reveals real habits.",
+          "xp": 6,
+          "cardIndex": 3,
+          "answers": [
+            {
+              "id": "bs-l02-tracking-expenses-q10-a0",
+              "text": "You see your real habits"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q10-a1",
+              "text": "It looks productive"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q10-a2",
+              "text": "Apps demand data"
+            },
+            {
+              "id": "bs-l02-tracking-expenses-q10-a3",
+              "text": "Banks require it"
+            }
+          ],
+          "correctAnswerId": "bs-l02-tracking-expenses-q10-a0"
         }
       ]
     },
@@ -568,20 +866,17 @@
         "body": "A simple monthly budget has four steps. First, list the money you expect for the month, such as a ₱2,000 allowance if you receive ₱500 weekly. Second, list expected expenses and sort them into needs first. Third, assign amounts, including savings as a line of its own. Fourth, check the balance: money out must not exceed money in. Here is a sample that balances. Needs: fares ₱600 and food ₱800. Load: ₱100. Savings: ₱300. Wants: ₱200. The total is ₱2,000, which exactly matches the allowance. If the assigned amounts exceeded ₱2,000, the fix is to trim wants first and savings last, because needs are commitments and savings protect the future. A monthly budget works best alongside weekly tracking.",
         "cards": [
           {
-            "text": "A simple monthly budget has four steps.",
+            "text": "A simple monthly budget: list income, list needs, list wants, balance.",
             "icon": "calculator"
           },
           {
-            "text": "Third, assign amounts, including savings as a line of its own.",
-            "icon": "wallet"
+            "text": "The 50-30-20 rule: about half needs, some wants, a slice saved.",
+            "icon": "pie-chart",
+            "example": "P1,000: 500 needs, 300 wants, 200 save."
           },
           {
-            "text": "Needs: fares ₱600 and food ₱800.",
-            "icon": "calculator"
-          },
-          {
-            "text": "A monthly budget works best alongside weekly tracking.",
-            "icon": "calculator"
+            "text": "If money runs out, cut wants first - never the fare to work.",
+            "icon": "trending-down"
           }
         ]
       },
@@ -596,28 +891,29 @@
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Order the steps of building a monthly budget.",
+          "learningObjective": "Start a budget correctly.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "What is the correct order for building a simple monthly budget?",
-          "explanation": "A budget starts from expected income, assigns expenses and savings, and ends with the balance check. Spending first defeats the plan.",
-          "xp": 10,
+          "prompt": "What comes first in a monthly budget?",
+          "explanation": "Income is the ceiling - every plan starts from what actually arrives.",
+          "xp": 7,
+          "cardIndex": 0,
           "answers": [
             {
               "id": "bs-l03-simple-monthly-budget-q1-a0",
-              "text": "List money in, list and sort expenses, assign amounts, check the balance"
+              "text": "Your total income"
             },
             {
               "id": "bs-l03-simple-monthly-budget-q1-a1",
-              "text": "Assign random amounts, then guess the income"
+              "text": "Your wants list"
             },
             {
               "id": "bs-l03-simple-monthly-budget-q1-a2",
-              "text": "Spend the month first, then write the plan"
+              "text": "Your debts only"
             },
             {
               "id": "bs-l03-simple-monthly-budget-q1-a3",
-              "text": "Check the balance before listing anything"
+              "text": "Your friends' budgets"
             }
           ],
           "correctAnswerId": "bs-l03-simple-monthly-budget-q1-a0"
@@ -628,31 +924,35 @@
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Verify that a sample budget balances.",
-          "type": "multiple_choice",
+          "learningObjective": "Recall the 50-30-20 slices.",
+          "type": "word_bank",
           "difficulty": 1,
-          "prompt": "A monthly budget shows fares ₱600, food ₱800, load ₱100, savings ₱300 and wants ₱200 against a ₱2,000 allowance. Does it balance?",
-          "explanation": "₱600 plus ₱800 plus ₱100 plus ₱300 plus ₱200 equals ₱2,000, matching income exactly. The plan is balanced.",
-          "xp": 10,
-          "answers": [
+          "prompt": "Fill the blank.",
+          "explanation": "Half needs, 30% wants, 20% savings - a simple starting split.",
+          "xp": 7,
+          "cardIndex": 0,
+          "sentence": "50-30-20: half for needs, 30% for ___, 20% saved.",
+          "bank": [
             {
-              "id": "bs-l03-simple-monthly-budget-q2-a0",
-              "text": "No, because savings are too high"
+              "id": "bs-l03-simple-monthly-budget-q2-w1",
+              "text": "wants"
             },
             {
-              "id": "bs-l03-simple-monthly-budget-q2-a1",
-              "text": "Yes, because expenses and savings total exactly ₱2,000"
+              "id": "bs-l03-simple-monthly-budget-q2-w2",
+              "text": "taxes"
             },
             {
-              "id": "bs-l03-simple-monthly-budget-q2-a2",
-              "text": "Yes, but only because wants are zero"
+              "id": "bs-l03-simple-monthly-budget-q2-w3",
+              "text": "rent"
             },
             {
-              "id": "bs-l03-simple-monthly-budget-q2-a3",
-              "text": "No, because needs exceed the allowance"
+              "id": "bs-l03-simple-monthly-budget-q2-w4",
+              "text": "school"
             }
           ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q2-a1"
+          "correctWordIds": [
+            "bs-l03-simple-monthly-budget-q2-w1"
+          ]
         },
         {
           "id": "bs-l03-simple-monthly-budget-q3",
@@ -660,37 +960,49 @@
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Fix an over-budget month sensibly.",
-          "type": "scenario_choice",
-          "difficulty": 2,
-          "prompt": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings ₱300, wants ₱300. What is the standard fix?",
-          "explanation": "The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Apply 50-30-20 to P100.",
+          "type": "allocate_budget",
+          "difficulty": 1,
+          "prompt": "Split P100 the 50-30-20 way.",
+          "explanation": "About half needs, a third wants, a fifth saved - tolerance is small.",
+          "xp": 7,
+          "cardIndex": 0,
+          "currencyLabel": "₱",
+          "total": 100,
+          "tolerance": 3,
+          "categories": [
             {
-              "id": "bs-l03-simple-monthly-budget-q3-a0",
-              "text": "Cut ₱100 from needs even if fares suffer"
+              "id": "bs-l03-simple-monthly-budget-q3-cat1",
+              "label": "Needs",
+              "min": 0,
+              "max": 100
             },
             {
-              "id": "bs-l03-simple-monthly-budget-q3-a1",
-              "text": "Drop savings entirely for good"
+              "id": "bs-l03-simple-monthly-budget-q3-cat2",
+              "label": "Wants",
+              "min": 0,
+              "max": 100
             },
             {
-              "id": "bs-l03-simple-monthly-budget-q3-a2",
-              "text": "Cut ₱100 from wants so money out matches money in"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q3-a3",
-              "text": "Ignore the gap and hope income rises"
+              "id": "bs-l03-simple-monthly-budget-q3-cat3",
+              "label": "Savings",
+              "min": 0,
+              "max": 100
             }
           ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q3-a2",
-          "scenario": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings ₱300, wants ₱300. What is the standard fix? Take a moment and commit to the choice that best answers it — this is the Creating a Simple Monthly Budget lesson.",
-          "consequences": {
-            "bs-l03-simple-monthly-budget-q3-a0": "Choosing \"Cut ₱100 from needs even if fares suffer\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
-            "bs-l03-simple-monthly-budget-q3-a1": "Choosing \"Drop savings entirely for good\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
-            "bs-l03-simple-monthly-budget-q3-a2": "Right on — The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection.",
-            "bs-l03-simple-monthly-budget-q3-a3": "Choosing \"Ignore the gap and hope income rises\" sends you the wrong way. The ₱100 excess is best removed from wants, the flexible category, bringing out to ₱2,000. Cutting needs breaks commitments, and dropping savings removes future protection."
+          "target": {
+            "bs-l03-simple-monthly-budget-q3-cat1": [
+              45,
+              55
+            ],
+            "bs-l03-simple-monthly-budget-q3-cat2": [
+              25,
+              35
+            ],
+            "bs-l03-simple-monthly-budget-q3-cat3": [
+              15,
+              25
+            ]
           }
         },
         {
@@ -699,73 +1011,14 @@
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Explain why savings need their own line.",
-          "type": "match_pairs",
+          "learningObjective": "Rank the slices by size.",
+          "type": "true_false",
           "difficulty": 1,
-          "prompt": "Match each situation to the response that fits it best. Tap a card on the left, then its match on the right.",
-          "explanation": "A savings line makes setting money aside a decision rather than an accident. Waiting for leftovers usually means saving almost nothing.",
-          "xp": 10,
-          "answers": [
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-a0",
-              "text": "Because savings lines are required in any notebook"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-a1",
-              "text": "Because savings always double overnight"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-a2",
-              "text": "Because leftover money is always huge"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-a3",
-              "text": "So money is deliberately set aside instead of saved only if leftovers remain"
-            }
-          ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q4-a3",
-          "left": [
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-l0",
-              "text": "What is the correct order for building a simple monthly budget?"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-l1",
-              "text": "A monthly budget shows fares ₱600, food ₱800, load ₱100, savings ₱300 and wants ₱200 against a…"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-l2",
-              "text": "Ben's monthly budget assigns ₱2,100 against ₱2,000 income: needs ₱1,400, load ₱100, savings…"
-            }
-          ],
-          "right": [
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-r2",
-              "text": "Cut ₱100 from wants so money out matches money in"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-r1",
-              "text": "Yes, because expenses and savings total exactly ₱2,000"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q4-r0",
-              "text": "List money in, list and sort expenses, assign amounts, check the balance"
-            }
-          ],
-          "correctPairs": [
-            {
-              "leftId": "bs-l03-simple-monthly-budget-q4-l0",
-              "rightId": "bs-l03-simple-monthly-budget-q4-r2"
-            },
-            {
-              "leftId": "bs-l03-simple-monthly-budget-q4-l1",
-              "rightId": "bs-l03-simple-monthly-budget-q4-r1"
-            },
-            {
-              "leftId": "bs-l03-simple-monthly-budget-q4-l2",
-              "rightId": "bs-l03-simple-monthly-budget-q4-r0"
-            }
-          ]
+          "prompt": "In 50-30-20, savings gets the smallest slice.",
+          "explanation": "20% is the smallest of the three slices - but it always gets paid.",
+          "xp": 7,
+          "cardIndex": 1,
+          "correctAnswer": true
         },
         {
           "id": "bs-l03-simple-monthly-budget-q5",
@@ -773,100 +1026,287 @@
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Convert weekly income into a monthly figure.",
-          "type": "multiple_choice",
-          "difficulty": 2,
-          "prompt": "Liza receives ₱500 each week. About how much allowance should her monthly budget expect across four weeks?",
-          "explanation": "₱500 times four weeks is about ₱2,000 a month. Budgeting monthly on weekly income means multiplying, not guessing.",
-          "xp": 12,
-          "answers": [
+          "learningObjective": "Advise on an unbalanced budget.",
+          "type": "chat_reply",
+          "difficulty": 1,
+          "prompt": "Nanay: 'Our budget never balances by mid-month. What do we cut?'",
+          "explanation": "Cut wants before needs - fare and food stay protected.",
+          "xp": 7,
+          "cardIndex": 1,
+          "messages": [
             {
-              "id": "bs-l03-simple-monthly-budget-q5-a0",
-              "text": "₱2,000"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q5-a1",
-              "text": "₱1,500"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q5-a2",
-              "text": "₱2,500"
-            },
-            {
-              "id": "bs-l03-simple-monthly-budget-q5-a3",
-              "text": "₱500"
+              "from": "Nanay Lita",
+              "text": "Our budget never balances by mid-month. Ano puputulin natin?"
             }
           ],
-          "correctAnswerId": "bs-l03-simple-monthly-budget-q5-a0"
+          "options": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-o1",
+              "text": "Cut wants before needs"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-o2",
+              "text": "Cut food and fare first"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q5-o3",
+              "text": "Ignore it until next month"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q5-o1",
+          "consequences": {
+            "bs-l03-simple-monthly-budget-q5-o2": "Cutting needs breaks health and income first.",
+            "bs-l03-simple-monthly-budget-q5-o3": "Same plan, same hole, next month."
+          }
         },
         {
-          "id": "bs-l03-simple-monthly-budget-i1",
+          "id": "bs-l03-simple-monthly-budget-q6",
           "courseId": "budgeting-saving",
           "moduleId": "m1",
           "lessonId": "bs-l03-simple-monthly-budget",
           "topicId": "t-budgeting",
-          "learningObjective": "Build a monthly budget with the four steps.",
-          "type": "allocate_budget",
-          "difficulty": 2,
-          "prompt": "You expect ₱2,000 this month. Build the budget: needs covered first, savings on its own line, wants modest — and the total must match the ₱2,000.",
-          "currencyLabel": "₱",
-          "total": 2000,
-          "tolerance": 0,
-          "explanation": "The lesson’s sample — fares ₱600, food ₱800, load ₱100, savings ₱300, wants ₱200 — balances exactly at ₱2,000, with savings protected as its own line.",
-          "xp": 20,
-          "categories": [
+          "learningObjective": "Rate budget moves.",
+          "type": "swipe_cards",
+          "difficulty": 1,
+          "prompt": "Balanced-budget move or not? Sort them.",
+          "explanation": "Protect needs and savings; borrowing for wants is the opposite.",
+          "xp": 6,
+          "cardIndex": 1,
+          "leftLabel": "Not a move",
+          "rightLabel": "Good move",
+          "cards": [
             {
-              "id": "bs-l03-simple-monthly-budget-i1-c0",
-              "label": "Fares (needs)",
-              "min": 0,
-              "max": 2000
+              "id": "bs-l03-simple-monthly-budget-q6-c1",
+              "text": "Cut milk tea, keep fare",
+              "correct": true
             },
             {
-              "id": "bs-l03-simple-monthly-budget-i1-c1",
-              "label": "Food (needs)",
-              "min": 0,
-              "max": 2000
+              "id": "bs-l03-simple-monthly-budget-q6-c2",
+              "text": "Skip rent to buy shoes",
+              "correct": false
             },
             {
-              "id": "bs-l03-simple-monthly-budget-i1-c2",
-              "label": "Load",
-              "min": 0,
-              "max": 2000
+              "id": "bs-l03-simple-monthly-budget-q6-c3",
+              "text": "Cook adobo at home",
+              "correct": true
             },
             {
-              "id": "bs-l03-simple-monthly-budget-i1-c3",
-              "label": "Savings",
-              "min": 0,
-              "max": 2000
+              "id": "bs-l03-simple-monthly-budget-q6-c4",
+              "text": "Borrow for a concert",
+              "correct": false
             },
             {
-              "id": "bs-l03-simple-monthly-budget-i1-c4",
-              "label": "Wants",
-              "min": 0,
-              "max": 2000
+              "id": "bs-l03-simple-monthly-budget-q6-c5",
+              "text": "Set P100 weekly savings",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q7",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Name what each slice buys.",
+          "type": "match_pairs",
+          "difficulty": 1,
+          "prompt": "Match each budget slice to its examples.",
+          "explanation": "Needs keep life running; wants are treats; savings is future you.",
+          "xp": 7,
+          "cardIndex": 2,
+          "left": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-l1",
+              "text": "Needs"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-l2",
+              "text": "Wants"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-l3",
+              "text": "Savings"
             }
           ],
-          "target": {
-            "bs-l03-simple-monthly-budget-i1-c0": [
-              550,
-              650
-            ],
-            "bs-l03-simple-monthly-budget-i1-c1": [
-              750,
-              850
-            ],
-            "bs-l03-simple-monthly-budget-i1-c2": [
-              80,
-              120
-            ],
-            "bs-l03-simple-monthly-budget-i1-c3": [
-              280,
-              320
-            ],
-            "bs-l03-simple-monthly-budget-i1-c4": [
-              150,
-              250
-            ]
+          "right": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-r1",
+              "text": "Food, fare, rent"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-r2",
+              "text": "Milk tea, games"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q7-r3",
+              "text": "Future you"
+            }
+          ],
+          "correctPairs": [
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q7-l1",
+              "rightId": "bs-l03-simple-monthly-budget-q7-r1"
+            },
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q7-l2",
+              "rightId": "bs-l03-simple-monthly-budget-q7-r2"
+            },
+            {
+              "leftId": "bs-l03-simple-monthly-budget-q7-l3",
+              "rightId": "bs-l03-simple-monthly-budget-q7-r3"
+            }
+          ]
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q8",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Classify spending slices.",
+          "type": "sort_buckets",
+          "difficulty": 1,
+          "prompt": "Sort: need or want?",
+          "explanation": "Uniform and medicine protect health and school; upgrades can wait.",
+          "xp": 7,
+          "cardIndex": 2,
+          "buckets": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-b1",
+              "label": "Need"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-b2",
+              "label": "Want"
+            }
+          ],
+          "items": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-i1",
+              "text": "School uniform",
+              "bucketId": "bs-l03-simple-monthly-budget-q8-b1"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-i2",
+              "text": "Skin-care haul",
+              "bucketId": "bs-l03-simple-monthly-budget-q8-b2"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-i3",
+              "text": "Medicine",
+              "bucketId": "bs-l03-simple-monthly-budget-q8-b1"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q8-i4",
+              "text": "New phone (old one works)",
+              "bucketId": "bs-l03-simple-monthly-budget-q8-b2"
+            }
+          ]
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q9",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Choose the first cut.",
+          "type": "multiple_choice",
+          "difficulty": 1,
+          "prompt": "Money runs out early. Cut what first?",
+          "explanation": "Wants absorb the squeeze; needs and fare keep life working.",
+          "xp": 7,
+          "cardIndex": 3,
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q9-a0",
+              "text": "Wants like milk tea"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q9-a1",
+              "text": "Fare to work"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q9-a2",
+              "text": "Rice and eggs"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q9-a3",
+              "text": "Savings, always"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q9-a0"
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q10",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Spot an unbalanced split.",
+          "type": "spot_the_issue",
+          "difficulty": 1,
+          "prompt": "Tap what breaks this budget.",
+          "explanation": "Wants above income share and zero savings break the 50-30-20 shape.",
+          "xp": 7,
+          "cardIndex": 3,
+          "chunks": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q10-ch1",
+              "text": "Income P1,000,",
+              "isIssue": false
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q10-ch2",
+              "text": "needs P500,",
+              "isIssue": false
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q10-ch3",
+              "text": "wants P700,",
+              "isIssue": true
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q10-ch4",
+              "text": "savings P0.",
+              "isIssue": true
+            }
+          ]
+        },
+        {
+          "id": "bs-l03-simple-monthly-budget-q11",
+          "courseId": "budgeting-saving",
+          "moduleId": "m1",
+          "lessonId": "bs-l03-simple-monthly-budget",
+          "topicId": "t-budgeting",
+          "learningObjective": "Rebalance a tight budget.",
+          "type": "scenario_choice",
+          "difficulty": 1,
+          "prompt": "Income P1,000: needs P600, you want P300 fun and P200 savings.",
+          "explanation": "Trimming the want keeps savings alive - both fit after the trim.",
+          "xp": 7,
+          "cardIndex": 3,
+          "scenario": "Budget: income P1,000. Needs P600. You still want P300 fun and P200 savings.",
+          "role": "Balancing the month",
+          "answers": [
+            {
+              "id": "bs-l03-simple-monthly-budget-q11-a0",
+              "text": "Make fun P200, save P200"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q11-a1",
+              "text": "Borrow P100 from a friend"
+            },
+            {
+              "id": "bs-l03-simple-monthly-budget-q11-a2",
+              "text": "Drop savings to zero"
+            }
+          ],
+          "correctAnswerId": "bs-l03-simple-monthly-budget-q11-a0",
+          "consequences": {
+            "bs-l03-simple-monthly-budget-q11-a0": "P600 + 200 + 200 = P1,000 - balanced.",
+            "bs-l03-simple-monthly-budget-q11-a1": "Borrowing covers overspending, never fixes it.",
+            "bs-l03-simple-monthly-budget-q11-a2": "Zero savings makes every emergency a crisis."
           }
         }
       ]
