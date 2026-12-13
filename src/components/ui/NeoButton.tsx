@@ -47,6 +47,13 @@ export interface NeoButtonProps {
   /** Max label lines (2 lets long labels wrap instead of truncating). */
   labelLines?: number;
   style?: StyleProp<ViewStyle>;
+  /**
+   * Overrides the accessible name when the visible label alone lacks context
+   * (e.g. "Continue" alone says nothing about WHICH lesson starts).
+   */
+  accessibilityLabel?: string;
+  /** Extra context announced after the accessible name. */
+  accessibilityHint?: string;
 }
 
 /** Chunky neo-brutalist button with visible pressed and disabled states. */
@@ -62,6 +69,8 @@ export function NeoButton({
   size = "md",
   labelLines = 1,
   style,
+  accessibilityLabel,
+  accessibilityHint,
 }: NeoButtonProps) {
   const C = useThemeColors();
   const v = VARIANTS[variant](C);
@@ -75,7 +84,8 @@ export function NeoButton({
       onPressOut={onPressOut}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.base,

@@ -465,7 +465,7 @@ export default function CourseOverviewScreen() {
             </View>
             <Text style={styles.finishedBody}>
               Every lesson finished or tested out - your companion could not be prouder. Review any
-              lesson anytime, or take the final exam again to keep your score sharp.
+              lesson anytime, or take the final test again to keep your score sharp.
             </Text>
           </NeoCard>
         ) : null}

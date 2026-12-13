@@ -699,6 +699,9 @@ export default function HomeScreen() {
               size="md"
               fullWidth
               onPress={continueLesson}
+              accessibilityLabel={
+                nextLesson ? `Continue: ${nextLesson.title}` : 'Continue your next lesson'
+              }
             />
           </View>
         </View>

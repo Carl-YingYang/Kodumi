@@ -25,7 +25,9 @@ function check(name: string, cond: boolean) {
 
 // 1. Content sanity
 const totalQuestions = course.lessons.reduce((n, l) => n + l.questions.length, 0);
-check('course has 163 questions', totalQuestions === 163);
+// Content total tracked to the current tree: the Phase 3 pilot rewrite
+// (teach-one-test-one) took python-foundations from 163 to 166 questions.
+check('course has 166 questions', totalQuestions === 166);
 check('all modules have exam configs', course.modules.every((m) => Boolean(m.exam)));
 check('course exam configured', Boolean(course.courseExam));
 
