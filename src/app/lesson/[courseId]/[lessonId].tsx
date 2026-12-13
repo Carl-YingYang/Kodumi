@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AppState as RNAppState,
   BackHandler,
@@ -15,6 +15,7 @@ import Animated, {
   useSharedValue,
   withSequence,
   withTiming,
+  withSpring,
   useReducedMotion,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -233,6 +234,68 @@ function bucketRows(question: Question): { label: string; items: string[] }[] | 
   return [...byBucket.entries()].map(([id, items]) => ({ label: labels.get(id) ?? id, items }));
 }
 
+/** Completion-screen XP hero styles (module-level: XpHero owns its theme). */
+const xpHeroStyles = (C: Palette) =>
+  StyleSheet.create({
+    hero: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+    },
+    value: {
+      fontFamily: FONT.extrabold,
+      fontSize: 34,
+      color: C.success,
+      textShadowColor: 'rgba(255,255,255,0.9)',
+      textShadowRadius: 6,
+    },
+  });
+
+/**
+ * Big completion-screen XP number that counts up once (~0.6s). Plain state
+ * stepping: no layout jump, and reduced-motion users (or replays with
+ * celebrations off) see the final value immediately.
+ */
+function XpHero({ total, skipAnimation }: { total: number; skipAnimation: boolean }) {
+  const C = useThemeColors();
+  const heroStyles = useMemo(() => xpHeroStyles(C), [C]);
+  // Final value immediately for reduced motion / zero-XP replays; otherwise
+  // the interval below steps the number up (all setStates are async there).
+  const [displayed, setDisplayed] = useState(() => (skipAnimation || total === 0 ? total : 0));
+  useEffect(() => {
+    if (skipAnimation || total === 0) return;
+    const steps = 14;
+    let step = 0;
+    const timer = setInterval(() => {
+      step += 1;
+      setDisplayed(Math.round((total * step) / steps));
+      if (step >= steps) clearInterval(timer);
+    }, 45);
+    return () => clearInterval(timer);
+  }, [total, skipAnimation]);
+  return (
+    <View style={heroStyles.hero} accessibilityLabel={`Earned ${total} experience points`}>
+      <Ionicons name="flash" size={24} color={C.gold} />
+      <Text style={heroStyles.value}>+{displayed} XP</Text>
+    </View>
+  );
+}
+
+/**
+ * One-shot spring pop-in wrapper (reduced-motion safe): children start at
+ * 0.6 scale and spring to 1 exactly once. Used by the fix-round interstitial
+ * so the mascot reacts without any looping animation.
+ */
+function PopIn({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
+  const pop = useSharedValue(reduced ? 1 : 0.6);
+  useEffect(() => {
+    if (!reduced) pop.value = withSpring(1, { damping: 12, stiffness: 200 });
+  }, [pop, reduced]);
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
+  return <Animated.View style={anim}>{children}</Animated.View>;
+}
+
 /**
  * Short summary of the learner's final submission for the results review
  * rows. Code answers and guided-exercise markers have no compact summary;
@@ -396,6 +459,8 @@ export default function LessonScreen() {
   const [expandedReviewId, setExpandedReviewId] = useState<string | null>(null);
   /** Whether the results "See details" section is expanded. */
   const [detailsOpen, setDetailsOpen] = useState(false);
+  /** Old-format intro only: whether the "What you'll learn" list is expanded. */
+  const [introObjectivesOpen, setIntroObjectivesOpen] = useState(false);
 
   // Inkbits wallet (global MarketProvider): lesson completion earns Ink per
   // the economy spec in features/market/economy/README.md.
@@ -1230,23 +1295,44 @@ export default function LessonScreen() {
           </NeoCard>
 
           {lesson.objectives && lesson.objectives.length > 0 ? (
-            <NeoCard>
-              <Text style={styles.objectivesTitle}>In this lesson</Text>
-              {lesson.objectives.map((o) => (
-                <View key={o} style={styles.objectiveRow}>
-                  <Ionicons name="sparkles" size={13} color={C.gold} />
-                  <Text style={styles.objectiveText}>{o}</Text>
-                </View>
-              ))}
-            </NeoCard>
+            <View>
+              {/* Progressive disclosure: the goal list is ONE compact row;
+                  expanding reveals the objectives only if wanted. */}
+              <Pressable
+                onPress={() => setIntroObjectivesOpen((open) => !open)}
+                accessibilityRole="button"
+                accessibilityLabel="What you'll learn in this lesson"
+                accessibilityState={{ expanded: introObjectivesOpen }}
+                style={({ pressed }) => [styles.objectivesToggle, pressed && styles.detailsTogglePressed]}
+              >
+                <Ionicons name="sparkles" size={15} color={C.gold} />
+                <Text style={styles.objectivesToggleText}>
+                  What you&apos;ll learn ({lesson.objectives.length})
+                </Text>
+                <Ionicons
+                  name={introObjectivesOpen ? 'chevron-up' : 'chevron-down'}
+                  size={15}
+                  color={C.textMuted}
+                />
+              </Pressable>
+              {introObjectivesOpen ? (
+                <NeoCard>
+                  {lesson.objectives.map((o) => (
+                    <View key={o} style={styles.objectiveRow}>
+                      <Ionicons name="sparkles" size={13} color={C.gold} />
+                      <Text style={styles.objectiveText}>{o}</Text>
+                    </View>
+                  ))}
+                </NeoCard>
+              ) : null}
+            </View>
           ) : null}
 
           <NeoCard bg={C.secondaryBlue}>
             <View style={styles.questMetaRow}>
               {/* Decorative: static idle frame of the equipped companion. */}
-              <CompanionMascot size={72} state="idle" animate={false} style={styles.questSprite} />
+              <CompanionMascot size={56} state="idle" animate={false} style={styles.questSprite} />
               <View style={{ flex: 1, gap: 8 }}>
-                <Text style={styles.questMetaTitle}>Your quest</Text>
                 <View style={styles.questMetaList}>
                   <View style={styles.questMetaItem}>
                     <Ionicons name="help-circle" size={14} color={C.primary} />
@@ -1258,8 +1344,7 @@ export default function LessonScreen() {
                   </View>
                 </View>
                 <Text style={styles.questMetaHint}>
-                  Answer correctly on your first try for full XP. Mistakes can be fixed at the end
-                  without changing your first-attempt accuracy.
+                  First-try answers earn full XP - mistakes can be fixed at the end.
                 </Text>
               </View>
             </View>
@@ -1298,6 +1383,11 @@ export default function LessonScreen() {
       : 0;
     const mascotState: MascotState =
       accuracy === 100 ? 'celebrate' : accuracy >= 70 ? 'happy' : 'sad';
+    // First-attempt accuracy vs corrections are different numbers: the lesson
+    // completes ONLY after every mistake is cleared, so the fix tile always
+    // reads as a win when the learner reaches this screen.
+    const wrongCount = finished.wrongQuestionIds.length;
+    const correctedCount = finished.wrongQuestionIds.filter((id) => fixedResults[id] === true).length;
     // Daily-goal snapshot AFTER completion (state refreshed by finishLesson).
     const todayXp = state.todayXp ?? 0;
     const goalXp = Math.max(1, state.dailyGoalXp ?? 30);
@@ -1315,18 +1405,44 @@ export default function LessonScreen() {
           />
           <Text style={styles.companionMessage}>{celebrationText}</Text>
 
-          {/* Four chips: the whole story in one glance */}
-          <View style={styles.resultChips}>
-            <Chip label={`+${finished.totalAwarded} XP`} icon="flash" bg={C.yellow} textStyle={{ fontSize: 14 }} />
-            <Chip
-              label={`${finished.firstCorrect}/${finished.submitted} correct`}
-              icon="checkmark-circle"
-              bg={C.mint}
-              textStyle={{ fontSize: 14 }}
-            />
-            <Chip label={`+${finished.inkEarned} Inkbits`} icon="cash" bg={C.lavender} textStyle={{ fontSize: 14 }} />
-            <Chip label={`${finished.streakDays} day streak`} icon="flame" bg={C.coral} textStyle={{ fontSize: 14 }} />
+          {/* XP hero: the reward counts up (reduced motion shows it directly) */}
+          <XpHero total={finished.totalAwarded} skipAnimation={celebrateOff} />
+
+          {/* Stat tiles: first-attempt accuracy and corrected mistakes are
+              two different numbers and both get a tile - a low first-try
+              score with all mistakes cleared still reads as a WIN. */}
+          <View style={styles.statTiles}>
+            <View style={[styles.statTile, { backgroundColor: C.mint, borderColor: C.outline }]}>
+              <Ionicons name="checkmark-circle" size={17} color={C.success} />
+              <Text style={[styles.statTileValue, { color: C.navy }]}>
+                {finished.firstCorrect}/{finished.submitted}
+              </Text>
+              <Text style={[styles.statTileLabel, { color: C.navy }]}>on first try</Text>
+            </View>
+            <View style={[styles.statTile, { backgroundColor: C.lavender, borderColor: C.outline }]}>
+              <Ionicons name="build" size={17} color={C.navy} />
+              <Text style={[styles.statTileValue, { color: C.navy }]}>
+                {wrongCount === 0 ? 'None!' : `${correctedCount}/${wrongCount}`}
+              </Text>
+              <Text style={[styles.statTileLabel, { color: C.navy }]}>mistakes fixed</Text>
+            </View>
+            <View style={[styles.statTile, { backgroundColor: C.yellow, borderColor: C.outline }]}>
+              <Ionicons name="cash" size={17} color={C.gold} />
+              <Text style={[styles.statTileValue, { color: C.navy }]}>+{finished.inkEarned}</Text>
+              <Text style={[styles.statTileLabel, { color: C.navy }]}>Inkbits</Text>
+            </View>
+            <View style={[styles.statTile, { backgroundColor: C.coral, borderColor: C.outline }]}>
+              <Ionicons name="flame" size={17} color={C.danger} />
+              <Text style={[styles.statTileValue, { color: C.navy }]}>{finished.streakDays}</Text>
+              <Text style={[styles.statTileLabel, { color: C.navy }]}>day streak</Text>
+            </View>
           </View>
+
+          {wrongCount > 0 && correctedCount === wrongCount ? (
+            <Text style={styles.completedNote}>
+              All {wrongCount} mistake{wrongCount === 1 ? '' : 's'} cleared - the lesson counts as complete.
+            </Text>
+          ) : null}
 
           {/* Daily-goal progress line; flame celebration when it is done */}
           <NeoCard bg={goalReached ? C.mint : C.surface} style={styles.goalCard}>
@@ -1564,10 +1680,44 @@ export default function LessonScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
-          <CompanionMascot size={192} state="surprised" animate={false} />
+          <PopIn>
+            <CompanionMascot size={160} state="surprised" animate={false} />
+          </PopIn>
           <Text style={styles.companionMessage}>
             {repeat ? FIX_INTRO_COPY.repeat : FIX_INTRO_COPY.first}
           </Text>
+
+          {/* Correction progress at a glance: cleared slots fill in mint,
+              remaining slots stay coral - the round's goal is readable in
+              one glance instead of a wall of text. */}
+          {(() => {
+            const clearedSoFar = Object.values(fixedResults).filter(Boolean).length;
+            const totalWrong = clearedSoFar + fixSession.questionIds.length;
+            return totalWrong > 0 ? (
+              <NeoCard style={styles.fixProgressCard}>
+                <View style={styles.fixProgressRow}>
+                  <Ionicons name="checkmark-done-circle" size={16} color={C.success} />
+                  <Text style={styles.fixProgressText}>
+                    {clearedSoFar} of {totalWrong} mistake{totalWrong === 1 ? '' : 's'} cleared
+                  </Text>
+                  <Chip label={`${fixSession.questionIds.length} left`} icon="build" bg={C.coral} />
+                </View>
+                <ProgressBar value={clearedSoFar} max={totalWrong} height={10} color={C.success} style={{ marginTop: 8 }} />
+                <View style={styles.fixSlots}>
+                  {Array.from({ length: Math.min(totalWrong, 10) }).map((_, i) => (
+                    <View
+                      key={i}
+                      style={[
+                        styles.fixSlot,
+                        { backgroundColor: i < clearedSoFar ? C.mint : C.coral, borderColor: C.outline },
+                      ]}
+                    />
+                  ))}
+                </View>
+              </NeoCard>
+            ) : null;
+          })()}
+
           {repeat && lastFixPass ? (
             <Text style={styles.fixLoopHint}>
               You fixed {lastFixPass.correct} of {lastFixPass.total} in the last round. Keep going!
@@ -1930,6 +2080,24 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     lineHeight: 23,
     color: C.navy,
   },
+  objectivesToggle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 2,
+    borderColor: C.outline,
+    borderRadius: RADIUS.md,
+    backgroundColor: C.surface,
+    paddingVertical: SPACING.sm + 2,
+    paddingHorizontal: SPACING.md,
+    minHeight: 44,
+  },
+  objectivesToggleText: {
+    flex: 1,
+    fontFamily: FONT.bold,
+    fontSize: 13.5,
+    color: C.navy,
+  },
   objectivesTitle: {
     fontFamily: FONT.extrabold,
     fontSize: 15,
@@ -1955,11 +2123,6 @@ const makeStyles = (C: Palette) => StyleSheet.create({
   },
   questSprite: {
     marginLeft: -10,
-  },
-  questMetaTitle: {
-    fontFamily: FONT.extrabold,
-    fontSize: 15,
-    color: C.navy,
   },
   questMetaList: {
     flexDirection: 'row',
@@ -2116,11 +2279,68 @@ const makeStyles = (C: Palette) => StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: SPACING.lg,
   },
-  resultChips: {
+  statTiles: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: SPACING.sm,
     justifyContent: 'center',
+    alignSelf: 'stretch',
+  },
+  statTile: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 150,
+    maxWidth: 180,
+    borderWidth: 2,
+    borderRadius: RADIUS.md,
+    paddingVertical: SPACING.sm,
+    paddingHorizontal: SPACING.md,
+    alignItems: 'center',
+    gap: 2,
+  },
+  statTileValue: {
+    fontFamily: FONT.extrabold,
+    fontSize: 19,
+    color: C.navy,
+  },
+  statTileLabel: {
+    fontFamily: FONT.bold,
+    fontSize: 11.5,
+    color: C.navy,
+    opacity: 0.75,
+  },
+  completedNote: {
+    fontFamily: FONT.bold,
+    fontSize: 13,
+    color: C.success,
+    textAlign: 'center',
+  },
+  fixProgressCard: {
+    alignSelf: 'stretch',
+    gap: 6,
+  },
+  fixProgressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  fixProgressText: {
+    flex: 1,
+    fontFamily: FONT.bold,
+    fontSize: 13.5,
+    color: C.navy,
+  },
+  fixSlots: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 8,
+  },
+  fixSlot: {
+    width: 18,
+    height: 18,
+    borderRadius: 999,
+    borderWidth: 2,
   },
   resultCard: {
     alignSelf: 'stretch',

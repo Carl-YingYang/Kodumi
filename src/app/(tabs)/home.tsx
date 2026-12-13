@@ -25,7 +25,7 @@ import { LearningPathSkeleton, type LearningPathNodeStatus } from '@/components/
 import { NeoButton } from '@/components/ui/NeoButton';
 import { NeoCard, ProgressBar } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
-import { FONT, RADIUS, SPACING, accentBg, type Palette } from '@/constants/theme';
+import { FONT, RADIUS, SPACING, accentBg, neoShadow, type Palette } from '@/constants/theme';
 import { useThemeColors } from '@/state/ThemeProvider';
 import { hapticTap } from '@/features/feedback/haptics';
 import { loadJoinedCourses, type JoinedCourse } from '@/features/learning/joinedCourses';
@@ -564,6 +564,16 @@ export default function HomeScreen() {
 
   const statsCourse = activeCourseId ? metaFor(activeCourseId) : null;
 
+  // Dock geometry: sits directly above the tab bar (its height tracks the
+  // device bottom inset), so the Continue card never covers tab items and
+  // the path reserves enough bottom padding for the last nodes to scroll
+  // clear of it.
+  const tabClearance = 88 + Math.max(insets.bottom, 10);
+  const dockVisible = Boolean(course && nextLesson);
+  const dockBottom = tabClearance;
+  const jumpBottom = dockVisible ? dockBottom + 96 : tabClearance - 6;
+  const scrollPaddingBottom = dockVisible ? dockBottom + 108 : tabClearance + 20;
+
   return (
     <View style={styles.root}>
       {/* Sticky top: stats bar (+ compact unit banner only when the inline
@@ -594,7 +604,7 @@ export default function HomeScreen() {
         onScroll={handleScroll}
         scrollEventThrottle={16}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: scrollPaddingBottom }]}
       >
         <View style={styles.centerColumn}>
           {course ? (
@@ -689,20 +699,31 @@ export default function HomeScreen() {
       </ScrollView>
 
       {/* Sticky Continue: one-tap resume from anywhere on the path. Docked
-          above the tab bar; hidden when the course has nothing up next. */}
+          above the tab bar with a "Next up" title so the button always says
+          WHAT it continues; a scrim strip above the card fades the path out
+          underneath instead of letting nodes collide with it. */}
       {course && nextLesson ? (
-        <View style={styles.continueDock} pointerEvents="box-none">
+        <View style={[styles.continueDock, { bottom: dockBottom }]} pointerEvents="box-none">
           <View style={styles.centerColumn}>
-            <NeoButton
-              label="Continue"
-              icon="play"
-              size="md"
-              fullWidth
-              onPress={continueLesson}
-              accessibilityLabel={
-                nextLesson ? `Continue: ${nextLesson.title}` : 'Continue your next lesson'
-              }
-            />
+            <View style={styles.dockScrim} pointerEvents="none" />
+            <View style={styles.dockCard}>
+              <View style={styles.dockMetaRow} pointerEvents="none">
+                <Ionicons name="play-circle" size={14} color={C.primary} />
+                <Text style={styles.dockTitle} numberOfLines={1}>
+                  Next up: {nextLesson.title}
+                </Text>
+              </View>
+              <NeoButton
+                label="Continue"
+                icon="play"
+                size="md"
+                fullWidth
+                onPress={continueLesson}
+                accessibilityLabel={
+                  nextLesson ? `Continue: ${nextLesson.title}` : 'Continue your next lesson'
+                }
+              />
+            </View>
           </View>
         </View>
       ) : null}
@@ -718,7 +739,7 @@ export default function HomeScreen() {
             {
               backgroundColor: C.primary,
               borderColor: C.outline,
-              bottom: course && nextLesson ? 184 : 120,
+              bottom: jumpBottom,
             },
             pressed && { opacity: 0.9 },
           ]}
@@ -770,7 +791,6 @@ const makeStyles = (C: Palette) =>
       alignSelf: 'center',
       paddingHorizontal: SPACING.lg,
       paddingTop: SPACING.lg,
-      paddingBottom: 160,
     },
     goalCard: {
       marginTop: SPACING.md,
@@ -853,12 +873,42 @@ const makeStyles = (C: Palette) =>
       position: 'absolute',
       left: 0,
       right: 0,
-      bottom: 112,
       paddingHorizontal: SPACING.lg,
+    },
+    dockScrim: {
+      position: 'absolute',
+      left: -SPACING.lg,
+      right: -SPACING.lg,
+      top: -34,
+      height: 34,
+      // Fades the path out above the card: content sliding under the dock
+      // disappears into the page background instead of colliding with it.
+      backgroundColor: C.background,
+      opacity: 0.82,
+    },
+    dockCard: {
+      backgroundColor: C.surface,
+      borderWidth: 2.5,
+      borderColor: C.outline,
+      borderRadius: RADIUS.lg,
+      padding: SPACING.sm,
+      gap: 6,
+      ...neoShadow(4, C.shadow),
+    },
+    dockMetaRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingHorizontal: 2,
+    },
+    dockTitle: {
+      flex: 1,
+      fontFamily: FONT.bold,
+      fontSize: 12.5,
+      color: C.textMuted,
     },
     jumpButton: {
       position: 'absolute',
-      bottom: 120,
       right: SPACING.lg,
       width: 52,
       height: 52,
