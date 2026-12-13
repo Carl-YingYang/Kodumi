@@ -30,6 +30,13 @@ export interface LandingTutorialProps {
   mode: 'first' | 'replay';
   /** Called when the learner finishes, skips or closes the tutorial. */
   onFinish: () => void;
+  /**
+   * Optional final CTA override (first-run personalization): when set, the
+   * last slide's primary button uses this label and handler - e.g. dropping
+   * the learner straight into their recommended first lesson.
+   */
+  finalLabel?: string;
+  onFinal?: () => void;
 }
 
 interface Slide {
@@ -44,51 +51,32 @@ interface Slide {
   bullets?: string[];
 }
 
+// THREE slides max (fast intro after the 3-question setup): what the app is,
+// how a lesson feels, and the streak/companion hook. Everything else is
+// learned by doing.
 const SLIDES: Slide[] = [
   {
     key: 'welcome',
     accent: 'blue',
     title: 'Welcome to Kodumi!',
-    body: 'Learn real Python and C# in tiny, bite-size lessons - right on this device, 100% offline.',
+    body: 'Tiny lessons on your phone - 100% offline, no account needed.',
     mascot: 'idle',
   },
   {
     key: 'learn',
     accent: 'mint',
-    title: 'Learn by doing',
-    body: 'Every lesson is a short set of hands-on challenges:',
-    icon: 'code-slash',
-    bullets: [
-      'Read and pick the correct code',
-      'Trace, debug and complete snippets',
-      'Write real code in the editor',
-    ],
-  },
-  {
-    key: 'exams',
-    accent: 'lavender',
-    title: 'Earn XP, pass exams',
-    body: 'First-attempt answers earn XP. Module and final exams prove what you learned.',
-    icon: 'school',
-    bullets: [
-      'Know a topic already? Pass a diagnostic to jump ahead',
-      'Retake exams anytime to beat your best score',
-    ],
-  },
-  {
-    key: 'companions',
-    accent: 'coral',
-    title: 'Bring a companion',
-    body: 'A pixel friend joins your lessons, exams and celebrations. Unlock four more as you keep learning.',
-    mascot: 'happy',
+    title: 'Tap, learn, repeat',
+    body: 'One small card, a few quick exercises, instant feedback. Lessons take 4-6 minutes.',
+    icon: 'bulb',
+    bullets: ['Tap answers - no typing needed', 'Wrong answers? Fix them at the end'],
   },
   {
     key: 'streak',
     accent: 'yellow',
-    title: 'Keep your streak alive',
-    body: 'Set a daily goal, earn XP every day and watch everything grow in the Progress tab.',
+    title: 'Keep the streak alive',
+    body: 'Hit your daily goal, grow your streak, and your pixel companion celebrates with you.',
     icon: 'flame',
-    bullets: ['Streaks reward you for learning daily', 'Achievements mark your milestones'],
+    bullets: ['Streaks reward daily learning', 'Companions join every lesson'],
   },
 ];
 
@@ -97,7 +85,7 @@ const SLIDES: Slide[] = [
  * replayable from Settings. Tap-driven (Back / Next / Skip), no swiping
  * required, respects reduced-motion and works in light and dark mode.
  */
-export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
+export function LandingTutorial({ mode, onFinish, finalLabel, onFinal }: LandingTutorialProps) {
   const C = useThemeColors();
   const insets = useSafeAreaInsets();
   const { playSfx } = useAudio();
@@ -114,11 +102,17 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
   const goNext = useCallback(() => {
     playSfx('tap');
     if (page >= last) {
+      // First-run personalization: the final CTA drops the learner straight
+      // into their recommended first lesson instead of the dashboard.
+      if (finalLabel && onFinal) {
+        onFinal();
+        return;
+      }
       finish();
     } else {
       setPage((p) => Math.min(last, p + 1));
     }
-  }, [page, last, finish, playSfx]);
+  }, [page, last, finish, playSfx, finalLabel, onFinal]);
 
   const goBack = useCallback(() => {
     playSfx('tap');
@@ -252,8 +246,16 @@ export function LandingTutorial({ mode, onFinish }: LandingTutorialProps) {
           <View style={{ flex: 1 }} />
         )}
         <NeoButton
-          label={isLast ? (mode === 'first' ? 'Start learning' : 'Done') : 'Next'}
-          icon={isLast ? 'rocket' : 'chevron-forward'}
+          label={
+            isLast
+              ? finalLabel && mode === 'first'
+                ? finalLabel
+                : mode === 'first'
+                  ? 'Start learning'
+                  : 'Done'
+              : 'Next'
+          }
+          icon={isLast && finalLabel && mode === 'first' ? 'play' : isLast ? 'rocket' : 'chevron-forward'}
           size="md"
           onPress={goNext}
           style={{ flex: 2 }}
