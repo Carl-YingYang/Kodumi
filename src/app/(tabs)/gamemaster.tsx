@@ -17,7 +17,7 @@ import { GamesActionTile } from '@/components/games/GamesActionTile';
 import { ProfileButton } from '@/components/games/ProfileButton';
 import { ProfileSheet } from '@/components/games/ProfileSheet';
 import { PublicGamesModal } from '@/components/games/PublicGamesModal';
-import { DuelsPreview } from '@/components/games/DuelsPreview';
+import { DuelsSheet } from '@/components/games/DuelsSheet';
 import { JOIN_ERROR_MESSAGES, type JoinErrorCode } from '@/features/games/joinErrors';
 
 /** Max content width so the hub stays centered on wide screens (matches Courses). */
@@ -310,10 +310,10 @@ export default function GameMasterScreen() {
 
           <GamesActionTile
             label="Duels"
-            description="Live 1v1 question battles."
+            description="SKYBOUND balloon trivia - fly solo or duel."
             icon="flash"
             tint={tint.duels}
-            badge="Coming soon"
+            badge="New"
             onPress={() => setDuelsOpen(true)}
           />
         </View>
@@ -321,7 +321,7 @@ export default function GameMasterScreen() {
 
       {/* Modals (shared BottomSheet shell, above the bottom nav) */}
       <PublicGamesModal visible={publicsOpen} onClose={closePublics} />
-      <DuelsPreview visible={duelsOpen} onClose={() => setDuelsOpen(false)} />
+      <DuelsSheet visible={duelsOpen} onClose={() => setDuelsOpen(false)} />
       <ProfileSheet visible={profileOpen} onClose={() => setProfileOpen(false)} />
 
       <ConfirmDialog

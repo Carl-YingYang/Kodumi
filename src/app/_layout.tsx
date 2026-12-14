@@ -143,6 +143,9 @@ function RootNavigator() {
         <Stack.Screen name="settings" />
         <Stack.Screen name="game/[gameId]" />
         <Stack.Screen name="discover/[gameId]" />
+        <Stack.Screen name="skybound/index" />
+        <Stack.Screen name="skybound/play" />
+        <Stack.Screen name="skybound/results" />
         <Stack.Screen name="(auth)/sign-in" />
         <Stack.Screen name="(auth)/sign-up" />
         <Stack.Screen name="(auth)/forgot-password" />
