@@ -2,17 +2,17 @@
   "id": "freelancing-client-management",
   "title": "Freelancing & Client Management",
   "language": "freelancing",
-  "description": "Start freelancing step by step: choose a niche, build a portfolio, write proposals, price fairly and keep great clients coming back.",
+  "description": "Learn to offer project-based services professionally: choose a service and niche, build a portfolio and profile, pitch clients, scope and price work, agree on terms, communicate, deliver, collect payment and plan sustainable growth.",
   "difficulty": "beginner",
   "difficultyStars": 2,
   "available": true,
   "accent": "mint",
   "objectives": [
-    "Explain how freelancing works from finding a client to getting paid",
-    "Choose a service and niche that fit your skills",
-    "Build a simple portfolio and a professional profile",
-    "Write clear proposals and price your work fairly",
-    "Communicate well and turn good projects into long-term clients"
+    "Explain the project-based freelance workflow and the responsibilities it involves.",
+    "Choose a service and niche that fit demonstrated skills.",
+    "Build a truthful portfolio, profile and targeted proposal.",
+    "Estimate a sustainable price and define measurable project scope.",
+    "Use written agreements, safe payment practices, accurate records and realistic career plans."
   ],
   "modules": [
     {
@@ -325,7 +325,7 @@
             },
             {
               "id": "fl-l01-how-freelancing-works-q4-l1",
-              "text": "Marco, a college student, agreed to design a bakery logo for ₱1,500 and has just delivered the…"
+              "text": "Marco, a college student, agreed to design a bakery logo for ₱1,500 and has just delivered the final logo file."
             },
             {
               "id": "fl-l01-how-freelancing-works-q4-l2",
@@ -349,7 +349,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l01-how-freelancing-works-q4-l0",
-              "rightId": "fl-l01-how-freelancing-works-q4-r2"
+              "rightId": "fl-l01-how-freelancing-works-q4-r0"
             },
             {
               "leftId": "fl-l01-how-freelancing-works-q4-l1",
@@ -357,7 +357,7 @@
             },
             {
               "leftId": "fl-l01-how-freelancing-works-q4-l2",
-              "rightId": "fl-l01-how-freelancing-works-q4-r0"
+              "rightId": "fl-l01-how-freelancing-works-q4-r2"
             }
           ]
         },
@@ -649,19 +649,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l01-how-freelancing-works-i7-l0",
-              "rightId": "fl-l01-how-freelancing-works-i7-r3"
+              "rightId": "fl-l01-how-freelancing-works-i7-r0"
             },
             {
               "leftId": "fl-l01-how-freelancing-works-i7-l1",
-              "rightId": "fl-l01-how-freelancing-works-i7-r2"
-            },
-            {
-              "leftId": "fl-l01-how-freelancing-works-i7-l2",
               "rightId": "fl-l01-how-freelancing-works-i7-r1"
             },
             {
+              "leftId": "fl-l01-how-freelancing-works-i7-l2",
+              "rightId": "fl-l01-how-freelancing-works-i7-r2"
+            },
+            {
               "leftId": "fl-l01-how-freelancing-works-i7-l3",
-              "rightId": "fl-l01-how-freelancing-works-i7-r0"
+              "rightId": "fl-l01-how-freelancing-works-i7-r3"
             }
           ]
         },
@@ -1074,11 +1074,11 @@
             },
             {
               "id": "fl-l02-service-and-niche-q4-l1",
-              "text": "A freelancer describes herself as: 'I do social media design for local food businesses.' Which…"
+              "text": "A freelancer describes herself as: 'I do social media design for local food businesses.' Which part is the service and which is the niche?"
             },
             {
               "id": "fl-l02-service-and-niche-q4-l2",
-              "text": "Bea is a stay-at-home parent who is organized, fast with email, and comfortable with…"
+              "text": "Bea is a stay-at-home parent who is organized, fast with email, and comfortable with spreadsheets. Which starting service fits her current skills best?"
             }
           ],
           "right": [
@@ -1098,7 +1098,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l02-service-and-niche-q4-l0",
-              "rightId": "fl-l02-service-and-niche-q4-r2"
+              "rightId": "fl-l02-service-and-niche-q4-r0"
             },
             {
               "leftId": "fl-l02-service-and-niche-q4-l1",
@@ -1106,7 +1106,7 @@
             },
             {
               "leftId": "fl-l02-service-and-niche-q4-l2",
-              "rightId": "fl-l02-service-and-niche-q4-r0"
+              "rightId": "fl-l02-service-and-niche-q4-r2"
             }
           ]
         },
@@ -1410,19 +1410,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l02-service-and-niche-i7-l0",
-              "rightId": "fl-l02-service-and-niche-i7-r3"
+              "rightId": "fl-l02-service-and-niche-i7-r0"
             },
             {
               "leftId": "fl-l02-service-and-niche-i7-l1",
-              "rightId": "fl-l02-service-and-niche-i7-r2"
-            },
-            {
-              "leftId": "fl-l02-service-and-niche-i7-l2",
               "rightId": "fl-l02-service-and-niche-i7-r1"
             },
             {
+              "leftId": "fl-l02-service-and-niche-i7-l2",
+              "rightId": "fl-l02-service-and-niche-i7-r2"
+            },
+            {
               "leftId": "fl-l02-service-and-niche-i7-l3",
-              "rightId": "fl-l02-service-and-niche-i7-r0"
+              "rightId": "fl-l02-service-and-niche-i7-r3"
             }
           ]
         },
@@ -1835,7 +1835,7 @@
             },
             {
               "id": "fl-l03-simple-portfolio-q4-l1",
-              "text": "A student designer has no paid clients yet but wants to win logo work. What is a sensible…"
+              "text": "A student designer has no paid clients yet but wants to win logo work. What is a sensible portfolio move?"
             },
             {
               "id": "fl-l03-simple-portfolio-q4-l2",
@@ -1859,7 +1859,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l03-simple-portfolio-q4-l0",
-              "rightId": "fl-l03-simple-portfolio-q4-r2"
+              "rightId": "fl-l03-simple-portfolio-q4-r0"
             },
             {
               "leftId": "fl-l03-simple-portfolio-q4-l1",
@@ -1867,7 +1867,7 @@
             },
             {
               "leftId": "fl-l03-simple-portfolio-q4-l2",
-              "rightId": "fl-l03-simple-portfolio-q4-r0"
+              "rightId": "fl-l03-simple-portfolio-q4-r2"
             }
           ]
         },
@@ -2156,19 +2156,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l03-simple-portfolio-i7-l0",
-              "rightId": "fl-l03-simple-portfolio-i7-r3"
+              "rightId": "fl-l03-simple-portfolio-i7-r0"
             },
             {
               "leftId": "fl-l03-simple-portfolio-i7-l1",
-              "rightId": "fl-l03-simple-portfolio-i7-r2"
-            },
-            {
-              "leftId": "fl-l03-simple-portfolio-i7-l2",
               "rightId": "fl-l03-simple-portfolio-i7-r1"
             },
             {
+              "leftId": "fl-l03-simple-portfolio-i7-l2",
+              "rightId": "fl-l03-simple-portfolio-i7-r2"
+            },
+            {
               "leftId": "fl-l03-simple-portfolio-i7-l3",
-              "rightId": "fl-l03-simple-portfolio-i7-r0"
+              "rightId": "fl-l03-simple-portfolio-i7-r3"
             }
           ]
         },
@@ -2562,7 +2562,7 @@
             },
             {
               "id": "fl-l04-freelancer-profile-q4-l1",
-              "text": "Paolo is building his first profile as a virtual assistant. Which headline is the most…"
+              "text": "Paolo is building his first profile as a virtual assistant. Which headline is the most specific and client-focused?"
             },
             {
               "id": "fl-l04-freelancer-profile-q4-l2",
@@ -2572,7 +2572,7 @@
           "right": [
             {
               "id": "fl-l04-freelancer-profile-q4-r2",
-              "text": "A profile stays public and represents you to all clients, while a proposal answers one…"
+              "text": "A profile stays public and represents you to all clients, while a proposal answers one specific job post."
             },
             {
               "id": "fl-l04-freelancer-profile-q4-r1",
@@ -2586,7 +2586,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l04-freelancer-profile-q4-l0",
-              "rightId": "fl-l04-freelancer-profile-q4-r2"
+              "rightId": "fl-l04-freelancer-profile-q4-r0"
             },
             {
               "leftId": "fl-l04-freelancer-profile-q4-l1",
@@ -2594,7 +2594,7 @@
             },
             {
               "leftId": "fl-l04-freelancer-profile-q4-l2",
-              "rightId": "fl-l04-freelancer-profile-q4-r0"
+              "rightId": "fl-l04-freelancer-profile-q4-r2"
             }
           ]
         },
@@ -2898,19 +2898,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l04-freelancer-profile-i7-l0",
-              "rightId": "fl-l04-freelancer-profile-i7-r3"
+              "rightId": "fl-l04-freelancer-profile-i7-r0"
             },
             {
               "leftId": "fl-l04-freelancer-profile-i7-l1",
-              "rightId": "fl-l04-freelancer-profile-i7-r2"
-            },
-            {
-              "leftId": "fl-l04-freelancer-profile-i7-l2",
               "rightId": "fl-l04-freelancer-profile-i7-r1"
             },
             {
+              "leftId": "fl-l04-freelancer-profile-i7-l2",
+              "rightId": "fl-l04-freelancer-profile-i7-r2"
+            },
+            {
               "leftId": "fl-l04-freelancer-profile-i7-l3",
-              "rightId": "fl-l04-freelancer-profile-i7-r0"
+              "rightId": "fl-l04-freelancer-profile-i7-r3"
             }
           ]
         },
@@ -3310,7 +3310,7 @@
             },
             {
               "id": "fl-l05-client-proposals-q4-l1",
-              "text": "A job post asks for a menu redesign for a small carinderia, with the current menu attached…"
+              "text": "A job post asks for a menu redesign for a small carinderia, with the current menu attached as a sample."
             },
             {
               "id": "fl-l05-client-proposals-q4-l2",
@@ -3324,7 +3324,7 @@
             },
             {
               "id": "fl-l05-client-proposals-q4-r1",
-              "text": "Your posted menu looks text-heavy, so I would reorganize it into clear sections with prices…"
+              "text": "Your posted menu looks text-heavy, so I would reorganize it into clear sections with bold prices."
             },
             {
               "id": "fl-l05-client-proposals-q4-r0",
@@ -3334,7 +3334,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l05-client-proposals-q4-l0",
-              "rightId": "fl-l05-client-proposals-q4-r2"
+              "rightId": "fl-l05-client-proposals-q4-r0"
             },
             {
               "leftId": "fl-l05-client-proposals-q4-l1",
@@ -3342,7 +3342,7 @@
             },
             {
               "leftId": "fl-l05-client-proposals-q4-l2",
-              "rightId": "fl-l05-client-proposals-q4-r0"
+              "rightId": "fl-l05-client-proposals-q4-r2"
             }
           ]
         },
@@ -3623,19 +3623,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l05-client-proposals-i7-l0",
-              "rightId": "fl-l05-client-proposals-i7-r3"
+              "rightId": "fl-l05-client-proposals-i7-r0"
             },
             {
               "leftId": "fl-l05-client-proposals-i7-l1",
-              "rightId": "fl-l05-client-proposals-i7-r2"
-            },
-            {
-              "leftId": "fl-l05-client-proposals-i7-l2",
               "rightId": "fl-l05-client-proposals-i7-r1"
             },
             {
+              "leftId": "fl-l05-client-proposals-i7-l2",
+              "rightId": "fl-l05-client-proposals-i7-r2"
+            },
+            {
               "leftId": "fl-l05-client-proposals-i7-l3",
-              "rightId": "fl-l05-client-proposals-i7-r0"
+              "rightId": "fl-l05-client-proposals-i7-r3"
             }
           ]
         },
@@ -4039,7 +4039,7 @@
             },
             {
               "id": "fl-l06-pricing-and-scope-q4-l1",
-              "text": "An editor charges ₱800 per article. A client needs six articles edited. Which project price is…"
+              "text": "An editor charges ₱800 per article. A client needs six articles edited. Which project price is consistent with that rate?"
             },
             {
               "id": "fl-l06-pricing-and-scope-q4-l2",
@@ -4063,7 +4063,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l06-pricing-and-scope-q4-l0",
-              "rightId": "fl-l06-pricing-and-scope-q4-r2"
+              "rightId": "fl-l06-pricing-and-scope-q4-r0"
             },
             {
               "leftId": "fl-l06-pricing-and-scope-q4-l1",
@@ -4071,7 +4071,7 @@
             },
             {
               "leftId": "fl-l06-pricing-and-scope-q4-l2",
-              "rightId": "fl-l06-pricing-and-scope-q4-r0"
+              "rightId": "fl-l06-pricing-and-scope-q4-r2"
             }
           ]
         },
@@ -4361,19 +4361,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l06-pricing-and-scope-i7-l0",
-              "rightId": "fl-l06-pricing-and-scope-i7-r3"
+              "rightId": "fl-l06-pricing-and-scope-i7-r0"
             },
             {
               "leftId": "fl-l06-pricing-and-scope-i7-l1",
-              "rightId": "fl-l06-pricing-and-scope-i7-r2"
-            },
-            {
-              "leftId": "fl-l06-pricing-and-scope-i7-l2",
               "rightId": "fl-l06-pricing-and-scope-i7-r1"
             },
             {
+              "leftId": "fl-l06-pricing-and-scope-i7-l2",
+              "rightId": "fl-l06-pricing-and-scope-i7-r2"
+            },
+            {
               "leftId": "fl-l06-pricing-and-scope-i7-l3",
-              "rightId": "fl-l06-pricing-and-scope-i7-r0"
+              "rightId": "fl-l06-pricing-and-scope-i7-r3"
             }
           ]
         },
@@ -4827,7 +4827,7 @@
             },
             {
               "id": "fl-l07-client-briefs-requirements-q4-l1",
-              "text": "A brief says: 'Clean up our customer chat replies and make them friendlier.' The virtual…"
+              "text": "A brief says: 'Clean up our customer chat replies and make them friendlier.' The virtual assistant is unsure what friendlier means for this brand."
             },
             {
               "id": "fl-l07-client-briefs-requirements-q4-l2",
@@ -4851,7 +4851,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l07-client-briefs-requirements-q4-l0",
-              "rightId": "fl-l07-client-briefs-requirements-q4-r2"
+              "rightId": "fl-l07-client-briefs-requirements-q4-r0"
             },
             {
               "leftId": "fl-l07-client-briefs-requirements-q4-l1",
@@ -4859,7 +4859,7 @@
             },
             {
               "leftId": "fl-l07-client-briefs-requirements-q4-l2",
-              "rightId": "fl-l07-client-briefs-requirements-q4-r0"
+              "rightId": "fl-l07-client-briefs-requirements-q4-r2"
             }
           ]
         },
@@ -5145,19 +5145,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l07-client-briefs-requirements-i7-l0",
-              "rightId": "fl-l07-client-briefs-requirements-i7-r3"
+              "rightId": "fl-l07-client-briefs-requirements-i7-r0"
             },
             {
               "leftId": "fl-l07-client-briefs-requirements-i7-l1",
-              "rightId": "fl-l07-client-briefs-requirements-i7-r2"
-            },
-            {
-              "leftId": "fl-l07-client-briefs-requirements-i7-l2",
               "rightId": "fl-l07-client-briefs-requirements-i7-r1"
             },
             {
+              "leftId": "fl-l07-client-briefs-requirements-i7-l2",
+              "rightId": "fl-l07-client-briefs-requirements-i7-r2"
+            },
+            {
               "leftId": "fl-l07-client-briefs-requirements-i7-l3",
-              "rightId": "fl-l07-client-briefs-requirements-i7-r0"
+              "rightId": "fl-l07-client-briefs-requirements-i7-r3"
             }
           ]
         },
@@ -5551,7 +5551,7 @@
             },
             {
               "id": "fl-l08-client-communication-q4-l1",
-              "text": "A designer realizes she will be two days late with logo drafts because of a family emergency…"
+              "text": "A designer realizes she will be two days late with logo drafts because of a family emergency. What is the professional move?"
             },
             {
               "id": "fl-l08-client-communication-q4-l2",
@@ -5575,7 +5575,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l08-client-communication-q4-l0",
-              "rightId": "fl-l08-client-communication-q4-r2"
+              "rightId": "fl-l08-client-communication-q4-r0"
             },
             {
               "leftId": "fl-l08-client-communication-q4-l1",
@@ -5583,7 +5583,7 @@
             },
             {
               "leftId": "fl-l08-client-communication-q4-l2",
-              "rightId": "fl-l08-client-communication-q4-r0"
+              "rightId": "fl-l08-client-communication-q4-r2"
             }
           ]
         },
@@ -5882,19 +5882,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l08-client-communication-i7-l0",
-              "rightId": "fl-l08-client-communication-i7-r3"
+              "rightId": "fl-l08-client-communication-i7-r0"
             },
             {
               "leftId": "fl-l08-client-communication-i7-l1",
-              "rightId": "fl-l08-client-communication-i7-r2"
-            },
-            {
-              "leftId": "fl-l08-client-communication-i7-l2",
               "rightId": "fl-l08-client-communication-i7-r1"
             },
             {
+              "leftId": "fl-l08-client-communication-i7-l2",
+              "rightId": "fl-l08-client-communication-i7-r2"
+            },
+            {
               "leftId": "fl-l08-client-communication-i7-l3",
-              "rightId": "fl-l08-client-communication-i7-r0"
+              "rightId": "fl-l08-client-communication-i7-r3"
             }
           ]
         },
@@ -6288,7 +6288,7 @@
             },
             {
               "id": "fl-l09-delivering-and-revisions-q4-l1",
-              "text": "The deal included one free revision round. After the freelancer completed that round, the…"
+              "text": "The deal included one free revision round. After the freelancer completed that round, the client asked for a completely new article on a different topic. What is fair?"
             },
             {
               "id": "fl-l09-delivering-and-revisions-q4-l2",
@@ -6312,7 +6312,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l09-delivering-and-revisions-q4-l0",
-              "rightId": "fl-l09-delivering-and-revisions-q4-r2"
+              "rightId": "fl-l09-delivering-and-revisions-q4-r0"
             },
             {
               "leftId": "fl-l09-delivering-and-revisions-q4-l1",
@@ -6320,7 +6320,7 @@
             },
             {
               "leftId": "fl-l09-delivering-and-revisions-q4-l2",
-              "rightId": "fl-l09-delivering-and-revisions-q4-r0"
+              "rightId": "fl-l09-delivering-and-revisions-q4-r2"
             }
           ]
         },
@@ -6614,19 +6614,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l09-delivering-and-revisions-i7-l0",
-              "rightId": "fl-l09-delivering-and-revisions-i7-r3"
+              "rightId": "fl-l09-delivering-and-revisions-i7-r0"
             },
             {
               "leftId": "fl-l09-delivering-and-revisions-i7-l1",
-              "rightId": "fl-l09-delivering-and-revisions-i7-r2"
-            },
-            {
-              "leftId": "fl-l09-delivering-and-revisions-i7-l2",
               "rightId": "fl-l09-delivering-and-revisions-i7-r1"
             },
             {
+              "leftId": "fl-l09-delivering-and-revisions-i7-l2",
+              "rightId": "fl-l09-delivering-and-revisions-i7-r2"
+            },
+            {
               "leftId": "fl-l09-delivering-and-revisions-i7-l3",
-              "rightId": "fl-l09-delivering-and-revisions-i7-r0"
+              "rightId": "fl-l09-delivering-and-revisions-i7-r3"
             }
           ]
         },
@@ -7030,7 +7030,7 @@
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q4-l1",
-              "text": "A writer finished six articles at ₱800 each, and the client accepted all of them. What is the…"
+              "text": "A writer finished six articles at ₱800 each, and the client accepted all of them. What is the right next step?"
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q4-l2",
@@ -7040,7 +7040,7 @@
           "right": [
             {
               "id": "fl-l10-invoices-payments-relationships-q4-r2",
-              "text": "A short, polite message restating the invoice amount and asking if anything is needed to…"
+              "text": "A short, polite message restating the invoice amount and asking if anything is needed to process the payment."
             },
             {
               "id": "fl-l10-invoices-payments-relationships-q4-r1",
@@ -7054,7 +7054,7 @@
           "correctPairs": [
             {
               "leftId": "fl-l10-invoices-payments-relationships-q4-l0",
-              "rightId": "fl-l10-invoices-payments-relationships-q4-r2"
+              "rightId": "fl-l10-invoices-payments-relationships-q4-r0"
             },
             {
               "leftId": "fl-l10-invoices-payments-relationships-q4-l1",
@@ -7062,7 +7062,7 @@
             },
             {
               "leftId": "fl-l10-invoices-payments-relationships-q4-l2",
-              "rightId": "fl-l10-invoices-payments-relationships-q4-r0"
+              "rightId": "fl-l10-invoices-payments-relationships-q4-r2"
             }
           ]
         },
@@ -7351,19 +7351,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l10-invoices-payments-relationships-i7-l0",
-              "rightId": "fl-l10-invoices-payments-relationships-i7-r3"
+              "rightId": "fl-l10-invoices-payments-relationships-i7-r0"
             },
             {
               "leftId": "fl-l10-invoices-payments-relationships-i7-l1",
-              "rightId": "fl-l10-invoices-payments-relationships-i7-r2"
-            },
-            {
-              "leftId": "fl-l10-invoices-payments-relationships-i7-l2",
               "rightId": "fl-l10-invoices-payments-relationships-i7-r1"
             },
             {
+              "leftId": "fl-l10-invoices-payments-relationships-i7-l2",
+              "rightId": "fl-l10-invoices-payments-relationships-i7-r2"
+            },
+            {
               "leftId": "fl-l10-invoices-payments-relationships-i7-l3",
-              "rightId": "fl-l10-invoices-payments-relationships-i7-r0"
+              "rightId": "fl-l10-invoices-payments-relationships-i7-r3"
             }
           ]
         },
@@ -7708,19 +7708,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l11-contracts-and-agreements-q2-l0",
-              "rightId": "fl-l11-contracts-and-agreements-q2-r3"
+              "rightId": "fl-l11-contracts-and-agreements-q2-r0"
             },
             {
               "leftId": "fl-l11-contracts-and-agreements-q2-l1",
-              "rightId": "fl-l11-contracts-and-agreements-q2-r2"
-            },
-            {
-              "leftId": "fl-l11-contracts-and-agreements-q2-l2",
               "rightId": "fl-l11-contracts-and-agreements-q2-r1"
             },
             {
+              "leftId": "fl-l11-contracts-and-agreements-q2-l2",
+              "rightId": "fl-l11-contracts-and-agreements-q2-r2"
+            },
+            {
               "leftId": "fl-l11-contracts-and-agreements-q2-l3",
-              "rightId": "fl-l11-contracts-and-agreements-q2-r0"
+              "rightId": "fl-l11-contracts-and-agreements-q2-r3"
             }
           ]
         },
@@ -8184,19 +8184,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l11-contracts-and-agreements-i10-l0",
-              "rightId": "fl-l11-contracts-and-agreements-i10-r3"
+              "rightId": "fl-l11-contracts-and-agreements-i10-r0"
             },
             {
               "leftId": "fl-l11-contracts-and-agreements-i10-l1",
-              "rightId": "fl-l11-contracts-and-agreements-i10-r2"
-            },
-            {
-              "leftId": "fl-l11-contracts-and-agreements-i10-l2",
               "rightId": "fl-l11-contracts-and-agreements-i10-r1"
             },
             {
+              "leftId": "fl-l11-contracts-and-agreements-i10-l2",
+              "rightId": "fl-l11-contracts-and-agreements-i10-r2"
+            },
+            {
               "leftId": "fl-l11-contracts-and-agreements-i10-l3",
-              "rightId": "fl-l11-contracts-and-agreements-i10-r0"
+              "rightId": "fl-l11-contracts-and-agreements-i10-r3"
             }
           ]
         },
@@ -8372,19 +8372,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l12-time-and-deadlines-q2-l0",
-              "rightId": "fl-l12-time-and-deadlines-q2-r3"
+              "rightId": "fl-l12-time-and-deadlines-q2-r0"
             },
             {
               "leftId": "fl-l12-time-and-deadlines-q2-l1",
-              "rightId": "fl-l12-time-and-deadlines-q2-r2"
-            },
-            {
-              "leftId": "fl-l12-time-and-deadlines-q2-l2",
               "rightId": "fl-l12-time-and-deadlines-q2-r1"
             },
             {
+              "leftId": "fl-l12-time-and-deadlines-q2-l2",
+              "rightId": "fl-l12-time-and-deadlines-q2-r2"
+            },
+            {
               "leftId": "fl-l12-time-and-deadlines-q2-l3",
-              "rightId": "fl-l12-time-and-deadlines-q2-r0"
+              "rightId": "fl-l12-time-and-deadlines-q2-r3"
             }
           ]
         },
@@ -8848,19 +8848,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l12-time-and-deadlines-i10-l0",
-              "rightId": "fl-l12-time-and-deadlines-i10-r3"
+              "rightId": "fl-l12-time-and-deadlines-i10-r0"
             },
             {
               "leftId": "fl-l12-time-and-deadlines-i10-l1",
-              "rightId": "fl-l12-time-and-deadlines-i10-r2"
-            },
-            {
-              "leftId": "fl-l12-time-and-deadlines-i10-l2",
               "rightId": "fl-l12-time-and-deadlines-i10-r1"
             },
             {
+              "leftId": "fl-l12-time-and-deadlines-i10-l2",
+              "rightId": "fl-l12-time-and-deadlines-i10-r2"
+            },
+            {
               "leftId": "fl-l12-time-and-deadlines-i10-l3",
-              "rightId": "fl-l12-time-and-deadlines-i10-r0"
+              "rightId": "fl-l12-time-and-deadlines-i10-r3"
             }
           ]
         },
@@ -9036,19 +9036,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l13-money-records-and-tax-q2-l0",
-              "rightId": "fl-l13-money-records-and-tax-q2-r3"
+              "rightId": "fl-l13-money-records-and-tax-q2-r0"
             },
             {
               "leftId": "fl-l13-money-records-and-tax-q2-l1",
-              "rightId": "fl-l13-money-records-and-tax-q2-r2"
-            },
-            {
-              "leftId": "fl-l13-money-records-and-tax-q2-l2",
               "rightId": "fl-l13-money-records-and-tax-q2-r1"
             },
             {
+              "leftId": "fl-l13-money-records-and-tax-q2-l2",
+              "rightId": "fl-l13-money-records-and-tax-q2-r2"
+            },
+            {
               "leftId": "fl-l13-money-records-and-tax-q2-l3",
-              "rightId": "fl-l13-money-records-and-tax-q2-r0"
+              "rightId": "fl-l13-money-records-and-tax-q2-r3"
             }
           ]
         },
@@ -9562,19 +9562,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l13-money-records-and-tax-i11-l0",
-              "rightId": "fl-l13-money-records-and-tax-i11-r3"
+              "rightId": "fl-l13-money-records-and-tax-i11-r0"
             },
             {
               "leftId": "fl-l13-money-records-and-tax-i11-l1",
-              "rightId": "fl-l13-money-records-and-tax-i11-r2"
-            },
-            {
-              "leftId": "fl-l13-money-records-and-tax-i11-l2",
               "rightId": "fl-l13-money-records-and-tax-i11-r1"
             },
             {
+              "leftId": "fl-l13-money-records-and-tax-i11-l2",
+              "rightId": "fl-l13-money-records-and-tax-i11-r2"
+            },
+            {
               "leftId": "fl-l13-money-records-and-tax-i11-l3",
-              "rightId": "fl-l13-money-records-and-tax-i11-r0"
+              "rightId": "fl-l13-money-records-and-tax-i11-r3"
             }
           ]
         }
@@ -9708,19 +9708,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l14-getting-paid-safely-q2-l0",
-              "rightId": "fl-l14-getting-paid-safely-q2-r3"
+              "rightId": "fl-l14-getting-paid-safely-q2-r0"
             },
             {
               "leftId": "fl-l14-getting-paid-safely-q2-l1",
-              "rightId": "fl-l14-getting-paid-safely-q2-r2"
-            },
-            {
-              "leftId": "fl-l14-getting-paid-safely-q2-l2",
               "rightId": "fl-l14-getting-paid-safely-q2-r1"
             },
             {
+              "leftId": "fl-l14-getting-paid-safely-q2-l2",
+              "rightId": "fl-l14-getting-paid-safely-q2-r2"
+            },
+            {
               "leftId": "fl-l14-getting-paid-safely-q2-l3",
-              "rightId": "fl-l14-getting-paid-safely-q2-r0"
+              "rightId": "fl-l14-getting-paid-safely-q2-r3"
             }
           ]
         },
@@ -10234,19 +10234,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l14-getting-paid-safely-i11-l0",
-              "rightId": "fl-l14-getting-paid-safely-i11-r3"
+              "rightId": "fl-l14-getting-paid-safely-i11-r0"
             },
             {
               "leftId": "fl-l14-getting-paid-safely-i11-l1",
-              "rightId": "fl-l14-getting-paid-safely-i11-r2"
-            },
-            {
-              "leftId": "fl-l14-getting-paid-safely-i11-l2",
               "rightId": "fl-l14-getting-paid-safely-i11-r1"
             },
             {
+              "leftId": "fl-l14-getting-paid-safely-i11-l2",
+              "rightId": "fl-l14-getting-paid-safely-i11-r2"
+            },
+            {
               "leftId": "fl-l14-getting-paid-safely-i11-l3",
-              "rightId": "fl-l14-getting-paid-safely-i11-r0"
+              "rightId": "fl-l14-getting-paid-safely-i11-r3"
             }
           ]
         }
@@ -10383,19 +10383,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l15-finding-more-clients-q2-l0",
-              "rightId": "fl-l15-finding-more-clients-q2-r3"
+              "rightId": "fl-l15-finding-more-clients-q2-r0"
             },
             {
               "leftId": "fl-l15-finding-more-clients-q2-l1",
-              "rightId": "fl-l15-finding-more-clients-q2-r2"
-            },
-            {
-              "leftId": "fl-l15-finding-more-clients-q2-l2",
               "rightId": "fl-l15-finding-more-clients-q2-r1"
             },
             {
+              "leftId": "fl-l15-finding-more-clients-q2-l2",
+              "rightId": "fl-l15-finding-more-clients-q2-r2"
+            },
+            {
               "leftId": "fl-l15-finding-more-clients-q2-l3",
-              "rightId": "fl-l15-finding-more-clients-q2-r0"
+              "rightId": "fl-l15-finding-more-clients-q2-r3"
             }
           ]
         },
@@ -10859,19 +10859,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l15-finding-more-clients-i10-l0",
-              "rightId": "fl-l15-finding-more-clients-i10-r3"
+              "rightId": "fl-l15-finding-more-clients-i10-r0"
             },
             {
               "leftId": "fl-l15-finding-more-clients-i10-l1",
-              "rightId": "fl-l15-finding-more-clients-i10-r2"
-            },
-            {
-              "leftId": "fl-l15-finding-more-clients-i10-l2",
               "rightId": "fl-l15-finding-more-clients-i10-r1"
             },
             {
+              "leftId": "fl-l15-finding-more-clients-i10-l2",
+              "rightId": "fl-l15-finding-more-clients-i10-r2"
+            },
+            {
               "leftId": "fl-l15-finding-more-clients-i10-l3",
-              "rightId": "fl-l15-finding-more-clients-i10-r0"
+              "rightId": "fl-l15-finding-more-clients-i10-r3"
             }
           ]
         },
@@ -11037,19 +11037,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l16-raising-your-rates-q2-l0",
-              "rightId": "fl-l16-raising-your-rates-q2-r3"
+              "rightId": "fl-l16-raising-your-rates-q2-r0"
             },
             {
               "leftId": "fl-l16-raising-your-rates-q2-l1",
-              "rightId": "fl-l16-raising-your-rates-q2-r2"
-            },
-            {
-              "leftId": "fl-l16-raising-your-rates-q2-l2",
               "rightId": "fl-l16-raising-your-rates-q2-r1"
             },
             {
+              "leftId": "fl-l16-raising-your-rates-q2-l2",
+              "rightId": "fl-l16-raising-your-rates-q2-r2"
+            },
+            {
               "leftId": "fl-l16-raising-your-rates-q2-l3",
-              "rightId": "fl-l16-raising-your-rates-q2-r0"
+              "rightId": "fl-l16-raising-your-rates-q2-r3"
             }
           ]
         },
@@ -11513,19 +11513,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l16-raising-your-rates-i10-l0",
-              "rightId": "fl-l16-raising-your-rates-i10-r3"
+              "rightId": "fl-l16-raising-your-rates-i10-r0"
             },
             {
               "leftId": "fl-l16-raising-your-rates-i10-l1",
-              "rightId": "fl-l16-raising-your-rates-i10-r2"
-            },
-            {
-              "leftId": "fl-l16-raising-your-rates-i10-l2",
               "rightId": "fl-l16-raising-your-rates-i10-r1"
             },
             {
+              "leftId": "fl-l16-raising-your-rates-i10-l2",
+              "rightId": "fl-l16-raising-your-rates-i10-r2"
+            },
+            {
               "leftId": "fl-l16-raising-your-rates-i10-l3",
-              "rightId": "fl-l16-raising-your-rates-i10-r0"
+              "rightId": "fl-l16-raising-your-rates-i10-r3"
             }
           ]
         },
@@ -11701,19 +11701,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l17-difficult-clients-and-boundaries-q2-l0",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r3"
+              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r0"
             },
             {
               "leftId": "fl-l17-difficult-clients-and-boundaries-q2-l1",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r2"
-            },
-            {
-              "leftId": "fl-l17-difficult-clients-and-boundaries-q2-l2",
               "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r1"
             },
             {
+              "leftId": "fl-l17-difficult-clients-and-boundaries-q2-l2",
+              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r2"
+            },
+            {
               "leftId": "fl-l17-difficult-clients-and-boundaries-q2-l3",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r0"
+              "rightId": "fl-l17-difficult-clients-and-boundaries-q2-r3"
             }
           ]
         },
@@ -12177,19 +12177,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l17-difficult-clients-and-boundaries-i10-l0",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r3"
+              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r0"
             },
             {
               "leftId": "fl-l17-difficult-clients-and-boundaries-i10-l1",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r2"
-            },
-            {
-              "leftId": "fl-l17-difficult-clients-and-boundaries-i10-l2",
               "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r1"
             },
             {
+              "leftId": "fl-l17-difficult-clients-and-boundaries-i10-l2",
+              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r2"
+            },
+            {
               "leftId": "fl-l17-difficult-clients-and-boundaries-i10-l3",
-              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r0"
+              "rightId": "fl-l17-difficult-clients-and-boundaries-i10-r3"
             }
           ]
         },
@@ -12374,19 +12374,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l18-planning-your-freelance-future-q2-l0",
-              "rightId": "fl-l18-planning-your-freelance-future-q2-r3"
+              "rightId": "fl-l18-planning-your-freelance-future-q2-r0"
             },
             {
               "leftId": "fl-l18-planning-your-freelance-future-q2-l1",
-              "rightId": "fl-l18-planning-your-freelance-future-q2-r2"
-            },
-            {
-              "leftId": "fl-l18-planning-your-freelance-future-q2-l2",
               "rightId": "fl-l18-planning-your-freelance-future-q2-r1"
             },
             {
+              "leftId": "fl-l18-planning-your-freelance-future-q2-l2",
+              "rightId": "fl-l18-planning-your-freelance-future-q2-r2"
+            },
+            {
               "leftId": "fl-l18-planning-your-freelance-future-q2-l3",
-              "rightId": "fl-l18-planning-your-freelance-future-q2-r0"
+              "rightId": "fl-l18-planning-your-freelance-future-q2-r3"
             }
           ]
         },
@@ -12850,19 +12850,19 @@
           "correctPairs": [
             {
               "leftId": "fl-l18-planning-your-freelance-future-i10-l0",
-              "rightId": "fl-l18-planning-your-freelance-future-i10-r3"
+              "rightId": "fl-l18-planning-your-freelance-future-i10-r0"
             },
             {
               "leftId": "fl-l18-planning-your-freelance-future-i10-l1",
-              "rightId": "fl-l18-planning-your-freelance-future-i10-r2"
-            },
-            {
-              "leftId": "fl-l18-planning-your-freelance-future-i10-l2",
               "rightId": "fl-l18-planning-your-freelance-future-i10-r1"
             },
             {
+              "leftId": "fl-l18-planning-your-freelance-future-i10-l2",
+              "rightId": "fl-l18-planning-your-freelance-future-i10-r2"
+            },
+            {
               "leftId": "fl-l18-planning-your-freelance-future-i10-l3",
-              "rightId": "fl-l18-planning-your-freelance-future-i10-r0"
+              "rightId": "fl-l18-planning-your-freelance-future-i10-r3"
             }
           ]
         },
