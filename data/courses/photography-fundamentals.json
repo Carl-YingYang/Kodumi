@@ -325,7 +325,7 @@
             },
             {
               "id": "ph-l01-how-photography-works-q4-l2",
-              "text": "You photograph a dim carinderia counter and the picture comes out dark and blurry. What is the…"
+              "text": "You photograph a dim carinderia counter and the picture comes out dark and blurry. What is the most likely cause?"
             }
           ],
           "right": [
@@ -345,7 +345,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l01-how-photography-works-q4-l0",
-              "rightId": "ph-l01-how-photography-works-q4-r2"
+              "rightId": "ph-l01-how-photography-works-q4-r0"
             },
             {
               "leftId": "ph-l01-how-photography-works-q4-l1",
@@ -353,7 +353,7 @@
             },
             {
               "leftId": "ph-l01-how-photography-works-q4-l2",
-              "rightId": "ph-l01-how-photography-works-q4-r0"
+              "rightId": "ph-l01-how-photography-works-q4-r2"
             }
           ]
         },
@@ -1090,7 +1090,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l02-understanding-exposure-q4-l0",
-              "rightId": "ph-l02-understanding-exposure-q4-r2"
+              "rightId": "ph-l02-understanding-exposure-q4-r0"
             },
             {
               "leftId": "ph-l02-understanding-exposure-q4-l1",
@@ -1098,7 +1098,7 @@
             },
             {
               "leftId": "ph-l02-understanding-exposure-q4-l2",
-              "rightId": "ph-l02-understanding-exposure-q4-r0"
+              "rightId": "ph-l02-understanding-exposure-q4-r2"
             }
           ]
         },
@@ -1655,9 +1655,9 @@
       "id": "ph-l03-focus-sharpness",
       "moduleId": "m1",
       "title": "Focus and Sharpness",
-      "subtitle": "Sharp where it matters most.",
+      "subtitle": "Focus selects a plane; depth of field describes the acceptably sharp range.",
       "intro": {
-        "body": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks. Camera lenses can only make one distance sharp, so you must choose what to focus on. On a phone you do it by tapping: tap the face and the face sharpens while the background softens. Blur has different causes with different cures. If the whole photo is soft, your hand moved or the lens was dirty, so hold with two hands and wipe the lens. If only the background is soft, that is focus working as intended, a pleasant portrait effect. Before posting a product photo, check it at full size: a shot that looks fine small may reveal soft edges when enlarged.",
+        "body": "Focus determines which distance or plane is rendered most sharply. A photograph can still show a range in front of and behind that plane as acceptably sharp; this range is called depth of field. It changes with factors such as aperture, focal length, subject distance and sensor format. On a phone, tap the subject to set focus when the camera offers that control, then steady the device and check the result. In a portrait, focus on the important detail, often the nearer eye. A very shallow depth of field can blur the background, but it can also leave other important details soft.",
         "cards": [
           {
             "text": "Focus decides which part of your photo is crispest, and sharpness is how clean that detail looks.",
@@ -1873,7 +1873,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l03-focus-sharpness-q4-l0",
-              "rightId": "ph-l03-focus-sharpness-q4-r2"
+              "rightId": "ph-l03-focus-sharpness-q4-r0"
             },
             {
               "leftId": "ph-l03-focus-sharpness-q4-l1",
@@ -1881,7 +1881,7 @@
             },
             {
               "leftId": "ph-l03-focus-sharpness-q4-l2",
-              "rightId": "ph-l03-focus-sharpness-q4-r0"
+              "rightId": "ph-l03-focus-sharpness-q4-r2"
             }
           ]
         },
@@ -2584,7 +2584,7 @@
             },
             {
               "id": "ph-l04-composition-framing-q4-l2",
-              "text": "Your classmate's photo of a school event has a messy wall of posted notices behind the…"
+              "text": "Your classmate's photo of a school event has a messy wall of posted notices behind the speaker. What is the quickest composition fix?"
             }
           ],
           "right": [
@@ -2604,7 +2604,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l04-composition-framing-q4-l0",
-              "rightId": "ph-l04-composition-framing-q4-r2"
+              "rightId": "ph-l04-composition-framing-q4-r0"
             },
             {
               "leftId": "ph-l04-composition-framing-q4-l1",
@@ -2612,7 +2612,7 @@
             },
             {
               "leftId": "ph-l04-composition-framing-q4-l2",
-              "rightId": "ph-l04-composition-framing-q4-r0"
+              "rightId": "ph-l04-composition-framing-q4-r2"
             }
           ]
         },
@@ -3153,9 +3153,9 @@
       "id": "ph-l05-natural-artificial-light",
       "moduleId": "m2",
       "title": "Using Natural and Artificial Light",
-      "subtitle": "Light is your cheapest upgrade.",
+      "subtitle": "Window light changes with direction, distance and diffusion.",
       "intro": {
-        "body": "Light decides whether a photo sings or snoozes, and the cheapest great light is free. Natural light from a window is soft and flattering; put the subject beside it, not in front of it, or you get a silhouette. Overcast days wrap faces and products in soft, even light. The golden hour, shortly after sunrise or before sunset, paints people in warm, gentle light. Artificial light from ceiling bulbs and lamps is convenient but often dim and orange, which turns food yellow and skin tired. Indoors at night, use the brightest neutral lamp and bring it close. Prefer one light source over three competing ones, because mixed light creates odd color casts that are hard to fix.",
+        "body": "Natural light is available daylight, while artificial light comes from sources such as lamps or flashes. Window light is not automatically soft: its quality depends on the size of the apparent light source, distance, clouds, curtains and other diffusion. Move the subject or camera to test front, side and back lighting. When a bright window sits behind the subject, the face may become dark if the camera exposes for the bright window; use exposure compensation, fill light or a different angle when needed. Choose the direction and quality that support the subject rather than following one fixed placement rule.",
         "cards": [
           {
             "text": "Light decides whether a photo sings or snoozes, and the cheapest great light is free.",
@@ -3332,7 +3332,7 @@
             },
             {
               "id": "ph-l05-natural-artificial-light-q4-l2",
-              "text": "Your late-night food photos for your shop look yellow and tired. What is the most practical…"
+              "text": "Your late-night food photos for your shop look yellow and tired. What is the most practical improvement?"
             }
           ],
           "right": [
@@ -3352,7 +3352,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l05-natural-artificial-light-q4-l0",
-              "rightId": "ph-l05-natural-artificial-light-q4-r2"
+              "rightId": "ph-l05-natural-artificial-light-q4-r0"
             },
             {
               "leftId": "ph-l05-natural-artificial-light-q4-l1",
@@ -3360,7 +3360,7 @@
             },
             {
               "leftId": "ph-l05-natural-artificial-light-q4-l2",
-              "rightId": "ph-l05-natural-artificial-light-q4-r0"
+              "rightId": "ph-l05-natural-artificial-light-q4-r2"
             }
           ]
         },
@@ -3890,9 +3890,9 @@
       "id": "ph-l06-people-and-products",
       "moduleId": "m2",
       "title": "Photographing People and Products",
-      "subtitle": "Faces and items deserve different care.",
+      "subtitle": "Choose a background that makes the subject clear and truthful.",
       "intro": {
-        "body": "People and products pose different challenges. With people, your job is comfort: chat first and take warm-up shots, and shoot at eye level rather than towering above them, which distorts faces. Watch the edges so a pole or a passing classmate does not sprout from someone's head. With products, your job is clarity: use a plain background like a white carton or a clean wall, hold steady, and capture the front, a side, and a close-up of the detail that proves quality, like stitching or a label. For an online seller of handmade bags, one tidy shot on a plain table with soft window light outsells a busy one every time. Check every photo at full size before posting.",
+        "body": "For portraits and product photos, make the subject easy to understand and keep distracting details under control. A plain background can help, but it is not always the best choice: the right background depends on the product, brand, context and intended buyer. Use clean light, an intentional angle and enough detail to show important features. For products, represent color and condition honestly; avoid edits that mislead buyers. For people, give clear direction while keeping expressions and poses natural.",
         "cards": [
           {
             "text": "People and products pose different challenges.",
@@ -4089,7 +4089,7 @@
             },
             {
               "id": "ph-l06-people-and-products-q4-l1",
-              "text": "You are documenting a school event and a classmate looks stiff and awkward in photos. What…"
+              "text": "You are documenting a school event and a classmate looks stiff and awkward in photos. What should you try first?"
             },
             {
               "id": "ph-l06-people-and-products-q4-l2",
@@ -4113,7 +4113,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l06-people-and-products-q4-l0",
-              "rightId": "ph-l06-people-and-products-q4-r2"
+              "rightId": "ph-l06-people-and-products-q4-r0"
             },
             {
               "leftId": "ph-l06-people-and-products-q4-l1",
@@ -4121,7 +4121,7 @@
             },
             {
               "leftId": "ph-l06-people-and-products-q4-l2",
-              "rightId": "ph-l06-people-and-products-q4-r0"
+              "rightId": "ph-l06-people-and-products-q4-r2"
             }
           ]
         },
@@ -4810,7 +4810,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l07-basic-photo-editing-q4-l0",
-              "rightId": "ph-l07-basic-photo-editing-q4-r2"
+              "rightId": "ph-l07-basic-photo-editing-q4-r0"
             },
             {
               "leftId": "ph-l07-basic-photo-editing-q4-l1",
@@ -4818,7 +4818,7 @@
             },
             {
               "leftId": "ph-l07-basic-photo-editing-q4-l2",
-              "rightId": "ph-l07-basic-photo-editing-q4-r0"
+              "rightId": "ph-l07-basic-photo-editing-q4-r2"
             }
           ]
         },
@@ -5554,7 +5554,7 @@
           "correctPairs": [
             {
               "leftId": "ph-l08-simple-photo-story-q4-l0",
-              "rightId": "ph-l08-simple-photo-story-q4-r2"
+              "rightId": "ph-l08-simple-photo-story-q4-r0"
             },
             {
               "leftId": "ph-l08-simple-photo-story-q4-l1",
@@ -5562,7 +5562,7 @@
             },
             {
               "leftId": "ph-l08-simple-photo-story-q4-l2",
-              "rightId": "ph-l08-simple-photo-story-q4-r0"
+              "rightId": "ph-l08-simple-photo-story-q4-r2"
             }
           ]
         },
@@ -6084,9 +6084,9 @@
       "id": "ph-l09-quality-of-light",
       "moduleId": "m3",
       "title": "Quality of Light",
-      "subtitle": "Soft light flatters, hard light dramatizes.",
+      "subtitle": "Hardness, softness, color and direction all shape light quality.",
       "intro": {
-        "body": "Light has a quality, not just a quantity. Hard light comes from one small, direct source — the noon sun, a bare bulb — and it draws crisp, dark-edged shadows with strong contrast. Soft light comes from large or diffused sources — a window, a cloudy sky, a thin curtain — and it wraps subjects in gentle, gradual shading. Neither is bad: hard light is dramatic and textured, soft light is flattering and even. When noon sun turns your palengke photos harsh, you do not need new gear. One step into open shade, a curtain over the window, or waiting for a cloud turns the same day into soft, kind light for portraits and products alike.",
+        "body": "Light quality includes how hard or soft the shadows look, the color of the light, its direction and its intensity. A small or direct source often creates harder shadows, while a large or diffused source often creates softer transitions. Golden hour is usually warmer and lower in the sky, but it is not guaranteed to be soft: weather, haze, cloud cover and nearby surfaces change the result. Look at the shadows on the subject and adjust your position, diffusion or reflector to get the effect you want.",
         "cards": [
           {
             "text": "Hard light comes from one small, direct source — noon sun or a bare bulb — drawing crisp, dark shadows.",
@@ -6696,9 +6696,9 @@
       "id": "ph-l10-direction-of-light",
       "moduleId": "m3",
       "title": "Direction of Light",
-      "subtitle": "Where light comes from shapes the story.",
+      "subtitle": "Use front, side and back light for different effects.",
       "intro": {
-        "body": "Once you can read light quality, aim it. Front light lands on the subject face-on: colors read true and shadows hide, which makes it safe for products and ID-style portraits but a little flat. Side light rakes across the subject from one side, revealing texture — woven mats, brick, cheekbones — through long, sculpting shadows. Back light puts the source behind your subject: you get glowing rims and clean silhouettes, but faces go dark unless you expose for them. The free studio is your window. Seat a person facing it for front light, sideways for side light, and put it behind them only when you want the silhouette drama.",
+        "body": "Light direction changes what a photograph emphasizes. Front light can reveal detail evenly, side light can show texture and shape, and back light can separate a subject from the background or create a silhouette. With strong back light, a face may become dark if the camera exposes for the bright background. Try changing exposure, adding fill light or moving the subject. None of the directions is always best; choose based on the story and the detail that needs to remain visible.",
         "cards": [
           {
             "text": "Front light hits the subject face-on: colors read true and shadows hide.",
@@ -7890,9 +7890,9 @@
       "id": "ph-l12-golden-hour-playbook",
       "moduleId": "m3",
       "title": "Golden Hour Playbook",
-      "subtitle": "Chase the warm hour, plan around the sun.",
+      "subtitle": "Plan for low-angle light, then adapt to the actual conditions.",
       "intro": {
-        "body": "Golden hour is the warm stretch shortly after sunrise and before sunset, when the sun sits low and the light turns soft, directional and honey-colored. Long shadows stretch across the plaza, hair rims with glow, and even ordinary streets look staged. Direction still rules: face your subject toward the sun for warm, glowing portraits, or put the sun behind them for rim light and silhouettes. Plan like a pro — check the sunset time, arrive forty-five minutes early, shoot your key frames while the light is rich, and keep shooting through blue hour, when the sky cools and the city lights come alive, like Manila Bay at dusk.",
+        "body": "Golden hour refers to the period shortly after sunrise or before sunset when sunlight is lower and often warmer. The exact timing and quality vary with location, season, weather and surrounding buildings or trees. Check the light before the shoot, identify a useful direction and choose a backup spot in case clouds or obstructions change the scene. Expose for the subject, watch highlights and use a reflector or nearby surface when the shadows become too deep. Treat golden hour as a planning window, not a guarantee of perfect light.",
         "cards": [
           {
             "text": "Golden hour is the warm stretch shortly after sunrise and before sunset.",
@@ -9718,9 +9718,9 @@
       "id": "ph-l15-choosing-best-shots",
       "moduleId": "m4",
       "title": "Choosing Your Best Shots",
-      "subtitle": "Shoot many, show few — choose like an editor.",
+      "subtitle": "Curate a sequence that supports the story and the brief.",
       "intro": {
-        "body": "Amateurs show everything; editors choose. Culling happens in passes. Pass one deletes technical failures: blur, closed eyes, fingers over the lens, accidental pocket shots. Pass two keeps only one winner per scene — usually the sharpest frame with the best light and the truest expression. Pass three sequences the survivors so they read in order: wide to set the place, mid to show the moment, detail to close with feeling. A set of ten strong photos outshines a folder of two hundred near-duplicates, and cutting your own work — even frames you sweated for — is the discipline that separates galleries from noise.",
+        "body": "Selecting the best photographs means choosing frames that are sharp enough for their purpose, well-timed, clear and relevant to the brief. A strong edit does not need to include every technically usable image. Remove near-duplicates, keep variety where it adds meaning, and arrange the remaining shots so the viewer can follow the story. The best selection depends on the audience and use: an event client may need key moments, while a product portfolio may need consistent angles and detail.",
         "cards": [
           {
             "text": "Culling is cutting a shoot down to its strongest frames.",
