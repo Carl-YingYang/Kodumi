@@ -2,23 +2,23 @@
   "id": "csharp-foundations",
   "title": "C# Foundations",
   "language": "csharp",
-  "description": "Learn C# from zero with short, friendly lessons. Read real code, trace how it runs, build it yourself, fix broken programs, and prove your skills with randomized module and course examinations.",
+  "description": "Learn core C# programming by reading, tracing, writing and debugging small console programs. Start with syntax, output, comments, variables and types; then practice operators, conditions, loops, lists, methods, input and a small quiz project.",
   "difficulty": "beginner",
   "difficultyStars": 2,
   "available": true,
   "accent": "lavender",
   "objectives": [
-    "Read and explain real C# code",
-    "Trace how a program runs step by step",
-    "Write and arrange your own code",
-    "Find and fix common bugs",
-    "Pass randomized module and course examinations"
+    "Read and explain short C# code snippets using accurate terminology.",
+    "Predict program output by tracing statements and variable values in execution order.",
+    "Write and arrange valid C# statements, conditions, loops, lists and methods.",
+    "Identify common syntax and logic errors and select appropriate fixes.",
+    "Build a small console project that combines input, conversion, decisions and output."
   ],
   "modules": [
     {
       "id": "m1",
       "title": "First Steps",
-      "description": "Start here. Meet C#, print your first words, leave notes, and store values in variables.",
+      "description": "Set up a first C# console-program mindset, print text, write comments and create variables with suitable data types.",
       "accent": "lavender",
       "lessons": [
         "l01-what-is-csharp",
@@ -64,7 +64,7 @@
     {
       "id": "m2",
       "title": "Logic and Conditions",
-      "description": "Do math with operators, ask questions with comparisons, and branch with if / else.",
+      "description": "Use arithmetic and comparison operators, Boolean expressions, if/else decisions and while loops to control program behavior.",
       "accent": "mint",
       "lessons": [
         "l06-arithmetic",
@@ -110,7 +110,7 @@
     {
       "id": "m3",
       "title": "Repetition and Reuse",
-      "description": "Repeat work with loops, collect values in lists, and write your own methods.",
+      "description": "Practice for loops, lists, methods and debugging, then apply a step-by-step approach to solve small programming problems.",
       "accent": "coral",
       "lessons": [
         "l11-for-loops",
@@ -156,7 +156,7 @@
     {
       "id": "m4",
       "title": "Collections and Methods",
-      "description": "Go deeper: update lists with methods, walk lists with loops, write methods that hand back answers, and unlock string powers.",
+      "description": "Work with lists, traverse collections, use methods with return values and manipulate strings in small programs.",
       "accent": "mint",
       "lessons": [
         "l16-lists-in-action",
@@ -193,7 +193,7 @@
     {
       "id": "m5",
       "title": "Smarter Programs",
-      "description": "Read input from the player, convert between text and numbers, branch with else if chains, and build one small project that uses everything.",
+      "description": "Read user input, convert text to numeric values safely, build multi-branch decisions and combine the skills in a small quiz project.",
       "accent": "coral",
       "lessons": [
         "l20-player-input",
@@ -240,7 +240,7 @@
       "title": "What is C#?",
       "subtitle": "Meet the language behind the games.",
       "intro": {
-        "body": "C# (say it: C sharp) is a programming language made by Microsoft. It runs games, apps and business software all over the world. A C# program is a list of instructions that the computer runs from top to bottom, and every instruction ends with a semicolon.",
+        "body": "C# (pronounced “C sharp”) is a programming language developed by Microsoft and used for games, apps, websites and business software. A program contains instructions that run in an order determined by the code. Many simple C# statements—such as variable declarations and method calls—end with a semicolon. Control-flow statements such as `if`, `while` and `for` use their own syntax and braces, so it is not accurate to say every C# instruction ends with a semicolon. The examples in this course use short console-program snippets; a complete project also needs the appropriate C# project setup.",
         "code": "Console.WriteLine(\"Hello\");\nConsole.WriteLine(\"I am a C# program\");",
         "output": "Hello\nI am a C# program"
       },
@@ -318,7 +318,7 @@
           "learningObjective": "Explain what C# is and recognize valid C# syntax.",
           "type": "scenario_choice",
           "difficulty": 1,
-          "prompt": "Which character ends most C# statements?",
+          "prompt": "Which character ends many simple C# statements, such as `Console.WriteLine` calls?",
           "answers": [
             {
               "id": "l01-what-is-csharp-q32",
@@ -338,14 +338,14 @@
             }
           ],
           "correctAnswerId": "l01-what-is-csharp-q30",
-          "explanation": "Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
+          "explanation": "Many simple C# statements—such as Console.WriteLine calls—end with a semicolon. It tells the computer \"this instruction is finished\". An if statement or a loop is not a single simple statement ending with a semicolon.",
           "xp": 10,
-          "scenario": "Which character ends most C# statements? Take a moment and commit to the choice that best answers it — this is the What is C#? lesson.",
+          "scenario": "Which character ends many simple C# statements, such as `Console.WriteLine` calls? Take a moment and commit to the choice that best answers it — this is the What is C#? lesson.",
           "consequences": {
-            "l01-what-is-csharp-q32": "Choosing \"Nothing at all\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
-            "l01-what-is-csharp-q33": "Choosing \"A colon :\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
-            "l01-what-is-csharp-q30": "Right on — Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
-            "l01-what-is-csharp-q31": "Choosing \"A question mark ?\" sends you the wrong way. Every C# statement ends with a semicolon. It tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error."
+            "l01-what-is-csharp-q32": "Choosing \"Nothing at all\" sends you the wrong way. Many simple C# statements—such as Console.WriteLine calls—end with a semicolon. It tells the computer \"this instruction is finished\". An if statement or a loop is not a single simple statement ending with a semicolon.",
+            "l01-what-is-csharp-q33": "Choosing \"A colon :\" sends you the wrong way. Many simple C# statements—such as Console.WriteLine calls—end with a semicolon. It tells the computer \"this instruction is finished\". An if statement or a loop is not a single simple statement ending with a semicolon.",
+            "l01-what-is-csharp-q30": "Right on — Many simple C# statements—such as Console.WriteLine calls—end with a semicolon. It tells the computer \"this instruction is finished\". An if statement or a loop is not a single simple statement ending with a semicolon.",
+            "l01-what-is-csharp-q31": "Choosing \"A question mark ?\" sends you the wrong way. Many simple C# statements—such as Console.WriteLine calls—end with a semicolon. It tells the computer \"this instruction is finished\". An if statement or a loop is not a single simple statement ending with a semicolon."
           }
         },
         {
@@ -411,7 +411,7 @@
           "correctPairs": [
             {
               "leftId": "l01-what-is-csharp-q4-l0",
-              "rightId": "l01-what-is-csharp-q4-r2"
+              "rightId": "l01-what-is-csharp-q4-r0"
             },
             {
               "leftId": "l01-what-is-csharp-q4-l1",
@@ -419,7 +419,7 @@
             },
             {
               "leftId": "l01-what-is-csharp-q4-l2",
-              "rightId": "l01-what-is-csharp-q4-r0"
+              "rightId": "l01-what-is-csharp-q4-r2"
             }
           ]
         },
@@ -700,7 +700,7 @@
           "prompt": "Fill the blank.",
           "explanation": "A semicolon ; tells the computer \"this instruction is finished\". Forgetting it is the most common beginner error.",
           "xp": 10,
-          "sentence": "Every C# statement ends with a ___.",
+          "sentence": "Many simple C# statements end with a ___.",
           "bank": [
             {
               "id": "cs-l01-what-is-csharp-i3-w0",
@@ -982,7 +982,7 @@
           "correctPairs": [
             {
               "leftId": "l02-console-output-q4-l0",
-              "rightId": "l02-console-output-q4-r2"
+              "rightId": "l02-console-output-q4-r0"
             },
             {
               "leftId": "l02-console-output-q4-l1",
@@ -990,7 +990,7 @@
             },
             {
               "leftId": "l02-console-output-q4-l2",
-              "rightId": "l02-console-output-q4-r0"
+              "rightId": "l02-console-output-q4-r2"
             }
           ]
         },
@@ -1534,7 +1534,7 @@
           "correctPairs": [
             {
               "leftId": "l03-comments-q4-l0",
-              "rightId": "l03-comments-q4-r2"
+              "rightId": "l03-comments-q4-r0"
             },
             {
               "leftId": "l03-comments-q4-l1",
@@ -1542,7 +1542,7 @@
             },
             {
               "leftId": "l03-comments-q4-l2",
-              "rightId": "l03-comments-q4-r0"
+              "rightId": "l03-comments-q4-r2"
             }
           ]
         },
@@ -2123,7 +2123,7 @@
           "correctPairs": [
             {
               "leftId": "l04-variables-q4-l0",
-              "rightId": "l04-variables-q4-r2"
+              "rightId": "l04-variables-q4-r0"
             },
             {
               "leftId": "l04-variables-q4-l1",
@@ -2131,7 +2131,7 @@
             },
             {
               "leftId": "l04-variables-q4-l2",
-              "rightId": "l04-variables-q4-r0"
+              "rightId": "l04-variables-q4-r2"
             }
           ]
         },
@@ -2702,7 +2702,7 @@
           "correctPairs": [
             {
               "leftId": "l05-data-types-q4-l0",
-              "rightId": "l05-data-types-q4-r2"
+              "rightId": "l05-data-types-q4-r0"
             },
             {
               "leftId": "l05-data-types-q4-l1",
@@ -2710,7 +2710,7 @@
             },
             {
               "leftId": "l05-data-types-q4-l2",
-              "rightId": "l05-data-types-q4-r0"
+              "rightId": "l05-data-types-q4-r2"
             }
           ]
         },
@@ -3116,7 +3116,7 @@
       "title": "Arithmetic Operators",
       "subtitle": "Do math the C# way.",
       "intro": {
-        "body": "C# does math with five main operators: + adds, - subtracts, * multiplies, / divides and % gives the remainder. One trap: when both sides are ints, division throws away the decimal part, so 10 / 4 is 2, not 2.5.",
+        "body": "C# supports arithmetic operators such as + (addition), - (subtraction), * (multiplication), / (division) and % (remainder). When both operands are integers, division uses integer division and discards the fractional part: `10 / 4` evaluates to `2`. To keep a fractional result, use a floating-point value such as `10.0 / 4`. Operator precedence also matters: multiplication and division are evaluated before addition and subtraction unless parentheses change the order.",
         "code": "Console.WriteLine(10 / 4);\nConsole.WriteLine(10 % 4);",
         "output": "2\n2"
       },
@@ -3287,7 +3287,7 @@
           "correctPairs": [
             {
               "leftId": "l06-arithmetic-q4-l0",
-              "rightId": "l06-arithmetic-q4-r2"
+              "rightId": "l06-arithmetic-q4-r0"
             },
             {
               "leftId": "l06-arithmetic-q4-l1",
@@ -3295,7 +3295,7 @@
             },
             {
               "leftId": "l06-arithmetic-q4-l2",
-              "rightId": "l06-arithmetic-q4-r0"
+              "rightId": "l06-arithmetic-q4-r2"
             }
           ]
         },
@@ -3694,7 +3694,7 @@
       "title": "Comparisons",
       "subtitle": "Ask true / false questions.",
       "intro": {
-        "body": "Comparisons always produce a bool: true or false. The operators are == (equal), != (not equal), > (bigger), < (smaller), >= (at least) and <= (at most). In C#, == also compares the content of two strings, which is very handy.",
+        "body": "Comparison operators produce a Boolean value: `true` or `false`. In C#, `==` checks equality and `=` assigns a value. The operators `!=`, `>`, `<`, `>=` and `<=` check inequality and numeric relationships. For strings, `==` compares their contents using C# string equality rules. A comparison can be used as a condition in an `if` statement or loop.",
         "code": "Console.WriteLine(5 > 2);\nConsole.WriteLine(\"Hi\" == \"Hi\");",
         "output": "True\nTrue"
       },
@@ -3865,7 +3865,7 @@
           "correctPairs": [
             {
               "leftId": "l07-comparisons-q4-l0",
-              "rightId": "l07-comparisons-q4-r2"
+              "rightId": "l07-comparisons-q4-r0"
             },
             {
               "leftId": "l07-comparisons-q4-l1",
@@ -3873,7 +3873,7 @@
             },
             {
               "leftId": "l07-comparisons-q4-l2",
-              "rightId": "l07-comparisons-q4-r0"
+              "rightId": "l07-comparisons-q4-r2"
             }
           ]
         },
@@ -4284,7 +4284,7 @@
       "title": "if / else",
       "subtitle": "Let the program choose.",
       "intro": {
-        "body": "An if statement is a gate: the condition in round brackets is checked, and the block between the braces { } runs only when the check is true. An else block gives the program something to do when the check is false.",
+        "body": "An `if` statement runs its associated statement or block when its condition evaluates to `true`. An `else` block runs when that condition is `false`, if an else branch is provided. Use braces to group multiple statements into a block. Conditions must be Boolean expressions, and the program follows the matching branch before continuing after the whole if/else structure.",
         "code": "int hp = 5;\nif (hp > 0)\n{\n    Console.WriteLine(\"alive\");\n}\nelse\n{\n    Console.WriteLine(\"game over\");\n}",
         "output": "alive"
       },
@@ -4455,7 +4455,7 @@
           "correctPairs": [
             {
               "leftId": "l08-if-else-q4-l0",
-              "rightId": "l08-if-else-q4-r2"
+              "rightId": "l08-if-else-q4-r0"
             },
             {
               "leftId": "l08-if-else-q4-l1",
@@ -4463,7 +4463,7 @@
             },
             {
               "leftId": "l08-if-else-q4-l2",
-              "rightId": "l08-if-else-q4-r0"
+              "rightId": "l08-if-else-q4-r2"
             }
           ]
         },
@@ -4890,7 +4890,7 @@
       "title": "Booleans and Logic",
       "subtitle": "true, false and how to combine them.",
       "intro": {
-        "body": "A bool holds exactly true or false. Three operators combine them: && means and (both sides must be true), || means or (at least one side must be true), and ! means not (it flips the value).",
+        "body": "The C# `bool` type has exactly two values: `true` and `false` (both lowercase in code). The `&&` operator means AND and is true only when both sides are true. The `||` operator means OR and is true when at least one side is true. The `!` operator means NOT and reverses a Boolean value. These operators help programs combine several conditions.",
         "code": "bool hasKey = true;\nbool locked = false;\nConsole.WriteLine(hasKey && !locked);",
         "output": "True"
       },
@@ -5061,7 +5061,7 @@
           "correctPairs": [
             {
               "leftId": "l09-booleans-q4-l0",
-              "rightId": "l09-booleans-q4-r2"
+              "rightId": "l09-booleans-q4-r0"
             },
             {
               "leftId": "l09-booleans-q4-l1",
@@ -5069,7 +5069,7 @@
             },
             {
               "leftId": "l09-booleans-q4-l2",
-              "rightId": "l09-booleans-q4-r0"
+              "rightId": "l09-booleans-q4-r2"
             }
           ]
         },
@@ -5473,7 +5473,7 @@
       "title": "While Loops",
       "subtitle": "Repeat while the check is true.",
       "intro": {
-        "body": "A while loop checks its condition before every round. While the condition is true, the block between the braces runs again and again. Something inside the body must move the condition toward false - otherwise the loop never ends.",
+        "body": "A `while` loop checks its condition before each iteration. If the condition is true, the loop body runs; the condition is then checked again. Make sure the loop changes the state used by the condition or has another clear exit path. Otherwise, the condition may stay true forever and create an infinite loop. A condition that is false before the first check means the body does not run.",
         "code": "int fuel = 2;\nwhile (fuel > 0)\n{\n    Console.WriteLine(\"launch\");\n    fuel--;\n}",
         "output": "launch\nlaunch"
       },
@@ -5644,7 +5644,7 @@
           "correctPairs": [
             {
               "leftId": "l10-while-loops-q4-l0",
-              "rightId": "l10-while-loops-q4-r2"
+              "rightId": "l10-while-loops-q4-r0"
             },
             {
               "leftId": "l10-while-loops-q4-l1",
@@ -5652,7 +5652,7 @@
             },
             {
               "leftId": "l10-while-loops-q4-l2",
-              "rightId": "l10-while-loops-q4-r0"
+              "rightId": "l10-while-loops-q4-r2"
             }
           ]
         },
@@ -6075,7 +6075,7 @@
       "title": "For Loops",
       "subtitle": "Counting made easy.",
       "intro": {
-        "body": "A for loop packs the three jobs of a counting loop into one line: for (int i = 0; i < 3; i++) sets the start value, checks the keep-going condition before each round, and steps the counter after each round.",
+        "body": "A `for` loop places three common parts in its header: an initialization, a condition and an update. The loop checks the condition before each iteration, runs the body when it is true, then performs the update before checking again. For example, `for (int i = 0; i < 3; i++)` uses the values 0, 1 and 2; it stops when `i` becomes 3.",
         "code": "for (int i = 1; i <= 2; i++)\n{\n    Console.WriteLine(\"lap \" + i);\n}",
         "output": "lap 1\nlap 2"
       },
@@ -6246,7 +6246,7 @@
           "correctPairs": [
             {
               "leftId": "l11-for-loops-q4-l0",
-              "rightId": "l11-for-loops-q4-r2"
+              "rightId": "l11-for-loops-q4-r0"
             },
             {
               "leftId": "l11-for-loops-q4-l1",
@@ -6254,7 +6254,7 @@
             },
             {
               "leftId": "l11-for-loops-q4-l2",
-              "rightId": "l11-for-loops-q4-r0"
+              "rightId": "l11-for-loops-q4-r2"
             }
           ]
         },
@@ -6673,7 +6673,7 @@
       "title": "Lists",
       "subtitle": "Many values, one variable.",
       "intro": {
-        "body": "A List stores many values in order, all in one variable. You create it with new List<string>(), put values in with Add, count them with Count, and read any position with square brackets: colors[0] is the first value.",
+        "body": "A `List<T>` stores an ordered collection of values of type `T`, such as a `List<string>` for names or a `List<int>` for scores. List indexes start at zero, so the first element is at index 0. The `Count` property reports how many elements are currently in the list. Use an index only when it is within the valid range, from 0 to `Count - 1`.",
         "code": "List<string> colors = new List<string>();\ncolors.Add(\"red\");\nConsole.WriteLine(colors.Count);\nConsole.WriteLine(colors[0]);",
         "output": "1\nred"
       },
@@ -6844,7 +6844,7 @@
           "correctPairs": [
             {
               "leftId": "l12-lists-q4-l0",
-              "rightId": "l12-lists-q4-r2"
+              "rightId": "l12-lists-q4-r0"
             },
             {
               "leftId": "l12-lists-q4-l1",
@@ -6852,7 +6852,7 @@
             },
             {
               "leftId": "l12-lists-q4-l2",
-              "rightId": "l12-lists-q4-r0"
+              "rightId": "l12-lists-q4-r2"
             }
           ]
         },
@@ -7255,7 +7255,7 @@
       "title": "Methods",
       "subtitle": "Name a block, call it anytime.",
       "intro": {
-        "body": "A method is a named block of code. You define it once (void Cheer() { ... }) and call it by name whenever you need it: Cheer(); Methods can take values in (parameters) and hand a result back (return).",
+        "body": "A method is a named block of code that can be called when needed. A method can accept parameters, perform work and optionally return a value. The `void` return type means the method does not return a value to its caller. Call a method using its name and parentheses; a method-call statement normally ends with a semicolon.",
         "code": "void Cheer()\n{\n    Console.WriteLine(\"Go!\");\n}\nCheer();",
         "output": "Go!"
       },
@@ -7426,7 +7426,7 @@
           "correctPairs": [
             {
               "leftId": "l13-methods-q4-l0",
-              "rightId": "l13-methods-q4-r2"
+              "rightId": "l13-methods-q4-r0"
             },
             {
               "leftId": "l13-methods-q4-l1",
@@ -7434,7 +7434,7 @@
             },
             {
               "leftId": "l13-methods-q4-l2",
-              "rightId": "l13-methods-q4-r0"
+              "rightId": "l13-methods-q4-r2"
             }
           ]
         },
@@ -7833,7 +7833,7 @@
       "title": "Finding Bugs",
       "subtitle": "Read errors, follow values.",
       "intro": {
-        "body": "A bug is any mistake that stops the program working as intended. C# reports errors with a line number - start fixing there. The classics: a missing semicolon, a wrong capital letter, or = used where == was meant.",
+        "body": "A bug is a defect that causes a program to fail, crash or behave differently from what was intended. A compiler error can identify invalid syntax or types; a runtime error appears while the program is running; a logic error lets the program run but produces the wrong result. Read the error message, inspect the named line and surrounding code, reproduce the issue and test one fix at a time.",
         "code": "int score = 10\n// CS1002: ; expected",
         "output": "The program will not start until the semicolon is added."
       },
@@ -8004,7 +8004,7 @@
           "correctPairs": [
             {
               "leftId": "l14-debugging-q4-l0",
-              "rightId": "l14-debugging-q4-r2"
+              "rightId": "l14-debugging-q4-r0"
             },
             {
               "leftId": "l14-debugging-q4-l1",
@@ -8012,7 +8012,7 @@
             },
             {
               "leftId": "l14-debugging-q4-l2",
-              "rightId": "l14-debugging-q4-r0"
+              "rightId": "l14-debugging-q4-r2"
             }
           ]
         },
@@ -8411,7 +8411,7 @@
       "title": "Put It Together",
       "subtitle": "Small programs, real thinking.",
       "intro": {
-        "body": "Real programs mix everything you have learned: variables hold values, loops repeat work, conditions choose paths, and methods wrap it all under a name. The skill to practice: plan the steps first, then translate them into code.",
+        "body": "Solve a programming problem by defining the expected input and output, breaking the task into smaller steps, choosing suitable variables and control structures, and testing with sample cases. Trace values carefully before changing code. When output is wrong, compare the actual result with the expected result and isolate the step where they diverge.",
         "code": "int stars = 0;\nfor (int i = 0; i < 3; i++)\n{\n    stars = stars + 1;\n}\nConsole.WriteLine(stars);",
         "output": "3"
       },
@@ -8582,7 +8582,7 @@
           "correctPairs": [
             {
               "leftId": "l15-problem-solving-q4-l0",
-              "rightId": "l15-problem-solving-q4-r2"
+              "rightId": "l15-problem-solving-q4-r0"
             },
             {
               "leftId": "l15-problem-solving-q4-l1",
@@ -8590,7 +8590,7 @@
             },
             {
               "leftId": "l15-problem-solving-q4-l2",
-              "rightId": "l15-problem-solving-q4-r0"
+              "rightId": "l15-problem-solving-q4-r2"
             }
           ]
         },
@@ -9032,7 +9032,7 @@
       "title": "Lists in Action",
       "subtitle": "Add, remove, search and update.",
       "intro": {
-        "body": "Lists can grow and shrink while the program runs. Add puts a new value at the end, Remove takes out the first matching value, and Contains checks whether a value is already inside. You can also overwrite any position with square brackets: colors[0] = \"blue\"; replaces the first value. Count always tells you how many values are inside right now. These methods make lists perfect for shopping carts, playlists and score boards.",
+        "body": "A list can grow or shrink as a program runs. Common methods include `Add` to append an item, `Remove` to remove a matching item, `Contains` to test whether a value exists and `Clear` to remove all items. Read each method’s return value and behavior carefully: for example, `Remove` returns a Boolean indicating whether a matching item was removed.",
         "code": "List<string> cart = new List<string>();\ncart.Add(\"apples\");\ncart.Add(\"bread\");\ncart.Remove(\"apples\");\nConsole.WriteLine(cart.Count);\nConsole.WriteLine(cart[0]);",
         "output": "1\nbread",
         "cards": [
@@ -9633,7 +9633,7 @@
       "title": "Loops Meet Lists",
       "subtitle": "Visit every value with a loop.",
       "intro": {
-        "body": "Loops and lists are best friends. A for loop can visit every position: for (int i = 0; i < fruits.Count; i++) runs the block once per value, and fruits[i] is the current one. This is how programs add up totals, find the biggest value, or print a numbered list. The counter starts at 0 and must stop before Count, so every value gets exactly one visit. Watch the condition carefully: i < Count visits all values, while i <= Count tries one step too far.",
+        "body": "A loop can visit each element in a list and perform the same action for every value. Use a `foreach` loop when you only need to read each item. Use an indexed `for` loop when you need the position or need to update values by index. Avoid accessing an index beyond the list’s valid range.",
         "code": "List<int> marks = new List<int>();\nmarks.Add(4);\nmarks.Add(9);\nint total = 0;\nfor (int i = 0; i < marks.Count; i++)\n{\n    total = total + marks[i];\n}\nConsole.WriteLine(total);",
         "output": "13",
         "cards": [
@@ -10248,7 +10248,7 @@
       "title": "Methods That Return",
       "subtitle": "Hand an answer back to the caller.",
       "intro": {
-        "body": "A method can hand a value back to whoever called it. Write the type in front of the name - int Double(int n) - and use return to send the answer back: return n * 2;. The call Double(5) is replaced by the returned value, so int x = Double(5); stores 10 in x. void means the method gives nothing back - it just does its work. A return also ends the method right away, like a door straight out.",
+        "body": "A method with a return type such as `int` must return a value of that type on every valid execution path. The `return` statement sends the result back to the caller. A `void` method performs an action without returning a value. Keep the method signature, returned expression and receiving variable type consistent.",
         "code": "int Double(int n)\n{\n    return n * 2;\n}\nint x = Double(5);\nConsole.WriteLine(x);",
         "output": "10",
         "cards": [
@@ -10848,7 +10848,7 @@
       "title": "String Powers",
       "subtitle": "Length, joins and upper case.",
       "intro": {
-        "body": "A string knows things about itself. name.Length counts its characters as an int, and + glues strings together: \"hello\" + \"!\" becomes hello!. Every string also carries ready-made methods: ToUpper() makes SHOUTING TEXT and ToLower() makes quiet text. Strings are everywhere - names, messages, answers typed by the player - so these powers appear in almost every real program. Remember: strings never change themselves; the methods hand back a fresh string instead.",
+        "body": "A C# string stores text. You can combine strings with `+`, inspect their length with `Length`, and use methods such as `ToUpper`, `ToLower`, `Contains` and `Replace`. Strings are immutable: methods that create changed text return a new string instead of modifying the original one. Store the returned value when you need to keep the change.",
         "code": "string name = \"maya\";\nConsole.WriteLine(name.Length);\nConsole.WriteLine(name.ToUpper());\nConsole.WriteLine(\"hi \" + name);",
         "output": "4\nMAYA\nhi maya",
         "cards": [
@@ -11439,7 +11439,7 @@
       "title": "Talking to the Player",
       "subtitle": "Read what the player types.",
       "intro": {
-        "body": "Console.ReadLine() waits for the player to type something and press Enter, then hands you that text as a string. Store it right away: string name = Console.ReadLine();. Whatever the player typed arrives as text - even if they typed digits - so numbers need converting, which is the next lesson. Ask a question with WriteLine before you read, so the player knows what to type. Programs that read input feel alive: the program asks, listens, and answers back.",
+        "body": "`Console.ReadLine()` reads a line of user input and returns it as a string (or may return `null` in nullable-aware contexts). If the program needs a number, convert and validate the input before using it. Do not assume every user enters a valid integer; show a helpful message or ask again when input cannot be parsed.",
         "code": "Console.WriteLine(\"What is your name?\");\nstring name = Console.ReadLine();\nConsole.WriteLine(\"Hello, \" + name + \"!\");",
         "output": "What is your name?\nHello, Maya!",
         "cards": [
@@ -12032,7 +12032,7 @@
       "title": "Changing Types",
       "subtitle": "Turn text into numbers and back.",
       "intro": {
-        "body": "The player always types text, so programs convert. int.Parse(\"42\") turns the text \"42\" into the number 42, and double.Parse(\"1.5\") gives 1.5. Going the other way, .ToString() turns any number back into text: 42.ToString() is \"42\". Parse crashes if the text is not a real number - \"five\" has no digits to read. Rule of thumb: parse when you need math, ToString when you need to print and join.",
+        "body": "Input from `Console.ReadLine()` is text. Convert it only after checking that the text contains a valid value. `int.TryParse` is often safer for beginner input because it reports success or failure without throwing a format exception. Use the resulting number only when parsing succeeds, and choose a numeric type that fits the expected range and precision.",
         "code": "string text = \"42\";\nint number = int.Parse(text);\nConsole.WriteLine(number + 1);\nConsole.WriteLine(number.ToString() + \"!\");",
         "output": "43\n42!",
         "cards": [
@@ -12622,7 +12622,7 @@
       "title": "Multi-Way Choices",
       "subtitle": "else if picks one of many paths.",
       "intro": {
-        "body": "When there are more than two paths, chain else if blocks. The computer checks each condition from top to bottom and runs the FIRST block whose check is true - everything after is skipped. A final else catches every remaining case. Order matters: put the most specific check first, because if the first check is too broad, the later blocks never get a turn. Grading is the classic use: 90 and up is an A, then B, C, and finally else for keep trying.",
+        "body": "An `if` / `else if` / `else` chain checks conditions in order. The first condition that is true has its block executed, and the remaining branches are skipped. Put more specific conditions before broader ones when they overlap. If none of the conditions is true, the final `else` block runs when one is present.",
         "code": "int score = 78;\nif (score >= 90)\n{\n    Console.WriteLine(\"A\");\n}\nelse if (score >= 70)\n{\n    Console.WriteLine(\"B\");\n}\nelse\n{\n    Console.WriteLine(\"keep trying\");\n}",
         "output": "B",
         "cards": [
@@ -13217,7 +13217,7 @@
       "title": "Build a Quiz Game",
       "subtitle": "Plan it, build it, run it.",
       "intro": {
-        "body": "Time to combine everything. A tiny quiz game: ask a question with WriteLine, read the answer with ReadLine, compare it with ==, and keep score in an int variable. A list can hold several questions and a loop can walk through them one by one. Plan the steps first - ask, read, check, score - then translate each step into one small piece of code. When something breaks, read the error line by line: every tool you have learned so far is on your bench.",
+        "body": "A small quiz program can combine input, conversion, conditions, loops and output. Decide how many questions to ask, read each answer as text, compare it with the expected answer, update the score and show feedback. Test correct answers, incorrect answers, blank input and unexpected input so the program behaves predictably.",
         "code": "int score = 0;\nConsole.WriteLine(\"What is 2 + 3?\");\nstring answer = Console.ReadLine();\nif (answer == \"5\")\n{\n    score = score + 1;\n}\nConsole.WriteLine(\"Score: \" + score);",
         "output": "What is 2 + 3?\nScore: 1",
         "cards": [
