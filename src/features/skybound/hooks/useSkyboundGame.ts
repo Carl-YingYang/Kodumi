@@ -18,7 +18,6 @@ import {
 import {
   dailyChallengeId,
   selectDailyQuestions,
-  selectDuelQuestions,
   selectPracticeQuestions,
 } from '../engine/dailySelection';
 import { calculateAltitude, altitudeDelta } from '../engine/scoreCalculator';

@@ -70,6 +70,21 @@ export default function SkyboundPlayScreen() {
   const flameValue = useSharedValue(0.2);
   const [quitVisible, setQuitVisible] = useState(false);
   const navigatedRef = useRef(false);
+  const initialAltitudeSet = useRef(false);
+
+  // Resumed daily attempt: start the camera at the restored altitude instead
+  // of replaying the whole climb from the ground.
+  useEffect(() => {
+    if (game.ready && !initialAltitudeSet.current) {
+      initialAltitudeSet.current = true;
+      altitudeValue.value = game.altitude;
+    }
+  }, [game.ready, game.altitude, altitudeValue]);
+
+  // Local duel: each new participant starts their climb from the ground.
+  useEffect(() => {
+    altitudeValue.value = 0;
+  }, [game.duel?.activeIndex, altitudeValue]);
 
   // Fire the ascent animation when a reveal arrives.
   useEffect(() => {
