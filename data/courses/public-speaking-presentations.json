@@ -330,7 +330,7 @@
             },
             {
               "id": "ps-l01-audience-and-purpose-q4-l2",
-              "text": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students…"
+              "text": "Jade will present a tree-planting plan at a barangay youth meeting with officials and students present. What should guide her choice of examples?"
             }
           ],
           "right": [
@@ -350,7 +350,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l01-audience-and-purpose-q4-l0",
-              "rightId": "ps-l01-audience-and-purpose-q4-r2"
+              "rightId": "ps-l01-audience-and-purpose-q4-r0"
             },
             {
               "leftId": "ps-l01-audience-and-purpose-q4-l1",
@@ -358,7 +358,7 @@
             },
             {
               "leftId": "ps-l01-audience-and-purpose-q4-l2",
-              "rightId": "ps-l01-audience-and-purpose-q4-r0"
+              "rightId": "ps-l01-audience-and-purpose-q4-r2"
             }
           ]
         },
@@ -1006,7 +1006,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l02-clear-structure-q4-l0",
-              "rightId": "ps-l02-clear-structure-q4-r2"
+              "rightId": "ps-l02-clear-structure-q4-r0"
             },
             {
               "leftId": "ps-l02-clear-structure-q4-l1",
@@ -1014,7 +1014,7 @@
             },
             {
               "leftId": "ps-l02-clear-structure-q4-l2",
-              "rightId": "ps-l02-clear-structure-q4-r0"
+              "rightId": "ps-l02-clear-structure-q4-r2"
             }
           ]
         },
@@ -1365,9 +1365,9 @@
       "id": "ps-l03-openings-conclusions",
       "moduleId": "m1",
       "title": "Creating Strong Openings and Conclusions",
-      "subtitle": "Hook them early, land the ending.",
+      "subtitle": "Open with relevance and close with a clear takeaway.",
       "intro": {
-        "body": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention. Strong openings hook the room with a question, a short story, a striking example or a surprising fact, then state the main point clearly. Endings are remembered just as well: a good conclusion restates your core message in one sentence, briefly recaps the main points and closes with a call to action or a memorable line. What it should not do is introduce brand-new information, which confuses an audience ready to leave. A student defending a project might open with the problem in one vivid sentence and close by repeating the single recommendation, leaving the panel a clear takeaway.",
+        "body": "A strong opening gives the audience a reason to pay attention: a relevant question, short story, useful fact or clear statement of the problem. There is no universal time limit for earning attention; the goal is to connect quickly and make the purpose clear. A conclusion should reinforce the main takeaway and, when appropriate, give the audience a next step. Prepare both carefully, but make sure the body of the presentation also supports the message.",
         "cards": [
           {
             "text": "Listeners decide within the first minute whether to lean in or drift off, so an opening must earn attention.",
@@ -1551,7 +1551,7 @@
           "right": [
             {
               "id": "ps-l03-openings-conclusions-q4-r2",
-              "text": "The audience is ready to wrap up, so the new item has no context to stick to"
+              "text": "The audience is ready to wrap up, so the new item has no anchor"
             },
             {
               "id": "ps-l03-openings-conclusions-q4-r1",
@@ -1565,7 +1565,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l03-openings-conclusions-q4-l0",
-              "rightId": "ps-l03-openings-conclusions-q4-r2"
+              "rightId": "ps-l03-openings-conclusions-q4-r0"
             },
             {
               "leftId": "ps-l03-openings-conclusions-q4-l1",
@@ -1573,7 +1573,7 @@
             },
             {
               "leftId": "ps-l03-openings-conclusions-q4-l2",
-              "rightId": "ps-l03-openings-conclusions-q4-r0"
+              "rightId": "ps-l03-openings-conclusions-q4-r2"
             }
           ]
         },
@@ -2219,7 +2219,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l04-effective-slides-q4-l0",
-              "rightId": "ps-l04-effective-slides-q4-r2"
+              "rightId": "ps-l04-effective-slides-q4-r0"
             },
             {
               "leftId": "ps-l04-effective-slides-q4-l1",
@@ -2227,7 +2227,7 @@
             },
             {
               "leftId": "ps-l04-effective-slides-q4-l2",
-              "rightId": "ps-l04-effective-slides-q4-r0"
+              "rightId": "ps-l04-effective-slides-q4-r2"
             }
           ]
         },
@@ -2855,7 +2855,7 @@
           "left": [
             {
               "id": "ps-l05-voice-pace-clarity-q4-l0",
-              "text": "Jonah's classmates in the back row keep asking him to repeat his words during his report. What…"
+              "text": "Jonah's classmates in the back row keep asking him to repeat his words during his report. What is Jonah most likely doing?"
             },
             {
               "id": "ps-l05-voice-pace-clarity-q4-l1",
@@ -2883,7 +2883,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l05-voice-pace-clarity-q4-l0",
-              "rightId": "ps-l05-voice-pace-clarity-q4-r2"
+              "rightId": "ps-l05-voice-pace-clarity-q4-r0"
             },
             {
               "leftId": "ps-l05-voice-pace-clarity-q4-l1",
@@ -2891,7 +2891,7 @@
             },
             {
               "leftId": "ps-l05-voice-pace-clarity-q4-l2",
-              "rightId": "ps-l05-voice-pace-clarity-q4-r0"
+              "rightId": "ps-l05-voice-pace-clarity-q4-r2"
             }
           ]
         },
@@ -3320,9 +3320,9 @@
       "id": "ps-l06-body-language-eye-contact",
       "moduleId": "m2",
       "title": "Body Language and Eye Contact",
-      "subtitle": "Your posture speaks before you do.",
+      "subtitle": "Use natural, comfortable gestures and audience scanning.",
       "intro": {
-        "body": "Your body speaks before your first word, so posture and eyes carry real weight. Stand balanced with feet planted instead of pacing or swaying, keep your hands visible, and use a few purposeful gestures to emphasize key points rather than fidgeting with a pen or hiding in your pockets. For eye contact, a common guideline is to hold each person's gaze for a few seconds, then move to someone else, covering different areas of the room; in a large audience, look at whole sections rather than individuals. Before presenting a family business proposal at dinner, practice looking at each relative while covering the point that matters most to them, so every listener briefly feels the talk is for them.",
+        "body": "Body language includes posture, gestures, facial expression and movement. Use these cues to support the message rather than perform a rigid routine. Eye contact can help create connection, but comfort and cultural expectations differ. Scan different parts of the room naturally, look toward listeners when appropriate and allow yourself to glance at notes or slides when needed. Do not force a fixed number of seconds with each person; the aim is to communicate clearly and respectfully.",
         "cards": [
           {
             "text": "Your body speaks before your first word, so posture and eyes carry real weight.",
@@ -3507,7 +3507,7 @@
           "left": [
             {
               "id": "ps-l06-body-language-eye-contact-q4-l0",
-              "text": "In a video of her practice run, Bea sees herself pacing in circles and playing with a pen…"
+              "text": "In a video of her practice run, Bea sees herself pacing in circles and playing with a pen. What should she fix first?"
             },
             {
               "id": "ps-l06-body-language-eye-contact-q4-l1",
@@ -3535,7 +3535,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l06-body-language-eye-contact-q4-l0",
-              "rightId": "ps-l06-body-language-eye-contact-q4-r2"
+              "rightId": "ps-l06-body-language-eye-contact-q4-r0"
             },
             {
               "leftId": "ps-l06-body-language-eye-contact-q4-l1",
@@ -3543,7 +3543,7 @@
             },
             {
               "leftId": "ps-l06-body-language-eye-contact-q4-l2",
-              "rightId": "ps-l06-body-language-eye-contact-q4-r0"
+              "rightId": "ps-l06-body-language-eye-contact-q4-r2"
             }
           ]
         },
@@ -3996,9 +3996,9 @@
       "id": "ps-l07-managing-anxiety",
       "moduleId": "m2",
       "title": "Managing Speaking Anxiety",
-      "subtitle": "Nerves shrink with preparation and breath.",
+      "subtitle": "Prepare, rehearse and use a calming routine that works for you.",
       "intro": {
-        "body": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them. Preparation is the strongest medicine, because knowing your opening and closing by heart removes the scariest uncertainty. Slow, deep breaths before you stand calm the body, especially when the exhale lasts longer than the inhale. Arrive early to test the room, treat racing adrenaline as energy rather than danger, and focus on helping the audience instead of on being judged; listeners cannot see the storm inside you, they only see what you do. Like a student rehearsing the first two sentences of a class report until they run on autopilot, small exposures build real confidence over time.",
+        "body": "Speaking anxiety is common, and different techniques help different people. Prepare the opening, rehearse aloud, check the room and equipment, and use a brief breathing routine if it feels comfortable. Some speakers find a slower exhale calming; others may prefer grounding or a short movement break. Treat nervous energy as a signal to prepare, not as proof that the presentation will go badly. With practice, you can learn which strategies help you speak more steadily.",
         "cards": [
           {
             "text": "Feeling anxious before speaking is normal, and even experienced presenters feel it; the goal is to manage nerves, not erase them.",
@@ -4178,7 +4178,7 @@
           "left": [
             {
               "id": "ps-l07-managing-anxiety-q4-l0",
-              "text": "Before his first talk at a barangay meeting, Rico admits his hands are shaking. What is true…"
+              "text": "Before his first talk at a barangay meeting, Rico admits his hands are shaking. What is true about his nervousness?"
             },
             {
               "id": "ps-l07-managing-anxiety-q4-l1",
@@ -4206,7 +4206,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l07-managing-anxiety-q4-l0",
-              "rightId": "ps-l07-managing-anxiety-q4-r2"
+              "rightId": "ps-l07-managing-anxiety-q4-r0"
             },
             {
               "leftId": "ps-l07-managing-anxiety-q4-l1",
@@ -4214,7 +4214,7 @@
             },
             {
               "leftId": "ps-l07-managing-anxiety-q4-l2",
-              "rightId": "ps-l07-managing-anxiety-q4-r0"
+              "rightId": "ps-l07-managing-anxiety-q4-r2"
             }
           ]
         },
@@ -4836,7 +4836,7 @@
             },
             {
               "id": "ps-l08-first-presentation-challenge-q4-l2",
-              "text": "A student prepares a four-minute talk on a school recycling project. Which body fits the…"
+              "text": "A student prepares a four-minute talk on a school recycling project. Which body fits the common guideline?"
             }
           ],
           "right": [
@@ -4856,7 +4856,7 @@
           "correctPairs": [
             {
               "leftId": "ps-l08-first-presentation-challenge-q4-l0",
-              "rightId": "ps-l08-first-presentation-challenge-q4-r2"
+              "rightId": "ps-l08-first-presentation-challenge-q4-r0"
             },
             {
               "leftId": "ps-l08-first-presentation-challenge-q4-l1",
@@ -4864,7 +4864,7 @@
             },
             {
               "leftId": "ps-l08-first-presentation-challenge-q4-l2",
-              "rightId": "ps-l08-first-presentation-challenge-q4-r0"
+              "rightId": "ps-l08-first-presentation-challenge-q4-r2"
             }
           ]
         },
@@ -5869,9 +5869,9 @@
       "id": "ps-l10-storytelling-and-examples",
       "moduleId": "m3",
       "title": "Stories That Stick",
-      "subtitle": "Make points people remember.",
+      "subtitle": "Use a short story to make a point concrete.",
       "intro": {
-        "body": "Facts tell, stories sell, but in a class report or barangay meeting a story is a tool, not a decoration. A sticky story has four beats: a setting the audience recognizes, a problem they care about, a turning point, and the lesson that proves your point. Keep it short: twenty to thirty seconds is enough. Concrete details beat vague claims, so twelve students late on Monday lands harder than many were late. Local settings like jeepney rides, school fairs and flood drills let the audience picture themselves inside the story, which is exactly where learning happens.",
+        "body": "A story can make an idea easier to picture, but it is one tool among examples, evidence and explanation. A simple structure is setting, problem, turning point and lesson. Keep only details that help the audience understand the point. A school report might describe a specific late arrival, explain what caused it, show what changed and connect the example to the main idea. Use stories to support the message rather than replace evidence or take attention away from it.",
         "cards": [
           {
             "text": "A sticky story has four beats: setting, problem, turning point and lesson.",
@@ -6468,9 +6468,9 @@
       "id": "ps-l11-reading-the-room",
       "moduleId": "m3",
       "title": "Reading the Room",
-      "subtitle": "Adjust live, recover fast.",
+      "subtitle": "Treat audience reactions as clues and check your interpretation.",
       "intro": {
-        "body": "No presentation survives contact with a live audience unchanged. Faces tell you more than any survey: furrowed brows mean confusion, nodding means keep going, phones rising mean you are losing them. Reading the room is not a talent; it is a scanning habit. Look up every few sentences and check three rows. When signals say adjust, act fast: slow down, give an example, raise your volume or trim a point. And when you blank out or the projector dies, nothing collapses if you pause, breathe and restate your last point. Recovery is a normal, learnable skill.",
+        "body": "While presenting, notice changes in attention, facial expression, posture and questions. These are possible clues, not reliable proof of what every listener thinks: a furrowed brow may mean concentration, and a person looking at a phone may still be listening. If several people seem uncertain, pause and ask whether an example or clarification would help. Adjust your pace or explanation based on what you observe and what the audience tells you.",
         "cards": [
           {
             "text": "Scan the room every few sentences: brows, nodding, phones.",
@@ -8219,9 +8219,9 @@
       "id": "ps-l14-presenting-data-simply",
       "moduleId": "m4",
       "title": "Numbers That Speak",
-      "subtitle": "One chart, one takeaway.",
+      "subtitle": "Give each chart one takeaway and explain the source.",
       "intro": {
-        "body": "Data earns its place in a talk only when the audience can repeat it. Give every chart one job: one takeaway, one comparison, one trend. Title the slide with the takeaway, like absences dropped 40 percent, not results. Round numbers unless precision matters, and attach numbers to things the audience already knows: P200 per month, about one movie ticket. Cut chart junk, the 3D effects, rainbow colors and forty-row tables, because decoration competes with the point. Bar charts compare groups, line graphs show change over time, and a single big number headlines one stat. Say your source out loud; it builds trust.",
+        "body": "A chart belongs in a presentation when it helps the audience understand a comparison, trend or important value. Use a title that states the takeaway, label axes and units, and choose a chart type that fits the data. Bar charts are useful for comparing groups; line charts often show change over time. Use examples that are familiar to the audience, but avoid time-sensitive price comparisons unless you state the date and context. Identify the source of the data so listeners can judge its reliability.",
         "cards": [
           {
             "text": "Title the slide with the takeaway, not the topic.",
@@ -9414,9 +9414,9 @@
       "id": "ps-l16-capstone-presentation",
       "moduleId": "m4",
       "title": "Your Capstone Presentation",
-      "subtitle": "Everything together, start to finish.",
+      "subtitle": "Plan, rehearse and deliver a complete presentation.",
       "intro": {
-        "body": "This unit is the full loop, from blank page to applause. Analyze the audience and state the purpose in one sentence. Outline a hook, three main points and a conclusion that asks for action. Build slides that carry one idea each. Rehearse twice aloud with a timer and once on camera, fixing the three biggest issues. On the day, breathe slow, open strong from memory, make eye contact across the room, and restate every question before answering. Nerves will show up; that is normal, and they sharpen you. Finish with the call to action, thank the room, and stop.",
+        "body": "For the capstone, identify the audience and purpose, organize a clear opening, main points and conclusion, and build slides that support one idea at a time. Rehearse aloud with a timer and, when useful, record one practice run. Review the three biggest issues and make targeted improvements. On the day, use a preparation routine that helps you feel steady, make comfortable eye contact, listen to questions and answer them clearly. Nerves may energize some speakers and distract others; use the strategies that work for you. End with the main takeaway or call to action.",
         "cards": [
           {
             "text": "Audience and purpose first, one sentence each.",
