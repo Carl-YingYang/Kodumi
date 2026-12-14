@@ -138,9 +138,9 @@
       "id": "mkt-l01-marketing-vs-selling",
       "moduleId": "m1",
       "title": "Marketing vs. Selling",
-      "subtitle": "Help people buy; do not just push.",
+      "subtitle": "Marketing understands buyers; selling helps complete the purchase.",
       "intro": {
-        "body": "Selling is pushing the product you already have at whoever walks by. Marketing is understanding who your buyers are and what they need, then shaping your product, price, message and place so buying feels natural to them. Selling starts when the product exists; marketing starts earlier, with listening. Picture two food stalls side by side. One owner shouts discounts at everybody. The other noticed that office workers nearby want quick, affordable lunches, and now offers pre-packed meals at a fair price near the right gate. The first is selling harder; the second is marketing smarter. Both sell food, but the second earns repeat customers because the offer fits the people. Marketing does not replace selling; it makes selling much easier.",
+        "body": "Marketing is the broader process of understanding a market, identifying customer needs, shaping an offer, setting its price and place, and communicating its value. Selling is the direct interaction that helps a customer decide whether to buy. The two activities work together: marketing can attract and prepare the right audience, while selling answers questions and completes the transaction. For example, a food stall may learn that nearby office workers need quick, affordable lunches, then offer pre-packed meals near the office gate. A staff member can then explain the menu and take orders. That is marketing supporting selling, not one replacing the other.",
         "cards": [
           {
             "text": "Selling is pushing the product you already have at whoever walks by.",
@@ -313,11 +313,11 @@
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q4-l1",
-              "text": "You run a food stall. You notice nearby office workers want fast, affordable lunches, so you…"
+              "text": "You run a food stall. You notice nearby office workers want fast, affordable lunches, so you offer pre-packed meals near the office gate."
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q4-l2",
-              "text": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other…"
+              "text": "Two thrift shops sell identical clothes. One posts generic discount spam daily. The other posts outfit ideas for students on a budget."
             }
           ],
           "right": [
@@ -331,13 +331,13 @@
             },
             {
               "id": "mkt-l01-marketing-vs-selling-q4-r0",
-              "text": "Selling pushes the product you have; marketing starts earlier by understanding buyers and…"
+              "text": "Selling pushes what you have; marketing starts by understanding buyers"
             }
           ],
           "correctPairs": [
             {
               "leftId": "mkt-l01-marketing-vs-selling-q4-l0",
-              "rightId": "mkt-l01-marketing-vs-selling-q4-r2"
+              "rightId": "mkt-l01-marketing-vs-selling-q4-r0"
             },
             {
               "leftId": "mkt-l01-marketing-vs-selling-q4-l1",
@@ -345,7 +345,7 @@
             },
             {
               "leftId": "mkt-l01-marketing-vs-selling-q4-l2",
-              "rightId": "mkt-l01-marketing-vs-selling-q4-r0"
+              "rightId": "mkt-l01-marketing-vs-selling-q4-r2"
             }
           ]
         },
@@ -955,7 +955,7 @@
             },
             {
               "id": "mkt-l02-target-audience-q4-l1",
-              "text": "You run a thrift shop and must describe your target audience. Which definition is the most…"
+              "text": "You run a thrift shop and must describe your target audience. Which definition is the most useful?"
             },
             {
               "id": "mkt-l02-target-audience-q4-l2",
@@ -979,7 +979,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l02-target-audience-q4-l0",
-              "rightId": "mkt-l02-target-audience-q4-r2"
+              "rightId": "mkt-l02-target-audience-q4-r0"
             },
             {
               "leftId": "mkt-l02-target-audience-q4-l1",
@@ -987,7 +987,7 @@
             },
             {
               "leftId": "mkt-l02-target-audience-q4-l2",
-              "rightId": "mkt-l02-target-audience-q4-r0"
+              "rightId": "mkt-l02-target-audience-q4-r2"
             }
           ]
         },
@@ -1616,7 +1616,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l03-customer-needs-q4-l0",
-              "rightId": "mkt-l03-customer-needs-q4-r2"
+              "rightId": "mkt-l03-customer-needs-q4-r0"
             },
             {
               "leftId": "mkt-l03-customer-needs-q4-l1",
@@ -1624,7 +1624,7 @@
             },
             {
               "leftId": "mkt-l03-customer-needs-q4-l2",
-              "rightId": "mkt-l03-customer-needs-q4-r0"
+              "rightId": "mkt-l03-customer-needs-q4-r2"
             }
           ]
         },
@@ -2257,7 +2257,7 @@
             },
             {
               "id": "mkt-l04-brand-identity-positioning-q4-l1",
-              "text": "You want your milk tea stand to be the affordable quick treat for students. Which choice fits…"
+              "text": "You want your milk tea stand to be the affordable quick treat for students. Which choice fits that positioning?"
             },
             {
               "id": "mkt-l04-brand-identity-positioning-q4-l2",
@@ -2281,7 +2281,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l04-brand-identity-positioning-q4-l0",
-              "rightId": "mkt-l04-brand-identity-positioning-q4-r2"
+              "rightId": "mkt-l04-brand-identity-positioning-q4-r0"
             },
             {
               "leftId": "mkt-l04-brand-identity-positioning-q4-l1",
@@ -2289,7 +2289,7 @@
             },
             {
               "leftId": "mkt-l04-brand-identity-positioning-q4-l2",
-              "rightId": "mkt-l04-brand-identity-positioning-q4-r0"
+              "rightId": "mkt-l04-brand-identity-positioning-q4-r2"
             }
           ]
         },
@@ -2931,11 +2931,11 @@
             },
             {
               "id": "mkt-l05-customer-journey-q4-l1",
-              "text": "Someone asks on your plant shop's page: does this plant survive indoors with little sunlight?…"
+              "text": "Someone asks on your plant shop's page: does this plant survive indoors with little sunlight? Which journey stage is this, and what response fits it?"
             },
             {
               "id": "mkt-l05-customer-journey-q4-l2",
-              "text": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which…"
+              "text": "Your thrift shop gets many first-time buyers but almost none of them ever return. Which journey stage needs the most attention?"
             }
           ],
           "right": [
@@ -2955,7 +2955,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l05-customer-journey-q4-l0",
-              "rightId": "mkt-l05-customer-journey-q4-r2"
+              "rightId": "mkt-l05-customer-journey-q4-r0"
             },
             {
               "leftId": "mkt-l05-customer-journey-q4-l1",
@@ -2963,7 +2963,7 @@
             },
             {
               "leftId": "mkt-l05-customer-journey-q4-l2",
-              "rightId": "mkt-l05-customer-journey-q4-r0"
+              "rightId": "mkt-l05-customer-journey-q4-r2"
             }
           ]
         },
@@ -3405,9 +3405,9 @@
       "id": "mkt-l06-marketing-mix-4ps",
       "moduleId": "m2",
       "title": "The Marketing Mix: The 4Ps",
-      "subtitle": "Product, price, place, promotion together.",
+      "subtitle": "Four connected decisions that shape the offer.",
       "intro": {
-        "body": "The marketing mix checks four decisions together, called the 4Ps. Product is what you sell, including quality and packaging. Price is what customers pay. Place is where they can get it. Promotion is how they hear about it. The mix works when the four fit each other and your target audience. A student snack delivery might be: warm, affordable sandwiches as the product; thirty-five pesos as the price; the campus gate at seven in the morning as the place; and posts in class group chats as promotion. Change one P and the others wobble: a premium price clashes with a humble cart, and a great product at the wrong place never gets bought. Check the four Ps as one set.",
+        "body": "The marketing mix is a framework for reviewing four connected decisions: product, price, place and promotion. Product is what you offer, including its features and quality. Price is what customers pay and the value they perceive. Place is where and when they can access it. Promotion is how they learn about it. A student snack service might offer warm sandwiches, set an affordable price, deliver near the campus gate before class, and share the menu in class group chats. The four decisions should support one another and fit the target audience; changing one may require changes to the others.",
         "cards": [
           {
             "text": "The marketing mix checks four decisions together, called the 4Ps.",
@@ -3590,7 +3590,7 @@
             },
             {
               "id": "mkt-l06-marketing-mix-4ps-q4-l1",
-              "text": "You sell cold drinks from a cart. Sales are slow because your cart sits two streets away from…"
+              "text": "You sell cold drinks from a cart. Sales are slow because your cart sits two streets away from where students actually pass. Which P needs fixing first?"
             },
             {
               "id": "mkt-l06-marketing-mix-4ps-q4-l2",
@@ -3614,7 +3614,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l06-marketing-mix-4ps-q4-l0",
-              "rightId": "mkt-l06-marketing-mix-4ps-q4-r2"
+              "rightId": "mkt-l06-marketing-mix-4ps-q4-r0"
             },
             {
               "leftId": "mkt-l06-marketing-mix-4ps-q4-l1",
@@ -3622,7 +3622,7 @@
             },
             {
               "leftId": "mkt-l06-marketing-mix-4ps-q4-l2",
-              "rightId": "mkt-l06-marketing-mix-4ps-q4-r0"
+              "rightId": "mkt-l06-marketing-mix-4ps-q4-r2"
             }
           ]
         },
@@ -4069,9 +4069,9 @@
       "id": "mkt-l07-content-social-media",
       "moduleId": "m2",
       "title": "Content and Social Media Marketing",
-      "subtitle": "Post things people actually value.",
+      "subtitle": "Create useful content consistently, then learn from the response.",
       "intro": {
-        "body": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them. On social media, that content can be quick tips, behind-the-scenes peeks, customer stories, answers to common questions, or offers. The test for every post is simple: would my target audience save, share or enjoy it even without buying? A tutoring service that posts one short math tip each evening builds trust with parents before anyone enrolls; a page that posts only buy now ads gets scrolled past. Consistency beats bursts: three useful posts a week for months outrank twenty posts in a day then silence. Keep captions short, keep the same style, and answer comments quickly, because replies are content too.",
+        "body": "Content marketing uses useful or interesting material to help a defined audience discover and trust a business. Posts can include quick tips, behind-the-scenes updates, customer stories, answers to common questions or product information. A practical test is whether the intended audience would find the post useful even before deciding to buy. A tutoring service, for example, might share a short math tip that helps parents understand how the service teaches. Consistency makes it easier to learn what resonates, but there is no universal posting frequency: choose a schedule the team can maintain and evaluate it with audience and business results. Replying to relevant comments can also extend the value of a post.",
         "cards": [
           {
             "text": "Content marketing means posting material people value, so the right audience finds you instead of you chasing them.",
@@ -4254,7 +4254,7 @@
           "right": [
             {
               "id": "mkt-l07-content-social-media-q4-r2",
-              "text": "Tip posts give value first and build trust, while hard-sell ads push a purchase immediately"
+              "text": "Tips give value first and build trust; ads push a purchase now"
             },
             {
               "id": "mkt-l07-content-social-media-q4-r1",
@@ -4268,7 +4268,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l07-content-social-media-q4-l0",
-              "rightId": "mkt-l07-content-social-media-q4-r2"
+              "rightId": "mkt-l07-content-social-media-q4-r0"
             },
             {
               "leftId": "mkt-l07-content-social-media-q4-l1",
@@ -4276,7 +4276,7 @@
             },
             {
               "leftId": "mkt-l07-content-social-media-q4-l2",
-              "rightId": "mkt-l07-content-social-media-q4-r0"
+              "rightId": "mkt-l07-content-social-media-q4-r2"
             }
           ]
         },
@@ -4900,7 +4900,7 @@
             },
             {
               "id": "mkt-l08-simple-campaign-q4-l2",
-              "text": "Your campaign audience is dorm students and your message is buy one, get one before nine in…"
+              "text": "Your campaign audience is dorm students and your message is buy one, get one before nine in the morning. Which channel choice fits?"
             }
           ],
           "right": [
@@ -4920,7 +4920,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l08-simple-campaign-q4-l0",
-              "rightId": "mkt-l08-simple-campaign-q4-r2"
+              "rightId": "mkt-l08-simple-campaign-q4-r0"
             },
             {
               "leftId": "mkt-l08-simple-campaign-q4-l1",
@@ -4928,7 +4928,7 @@
             },
             {
               "leftId": "mkt-l08-simple-campaign-q4-l2",
-              "rightId": "mkt-l08-simple-campaign-q4-r0"
+              "rightId": "mkt-l08-simple-campaign-q4-r2"
             }
           ]
         },
@@ -5579,7 +5579,7 @@
             },
             {
               "id": "mkt-l09-measuring-results-q4-l1",
-              "text": "Post A reached two thousand people and brought five orders. Post B reached three hundred…"
+              "text": "Post A reached two thousand people and brought five orders. Post B reached three hundred people and brought twenty orders. What should you conclude?"
             },
             {
               "id": "mkt-l09-measuring-results-q4-l2",
@@ -5603,7 +5603,7 @@
           "correctPairs": [
             {
               "leftId": "mkt-l09-measuring-results-q4-l0",
-              "rightId": "mkt-l09-measuring-results-q4-r2"
+              "rightId": "mkt-l09-measuring-results-q4-r0"
             },
             {
               "leftId": "mkt-l09-measuring-results-q4-l1",
@@ -5611,7 +5611,7 @@
             },
             {
               "leftId": "mkt-l09-measuring-results-q4-l2",
-              "rightId": "mkt-l09-measuring-results-q4-r0"
+              "rightId": "mkt-l09-measuring-results-q4-r2"
             }
           ]
         },
@@ -6070,9 +6070,9 @@
       "id": "mkt-l10-promotion-channels",
       "moduleId": "m3",
       "title": "Promotion and Channels",
-      "subtitle": "Be seen where your buyers already are.",
+      "subtitle": "Choose promotion channels that fit the audience and objective.",
       "intro": {
-        "body": "Promotion is how the right people hear about your offer. But shouting everywhere wastes money; the smart move is choosing channels your specific audience already uses. A campus milk tea brand belongs in the campus Facebook group, not on a highway billboard. Promotion also moves in two directions: push puts your message in front of people, like boosted posts, flyers and DMs; pull makes people find you, like helpful videos, searchable posts and word of mouth. Channels come in three kinds: owned media you control, paid media you rent, and earned media other people share because it is good. Pick one channel that fits, say one clear thing, then measure which channel actually produces orders before spending again.",
+        "body": "Promotion helps the intended audience discover an offer. The best channel depends on where that audience spends time, what the campaign needs to achieve, and the available budget. A campus milk-tea brand might test a campus group, flyers near a gate, searchable posts or a small paid campaign rather than paying for broad reach that is unlikely to convert. Push promotion places a message in front of people; pull promotion gives people a reason to find it. Businesses can also distinguish owned media they control, paid media they purchase and earned media that others share. Start with a clear objective, track meaningful results and adjust based on evidence.",
         "cards": [
           {
             "text": "Push promotion brings your message to people; pull promotion makes them find you.",
@@ -7947,9 +7947,9 @@
       "id": "mkt-l13-promo-offers-timing",
       "moduleId": "m3",
       "title": "Promo Offers and Timing",
-      "subtitle": "Offers with a reason and an end.",
+      "subtitle": "Use a clear reason, a clear end date and margin-aware pricing.",
       "intro": {
-        "body": "A promo is a reason to buy now, not a permanent apology for your prices. Good offers have two parts: a reason — payday, the ber months, a campus fair, 12.12 — and an end, so regular prices still mean something. The math comes first: check your cost, then pick a discount, bundle or freebie that still leaves profit in every sale. Bundles raise the order size while keeping margin; payday bundles fit when money actually arrives; threshold free shipping pushes bigger baskets without giving everything away. Announce early, remind once, close on time, and count orders and profit afterwards — an offer that sells a lot but loses money is just fast losing.",
+        "body": "A promotion gives customers a time-limited reason to consider an offer. A useful promotion has a clear purpose, such as a payday bundle or campus event, and an end date so customers understand when it is available. Before choosing a discount, bundle or freebie, calculate product costs, fulfillment costs and the contribution margin. A bundle may increase order value while remaining profitable, but that depends on the numbers. Free shipping above a spending threshold is safe only when the additional contribution margin covers the shipping cost and other variable costs. Announce the offer clearly, track orders and profit, and stop or revise an offer that increases sales but loses money.",
         "cards": [
           {
             "text": "Every offer needs a reason to buy and a clear end.",
@@ -8254,7 +8254,7 @@
           "buckets": [
             {
               "id": "mkt-l13-promo-offers-timing-i3-b0",
-              "label": "Margin-safe promo"
+              "label": "Potentially margin-safe promo"
             },
             {
               "id": "mkt-l13-promo-offers-timing-i3-b1",
@@ -8574,9 +8574,9 @@
       "id": "mkt-l14-metrics-that-matter",
       "moduleId": "m4",
       "title": "Metrics That Matter",
-      "subtitle": "Numbers that lead to decisions.",
+      "subtitle": "Track defined metrics with consistent time windows.",
       "intro": {
-        "body": "Measuring is not collecting the biggest numbers; it is finding the ones that change what you do next. Reach tells how many people saw a post. Engagement — reactions, saves, comments — tells who cared. Conversion tells who actually bought: orders divided by viewers. Applause numbers like likes and follower spikes feel great but sell nothing; the posts that earn DMs asking 'how much?' and repeat orders are the ones to feed. Track per post in one simple weekly row: reach, saves, messages, orders. Compare against last week, not against vibes. Then act: more budget or effort for the format that moves viewers to orders, less for the one that only buys applause.",
+        "body": "Marketing metrics are useful when they help answer a decision. Reach estimates how many people saw content; engagement records actions such as reactions, saves or comments; conversion measures the share of people who completed a target action. Define each metric and its denominator before comparing results. For example, state whether conversion means orders divided by clicks, inquiries or viewers. Track results by post or campaign over comparable time windows, and consider audience fit, cost and sales quality. High reach may be useful for awareness, while orders and repeat purchases may matter more for a sales objective. Interpret several measures together rather than treating likes or views as proof of success.",
         "cards": [
           {
             "text": "Reach shows who saw it; conversion shows who bought.",
@@ -9801,9 +9801,9 @@
       "id": "mkt-l16-keeping-customers",
       "moduleId": "m4",
       "title": "Keeping Customers",
-      "subtitle": "The second order is the real win.",
+      "subtitle": "Deliver reliably and give customers a good reason to return.",
       "intro": {
-        "body": "New buyers are exciting, but repeat buyers pay the rent: keeping one costs far less than finding a replacement. Retention starts with the order itself — on time, as promised — then a thank-you note that includes how to reorder. Ask for an honest review after a happy delivery. Two quiet weeks later, one gentle restock note is helpful, while three sales messages a day is a reason to mute you. Regulars deserve recognition: remember the usual order, grant early access to new batches, and run loyalty perks you have actually costed, like a stamp card with a free tenth item. Small surprises — a sticker, a handwritten name — turn one-time buyers into people who bring friends.",
+        "body": "Customer retention is the work of giving buyers a reliable experience and a clear reason to purchase again. Its cost compared with acquiring new buyers varies by business, so measure the time and money involved rather than assuming retention is always cheaper. Start with accurate orders, fair delivery times and helpful service. A short thank-you message with reorder information can make the next purchase easier. Ask for honest feedback, respond to problems and offer relevant loyalty benefits only after checking their cost. A gentle restock reminder may be helpful; repeated sales messages can feel intrusive. The aim is to earn repeat business through value and trust, not pressure.",
         "cards": [
           {
             "text": "Keeping a buyer costs less than finding a new one.",
