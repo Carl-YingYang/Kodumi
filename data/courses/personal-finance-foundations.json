@@ -338,7 +338,7 @@
             },
             {
               "id": "pf-l01-what-is-personal-finance-q4-l2",
-              "text": "Miguel receives a ₱500 allowance every week. He spends it without planning and often borrows…"
+              "text": "Miguel receives a ₱500 allowance every week. He spends it without planning and often borrows by Thursday. Which habit would most directly help him?"
             }
           ],
           "right": [
@@ -358,7 +358,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l01-what-is-personal-finance-q4-l0",
-              "rightId": "pf-l01-what-is-personal-finance-q4-r2"
+              "rightId": "pf-l01-what-is-personal-finance-q4-r0"
             },
             {
               "leftId": "pf-l01-what-is-personal-finance-q4-l1",
@@ -366,7 +366,7 @@
             },
             {
               "leftId": "pf-l01-what-is-personal-finance-q4-l2",
-              "rightId": "pf-l01-what-is-personal-finance-q4-r0"
+              "rightId": "pf-l01-what-is-personal-finance-q4-r2"
             }
           ]
         },
@@ -949,7 +949,7 @@
             },
             {
               "id": "pf-l02-setting-financial-goals-q4-l1",
-              "text": "Ana wants to save ₱600 for a school project in eight weeks. About how much should she set…"
+              "text": "Ana wants to save ₱600 for a school project in eight weeks. About how much should she set aside each week?"
             },
             {
               "id": "pf-l02-setting-financial-goals-q4-l2",
@@ -973,7 +973,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l02-setting-financial-goals-q4-l0",
-              "rightId": "pf-l02-setting-financial-goals-q4-r2"
+              "rightId": "pf-l02-setting-financial-goals-q4-r0"
             },
             {
               "leftId": "pf-l02-setting-financial-goals-q4-l1",
@@ -981,7 +981,7 @@
             },
             {
               "leftId": "pf-l02-setting-financial-goals-q4-l2",
-              "rightId": "pf-l02-setting-financial-goals-q4-r0"
+              "rightId": "pf-l02-setting-financial-goals-q4-r2"
             }
           ]
         },
@@ -1533,11 +1533,11 @@
             },
             {
               "id": "pf-l03-sources-of-income-q4-l1",
-              "text": "Nina receives ₱500 from her family every Friday, plus a ₱150 birthday gift this month. Which…"
+              "text": "Nina receives ₱500 from her family every Friday, plus a ₱150 birthday gift this month. Which is the regular income?"
             },
             {
               "id": "pf-l03-sources-of-income-q4-l2",
-              "text": "Paolo earns ₱300 from weekend tutoring some weekends, but not every weekend. He wants to plan…"
+              "text": "Paolo earns ₱300 from weekend tutoring some weekends, but not every weekend. He wants to plan his weekly spending. What is the soundest approach?"
             }
           ],
           "right": [
@@ -1557,7 +1557,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l03-sources-of-income-q4-l0",
-              "rightId": "pf-l03-sources-of-income-q4-r2"
+              "rightId": "pf-l03-sources-of-income-q4-r0"
             },
             {
               "leftId": "pf-l03-sources-of-income-q4-l1",
@@ -1565,7 +1565,7 @@
             },
             {
               "leftId": "pf-l03-sources-of-income-q4-l2",
-              "rightId": "pf-l03-sources-of-income-q4-r0"
+              "rightId": "pf-l03-sources-of-income-q4-r2"
             }
           ]
         },
@@ -2148,7 +2148,7 @@
             },
             {
               "id": "pf-l04-needs-wants-expenses-q4-l1",
-              "text": "Rhea uses mobile data for research homework and also for watching videos. How should she think…"
+              "text": "Rhea uses mobile data for research homework and also for watching videos. How should she think about this expense?"
             },
             {
               "id": "pf-l04-needs-wants-expenses-q4-l2",
@@ -2172,7 +2172,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l04-needs-wants-expenses-q4-l0",
-              "rightId": "pf-l04-needs-wants-expenses-q4-r2"
+              "rightId": "pf-l04-needs-wants-expenses-q4-r0"
             },
             {
               "leftId": "pf-l04-needs-wants-expenses-q4-l1",
@@ -2180,7 +2180,7 @@
             },
             {
               "leftId": "pf-l04-needs-wants-expenses-q4-l2",
-              "rightId": "pf-l04-needs-wants-expenses-q4-r0"
+              "rightId": "pf-l04-needs-wants-expenses-q4-r2"
             }
           ]
         },
@@ -2802,7 +2802,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l05-understanding-net-worth-q4-l0",
-              "rightId": "pf-l05-understanding-net-worth-q4-r2"
+              "rightId": "pf-l05-understanding-net-worth-q4-r0"
             },
             {
               "leftId": "pf-l05-understanding-net-worth-q4-l1",
@@ -2810,7 +2810,7 @@
             },
             {
               "leftId": "pf-l05-understanding-net-worth-q4-l2",
-              "rightId": "pf-l05-understanding-net-worth-q4-r0"
+              "rightId": "pf-l05-understanding-net-worth-q4-r2"
             }
           ]
         },
@@ -3403,7 +3403,7 @@
             },
             {
               "id": "pf-l06-responsible-financial-habits-q4-l1",
-              "text": "Bea borrowed ₱100 from a classmate on Monday and receives her ₱500 allowance on Friday. What…"
+              "text": "Bea borrowed ₱100 from a classmate on Monday and receives her ₱500 allowance on Friday. What is the responsible move?"
             },
             {
               "id": "pf-l06-responsible-financial-habits-q4-l2",
@@ -3427,7 +3427,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l06-responsible-financial-habits-q4-l0",
-              "rightId": "pf-l06-responsible-financial-habits-q4-r2"
+              "rightId": "pf-l06-responsible-financial-habits-q4-r0"
             },
             {
               "leftId": "pf-l06-responsible-financial-habits-q4-l1",
@@ -3435,7 +3435,7 @@
             },
             {
               "leftId": "pf-l06-responsible-financial-habits-q4-l2",
-              "rightId": "pf-l06-responsible-financial-habits-q4-r0"
+              "rightId": "pf-l06-responsible-financial-habits-q4-r2"
             }
           ]
         },
@@ -4020,17 +4020,17 @@
             },
             {
               "id": "pf-l07-first-money-plan-q4-l1",
-              "text": "A weekly plan for a ₱500 allowance assigns ₱50 savings, ₱350 needs, ₱50 load and ₱50 wants…"
+              "text": "A weekly plan for a ₱500 allowance assigns ₱50 savings, ₱350 needs, ₱50 load and ₱50 wants. Why does this plan work?"
             },
             {
               "id": "pf-l07-first-money-plan-q4-l2",
-              "text": "Rosa planned ₱50 for wants this week, but a classmate's birthday gift pushed her needs up by…"
+              "text": "Rosa planned ₱50 for wants this week, but a classmate's birthday gift pushed her needs up by ₱40. Her income is still ₱500. What is the soundest adjustment?"
             }
           ],
           "right": [
             {
               "id": "pf-l07-first-money-plan-q4-r2",
-              "text": "Cut ₱40 from wants and keep savings unchanged"
+              "text": "Trim wants to ₱10 and keep savings whole"
             },
             {
               "id": "pf-l07-first-money-plan-q4-r1",
@@ -4044,7 +4044,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l07-first-money-plan-q4-l0",
-              "rightId": "pf-l07-first-money-plan-q4-r2"
+              "rightId": "pf-l07-first-money-plan-q4-r0"
             },
             {
               "leftId": "pf-l07-first-money-plan-q4-l1",
@@ -4052,7 +4052,7 @@
             },
             {
               "leftId": "pf-l07-first-money-plan-q4-l2",
-              "rightId": "pf-l07-first-money-plan-q4-r0"
+              "rightId": "pf-l07-first-money-plan-q4-r2"
             }
           ]
         },
@@ -4714,7 +4714,7 @@
             },
             {
               "id": "pf-l08-emergency-funds-q4-l1",
-              "text": "Trina has ₱800 in her emergency envelope. Her phone screen cracks, but the phone still works…"
+              "text": "Trina has ₱800 in her emergency envelope. Her phone screen cracks, but the phone still works fine. Should she use the fund?"
             },
             {
               "id": "pf-l08-emergency-funds-q4-l2",
@@ -4728,7 +4728,7 @@
             },
             {
               "id": "pf-l08-emergency-funds-q4-r1",
-              "text": "No, because the phone still works and a cracked screen is not urgent"
+              "text": "No — the phone works; save up for the repair"
             },
             {
               "id": "pf-l08-emergency-funds-q4-r0",
@@ -4738,7 +4738,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l08-emergency-funds-q4-l0",
-              "rightId": "pf-l08-emergency-funds-q4-r2"
+              "rightId": "pf-l08-emergency-funds-q4-r0"
             },
             {
               "leftId": "pf-l08-emergency-funds-q4-l1",
@@ -4746,7 +4746,7 @@
             },
             {
               "leftId": "pf-l08-emergency-funds-q4-l2",
-              "rightId": "pf-l08-emergency-funds-q4-r0"
+              "rightId": "pf-l08-emergency-funds-q4-r2"
             }
           ]
         },
@@ -5138,9 +5138,9 @@
       "id": "pf-l09-scams-and-risks",
       "moduleId": "m2",
       "title": "Recognizing Financial Scams and Risks",
-      "subtitle": "If it sounds too good, slow down.",
+      "subtitle": "Pause, verify the sender and protect private account details.",
       "intro": {
-        "body": "Scams follow familiar patterns, and learning the patterns protects your money. Warning signs include promises of fast, guaranteed profits, pressure to decide immediately, requests for one-time codes or account details, and demands to send money before receiving anything. Real saving offers no guaranteed quick profit, so such promises are a big warning. Scammers often pretend to be someone trusted, like a friend whose account was copied or a stranger offering easy online work. Simple defenses work: pause before acting, verify through another channel, never share codes or passwords, and ask a trusted adult before sending money to anyone unknown. If money is lost, reporting it early can protect others too.",
+        "body": "Financial scams often use urgency, impersonation, requests for private account details or promises that sound unusually attractive. A message from a copied friend account, for example, should be verified through a separate trusted channel before any money is sent. Never disclose a PIN, password, one-time password or card security code to someone who contacts you. Be cautious of claims of unusually high or guaranteed investment returns, pressure to act immediately, and offers that depend mainly on recruiting others. Legitimate products have terms and risks that should be checked. Pause, verify the organization and offer through official sources, and report suspicious activity promptly.",
         "cards": [
           {
             "text": "Scams follow familiar patterns, and learning the patterns protects your money.",
@@ -5313,11 +5313,11 @@
             },
             {
               "id": "pf-l09-scams-and-risks-q4-l1",
-              "text": "A message says your e-wallet account will be blocked in one hour unless you share your…"
+              "text": "A message says your e-wallet account will be blocked in one hour unless you share your one-time code now. What is the safest response?"
             },
             {
               "id": "pf-l09-scams-and-risks-q4-l2",
-              "text": "A classmate's copied account messages you, asking you to send ₱300 for an urgent family need…"
+              "text": "A classmate's copied account messages you, asking you to send ₱300 for an urgent family need. What should you do first?"
             }
           ],
           "right": [
@@ -5337,7 +5337,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l09-scams-and-risks-q4-l0",
-              "rightId": "pf-l09-scams-and-risks-q4-r2"
+              "rightId": "pf-l09-scams-and-risks-q4-r0"
             },
             {
               "leftId": "pf-l09-scams-and-risks-q4-l1",
@@ -5345,7 +5345,7 @@
             },
             {
               "leftId": "pf-l09-scams-and-risks-q4-l2",
-              "rightId": "pf-l09-scams-and-risks-q4-r0"
+              "rightId": "pf-l09-scams-and-risks-q4-r2"
             }
           ]
         },
@@ -5928,7 +5928,7 @@
             },
             {
               "id": "pf-l10-your-finance-plan-q4-l1",
-              "text": "Mia's weekly plan assigns ₱50 savings, ₱350 needs and ₱50 wants from her ₱500 allowance, and…"
+              "text": "Mia's weekly plan assigns ₱50 savings, ₱350 needs and ₱50 wants from her ₱500 allowance, and her emergency fund gets whatever is left."
             },
             {
               "id": "pf-l10-your-finance-plan-q4-l2",
@@ -5952,7 +5952,7 @@
           "correctPairs": [
             {
               "leftId": "pf-l10-your-finance-plan-q4-l0",
-              "rightId": "pf-l10-your-finance-plan-q4-r2"
+              "rightId": "pf-l10-your-finance-plan-q4-r0"
             },
             {
               "leftId": "pf-l10-your-finance-plan-q4-l1",
@@ -5960,7 +5960,7 @@
             },
             {
               "leftId": "pf-l10-your-finance-plan-q4-l2",
-              "rightId": "pf-l10-your-finance-plan-q4-r0"
+              "rightId": "pf-l10-your-finance-plan-q4-r2"
             }
           ]
         },
@@ -6373,9 +6373,9 @@
       "id": "pf-l11-side-hustle-basics",
       "moduleId": "m3",
       "title": "Side Hustle Basics",
-      "subtitle": "Extra income without burning out.",
+      "subtitle": "Calculate the full time and costs before accepting extra work.",
       "intro": {
-        "body": "A side hustle is extra work you do beyond school or your main job — tutoring on weekends, selling pastillas between classes, helping at a Sunday market. Two ideas keep it healthy. First, honest math: a ₱150 gig with an hour of preparation pays about ₱75 for the real hour you worked, and knowing that helps you price fairly and say no to unfair offers. Second, protect the base asset: school and health come first, because burning out to earn ₱300 usually costs more than it pays. Real hustles pay modest, steady amounts and grow slowly. Anything promising huge money for no skills is not a hustle — it is a trap wearing a hustle costume.",
+        "body": "A side hustle is paid work outside school or a main job, such as weekend tutoring, selling snacks or helping at a market. Before accepting a gig, estimate the time spent preparing, traveling, completing the work and communicating with the client. If a ₱150 task requires one hour of preparation and one hour of delivery, the gross amount is ₱75 per hour across those two hours, before expenses, taxes or platform fees. Use the net amount and total time when deciding whether the rate is worthwhile. Set boundaries so extra work does not undermine school, health or your main responsibilities.",
         "cards": [
           {
             "icon": "business",
@@ -6954,9 +6954,9 @@
       "id": "pf-l12-spending-triggers",
       "moduleId": "m3",
       "title": "Spending Triggers",
-      "subtitle": "Catch the urge before the checkout.",
+      "subtitle": "Recognize the trigger and pause before optional purchases.",
       "intro": {
-        "body": "Impulse spending rarely starts with the item — it starts with a trigger. Boredom scrolling through shopping apps, stress after a hard exam, a group chat saying \"last item!\", a bad day that \"deserves\" milk tea: these situations push the buy before the plan can speak. Two defenses work. The 24-hour rule: when an unplanned want appears, wait a full day — real needs survive the wait, and most impulses dissolve overnight. And naming the trigger: \"I am stressed, not hungry\" separates the feeling from the purchase. Discounts push urgency, not savings; a ₱1,200 \"70% off\" price is only a deal if you actually needed the item. Triggers never disappear — the skill is noticing them before the checkout screen does.",
+        "body": "Impulse spending can be triggered by boredom, stress, social pressure or a countdown that makes an offer feel urgent. For an optional, non-urgent purchase, a 24-hour pause can create time to compare the item with your budget and goals. Do not delay essentials or urgent needs just to follow the rule. Naming the trigger can also help: “I feel stressed” is different from “I need this product.” A discount is not automatically a saving; compare the actual final price with your needs and alternatives. For example, a ₱1,200 item advertised as 70% off still costs ₱1,200 at checkout, and it is only worthwhile when it fits your plan.",
         "cards": [
           {
             "icon": "cart",
@@ -9288,9 +9288,9 @@
       "id": "pf-l16-protection-basics",
       "moduleId": "m4",
       "title": "Protection Basics",
-      "subtitle": "Cover the disaster before chasing growth.",
+      "subtitle": "Understand protection, emergency savings and investment risk separately.",
       "intro": {
-        "body": "Before any investment deserves a peso, protection deserves one first. Protection is money arranged so one disaster cannot erase years of work: an emergency fund for surprises, health coverage for hospital bills. In the Philippines, PhilHealth provides basic national health coverage, many employers add HMOs, and private health insurance fills larger gaps. The order matters: emergency fund first, basic coverage second, and only then growth investing. Why? Because one uninsured hospital stay can wipe out a whole portfolio — protection is the floor the growth stands on. Insurance is not an investment: it pays when things go wrong, which is a different job from growing money. Anyone selling \"insurance with guaranteed returns\" is mixing two products; check each job separately.",
+        "body": "Financial protection helps reduce the impact of unexpected costs. An emergency fund can cover urgent expenses, while health coverage or insurance may help with eligible medical or other covered losses. The right order and amount depend on income, dependents, existing coverage, debts and the policy terms. Some insurance products provide protection only; others, such as variable unit-linked life insurance, combine life coverage with an investment component within one policy. Investment values and illustrated benefits may not be guaranteed, and fees, charges, exclusions and surrender conditions matter. Compare the policy contract and product summary carefully; do not describe every insurance product as “not an investment” or assume every return is guaranteed.",
         "cards": [
           {
             "icon": "shield-checkmark",
@@ -10450,9 +10450,9 @@
       "id": "pf-l18-your-money-system",
       "moduleId": "m4",
       "title": "Your Money System",
-      "subtitle": "Plan, track, review — then repeat.",
+      "subtitle": "Use a repeatable plan-track-review routine that fits your life.",
       "intro": {
-        "body": "Everything in this course fits into one small system you can run in ten minutes a week. The plan: income written down, every peso assigned a line — needs first, savings with its own line, wants with the remainder, goals with amounts and dates. The tracking: every spend logged the same day, one list covering e-wallet and cash. The review: ten minutes every Sunday — compare the plan to what actually happened, adjust the lines, and repeat. When income changes, the plan scales; when life changes, the plan is rebuilt. The system is boring on purpose, and that is its strength: boring, repeated actions are what compound into cushions, funded goals, and debt-free purchases. Missing a week is normal; the system survives because the next Sunday is always waiting.",
+        "body": "A personal money system can be as simple as planning, tracking and reviewing. List expected income, assign amounts to essential expenses, savings and optional spending, then record cash and digital transactions in one place. Review the plan on a regular day and adjust it when income, prices or responsibilities change. A ten-minute weekly review is a useful starting point, not a rule that fits everyone. Some people need more frequent tracking or a different schedule. The important habit is to compare what happened with what you planned and make a realistic adjustment without treating one missed week as failure.",
         "cards": [
           {
             "icon": "clipboard",
