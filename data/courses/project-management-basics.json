@@ -391,7 +391,8 @@
           "correctAnswerId": "pm-l01-what-is-a-project-q6-o1",
           "consequences": {
             "pm-l01-what-is-a-project-q6-o2": "More hands, still no plan.",
-            "pm-l01-what-is-a-project-q6-o3": "Selling before planning usually loses money."
+            "pm-l01-what-is-a-project-q6-o3": "Selling before planning usually loses money.",
+            "pm-l01-what-is-a-project-q6-o1": "A plan can start once the goal and the money are clear."
           }
         },
         {
@@ -975,7 +976,8 @@
           "correctAnswerId": "pm-l02-goals-and-success-criteria-q5-o1",
           "consequences": {
             "pm-l02-goals-and-success-criteria-q5-o2": "Vague goals never fix themselves.",
-            "pm-l02-goals-and-success-criteria-q5-o3": "Hard work on a vague goal still misses."
+            "pm-l02-goals-and-success-criteria-q5-o3": "Hard work on a vague goal still misses.",
+            "pm-l02-goals-and-success-criteria-q5-o1": "A number and a deadline make the goal checkable."
           }
         },
         {
@@ -1358,9 +1360,9 @@
       "id": "pm-l03-scope-and-deliverables",
       "moduleId": "m1",
       "title": "Understanding Scope and Deliverables",
-      "subtitle": "Decide what is in, what is out.",
+      "subtitle": "Set clear boundaries for what the project will and will not deliver.",
       "intro": {
-        "body": "Scope is the agreed boundary of your project: the work you will do and, just as important, the work you will not do. Deliverables are the tangible results that fall inside that boundary, like a repainted storefront, a new counter or a printed menu for a family carinderia renovation. Writing down exclusions protects the project. If the renovation scope says kitchen equipment is excluded, then a cousin's request to also buy a new grill becomes a conscious decision, not a surprise that eats your budget and time. When extra work keeps slipping in without adjusting time, money or people, that is scope creep, and it is the most common way small projects die.",
+        "body": "Project scope describes the work included in a project and the boundaries that keep expectations clear. Deliverables are the outputs the team must produce, such as an approved event plan, a finished website or a completed cleanup drive. Write down what is included, what is excluded, the acceptance criteria and who approves changes. Uncontrolled scope changes are a common project risk because they can affect time, cost and quality. A change is not automatically bad; assess its impact and approve it through an agreed process before adding it to the plan.",
         "cards": [
           {
             "text": "Scope is the agreed list of work. Deliverables are what you hand over.",
@@ -1472,7 +1474,7 @@
             },
             {
               "id": "pm-l03-scope-and-deliverables-q2-r3",
-              "text": "Outside the deal"
+              "text": "Also outside the deal"
             }
           ],
           "correctPairs": [
@@ -1541,7 +1543,8 @@
           "correctAnswerId": "pm-l03-scope-and-deliverables-q4-o1",
           "consequences": {
             "pm-l03-scope-and-deliverables-q4-o2": "Free extras teach clients that scope is optional.",
-            "pm-l03-scope-and-deliverables-q4-o3": "Canceling loses the paid work too."
+            "pm-l03-scope-and-deliverables-q4-o3": "Canceling loses the paid work too.",
+            "pm-l03-scope-and-deliverables-q4-o1": "The agreed scope holds; extras get quoted as paid work."
           }
         },
         {
@@ -2214,7 +2217,7 @@
             },
             {
               "id": "pm-l04-stakeholders-responsibilities-q4-l2",
-              "text": "Your cleanup team assigns the task of buying paint and brushes to the supplies committee as a…"
+              "text": "Your cleanup team assigns the task of buying paint and brushes to the supplies committee as a group. Two weeks later nothing has been bought."
             }
           ],
           "right": [
@@ -2234,7 +2237,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l04-stakeholders-responsibilities-q4-l0",
-              "rightId": "pm-l04-stakeholders-responsibilities-q4-r2"
+              "rightId": "pm-l04-stakeholders-responsibilities-q4-r0"
             },
             {
               "leftId": "pm-l04-stakeholders-responsibilities-q4-l1",
@@ -2242,7 +2245,7 @@
             },
             {
               "leftId": "pm-l04-stakeholders-responsibilities-q4-l2",
-              "rightId": "pm-l04-stakeholders-responsibilities-q4-r0"
+              "rightId": "pm-l04-stakeholders-responsibilities-q4-r2"
             }
           ]
         },
@@ -2681,9 +2684,9 @@
       "id": "pm-l05-breaking-work-into-tasks",
       "moduleId": "m1",
       "title": "Breaking Work into Manageable Tasks",
-      "subtitle": "Big jobs shrink when you split them.",
+      "subtitle": "Break the deliverable into manageable, assignable and verifiable work.",
       "intro": {
-        "body": "A plan becomes real when you break deliverables into tasks. Keep dividing until each task is small enough for one person to finish in one focused sitting and easy to check as done. Launching an online shop sounds huge, but it splits into listing twenty products, taking clear photos, writing short descriptions, setting prices, building the store page and placing a test order. Each of those is concrete, assignable and verifiable, while launch the shop is none of those things. Tasks that stay too big hide unknown work and cause deadline surprises. A useful habit is to keep splitting any task that makes you unsure how to start today.",
+        "body": "A work breakdown structure divides a project deliverable into smaller pieces of work. A useful task is clear enough to estimate, assign, track and verify, but it does not have to fit into one focused sitting. The right size depends on the work and the team. For a barangay cleanup event, tasks might include securing permission, gathering supplies, assigning zones and arranging waste collection. Break tasks down further when ownership or progress is unclear; group them when extra detail would create unnecessary administration.",
         "cards": [
           {
             "text": "A plan becomes real when you break deliverables into tasks.",
@@ -2874,13 +2877,13 @@
             },
             {
               "id": "pm-l05-breaking-work-into-tasks-q4-r0",
-              "text": "It is small, clearly described, assignable to one person and easy to check as done"
+              "text": "Small, clearly described, assignable to one person, easy to check"
             }
           ],
           "correctPairs": [
             {
               "leftId": "pm-l05-breaking-work-into-tasks-q4-l0",
-              "rightId": "pm-l05-breaking-work-into-tasks-q4-r2"
+              "rightId": "pm-l05-breaking-work-into-tasks-q4-r0"
             },
             {
               "leftId": "pm-l05-breaking-work-into-tasks-q4-l1",
@@ -2888,7 +2891,7 @@
             },
             {
               "leftId": "pm-l05-breaking-work-into-tasks-q4-l2",
-              "rightId": "pm-l05-breaking-work-into-tasks-q4-r0"
+              "rightId": "pm-l05-breaking-work-into-tasks-q4-r2"
             }
           ]
         },
@@ -3334,9 +3337,9 @@
       "id": "pm-l06-milestones-dependencies",
       "moduleId": "m2",
       "title": "Milestones and Dependencies",
-      "subtitle": "Mark big checkpoints and task order.",
+      "subtitle": "Show key checkpoints and the relationships between tasks.",
       "intro": {
-        "body": "A milestone is a significant checkpoint in a project, like venue booked or draft approved. It marks a moment, takes no time by itself and lets the team celebrate or reassess progress. A dependency is a link between tasks where one must finish before another can start. For your seminar, printing the programs depends on the final speaker list, because you cannot print names that keep changing. Dependencies create the order of work, while milestones create the rhythm of checkpoints along it. Confusing the two is common: finishing the flyer is a task that ends in a milestone, while the printing that waits on the flyer is a dependency.",
+        "body": "Milestones are important checkpoints or events in a project, such as a permit being approved or a venue being ready. Dependencies describe relationships between activities. A common finish-to-start dependency means one task must finish before another can begin, but other relationships may allow tasks to overlap or share dates. Identify the dependency, the person responsible and the effect of a delay. A timeline is more useful when it shows both the dates and the relationships that drive the work.",
         "cards": [
           {
             "text": "A milestone is a significant checkpoint in a project, like venue booked or draft approved.",
@@ -3530,7 +3533,7 @@
             },
             {
               "id": "pm-l06-milestones-dependencies-q4-l2",
-              "text": "Your event plan lists programs printed, and printing waits for the final speaker list. Which…"
+              "text": "Your event plan lists programs printed, and printing waits for the final speaker list. Which label fits each item?"
             }
           ],
           "right": [
@@ -3550,7 +3553,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l06-milestones-dependencies-q4-l0",
-              "rightId": "pm-l06-milestones-dependencies-q4-r2"
+              "rightId": "pm-l06-milestones-dependencies-q4-r0"
             },
             {
               "leftId": "pm-l06-milestones-dependencies-q4-l1",
@@ -3558,7 +3561,7 @@
             },
             {
               "leftId": "pm-l06-milestones-dependencies-q4-l2",
-              "rightId": "pm-l06-milestones-dependencies-q4-r0"
+              "rightId": "pm-l06-milestones-dependencies-q4-r2"
             }
           ]
         },
@@ -4163,11 +4166,11 @@
             },
             {
               "id": "pm-l07-realistic-timeline-q4-l1",
-              "text": "Your booth must open to the public on Saturday morning. Which schedule best reflects buffer…"
+              "text": "Your booth must open to the public on Saturday morning. Which schedule best reflects buffer thinking?"
             },
             {
               "id": "pm-l07-realistic-timeline-q4-l2",
-              "text": "A teammate builds the school fair timeline assuming every member can work on it every evening…"
+              "text": "A teammate builds the school fair timeline assuming every member can work on it every evening this month. What is the flaw?"
             }
           ],
           "right": [
@@ -4187,7 +4190,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l07-realistic-timeline-q4-l0",
-              "rightId": "pm-l07-realistic-timeline-q4-r2"
+              "rightId": "pm-l07-realistic-timeline-q4-r0"
             },
             {
               "leftId": "pm-l07-realistic-timeline-q4-l1",
@@ -4195,7 +4198,7 @@
             },
             {
               "leftId": "pm-l07-realistic-timeline-q4-l2",
-              "rightId": "pm-l07-realistic-timeline-q4-r0"
+              "rightId": "pm-l07-realistic-timeline-q4-r2"
             }
           ]
         },
@@ -4824,7 +4827,7 @@
             },
             {
               "id": "pm-l08-team-communication-q4-l1",
-              "text": "A volunteer discovers the tarpaulin supplier cannot start printing until next week. What is…"
+              "text": "A volunteer discovers the tarpaulin supplier cannot start printing until next week. What is the best communication move?"
             },
             {
               "id": "pm-l08-team-communication-q4-l2",
@@ -4848,7 +4851,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l08-team-communication-q4-l0",
-              "rightId": "pm-l08-team-communication-q4-r2"
+              "rightId": "pm-l08-team-communication-q4-r0"
             },
             {
               "leftId": "pm-l08-team-communication-q4-l1",
@@ -4856,7 +4859,7 @@
             },
             {
               "leftId": "pm-l08-team-communication-q4-l2",
-              "rightId": "pm-l08-team-communication-q4-r0"
+              "rightId": "pm-l08-team-communication-q4-r2"
             }
           ]
         },
@@ -5276,9 +5279,9 @@
       "id": "pm-l09-managing-risks",
       "moduleId": "m2",
       "title": "Managing Risks and Problems",
-      "subtitle": "Spot trouble early, plan a response.",
+      "subtitle": "Identify risks and choose a response that fits the situation.",
       "intro": {
-        "body": "A risk is an uncertain event that could damage your project if it happens, judged by how likely it is and how badly it would hurt. Rain during an outdoor fiesta booth is a risk; the booth tent that already tore this morning is a problem, because risks have not happened yet while problems have. Managing risk means listing them early, focusing on the likely and damaging ones and choosing a response: avoid the risk by changing the plan, reduce its chance or impact, or prepare a backup if it strikes. Renting a covered tent, checking the forecast and keeping a spare canopy are all responses to the same rain risk.",
+        "body": "A project risk is an uncertain event or condition that could affect the project. Record the risk, its likelihood, possible impact, owner and response. Common responses to a threat include avoiding it, reducing its likelihood or impact, transferring or sharing responsibility, and accepting it with or without a contingency plan. The choice depends on the risk and what the team can control. For example, a rain risk for an outdoor event might be reduced with tents, transferred in part through appropriate insurance, or accepted with an indoor backup plan.",
         "cards": [
           {
             "text": "A risk is an uncertain event that could damage your project if it happens, judged by how likely it is and how badly it would hurt.",
@@ -5481,7 +5484,7 @@
             },
             {
               "id": "pm-l09-managing-risks-q4-l2",
-              "text": "You are organizing an outdoor school fair. Which is the strongest response to the risk of…"
+              "text": "You are organizing an outdoor school fair. Which is the strongest response to the risk of heavy rain?"
             }
           ],
           "right": [
@@ -5501,7 +5504,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l09-managing-risks-q4-l0",
-              "rightId": "pm-l09-managing-risks-q4-r2"
+              "rightId": "pm-l09-managing-risks-q4-r0"
             },
             {
               "leftId": "pm-l09-managing-risks-q4-l1",
@@ -5509,7 +5512,7 @@
             },
             {
               "leftId": "pm-l09-managing-risks-q4-l2",
-              "rightId": "pm-l09-managing-risks-q4-r0"
+              "rightId": "pm-l09-managing-risks-q4-r2"
             }
           ]
         },
@@ -6133,7 +6136,7 @@
             },
             {
               "id": "pm-l10-tracking-and-closing-q4-l1",
-              "text": "Halfway through preparing a school fair, tracking shows the ticket sales preparation is one…"
+              "text": "Halfway through preparing a school fair, tracking shows the ticket sales preparation is one week behind. What is the right use of that information?"
             },
             {
               "id": "pm-l10-tracking-and-closing-q4-l2",
@@ -6157,7 +6160,7 @@
           "correctPairs": [
             {
               "leftId": "pm-l10-tracking-and-closing-q4-l0",
-              "rightId": "pm-l10-tracking-and-closing-q4-r2"
+              "rightId": "pm-l10-tracking-and-closing-q4-r0"
             },
             {
               "leftId": "pm-l10-tracking-and-closing-q4-l1",
@@ -6165,7 +6168,7 @@
             },
             {
               "leftId": "pm-l10-tracking-and-closing-q4-l2",
-              "rightId": "pm-l10-tracking-and-closing-q4-r0"
+              "rightId": "pm-l10-tracking-and-closing-q4-r2"
             }
           ]
         },
@@ -8528,9 +8531,9 @@
       "id": "pm-l14-your-next-project",
       "moduleId": "m3",
       "title": "Taking On Your Next Project",
-      "subtitle": "From one finished mural to a lifetime of finished work",
+      "subtitle": "Reuse the planning process, but adapt it to the next project.",
       "intro": {
-        "body": "One finished project changes how people see you, and how you see yourself. The next step is choosing work that stretches you without breaking you: a bit bigger than the last, never twice as big at once. Bring the whole toolkit you built in this course: define the goal and criteria, mark the scope, name the stakeholders, break the work into tasks, set a realistic timeline, communicate, manage risks and close with records and a review. Start small, finish completely and hand over clean. A string of small finished projects builds more trust than one giant abandoned plan.",
+        "body": "Each project can benefit from a repeatable planning routine: clarify the goal, define scope and deliverables, assign tasks, estimate time and cost, track risks, communicate progress and close with a handover. Reuse templates and lessons learned, but do not copy an old plan without checking whether the audience, constraints, resources and risks have changed. A small project may need a lightweight plan; a complex project may need more formal controls. Adjust the amount of process to the work.",
         "cards": [
           {
             "text": "Pick a next project a bit bigger than the last, never twice as big.",
@@ -9179,9 +9182,9 @@
       "id": "pm-l15-project-budgets",
       "moduleId": "m4",
       "title": "Simple Project Budgets",
-      "subtitle": "Pesos with a plan before the work starts.",
+      "subtitle": "Estimate costs, state assumptions and track changes.",
       "intro": {
-        "body": "A project budget lists what the work will cost before any money moves. Start from the task list: every task that needs materials or services gets a cost line, priced by asking suppliers or checking recent receipts. Add the lines together, then add a small buffer, usually about ten percent, for honest surprises like price hikes or one more trip to the hardware store. During the project, record every purchase with a receipt and compare the running total against the budget weekly. When a cost rises, the buffer absorbs it first, and the team hears about it before the money runs out, not after.",
+        "body": "A project budget estimates the money needed to complete the planned work. Include direct costs such as materials, venue and transport, plus relevant indirect costs, fees and reserves. State assumptions and quantities so another person can understand the estimate. A contingency reserve can help cover identified uncertainty, but there is no universal percentage that fits every project. Set the reserve according to the risk, confidence of the estimate and any organizational rules. Compare actual spending with the budget as the work proceeds.",
         "cards": [
           {
             "text": "A project budget prices every task before money moves.",
@@ -10430,9 +10433,9 @@
       "id": "pm-l17-suppliers-and-quotes",
       "moduleId": "m4",
       "title": "Working with Suppliers",
-      "subtitle": "Quotes, deliveries and polite follow-ups.",
+      "subtitle": "Compare supplier offers on price, scope, quality and delivery terms.",
       "intro": {
-        "body": "Suppliers turn your task list into materials, and treating them professionally gets you better prices and fewer surprises. Ask two or three suppliers for a written quote with the same details: items, quantities, price and delivery date. Compare quotes on the total, not the sticker price, because delivery fees and small extras hide in the fine print. Confirm the delivery date in writing, since your schedule depends on it. Keep every receipt, pay on the agreed terms, and send a short thank-you message. Suppliers remember easy customers, and your next project starts with better prices.",
+        "body": "A supplier quote should be compared with the same set of requirements. Check the item or service, quantity, specifications, taxes, delivery fee, lead time, payment terms, warranty and what happens if goods arrive damaged. The lowest quoted price is not automatically the best value if it excludes important services or creates delivery risk. Confirm agreements in writing, inspect deliveries and document any discrepancy promptly and calmly.",
         "cards": [
           {
             "text": "Get 2-3 written quotes with the same details.",
