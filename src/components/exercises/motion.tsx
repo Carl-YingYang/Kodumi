@@ -55,6 +55,13 @@ export interface PressableScaleProps extends Omit<PressableProps, 'style' | 'chi
   children?: ReactNode | ((pressed: boolean) => ReactNode);
   /** Styles for the scaled surface (same role as a Pressable style). */
   style?: StyleProp<ViewStyle>;
+  /**
+   * Styles applied to the OUTER Pressable frame instead of the scaled inner
+   * view. Required when the touch target itself must carry layout styles
+   * (e.g. absolute-fill drop zones): positioning the inner view alone leaves
+   * the Pressable frame at zero height, which is untappable on Android/iOS.
+   */
+  containerStyle?: StyleProp<ViewStyle>;
   /** Extra styles applied while pressed (color/opacity feedback). */
   pressedStyle?: StyleProp<ViewStyle>;
 }
@@ -67,6 +74,7 @@ export interface PressableScaleProps extends Omit<PressableProps, 'style' | 'chi
 export function PressableScale({
   children,
   style,
+  containerStyle,
   pressedStyle,
   disabled,
   onPressIn,
@@ -106,6 +114,7 @@ export function PressableScale({
       disabled={disabled}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
+      style={containerStyle}
     >
       <Animated.View style={[style, animated, pressed && pressedStyle]}>
         {typeof children === 'function' ? children(pressed) : children}

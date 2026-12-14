@@ -157,7 +157,10 @@ export function SortBucketsExercise({
           const receiving = pickedItem !== null;
           return (
             <View key={bucket.id} style={[styles.bucketSlot, { backgroundColor: receiving ? C.secondaryBlue : C.surface, borderColor: receiving ? C.primary : C.outline, borderStyle: receiving ? 'dashed' : 'solid' }]}>
-              {/* Drop layer: fills the bucket, sits below the chips. */}
+              {/* Drop layer: fills the bucket, sits below the chips. The
+                  absolute-fill layout lives on containerStyle (the OUTER
+                  Pressable frame) - styling the inner view alone left the
+                  frame at zero height, so taps never landed. */}
               <PressableScale
                 onPress={() => tapBucket(bucket.id)}
                 disabled={locked || !receiving}
@@ -166,7 +169,7 @@ export function SortBucketsExercise({
                   receiving ? ' Tap to drop the held item here.' : ''
                 }`}
                 accessibilityState={{ disabled: locked || !receiving, selected: receiving }}
-                style={styles.bucketDropLayer}
+                containerStyle={styles.bucketDropLayer}
               />
               {/* Content layer: box-none so empty areas fall through to the
                   drop layer while chips keep their own taps. */}
