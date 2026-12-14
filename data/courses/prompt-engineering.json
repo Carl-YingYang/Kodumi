@@ -2,17 +2,17 @@
   "id": "prompt-engineering",
   "title": "Prompt Engineering",
   "language": "ai",
-  "description": "Learn to talk to AI with purpose: build clear prompts with context, roles, formats and examples, then iterate, constrain and repair your way to better results.",
+  "description": "Write clearer prompts for AI tools by stating the task, context, audience, format and constraints. Use examples where helpful, refine results deliberately, and verify important outputs.",
   "difficulty": "beginner",
   "difficultyStars": 2,
   "available": true,
   "accent": "mint",
   "objectives": [
-    "Write clear, specific prompts with context and roles",
-    "Request formats and show examples to steer output",
-    "Ask for step-by-step reasoning on tricky tasks",
-    "Iterate, refine and fix weak prompts",
-    "Build a personal prompt checklist"
+    "Write clear, specific prompts with relevant context and audience details",
+    "Request useful output formats and provide representative examples",
+    "Ask for concise, checkable explanations or calculations when useful, then verify important results",
+    "Iterate, refine and repair weak prompts using targeted changes",
+    "Build and maintain a practical prompt checklist"
   ],
   "modules": [
     {
@@ -135,9 +135,9 @@
       "id": "l01-anatomy-of-a-prompt",
       "moduleId": "m1",
       "title": "Anatomy of a prompt",
-      "subtitle": "Every strong prompt has four parts.",
+      "subtitle": "A useful prompt states the task and the details that shape the result.",
       "intro": {
-        "body": "A prompt is the instruction you give an AI tool. Weak prompts leave everything to chance; strong prompts usually carry four parts: a task (what to do), context (background the model needs), a format (what the answer should look like) and a tone (how it should sound). You will not need all four every time, but checking for them turns hoping into engineering. Read any prompt like a checklist and you can see exactly what it is missing.",
+        "body": "A prompt is the instruction and supporting information you give an AI tool. A useful prompt often states the task, relevant context, the desired output format and a suitable tone. Not every request needs every part, but naming the important details reduces unnecessary guessing. For example, \"Write a two-sentence bedtime story about a brave snail in a calm, cozy tone\" identifies the task, subject, length and tone. A prompt does not guarantee a perfect answer, so review important outputs and add missing details when needed.",
         "code": "prompt = \"Write a two-sentence bedtime story\"\nprompt += \" about a brave snail\"\nprompt += \" in a calm, cozy tone.\"\nprint(prompt)",
         "output": "Write a two-sentence bedtime story about a brave snail in a calm, cozy tone."
       },
@@ -172,7 +172,7 @@
               "text": "The instruction you give an AI tool"
             }
           ],
-          "correctAnswerId": "l01-anatomy-of-a-prompt-q1-a1"
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q1-a3"
         },
         {
           "id": "l01-anatomy-of-a-prompt-q2",
@@ -236,7 +236,7 @@
               "text": "The answer gets shorter"
             }
           ],
-          "correctAnswerId": "l01-anatomy-of-a-prompt-q3-a3",
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q3-a1",
           "scenario": "What happens when a prompt leaves out its context? Take a moment and commit to the choice that best answers it — this is the Anatomy of a prompt lesson.",
           "consequences": {
             "l01-anatomy-of-a-prompt-q3-a0": "Choosing \"Nothing changes\" sends you the wrong way. Without context the model fills gaps with generic assumptions. A little background - who it is for, what it is for - snaps answers into place.",
@@ -308,7 +308,7 @@
           "correctPairs": [
             {
               "leftId": "l01-anatomy-of-a-prompt-q4-l0",
-              "rightId": "l01-anatomy-of-a-prompt-q4-r2"
+              "rightId": "l01-anatomy-of-a-prompt-q4-r0"
             },
             {
               "leftId": "l01-anatomy-of-a-prompt-q4-l1",
@@ -316,7 +316,7 @@
             },
             {
               "leftId": "l01-anatomy-of-a-prompt-q4-l2",
-              "rightId": "l01-anatomy-of-a-prompt-q4-r0"
+              "rightId": "l01-anatomy-of-a-prompt-q4-r2"
             }
           ]
         },
@@ -350,7 +350,7 @@
               "text": "cozy"
             }
           ],
-          "correctAnswerId": "l01-anatomy-of-a-prompt-q5-a1",
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q5-a3",
           "code": "prompt = \"Write a bedtime story about a snail\"\nprompt += \" in a calm, ___ tone.\""
         },
         {
@@ -512,7 +512,7 @@
               "text": "It hides your intent"
             }
           ],
-          "correctAnswerId": "l01-anatomy-of-a-prompt-q7-a3"
+          "correctAnswerId": "l01-anatomy-of-a-prompt-q7-a1"
         },
         {
           "id": "l01-anatomy-of-a-prompt-i1",
@@ -559,7 +559,7 @@
             {
               "id": "l01-anatomy-of-a-prompt-q1-it0",
               "text": "A kind of error message",
-              "bucketId": "works"
+              "bucketId": "trouble"
             },
             {
               "id": "l01-anatomy-of-a-prompt-q1-it1",
@@ -575,6 +575,11 @@
               "id": "l01-anatomy-of-a-prompt-q1-ia1",
               "text": "Input, output, upload, download",
               "bucketId": "trouble"
+            },
+            {
+              "id": "l01-anatomy-of-a-prompt-i1-add1",
+              "text": "The instruction you give an AI tool",
+              "bucketId": "works"
             }
           ]
         },
@@ -783,7 +788,7 @@
               "text": "The model must guess all the details"
             }
           ],
-          "correctAnswerId": "l02-be-specific-q1-a1"
+          "correctAnswerId": "l02-be-specific-q1-a3"
         },
         {
           "id": "l02-be-specific-q2",
@@ -847,7 +852,7 @@
               "text": "For more emojis to add"
             }
           ],
-          "correctAnswerId": "l02-be-specific-q3-a3",
+          "correctAnswerId": "l02-be-specific-q3-a1",
           "scenario": "An answer disappoints you. Where do you look first? Take a moment and commit to the choice that best answers it — this is the Be specific (vague vs clear) lesson.",
           "consequences": {
             "l02-be-specific-q3-a0": "Choosing \"For a longer password\" sends you the wrong way. Disappointing output usually traces back to unspecified details. Tighten the words before you blame the tool.",
@@ -919,7 +924,7 @@
           "correctPairs": [
             {
               "leftId": "l02-be-specific-q4-l0",
-              "rightId": "l02-be-specific-q4-r2"
+              "rightId": "l02-be-specific-q4-r0"
             },
             {
               "leftId": "l02-be-specific-q4-l1",
@@ -927,7 +932,7 @@
             },
             {
               "leftId": "l02-be-specific-q4-l2",
-              "rightId": "l02-be-specific-q4-r0"
+              "rightId": "l02-be-specific-q4-r2"
             }
           ]
         },
@@ -1080,7 +1085,7 @@
               "text": "Monday"
             }
           ],
-          "correctAnswerId": "l02-be-specific-q7-a3"
+          "correctAnswerId": "l02-be-specific-q7-a1"
         },
         {
           "id": "l02-be-specific-i1",
@@ -1126,8 +1131,8 @@
           "items": [
             {
               "id": "l02-be-specific-q1-it0",
-              "text": "Vague words crash the model",
-              "bucketId": "works"
+              "text": "Vague prompts leave the model to guess details",
+              "bucketId": "trouble"
             },
             {
               "id": "l02-be-specific-q1-it1",
@@ -1136,7 +1141,7 @@
             },
             {
               "id": "l02-be-specific-q1-ia0",
-              "text": "The model is being lazy",
+              "text": "Help me with stuff",
               "bucketId": "trouble"
             },
             {
@@ -1377,7 +1382,7 @@
               "text": "Sets who the model should act like"
             }
           ],
-          "correctAnswerId": "l03-context-and-role-q1-a1"
+          "correctAnswerId": "l03-context-and-role-q1-a3"
         },
         {
           "id": "l03-context-and-role-q2",
@@ -1441,7 +1446,7 @@
               "text": "They remove all limits"
             }
           ],
-          "correctAnswerId": "l03-context-and-role-q3-a3",
+          "correctAnswerId": "l03-context-and-role-q3-a1",
           "scenario": "Why do roles change answers so much? Take a moment and commit to the choice that best answers it — this is the Give context and a role lesson.",
           "consequences": {
             "l03-context-and-role-q3-a0": "Choosing \"They make the model type faster\" sends you the wrong way. A model trained on huge amounts of text can write as nearly anyone. Naming the role selects the voice and knowledge style that fits.",
@@ -1513,7 +1518,7 @@
           "correctPairs": [
             {
               "leftId": "l03-context-and-role-q4-l0",
-              "rightId": "l03-context-and-role-q4-r2"
+              "rightId": "l03-context-and-role-q4-r0"
             },
             {
               "leftId": "l03-context-and-role-q4-l1",
@@ -1521,7 +1526,7 @@
             },
             {
               "leftId": "l03-context-and-role-q4-l2",
-              "rightId": "l03-context-and-role-q4-r0"
+              "rightId": "l03-context-and-role-q4-r2"
             }
           ]
         },
@@ -1555,7 +1560,7 @@
               "text": "You are"
             }
           ],
-          "correctAnswerId": "l03-context-and-role-q5-a1",
+          "correctAnswerId": "l03-context-and-role-q5-a3",
           "code": "prompt = \"___ a friendly math tutor.\"\nprompt += \" Explain fractions simply.\""
         },
         {
@@ -1674,7 +1679,7 @@
               "text": "A format"
             }
           ],
-          "correctAnswerId": "l03-context-and-role-q7-a3"
+          "correctAnswerId": "l03-context-and-role-q7-a1"
         },
         {
           "id": "l03-context-and-role-i1",
@@ -2067,7 +2072,7 @@
           "correctPairs": [
             {
               "leftId": "l04-ask-for-a-format-q4-l0",
-              "rightId": "l04-ask-for-a-format-q4-r2"
+              "rightId": "l04-ask-for-a-format-q4-r0"
             },
             {
               "leftId": "l04-ask-for-a-format-q4-l1",
@@ -2075,7 +2080,7 @@
             },
             {
               "leftId": "l04-ask-for-a-format-q4-l2",
-              "rightId": "l04-ask-for-a-format-q4-r0"
+              "rightId": "l04-ask-for-a-format-q4-r2"
             }
           ]
         },
@@ -2275,7 +2280,7 @@
             {
               "id": "l04-ask-for-a-format-q1-it0",
               "text": "It hides the task",
-              "bucketId": "works"
+              "bucketId": "trouble"
             },
             {
               "id": "l04-ask-for-a-format-q1-it1",
@@ -2291,6 +2296,11 @@
               "id": "l04-ask-for-a-format-q1-ia1",
               "text": "Answer about fruit",
               "bucketId": "trouble"
+            },
+            {
+              "id": "l04-ask-for-a-format-i1-add1",
+              "text": "It makes answers predictable and easy to use",
+              "bucketId": "works"
             }
           ]
         },
@@ -2477,9 +2487,9 @@
       "id": "l05-show-examples",
       "moduleId": "m1",
       "title": "Show examples",
-      "subtitle": "One good sample beats a page of rules.",
+      "subtitle": "Examples can demonstrate a pattern without retraining a model.",
       "intro": {
-        "body": "The fastest way to show a model what you want is to show it an example - sometimes called few-shot prompting. Give one or two pairs of input and the output you would love, and the model copies the pattern: the style, the length, even the format. Examples beat descriptions because they remove ambiguity entirely. Two or three examples are usually enough; pick ones that show the tricky cases, like how to handle an empty field, and the model will follow.",
+        "body": "Few-shot prompting places a small number of examples directly in the prompt so the model can follow the pattern. Choose examples that represent the output you want, including relevant edge cases when they matter. There is no fixed number of examples that works for every task; the amount depends on task complexity, context limits and how consistent the examples are. Examples guide the response, but they do not guarantee exact imitation or change the model's underlying weights.",
         "code": "prompt = \"Rewrite reviews to be polite.\"\nprompt += \" Example: too slow -> could be quicker\"\nprompt += \" Example: boring -> not very exciting\"\nprint(prompt)",
         "output": "Rewrite reviews to be polite. Example: too slow -> could be quicker Example: boring -> not very exciting"
       },
@@ -2514,7 +2524,7 @@
               "text": "Few-shot prompting"
             }
           ],
-          "correctAnswerId": "l05-show-examples-q1-a1"
+          "correctAnswerId": "l05-show-examples-q1-a3"
         },
         {
           "id": "l05-show-examples-q2",
@@ -2578,13 +2588,13 @@
               "text": "Exactly one hundred"
             }
           ],
-          "correctAnswerId": "l05-show-examples-q3-a3",
+          "correctAnswerId": "l05-show-examples-q3-a1",
           "scenario": "How many examples are usually enough? Take a moment and commit to the choice that best answers it — this is the Show examples lesson.",
           "consequences": {
             "l05-show-examples-q3-a0": "Choosing \"None - examples are useless\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
-            "l05-show-examples-q3-a1": "Choosing \"Two or three good ones\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
+            "l05-show-examples-q3-a1": "Right on — A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
             "l05-show-examples-q3-a2": "Choosing \"Every example you can find\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases.",
-            "l05-show-examples-q3-a3": "Right on — A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases."
+            "l05-show-examples-q3-a3": "Choosing \"Exactly one hundred\" sends you the wrong way. A couple of strong examples set the pattern. More than that adds length without much benefit - and pick ones that show tricky cases."
           }
         },
         {
@@ -2650,7 +2660,7 @@
           "correctPairs": [
             {
               "leftId": "l05-show-examples-q4-l0",
-              "rightId": "l05-show-examples-q4-r2"
+              "rightId": "l05-show-examples-q4-r0"
             },
             {
               "leftId": "l05-show-examples-q4-l1",
@@ -2658,7 +2668,7 @@
             },
             {
               "leftId": "l05-show-examples-q4-l2",
-              "rightId": "l05-show-examples-q4-r0"
+              "rightId": "l05-show-examples-q4-r2"
             }
           ]
         },
@@ -2811,7 +2821,7 @@
               "text": "The screen width"
             }
           ],
-          "correctAnswerId": "l05-show-examples-q7-a3"
+          "correctAnswerId": "l05-show-examples-q7-a1"
         },
         {
           "id": "l05-show-examples-i1",
@@ -2857,12 +2867,12 @@
           "items": [
             {
               "id": "l05-show-examples-q1-it0",
-              "text": "Fine-tuning the weights",
+              "text": "A few worked examples inside the prompt",
               "bucketId": "works"
             },
             {
               "id": "l05-show-examples-q1-it1",
-              "text": "They remove ambiguity completely",
+              "text": "They can reduce ambiguity by showing a pattern",
               "bucketId": "works"
             },
             {
@@ -3060,9 +3070,9 @@
       "id": "l06-step-by-step-thinking",
       "moduleId": "m2",
       "title": "Ask for step-by-step thinking",
-      "subtitle": "Reasoning you can check.",
+      "subtitle": "Ask for a useful explanation or structure, then verify the result.",
       "intro": {
-        "body": "For problems with several steps - math, planning, sorting facts - ask the model to think step by step. Written reasoning changes the answer in two ways: the model works through the parts in order instead of jumping to a guess, and you get checkpoints to verify. If step two is wrong, you can point at it and ask for a fix right there. Step-by-step answers are longer, so use them when correctness matters more than speed. For simple one-line questions, skip it.",
+        "body": "For difficult tasks, make the expected output checkable. You can ask for a concise explanation, key assumptions, intermediate calculations, a numbered procedure or a final answer with a verification step. The best wording depends on the model and task. Some reasoning models do not need instructions to \"think step by step,\" and such prompts may not improve performance. Do not treat a displayed explanation as proof that the answer is correct; verify calculations, sources and important claims independently.",
         "code": "prompt = \"A pen costs 2 coins.\"\nprompt += \" 3 pens and 1 book at 5 coins?\"\nprompt += \" Think step by step.\"\nprint(prompt)",
         "output": "A pen costs 2 coins. 3 pens and 1 book at 5 coins? Think step by step."
       },
@@ -3094,10 +3104,10 @@
             },
             {
               "id": "l06-step-by-step-thinking-q1-a3",
-              "text": "The model writes out its reasoning in order"
+              "text": "A structured explanation can be requested, but it does not guarantee correctness"
             }
           ],
-          "correctAnswerId": "l06-step-by-step-thinking-q1-a1"
+          "correctAnswerId": "l06-step-by-step-thinking-q1-a3"
         },
         {
           "id": "l06-step-by-step-thinking-q2",
@@ -3233,7 +3243,7 @@
           "correctPairs": [
             {
               "leftId": "l06-step-by-step-thinking-q4-l0",
-              "rightId": "l06-step-by-step-thinking-q4-r2"
+              "rightId": "l06-step-by-step-thinking-q4-r0"
             },
             {
               "leftId": "l06-step-by-step-thinking-q4-l1",
@@ -3241,7 +3251,7 @@
             },
             {
               "leftId": "l06-step-by-step-thinking-q4-l2",
-              "rightId": "l06-step-by-step-thinking-q4-r0"
+              "rightId": "l06-step-by-step-thinking-q4-r2"
             }
           ]
         },
@@ -3275,7 +3285,7 @@
               "text": "step"
             }
           ],
-          "correctAnswerId": "l06-step-by-step-thinking-q5-a1",
+          "correctAnswerId": "l06-step-by-step-thinking-q5-a3",
           "code": "prompt = \"Solve the puzzle.\"\nprompt += \" Think ___ by step.\""
         },
         {
@@ -3432,7 +3442,7 @@
             },
             {
               "id": "l06-step-by-step-thinking-q1-a3",
-              "text": "The model writes out its reasoning in order"
+              "text": "A structured explanation can be requested, but it does not guarantee correctness"
             }
           ],
           "correctAnswerId": "l06-step-by-step-thinking-q1-a1",
@@ -3450,7 +3460,7 @@
             {
               "id": "l06-step-by-step-thinking-q1-it0",
               "text": "The model skips the question",
-              "bucketId": "works"
+              "bucketId": "trouble"
             },
             {
               "id": "l06-step-by-step-thinking-q1-it1",
@@ -3655,9 +3665,9 @@
       "id": "l07-iterate-and-refine",
       "moduleId": "m2",
       "title": "Iterate and refine",
-      "subtitle": "First drafts are starting points.",
+      "subtitle": "Improve a prompt by changing a small number of clear details.",
       "intro": {
-        "body": "Professionals rarely accept the first answer. They iterate: read the result, name what is off, and refine the prompt. The trick is to be specific about the gap - make it shorter, keep the table format, change the tone - instead of starting a totally new request each time. Each round should move one lever: length, detail, style, format. Two or three focused rounds usually beat one giant prompt, and they teach you which wording actually steers the model.",
+        "body": "Prompt iteration means reviewing a response, identifying what is missing or unsuitable, and refining the instruction. A useful revision names the problem and the change: \"Keep the figures, shorten the summary to two sentences and use plain language.\" Changing one major element at a time makes it easier to see what helped. Save effective prompts as starting points, but revisit them when the task, audience or AI tool changes.",
         "code": "prompt = \"Summarize this article.\"\n# Round 2: refine, do not restart\nprompt += \" Make it 2 sentences.\"\nprompt += \" Keep the key numbers.\"\nprint(prompt)",
         "output": "Summarize this article. Make it 2 sentences. Keep the key numbers."
       },
@@ -3692,7 +3702,7 @@
               "text": "Refining it round by round based on results"
             }
           ],
-          "correctAnswerId": "l07-iterate-and-refine-q1-a1"
+          "correctAnswerId": "l07-iterate-and-refine-q1-a3"
         },
         {
           "id": "l07-iterate-and-refine-q2",
@@ -3756,7 +3766,7 @@
               "text": "Models refuse big changes"
             }
           ],
-          "correctAnswerId": "l07-iterate-and-refine-q3-a3",
+          "correctAnswerId": "l07-iterate-and-refine-q3-a1",
           "scenario": "Why change one lever at a time? Take a moment and commit to the choice that best answers it — this is the Iterate and refine lesson.",
           "consequences": {
             "l07-iterate-and-refine-q3-a0": "Choosing \"Levers are a hardware thing\" sends you the wrong way. One change per round keeps cause and effect visible. Change five things at once and you cannot tell which one helped.",
@@ -3828,7 +3838,7 @@
           "correctPairs": [
             {
               "leftId": "l07-iterate-and-refine-q4-l0",
-              "rightId": "l07-iterate-and-refine-q4-r2"
+              "rightId": "l07-iterate-and-refine-q4-r0"
             },
             {
               "leftId": "l07-iterate-and-refine-q4-l1",
@@ -3836,7 +3846,7 @@
             },
             {
               "leftId": "l07-iterate-and-refine-q4-l2",
-              "rightId": "l07-iterate-and-refine-q4-r0"
+              "rightId": "l07-iterate-and-refine-q4-r2"
             }
           ]
         },
@@ -3870,7 +3880,7 @@
               "text": "keep"
             }
           ],
-          "correctAnswerId": "l07-iterate-and-refine-q5-a1",
+          "correctAnswerId": "l07-iterate-and-refine-q5-a3",
           "code": "prompt = \"Summarize this article.\"\nprompt += \" Make it 2 sentences\"\nprompt += \" and ___ the key numbers.\""
         },
         {
@@ -4036,7 +4046,7 @@
             {
               "id": "l07-iterate-and-refine-q1-it0",
               "text": "Restarting the app each time",
-              "bucketId": "works"
+              "bucketId": "trouble"
             },
             {
               "id": "l07-iterate-and-refine-q1-it1",
@@ -4052,6 +4062,11 @@
               "id": "l07-iterate-and-refine-q1-ia1",
               "text": "Try again",
               "bucketId": "trouble"
+            },
+            {
+              "id": "l07-iterate-and-refine-i1-add1",
+              "text": "Refining one clear detail based on the last result",
+              "bucketId": "works"
             }
           ]
         },
@@ -4238,9 +4253,9 @@
       "id": "l08-constraints-and-tone",
       "moduleId": "m2",
       "title": "Constraints and tone",
-      "subtitle": "Guardrails make answers reliable.",
+      "subtitle": "Use constraints to define requirements and tone to guide the voice.",
       "intro": {
-        "body": "Constraints are the rules an answer must obey: no more than 50 words, no technical jargon, keep the numbers exact. Tone is how it should sound: playful, formal, encouraging. Together they act like guardrails - the model still writes freely, but inside a fence you set. State constraints positively when you can ('use plain words' beats 'do not use jargon'), keep the tone consistent with the audience, and remember that constraints also make checking easy: either the answer fits the fence or it does not.",
+        "body": "A constraint is a requirement or limit the response should follow, such as a word count, required fact, forbidden term or output structure. Tone describes how the response should sound, such as friendly, formal or reassuring. These are different prompt controls: \"Use a calm, respectful tone\" sets voice, while \"Use no more than 120 words\" sets a constraint. Make requirements specific enough to check, and ensure the tone fits the audience and context.",
         "code": "prompt = \"Explain clouds to a 5-year-old.\"\nprompt += \" Max 40 words.\"\nprompt += \" Tone: playful, no scary words.\"\nprint(prompt)",
         "output": "Explain clouds to a 5-year-old. Max 40 words. Tone: playful, no scary words."
       },
@@ -4275,7 +4290,7 @@
               "text": "A rule the answer must obey"
             }
           ],
-          "correctAnswerId": "l08-constraints-and-tone-q1-a1"
+          "correctAnswerId": "l08-constraints-and-tone-q1-a3"
         },
         {
           "id": "l08-constraints-and-tone-q2",
@@ -4339,7 +4354,7 @@
               "text": "They make answers longer"
             }
           ],
-          "correctAnswerId": "l08-constraints-and-tone-q3-a3",
+          "correctAnswerId": "l08-constraints-and-tone-q3-a1",
           "scenario": "Why do constraints make checking easier? Take a moment and commit to the choice that best answers it — this is the Constraints and tone lesson.",
           "consequences": {
             "l08-constraints-and-tone-q3-a0": "Choosing \"They hide the format\" sends you the wrong way. Either the answer fits the fence or it does not: 40 words is countable, banned jargon is findable. Constraints turn taste into rules.",
@@ -4411,7 +4426,7 @@
           "correctPairs": [
             {
               "leftId": "l08-constraints-and-tone-q4-l0",
-              "rightId": "l08-constraints-and-tone-q4-r2"
+              "rightId": "l08-constraints-and-tone-q4-r0"
             },
             {
               "leftId": "l08-constraints-and-tone-q4-l1",
@@ -4419,7 +4434,7 @@
             },
             {
               "leftId": "l08-constraints-and-tone-q4-l2",
-              "rightId": "l08-constraints-and-tone-q4-r0"
+              "rightId": "l08-constraints-and-tone-q4-r2"
             }
           ]
         },
@@ -4572,7 +4587,7 @@
               "text": "The format"
             }
           ],
-          "correctAnswerId": "l08-constraints-and-tone-q7-a3"
+          "correctAnswerId": "l08-constraints-and-tone-q7-a1"
         },
         {
           "id": "l08-constraints-and-tone-i1",
@@ -4619,7 +4634,7 @@
             {
               "id": "l08-constraints-and-tone-q1-it0",
               "text": "The model's mood",
-              "bucketId": "works"
+              "bucketId": "trouble"
             },
             {
               "id": "l08-constraints-and-tone-q1-it1",
@@ -4635,6 +4650,11 @@
               "id": "l08-constraints-and-tone-q1-ia1",
               "text": "Answer as a table",
               "bucketId": "trouble"
+            },
+            {
+              "id": "l08-constraints-and-tone-i1-add1",
+              "text": "A rule the answer must obey",
+              "bucketId": "works"
             }
           ]
         },
@@ -4821,9 +4841,9 @@
       "id": "l09-fix-a-broken-prompt",
       "moduleId": "m2",
       "title": "Fix a broken prompt",
-      "subtitle": "Diagnose the gap, then repair.",
+      "subtitle": "Diagnose missing details before changing the tool.",
       "intro": {
-        "body": "Broken prompts fail in predictable ways. Too vague: the answer is generic - fix by adding specifics. No context: the answer misses the audience - fix by adding who and why. No format: the answer is a shapeless wall - fix by requesting a shape. Conflicting rules: 'make it short AND cover everything' - fix by dropping the impossible half. Read the bad answer like a symptom, match it to the disease, and apply the one-line cure. Diagnosis first, edit second.",
+        "body": "When a response is too generic, inspect the prompt before assuming the tool has failed. Check whether the task, audience, context and output format are clear. Add only the details that solve the problem. For example, replace \"Explain photosynthesis\" with \"Explain photosynthesis to a Grade 8 learner in five short bullets, using one everyday analogy.\" Then review the result for accuracy and suitability.",
         "code": "# Broken: \"Write about space\"\n# Symptom: generic wall of text\nfixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, one line each.\"\nprint(fixed)",
         "output": "Write 3 fun facts about Mars for kids, one line each."
       },
@@ -4858,7 +4878,7 @@
               "text": "No specifics and no format"
             }
           ],
-          "correctAnswerId": "l09-fix-a-broken-prompt-q1-a1"
+          "correctAnswerId": "l09-fix-a-broken-prompt-q1-a3"
         },
         {
           "id": "l09-fix-a-broken-prompt-q2",
@@ -4922,7 +4942,7 @@
               "text": "More constraints"
             }
           ],
-          "correctAnswerId": "l09-fix-a-broken-prompt-q3-a3",
+          "correctAnswerId": "l09-fix-a-broken-prompt-q3-a1",
           "scenario": "The answer is accurate but written for experts, and your reader is 8. What is missing? Take a moment and commit to the choice that best answers it — this is the Fix a broken prompt lesson.",
           "consequences": {
             "l09-fix-a-broken-prompt-q3-a0": "Choosing \"A longer password\" sends you the wrong way. Reading level lives in context. One sentence - for an 8-year-old - retargets the whole answer.",
@@ -4994,7 +5014,7 @@
           "correctPairs": [
             {
               "leftId": "l09-fix-a-broken-prompt-q4-l0",
-              "rightId": "l09-fix-a-broken-prompt-q4-r2"
+              "rightId": "l09-fix-a-broken-prompt-q4-r0"
             },
             {
               "leftId": "l09-fix-a-broken-prompt-q4-l1",
@@ -5002,7 +5022,7 @@
             },
             {
               "leftId": "l09-fix-a-broken-prompt-q4-l2",
-              "rightId": "l09-fix-a-broken-prompt-q4-r0"
+              "rightId": "l09-fix-a-broken-prompt-q4-r2"
             }
           ]
         },
@@ -5036,7 +5056,7 @@
               "text": "one line each."
             }
           ],
-          "correctAnswerId": "l09-fix-a-broken-prompt-q5-a1",
+          "correctAnswerId": "l09-fix-a-broken-prompt-q5-a3",
           "code": "fixed = \"Write 3 fun facts about Mars\"\nfixed += \" for kids, ___\""
         },
         {
@@ -5395,9 +5415,9 @@
       "id": "l10-capstone-prompt-checklist",
       "moduleId": "m2",
       "title": "Capstone: build a prompt checklist",
-      "subtitle": "Your personal quality gate.",
+      "subtitle": "Turn recurring lessons into a checklist, then keep it current.",
       "intro": {
-        "body": "Everything you learned collapses into one habit: before sending any important prompt, run your checklist. Does it state the task exactly? Does it carry context - who, what for? Is the format requested? Is the tone chosen, are constraints set? For tricky tasks, did I ask for step-by-step thinking and show an example? Five checks, thirty seconds, dramatically better answers. Write your own version, keep it next to your notes, and upgrade it every time an answer surprises you.",
+        "body": "A prompt checklist helps make quality checks repeatable. Before sending a request, check the task, audience and context, required facts, format, tone and constraints. After receiving the answer, verify key claims, numbers and sources before using it. Update the checklist when a response reveals a missed requirement or when your tool and workflow change. A checklist supports careful work; it does not guarantee that every answer will be correct.",
         "code": "checklist = [\"task\", \"context\", \"format\", \"tone\"]\nchecklist.append(\"example\")\nprint(len(checklist))",
         "output": "5"
       },
@@ -5496,7 +5516,7 @@
               "text": "Only on birthdays"
             }
           ],
-          "correctAnswerId": "l10-capstone-prompt-checklist-q3-a3",
+          "correctAnswerId": "l10-capstone-prompt-checklist-q3-a1",
           "scenario": "When should you upgrade your checklist? Take a moment and commit to the choice that best answers it — this is the Capstone: build a prompt checklist lesson.",
           "consequences": {
             "l10-capstone-prompt-checklist-q3-a0": "Choosing \"After every single word typed\" sends you the wrong way. Surprises are lessons: each missed check becomes a new line. A living checklist grows with your skill.",
@@ -5568,7 +5588,7 @@
           "correctPairs": [
             {
               "leftId": "l10-capstone-prompt-checklist-q4-l0",
-              "rightId": "l10-capstone-prompt-checklist-q4-r2"
+              "rightId": "l10-capstone-prompt-checklist-q4-r0"
             },
             {
               "leftId": "l10-capstone-prompt-checklist-q4-l1",
@@ -5576,7 +5596,7 @@
             },
             {
               "leftId": "l10-capstone-prompt-checklist-q4-l2",
-              "rightId": "l10-capstone-prompt-checklist-q4-r0"
+              "rightId": "l10-capstone-prompt-checklist-q4-r2"
             }
           ]
         },
@@ -5760,7 +5780,7 @@
               "text": "It replaces the tone"
             }
           ],
-          "correctAnswerId": "l10-capstone-prompt-checklist-q7-a3"
+          "correctAnswerId": "l10-capstone-prompt-checklist-q7-a1"
         },
         {
           "id": "l10-capstone-prompt-checklist-q8",
