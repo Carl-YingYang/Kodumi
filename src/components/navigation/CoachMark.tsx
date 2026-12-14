@@ -96,10 +96,16 @@ const makeStyles = (C: Palette) =>
       borderRadius: RADIUS.lg,
       paddingHorizontal: SPACING.md,
       paddingVertical: SPACING.sm,
-      // Breathing room top and bottom: the banner used to sit glued to the
-      // status bar (insets.top only) and to the content under it.
+      // Breathing room on ALL sides: the banner used to sit glued to the
+      // status bar (insets.top only) and to the content under it, and it also
+      // touched the screen edges left/right - every tab centers its sections
+      // behind a 20px gutter, so the banner matches that rhythm and inset.
+      alignSelf: 'center',
+      width: '100%',
+      maxWidth: 560,
       marginTop: SPACING.md,
       marginBottom: SPACING.md,
+      marginHorizontal: SPACING.xl,
     },
     iconWrap: {
       width: 36,

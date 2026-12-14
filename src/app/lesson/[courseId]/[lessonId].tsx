@@ -1455,6 +1455,7 @@ export default function LessonScreen() {
             state={mascotState}
             burstKey={celebrateOff ? 0 : burst}
             animate={!celebrateOff}
+            style={{ alignSelf: 'center' }}
           />
           <Text style={styles.companionMessage}>{celebrationText}</Text>
 
@@ -1733,7 +1734,7 @@ export default function LessonScreen() {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.resultsTitle}>{repeat ? `Round ${fixRound}` : 'Mistakes to fix'}</Text>
-          <PopIn>
+          <PopIn style={{ alignSelf: 'center' }}>
             {/* Encouraging, ALIVE reaction: the happy loop plays instead of a
                 static surprised frame 0 (frame 0 reads as "no reaction"). */}
             <CompanionMascot size={160} state="happy" animate />

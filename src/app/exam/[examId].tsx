@@ -517,7 +517,7 @@ export default function ExamScreen() {
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>{result.passed ? 'Exam passed!' : 'Exam submitted'}</Text>
-          <CompanionMascot size={192} state={mascotState} burstKey={1} />
+          <CompanionMascot size={192} state={mascotState} burstKey={1} style={{ alignSelf: 'center' }} />
           <Text style={styles.companionMessage}>{message}</Text>
 
           <View style={styles.scoreRow}>
@@ -786,7 +786,7 @@ export default function ExamScreen() {
       <View style={styles.root}>
         <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + SPACING.xl }]}>
           <Text style={styles.resultsTitle}>Corrections reviewed!</Text>
-          <CompanionMascot size={192} state="happy" burstKey={1} />
+          <CompanionMascot size={192} state="happy" burstKey={1} style={{ alignSelf: 'center' }} />
           <Text style={styles.companionMessage}>
             You corrected {fixDone.corrected} of {fixDone.total} questions. The official exam score
             stays exactly as it was - retake the exam anytime for a fresh score.
