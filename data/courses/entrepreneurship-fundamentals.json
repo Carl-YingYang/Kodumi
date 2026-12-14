@@ -2,17 +2,17 @@
   "id": "entrepreneurship-fundamentals",
   "title": "Entrepreneurship Fundamentals",
   "language": "entrepreneurship",
-  "description": "Turn a problem into a small business: find real opportunities, understand customers, validate ideas and present a simple plan.",
+  "description": "Learn to identify customer problems, test business ideas with low-cost evidence, define a value proposition and business model, estimate startup and running costs, keep financial records and plan a small venture.",
   "difficulty": "beginner",
   "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
-    "Spot real opportunities in everyday problems",
-    "Understand who your target customers are and what they need",
-    "Validate a business idea with cheap evidence before spending money",
-    "Write a clear value proposition and choose a simple business model",
-    "Present a simple plan for costs, operations and first customers"
+    "Identify problems and customer groups worth understanding.",
+    "Validate a business idea using real, low-cost evidence.",
+    "Describe a specific value proposition and revenue model.",
+    "Estimate costs and set prices using complete cost information.",
+    "Track sales, expenses, receivables, cash and profit, then plan practical next steps."
   ],
   "modules": [
     {
@@ -324,11 +324,11 @@
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q4-l1",
-              "text": "You notice students at your school arrive hungry because breakfast is rushed and expensive, so…"
+              "text": "You notice students at your school arrive hungry because breakfast is rushed and expensive, so you start selling affordable homemade sandwiches between classes."
             },
             {
               "id": "ent-l01-what-is-entrepreneurship-q4-l2",
-              "text": "Your classmate constantly talks about brilliant business ideas but never starts anything. How…"
+              "text": "Your classmate constantly talks about brilliant business ideas but never starts anything. How is an actual entrepreneur different?"
             }
           ],
           "right": [
@@ -348,7 +348,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l01-what-is-entrepreneurship-q4-l0",
-              "rightId": "ent-l01-what-is-entrepreneurship-q4-r2"
+              "rightId": "ent-l01-what-is-entrepreneurship-q4-r0"
             },
             {
               "leftId": "ent-l01-what-is-entrepreneurship-q4-l1",
@@ -356,7 +356,7 @@
             },
             {
               "leftId": "ent-l01-what-is-entrepreneurship-q4-l2",
-              "rightId": "ent-l01-what-is-entrepreneurship-q4-r0"
+              "rightId": "ent-l01-what-is-entrepreneurship-q4-r2"
             }
           ]
         },
@@ -672,19 +672,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l01-what-is-entrepreneurship-i7-l0",
-              "rightId": "ent-l01-what-is-entrepreneurship-i7-r3"
+              "rightId": "ent-l01-what-is-entrepreneurship-i7-r0"
             },
             {
               "leftId": "ent-l01-what-is-entrepreneurship-i7-l1",
-              "rightId": "ent-l01-what-is-entrepreneurship-i7-r2"
-            },
-            {
-              "leftId": "ent-l01-what-is-entrepreneurship-i7-l2",
               "rightId": "ent-l01-what-is-entrepreneurship-i7-r1"
             },
             {
+              "leftId": "ent-l01-what-is-entrepreneurship-i7-l2",
+              "rightId": "ent-l01-what-is-entrepreneurship-i7-r2"
+            },
+            {
               "leftId": "ent-l01-what-is-entrepreneurship-i7-l3",
-              "rightId": "ent-l01-what-is-entrepreneurship-i7-r0"
+              "rightId": "ent-l01-what-is-entrepreneurship-i7-r3"
             }
           ]
         },
@@ -1089,7 +1089,7 @@
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q4-l1",
-              "text": "Your neighbors keep complaining that they queue for an hour to pay utility bills, and you…"
+              "text": "Your neighbors keep complaining that they queue for an hour to pay utility bills, and you imagine a bill payment pickup service."
             },
             {
               "id": "ent-l02-problems-ideas-opportunities-q4-l2",
@@ -1113,7 +1113,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l02-problems-ideas-opportunities-q4-l0",
-              "rightId": "ent-l02-problems-ideas-opportunities-q4-r2"
+              "rightId": "ent-l02-problems-ideas-opportunities-q4-r0"
             },
             {
               "leftId": "ent-l02-problems-ideas-opportunities-q4-l1",
@@ -1121,7 +1121,7 @@
             },
             {
               "leftId": "ent-l02-problems-ideas-opportunities-q4-l2",
-              "rightId": "ent-l02-problems-ideas-opportunities-q4-r0"
+              "rightId": "ent-l02-problems-ideas-opportunities-q4-r2"
             }
           ]
         },
@@ -1424,19 +1424,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l02-problems-ideas-opportunities-i7-l0",
-              "rightId": "ent-l02-problems-ideas-opportunities-i7-r3"
+              "rightId": "ent-l02-problems-ideas-opportunities-i7-r0"
             },
             {
               "leftId": "ent-l02-problems-ideas-opportunities-i7-l1",
-              "rightId": "ent-l02-problems-ideas-opportunities-i7-r2"
-            },
-            {
-              "leftId": "ent-l02-problems-ideas-opportunities-i7-l2",
               "rightId": "ent-l02-problems-ideas-opportunities-i7-r1"
             },
             {
+              "leftId": "ent-l02-problems-ideas-opportunities-i7-l2",
+              "rightId": "ent-l02-problems-ideas-opportunities-i7-r2"
+            },
+            {
               "leftId": "ent-l02-problems-ideas-opportunities-i7-l3",
-              "rightId": "ent-l02-problems-ideas-opportunities-i7-r0"
+              "rightId": "ent-l02-problems-ideas-opportunities-i7-r3"
             }
           ]
         },
@@ -1857,11 +1857,11 @@
             },
             {
               "id": "ent-l03-problems-worth-solving-q4-l1",
-              "text": "You run a small printing shop near a university. Students come in daily asking for last-minute…"
+              "text": "You run a small printing shop near a university. Students come in daily asking for last-minute thesis printing."
             },
             {
               "id": "ent-l03-problems-worth-solving-q4-l2",
-              "text": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a…"
+              "text": "Two problems both happen daily. One mildly annoys people for a minute; the other costs a vendor several lost sales every day."
             }
           ],
           "right": [
@@ -1881,7 +1881,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l03-problems-worth-solving-q4-l0",
-              "rightId": "ent-l03-problems-worth-solving-q4-r2"
+              "rightId": "ent-l03-problems-worth-solving-q4-r0"
             },
             {
               "leftId": "ent-l03-problems-worth-solving-q4-l1",
@@ -1889,7 +1889,7 @@
             },
             {
               "leftId": "ent-l03-problems-worth-solving-q4-l2",
-              "rightId": "ent-l03-problems-worth-solving-q4-r0"
+              "rightId": "ent-l03-problems-worth-solving-q4-r2"
             }
           ]
         },
@@ -2203,19 +2203,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l03-problems-worth-solving-i7-l0",
-              "rightId": "ent-l03-problems-worth-solving-i7-r3"
+              "rightId": "ent-l03-problems-worth-solving-i7-r0"
             },
             {
               "leftId": "ent-l03-problems-worth-solving-i7-l1",
-              "rightId": "ent-l03-problems-worth-solving-i7-r2"
-            },
-            {
-              "leftId": "ent-l03-problems-worth-solving-i7-l2",
               "rightId": "ent-l03-problems-worth-solving-i7-r1"
             },
             {
+              "leftId": "ent-l03-problems-worth-solving-i7-l2",
+              "rightId": "ent-l03-problems-worth-solving-i7-r2"
+            },
+            {
               "leftId": "ent-l03-problems-worth-solving-i7-l3",
-              "rightId": "ent-l03-problems-worth-solving-i7-r0"
+              "rightId": "ent-l03-problems-worth-solving-i7-r3"
             }
           ]
         },
@@ -2618,7 +2618,7 @@
             },
             {
               "id": "ent-l04-target-customers-q4-l1",
-              "text": "You sell iced coffee. A friend says you should target everyone who gets thirsty. Why is a…"
+              "text": "You sell iced coffee. A friend says you should target everyone who gets thirsty. Why is a sharper target better?"
             },
             {
               "id": "ent-l04-target-customers-q4-l2",
@@ -2642,7 +2642,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l04-target-customers-q4-l0",
-              "rightId": "ent-l04-target-customers-q4-r2"
+              "rightId": "ent-l04-target-customers-q4-r0"
             },
             {
               "leftId": "ent-l04-target-customers-q4-l1",
@@ -2650,7 +2650,7 @@
             },
             {
               "leftId": "ent-l04-target-customers-q4-l2",
-              "rightId": "ent-l04-target-customers-q4-r0"
+              "rightId": "ent-l04-target-customers-q4-r2"
             }
           ]
         },
@@ -2944,19 +2944,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l04-target-customers-i7-l0",
-              "rightId": "ent-l04-target-customers-i7-r3"
+              "rightId": "ent-l04-target-customers-i7-r0"
             },
             {
               "leftId": "ent-l04-target-customers-i7-l1",
-              "rightId": "ent-l04-target-customers-i7-r2"
-            },
-            {
-              "leftId": "ent-l04-target-customers-i7-l2",
               "rightId": "ent-l04-target-customers-i7-r1"
             },
             {
+              "leftId": "ent-l04-target-customers-i7-l2",
+              "rightId": "ent-l04-target-customers-i7-r2"
+            },
+            {
               "leftId": "ent-l04-target-customers-i7-l3",
-              "rightId": "ent-l04-target-customers-i7-r0"
+              "rightId": "ent-l04-target-customers-i7-r3"
             }
           ]
         },
@@ -3359,7 +3359,7 @@
             },
             {
               "id": "ent-l05-validating-a-business-idea-q4-l1",
-              "text": "You want to sell ice candy. Your best friend says it will surely sell out. What is the…"
+              "text": "You want to sell ice candy. Your best friend says it will surely sell out. What is the strongest evidence you could gather this weekend?"
             },
             {
               "id": "ent-l05-validating-a-business-idea-q4-l2",
@@ -3383,7 +3383,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l05-validating-a-business-idea-q4-l0",
-              "rightId": "ent-l05-validating-a-business-idea-q4-r2"
+              "rightId": "ent-l05-validating-a-business-idea-q4-r0"
             },
             {
               "leftId": "ent-l05-validating-a-business-idea-q4-l1",
@@ -3391,7 +3391,7 @@
             },
             {
               "leftId": "ent-l05-validating-a-business-idea-q4-l2",
-              "rightId": "ent-l05-validating-a-business-idea-q4-r0"
+              "rightId": "ent-l05-validating-a-business-idea-q4-r2"
             }
           ]
         },
@@ -3672,19 +3672,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l05-validating-a-business-idea-i7-l0",
-              "rightId": "ent-l05-validating-a-business-idea-i7-r3"
+              "rightId": "ent-l05-validating-a-business-idea-i7-r0"
             },
             {
               "leftId": "ent-l05-validating-a-business-idea-i7-l1",
-              "rightId": "ent-l05-validating-a-business-idea-i7-r2"
-            },
-            {
-              "leftId": "ent-l05-validating-a-business-idea-i7-l2",
               "rightId": "ent-l05-validating-a-business-idea-i7-r1"
             },
             {
+              "leftId": "ent-l05-validating-a-business-idea-i7-l2",
+              "rightId": "ent-l05-validating-a-business-idea-i7-r2"
+            },
+            {
               "leftId": "ent-l05-validating-a-business-idea-i7-l3",
-              "rightId": "ent-l05-validating-a-business-idea-i7-r0"
+              "rightId": "ent-l05-validating-a-business-idea-i7-r3"
             }
           ]
         },
@@ -4091,7 +4091,7 @@
             },
             {
               "id": "ent-l06-value-proposition-q4-r1",
-              "text": "For busy office workers who cannot leave the office, we deliver warm packed lunches to your…"
+              "text": "For busy office workers who cannot leave the office, we deliver warm packed lunches to your desk before noon."
             },
             {
               "id": "ent-l06-value-proposition-q4-r0",
@@ -4101,7 +4101,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l06-value-proposition-q4-l0",
-              "rightId": "ent-l06-value-proposition-q4-r2"
+              "rightId": "ent-l06-value-proposition-q4-r0"
             },
             {
               "leftId": "ent-l06-value-proposition-q4-l1",
@@ -4109,7 +4109,7 @@
             },
             {
               "leftId": "ent-l06-value-proposition-q4-l2",
-              "rightId": "ent-l06-value-proposition-q4-r0"
+              "rightId": "ent-l06-value-proposition-q4-r2"
             }
           ]
         },
@@ -4419,19 +4419,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l06-value-proposition-i7-l0",
-              "rightId": "ent-l06-value-proposition-i7-r3"
+              "rightId": "ent-l06-value-proposition-i7-r0"
             },
             {
               "leftId": "ent-l06-value-proposition-i7-l1",
-              "rightId": "ent-l06-value-proposition-i7-r2"
-            },
-            {
-              "leftId": "ent-l06-value-proposition-i7-l2",
               "rightId": "ent-l06-value-proposition-i7-r1"
             },
             {
+              "leftId": "ent-l06-value-proposition-i7-l2",
+              "rightId": "ent-l06-value-proposition-i7-r2"
+            },
+            {
               "leftId": "ent-l06-value-proposition-i7-l3",
-              "rightId": "ent-l06-value-proposition-i7-r0"
+              "rightId": "ent-l06-value-proposition-i7-r3"
             }
           ]
         },
@@ -4843,7 +4843,7 @@
             },
             {
               "id": "ent-l07-simple-business-models-q4-l1",
-              "text": "A carinderia regular eats there five times a week and pays each time. Which model does the…"
+              "text": "A carinderia regular eats there five times a week and pays each time. Which model does the carinderia use?"
             },
             {
               "id": "ent-l07-simple-business-models-q4-l2",
@@ -4853,7 +4853,7 @@
           "right": [
             {
               "id": "ent-l07-simple-business-models-q4-r2",
-              "text": "Subscriptions collect smaller payments regularly, while one-time sales depend on each new…"
+              "text": "Subscriptions collect smaller payments regularly, while one-time sales depend on each new purchase"
             },
             {
               "id": "ent-l07-simple-business-models-q4-r1",
@@ -4867,7 +4867,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l07-simple-business-models-q4-l0",
-              "rightId": "ent-l07-simple-business-models-q4-r2"
+              "rightId": "ent-l07-simple-business-models-q4-r0"
             },
             {
               "leftId": "ent-l07-simple-business-models-q4-l1",
@@ -4875,7 +4875,7 @@
             },
             {
               "leftId": "ent-l07-simple-business-models-q4-l2",
-              "rightId": "ent-l07-simple-business-models-q4-r0"
+              "rightId": "ent-l07-simple-business-models-q4-r2"
             }
           ]
         },
@@ -5158,19 +5158,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l07-simple-business-models-i7-l0",
-              "rightId": "ent-l07-simple-business-models-i7-r3"
+              "rightId": "ent-l07-simple-business-models-i7-r0"
             },
             {
               "leftId": "ent-l07-simple-business-models-i7-l1",
-              "rightId": "ent-l07-simple-business-models-i7-r2"
-            },
-            {
-              "leftId": "ent-l07-simple-business-models-i7-l2",
               "rightId": "ent-l07-simple-business-models-i7-r1"
             },
             {
+              "leftId": "ent-l07-simple-business-models-i7-l2",
+              "rightId": "ent-l07-simple-business-models-i7-r2"
+            },
+            {
               "leftId": "ent-l07-simple-business-models-i7-l3",
-              "rightId": "ent-l07-simple-business-models-i7-r0"
+              "rightId": "ent-l07-simple-business-models-i7-r3"
             }
           ]
         },
@@ -5575,7 +5575,7 @@
             },
             {
               "id": "ent-l08-startup-costs-and-pricing-q4-l1",
-              "text": "Your halo-halo costs ₱25 per cup to make and you sell it at ₱30. Sales are booming, yet you…"
+              "text": "Your halo-halo costs ₱25 per cup to make and you sell it at ₱30. Sales are booming, yet most days end with almost nothing."
             },
             {
               "id": "ent-l08-startup-costs-and-pricing-q4-l2",
@@ -5599,7 +5599,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l08-startup-costs-and-pricing-q4-l0",
-              "rightId": "ent-l08-startup-costs-and-pricing-q4-r2"
+              "rightId": "ent-l08-startup-costs-and-pricing-q4-r0"
             },
             {
               "leftId": "ent-l08-startup-costs-and-pricing-q4-l1",
@@ -5607,7 +5607,7 @@
             },
             {
               "leftId": "ent-l08-startup-costs-and-pricing-q4-l2",
-              "rightId": "ent-l08-startup-costs-and-pricing-q4-r0"
+              "rightId": "ent-l08-startup-costs-and-pricing-q4-r2"
             }
           ]
         },
@@ -5922,19 +5922,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l08-startup-costs-and-pricing-i7-l0",
-              "rightId": "ent-l08-startup-costs-and-pricing-i7-r3"
+              "rightId": "ent-l08-startup-costs-and-pricing-i7-r0"
             },
             {
               "leftId": "ent-l08-startup-costs-and-pricing-i7-l1",
-              "rightId": "ent-l08-startup-costs-and-pricing-i7-r2"
-            },
-            {
-              "leftId": "ent-l08-startup-costs-and-pricing-i7-l2",
               "rightId": "ent-l08-startup-costs-and-pricing-i7-r1"
             },
             {
+              "leftId": "ent-l08-startup-costs-and-pricing-i7-l2",
+              "rightId": "ent-l08-startup-costs-and-pricing-i7-r2"
+            },
+            {
               "leftId": "ent-l08-startup-costs-and-pricing-i7-l3",
-              "rightId": "ent-l08-startup-costs-and-pricing-i7-r0"
+              "rightId": "ent-l08-startup-costs-and-pricing-i7-r3"
             }
           ]
         },
@@ -6353,7 +6353,7 @@
             },
             {
               "id": "ent-l09-operations-and-first-customers-q4-l1",
-              "text": "You run weekend snack delivery, but orders keep arriving late and ingredients run out by noon…"
+              "text": "You run weekend snack delivery, but orders keep arriving late and ingredients run out by noon. What is the best fix?"
             },
             {
               "id": "ent-l09-operations-and-first-customers-q4-l2",
@@ -6367,7 +6367,7 @@
             },
             {
               "id": "ent-l09-operations-and-first-customers-q4-r1",
-              "text": "Write a simple routine: shop Friday night, cook and pack Saturday morning, deliver before…"
+              "text": "Write a simple routine: shop Friday night, cook and pack Saturday morning, deliver before lunch."
             },
             {
               "id": "ent-l09-operations-and-first-customers-q4-r0",
@@ -6377,7 +6377,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l09-operations-and-first-customers-q4-l0",
-              "rightId": "ent-l09-operations-and-first-customers-q4-r2"
+              "rightId": "ent-l09-operations-and-first-customers-q4-r0"
             },
             {
               "leftId": "ent-l09-operations-and-first-customers-q4-l1",
@@ -6385,7 +6385,7 @@
             },
             {
               "leftId": "ent-l09-operations-and-first-customers-q4-l2",
-              "rightId": "ent-l09-operations-and-first-customers-q4-r0"
+              "rightId": "ent-l09-operations-and-first-customers-q4-r2"
             }
           ]
         },
@@ -6687,19 +6687,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l09-operations-and-first-customers-i7-l0",
-              "rightId": "ent-l09-operations-and-first-customers-i7-r3"
+              "rightId": "ent-l09-operations-and-first-customers-i7-r0"
             },
             {
               "leftId": "ent-l09-operations-and-first-customers-i7-l1",
-              "rightId": "ent-l09-operations-and-first-customers-i7-r2"
-            },
-            {
-              "leftId": "ent-l09-operations-and-first-customers-i7-l2",
               "rightId": "ent-l09-operations-and-first-customers-i7-r1"
             },
             {
+              "leftId": "ent-l09-operations-and-first-customers-i7-l2",
+              "rightId": "ent-l09-operations-and-first-customers-i7-r2"
+            },
+            {
               "leftId": "ent-l09-operations-and-first-customers-i7-l3",
-              "rightId": "ent-l09-operations-and-first-customers-i7-r0"
+              "rightId": "ent-l09-operations-and-first-customers-i7-r3"
             }
           ]
         },
@@ -7107,7 +7107,7 @@
             },
             {
               "id": "ent-l10-presenting-a-business-plan-q4-l1",
-              "text": "You will pitch your snack stand plan to a lending officer tomorrow. Which presentation style…"
+              "text": "You will pitch your snack stand plan to a lending officer tomorrow. Which presentation style fits the lesson best?"
             },
             {
               "id": "ent-l10-presenting-a-business-plan-q4-l2",
@@ -7131,7 +7131,7 @@
           "correctPairs": [
             {
               "leftId": "ent-l10-presenting-a-business-plan-q4-l0",
-              "rightId": "ent-l10-presenting-a-business-plan-q4-r2"
+              "rightId": "ent-l10-presenting-a-business-plan-q4-r0"
             },
             {
               "leftId": "ent-l10-presenting-a-business-plan-q4-l1",
@@ -7139,7 +7139,7 @@
             },
             {
               "leftId": "ent-l10-presenting-a-business-plan-q4-l2",
-              "rightId": "ent-l10-presenting-a-business-plan-q4-r0"
+              "rightId": "ent-l10-presenting-a-business-plan-q4-r2"
             }
           ]
         },
@@ -7433,19 +7433,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l10-presenting-a-business-plan-i7-l0",
-              "rightId": "ent-l10-presenting-a-business-plan-i7-r3"
+              "rightId": "ent-l10-presenting-a-business-plan-i7-r0"
             },
             {
               "leftId": "ent-l10-presenting-a-business-plan-i7-l1",
-              "rightId": "ent-l10-presenting-a-business-plan-i7-r2"
-            },
-            {
-              "leftId": "ent-l10-presenting-a-business-plan-i7-l2",
               "rightId": "ent-l10-presenting-a-business-plan-i7-r1"
             },
             {
+              "leftId": "ent-l10-presenting-a-business-plan-i7-l2",
+              "rightId": "ent-l10-presenting-a-business-plan-i7-r2"
+            },
+            {
               "leftId": "ent-l10-presenting-a-business-plan-i7-l3",
-              "rightId": "ent-l10-presenting-a-business-plan-i7-r0"
+              "rightId": "ent-l10-presenting-a-business-plan-i7-r3"
             }
           ]
         },
@@ -7795,19 +7795,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l11-tracking-business-money-q2-l0",
-              "rightId": "ent-l11-tracking-business-money-q2-r3"
+              "rightId": "ent-l11-tracking-business-money-q2-r0"
             },
             {
               "leftId": "ent-l11-tracking-business-money-q2-l1",
-              "rightId": "ent-l11-tracking-business-money-q2-r2"
-            },
-            {
-              "leftId": "ent-l11-tracking-business-money-q2-l2",
               "rightId": "ent-l11-tracking-business-money-q2-r1"
             },
             {
+              "leftId": "ent-l11-tracking-business-money-q2-l2",
+              "rightId": "ent-l11-tracking-business-money-q2-r2"
+            },
+            {
               "leftId": "ent-l11-tracking-business-money-q2-l3",
-              "rightId": "ent-l11-tracking-business-money-q2-r0"
+              "rightId": "ent-l11-tracking-business-money-q2-r3"
             }
           ]
         },
@@ -8321,19 +8321,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l11-tracking-business-money-i11-l0",
-              "rightId": "ent-l11-tracking-business-money-i11-r3"
+              "rightId": "ent-l11-tracking-business-money-i11-r0"
             },
             {
               "leftId": "ent-l11-tracking-business-money-i11-l1",
-              "rightId": "ent-l11-tracking-business-money-i11-r2"
-            },
-            {
-              "leftId": "ent-l11-tracking-business-money-i11-l2",
               "rightId": "ent-l11-tracking-business-money-i11-r1"
             },
             {
+              "leftId": "ent-l11-tracking-business-money-i11-l2",
+              "rightId": "ent-l11-tracking-business-money-i11-r2"
+            },
+            {
               "leftId": "ent-l11-tracking-business-money-i11-l3",
-              "rightId": "ent-l11-tracking-business-money-i11-r0"
+              "rightId": "ent-l11-tracking-business-money-i11-r3"
             }
           ]
         }
@@ -8453,19 +8453,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l12-records-and-utang-lists-q2-l0",
-              "rightId": "ent-l12-records-and-utang-lists-q2-r3"
+              "rightId": "ent-l12-records-and-utang-lists-q2-r0"
             },
             {
               "leftId": "ent-l12-records-and-utang-lists-q2-l1",
-              "rightId": "ent-l12-records-and-utang-lists-q2-r2"
-            },
-            {
-              "leftId": "ent-l12-records-and-utang-lists-q2-l2",
               "rightId": "ent-l12-records-and-utang-lists-q2-r1"
             },
             {
+              "leftId": "ent-l12-records-and-utang-lists-q2-l2",
+              "rightId": "ent-l12-records-and-utang-lists-q2-r2"
+            },
+            {
               "leftId": "ent-l12-records-and-utang-lists-q2-l3",
-              "rightId": "ent-l12-records-and-utang-lists-q2-r0"
+              "rightId": "ent-l12-records-and-utang-lists-q2-r3"
             }
           ]
         },
@@ -8924,19 +8924,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l12-records-and-utang-lists-i10-l0",
-              "rightId": "ent-l12-records-and-utang-lists-i10-r3"
+              "rightId": "ent-l12-records-and-utang-lists-i10-r0"
             },
             {
               "leftId": "ent-l12-records-and-utang-lists-i10-l1",
-              "rightId": "ent-l12-records-and-utang-lists-i10-r2"
-            },
-            {
-              "leftId": "ent-l12-records-and-utang-lists-i10-l2",
               "rightId": "ent-l12-records-and-utang-lists-i10-r1"
             },
             {
+              "leftId": "ent-l12-records-and-utang-lists-i10-l2",
+              "rightId": "ent-l12-records-and-utang-lists-i10-r2"
+            },
+            {
               "leftId": "ent-l12-records-and-utang-lists-i10-l3",
-              "rightId": "ent-l12-records-and-utang-lists-i10-r0"
+              "rightId": "ent-l12-records-and-utang-lists-i10-r3"
             }
           ]
         },
@@ -9095,19 +9095,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l13-profit-and-cash-numbers-q2-l0",
-              "rightId": "ent-l13-profit-and-cash-numbers-q2-r3"
+              "rightId": "ent-l13-profit-and-cash-numbers-q2-r0"
             },
             {
               "leftId": "ent-l13-profit-and-cash-numbers-q2-l1",
-              "rightId": "ent-l13-profit-and-cash-numbers-q2-r2"
-            },
-            {
-              "leftId": "ent-l13-profit-and-cash-numbers-q2-l2",
               "rightId": "ent-l13-profit-and-cash-numbers-q2-r1"
             },
             {
+              "leftId": "ent-l13-profit-and-cash-numbers-q2-l2",
+              "rightId": "ent-l13-profit-and-cash-numbers-q2-r2"
+            },
+            {
               "leftId": "ent-l13-profit-and-cash-numbers-q2-l3",
-              "rightId": "ent-l13-profit-and-cash-numbers-q2-r0"
+              "rightId": "ent-l13-profit-and-cash-numbers-q2-r3"
             }
           ]
         },
@@ -9621,19 +9621,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l13-profit-and-cash-numbers-i11-l0",
-              "rightId": "ent-l13-profit-and-cash-numbers-i11-r3"
+              "rightId": "ent-l13-profit-and-cash-numbers-i11-r0"
             },
             {
               "leftId": "ent-l13-profit-and-cash-numbers-i11-l1",
-              "rightId": "ent-l13-profit-and-cash-numbers-i11-r2"
-            },
-            {
-              "leftId": "ent-l13-profit-and-cash-numbers-i11-l2",
               "rightId": "ent-l13-profit-and-cash-numbers-i11-r1"
             },
             {
+              "leftId": "ent-l13-profit-and-cash-numbers-i11-l2",
+              "rightId": "ent-l13-profit-and-cash-numbers-i11-r2"
+            },
+            {
               "leftId": "ent-l13-profit-and-cash-numbers-i11-l3",
-              "rightId": "ent-l13-profit-and-cash-numbers-i11-r0"
+              "rightId": "ent-l13-profit-and-cash-numbers-i11-r3"
             }
           ]
         }
@@ -9760,19 +9760,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l14-cash-buffer-and-growth-money-q2-l0",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r3"
+              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r0"
             },
             {
               "leftId": "ent-l14-cash-buffer-and-growth-money-q2-l1",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r2"
-            },
-            {
-              "leftId": "ent-l14-cash-buffer-and-growth-money-q2-l2",
               "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r1"
             },
             {
+              "leftId": "ent-l14-cash-buffer-and-growth-money-q2-l2",
+              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r2"
+            },
+            {
               "leftId": "ent-l14-cash-buffer-and-growth-money-q2-l3",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r0"
+              "rightId": "ent-l14-cash-buffer-and-growth-money-q2-r3"
             }
           ]
         },
@@ -10286,19 +10286,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l14-cash-buffer-and-growth-money-i11-l0",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r3"
+              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r0"
             },
             {
               "leftId": "ent-l14-cash-buffer-and-growth-money-i11-l1",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r2"
-            },
-            {
-              "leftId": "ent-l14-cash-buffer-and-growth-money-i11-l2",
               "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r1"
             },
             {
+              "leftId": "ent-l14-cash-buffer-and-growth-money-i11-l2",
+              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r2"
+            },
+            {
               "leftId": "ent-l14-cash-buffer-and-growth-money-i11-l3",
-              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r0"
+              "rightId": "ent-l14-cash-buffer-and-growth-money-i11-r3"
             }
           ]
         }
@@ -10432,19 +10432,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l15-reaching-more-customers-q2-l0",
-              "rightId": "ent-l15-reaching-more-customers-q2-r3"
+              "rightId": "ent-l15-reaching-more-customers-q2-r0"
             },
             {
               "leftId": "ent-l15-reaching-more-customers-q2-l1",
-              "rightId": "ent-l15-reaching-more-customers-q2-r2"
-            },
-            {
-              "leftId": "ent-l15-reaching-more-customers-q2-l2",
               "rightId": "ent-l15-reaching-more-customers-q2-r1"
             },
             {
+              "leftId": "ent-l15-reaching-more-customers-q2-l2",
+              "rightId": "ent-l15-reaching-more-customers-q2-r2"
+            },
+            {
               "leftId": "ent-l15-reaching-more-customers-q2-l3",
-              "rightId": "ent-l15-reaching-more-customers-q2-r0"
+              "rightId": "ent-l15-reaching-more-customers-q2-r3"
             }
           ]
         },
@@ -10908,19 +10908,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l15-reaching-more-customers-i10-l0",
-              "rightId": "ent-l15-reaching-more-customers-i10-r3"
+              "rightId": "ent-l15-reaching-more-customers-i10-r0"
             },
             {
               "leftId": "ent-l15-reaching-more-customers-i10-l1",
-              "rightId": "ent-l15-reaching-more-customers-i10-r2"
-            },
-            {
-              "leftId": "ent-l15-reaching-more-customers-i10-l2",
               "rightId": "ent-l15-reaching-more-customers-i10-r1"
             },
             {
+              "leftId": "ent-l15-reaching-more-customers-i10-l2",
+              "rightId": "ent-l15-reaching-more-customers-i10-r2"
+            },
+            {
               "leftId": "ent-l15-reaching-more-customers-i10-l3",
-              "rightId": "ent-l15-reaching-more-customers-i10-r0"
+              "rightId": "ent-l15-reaching-more-customers-i10-r3"
             }
           ]
         },
@@ -11105,19 +11105,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l16-problems-and-risks-q2-l0",
-              "rightId": "ent-l16-problems-and-risks-q2-r3"
+              "rightId": "ent-l16-problems-and-risks-q2-r0"
             },
             {
               "leftId": "ent-l16-problems-and-risks-q2-l1",
-              "rightId": "ent-l16-problems-and-risks-q2-r2"
-            },
-            {
-              "leftId": "ent-l16-problems-and-risks-q2-l2",
               "rightId": "ent-l16-problems-and-risks-q2-r1"
             },
             {
+              "leftId": "ent-l16-problems-and-risks-q2-l2",
+              "rightId": "ent-l16-problems-and-risks-q2-r2"
+            },
+            {
               "leftId": "ent-l16-problems-and-risks-q2-l3",
-              "rightId": "ent-l16-problems-and-risks-q2-r0"
+              "rightId": "ent-l16-problems-and-risks-q2-r3"
             }
           ]
         },
@@ -11581,19 +11581,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l16-problems-and-risks-i10-l0",
-              "rightId": "ent-l16-problems-and-risks-i10-r3"
+              "rightId": "ent-l16-problems-and-risks-i10-r0"
             },
             {
               "leftId": "ent-l16-problems-and-risks-i10-l1",
-              "rightId": "ent-l16-problems-and-risks-i10-r2"
-            },
-            {
-              "leftId": "ent-l16-problems-and-risks-i10-l2",
               "rightId": "ent-l16-problems-and-risks-i10-r1"
             },
             {
+              "leftId": "ent-l16-problems-and-risks-i10-l2",
+              "rightId": "ent-l16-problems-and-risks-i10-r2"
+            },
+            {
               "leftId": "ent-l16-problems-and-risks-i10-l3",
-              "rightId": "ent-l16-problems-and-risks-i10-r0"
+              "rightId": "ent-l16-problems-and-risks-i10-r3"
             }
           ]
         },
@@ -11769,19 +11769,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l17-quality-repeatable-systems-q2-l0",
-              "rightId": "ent-l17-quality-repeatable-systems-q2-r3"
+              "rightId": "ent-l17-quality-repeatable-systems-q2-r0"
             },
             {
               "leftId": "ent-l17-quality-repeatable-systems-q2-l1",
-              "rightId": "ent-l17-quality-repeatable-systems-q2-r2"
-            },
-            {
-              "leftId": "ent-l17-quality-repeatable-systems-q2-l2",
               "rightId": "ent-l17-quality-repeatable-systems-q2-r1"
             },
             {
+              "leftId": "ent-l17-quality-repeatable-systems-q2-l2",
+              "rightId": "ent-l17-quality-repeatable-systems-q2-r2"
+            },
+            {
               "leftId": "ent-l17-quality-repeatable-systems-q2-l3",
-              "rightId": "ent-l17-quality-repeatable-systems-q2-r0"
+              "rightId": "ent-l17-quality-repeatable-systems-q2-r3"
             }
           ]
         },
@@ -12245,19 +12245,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l17-quality-repeatable-systems-i10-l0",
-              "rightId": "ent-l17-quality-repeatable-systems-i10-r3"
+              "rightId": "ent-l17-quality-repeatable-systems-i10-r0"
             },
             {
               "leftId": "ent-l17-quality-repeatable-systems-i10-l1",
-              "rightId": "ent-l17-quality-repeatable-systems-i10-r2"
-            },
-            {
-              "leftId": "ent-l17-quality-repeatable-systems-i10-l2",
               "rightId": "ent-l17-quality-repeatable-systems-i10-r1"
             },
             {
+              "leftId": "ent-l17-quality-repeatable-systems-i10-l2",
+              "rightId": "ent-l17-quality-repeatable-systems-i10-r2"
+            },
+            {
               "leftId": "ent-l17-quality-repeatable-systems-i10-l3",
-              "rightId": "ent-l17-quality-repeatable-systems-i10-r0"
+              "rightId": "ent-l17-quality-repeatable-systems-i10-r3"
             }
           ]
         },
@@ -12433,19 +12433,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l18-planning-your-next-step-q2-l0",
-              "rightId": "ent-l18-planning-your-next-step-q2-r3"
+              "rightId": "ent-l18-planning-your-next-step-q2-r0"
             },
             {
               "leftId": "ent-l18-planning-your-next-step-q2-l1",
-              "rightId": "ent-l18-planning-your-next-step-q2-r2"
-            },
-            {
-              "leftId": "ent-l18-planning-your-next-step-q2-l2",
               "rightId": "ent-l18-planning-your-next-step-q2-r1"
             },
             {
+              "leftId": "ent-l18-planning-your-next-step-q2-l2",
+              "rightId": "ent-l18-planning-your-next-step-q2-r2"
+            },
+            {
               "leftId": "ent-l18-planning-your-next-step-q2-l3",
-              "rightId": "ent-l18-planning-your-next-step-q2-r0"
+              "rightId": "ent-l18-planning-your-next-step-q2-r3"
             }
           ]
         },
@@ -12909,19 +12909,19 @@
           "correctPairs": [
             {
               "leftId": "ent-l18-planning-your-next-step-i10-l0",
-              "rightId": "ent-l18-planning-your-next-step-i10-r3"
+              "rightId": "ent-l18-planning-your-next-step-i10-r0"
             },
             {
               "leftId": "ent-l18-planning-your-next-step-i10-l1",
-              "rightId": "ent-l18-planning-your-next-step-i10-r2"
-            },
-            {
-              "leftId": "ent-l18-planning-your-next-step-i10-l2",
               "rightId": "ent-l18-planning-your-next-step-i10-r1"
             },
             {
+              "leftId": "ent-l18-planning-your-next-step-i10-l2",
+              "rightId": "ent-l18-planning-your-next-step-i10-r2"
+            },
+            {
               "leftId": "ent-l18-planning-your-next-step-i10-l3",
-              "rightId": "ent-l18-planning-your-next-step-i10-r0"
+              "rightId": "ent-l18-planning-your-next-step-i10-r3"
             }
           ]
         },
