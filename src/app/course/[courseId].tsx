@@ -248,18 +248,28 @@ export default function CourseOverviewScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.headerRow}>
-          <Pressable
-            onPress={() => router.back()}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={10}
-            style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
-          >
-            <Ionicons name="chevron-back" size={26} color={C.navy} />
-          </Pressable>
-          <Chip label={course.language} icon="code-slash" bg={accent} />
-          <DifficultyStars stars={course.difficultyStars} difficulty={course.difficulty} size={12} style={{ marginLeft: 4 }} />
+        <View style={styles.headerBlock}>
+          <View style={styles.headerRow}>
+            <Pressable
+              onPress={() => router.back()}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+              hitSlop={10}
+              style={({ pressed }: { pressed: boolean }) => [styles.backButton, pressed && { opacity: 0.7 }]}
+            >
+              <Ionicons name="chevron-back" size={26} color={C.navy} />
+            </Pressable>
+            <Chip label={course.language} icon="code-slash" bg={accent} />
+          </View>
+          {/* Stars get their own line under the chip row: squeezing chip +
+              stars into one row overflowed on long language names, and the
+              difficulty word is gone (stars-only; a11y still reads it). */}
+          <DifficultyStars
+            stars={course.difficultyStars}
+            difficulty={course.difficulty}
+            size={13}
+            style={styles.headerStars}
+          />
         </View>
 
         <Text style={styles.courseTitle}>{course.title}</Text>
@@ -479,10 +489,18 @@ const makeStyles = (C: Palette) =>
       paddingHorizontal: SPACING.xl,
       gap: SPACING.lg,
     },
+    headerBlock: {
+      gap: 7,
+    },
     headerRow: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: SPACING.sm,
+    },
+    headerStars: {
+      // Align the star row with the language chip's left edge
+      // (44dp back button + 12dp gap).
+      marginLeft: 56,
     },
     backButton: {
       width: 44,

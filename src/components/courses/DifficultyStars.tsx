@@ -10,7 +10,12 @@ export interface DifficultyStarsProps {
   stars: number | undefined;
   /** Difficulty word from the course/catalog (used in the a11y label). */
   difficulty: string;
-  /** Show the difficulty word next to the stars (default true). */
+  /**
+   * Show the difficulty word next to the stars. Default false: the word
+   * ("beginner" etc.) used to overflow tight header rows, so sighted users
+   * get stars only - screen readers still announce the full
+   * "Difficulty 3 of 5, Intermediate" label.
+   */
   showDifficulty?: boolean;
   size?: number;
   style?: StyleProp<ViewStyle>;
@@ -23,7 +28,7 @@ export interface DifficultyStarsProps {
  * beside the stars for sighted users too. Replaces/merges with the old
  * difficulty pill so course cards stay uncluttered.
  */
-export function DifficultyStars({ stars, difficulty, showDifficulty = true, size = 11, style }: DifficultyStarsProps) {
+export function DifficultyStars({ stars, difficulty, showDifficulty = false, size = 11, style }: DifficultyStarsProps) {
   const C = useThemeColors();
   const filled = Number(stars);
   const valid = Number.isInteger(filled) && filled >= 1 && filled <= 5;
