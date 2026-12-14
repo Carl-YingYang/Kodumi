@@ -2,23 +2,23 @@
   "id": "customer-service-sales",
   "title": "Customer Service & Sales",
   "language": "customer-service",
-  "description": "Serve and sell with confidence: listen well, communicate professionally, explain products honestly and turn complaints into loyalty.",
+  "description": "Build practical customer-service and sales skills: understand what customers actually need, listen and communicate clearly, describe products honestly, resolve complaints fairly, sell without pressure, and provide respectful support in person and online.",
   "difficulty": "beginner",
   "difficultyStars": 1,
   "available": true,
   "accent": "blue",
   "objectives": [
-    "Deliver service that meets needs and makes customers feel valued",
-    "Uncover the real need behind a customer's request",
-    "Listen actively and communicate professionally across channels",
-    "Explain products and sell honestly",
-    "Handle complaints, resolve problems fairly and build loyalty"
+    "Meet customer needs while treating each person with respect and professionalism.",
+    "Use open questions and active listening to identify the need behind a request.",
+    "Communicate accurately and politely in person, by phone and through online channels.",
+    "Explain product features, limitations, prices and terms honestly.",
+    "Handle complaints and service failures fairly, follow up appropriately and support long-term trust."
   ],
   "modules": [
     {
       "id": "m1",
       "title": "Excellent Customer Service",
-      "description": "Set the standard for every transaction: what good service looks like, how to uncover real needs, how to listen and question well and how to communicate professionally.",
+      "description": "Build the foundations of customer service: define good service, identify customer needs, listen actively, ask useful questions and communicate clearly across channels.",
       "accent": "mint",
       "lessons": [
         "cs-l01-good-customer-service",
@@ -47,7 +47,7 @@
     {
       "id": "m2",
       "title": "Sales and Customer Relationships",
-      "description": "Build trust that lasts: explain products honestly, handle complaints calmly, resolve problems fairly and follow up so customers keep coming back.",
+      "description": "Build customer relationships by explaining products truthfully, handling complaints calmly, checking facts and resolving issues fairly, then following up without spamming.",
       "accent": "lavender",
       "lessons": [
         "cs-l05-explaining-products-honestly",
@@ -76,7 +76,7 @@
     {
       "id": "m3",
       "title": "Selling with Confidence",
-      "description": "Take the sale from hello to yes: open conversations naturally, present benefits that fit real needs, answer doubts honestly and close with confidence at the checkout.",
+      "description": "Open sales conversations naturally, connect product benefits to a real customer need, respond honestly to objections and close without pressure or false urgency.",
       "accent": "mint",
       "lessons": [
         "cs-l09-opening-the-sale",
@@ -105,7 +105,7 @@
     {
       "id": "m4",
       "title": "Recovery, Online Service and Growth",
-      "description": "Keep customers for life: calm angry buyers, recover from service failures, serve buyers well in online chats and turn one-time buyers into loyal sukis.",
+      "description": "De-escalate upset customers, recover from service failures, communicate professionally online and create loyalty through consistent, respectful service.",
       "accent": "lavender",
       "lessons": [
         "cs-l13-calming-upset-customers",
@@ -139,7 +139,7 @@
       "title": "What Good Customer Service Looks Like",
       "subtitle": "Service is how you make people feel.",
       "intro": {
-        "body": "Good customer service is meeting the customer's need while making them feel respected and welcome. Two sari-sari stores may sell the same soft drinks, yet customers return to the one where the owner greets them, listens patiently and admits quickly when an item is out of stock. That is because service quality lives in small, consistent behaviors: acknowledging people promptly, paying attention while they speak, following through on what you promise and treating the hundredth customer of the day as importantly as the first. Products can be copied easily, but the feeling a customer walks away with is your real difference. Service is not an extra task; it is the way every task is done.",
+        "body": "Good customer service means understanding the customer’s need, helping appropriately and treating the person with respect. Two sari-sari stores may sell the same products, but customers may return to the one where staff greet them, listen patiently, explain what is available and follow through on promises. Useful habits include acknowledging customers promptly, paying attention while they speak, giving accurate information and correcting mistakes professionally. Speed matters, but a fast transaction that leaves a customer feeling ignored is not excellent service.",
         "cards": [
           {
             "text": "Good customer service is meeting the customer's need while making them feel respected and welcome.",
@@ -218,13 +218,13 @@
           "learningObjective": "Apply good service when an item is unavailable.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "A customer asks for phone load, but your sari-sari store is out of stock. Which response shows good service?",
+          "prompt": "A customer asks for phone load, but your e-load service is temporarily unavailable. Which response shows good service?",
           "explanation": "Acknowledging the miss, giving information and offering an alternative meets the need while preserving the relationship.",
           "xp": 10,
           "answers": [
             {
               "id": "cs-l01-good-customer-service-q2-a0",
-              "text": "Apologize, give a restock date, offer a similar item in stock"
+              "text": "Apologize, offer a similar item in stock"
             },
             {
               "id": "cs-l01-good-customer-service-q2-a1",
@@ -342,7 +342,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l01-good-customer-service-q4-l0",
-              "rightId": "cs-l01-good-customer-service-q4-r2"
+              "rightId": "cs-l01-good-customer-service-q4-r0"
             },
             {
               "leftId": "cs-l01-good-customer-service-q4-l1",
@@ -350,7 +350,7 @@
             },
             {
               "leftId": "cs-l01-good-customer-service-q4-l2",
-              "rightId": "cs-l01-good-customer-service-q4-r0"
+              "rightId": "cs-l01-good-customer-service-q4-r2"
             }
           ]
         },
@@ -1040,7 +1040,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l02-understanding-customer-needs-q4-l0",
-              "rightId": "cs-l02-understanding-customer-needs-q4-r2"
+              "rightId": "cs-l02-understanding-customer-needs-q4-r0"
             },
             {
               "leftId": "cs-l02-understanding-customer-needs-q4-l1",
@@ -1048,7 +1048,7 @@
             },
             {
               "leftId": "cs-l02-understanding-customer-needs-q4-l2",
-              "rightId": "cs-l02-understanding-customer-needs-q4-r0"
+              "rightId": "cs-l02-understanding-customer-needs-q4-r2"
             }
           ]
         },
@@ -1727,7 +1727,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l03-active-listening-questions-q4-l0",
-              "rightId": "cs-l03-active-listening-questions-q4-r2"
+              "rightId": "cs-l03-active-listening-questions-q4-r0"
             },
             {
               "leftId": "cs-l03-active-listening-questions-q4-l1",
@@ -1735,7 +1735,7 @@
             },
             {
               "leftId": "cs-l03-active-listening-questions-q4-l2",
-              "rightId": "cs-l03-active-listening-questions-q4-r0"
+              "rightId": "cs-l03-active-listening-questions-q4-r2"
             }
           ]
         },
@@ -2395,7 +2395,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l04-communicating-professionally-q4-l0",
-              "rightId": "cs-l04-communicating-professionally-q4-r2"
+              "rightId": "cs-l04-communicating-professionally-q4-r0"
             },
             {
               "leftId": "cs-l04-communicating-professionally-q4-l1",
@@ -2403,7 +2403,7 @@
             },
             {
               "leftId": "cs-l04-communicating-professionally-q4-l2",
-              "rightId": "cs-l04-communicating-professionally-q4-r0"
+              "rightId": "cs-l04-communicating-professionally-q4-r2"
             }
           ]
         },
@@ -2893,7 +2893,7 @@
       "title": "Explaining Products and Services Honestly",
       "subtitle": "Describe truthfully; recommend what fits.",
       "intro": {
-        "body": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need. If a phone repair shop can install a cheaper refurbished screen or a pricier original one, honesty means explaining the trade-off clearly instead of quietly pushing whichever earns more. It also means admitting limits: a sari-sari owner who says an item expires next month, or a repairman who warns that a water-damaged phone may fail again, loses one quick sale but gains years of trust. Exaggerated promises create refunds, bad reviews and shame at the next encounter. Customers forgive an honest limitation far faster than they forgive a pleasant lie that costs them money.",
+        "body": "Explain what a product does, what it does not do, what it costs and which conditions apply. Do not promise results, durability, compatibility or delivery times unless you can support the claim. For personal-care products, use only verified label information and avoid inventing a result or timeline. For refurbished or discounted items, disclose the condition and relevant limitations before the customer decides. Honest explanations help customers choose a product that fits their need and reduce avoidable complaints.",
         "cards": [
           {
             "text": "Honest selling means describing a product's strengths and its limits truthfully, then recommending what actually fits the customer's need.",
@@ -3096,7 +3096,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l05-explaining-products-honestly-q4-l0",
-              "rightId": "cs-l05-explaining-products-honestly-q4-r2"
+              "rightId": "cs-l05-explaining-products-honestly-q4-r0"
             },
             {
               "leftId": "cs-l05-explaining-products-honestly-q4-l1",
@@ -3104,7 +3104,7 @@
             },
             {
               "leftId": "cs-l05-explaining-products-honestly-q4-l2",
-              "rightId": "cs-l05-explaining-products-honestly-q4-r0"
+              "rightId": "cs-l05-explaining-products-honestly-q4-r2"
             }
           ]
         },
@@ -3177,7 +3177,7 @@
             },
             {
               "id": "cs-l05-explaining-products-honestly-i1-r2",
-              "text": "Results vary; most see changes within a month"
+              "text": "Check the product label and verified ingredient information; no result or timeline should be promised."
             }
           ],
           "correctPairs": [
@@ -3571,7 +3571,7 @@
       "title": "Handling Complaints and Difficult Conversations",
       "subtitle": "Stay calm, acknowledge, then act.",
       "intro": {
-        "body": "An angry complaint is hard to hear, but it follows a reliable path: listen fully, acknowledge the feeling, apologize for the experience and move quickly to fixing the problem. When a cafe customer slams the wrong order on the counter, acknowledging that the customer feels ignored is not the same as agreeing with every claim; it simply shows you take them seriously. Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution. Stay calm, keep your voice low and focus on what you can do next, like remaking the drink right away. Taken personally, every complaint becomes a fight; taken professionally, it becomes a chance to prove your service.",
+        "body": "When a customer complains, listen without interrupting, acknowledge the experience and apologize where appropriate. You can recognize that the customer feels frustrated without agreeing to facts you have not checked. Ask for the details needed to understand the issue, explain the next step and give a realistic time for an update. Stay calm and avoid arguing, blaming another worker or promising a remedy before checking what happened and what options are available.",
         "cards": [
           {
             "text": "Interrupting to defend yourself adds fuel, because the customer first wants to be heard before they want a solution.",
@@ -3774,7 +3774,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l06-handling-complaints-q4-l0",
-              "rightId": "cs-l06-handling-complaints-q4-r2"
+              "rightId": "cs-l06-handling-complaints-q4-r0"
             },
             {
               "leftId": "cs-l06-handling-complaints-q4-l1",
@@ -3782,7 +3782,7 @@
             },
             {
               "leftId": "cs-l06-handling-complaints-q4-l2",
-              "rightId": "cs-l06-handling-complaints-q4-r0"
+              "rightId": "cs-l06-handling-complaints-q4-r2"
             }
           ]
         },
@@ -4232,7 +4232,7 @@
       "title": "Resolving Customer Problems Fairly",
       "subtitle": "Fix it fairly for both sides.",
       "intro": {
-        "body": "Fair resolution means investigating before deciding and giving the customer real options within your policy. When a phone repair customer returns saying the unit still glitches, fairness starts with facts: recheck the unit, review what was promised and ask when the glitch appears. Jumping straight to no refunds because the ticket says fixed is not resolution, and neither is promising anything the shop cannot deliver. A fair fix states what you can do, such as a free recheck, a repair redo or a partial refund, then lets the customer choose among real options. Fairness protects both sides: the customer gets a working phone or honest limits, and the shop keeps its reputation and its rules.",
+        "body": "A fair resolution starts with understanding the complaint, checking the facts and explaining practical options. Follow the store’s published terms, but do not assume that an internal “no refund after seven days” policy removes a customer’s rights under Philippine consumer law. For defective, damaged or misdescribed products and covered online transactions, statutory remedies may apply. Confirm the nature of the issue, warranty, transaction channel and applicable law before deciding whether repair, replacement, refund or another remedy is appropriate.",
         "cards": [
           {
             "text": "Fair resolution means investigating before deciding and giving the customer real options within your policy.",
@@ -4358,7 +4358,7 @@
           "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "A repair shop posts: no full refunds after seven days. A customer returns on day nine, unit still glitching. What is fair?",
-          "explanation": "Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
+          "explanation": "The posted policy alone cannot decide a defective-unit case. Confirm what was promised, the nature of the defect, warranty or service terms and the customer's rights under consumer law, then offer the appropriate remedy, such as a free recheck or a discounted redo.",
           "xp": 10,
           "answers": [
             {
@@ -4371,7 +4371,7 @@
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q3-a2",
-              "text": "Offer what is possible, like a free recheck, and explain the policy"
+              "text": "Check what was promised, the defect and the warranty or service terms, and the customer's rights, then offer the appropriate remedy"
             },
             {
               "id": "cs-l07-resolving-problems-fairly-q3-a3",
@@ -4379,12 +4379,12 @@
             }
           ],
           "correctAnswerId": "cs-l07-resolving-problems-fairly-q3-a2",
-          "scenario": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair response within that policy? Take a moment and commit to the choice that best answers it — this is the Resolving Customer Problems Fairly lesson.",
+          "scenario": "A phone repair shop posts a policy of no full refunds after seven days. A customer returns on day nine with a unit that still glitches. What is a fair response? Take a moment and commit to the choice that best answers it — this is the Resolving Customer Problems Fairly lesson.",
           "consequences": {
-            "cs-l07-resolving-problems-fairly-q3-a0": "Choosing \"Break the policy quietly and hide it from the owner\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
-            "cs-l07-resolving-problems-fairly-q3-a1": "Choosing \"Refuse any action at all, because day nine is past the limit\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
-            "cs-l07-resolving-problems-fairly-q3-a2": "Right on — Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules.",
-            "cs-l07-resolving-problems-fairly-q3-a3": "Choosing \"Tell the customer that policies are unfair anyway\" sends you the wrong way. Staying inside the policy does not mean doing nothing. A free recheck or discounted redo addresses the problem while the shop keeps its rules."
+            "cs-l07-resolving-problems-fairly-q3-a0": "Choosing \"Break the policy quietly and hide it from the owner\" sends you the wrong way. The posted policy alone cannot decide a defective-unit case. Confirm what was promised, the nature of the defect, warranty or service terms and the customer's rights under consumer law, then offer the appropriate remedy, such as a free recheck or a discounted redo.",
+            "cs-l07-resolving-problems-fairly-q3-a1": "Choosing \"Refuse any action at all, because day nine is past the limit\" sends you the wrong way. The posted policy alone cannot decide a defective-unit case. Confirm what was promised, the nature of the defect, warranty or service terms and the customer's rights under consumer law, then offer the appropriate remedy, such as a free recheck or a discounted redo.",
+            "cs-l07-resolving-problems-fairly-q3-a2": "Right on — The posted policy alone cannot decide a defective-unit case. Confirm what was promised, the nature of the defect, warranty or service terms and the customer's rights under consumer law, then offer the appropriate remedy, such as a free recheck or a discounted redo.",
+            "cs-l07-resolving-problems-fairly-q3-a3": "Choosing \"Tell the customer that policies are unfair anyway\" sends you the wrong way. The posted policy alone cannot decide a defective-unit case. Confirm what was promised, the nature of the defect, warranty or service terms and the customer's rights under consumer law, then offer the appropriate remedy, such as a free recheck or a discounted redo."
           }
         },
         {
@@ -4449,7 +4449,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l07-resolving-problems-fairly-q4-l0",
-              "rightId": "cs-l07-resolving-problems-fairly-q4-r2"
+              "rightId": "cs-l07-resolving-problems-fairly-q4-r0"
             },
             {
               "leftId": "cs-l07-resolving-problems-fairly-q4-l1",
@@ -4457,7 +4457,7 @@
             },
             {
               "leftId": "cs-l07-resolving-problems-fairly-q4-l2",
-              "rightId": "cs-l07-resolving-problems-fairly-q4-r0"
+              "rightId": "cs-l07-resolving-problems-fairly-q4-r2"
             }
           ]
         },
@@ -4952,7 +4952,7 @@
       "title": "Following Up and Building Customer Loyalty",
       "subtitle": "The sale ends; the relationship continues.",
       "intro": {
-        "body": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it. Following up is the simplest loyalty habit: a repair shop that texts the next day to ask if the phone is working well catches problems early and shows care. Remembering preferences works the same way, like a cafe crew who starts preparing a regular's usual order before it is spoken. Loyalty also grows from honest updates when things go wrong, because customers forgive delays they hear about first. None of these habits require big spending, only attention and consistency. A customer who feels remembered does not shop around, and one loyal customer quietly brings the next one.",
+        "body": "A thoughtful follow-up checks whether the product or service met the customer’s needs and offers help when something went wrong. Choose a relevant time and the customer’s preferred channel, keep the message brief and respect requests not to receive further marketing messages. Remembering a regular preference can make service more personal, but protect customer information and do not add people to group chats or promotional lists without an appropriate basis and notice.",
         "cards": [
           {
             "text": "Loyal customers are people who return and recommend you, and they are built after the sale, not just during it.",
@@ -5159,7 +5159,7 @@
           "correctPairs": [
             {
               "leftId": "cs-l08-followup-and-loyalty-q4-l0",
-              "rightId": "cs-l08-followup-and-loyalty-q4-r2"
+              "rightId": "cs-l08-followup-and-loyalty-q4-r0"
             },
             {
               "leftId": "cs-l08-followup-and-loyalty-q4-l1",
@@ -5167,7 +5167,7 @@
             },
             {
               "leftId": "cs-l08-followup-and-loyalty-q4-l2",
-              "rightId": "cs-l08-followup-and-loyalty-q4-r0"
+              "rightId": "cs-l08-followup-and-loyalty-q4-r2"
             }
           ]
         },
@@ -5670,7 +5670,7 @@
       "title": "Opening the Sale Right",
       "subtitle": "First minutes set the mood.",
       "intro": {
-        "body": "The first minute of a sale decides its mood. A customer walking into your ukay stall or sari-sari store is deciding whether to relax or brace themselves. A warm greeting, a moment of space and one well-timed open question tell them you are there to help, not to pounce. Watch for signals: someone comparing two items, checking a price tag, or glancing around for help is inviting a conversation. Someone quietly browsing wants room first. Pressure at the door — following, nagging, hard-selling — sends people straight out, while a helpful presence draws them in. Opening well is not about talking first; it is about making the customer feel in control of their own visit, with you as a ready guide.",
+        "body": "Open a sales conversation with a friendly greeting, give the customer room to browse and offer help when there is a signal of interest. An open question such as “What will you mainly use it for?” can reveal the need without pushing a product. Respect a customer who prefers to look first. Avoid following them around, manufacturing urgency or treating every question as permission to hard-sell.",
         "cards": [
           {
             "text": "A warm greeting, a moment of space and one well-timed open question set the sale’s mood.",
@@ -6315,7 +6315,7 @@
       "title": "Presenting Benefits, Not Just Features",
       "subtitle": "Sell what it does for them.",
       "intro": {
-        "body": "Features describe a product; benefits describe the customer’s life with it. \"5000 mAh battery\" is a spec; \"you can commute all day without hunting for an outlet\" is a reason to buy. Customers do not buy specs — they buy easier mornings, drier children, safer trips. The craft is connecting the two: recall the need they described, name the feature that answers it, then translate it into their benefit in one line. Demonstrate when you can — let them feel the zipper, lift the bag, press the button. Honest limits belong in the pitch too: what it does, and what it does not. A benefit that matches their own words is twice as convincing as any memorized speech.",
+        "body": "A feature describes what a product has or does; a benefit explains why that feature may matter to this customer. Connect the benefit to what the customer said they need, and support claims with accurate product information. Do not promise compatibility, savings, performance or durability unless those claims are verified and the relevant conditions are clear.",
         "cards": [
           {
             "text": "Features describe the product; benefits describe the customer’s life with it.",
@@ -6950,7 +6950,7 @@
       "title": "Handling Objections and Hesitation",
       "subtitle": "A doubt is a question in disguise.",
       "intro": {
-        "body": "An objection is interest wearing armor. \"Ang mahal naman\" usually means \"convince me it is worth it.\" Customers who raise doubts are engaged; the ones who walk away silently are the lost sales. Handle objections in order: listen fully without interrupting, acknowledge the concern honestly, clarify what is really behind it — price, timing, trust — then answer with proof, not volume: a warranty, a demonstration, a suki’s experience. Feel-felt-found works wonders: \"I understand the feeling; other customers felt the same; they found it lasted the whole year.\" Never panic-discount at the first hesitation — it teaches customers to push. And when the answer is \"not today,\" leave the door open politely; that door is next month’s sale.",
+        "body": "An objection is a concern or question, not necessarily a rejection. Listen, clarify what matters to the customer and respond with accurate information about fit, quality, price, warranty or alternatives. If the product does not meet the customer’s need or budget, say so and offer an appropriate option rather than pressuring them to buy.",
         "cards": [
           {
             "text": "An objection is interest wearing armor; \"ang mahal\" usually means \"show me the value.\"",
@@ -7616,7 +7616,7 @@
       "title": "Closing the Sale with Confidence",
       "subtitle": "Ask for the yes, then make it easy.",
       "intro": {
-        "body": "Closing is simply asking for the yes once the customer is ready — then making it easy. Read the signals: questions about payment, warranty, delivery time, or holding two options mean the decision is near. Use gentle closes: the alternative close (\"blue or black?\"), the summary close (\"so that’s the bag, the cover and the strap — shall I bag them?\"). One honest add-on that fits the purchase is good service; sneaking extras into the bill is not. Repeat the order, state the total clearly and confirm the payment method. If they say no or not today, thank them warmly anyway — a graceful exit keeps the door open, and pressure at the counter can undo twenty minutes of good selling.",
+        "body": "When the customer has enough information and the product fits their need, summarize the choice, confirm the price and terms, and ask whether they would like to proceed. Give them time to decide. A clear close is helpful; repeated demands, false scarcity and pressure to pay immediately can damage trust.",
         "cards": [
           {
             "text": "Payment, warranty and delivery questions are buying signals: the decision is near.",
@@ -7717,7 +7717,7 @@
             },
             {
               "id": "cs-l12-closing-the-sale-q2-a3",
-              "text": "\"Kailangan mo nang bayaran ngayon ngayon din.\""
+              "text": "\"Kailangan mo nang magbayad ngayon din.\""
             }
           ],
           "correctAnswerId": "cs-l12-closing-the-sale-q2-a0"
@@ -8282,7 +8282,7 @@
       "title": "Calming Upset Customers",
       "subtitle": "Calm is contagious.",
       "intro": {
-        "body": "When a customer boils over, your calm is the tool. Anger is almost never personal — it is frustration with a problem that landed on your counter. Let them speak fully; interruption pours fuel on the fire. Lower your voice instead of matching theirs, acknowledge the feeling before the facts (\"I understand this ruined your afternoon\"), then ask questions to pin the problem down. Some phrases escalate instantly: \"Calm down,\" \"That’s our policy,\" \"You should have checked.\" Others cool things down: \"I’m sorry this happened,\" \"Let me see what I can do,\" \"Thank you for telling me.\" De-escalation is a sequence, not a slogan: listen, acknowledge, apologize for the experience, understand, then offer next steps with a time.",
+        "body": "When a customer is upset, keep your voice calm, listen, acknowledge the concern and offer a clear next step. In a public setting, protect the customer’s privacy and avoid arguing in front of others. In a chat, respond with a concise plan and a realistic update time. Resolve the issue on its merits; never make a remedy conditional on the customer deleting or changing an honest review.",
         "cards": [
           {
             "text": "Anger is frustration landing on your counter, not a personal attack on you.",
@@ -8868,7 +8868,7 @@
             },
             {
               "id": "cs-l13-calming-upset-customers-i9-r2",
-              "text": "Fix the issue first, then invite them to update it"
+              "text": "Fix the issue and let the customer decide whether to update their review."
             }
           ],
           "correctPairs": [
@@ -8932,7 +8932,7 @@
       "title": "Service Recovery That Wins Them Back",
       "subtitle": "A fixed failure builds more trust.",
       "intro": {
-        "body": "Mistakes will happen — the wrong shirt ships, the cake runs late, the parcel cracks in transit. What separates shops that grow from shops that fade is recovery. Own the failure out loud before the customer even complains; silence turns a small miss into a betrayal. Apologize sincerely, fix it as fast as possible, and make up fairly for the trouble — a replacement, a credit, a refund of the fee. Handle it brilliantly and something surprising happens: the service recovery paradox — customers who watched you fix a failure well often become more loyal than those who never had a problem. Keep a small goodwill budget ready, empower yourself to use it, and follow up after the fix to confirm it held.",
+        "body": "A service recovery response should acknowledge the failure, gather enough information to confirm what happened and explain the available remedy and timeline. For a damaged or incorrect delivery, check the order details and evidence, then apply the platform’s rules, published terms and applicable consumer rights. Do not promise replacement, refund or compensation before confirming eligibility and authority; do not make the customer repeat details unnecessarily.",
         "cards": [
           {
             "text": "Own the failure out loud before the customer complains; silence breeds betrayal.",
@@ -9150,7 +9150,7 @@
             },
             {
               "id": "cs-l14-service-recovery-q5-r2",
-              "text": "Replace first, ask questions later"
+              "text": "Acknowledge the problem, confirm order details and evidence, then arrange the appropriate remedy under the platform rules, published terms and applicable consumer law."
             },
             {
               "id": "cs-l14-service-recovery-q5-r3",
@@ -9598,7 +9598,7 @@
       "title": "Serving Customers Online",
       "subtitle": "Your replies are your storefront.",
       "intro": {
-        "body": "Online, your reply is your smile, your counter and your storefront. Buyers cannot touch the item, so trust is built in chat: real photos of the exact item, flaws shown honestly, answers within minutes, exact shipping dates. \"Still available?\" deserves more than \"yes\" — add stock, price and ship time. When buyers ask for proof, send it happily; a short video of the actual item closes sales faster than any caption. Update buyers before they ask when couriers slip, and never argue in comments — every silent or snappy reply is public. From inquiry to delivery: greet, confirm the item, state total and payment, send tracking proof, then follow up after delivery. Treat chat like a counter and the sales follow.",
+        "body": "Online service should be clear, timely and professional. Confirm the customer’s question, give accurate details, protect personal information and avoid sharing order or account data in public threads. Do not promise a delivery date or product availability until it is verified. Use official channels for payment and sensitive information, and explain the next step if a question needs escalation.",
         "cards": [
           {
             "text": "Online, your reply is your smile, your counter and your storefront.",
@@ -10244,7 +10244,7 @@
       "title": "Turning Buyers into Sukis",
       "subtitle": "Repeat customers are earned.",
       "intro": {
-        "body": "A suki is not a customer who came once — it is a relationship that works well enough to repeat. Sukis are earned in small, consistent moves: greeting Aling Rosa by name, setting aside her usual five kilos, keeping the promised discount without being asked twice, telling her first when her favorite oil restocks. Consistency beats grand gestures; one raffle cannot replace months of remembered preferences. Reward fairly and transparently — same rules for everyone, spoken clearly, honored always. Follow up after purchases, invite referrals warmly, and treat the friend of a suki like a suki in waiting. Repeat customers spend more, haggle less and forgive more — they are the cheapest sales you will ever make, so earn them daily.",
+        "body": "A suki relationship grows through reliable service, fair treatment and remembering preferences when doing so is appropriate. Keep promises, honor agreed discounts, handle mistakes consistently and follow up only when useful. Loyalty cannot be guaranteed by a single promotion; it is built over time by respecting the customer’s choices, privacy and budget.",
         "cards": [
           {
             "text": "A suki is a relationship that works well enough to repeat, not one lucky sale.",
