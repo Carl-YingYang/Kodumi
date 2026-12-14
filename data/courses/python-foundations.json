@@ -2,17 +2,17 @@
   "id": "python-foundations",
   "title": "Python Foundations",
   "language": "python",
-  "description": "Learn Python from zero with short, friendly lessons. Read real code, trace how it runs, build it yourself, fix broken programs, and prove your skills with randomized module and course examinations.",
+  "description": "Learn Python from the basics by reading, tracing, writing and debugging short programs. Practice syntax, control flow, lists and functions, then check your progress with module and course assessments.",
   "difficulty": "beginner",
   "difficultyStars": 1,
   "available": true,
   "accent": "blue",
   "objectives": [
-    "Read and explain real Python code",
-    "Trace how a program runs step by step",
-    "Write and arrange your own code",
-    "Find and fix common bugs",
-    "Pass randomized module and course examinations"
+    "Read and explain basic Python code",
+    "Trace how values and statements change as a program runs",
+    "Write programs using variables, data types, conditions, loops, lists and functions",
+    "Identify and fix common syntax and logic errors",
+    "Build and test small programs that solve clear problems"
   ],
   "modules": [
     {
@@ -232,6 +232,9 @@
     {
       "id": "l01-what-is-python",
       "moduleId": "m1",
+      "objectives": [
+        "Explain what Python is and identify a simple program as a sequence of instructions."
+      ],
       "title": "What is Python?",
       "subtitle": "Meet the language behind the lessons.",
       "intro": {
@@ -860,6 +863,9 @@
     {
       "id": "l02-using-print",
       "moduleId": "m1",
+      "objectives": [
+        "Use print() to display text and values, including multiple lines."
+      ],
       "title": "Using print()",
       "subtitle": "Show words and numbers on the screen.",
       "intro": {
@@ -1064,7 +1070,7 @@
           "correctPairs": [
             {
               "leftId": "l02-q4-l0",
-              "rightId": "l02-q4-r2"
+              "rightId": "l02-q4-r0"
             },
             {
               "leftId": "l02-q4-l1",
@@ -1072,7 +1078,7 @@
             },
             {
               "leftId": "l02-q4-l2",
-              "rightId": "l02-q4-r0"
+              "rightId": "l02-q4-r2"
             }
           ],
           "cardIndex": 1
@@ -1474,6 +1480,9 @@
     {
       "id": "l03-comments",
       "moduleId": "m1",
+      "objectives": [
+        "Identify comments and explain that Python ignores them during execution."
+      ],
       "title": "Comments",
       "subtitle": "Leave notes in your code for humans.",
       "intro": {
@@ -1685,7 +1694,7 @@
           "correctPairs": [
             {
               "leftId": "l03-q4-l0",
-              "rightId": "l03-q4-r2"
+              "rightId": "l03-q4-r0"
             },
             {
               "leftId": "l03-q4-l1",
@@ -1693,7 +1702,7 @@
             },
             {
               "leftId": "l03-q4-l2",
-              "rightId": "l03-q4-r0"
+              "rightId": "l03-q4-r2"
             }
           ],
           "cardIndex": 1
@@ -2096,10 +2105,13 @@
     {
       "id": "l04-variables",
       "moduleId": "m1",
+      "objectives": [
+        "Create and reassign a variable using a valid Python name."
+      ],
       "title": "Variables",
-      "subtitle": "Give names to the values you care about.",
+      "subtitle": "A variable name refers to a value in your program.",
       "intro": {
-        "body": "A variable is a named box that stores one value. You create it with a single equals sign, like score = 10, and later you can use the name instead of the value. Putting a new value in the same box replaces the old one. Names are case sensitive and must start with a letter or an underscore.",
+        "body": "A variable is a name that refers to a value. You create or reassign it with one equals sign, such as score = 10, and then use the name in later expressions. Reassigning the name makes it refer to a new value. The \"named box\" metaphor can help at first, but Python names are references to objects rather than literal storage boxes. Names are case-sensitive and must follow Python's naming rules.",
         "code": "score = 10\nscore = score + 5\nprint(score)",
         "output": "15"
       },
@@ -2271,7 +2283,7 @@
           "correctPairs": [
             {
               "leftId": "l04-q4-l0",
-              "rightId": "l04-q4-r2"
+              "rightId": "l04-q4-r0"
             },
             {
               "leftId": "l04-q4-l1",
@@ -2279,7 +2291,7 @@
             },
             {
               "leftId": "l04-q4-l2",
-              "rightId": "l04-q4-r0"
+              "rightId": "l04-q4-r2"
             }
           ]
         },
@@ -2684,10 +2696,13 @@
     {
       "id": "l05-data-types",
       "moduleId": "m1",
+      "objectives": [
+        "Distinguish int, float, str and bool values."
+      ],
       "title": "Basic Data Types",
-      "subtitle": "Meet numbers, text and truth values.",
+      "subtitle": "Distinguish integers, floating-point numbers, strings and booleans.",
       "intro": {
-        "body": "Values come in different types. An int is a whole number like 7, a float has a decimal point like 2.5, a str is text in quotes like \"hi\", and a bool is True or False. The string \"5\" and the number 5 are very different: one is text, the other can be used in math. The type() function tells you the type of a value. Booleans are named after the mathematician George Boole.",
+        "body": "Python values have types. An int represents an integer such as 7; a float represents a floating-point number such as 2.5; a str stores text such as \"hi\"; and a bool is either True or False. A float is not defined only by whether its written form visibly contains a decimal point; Python also accepts forms such as 2e3. The string \"5\" is text, while the integer 5 is numeric. Use type(value) to inspect a value's type.",
         "code": "print(type(7))\nprint(type(\"7\"))",
         "output": "<class 'int'>\n<class 'str'>"
       },
@@ -2860,7 +2875,7 @@
           "correctPairs": [
             {
               "leftId": "l05-q4-l0",
-              "rightId": "l05-q4-r2"
+              "rightId": "l05-q4-r0"
             },
             {
               "leftId": "l05-q4-l1",
@@ -2868,7 +2883,7 @@
             },
             {
               "leftId": "l05-q4-l2",
-              "rightId": "l05-q4-r0"
+              "rightId": "l05-q4-r2"
             }
           ]
         },
@@ -3285,6 +3300,9 @@
     {
       "id": "l06-arithmetic",
       "moduleId": "m2",
+      "objectives": [
+        "Use Python arithmetic operators and predict simple results."
+      ],
       "title": "Arithmetic Operators",
       "subtitle": "Turn Python into a calculator.",
       "intro": {
@@ -3460,7 +3478,7 @@
           "correctPairs": [
             {
               "leftId": "l06-q4-l0",
-              "rightId": "l06-q4-r2"
+              "rightId": "l06-q4-r0"
             },
             {
               "leftId": "l06-q4-l1",
@@ -3468,7 +3486,7 @@
             },
             {
               "leftId": "l06-q4-l2",
-              "rightId": "l06-q4-r0"
+              "rightId": "l06-q4-r2"
             }
           ]
         },
@@ -3869,6 +3887,9 @@
     {
       "id": "l07-comparisons",
       "moduleId": "m2",
+      "objectives": [
+        "Use comparison operators to produce Boolean results."
+      ],
       "title": "Comparison Operators",
       "subtitle": "Ask questions about values.",
       "intro": {
@@ -4034,7 +4055,7 @@
             },
             {
               "id": "l07-q4-r1",
-              "text": "True False"
+              "text": "True"
             },
             {
               "id": "l07-q4-r0",
@@ -4044,7 +4065,7 @@
           "correctPairs": [
             {
               "leftId": "l07-q4-l0",
-              "rightId": "l07-q4-r2"
+              "rightId": "l07-q4-r0"
             },
             {
               "leftId": "l07-q4-l1",
@@ -4052,7 +4073,7 @@
             },
             {
               "leftId": "l07-q4-l2",
-              "rightId": "l07-q4-r0"
+              "rightId": "l07-q4-r2"
             }
           ]
         },
@@ -4455,6 +4476,9 @@
     {
       "id": "l08-if-else",
       "moduleId": "m2",
+      "objectives": [
+        "Write an if/else branch using a Boolean condition."
+      ],
       "title": "If and Else",
       "subtitle": "Let your program choose a path.",
       "intro": {
@@ -4631,7 +4655,7 @@
           "correctPairs": [
             {
               "leftId": "l08-q4-l0",
-              "rightId": "l08-q4-r2"
+              "rightId": "l08-q4-r0"
             },
             {
               "leftId": "l08-q4-l1",
@@ -4639,7 +4663,7 @@
             },
             {
               "leftId": "l08-q4-l2",
-              "rightId": "l08-q4-r0"
+              "rightId": "l08-q4-r2"
             }
           ]
         },
@@ -5029,6 +5053,9 @@
     {
       "id": "l09-booleans",
       "moduleId": "m2",
+      "objectives": [
+        "Combine or invert Boolean values using and, or and not."
+      ],
       "title": "Boolean Values",
       "subtitle": "Combine True and False with and, or, not.",
       "intro": {
@@ -5194,7 +5221,7 @@
             },
             {
               "id": "l09-q4-r1",
-              "text": "True False True"
+              "text": "True"
             },
             {
               "id": "l09-q4-r0",
@@ -5204,7 +5231,7 @@
           "correctPairs": [
             {
               "leftId": "l09-q4-l0",
-              "rightId": "l09-q4-r2"
+              "rightId": "l09-q4-r0"
             },
             {
               "leftId": "l09-q4-l1",
@@ -5212,7 +5239,7 @@
             },
             {
               "leftId": "l09-q4-l2",
-              "rightId": "l09-q4-r0"
+              "rightId": "l09-q4-r2"
             }
           ]
         },
@@ -5625,6 +5652,9 @@
     {
       "id": "l10-while-loops",
       "moduleId": "m2",
+      "objectives": [
+        "Trace a while loop and identify how its condition becomes false."
+      ],
       "title": "Basic While Loops",
       "subtitle": "Repeat work until a condition changes.",
       "intro": {
@@ -5791,7 +5821,7 @@
             },
             {
               "id": "l10-q4-r1",
-              "text": "1 2"
+              "text": "1"
             },
             {
               "id": "l10-q4-r0",
@@ -5801,7 +5831,7 @@
           "correctPairs": [
             {
               "leftId": "l10-q4-l0",
-              "rightId": "l10-q4-r2"
+              "rightId": "l10-q4-r0"
             },
             {
               "leftId": "l10-q4-l1",
@@ -5809,7 +5839,7 @@
             },
             {
               "leftId": "l10-q4-l2",
-              "rightId": "l10-q4-r0"
+              "rightId": "l10-q4-r2"
             }
           ]
         },
@@ -6249,10 +6279,13 @@
     {
       "id": "l11-for-loops",
       "moduleId": "m3",
+      "objectives": [
+        "Use for to iterate over a range or other iterable."
+      ],
       "title": "For Loops",
-      "subtitle": "Repeat something a known number of times.",
+      "subtitle": "A for loop iterates over items in an iterable.",
       "intro": {
-        "body": "A for loop repeats a block a fixed number of times. for i in range(3): runs the block 3 times, with i taking the values 0, 1 and 2. Writing range(1, 4) counts from 1 up to but not including 4, so i is 1, 2 and 3. Choose a for loop when you know in advance how many rounds you need.",
+        "body": "A for loop runs its block once for each item in an iterable, such as a list, string or range. For example, for i in range(3): runs three times because range(3) produces 0, 1 and 2. A range is one common way to repeat a known number of times, but a for loop is not limited to fixed counts. Choose it when you want to process each item in a sequence or other iterable.",
         "code": "for i in range(3):\n    print(i)",
         "output": "0\n1\n2"
       },
@@ -6414,7 +6447,7 @@
             },
             {
               "id": "l11-q4-r1",
-              "text": "1 2 3"
+              "text": "1"
             },
             {
               "id": "l11-q4-r0",
@@ -6424,7 +6457,7 @@
           "correctPairs": [
             {
               "leftId": "l11-q4-l0",
-              "rightId": "l11-q4-r2"
+              "rightId": "l11-q4-r0"
             },
             {
               "leftId": "l11-q4-l1",
@@ -6432,7 +6465,7 @@
             },
             {
               "leftId": "l11-q4-l2",
-              "rightId": "l11-q4-r0"
+              "rightId": "l11-q4-r2"
             }
           ]
         },
@@ -6844,6 +6877,9 @@
     {
       "id": "l12-lists",
       "moduleId": "m3",
+      "objectives": [
+        "Create a list and access items by index."
+      ],
       "title": "Lists",
       "subtitle": "Store many values in one place.",
       "intro": {
@@ -7019,7 +7055,7 @@
           "correctPairs": [
             {
               "leftId": "l12-q4-l0",
-              "rightId": "l12-q4-r2"
+              "rightId": "l12-q4-r0"
             },
             {
               "leftId": "l12-q4-l1",
@@ -7027,7 +7063,7 @@
             },
             {
               "leftId": "l12-q4-l2",
-              "rightId": "l12-q4-r0"
+              "rightId": "l12-q4-r2"
             }
           ]
         },
@@ -7420,6 +7456,9 @@
     {
       "id": "l13-functions",
       "moduleId": "m3",
+      "objectives": [
+        "Define and call a function with a simple body."
+      ],
       "title": "Functions",
       "subtitle": "Teach Python a new trick and reuse it.",
       "intro": {
@@ -7595,7 +7634,7 @@
           "correctPairs": [
             {
               "leftId": "l13-q4-l0",
-              "rightId": "l13-q4-r2"
+              "rightId": "l13-q4-r0"
             },
             {
               "leftId": "l13-q4-l1",
@@ -7603,7 +7642,7 @@
             },
             {
               "leftId": "l13-q4-l2",
-              "rightId": "l13-q4-r0"
+              "rightId": "l13-q4-r2"
             }
           ]
         },
@@ -8022,6 +8061,9 @@
     {
       "id": "l14-debugging",
       "moduleId": "m3",
+      "objectives": [
+        "Recognize common errors and correct a simple bug."
+      ],
       "title": "Simple Debugging",
       "subtitle": "Read the error message and fix the bug.",
       "intro": {
@@ -8196,7 +8238,7 @@
           "correctPairs": [
             {
               "leftId": "l14-q4-l0",
-              "rightId": "l14-q4-r2"
+              "rightId": "l14-q4-r0"
             },
             {
               "leftId": "l14-q4-l1",
@@ -8204,7 +8246,7 @@
             },
             {
               "leftId": "l14-q4-l2",
-              "rightId": "l14-q4-r0"
+              "rightId": "l14-q4-r2"
             }
           ]
         },
@@ -8598,6 +8640,9 @@
     {
       "id": "l15-problem-solving",
       "moduleId": "m3",
+      "objectives": [
+        "Translate a small problem into ordered steps and code."
+      ],
       "title": "Basic Problem-Solving",
       "subtitle": "Put all the pieces together.",
       "intro": {
@@ -8773,7 +8818,7 @@
           "correctPairs": [
             {
               "leftId": "l15-q4-l0",
-              "rightId": "l15-q4-r2"
+              "rightId": "l15-q4-r0"
             },
             {
               "leftId": "l15-q4-l1",
@@ -8781,7 +8826,7 @@
             },
             {
               "leftId": "l15-q4-l2",
-              "rightId": "l15-q4-r0"
+              "rightId": "l15-q4-r2"
             }
           ]
         },
@@ -9208,10 +9253,13 @@
     {
       "id": "l16-list-methods",
       "moduleId": "m4",
+      "objectives": [
+        "Use append(), remove(), len() and in with a list."
+      ],
       "title": "Growing and Shrinking Lists",
-      "subtitle": "Make lists change while the program runs.",
+      "subtitle": "Use append, remove and len to update and inspect lists.",
       "intro": {
-        "body": "Lists can grow and shrink while your program runs. cart.append(\"eggs\") adds an item at the end, cart.remove(\"milk\") deletes the first matching item, and len(cart) counts what is left. The in check asks whether a value is already inside the list without changing anything.",
+        "body": "Lists can grow and shrink while a program runs. cart.append(\"eggs\") adds an item to the end of the list. cart.remove(\"milk\") removes the first matching item and raises a ValueError if no matching item exists. len(cart) returns the number of items. The in operator checks whether a value is present without changing the list. These operations make it easier to build and update simple trackers.",
         "code": "cart = [\"rice\"]\ncart.append(\"eggs\")\nprint(len(cart))\nprint(\"eggs\" in cart)",
         "output": "2\nTrue",
         "cards": [
@@ -9804,10 +9852,13 @@
     {
       "id": "l17-loops-over-lists",
       "moduleId": "m4",
+      "objectives": [
+        "Iterate over list values using a descriptive loop variable."
+      ],
       "title": "Loops Meet Lists",
-      "subtitle": "One round per item - no counting needed.",
+      "subtitle": "Use a loop variable to visit each item in a list.",
       "intro": {
-        "body": "for item in list runs the block once per item - no range needed. Use it to print a receipt, count items, or add up prices. The loop variable takes each value in turn, and the loop ends when the list has no new values left. Totals need a variable that starts at 0 before the loop.",
+        "body": "A for loop can visit each item in a list without using range. For example, for item in items: runs the block once per value in items. The variable name item is a placeholder for the current value; choose a descriptive name that does not overwrite a built-in such as list. To total numeric values, initialize a total variable before the loop and update it during each pass.",
         "code": "prices = [15, 8, 12]\ntotal = 0\nfor p in prices:\n    total = total + p\nprint(total)",
         "output": "35",
         "cards": [
@@ -10393,6 +10444,9 @@
     {
       "id": "l18-updating-lists",
       "moduleId": "m4",
+      "objectives": [
+        "Update list contents safely and verify the resulting list."
+      ],
       "title": "Changing List Items",
       "subtitle": "Swap values by index, build from empty.",
       "intro": {
@@ -10992,6 +11046,9 @@
     {
       "id": "l19-list-project",
       "moduleId": "m4",
+      "objectives": [
+        "Combine list operations and loops in a small tracker program."
+      ],
       "title": "Project: Sari-Sari Stock",
       "subtitle": "Track a store shelf with one list.",
       "intro": {
@@ -11570,6 +11627,9 @@
     {
       "id": "l20-parameters",
       "moduleId": "m5",
+      "objectives": [
+        "Define a function that accepts one or more parameters."
+      ],
       "title": "Parameters and Arguments",
       "subtitle": "One function, many different inputs.",
       "intro": {
@@ -12157,6 +12217,9 @@
     {
       "id": "l21-return-values",
       "moduleId": "m5",
+      "objectives": [
+        "Return a value from a function and use it in an expression."
+      ],
       "title": "Return Values",
       "subtitle": "Hand the result back to the caller.",
       "intro": {
@@ -12742,6 +12805,9 @@
     {
       "id": "l22-functions-conditions",
       "moduleId": "m5",
+      "objectives": [
+        "Use conditions and return statements inside a function."
+      ],
       "title": "Functions That Decide",
       "subtitle": "if inside a function - one rule, many answers.",
       "intro": {
@@ -13322,6 +13388,9 @@
     {
       "id": "l23-final-project",
       "moduleId": "m5",
+      "objectives": [
+        "Build and test a small program that combines course fundamentals."
+      ],
       "title": "Final Project: Grade Assistant",
       "subtitle": "Everything together, planned and traced.",
       "intro": {
