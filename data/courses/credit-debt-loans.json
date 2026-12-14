@@ -2,23 +2,23 @@
   "id": "credit-debt-loans",
   "title": "Credit, Debt & Loans",
   "language": "credit-debt",
-  "description": "Borrow wisely, not blindly: how interest works, loan types, repayment plans, borrowing risks and building healthy credit habits.",
+  "description": "Learn how borrowing works before committing to debt. Understand principal, interest and total repayment; compare common loan types and disclosed charges; recognize overborrowing and lending scams; and build a repayment plan based on actual income, essential costs and verified lender terms.",
   "difficulty": "beginner",
   "difficultyStars": 2,
   "available": true,
   "accent": "blue",
   "objectives": [
-    "Explain what credit is and when borrowing makes sense",
-    "Calculate simple interest and total repayment from sample terms",
-    "Compare loan types, costs and repayment terms before deciding",
-    "Spot overborrowing, predatory lending and loan scam patterns",
-    "Build a repayment plan and healthy credit habits"
+    "Explain credit, principal, interest and the difference between a loan balance and the total cost of borrowing.",
+    "Calculate sample simple interest and total repayment while stating the rate period and assumptions.",
+    "Compare loan purposes, total finance charges, repayment schedules, fees and collateral terms.",
+    "Recognize overborrowing, misleading lending offers and coercive collection practices.",
+    "Build a realistic repayment and credit-record protection plan without taking unnecessary loans."
   ],
   "modules": [
     {
       "id": "m1",
       "title": "Understanding Credit",
-      "description": "The foundations of borrowing: what credit really means, how interest makes loans grow month by month, which loan types fit which needs, how to compare real costs, and which risks to weigh before signing anything.",
+      "description": "Learn the basics of credit, principal and interest, recognize common borrowing arrangements, compare the full cost of offers and understand the risks before signing.",
       "accent": "mint",
       "lessons": [
         "cd-l01-what-is-credit",
@@ -48,7 +48,7 @@
     {
       "id": "m2",
       "title": "Managing Debt Responsibly",
-      "description": "Taking control: the warning signs of overborrowing, a step-by-step repayment plan, the traps set by predatory lenders and loan scammers, and the habits that make you a borrower your future self will thank you for.",
+      "description": "Identify when debt is crowding out essential expenses, list debts clearly, choose a repayment strategy and recognize predatory or misleading lending practices.",
       "accent": "lavender",
       "lessons": [
         "cd-l06-recognizing-overborrowing",
@@ -77,7 +77,7 @@
     {
       "id": "m3",
       "title": "Credit Scores and Records",
-      "description": "The payoff of good habits: what a credit record shows, who keeps it in the Philippines, which factors move your score, how to build it up month by month, and how to guard it from errors, fixers and identity thieves.",
+      "description": "Understand what a Philippine credit record contains, how reporting works, why scores vary by provider and model, and how to check and dispute inaccurate information.",
       "accent": "mint",
       "lessons": [
         "cd-l10-your-credit-record",
@@ -106,7 +106,7 @@
     {
       "id": "m4",
       "title": "Borrowing for Life Goals",
-      "description": "Loans in practice: matching big goals to the right financing, staying calm in emergencies, climbing out when debt is already heavy, and the one page that keeps it all together for life.",
+      "description": "Evaluate borrowing for major goals and emergencies, compare safer options, and create a practical plan for managing or recovering from debt.",
       "accent": "lavender",
       "lessons": [
         "cd-l14-borrowing-for-big-goals",
@@ -140,7 +140,7 @@
       "title": "What Is Credit?",
       "subtitle": "Borrowed money, with a promise to repay.",
       "intro": {
-        "body": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest. When a store lets you take a phone through an installment plan, or a lender releases cash you repay monthly, you are using credit. The borrowed amount is the principal, and the lender charges for the time and risk of waiting. Credit can be useful for urgent needs or big purchases, but it is never free money: every borrowed peso must come back. For example, buying a ₱8,000 appliance in installments means you use it today while promising to repay the full amount plus charges.",
+        "body": "Credit lets you receive money or goods now and repay later under agreed terms. The amount originally borrowed is the principal. The lender may charge interest and other fees, so the total you repay can be higher than the principal. An installment purchase is also a form of credit when you take the item now and pay over time. For example, an ₱8,000 appliance bought on installment must be repaid according to the written payment schedule, including any disclosed charges. Borrow only when the need and repayment plan make sense for your budget.",
         "cards": [
           {
             "text": "Credit is the ability to use money or goods now based on a promise to pay later, usually with an added charge called interest.",
@@ -347,7 +347,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l01-what-is-credit-q4-l0",
-              "rightId": "cd-l01-what-is-credit-q4-r2"
+              "rightId": "cd-l01-what-is-credit-q4-r0"
             },
             {
               "leftId": "cd-l01-what-is-credit-q4-l1",
@@ -355,7 +355,7 @@
             },
             {
               "leftId": "cd-l01-what-is-credit-q4-l2",
-              "rightId": "cd-l01-what-is-credit-q4-r0"
+              "rightId": "cd-l01-what-is-credit-q4-r2"
             }
           ]
         },
@@ -781,7 +781,7 @@
       "title": "How Interest Works",
       "subtitle": "The price of borrowing, in percent.",
       "intro": {
-        "body": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period. With simple interest, the charge is computed on the original amount, so it grows steadily as time passes. For example, if a ₱1,000 loan charges 5 percent interest per month, one month costs ₱50, so repaying after one month means paying ₱1,050. Repay later and each additional month adds another ₱50 in this sample. Knowing the rate and the period lets you estimate the true cost of a loan before you sign, so always ask for both.",
+        "body": "Interest is the cost of borrowing, usually expressed as a rate over a stated period. With simple interest, the charge is calculated on the original principal for each period. In this illustration only, a ₱1,000 loan at 5% simple interest per month adds ₱50 for each month: one month produces ₱50 interest and ₱1,050 before any other fees. Three months produces ₱150 interest and ₱1,150 before other charges. A 5% monthly example is a math exercise, not a recommendation or a typical-market benchmark. Real loan costs may also include disclosed fees and other finance charges; compare the total amount payable and the annualized cost disclosed by the lender.",
         "cards": [
           {
             "text": "Interest is the price a borrower pays for using someone else's money, usually written as a percentage of the principal per period.",
@@ -809,7 +809,7 @@
             "icon": "time"
           },
           {
-            "text": "For example, if a ₱1,000 loan charges 5 percent interest per month, one month costs ₱50, so repaying after one month means paying ₱1,050.",
+            "text": "In this illustration only, a ₱1,000 loan at 5% simple interest per month adds ₱50 for each month — ₱1,050 before any other fees.",
             "icon": "cash"
           },
           {
@@ -988,7 +988,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l02-how-interest-works-q4-l0",
-              "rightId": "cd-l02-how-interest-works-q4-r2"
+              "rightId": "cd-l02-how-interest-works-q4-r0"
             },
             {
               "leftId": "cd-l02-how-interest-works-q4-l1",
@@ -996,7 +996,7 @@
             },
             {
               "leftId": "cd-l02-how-interest-works-q4-l2",
-              "rightId": "cd-l02-how-interest-works-q4-r0"
+              "rightId": "cd-l02-how-interest-works-q4-r2"
             }
           ]
         },
@@ -1433,7 +1433,7 @@
       "title": "Understanding Different Types of Loans",
       "subtitle": "Different needs, different loans.",
       "intro": {
-        "body": "Loans come in shapes matched to different needs. A personal or salary loan gives cash for general purposes and is repaid in monthly installments. Purchase financing, like an installment plan for a phone or appliance, attaches borrowing directly to an item. A small business loan helps fund stock or equipment for an enterprise, and informal borrowing from family or friends relies on personal trust instead of formal terms. Each type differs in size, repayment period and cost, so the right choice depends on the purpose. For example, funding a small eatery's new stove points toward a business loan, while a sudden medical bill points toward a personal loan.",
+        "body": "Borrowing arrangements are designed for different purposes. A personal or salary loan provides cash for general needs and is repaid under its agreed schedule. Purchase financing links the credit to a particular item, such as a phone or appliance. A business loan may help fund stock, equipment or working capital. Borrowing from family or friends is informal, but it can still involve interest and should have clear written terms. No type is automatically best: compare the amount received, total cost, due dates, fees, collateral and what happens if a payment is late.",
         "cards": [
           {
             "text": "Loans come in shapes matched to different needs.",
@@ -1559,7 +1559,7 @@
           "type": "scenario_choice",
           "difficulty": 1,
           "prompt": "How does informal borrowing from family or friends usually differ from a formal loan?",
-          "explanation": "Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
+          "explanation": "Informal loans may be based on personal trust and may have less formal documentation, while formal loans use written agreements. Record the amount, due dates and any agreed charge.",
           "xp": 10,
           "answers": [
             {
@@ -1582,10 +1582,10 @@
           "correctAnswerId": "cd-l03-types-of-loans-q3-a3",
           "scenario": "How does informal borrowing from family or friends usually differ from a formal loan? Take a moment and commit to the choice that best answers it — this is the Understanding Different Types of Loans lesson.",
           "consequences": {
-            "cd-l03-types-of-loans-q3-a0": "Choosing \"It always charges more than any bank\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
-            "cd-l03-types-of-loans-q3-a1": "Choosing \"It can never be repaid early\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
-            "cd-l03-types-of-loans-q3-a2": "Choosing \"It never involves any repayment at all\" sends you the wrong way. Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements.",
-            "cd-l03-types-of-loans-q3-a3": "Right on — Informal loans run on personal trust and often lack formal written terms, while formal loans use written agreements."
+            "cd-l03-types-of-loans-q3-a0": "Choosing \"It always charges more than any bank\" sends you the wrong way. Informal loans may be based on personal trust and may have less formal documentation, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a1": "Choosing \"It can never be repaid early\" sends you the wrong way. Informal loans may be based on personal trust and may have less formal documentation, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a2": "Choosing \"It never involves any repayment at all\" sends you the wrong way. Informal loans may be based on personal trust and may have less formal documentation, while formal loans use written agreements.",
+            "cd-l03-types-of-loans-q3-a3": "Right on — Informal loans may be based on personal trust and may have less formal documentation, while formal loans use written agreements."
           }
         },
         {
@@ -1650,7 +1650,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l03-types-of-loans-q4-l0",
-              "rightId": "cd-l03-types-of-loans-q4-r2"
+              "rightId": "cd-l03-types-of-loans-q4-r0"
             },
             {
               "leftId": "cd-l03-types-of-loans-q4-l1",
@@ -1658,7 +1658,7 @@
             },
             {
               "leftId": "cd-l03-types-of-loans-q4-l2",
-              "rightId": "cd-l03-types-of-loans-q4-r0"
+              "rightId": "cd-l03-types-of-loans-q4-r2"
             }
           ]
         },
@@ -2288,7 +2288,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l04-comparing-loan-costs-q4-l0",
-              "rightId": "cd-l04-comparing-loan-costs-q4-r2"
+              "rightId": "cd-l04-comparing-loan-costs-q4-r0"
             },
             {
               "leftId": "cd-l04-comparing-loan-costs-q4-l1",
@@ -2296,7 +2296,7 @@
             },
             {
               "leftId": "cd-l04-comparing-loan-costs-q4-l2",
-              "rightId": "cd-l04-comparing-loan-costs-q4-r0"
+              "rightId": "cd-l04-comparing-loan-costs-q4-r2"
             }
           ]
         },
@@ -2707,7 +2707,7 @@
       "title": "Understanding Borrowing Risks",
       "subtitle": "Every loan has a flip side.",
       "intro": {
-        "body": "Borrowing always carries risks worth naming before you sign. The biggest is default: if income drops and payments stop, interest and penalties can make the debt grow instead of shrink. Some loans require collateral, meaning an item like a motorcycle could be lost if repayments fail. Heavy debt also brings stress, strained family budgets, and a weaker record that makes future borrowing harder or costlier. Weighing risks means asking one question first: if my income stopped next month, could I still pay? For example, a rider who finances a motorcycle should be sure the monthly payment survives even a slow week of deliveries.",
+        "body": "Borrowing can create financial pressure if payments become unaffordable. Default means failing to meet the repayment terms. Depending on the agreement and applicable law, missed payments may lead to added charges, collection activity or enforcement against collateral. Collateral is an asset pledged to secure a loan; it is not automatically taken without the applicable contractual and legal process. Debt can also reduce the money available for food, transport, utilities and other needs. Before signing, ask whether the payment remains manageable if income falls or an unexpected expense appears.",
         "cards": [
           {
             "text": "Borrowing always carries risks worth naming before you sign.",
@@ -2744,7 +2744,7 @@
             "icon": "card"
           },
           {
-            "text": "Some loans require collateral, meaning an item like a motorcycle could be lost if repayments fail.",
+            "text": "Collateral is an asset pledged to secure a loan; it is not automatically taken without the applicable contractual and legal process.",
             "icon": "cash"
           },
           {
@@ -2923,7 +2923,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l05-borrowing-risks-q4-l0",
-              "rightId": "cd-l05-borrowing-risks-q4-r2"
+              "rightId": "cd-l05-borrowing-risks-q4-r0"
             },
             {
               "leftId": "cd-l05-borrowing-risks-q4-l1",
@@ -2931,7 +2931,7 @@
             },
             {
               "leftId": "cd-l05-borrowing-risks-q4-l2",
-              "rightId": "cd-l05-borrowing-risks-q4-r0"
+              "rightId": "cd-l05-borrowing-risks-q4-r2"
             }
           ]
         },
@@ -3072,13 +3072,13 @@
           "moduleId": "m1",
           "lessonId": "cd-l05-borrowing-risks",
           "topicId": "t-credit-debt",
-          "learningObjective": "Name what a lender can take on default.",
+          "learningObjective": "Name the pledged item that secures a loan.",
           "type": "word_bank",
           "difficulty": 1,
           "prompt": "Tap the word that completes the sentence.",
-          "explanation": "Collateral is the item a lender can take when repayments fail.",
+          "explanation": "Collateral is the pledged item; on default the lender may enforce its security rights under the agreement and applicable law.",
           "xp": 10,
-          "sentence": "If repayments fail, the lender can take the pledged ___.",
+          "sentence": "If the borrower defaults, the lender may enforce its security rights under the agreement and applicable law against the pledged ___.",
           "bank": [
             {
               "id": "cd-l05-borrowing-risks-i4-w0",
@@ -3331,7 +3331,7 @@
       "title": "Recognizing Overborrowing",
       "subtitle": "When debt quietly gets too heavy.",
       "intro": {
-        "body": "Overborrowing happens when loan payments start crowding out the money needed for daily life. Warning signs include borrowing from one source to repay another, covering essentials like food or rent with new debt, juggling several loans at once, and feeling constant worry about due dates. A simple check compares monthly debt payments with monthly income: in one sample, if a household earns ₱12,000 a month and debt payments reach ₱4,000, a third of income is already committed before any food or fare is bought. Spotting these patterns early leaves room to cut spending, renegotiate schedules, or seek guidance before the situation hardens.",
+        "body": "Overborrowing happens when debt payments become too large for the borrower’s real budget, leaving too little for essentials or other obligations. Warning signs include borrowing from a new lender to pay an older loan, repeatedly missing due dates, or needing to choose between installments and basic needs. A debt-to-income calculation can help reveal pressure, but there is no single one-third rule that applies to everyone. A ₱4,000 payment against ₱12,000 income is one-third mathematically; whether that is affordable depends on the borrower’s take-home income, household costs, other debts and payment timing.",
         "cards": [
           {
             "text": "Overborrowing happens when loan payments start crowding out the money needed for daily life.",
@@ -3447,7 +3447,7 @@
           "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A household earns ₱12,000 monthly and pays ₱4,000 in debt payments. Roughly what share of income goes to debt?",
-          "explanation": "₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
+          "explanation": "₱4,000 out of ₱12,000 is one third: a significant share worth reviewing against take-home income, essential costs and other obligations, not a universal rule that one third is automatically unaffordable.",
           "xp": 12,
           "answers": [
             {
@@ -3470,10 +3470,10 @@
           "correctAnswerId": "cd-l06-recognizing-overborrowing-q3-a2",
           "scenario": "A household earns ₱12,000 monthly and pays ₱4,000 in debt payments. Roughly what share of income goes to debt? Take a moment and commit to the choice that best answers it — this is the Recognizing Overborrowing lesson.",
           "consequences": {
-            "cd-l06-recognizing-overborrowing-q3-a0": "Choosing \"About one tenth\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
-            "cd-l06-recognizing-overborrowing-q3-a1": "Choosing \"About one half\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
-            "cd-l06-recognizing-overborrowing-q3-a2": "Right on — ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials.",
-            "cd-l06-recognizing-overborrowing-q3-a3": "Choosing \"About nine tenths\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third, so a third of income is committed to debt before essentials."
+            "cd-l06-recognizing-overborrowing-q3-a0": "Choosing \"About one tenth\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third: a significant share worth reviewing against take-home income, essential costs and other obligations, not a universal rule that one third is automatically unaffordable.",
+            "cd-l06-recognizing-overborrowing-q3-a1": "Choosing \"About one half\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third: a significant share worth reviewing against take-home income, essential costs and other obligations, not a universal rule that one third is automatically unaffordable.",
+            "cd-l06-recognizing-overborrowing-q3-a2": "Right on — ₱4,000 out of ₱12,000 is one third: a significant share worth reviewing against take-home income, essential costs and other obligations, not a universal rule that one third is automatically unaffordable.",
+            "cd-l06-recognizing-overborrowing-q3-a3": "Choosing \"About nine tenths\" sends you the wrong way. ₱4,000 out of ₱12,000 is one third: a significant share worth reviewing against take-home income, essential costs and other obligations, not a universal rule that one third is automatically unaffordable."
           }
         },
         {
@@ -3538,7 +3538,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l06-recognizing-overborrowing-q4-l0",
-              "rightId": "cd-l06-recognizing-overborrowing-q4-r2"
+              "rightId": "cd-l06-recognizing-overborrowing-q4-r0"
             },
             {
               "leftId": "cd-l06-recognizing-overborrowing-q4-l1",
@@ -3546,7 +3546,7 @@
             },
             {
               "leftId": "cd-l06-recognizing-overborrowing-q4-l2",
-              "rightId": "cd-l06-recognizing-overborrowing-q4-r0"
+              "rightId": "cd-l06-recognizing-overborrowing-q4-r2"
             }
           ]
         },
@@ -3592,7 +3592,7 @@
           "type": "order_steps",
           "difficulty": 2,
           "prompt": "Arrange the debt share check in the correct order.",
-          "explanation": "Payments ÷ income shows the debt share fast; a third committed already crowds out food, fare and rent.",
+          "explanation": "Payments ÷ income shows the debt share fast; one third is an illustrative benchmark only — compare the share against actual take-home income, essential costs and other obligations.",
           "xp": 12,
           "steps": [
             {
@@ -3609,7 +3609,7 @@
             },
             {
               "id": "cd-l06-recognizing-overborrowing-i1-s3",
-              "text": "Compare the share against one third"
+              "text": "Compare the share against the one-third illustrative benchmark"
             }
           ],
           "correctOrder": [
@@ -3986,7 +3986,7 @@
       "title": "Creating a Debt Repayment Plan",
       "subtitle": "One list, one order, one habit.",
       "intro": {
-        "body": "A repayment plan turns scattered debts into one ordered list. Start by writing every debt with its balance, rate and due date, then confirm essentials like food and utilities are covered before extra payments. Two common ways to order the attack exist: pay extra toward the debt charging the most interest, or clear the smallest balance first for an early win while keeping minimums on the rest. Either way, the habit that matters is paying on time, every time. For example, with a ₱3,000 balance at high monthly interest and a ₱1,500 balance at low interest, sending the extra ₱500 to the high-interest debt reduces total charges fastest.",
+        "body": "Start by listing every debt, including its current balance, interest rate or finance charge, minimum payment, due date and any late-payment terms. Protect essential living costs and make at least the required payment on each debt. When there is money left after essentials and minimums, the debt-avalanche method directs extra payments to the debt with the highest interest rate, while the debt-snowball method targets the smallest balance first. Both require continuing minimum payments on the other debts. Choose the approach you can follow consistently, and contact lenders early if the scheduled payments are no longer affordable.",
         "cards": [
           {
             "text": "A repayment plan turns scattered debts into one ordered list.",
@@ -4189,7 +4189,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l07-debt-repayment-plan-q4-l0",
-              "rightId": "cd-l07-debt-repayment-plan-q4-r2"
+              "rightId": "cd-l07-debt-repayment-plan-q4-r0"
             },
             {
               "leftId": "cd-l07-debt-repayment-plan-q4-l1",
@@ -4197,7 +4197,7 @@
             },
             {
               "leftId": "cd-l07-debt-repayment-plan-q4-l2",
-              "rightId": "cd-l07-debt-repayment-plan-q4-r0"
+              "rightId": "cd-l07-debt-repayment-plan-q4-r2"
             }
           ]
         },
@@ -4632,7 +4632,7 @@
       "title": "Recognizing Predatory Lending and Loan Scams",
       "subtitle": "If it hides the cost, walk away.",
       "intro": {
-        "body": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower. Watch for charges that are never explained, pressure to sign immediately, requests for fees before any money is released, and lenders who keep your identification or phone as security. Informal daily-collection schemes can be extreme: in one generic pattern, borrowing ₱100 today and repaying ₱150 within a week costs 50 percent for seven days, a rate that would balloon if repeated. Legitimate lenders state terms in writing and never demand upfront fees for promised approvals. For example, a text promising guaranteed approval for a fee paid first matches a classic advance-fee loan scam.",
+        "body": "A lending offer deserves careful checking when it promises guaranteed approval, hides the lender’s identity or total charges, pressures you to sign immediately, or asks you to send an unexplained fee to a personal account before releasing money. An upfront fee is a warning sign, not proof by itself that every disclosed lender fee is fraudulent. Verify the lending company’s authority and the specific online lending platform through the SEC’s current official records. Read the full disclosure of finance charges, repayment terms and collection channels before accepting. Do not install unfamiliar apps, surrender device access or share passwords and OTPs with callers or chat accounts.",
         "cards": [
           {
             "text": "Predatory lending and loan scams share patterns that hide true cost or trap the borrower.",
@@ -4825,7 +4825,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l08-predatory-lending-scams-q4-l0",
-              "rightId": "cd-l08-predatory-lending-scams-q4-r2"
+              "rightId": "cd-l08-predatory-lending-scams-q4-r0"
             },
             {
               "leftId": "cd-l08-predatory-lending-scams-q4-l1",
@@ -4833,7 +4833,7 @@
             },
             {
               "leftId": "cd-l08-predatory-lending-scams-q4-l2",
-              "rightId": "cd-l08-predatory-lending-scams-q4-r0"
+              "rightId": "cd-l08-predatory-lending-scams-q4-r2"
             }
           ]
         },
@@ -5238,7 +5238,7 @@
             },
             {
               "id": "cd-l08-predatory-lending-scams-i9-c4",
-              "text": "Keeping your phone as security",
+              "text": "Taking or keeping your phone without a clear lawful agreement",
               "correct": false
             }
           ]
@@ -5493,7 +5493,7 @@
           "correctPairs": [
             {
               "leftId": "cd-l09-responsible-credit-habits-q4-l0",
-              "rightId": "cd-l09-responsible-credit-habits-q4-r2"
+              "rightId": "cd-l09-responsible-credit-habits-q4-r0"
             },
             {
               "leftId": "cd-l09-responsible-credit-habits-q4-l1",
@@ -5501,7 +5501,7 @@
             },
             {
               "leftId": "cd-l09-responsible-credit-habits-q4-l2",
-              "rightId": "cd-l09-responsible-credit-habits-q4-r0"
+              "rightId": "cd-l09-responsible-credit-habits-q4-r2"
             }
           ]
         },
@@ -5918,7 +5918,7 @@
         "Name who keeps credit records in the Philippines"
       ],
       "intro": {
-        "body": "Your record is the payoff of every habit from the last unit. A credit record is the written history of money you borrowed and how you repaid it: on time, late or never. In the Philippines, the Credit Information Corporation and accredited bureaus keep formal records that banks, co-ops and licensed lenders can check, and digital lending apps report too. Before approving, a lender reads this record for payment history, existing debts and how long you have handled credit. A clean record works like a good reputation: it makes the next loan easier and often cheaper. For example, Karla’s on-time ₱2,000 sample loan appears on her record, so her restocking loan later meets less doubt.",
+        "body": "A credit record is a history of credit accounts and repayment information reported to the Credit Information Corporation (CIC) by participating submitting entities. Not every lender or app necessarily reports data, so avoid assuming that every licensed lender appears in the system. The CIC collects and consolidates submitted information; accredited special accessing entities and credit bureaus may provide credit-report or credit-score products. A legitimate requester generally needs the borrower’s express written consent or other proper authorization. Check your report through official CIC channels and dispute information that is inaccurate or incomplete.",
         "cards": [
           {
             "text": "A credit record is the written history of money you borrowed and how you repaid it — on time, late or never.",
@@ -6315,7 +6315,7 @@
           "type": "true_false",
           "difficulty": 2,
           "prompt": "A credit record can include loans from co-ops and digital lending apps, not just banks.",
-          "explanation": "All licensed lenders feed the record — one ecosystem, one history.",
+          "explanation": "Participating reporting entities submit credit data to CIC; not every lender or app necessarily reports.",
           "xp": 12,
           "correctAnswer": true
         },
@@ -6502,14 +6502,14 @@
         "Explain why payment history weighs most"
       ],
       "intro": {
-        "body": "A credit score is a number that summarizes your record — higher usually means lenders trust you more. Several levers move it. Payment history is the heaviest: on-time payments lift the score while late ones drag it down. Amounts owed comes next, because balances pressed against every limit signal stress even when you pay. Length of history rewards borrowers who have handled credit steadily for years. New applications matter too: many in a short window look like scrambling. Finally, a healthy mix of loan types can help slightly. For example, Mila pays two days early every month and keeps her card balance small — two levers, one rising number.",
+        "body": "A credit score is a numerical estimate produced using a particular provider’s scoring model. Payment history, outstanding balances or utilization, length of credit history, types of accounts and recent inquiries may be considered, but the formula and weight assigned to each factor vary by bureau and model. There is no single universal score formula that every lender uses. Paying on or before the due date, keeping balances manageable and applying only when needed are sound habits; paying two days early is not a special universal scoring rule. Review the terms and fee consequences before keeping or closing an account.",
         "cards": [
           {
             "text": "A credit score is a number that summarizes your record — higher usually means lenders trust you more.",
             "icon": "stats-chart"
           },
           {
-            "text": "Payment history is the heaviest factor: on-time payments lift the score, late ones drag it down.",
+            "text": "Payment history is a key factor in many scoring models: on-time payments help, late ones hurt.",
             "icon": "checkmark-circle"
           },
           {
@@ -6565,7 +6565,7 @@
           "type": "multiple_choice",
           "difficulty": 1,
           "prompt": "Which factor usually weighs the most in a credit score?",
-          "explanation": "Payment history leads — late and missed payments hurt the most.",
+          "explanation": "Payment history is an important factor in many scoring models; exact weights depend on the bureau and scoring model.",
           "xp": 10,
           "answers": [
             {
@@ -6822,7 +6822,7 @@
           "items": [
             {
               "id": "cd-l11-credit-score-factors-i4-t0",
-              "text": "Paying dues two days early",
+              "text": "Paying on or before the due date, allowing time for posting",
               "bucketId": "cd-l11-credit-score-factors-i4-b0"
             },
             {
@@ -6922,7 +6922,7 @@
           "right": [
             {
               "id": "cd-l11-credit-score-factors-i7-r0",
-              "text": "The heaviest factor"
+              "text": "A key factor in many scoring models"
             },
             {
               "id": "cd-l11-credit-score-factors-i7-r1",
@@ -7650,7 +7650,7 @@
         "Respond to errors and fraud quickly and for free"
       ],
       "intro": {
-        "body": "A record can be damaged without you ever borrowing. Identity thieves take loans in your name; phishing texts and fake links harvest logins, OTPs and ID photos. Protecting the record starts with habits: keep IDs out of group chats, never send OTPs, use official apps only. Check your record yearly and after any strange letter, call or denied application. When you find a wrong entry, dispute it in writing with the lender and the bureau — legitimate corrections are free, and anyone charging to \"fix\" your record is selling the scam from the last unit. For example, Grace found a loan she never took, reported it in writing, and had it removed within weeks.",
+        "body": "Protect your credit record by checking it through official channels, keeping copies of loan documents and receipts, and disputing unfamiliar accounts or incorrect payment details with the relevant institution and the CIC. The CIC’s online dispute process is free; do not pay an unofficial fixer who promises to erase accurate negative information. Never share an OTP with a caller, chat account or anyone claiming to be a lender. Enter a code only in the official app or website when you started the transaction yourself. If an account or loan appears without your approval, contact the lender through verified details, secure your accounts and preserve evidence.",
         "cards": [
           {
             "text": "Your record can be damaged without you borrowing: identity thieves take loans in your name.",
@@ -7665,7 +7665,7 @@
             "icon": "search"
           },
           {
-            "text": "Dispute errors in writing with the lender and bureau — real corrections are free.",
+            "text": "Dispute errors in writing with the lender and the CIC — the CIC online dispute process is free.",
             "icon": "checkmark-circle"
           }
         ]
@@ -7834,7 +7834,7 @@
           "prompt": "Tap the word that completes the sentence.",
           "explanation": "The OTP is the last lock.",
           "xp": 12,
-          "sentence": "Never share your ___ — banks and apps never ask for it.",
+          "sentence": "Never tell or send your ___ to another person. Enter it only inside the official app or website for a transaction you initiated.",
           "bank": [
             {
               "id": "cd-l13-protecting-your-record-q5-w0",
@@ -7901,8 +7901,8 @@
           "learningObjective": "Recall the free-correction rule.",
           "type": "true_false",
           "difficulty": 1,
-          "prompt": "Legitimate bureaus and lenders fix record errors for free.",
-          "explanation": "Corrections are a right, not a service — paid \"fixers\" are scammers.",
+          "prompt": "The CIC online dispute process is free.",
+          "explanation": "The CIC online dispute process is free; fee policies of other bureaus, lenders or third-party correction services differ — paid \"fixers\" are scammers.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -8224,7 +8224,7 @@
         "Test a big loan against a stressed budget"
       ],
       "intro": {
-        "body": "Big goals — education, a home, a business — use bigger loans with longer terms, and the same rules grow with them. Borrow for goals that raise income or protect the family, not for show. With long terms, small monthly rates repeat for years, so the total repayment, not the teaser monthly, is the number that decides. Compare at least two offers, add every fee, and run the bad-month test: the payment must fit even when income dips. For example, Mang Tony finances a ₱22,000 oven that raises daily bread sales; ₱4,200 monthly fits even his slowest weeks, and the five-year total still leaves profit.",
+        "body": "Before borrowing for a major goal, estimate the full cost and decide whether the benefit justifies the repayment obligation. Compare offers using the total amount payable, finance charges, fees, term, collateral, late-payment rules and any prepayment conditions—not just the monthly installment. Check that the payment fits after essential expenses and existing debt payments. A longer term may lower each installment while increasing the total amount paid. Delay or reduce the purchase when the offer is unclear or the payment would leave too little room for everyday needs.",
         "cards": [
           {
             "text": "Big goals — education, a home, a business — use bigger loans with longer terms.",
@@ -8803,7 +8803,7 @@
         "Avoid panic borrowing traps"
       ],
       "intro": {
-        "body": "A real emergency is sudden, necessary and urgent: an ER bill, a funeral, storm damage. Wants love to wear emergencies as costumes — sales, launches, barkada nights. When true emergencies hit, climb the ladder before tapping any app: your own savings first, then family or co-op help with clear terms, then an employer advance, and only then one small formal loan whose terms you have read. Panic borrows expensively: three apps approved at midnight turn one emergency into five due dates, and daily-collection schemes can charge what a week should not. For example, Mila’s storm night cost less because she listed the exact repair amount first and asked her co-op in the morning.",
+        "body": "In an emergency, first identify the amount and timing of the actual shortfall. Consider available savings without leaving yourself unable to cover immediate essentials, and review safe support options that are genuinely available. Family help, a cooperative or an employer advance may have their own costs, conditions or relationship risks. If borrowing is necessary, compare verified lenders and the full written terms; do not accept an offer simply because an app says “approved.” Borrow only what is needed and choose a repayment schedule that fits realistic income.",
         "cards": [
           {
             "text": "A real emergency is sudden, necessary and urgent — medicine, hospital, storm damage.",
@@ -9382,7 +9382,7 @@
         "Avoid escape traps that deepen debt"
       ],
       "intro": {
-        "body": "Falling behind is a problem with a sequence, not a shame to hide. Stop the leak first: no new loans while the old ones stand. Then one list — every debt with balance, rate and due date — turns panic into arithmetic. Call lenders before you miss: restructuring or longer terms often exist for borrowers who speak up early. Send every extra peso to the highest rate so interest falls fastest, and add income or trim costs to feed that peso. Accept help only where it is real: co-ops, licensed counselors and official agencies advise free or cheap, while paid \"debt elimination\" miracles and lenders who keep your phone are the traps wearing rescue costumes.",
+        "body": "When debt becomes difficult to manage, stop taking new high-cost loans just to keep old payments going. List balances, rates, minimums and due dates, then protect essential living costs and contact lenders early to ask about a realistic restructuring or payment arrangement. Consolidation or refinancing is worth considering only when the provider is legitimate, the new total cost and fees are clear, and the new payment is genuinely affordable. Avoid “debt erasure” fixers who ask for advance fees or promise to remove accurate records. Track every agreement in writing and review progress regularly.",
         "cards": [
           {
             "text": "Stop the leak first: no new loans while paying off the old ones.",
@@ -9413,7 +9413,7 @@
           "type": "multiple_choice",
           "difficulty": 1,
           "prompt": "What is the first step when payments fall behind?",
-          "explanation": "New loans feed the hole — the leak closes before anything else.",
+          "explanation": "Stopping new high-cost borrowing is the default; legitimate refinancing or restructuring makes sense only when the company is verified, the full cost is disclosed and the new payment is affordable.",
           "xp": 10,
           "answers": [
             {
@@ -9956,7 +9956,7 @@
         "Run a monthly credit review"
       ],
       "intro": {
-        "body": "Everything in this course compresses into one page you keep. When I borrow: rarely, for genuine needs, inside the budget. Before signing: read every term and compute the total. Every due date: an appointment paid two days early. My emergency fund: full enough that surprises do not need loans. My monthly review: one sitting checking dues, balances and the record for errors. Review, adjust, repeat — a plan you revisit beats a plan you admire. Track wins like a paid-off debt or a clean month, and let the streak grow. For example, Karla’s one page turned six units of lessons into four lines she actually follows every payday.",
+        "body": "A useful credit action plan is short enough to follow and specific enough to check. Record your debts, due dates and minimum payments; set reminders that allow enough time for payments to post; choose a realistic extra-payment target; and schedule a regular review of your budget and credit report. Keep essential expenses protected, avoid unnecessary applications and update the plan when your income or obligations change. The goal is steady, sustainable progress—not a perfect score or borrowing more just to show activity.",
         "cards": [
           {
             "text": "Write one page: when I borrow, what I read, when I pay, what my fund covers.",
