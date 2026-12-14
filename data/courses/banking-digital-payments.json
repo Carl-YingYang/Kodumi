@@ -2,23 +2,23 @@
   "id": "banking-digital-payments",
   "title": "Banking & Digital Payments",
   "language": "banking",
-  "description": "Everyday money, explained: bank accounts, fees, statements, debit cards, e-wallets, QR payments and staying safe from scams.",
+  "description": "Understand everyday banking and digital payments. Learn how bank accounts, debit cards, e-wallets, QR payments and remittances work; compare fees and exchange rates; pay bills safely; and recognize common scams.",
   "difficulty": "beginner",
   "difficultyStars": 1,
   "available": true,
   "accent": "lavender",
   "objectives": [
-    "Explain what banks do and how accounts protect everyday money",
-    "Compare basic account types and match them to real needs",
-    "Read statements and identify common banking fees",
-    "Use debit cards, e-wallets and QR payments with confidence",
-    "Recognize scam patterns and keep every digital transaction safe"
+    "Explain the main services banks provide and how eligible bank deposits are protected.",
+    "Compare savings and checking accounts and match account features to common needs.",
+    "Read account statements and recognize balances, fees and unfamiliar transactions.",
+    "Use debit cards, e-wallets, QR payments and electronic transfers more safely.",
+    "Compare remittance options and protect personal and payment information from scams."
   ],
   "modules": [
     {
       "id": "m1",
       "title": "Understanding Banking",
-      "description": "Start from zero: what banks actually do all day, which account type fits your life, what fees and statements reveal, and how a debit card turns your balance into daily spending power.",
+      "description": "Learn what banks do, how deposits and withdrawals are recorded, how savings and checking accounts differ, and how to read statements and common fees.",
       "accent": "blue",
       "lessons": [
         "bp-l01-what-is-a-bank",
@@ -47,7 +47,7 @@
     {
       "id": "m2",
       "title": "Digital Money",
-      "description": "Bring banking to your phone: how e-wallets hold and move money, how QR codes and transfers work, the habit loop that keeps payments safe, and the scam patterns to refuse on sight.",
+      "description": "Understand e-wallet balances, cash-in and cash-out, QR payments, electronic transfers and the checks that help prevent payment mistakes and fraud.",
       "accent": "mint",
       "lessons": [
         "bp-l05-ewallets-digital-payments",
@@ -76,7 +76,7 @@
     {
       "id": "m3",
       "title": "Sending & Receiving Money",
-      "description": "Padala, remittances and transfers: compare channels and true costs, send with verified details, and claim money safely on the receiving side.",
+      "description": "Compare remittance channels, fees and exchange rates. Learn how to verify transfer details, keep reference numbers and claim money through the correct provider.",
       "accent": "lavender",
       "lessons": [
         "bp-l09-remittance-basics",
@@ -105,7 +105,7 @@
     {
       "id": "m4",
       "title": "Bills, Shopping & Digital Habits",
-      "description": "Pay bills on time with proof, shop online without getting burned, tame subscriptions and auto-charges, and build habits that keep digital money organized.",
+      "description": "Pay bills and shop online carefully, keep payment confirmations, manage subscriptions and build simple routines for protecting digital money.",
       "accent": "blue",
       "lessons": [
         "bp-l13-paying-bills-online",
@@ -139,7 +139,7 @@
       "title": "What Is a Bank and How Does It Work?",
       "subtitle": "Where your money lives and moves.",
       "intro": {
-        "body": "A bank is a licensed business that keeps money safe and moves it where it needs to go. When you deposit money, the bank holds it in an account under your name and returns it whenever you ask, and it uses the pooled deposits to lend to other people who need funds. Banks also let you send and receive money, pay bills, and withdraw cash at machines. For example, when a student deposits a ₱500 allowance at a local bank, the amount is recorded, kept secure, and available for withdrawal or transfer later.",
+        "body": "A bank is a regulated financial institution that accepts deposits and provides services such as withdrawals, transfers and bill payments. When you deposit money, the bank records the amount in your account. Banks may use pooled deposits to provide loans, while remaining responsible for honoring withdrawals under account terms and applicable limits. For example, if a student deposits a ₱500 allowance, the deposit appears in the account record and the available balance can be used for a later withdrawal or transfer. In the Philippines, eligible deposits in PDIC-member banks are insured up to ₱1,000,000 per depositor, per bank. Deposit insurance has coverage rules and does not mean every financial product is insured.",
         "cards": [
           {
             "text": "A bank is a licensed business that keeps money safe and moves it where it needs to go.",
@@ -157,7 +157,7 @@
                   "label": "Kept safe, lent carefully"
                 },
                 {
-                  "label": "Withdraw or transfer anytime"
+                  "label": "Withdraw or transfer the available balance"
                 }
               ]
             }
@@ -396,7 +396,7 @@
           "type": "word_bank",
           "difficulty": 1,
           "prompt": "Complete the sentence about deposits.",
-          "explanation": "Deposits are recorded under your name and returned whenever you ask — never held as someone else’s loan.",
+          "explanation": "The bank records the deposit in your account. It may use pooled deposits to fund loans, while remaining responsible for honoring withdrawals under the account terms.",
           "xp": 10,
           "sentence": "When you deposit money at a bank, it is held in an account under your ___.",
           "bank": [
@@ -497,7 +497,7 @@
           "learningObjective": "Recall the core promise of a bank.",
           "type": "true_false",
           "difficulty": 1,
-          "prompt": "A bank keeps your deposited money safe and available for withdrawal whenever you ask.",
+          "prompt": "A bank records your deposit and lets you access available funds under the account terms and applicable limits.",
           "explanation": "Deposits are recorded under your name and returned when you ask - that is the bank's basic promise.",
           "xp": 10,
           "correctAnswer": true
@@ -758,7 +758,7 @@
           ],
           "correctAnswerId": "bp-l01-what-is-a-bank-i9-a0",
           "consequences": {
-            "bp-l01-what-is-a-bank-i9-a0": "Safe under her name, withdrawable anytime, and it may earn a little interest.",
+            "bp-l01-what-is-a-bank-i9-a0": "Safe under her name, available for withdrawal subject to the account terms, available balance and applicable limits, and it may earn a little interest.",
             "bp-l01-what-is-a-bank-i9-a1": "One jeepney ride or one rain can end the plan - loose cash is easy to lose or spend.",
             "bp-l01-what-is-a-bank-i9-a2": "\"Doubler\" offers are a classic scam; the ₱1,000 is most likely gone."
           }
@@ -806,7 +806,7 @@
       "title": "Understanding Basic Bank Accounts",
       "subtitle": "Pick the account that fits your day.",
       "intro": {
-        "body": "Bank accounts come in basic types designed for different uses. A savings account is built for keeping money: it often earns a small amount of interest and suits goals like an emergency fund. A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries. Some banks offer student or basic accounts with low requirements, so it is worth asking about options. For example, a student saving for a graduation trip would keep the fund in a savings account, while a sari-sari store owner collecting daily payments might prefer a checking account.",
+        "body": "Bank accounts have different features and are designed for different uses. A savings account is commonly used to set money aside and may earn interest. A checking account is designed for frequent transactions and check payments, and is often used by businesses or customers who need to issue checks. Payroll deposits may go to a savings or payroll account; a salary payment does not automatically mean the account is a checking account. Student and basic accounts may have lower opening or maintaining-balance requirements, but fees, limits and eligibility vary by bank. Compare the official account terms before choosing.",
         "cards": [
           {
             "text": "Bank accounts come in basic types designed for different uses.",
@@ -827,7 +827,7 @@
                   "items": [
                     "built for movement",
                     "many deposits, withdrawals",
-                    "checks and salaries"
+                    "checks and frequent payments"
                   ]
                 },
                 {
@@ -845,7 +845,7 @@
             "icon": "cash"
           },
           {
-            "text": "A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is common for businesses and salaries.",
+            "text": "A checking account is built for frequent movement: it supports many deposits, withdrawals and written checks, and is often used by businesses.",
             "icon": "briefcase"
           },
           {
@@ -1472,7 +1472,7 @@
       "title": "Understanding Banking Fees and Statements",
       "subtitle": "Know what you pay and what it says.",
       "intro": {
-        "body": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period. Common fees include a monthly maintenance charge on some accounts, a fee for using another bank's cash machine, or a charge for each electronic transfer. A statement lists deposits, withdrawals, fees and the running balance, usually with dates. Reading it each month helps you catch mistakes or charges you did not expect. For example, if an account shows a ₱50 maintenance fee and a ₱20 transfer fee in one month, the statement makes both visible so you can question or avoid them.",
+        "body": "A bank statement summarizes activity in an account over a period. It may show deposits, withdrawals, transfers, fees and the opening and closing balances. Read the statement regularly so you can recognize charges you expected and question transactions you do not recognize. Banks may charge service fees or penalties when account conditions are not met, but the rules and amounts depend on the account and the bank. Check the bank's current fee schedule instead of assuming that every account has the same charges. For example, compare the cost of using another bank's ATM with the transport cost of finding your own bank's ATM.",
         "cards": [
           {
             "text": "Banks may charge fees for certain services, and a statement is the record of everything your account did in a period.",
@@ -2017,7 +2017,7 @@
           "type": "chat_reply",
           "difficulty": 2,
           "prompt": "A bank SMS says the account fell below the minimum balance and a ₱300 penalty will be charged.",
-          "explanation": "Topping up before the cut-off avoids the penalty; ignoring it guarantees the charge.",
+          "explanation": "Verify the alert through the bank’s official app or hotline before adding money; if the balance really is below the required amount, follow the bank’s official instructions.",
           "xp": 12,
           "messages": [
             {
@@ -2028,7 +2028,7 @@
           "options": [
             {
               "id": "bp-l03-fees-and-statements-i8-o0",
-              "text": "Top up the account before the cut-off today."
+              "text": "Open the bank’s official app or contact its official hotline to verify the alert. If the balance really is below the required amount, follow the bank’s official instructions."
             },
             {
               "id": "bp-l03-fees-and-statements-i8-o1",
@@ -2041,7 +2041,7 @@
           ],
           "correctAnswerId": "bp-l03-fees-and-statements-i8-o0",
           "consequences": {
-            "bp-l03-fees-and-statements-i8-o0": "Correct - restoring the minimum before cut-off avoids the ₱300 penalty.",
+            "bp-l03-fees-and-statements-i8-o0": "Correct - the official app or hotline confirms whether the alert is real before you act.",
             "bp-l03-fees-and-statements-i8-o1": "₱300 monthly is ₱3,600 a year - penalties compound into real money.",
             "bp-l03-fees-and-statements-i8-o2": "Banks never ask for PINs by SMS - that reply hands your account away."
           }
@@ -2128,7 +2128,7 @@
       "title": "Debit Cards and Everyday Banking",
       "subtitle": "Spend straight from your own balance.",
       "intro": {
-        "body": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have. Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away. This makes a debit card useful for market trips, groceries and cash machine withdrawals, but it also means you must track your balance so payments do not get declined. A debit card is different from a credit card, which lets you spend borrowed money you repay later. For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately.",
+        "body": "A debit card is linked to a bank account. When a payment or withdrawal is approved, the amount is taken from the account's available balance. The transaction may appear as pending before it is fully posted. You can use a debit card at stores and ATMs, but you should check your balance and protect your PIN. A debit card uses your own available funds; a credit card uses a credit line that you must repay under the card agreement. For example, an approved ₱180 grocery purchase reduces the available balance by ₱180, although the final posting may appear later.",
         "cards": [
           {
             "text": "A debit card is linked directly to your bank account, so every payment or withdrawal takes money you actually have.",
@@ -2143,16 +2143,16 @@
                   "label": "Enter your PIN"
                 },
                 {
-                  "label": "₱180 leaves immediately"
+                  "label": "Available balance reduced by ₱180"
                 },
                 {
-                  "label": "Balance drops right away"
+                  "label": "May appear as pending"
                 }
               ]
             }
           },
           {
-            "text": "Swipe, insert or tap the card, enter your PIN when asked, and the amount leaves your balance right away.",
+            "text": "Swipe, insert or tap the card, enter your PIN when asked, and the approved payment reduces the available balance; it may appear as pending before final posting.",
             "icon": "card"
           },
           {
@@ -2167,7 +2167,7 @@
             }
           },
           {
-            "text": "For example, buying ₱180 of vegetables with a debit card removes exactly ₱180 from your account immediately.",
+            "text": "For example, an approved ₱180 grocery purchase reduces the available balance by ₱180, although the final posting may appear later.",
             "icon": "card"
           }
         ]
@@ -2396,7 +2396,7 @@
           "type": "order_steps",
           "difficulty": 2,
           "prompt": "Arrange the steps of paying ₱180 with a debit card.",
-          "explanation": "Confirm you have the funds, pay, protect your PIN, then verify the receipt — money leaves your account immediately.",
+          "explanation": "Confirm you have the funds, pay, protect your PIN, then verify the receipt — the approved payment reduces the available balance and may appear as pending before final posting.",
           "xp": 12,
           "steps": [
             {
@@ -2544,7 +2544,7 @@
           "type": "true_false",
           "difficulty": 1,
           "prompt": "A debit card payment pulls funds directly from your linked account.",
-          "explanation": "Debit means direct: the exact amount leaves your account the moment the payment is approved.",
+          "explanation": "Debit means direct: an approved payment reduces the available balance; the transaction may appear as pending before final posting.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -2778,7 +2778,7 @@
       "title": "E-Wallets and Digital Payments",
       "subtitle": "A wallet that lives on your phone.",
       "intro": {
-        "body": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone. To start, you add money through cash-in partners or bank transfers, and to get physical cash you cash out at supported partners or machines. Common uses include sending allowance to family, buying mobile load, paying bills and paying stalls that accept digital payment. Because the money is digital, the app's transaction history becomes your receipt. For example, a student can receive a ₱500 remittance in an e-wallet, spend ₱150 on load, and see both movements recorded in the app's history.",
+        "body": "An e-wallet is an account-based service that lets you hold an electronic-money balance and use it through an app. You may add money through supported cash-in partners or bank transfers, then send money, buy load, pay bills or pay merchants who accept the wallet. You may also convert your balance to cash through supported cash-out channels, which can have fees and limits. The app's transaction history is a useful record of payments and transfers, but it may not replace an official receipt or invoice when one is required. Always check the provider's fees, limits and transaction status.",
         "cards": [
           {
             "text": "An e-wallet is a mobile app that stores digital money and lets you pay, send and receive it using your phone.",
@@ -3478,7 +3478,7 @@
       "title": "QR Payments and Electronic Transfers",
       "subtitle": "Scan, send, confirm, done.",
       "intro": {
-        "body": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money. Instead of typing numbers, you scan, check the receiver's name and amount, then confirm. An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments. Both methods depend on one habit: verifying details before confirming, because digital transfers can be hard to reverse. For example, scanning a stall's QR code showing the stall owner's name for ₱85 lets you confirm only after matching the name and amount.",
+        "body": "A payment QR code contains details that help a payment app identify the intended recipient or merchant. After scanning, check the displayed name, amount and other details before you approve the payment. An electronic transfer moves money between accounts or wallets using details such as an account number or mobile number. Processing times depend on the provider, payment network, participating institutions and service availability. Because some transfers are difficult to reverse, do not confirm a payment when the details do not match the amount or recipient you expect.",
         "cards": [
           {
             "text": "A QR code is a square pattern that a camera can scan to carry payment details, such as which account or wallet should receive money.",
@@ -3496,7 +3496,7 @@
                   "label": "Confirm ₱85 amount"
                 },
                 {
-                  "label": "Money arrives in moments"
+                  "label": "Timing depends on the provider"
                 }
               ]
             }
@@ -3506,7 +3506,7 @@
             "icon": "checkmark-circle"
           },
           {
-            "text": "An electronic transfer moves money between bank accounts or wallets using account numbers or mobile numbers, and it usually confirms within moments.",
+            "text": "An electronic transfer moves money between accounts or wallets; it may be processed quickly, but timing depends on the provider, network and participating institutions.",
             "icon": "cash"
           },
           {
@@ -3775,7 +3775,7 @@
           "prompt": "Complete the sentence about sending money.",
           "explanation": "Transfers move money by account or mobile numbers; QR codes are for paying at a displayed code.",
           "xp": 10,
-          "sentence": "An electronic transfer moves money using the receiver’s account or mobile ___, usually confirming within moments.",
+          "sentence": "An electronic transfer moves money using the receiver’s account or mobile ___; it may be processed quickly, but timing depends on the provider, network and participating institutions.",
           "bank": [
             {
               "id": "bp-l06-qr-payments-transfers-i2-w0",
@@ -4123,7 +4123,7 @@
       "title": "Making Safe Digital Transactions",
       "subtitle": "Small checks before every send.",
       "intro": {
-        "body": "Safe digital transactions come from a short habit loop you run before every confirmation. Confirm the receiver's name and number or the QR details, double-check the amount, and only use the official app downloaded from trusted sources. Keep your PIN and passwords private, never type them for anyone who contacts you, and let transaction notifications stay on so you notice every movement. Avoid doing payments on shared or public devices, and log out after using them. For example, before sending ₱700 for a class project, a careful user matches the receiver's name, rechecks the ₱700 amount, and only then presses confirm.",
+        "body": "Safe digital transactions begin with checking details before sending money. Use official apps and websites, verify the recipient name and amount, and keep notifications enabled so you can notice unfamiliar activity. Use a strong, unique PIN or password where supported, and do not disclose your PIN, password or OTP to another person. Some legitimate transactions ask you to enter an OTP inside the official app or website you opened yourself; that is different from reading the code to a caller or sending it through a message. On shared devices, log out and do not save your credentials.",
         "cards": [
           {
             "text": "Safe digital transactions come from a short habit loop you run before every confirmation.",
@@ -4471,7 +4471,7 @@
           "type": "word_bank",
           "difficulty": 1,
           "prompt": "Tap the word that completes the sentence.",
-          "explanation": "The OTP is a one-time key to your account - no legitimate bank or app will ever ask for it.",
+          "explanation": "The OTP is a one-time key. Never read it to a caller or send it in a message. Enter a code only inside the official app or website you opened yourself for a transaction you initiated.",
           "xp": 10,
           "sentence": "Never share your ___ because the bank will never ask for it.",
           "bank": [
@@ -4766,7 +4766,7 @@
       "title": "Recognizing Payment Scams and Fraud",
       "subtitle": "If it rushes you, pause.",
       "intro": {
-        "body": "Payment scams follow recognizable patterns rather than looking unique. Common signs include prizes or refunds you never joined, offers that sound too good to be true, pressure to act within minutes, and requests for your one-time PIN, password or card details. Scammers may pose as relatives in sudden trouble or send links that open fake login pages. The steady defense is to pause, refuse to share codes, and verify by contacting the company or person through official channels you find yourself. For example, a text saying you won a raffle you never joined but must pay a small fee first matches a classic scam pattern.",
+        "body": "Payment scams often use urgency, unexpected prizes, unusually attractive offers, fake identities or requests for personal and account information. A scammer may pretend to be a relative, bank employee or delivery provider and pressure you to act before you can verify the story. Pause, do not disclose your PIN or OTP, and contact the organization or person using a phone number or website you find independently. An unexpected request to pay an extra fee to release a prize or remittance is a warning sign. Check the provider's official terms before paying any service fee.",
         "cards": [
           {
             "text": "Payment scams follow recognizable patterns rather than looking unique.",
@@ -5188,7 +5188,7 @@
           "type": "true_false",
           "difficulty": 1,
           "prompt": "If a \"prize\" asks you to send money first to release it, it is a scam.",
-          "explanation": "Real prizes never charge \"release\" fees upfront; pay-first deals are how scam cash-outs work.",
+          "explanation": "An unexpected prize message that asks you to pay an extra fee before releasing the prize is a major warning sign. Verify the organizer through its official channel before paying anything.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -5410,7 +5410,7 @@
         "Claim remittances with the right requirements"
       ],
       "intro": {
-        "body": "A remittance is money sent home by a family member who works away, and millions of Filipino households budget around it every month. Money travels through remittance centers, bank transfers or e-wallet apps, and each channel trades off speed, fees and requirements. The sender pays, receives a reference or claim code, and the recipient claims the amount with a valid ID - or watches it land directly in a bank account or e-wallet. For example, an OFW mother in Dubai sends ₱3,000 through a remittance center; her daughter claims it the same day using the claim code and her school ID.",
+        "body": "A remittance is money sent from one person to another, often to support family members who live or work elsewhere. Money may be received through a remittance center, bank account or e-wallet. Each channel has its own fees, payout process, timing and identification requirements. For a cash pickup, the recipient may need a reference or claim number and an ID accepted by the selected provider or payout partner. Requirements differ, so check the provider's current list before traveling. Keep the receipt or reference details until the recipient confirms that the money has arrived.",
         "cards": [
           {
             "icon": "swap-horizontal",
@@ -5419,7 +5419,7 @@
           {
             "icon": "cash",
             "text": "Channels: remittance centers, bank transfers and e-wallet apps each trade speed, fees and requirements.",
-            "example": "₱3,000 padala claimed same day with a code and ID"
+            "example": "₱3,000 padala claimed with a code and an ID the payout partner accepts"
           },
           {
             "icon": "person",
@@ -5469,13 +5469,13 @@
           "learningObjective": "Recall what a recipient needs to claim padala.",
           "type": "multiple_choice",
           "difficulty": 1,
-          "prompt": "What does a recipient usually need to claim padala at a center?",
-          "explanation": "Centers match the claim code with a valid ID to make sure the right person gets paid.",
+          "prompt": "What should a recipient check before claiming cash at a remittance center?",
+          "explanation": "Check the provider’s reference/claim number and bring an ID on that payout partner’s accepted list - requirements differ by partner.",
           "xp": 10,
           "answers": [
             {
               "id": "bp-l09-remittance-basics-q2-a0",
-              "text": "The claim code plus a valid ID"
+              "text": "The provider’s reference/claim number and an ID on that payout partner’s accepted list"
             },
             {
               "id": "bp-l09-remittance-basics-q2-a1",
@@ -5516,12 +5516,12 @@
           "type": "multiple_choice",
           "difficulty": 2,
           "prompt": "What is the main advantage of an e-wallet transfer over a counter claim?",
-          "explanation": "E-wallet transfers land directly on the phone, often within minutes, with no queue at a counter.",
+          "explanation": "E-wallet transfers land directly on the phone with no queue at a counter; timing depends on the wallet provider, verification status and service availability.",
           "xp": 12,
           "answers": [
             {
               "id": "bp-l09-remittance-basics-q4-a0",
-              "text": "It arrives directly on the recipient's phone within minutes"
+              "text": "It arrives directly on the recipient's phone, often quickly, depending on the provider"
             },
             {
               "id": "bp-l09-remittance-basics-q4-a1",
@@ -5548,7 +5548,7 @@
           "type": "true_false",
           "difficulty": 1,
           "prompt": "Keep the receipt or reference number until the money is actually received.",
-          "explanation": "The receipt or reference number is your only tracing tool if something goes wrong mid-send.",
+          "explanation": "The receipt or reference number is an important reference that support can use to locate the transaction if something goes wrong mid-send.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -5959,7 +5959,7 @@
         "Compare two channels by total cost"
       ],
       "intro": {
-        "body": "A transfer's price is more than its fee. The fee is the flat charge for sending, but the exchange rate decides how many pesos foreign money becomes, and travel or cash-out costs add on top. Comparing channels therefore means asking one question: how much does the recipient actually get, at what total cost? For example, a \"no fee\" app that converts dollars at ₱52 can leave a family poorer than a ₱30-fee app converting at ₱57 - the rate difference ate the savings. Slow money is also costly when bills wait.",
+        "body": "The cost of sending money includes more than the advertised transfer fee. If currency must be converted, the exchange rate affects how much the recipient receives. Other costs may include cash-out fees, transport or a fee charged by a receiving partner. Compare the final amount the recipient will receive, the total cost and the expected delivery time. A transfer advertised as having no fee can still provide less money if it uses a less favorable exchange rate. Check the amount shown in the provider's final confirmation before sending.",
         "cards": [
           {
             "icon": "calculator",
@@ -6064,7 +6064,7 @@
           "learningObjective": "Compute the amount a recipient receives.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "You send $100 at ₱56 per dollar with a ₱200 fee. How much arrives in pesos?",
+          "prompt": "You send $100 at ₱56 per dollar with a ₱200 fee. How much arrives in pesos? Assume the ₱200 fee is deducted from the converted amount.",
           "explanation": "$100 × ₱56 = ₱5,600; the ₱200 fee is deducted, so ₱5,400 arrives.",
           "xp": 12,
           "answers": [
@@ -6508,7 +6508,7 @@
         "React fast to wrong or failed sends"
       ],
       "intro": {
-        "body": "Most digital losses come from rushing: one wrong digit sends pesos to a stranger. Safe sending follows a short ritual - confirm the recipient's name and number directly with that person, read the summary screen, send, then keep the reference number. If a transfer fails or goes to the wrong number, the reference number is the key evidence, and fast reporting to official support gives the best chance of recovery. For example, Ben checks the account name matches \"Juan D.\" before sending rent, and when a transfer says \"Processing\", he waits and checks the status instead of sending twice.",
+        "body": "Before sending money, verify the recipient's name, account or mobile number, amount and any fee shown on the confirmation screen. Do not rely on a number copied from an old message without checking it. After submitting the transfer, save the receipt and reference number. If the status says Processing or Completed but the recipient cannot see the funds, do not send the same amount again immediately. Check the provider's stated processing time and contact official support with the reference number if the transfer remains unresolved.",
         "cards": [
           {
             "icon": "search",
@@ -6614,7 +6614,7 @@
           "type": "multiple_choice",
           "difficulty": 2,
           "prompt": "The app shows \"Processing\" for your transfer. What is the best next step?",
-          "explanation": "Processing usually resolves in minutes; duplicate sends can double the amount.",
+          "explanation": "Processing times vary. Check the provider’s stated processing window and do not send a duplicate transfer while the first one is unresolved.",
           "xp": 12,
           "answers": [
             {
@@ -6896,7 +6896,7 @@
           "type": "chat_reply",
           "difficulty": 1,
           "prompt": "A friend messages that her app says \"Completed\" but the money has not arrived.",
-          "explanation": "Completed usually posts in minutes; the reference number plus a short wait resolves most delays.",
+          "explanation": "A Completed status does not always mean the recipient’s app has refreshed. Check the transaction record and provider’s processing guidance; contact official support if it remains missing.",
           "xp": 10,
           "messages": [
             {
@@ -7057,7 +7057,7 @@
         "Keep proofs when amounts go wrong"
       ],
       "intro": {
-        "body": "Receiving has its own discipline. Legit payouts ask for a valid ID and your claim code at the counter - never for fees paid in advance, and never codes shared over the phone. Count the cash before leaving, keep the official receipt, and if the amount does not match what the sender sent, present the sender's receipt and request a trace. E-wallet transfers skip the counter entirely and land in the app. For example, when a caller asks Liza for her claim code to \"fix a failed claim\", she refuses and claims in person instead.",
+        "body": "When collecting a cash remittance, follow the provider's instructions and present the required reference details and an accepted ID. Requirements differ by payout partner, so confirm them before going to the counter. Check the amount you receive, count cash before leaving and keep the receipt. If the amount is different from what the sender expected, ask the sender for the transaction receipt and request a trace through the provider's official channel. Do not send an additional payment or disclose a claim code to an unknown caller who says a fee is needed to release the money.",
         "cards": [
           {
             "icon": "card",
@@ -7065,8 +7065,8 @@
           },
           {
             "icon": "alert-circle",
-            "text": "Any \"release fee\" before payout is a claiming scam.",
-            "example": "Real centers collect nothing before handing the cash"
+            "text": "An unexpected \"release fee\" demanded by an unknown person is a warning sign - verify any official charge in the provider’s fee schedule.",
+            "example": "Check the provider’s official terms before paying any service fee"
           },
           {
             "icon": "eye",
@@ -7116,13 +7116,13 @@
           "learningObjective": "Recognize a claiming scam offer.",
           "type": "multiple_choice",
           "difficulty": 2,
-          "prompt": "A text says your remittance is ready but asks a \"processing fee\" first. What is this?",
-          "explanation": "Advance \"processing fees\" do not exist in real payouts - paying unlocks more demands.",
+          "prompt": "An unknown number texts you to send a separate ‘processing fee’ to a personal wallet before releasing your remittance. What should you do?",
+          "explanation": "Refuse an unexpected extra \"processing fee\" requested by an unknown person and verify any official charge in the provider’s fee schedule; paying unlocks more demands.",
           "xp": 12,
           "answers": [
             {
               "id": "bp-l12-receiving-money-claiming-q2-a0",
-              "text": "It is a claiming scam; claim only at the center"
+              "text": "Refuse the fee and verify with the official provider"
             },
             {
               "id": "bp-l12-receiving-money-claiming-q2-a1",
@@ -7456,7 +7456,7 @@
           "options": [
             {
               "id": "bp-l12-receiving-money-claiming-i7-o0",
-              "text": "I will claim at the center with my ID - no fee is needed."
+              "text": "I will claim at the center with my ID - I will verify the transfer through the provider’s official channel. I will not send an extra fee to an unknown number."
             },
             {
               "id": "bp-l12-receiving-money-claiming-i7-o1",
@@ -7526,7 +7526,7 @@
           "type": "swipe_cards",
           "difficulty": 1,
           "prompt": "Swipe each statement to the side where it belongs.",
-          "explanation": "Normal claiming is free, in person and receipted; everything else is an alarm.",
+          "explanation": "Normal claiming is in person and receipted; unexpected extra payments demanded before release are alarms.",
           "xp": 10,
           "leftLabel": "Scam",
           "rightLabel": "Normal",
@@ -7606,11 +7606,11 @@
         "Keep payment proof for every bill"
       ],
       "intro": {
-        "body": "Online bill payment turns a queue into a few taps, but only when three details are right: the biller, the account or reference number on the bill, and the due date. Paying soon after the money arrives beats paying at the last minute, and every completed payment should end with a saved confirmation - a screenshot or receipt with a reference number that can settle any dispute. For example, Jun pays the electric bill from his e-wallet on payday, types the account number from the bill itself, and keeps the confirmation in one album.",
+        "body": "Paying bills online can save time, but first verify the biller, account or reference number, amount and due date. Use the official app or payment channel and review the details before confirming. A due date is the date payment is required; any late fee or service consequence depends on the biller's terms. After payment, save the confirmation and reference number until the payment appears on the biller's account. If the payment is still pending or has not posted, check the status and contact official support before paying a second time.",
         "cards": [
           {
             "icon": "calendar",
-            "text": "The due date is the last day to pay without a penalty or disconnection."
+            "text": "The due date is the date payment is required; late fees depend on the biller’s terms."
           },
           {
             "icon": "search",
@@ -7619,7 +7619,7 @@
           },
           {
             "icon": "document-text",
-            "text": "Save every confirmation; the reference number settles disputes."
+            "text": "Save every confirmation; the reference number helps prove a payment was submitted."
           }
         ]
       },
@@ -7634,12 +7634,12 @@
           "type": "multiple_choice",
           "difficulty": 1,
           "prompt": "What is a bill's due date?",
-          "explanation": "After the due date, penalties pile up and services can be cut - the date is a deadline, not a suggestion.",
+          "explanation": "A due date is the date payment is required; any late fee or service consequence depends on the biller’s terms.",
           "xp": 10,
           "answers": [
             {
               "id": "bp-l13-paying-bills-online-q1-a0",
-              "text": "The last day to pay without penalty"
+              "text": "The date by which payment is due"
             },
             {
               "id": "bp-l13-paying-bills-online-q1-a1",
@@ -7945,7 +7945,7 @@
           "type": "true_false",
           "difficulty": 1,
           "prompt": "A screenshot of the confirmation can settle disputes if a payment goes missing.",
-          "explanation": "A dated screenshot with a reference number usually ends the argument in one message.",
+          "explanation": "A dated screenshot with a reference number helps you prove that a payment was submitted; keep the reference number and official confirmation until it is posted.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -8175,7 +8175,7 @@
         "Use platform protection when orders go wrong"
       ],
       "intro": {
-        "body": "Online shopping is safe when the payment stays inside the platform: cash on delivery keeps card details private, and platform payments hold money until the order is received, giving you buyer protection. Red flags push the other way - countdown pressure, prices too good to be true, and sellers who move chats to private transfers \"to skip fees\". Keep order screenshots and tracking numbers, inspect packages before paying the courier, and report problems within the platform's window. For example, Ana pays COD for a new seller but uses in-app payment for her regular store.",
+        "body": "When shopping online, use the platform's official checkout and payment process. Some platforms provide buyer protection or a dispute process, but the coverage, time limits and refund conditions vary. Read the platform's rules before buying, keep order details and tracking information, and report delivery or product problems within the stated window. Be cautious when a seller asks you to move the conversation or payment off-platform, because doing so may remove or limit platform assistance. Cash on delivery can keep card details out of the checkout, but it does not guarantee product quality or mean you can open a package before paying; follow the courier and platform instructions.",
         "cards": [
           {
             "icon": "cart",
@@ -8188,7 +8188,7 @@
           },
           {
             "icon": "camera",
-            "text": "Screenshot orders, keep tracking numbers, inspect before paying the courier."
+            "text": "Screenshot orders, keep tracking numbers, follow the courier’s and platform’s inspection rules."
           }
         ]
       },
@@ -8267,7 +8267,7 @@
           "type": "true_false",
           "difficulty": 1,
           "prompt": "Buyer protection is stronger when you pay inside the official app or platform.",
-          "explanation": "In-platform payments sit in protected channels that can refund disputes; private transfers cannot.",
+          "explanation": "Paying through the official platform may preserve access to its dispute or refund process, subject to the platform’s rules and deadlines; private transfers cannot.",
           "xp": 10,
           "correctAnswer": true
         },
@@ -8460,7 +8460,7 @@
           "type": "scenario_choice",
           "difficulty": 2,
           "prompt": "A seller asks to move your chat off the platform and pay by direct transfer \"to skip fees\".",
-          "explanation": "Off-platform payment deletes your buyer protection; the fee you \"skip\" is the refund you may need.",
+          "explanation": "Off-platform payment may remove or limit the platform’s ability to help with a dispute or refund; the fee you \"skip\" is the refund you may need.",
           "xp": 12,
           "scenario": "A seller asks to move your chat off the platform and pay by direct transfer \"to skip fees\".",
           "answers": [
@@ -8602,7 +8602,7 @@
           "type": "order_steps",
           "difficulty": 2,
           "prompt": "Put the steps in the correct order.",
-          "explanation": "Buy protected, choose safe payment, track, inspect, report on time - the full safe loop.",
+          "explanation": "Buy protected, choose safe payment, track, check the parcel, report on time - the full safe loop.",
           "xp": 12,
           "steps": [
             {
@@ -8619,7 +8619,7 @@
             },
             {
               "id": "bp-l14-online-shopping-payments-i8-s3",
-              "text": "Inspect the package before paying the courier"
+              "text": "Check the parcel details and follow the courier’s and platform’s inspection and return rules"
             },
             {
               "id": "bp-l14-online-shopping-payments-i8-s4",
@@ -8729,7 +8729,7 @@
         "Spot recurring charges in statements"
       ],
       "intro": {
-        "body": "A subscription is a service that charges you again every period until you cancel it. Free trials are designed to convert: the charge lands quietly if the trial is forgotten, and deleting an app does not cancel its billing. Small monthly amounts compound fast - ₱149 monthly is ₱1,788 a year. The fix is a routine: list your subscriptions, mark renewal dates one day before trials end, cancel what you barely use, and let monthly statements reveal anything that slipped through. For example, Mia cancels a forgotten music trial the day before renewal and saves ₱999.",
+        "body": "A subscription is a service that charges you repeatedly, often monthly or yearly. A free trial may become a paid subscription automatically when the trial ends. Check the renewal date and the place where you subscribed: cancellation may be managed by the app provider, an app store, a mobile carrier, a bank or an e-wallet. Deleting the app usually does not cancel the billing agreement. Cancel through the correct account settings, save the confirmation and check the next statement to make sure no further charge appears. Contact the provider or payment company if you do not recognize a charge.",
         "cards": [
           {
             "icon": "repeat",
@@ -9278,7 +9278,7 @@
         "Respond fast when something goes wrong"
       ],
       "intro": {
-        "body": "Digital money stays safe through small repeated habits, not big one-time efforts. Check balances and statements every payday, keep a unique PIN for each app, build a money trail of receipts and screenshots in one album, and never write PINs where hands and eyes can find them. When something goes wrong - a stolen phone, a strange charge - speed matters: freeze the accounts first, change passwords from another device, then sort out the rest. For example, Ana reviews her e-wallet every Monday and reports a ₱2,000 unknown charge the same day she sees it.",
+        "body": "Protect digital money with small routines. Check your balance and statements regularly, use unique PINs or passwords, and keep receipts and transaction references in a secure place. Do not write PINs in plain notes or share them in messages. If your phone is lost or stolen, contact your bank, e-wallet provider and mobile carrier through their official channels to secure or block affected accounts and the SIM. Use another trusted device to change exposed passwords, report unfamiliar charges promptly and follow the provider's account-recovery steps.",
         "cards": [
           {
             "icon": "repeat",
@@ -9384,12 +9384,12 @@
           "type": "multiple_choice",
           "difficulty": 2,
           "prompt": "You see a ₱2,000 charge you never made. What is the best first move?",
-          "explanation": "Reporting immediately freezes the damage; waiting hands the thief more time.",
+          "explanation": "Secure access first: report and request a block or freeze through official support, then change exposed credentials from a trusted device and dispute the charge.",
           "xp": 12,
           "answers": [
             {
               "id": "bp-l16-digital-money-habits-q4-a0",
-              "text": "Report to the bank or e-wallet and change your PIN"
+              "text": "Report it, request a block or freeze, then change credentials and dispute it"
             },
             {
               "id": "bp-l16-digital-money-habits-q4-a1",
@@ -9677,7 +9677,7 @@
           "options": [
             {
               "id": "bp-l16-digital-money-habits-i7-o0",
-              "text": "Choose a PIN you can remember without writing it down."
+              "text": "Choose a PIN you can remember. Do not save it in an unlocked notes app or share it with anyone."
             },
             {
               "id": "bp-l16-digital-money-habits-i7-o1",
