@@ -319,11 +319,11 @@
             },
             {
               "id": "ve-l01-video-storytelling-q4-l1",
-              "text": "You are planning a short video for your classmate's milk tea stall. What should you write down…"
+              "text": "You are planning a short video for your classmate's milk tea stall. What should you write down before filming anything?"
             },
             {
               "id": "ve-l01-video-storytelling-q4-l2",
-              "text": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile…"
+              "text": "Two editors receive the same ten clips of a birthday party. One set feels like a random pile, the other feels like a story. What made the difference?"
             }
           ],
           "right": [
@@ -333,7 +333,7 @@
             },
             {
               "id": "ve-l01-video-storytelling-q4-r1",
-              "text": "One sentence saying who the video is about, what happens, and what viewers should feel or do"
+              "text": "One sentence: who it is about, what happens, what viewers should feel"
             },
             {
               "id": "ve-l01-video-storytelling-q4-r0",
@@ -343,7 +343,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l01-video-storytelling-q4-l0",
-              "rightId": "ve-l01-video-storytelling-q4-r2"
+              "rightId": "ve-l01-video-storytelling-q4-r0"
             },
             {
               "leftId": "ve-l01-video-storytelling-q4-l1",
@@ -351,7 +351,7 @@
             },
             {
               "leftId": "ve-l01-video-storytelling-q4-l2",
-              "rightId": "ve-l01-video-storytelling-q4-r0"
+              "rightId": "ve-l01-video-storytelling-q4-r2"
             }
           ]
         },
@@ -963,15 +963,15 @@
           "left": [
             {
               "id": "ve-l02-shot-types-framing-q4-l0",
-              "text": "Which shot type usually frames a person from about the waist up and works well for actions…"
+              "text": "Which shot type usually frames a person from about the waist up and works well for actions like cooking or waving?"
             },
             {
               "id": "ve-l02-shot-types-framing-q4-l1",
-              "text": "You want viewers to see the whole night market street before following your cousin to her…"
+              "text": "You want viewers to see the whole night market street before following your cousin to her stall. Which shot opens the video best?"
             },
             {
               "id": "ve-l02-shot-types-framing-q4-l2",
-              "text": "You want viewers to feel your grandmother's happiness during a family reunion video. Which…"
+              "text": "You want viewers to feel your grandmother's happiness during a family reunion video. Which shot type fits that moment?"
             }
           ],
           "right": [
@@ -991,7 +991,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l02-shot-types-framing-q4-l0",
-              "rightId": "ve-l02-shot-types-framing-q4-r2"
+              "rightId": "ve-l02-shot-types-framing-q4-r0"
             },
             {
               "leftId": "ve-l02-shot-types-framing-q4-l1",
@@ -999,7 +999,7 @@
             },
             {
               "leftId": "ve-l02-shot-types-framing-q4-l2",
-              "rightId": "ve-l02-shot-types-framing-q4-r0"
+              "rightId": "ve-l02-shot-types-framing-q4-r2"
             }
           ]
         },
@@ -1627,7 +1627,7 @@
             },
             {
               "id": "ve-l03-organizing-footage-q4-l1",
-              "text": "Your camera roll holds school fair clips from three different days, all named like…"
+              "text": "Your camera roll holds school fair clips from three different days, all named like 20240315_093012. What is the fastest useful improvement?"
             },
             {
               "id": "ve-l03-organizing-footage-q4-l2",
@@ -1651,7 +1651,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l03-organizing-footage-q4-l0",
-              "rightId": "ve-l03-organizing-footage-q4-r2"
+              "rightId": "ve-l03-organizing-footage-q4-r0"
             },
             {
               "leftId": "ve-l03-organizing-footage-q4-l1",
@@ -1659,7 +1659,7 @@
             },
             {
               "leftId": "ve-l03-organizing-footage-q4-l2",
-              "rightId": "ve-l03-organizing-footage-q4-r0"
+              "rightId": "ve-l03-organizing-footage-q4-r2"
             }
           ]
         },
@@ -2237,7 +2237,7 @@
             },
             {
               "id": "ve-l04-editing-timeline-q4-l1",
-              "text": "Your editing app shows a video track on top and an audio track below. Where should a music…"
+              "text": "Your editing app shows a video track on top and an audio track below. Where should a music file go?"
             },
             {
               "id": "ve-l04-editing-timeline-q4-l2",
@@ -2261,7 +2261,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l04-editing-timeline-q4-l0",
-              "rightId": "ve-l04-editing-timeline-q4-r2"
+              "rightId": "ve-l04-editing-timeline-q4-r0"
             },
             {
               "leftId": "ve-l04-editing-timeline-q4-l1",
@@ -2269,7 +2269,7 @@
             },
             {
               "leftId": "ve-l04-editing-timeline-q4-l2",
-              "rightId": "ve-l04-editing-timeline-q4-r0"
+              "rightId": "ve-l04-editing-timeline-q4-r2"
             }
           ]
         },
@@ -2848,7 +2848,7 @@
             },
             {
               "id": "ve-l05-cuts-transitions-continuity-q4-l1",
-              "text": "In your school event highlights video, a dancer spins clockwise in one shot. Which next shot…"
+              "text": "In your school event highlights video, a dancer spins clockwise in one shot. Which next shot keeps continuity?"
             },
             {
               "id": "ve-l05-cuts-transitions-continuity-q4-l2",
@@ -2858,7 +2858,7 @@
           "right": [
             {
               "id": "ve-l05-cuts-transitions-continuity-q4-r2",
-              "text": "A cut is an instant switch, while a transition like a dissolve gradually blends two shots"
+              "text": "A cut switches instantly; a dissolve gradually blends two shots"
             },
             {
               "id": "ve-l05-cuts-transitions-continuity-q4-r1",
@@ -2872,7 +2872,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l05-cuts-transitions-continuity-q4-l0",
-              "rightId": "ve-l05-cuts-transitions-continuity-q4-r2"
+              "rightId": "ve-l05-cuts-transitions-continuity-q4-r0"
             },
             {
               "leftId": "ve-l05-cuts-transitions-continuity-q4-l1",
@@ -2880,7 +2880,7 @@
             },
             {
               "leftId": "ve-l05-cuts-transitions-continuity-q4-l2",
-              "rightId": "ve-l05-cuts-transitions-continuity-q4-r0"
+              "rightId": "ve-l05-cuts-transitions-continuity-q4-r2"
             }
           ]
         },
@@ -3318,9 +3318,9 @@
       "id": "ve-l06-pacing-music-audio",
       "moduleId": "m2",
       "title": "Pacing, Music, and Audio",
-      "subtitle": "Rhythm and sound set the mood.",
+      "subtitle": "Use shot duration and sound to shape the rhythm.",
       "intro": {
-        "body": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen. Fast cuts of hands packing an order can feel energetic; longer holds on a slow pour of sauce feel calm and premium. Music is the easiest pacing tool: cutting shots to the beat makes a promo feel tight and deliberate, while a soft track invites longer, slower shots. Underneath all of it, spoken audio must be clear, because viewers forgive average pictures but not words they cannot hear. Record voice where noise is low, keep music quieter than speech, and let the mood of your story decide whether the edit races or breathes.",
+        "body": "Pacing is the rhythm of a video, shaped by shot duration, action, transitions and sound. Shorter shots can feel energetic, while longer holds can create space for detail or emotion. Music can support the rhythm, but cutting every shot to every beat is not required. Keep speech intelligible, record in a quiet environment where possible and balance music so it does not mask important dialogue. Let the purpose and mood of the story guide the edit.",
         "cards": [
           {
             "text": "Pacing is how quickly your video moves, set mostly by how long each shot stays on screen.",
@@ -3512,7 +3512,7 @@
             },
             {
               "id": "ve-l06-pacing-music-audio-q4-l1",
-              "text": "You are editing a lively promo for an online shop and want it to feel energetic. Which choice…"
+              "text": "You are editing a lively promo for an online shop and want it to feel energetic. Which choice supports that feeling?"
             },
             {
               "id": "ve-l06-pacing-music-audio-q4-l2",
@@ -3530,13 +3530,13 @@
             },
             {
               "id": "ve-l06-pacing-music-audio-q4-r0",
-              "text": "How quickly the video moves, set mostly by how long each shot stays on screen"
+              "text": "How fast the video moves, set by how long each shot stays up"
             }
           ],
           "correctPairs": [
             {
               "leftId": "ve-l06-pacing-music-audio-q4-l0",
-              "rightId": "ve-l06-pacing-music-audio-q4-r2"
+              "rightId": "ve-l06-pacing-music-audio-q4-r0"
             },
             {
               "leftId": "ve-l06-pacing-music-audio-q4-l1",
@@ -3544,7 +3544,7 @@
             },
             {
               "leftId": "ve-l06-pacing-music-audio-q4-l2",
-              "rightId": "ve-l06-pacing-music-audio-q4-r0"
+              "rightId": "ve-l06-pacing-music-audio-q4-r2"
             }
           ]
         },
@@ -4172,7 +4172,7 @@
             },
             {
               "id": "ve-l07-titles-captions-subtitles-q4-l1",
-              "text": "Your promo includes a spoken greeting, and many viewers watch with the sound off. What should…"
+              "text": "Your promo includes a spoken greeting, and many viewers watch with the sound off. What should you add?"
             },
             {
               "id": "ve-l07-titles-captions-subtitles-q4-l2",
@@ -4196,7 +4196,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l07-titles-captions-subtitles-q4-l0",
-              "rightId": "ve-l07-titles-captions-subtitles-q4-r2"
+              "rightId": "ve-l07-titles-captions-subtitles-q4-r0"
             },
             {
               "leftId": "ve-l07-titles-captions-subtitles-q4-l1",
@@ -4204,7 +4204,7 @@
             },
             {
               "leftId": "ve-l07-titles-captions-subtitles-q4-l2",
-              "rightId": "ve-l07-titles-captions-subtitles-q4-r0"
+              "rightId": "ve-l07-titles-captions-subtitles-q4-r2"
             }
           ]
         },
@@ -4819,7 +4819,7 @@
             },
             {
               "id": "ve-l08-basic-color-correction-q4-l1",
-              "text": "Your school event video mixes yellowish indoor clips with bluish outdoor clips. What is the…"
+              "text": "Your school event video mixes yellowish indoor clips with bluish outdoor clips. What is the correction step?"
             },
             {
               "id": "ve-l08-basic-color-correction-q4-l2",
@@ -4829,7 +4829,7 @@
           "right": [
             {
               "id": "ve-l08-basic-color-correction-q4-r2",
-              "text": "Correction is the neutral cleanup, while grading is the creative pass that pushes a mood"
+              "text": "Correction cleans up neutrally; grading pushes a mood creatively"
             },
             {
               "id": "ve-l08-basic-color-correction-q4-r1",
@@ -4843,7 +4843,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l08-basic-color-correction-q4-l0",
-              "rightId": "ve-l08-basic-color-correction-q4-r2"
+              "rightId": "ve-l08-basic-color-correction-q4-r0"
             },
             {
               "leftId": "ve-l08-basic-color-correction-q4-l1",
@@ -4851,7 +4851,7 @@
             },
             {
               "leftId": "ve-l08-basic-color-correction-q4-l2",
-              "rightId": "ve-l08-basic-color-correction-q4-r0"
+              "rightId": "ve-l08-basic-color-correction-q4-r2"
             }
           ]
         },
@@ -5457,7 +5457,7 @@
             },
             {
               "id": "ve-l09-exporting-videos-q4-l1",
-              "text": "You must send a product clip through chat groups where friends use limited mobile data. Which…"
+              "text": "You must send a product clip through chat groups where friends use limited mobile data. Which export choice makes sense?"
             },
             {
               "id": "ve-l09-exporting-videos-q4-l2",
@@ -5467,7 +5467,7 @@
           "right": [
             {
               "id": "ve-l09-exporting-videos-q4-r2",
-              "text": "Resolution is the number of pixels in the picture, while frame rate is how many pictures…"
+              "text": "Resolution is pixel count; frame rate is pictures per second"
             },
             {
               "id": "ve-l09-exporting-videos-q4-r1",
@@ -5481,7 +5481,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l09-exporting-videos-q4-l0",
-              "rightId": "ve-l09-exporting-videos-q4-r2"
+              "rightId": "ve-l09-exporting-videos-q4-r0"
             },
             {
               "leftId": "ve-l09-exporting-videos-q4-l1",
@@ -5489,7 +5489,7 @@
             },
             {
               "leftId": "ve-l09-exporting-videos-q4-l2",
-              "rightId": "ve-l09-exporting-videos-q4-r0"
+              "rightId": "ve-l09-exporting-videos-q4-r2"
             }
           ]
         },
@@ -6069,7 +6069,7 @@
           "correctPairs": [
             {
               "leftId": "ve-l10-first-short-video-q4-l0",
-              "rightId": "ve-l10-first-short-video-q4-r2"
+              "rightId": "ve-l10-first-short-video-q4-r0"
             },
             {
               "leftId": "ve-l10-first-short-video-q4-l1",
@@ -6077,7 +6077,7 @@
             },
             {
               "leftId": "ve-l10-first-short-video-q4-l2",
-              "rightId": "ve-l10-first-short-video-q4-r0"
+              "rightId": "ve-l10-first-short-video-q4-r2"
             }
           ]
         },
@@ -9467,9 +9467,9 @@
       "id": "ve-l16-hooks-and-retention",
       "moduleId": "m4",
       "title": "Hooks and Retention",
-      "subtitle": "Earn every next three seconds.",
+      "subtitle": "Make the opening promise clear and study retention patterns carefully.",
       "intro": {
-        "body": "A hook is the first few seconds of a video — the shot, the line and the promise that make a stranger decide to stay. On a phone feed, that decision takes about three seconds, and it happens before your logo, your greeting or your backstory. Strong hooks start at the most interesting moment: the sizzle, the question, the shocking price. They open a loop — \"wait until you see what she does with ₱15\" — that the video promises to close. Retention is how much of the video viewers actually watch, and its graph shows exactly where they leave. A dip at second three means the hook failed; a dip in the middle means the pace sagged, and a re-hook — a tease, a question, a new angle placed mid-video — pulls them through to the payoff.",
+        "body": "A hook is the opening moment that gives viewers a reason to continue watching. It may be a strong image, a question, a useful result or a clear promise. There is no universal three-second decision rule; viewing behavior varies by audience, platform, content and context. Retention graphs can show where viewers tend to leave, but a dip does not prove one specific cause. Compare several videos and metrics, review the actual footage and test one improvement at a time.",
         "cards": [
           {
             "text": "The hook is the first three seconds that earn every second after.",
@@ -10039,9 +10039,9 @@
       "id": "ve-l17-cover-frames",
       "moduleId": "m4",
       "title": "Cover Frames That Click",
-      "subtitle": "Your cover is the handshake.",
+      "subtitle": "Make the cover clear, relevant and honest.",
       "intro": {
-        "body": "The cover frame is the still image viewers see before they tap play — the handshake your video offers while it sits in a feed. Covers get judged in a blink, so they follow simple rules. Three to five big words, high contrast, one clear subject: a smiling face filling the frame, or the product glowing on a clean background. Faces with clear emotion read fastest on small screens. The one rule that outranks them all is honesty: the cover must promise what the video actually delivers. A lying cover earns one tap and one instant swipe-away, which tells the platform your video disappoints people. Test covers like everything else: change one, compare the taps, keep the winner. A great video behind a bad cover is a shop with the lights off.",
+        "body": "A cover frame is the image viewers see before opening a video or while it appears in a feed. A clear subject, readable text and sufficient contrast can help it stand out, but the best design depends on the platform, audience and content. Keep important elements visible within the platform’s current interface-safe area. Most importantly, make sure the cover accurately represents what the video delivers; a misleading cover can create disappointment even when it earns an initial tap.",
         "cards": [
           {
             "text": "The cover frame is the still viewers see before they tap play.",
@@ -10610,9 +10610,9 @@
       "id": "ve-l18-platform-formats",
       "moduleId": "m4",
       "title": "Formats for Every Platform",
-      "subtitle": "One story, the right shape for each screen.",
+      "subtitle": "Adapt the aspect ratio and framing to each placement.",
       "intro": {
-        "body": "The same story wears different clothes on different screens. Reels and TikTok want vertical 9:16 that fills a phone; YouTube favors landscape 16:9; feeds often show square 1:1. The mistake to avoid is stretching or slapping black bars on a video that does not fit — viewers see the effort fail instantly. The pro move is to keep one master edit at full quality, then re-cut it per platform: pick the best 45 seconds for vertical, reframe so faces stay centered, and move captions into the safe zone, the middle of the screen where app buttons and usernames never cover them. Reframing from the center keeps faces in frame when a landscape shot becomes vertical. One story, three shapes, zero extra filming — that is how one afternoon of editing becomes a week of posts.",
+        "body": "Choose a video format based on the platform, placement and intended viewing device. Vertical 9:16 is a common recommendation for full-screen short-form placements, while 16:9 remains a standard format for YouTube on computers; platforms can support additional ratios and adapt their players. Do not assume every feed requires square video. Keep a high-quality master edit, then reframe and export versions for each placement. Check the platform’s current safe-zone overlay because interface elements and text placement vary; do not rely on one universal “middle of the screen” rule.",
         "cards": [
           {
             "text": "Reels and TikTok want vertical 9:16; YouTube favors landscape 16:9.",
@@ -11182,9 +11182,9 @@
       "id": "ve-l19-posting-rhythm-and-engagement",
       "moduleId": "m4",
       "title": "Posting Rhythm and Engagement",
-      "subtitle": "Consistency beats bursts.",
+      "subtitle": "Choose a sustainable posting schedule and respond thoughtfully.",
       "intro": {
-        "body": "Audiences grow for creators they can rely on, not for accounts that post five times in one excited weekend and vanish for a month. A posting rhythm is a schedule viewers can feel: every Tuesday and Saturday, or every evening at seven. The trick that makes any rhythm survivable is batching — filming three videos in one focused afternoon, editing them across the week, so one busy day feeds two weeks of posts. But posting is only half the job. Engagement is the other half: reply to comments while the video is fresh, answer questions warmly, ask one clear question in each caption to invite conversation. Viewers who get a reply come back; viewers who get ignored drift away. One call to action per post — like, follow or share — beats a paragraph of begging.",
+        "body": "A posting rhythm is a schedule you can maintain with the time and resources available. Batching can help prepare content ahead of busy days, but there is no single frequency that guarantees audience growth. Engagement includes relevant replies, questions and other interactions. Respond clearly and respectfully when it adds value, and avoid assuming that every reply will make a viewer return. Use a call to action only when it serves the content and the audience.",
         "cards": [
           {
             "text": "A posting rhythm viewers can rely on beats random bursts.",
@@ -11774,9 +11774,9 @@
       "id": "ve-l20-reading-analytics",
       "moduleId": "m4",
       "title": "Reading Your Analytics",
-      "subtitle": "Numbers show what to fix.",
+      "subtitle": "Use several analytics signals to form and test a diagnosis.",
       "intro": {
-        "body": "Analytics are not a scoreboard to feel bad about; they are a map of where viewers stayed and where they left. The retention graph shows the exact second viewers drop: a spike of leaving at second 3 is a hook problem, while a slow leak in the middle is a pacing problem. Compare every video against your own average, not against other creators — your channel’s trend is the honest baseline. Match the symptom to the fix: plenty of impressions but few taps points at the cover frame; taps that vanish in three seconds point at the hook; strong retention but weak reach means the platform is not showing it yet. Change one thing at a time, post again, and read the new graph. That loop is how average channels become good ones.",
+        "body": "Video analytics show how viewers discover and watch content, but no single metric identifies the cause of a result. Low taps relative to impressions may point to a cover or topic mismatch; early drop-off may suggest the opening needs work; weak reach can have several causes beyond the video itself. Compare videos with similar formats and audiences, review platform-specific definitions, and look at multiple measures such as impressions, click-through, average view duration and retention. Change one factor at a time and use the next result as evidence, not proof.",
         "cards": [
           {
             "text": "The retention graph shows the exact seconds where viewers leave.",
